@@ -1,0 +1,23 @@
+{
+  "note": "Railway demo form (DEC-85, ICR-03). Names only; no secret. Variable values are set on Railway, never here.",
+  "project": "pdf-intelligence-demo",
+  "built_from_repo": [
+    {"service": "platform-api", "context": "backend", "dockerfile": "docker/platform-api/Dockerfile", "public": false, "health": "/health/live"},
+    {"service": "event-worker", "context": "backend", "dockerfile": "docker/event-worker/Dockerfile", "public": false, "health": ""},
+    {"service": "ai-gateway", "context": "ai", "dockerfile": "docker/ai-gateway/Dockerfile", "public": false, "health": "/health/live"},
+    {"service": "ai-worker", "context": "ai", "dockerfile": "docker/ai-worker/Dockerfile", "public": false, "health": ""},
+    {"service": "doc-worker", "context": "ai", "dockerfile": "docker/doc-worker/Dockerfile", "public": false, "health": ""},
+    {"service": "pipeline-orchestrator", "context": "ai", "dockerfile": "docker/pipeline-orchestrator/Dockerfile", "public": false, "health": "/health/live"},
+    {"service": "search-service", "context": "ai", "dockerfile": "docker/search-service/Dockerfile", "public": false, "health": "/health/live"},
+    {"service": "console-web", "context": "frontend", "dockerfile": "docker/console-web/Dockerfile", "public": true, "health": "/"}
+  ],
+  "built_from_folder": [
+    {"service": "postgres", "folder": "deploy/railway/postgres", "volume": "postgres-volume"}
+  ],
+  "from_image": [
+    {"service": "redis", "source": "Railway Redis template"},
+    {"service": "rabbitmq", "source": "image rabbitmq:3-management (to confirm version)"},
+    {"service": "opensearch", "source": "image opensearchproject/opensearch (to confirm version and memory)"}
+  ],
+  "to_confirm": ["health paths (working default /health/live, as in the earlier Railway project)", "Railway plan and size (DEC-86)", "image versions"]
+}

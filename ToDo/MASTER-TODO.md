@@ -19,7 +19,7 @@ One item per open gap in `docs/coverage/INTEGRATION-MATRIX-v0.1.md`. Nothing is 
 
 - [ ] UX-TAB Tablet size is not in the UX fidelity comparison (desktop 1440x900 and mobile 390x844 only). Add it only if KCHSL asks.
 - [ ] DEC-CONFIRM 24 rows still open in `ToDo/DECISIONS-PENDING.html` (9 pending, 15 suggested). 11 service-level rows (group C) wait for KCHSL; DEC-01, 06, 29, 77, 78, 80 wait for KCHSL; DEC-05 waits for legal (list ready); DEC-11 to 15 are deferred to their streams.
-- [ ] CODE-START Release R1 (Sprints S01 and S02, epic PLT) is built and tested locally, 14 Dec 2026: 86 Jest and 9 Python tests pass, 6 pending with owners. Decide: mark S28 and S29 Done; Nest 12 upgrade or accept DEF-PLT-001/002; owner of the incident plan (AC-SEC-PLT-52); review `docs/foundation/THREAT-NOTES-v0.1.md`; R1 go / no-go. Next stories: sign-in (IDN), then the console and API stories. Railway data services (PostgreSQL, Redis, RabbitMQ) still to add.
+- [ ] CODE-START Release R1 (Sprints S01 and S02, epic PLT) is built and tested locally, 14 Dec 2026: 86 Jest and 9 Python tests pass, 6 pending with owners. Decide: mark S28 and S29 Done; Nest 12 upgrade or accept DEF-PLT-001/002; owner of the incident plan (AC-SEC-PLT-52); review `docs/foundation/THREAT-NOTES-v0.1.md`; R1 go / no-go. Next stories: sign-in (IDN), then the console and API stories. Railway data services PostgreSQL (pgvector), Redis and RabbitMQ are online since 14 Dec 2026 (OpenSearch and the application services not yet); they cost money on the plan you choose (DEC-86).
 
 Closed on 12 Dec 2026 (kept for the record):
 
