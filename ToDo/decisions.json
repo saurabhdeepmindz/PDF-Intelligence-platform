@@ -1204,6 +1204,20 @@
    "owner": "Deepmindz DevOps",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-87",
+   "kind": "decision",
+   "title": "Code repository on GitHub, account saurabhdeepmindz (repository PDF-Intelligence-platform); local repository started 13 Dec 2026; nothing pushed until the product owner asks",
+   "detail": "Replaces the assumed repository host in S42. Railway project pdf-intelligence-demo created 13 Dec 2026 on the product owner's account, no services yet",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "13 Dec 2026",
+   "source": "ICR-03",
+   "affects": "cicd.settings.json repo_host, Jenkinsfile and GitHub Actions, branch rules",
+   "owner": "",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

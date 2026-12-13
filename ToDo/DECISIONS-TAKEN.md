@@ -1,6 +1,6 @@
 # Decisions taken - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 62 rows.
+Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 63 rows.
 
 ## Taken
 
@@ -68,3 +68,4 @@ Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Status
 | DEC-84 | HLD data dictionary has no table for sessions and refresh-token records; add one in the next HLD version | Found while naming the refresh-token store (BASE-TOKEN). The platform LLD section 5 describes the records without table names / Closed: Sessions and refresh-token records will be added to the data dictionary in the HLD version after v1.5 | Product owner | 13 Dec 2026 | BASE-TOKEN | Taken |  |
 | DEC-85 | Demo environment on Railway with all functionality tested there (POC means the full set, not a subset); production on AWS later; on-premise offered. Same approach as FaceDetectionAPI | Railway services: postgres (pgvector), redis, rabbitmq, opensearch, platform-api, event-worker, ai services, console-web. Production form on AWS (EKS, RDS) unchanged | Product owner | 13 Dec 2026 | ICR-03 | Taken |  |
 | DEC-86 | Railway plan and size for the full demo: OpenSearch and the five AI services need memory; confirm the plan and the monthly cost before the first deploy | Railway Hobby also blocks outgoing mail ports; use an HTTPS mail service key if mail is needed in the demo / Closed: Full service list accepted; Pro plan; data services first, then back end and console, AI services and OpenSearch as their code arrives. Plan and size confirmed at the first deploy; monthly cost stays open until then. Railway project not yet created | Product owner | 13 Dec 2026 | ICR-03 | Taken |  |
+| DEC-87 | Code repository on GitHub, account saurabhdeepmindz (repository PDF-Intelligence-platform); local repository started 13 Dec 2026; nothing pushed until the product owner asks | Replaces the assumed repository host in S42. Railway project pdf-intelligence-demo created 13 Dec 2026 on the product owner's account, no services yet | Product owner | 13 Dec 2026 | ICR-03 | Taken |  |
