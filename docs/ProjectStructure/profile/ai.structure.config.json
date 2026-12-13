@@ -1,0 +1,92 @@
+{
+  "layers": [
+    [
+      "common"
+    ],
+    [
+      "cache",
+      "queues",
+      "observability",
+      "document_runtime",
+      "llm_runtime",
+      "platform_client",
+      "storage",
+      "search_index"
+    ],
+    [
+      "validation",
+      "pdf_operations",
+      "extraction",
+      "ocr",
+      "elements",
+      "structuring",
+      "insights",
+      "search",
+      "comparison",
+      "generation",
+      "redaction",
+      "model_gateway"
+    ],
+    [
+      "pipeline"
+    ]
+  ],
+  "suffixes": {
+    "routers": "_router.py",
+    "schemas": "_schema.py",
+    "dependencies": "_dependency.py",
+    "middleware": "_middleware.py",
+    "presenters": "_presenter.py",
+    "errors": "_exception.py",
+    "services": "_service.py",
+    "ports": "_port.py",
+    "policies": "_policy.py",
+    "models": "_model.py",
+    "tasks": "_task.py",
+    "commands": "_command.py"
+  },
+  "runtimes": [
+    {
+      "lib": "document_runtime",
+      "imports": [
+        "fitz",
+        "pymupdf",
+        "pypdf",
+        "pdfplumber",
+        "pdfminer",
+        "pytesseract",
+        "ocrmypdf",
+        "easyocr"
+      ]
+    },
+    {
+      "lib": "llm_runtime",
+      "imports": [
+        "anthropic",
+        "openai",
+        "litellm"
+      ]
+    }
+  ],
+  "databaseLib": "none",
+  "dbImports": [
+    "sqlalchemy",
+    "asyncpg",
+    "psycopg",
+    "psycopg2",
+    "pgvector"
+  ],
+  "ignoreFiles": [
+    ".gitignore",
+    "../.gitignore"
+  ],
+  "g4": [
+    "__pycache__",
+    ".pytest_cache",
+    ".venv",
+    ".env",
+    ".mypy_cache",
+    ".ruff_cache",
+    "node_modules"
+  ]
+}

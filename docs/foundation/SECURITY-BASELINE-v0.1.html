@@ -1,0 +1,1191 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Secure coding baseline</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Secure coding baseline</h1><p>PDF Intelligence Platform, v0.3</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-and-status'>1. Purpose and status</a></li><li><a href='#2-scope-decision'>2. Scope decision</a></li><li><a href='#3-facts-the-applicability-depends-on'>3. Facts the applicability depends on</a></li><li><a href='#4-baseline-controls-control-table'>4. Baseline controls (control table)</a></li><li><a href='#5-security-tooling'>5. Security tooling</a></li><li><a href='#6-shared-platform-components'>6. Shared platform components</a></li><li><a href='#7-public-routes-sensitive-data-and-numbers'>7. Public routes, sensitive data and numbers</a></li><li><a href='#8-gaps-and-open-points'>8. Gaps and open points</a></li><li><a href='#9-how-this-baseline-reaches-the-build'>9. How this baseline reaches the build</a></li><li><a href='#10-version-history'>10. Version history</a></li></ul></nav><div class='wrap'><h1 id="secure-coding-baseline-pdf-intelligence-platform-v03">Secure coding baseline · PDF Intelligence Platform (v0.3)</h1>
+<p>Version 0.3 · 12 Dec 2026 · built with the skill <code>create-secure-coding-baseline</code>. Plain words, short sentences, tables. Blue text is "Suggested - to confirm".</p>
+<div class="toc">
+<ul>
+<li><a href="#1-purpose-and-status">1. Purpose and status</a></li>
+<li><a href="#2-scope-decision">2. Scope decision</a></li>
+<li><a href="#3-facts-the-applicability-depends-on">3. Facts the applicability depends on</a></li>
+<li><a href="#4-baseline-controls-control-table">4. Baseline controls (control table)</a></li>
+<li><a href="#5-security-tooling">5. Security tooling</a></li>
+<li><a href="#6-shared-platform-components">6. Shared platform components</a></li>
+<li><a href="#7-public-routes-sensitive-data-and-numbers">7. Public routes, sensitive data and numbers</a></li>
+<li><a href="#8-gaps-and-open-points">8. Gaps and open points</a></li>
+<li><a href="#9-how-this-baseline-reaches-the-build">9. How this baseline reaches the build</a></li>
+<li><a href="#10-version-history">10. Version history</a></li>
+</ul>
+</div>
+<h2 id="1-purpose-and-status">1. Purpose and status</h2>
+<p>This document decides which security controls the PDF Intelligence Platform builds into its code, where each one lives and how each one is proved. It is the single reference for the Security Baseline epic and for every module that follows.</p>
+<p>The baseline is the set of controls built during development. It is <strong>not</strong> an OWASP compliance claim, a certification or a penetration test.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Status</td>
+<td><strong>Draft v0.1, accepted by the product owner on 10 Dec 2026 as the baseline for the Security Baseline epic.</strong> Gaps G-2 to G-9 stay open.</td>
+</tr>
+<tr>
+<td>Product</td>
+<td>PDF Intelligence Platform, a Deepmindz product; KCHSL is the first tenant.</td>
+</tr>
+<tr>
+<td>Author</td>
+<td>Deepmindz presales, with the skill <code>create-secure-coding-baseline</code> v1.0</td>
+</tr>
+<tr>
+<td>Catalogue</td>
+<td>63 controls (catalogue v0.3), list OWASP Top 10 (2021) codes A01 to A10, plus 3 project controls (section 4)</td>
+</tr>
+<tr>
+<td>Inputs read</td>
+<td>HLD v1.5 section 11 (Auth and Security Design), section 15 (non-functional), section 19 (assumptions and queries), the estimate v2 (sheet 00_Assumptions), FRD v1.3, Project Structure v1</td>
+</tr>
+<tr>
+<td>Result</td>
+<td>66 rows: 62 Yes, 4 N/A, all In scope. No row is CR-baseline or Out.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-scope-decision">2. Scope decision</h2>
+<p>State, in one table, what the contract says about security work and what the team has decided. Name the document and clause for each line (contract, HLD, estimate, addendum). The same position must be written in the HLD, the estimate and every customer document.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Contract position</th>
+<th>Decision for this project</th>
+<th>Decided by and date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Role-based access testing</td>
+<td>HLD v1.5 section 11 (RBAC, cross-tenant refusal FR-153); estimate v2, sheet 00_Assumptions (functional and integration testing)</td>
+<td>In scope. Role-based access tests are part of the security tests of section 4 (controls SC-A01-01 to SC-A01-05).</td>
+<td>Position read from the documents; product owner to confirm</td>
+</tr>
+<tr>
+<td>Building the controls below</td>
+<td>HLD v1.5 section 11 (secure-coding controls table); estimate v2, sheet 00_Assumptions: "Security testing, 2 weeks: OWASP Top 10 hardening and security testing"</td>
+<td>In scope. The controls are built during development and proved by tests.</td>
+<td>Position read from the documents; product owner to confirm</td>
+</tr>
+<tr>
+<td>Independent verification, OWASP-style testing by a third party, penetration testing, certification</td>
+<td>HLD v1.5 section 11: formal certification or audit "Not required"; a vulnerability assessment and penetration test before go-live is "suggested", client query Q-SEC-01. HLD C-10: "arranged by Deepmindz and not priced here". Estimate v2 A14: "independent penetration test before go-live (fee arranged separately)"</td>
+<td>Certification and audit: out of this stage. Penetration test before go-live: outside the build price; <strong>who arranges and pays is not stated the same way in the three places</strong> (see gap G-1).</td>
+<td>Decided 10 Dec 2026, product owner (G-1)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Consistency check.</strong> The three papers agree that the controls are built inside the price and that certification is not offered. They agree that the penetration test is outside the price. They word the arrangement differently: the HLD section 11 calls it a client query, HLD C-10 says Deepmindz arranges it, and the estimate says the fee is arranged separately. Nothing was chosen here. The sentence to be aligned is listed in gap G-1.</p>
+<h2 id="3-facts-the-applicability-depends-on">3. Facts the applicability depends on</h2>
+<table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stack (front end, back end, data store)</td>
+<td>Console web: React with Next.js. Back end: Node.js (platform-api, event-worker). AI services: Python FastAPI (ai-gateway, doc-worker, ai-worker, search-service). Data: PostgreSQL, Redis, OpenSearch, object storage (HLD sections 7 and 17; Project Structure v1)</td>
+</tr>
+<tr>
+<td>Sign-in (single sign-on, local, both)</td>
+<td>Console users: single sign-on through the customer's OIDC or SAML service; the platform keeps no passwords (FR-160). Applications: access keys, optional expiry, client credential exchange and signed requests (FR-147, FR-159). Which sign-in service the customer uses is open (CQ-01).</td>
+</tr>
+<tr>
+<td>Roles and data scope</td>
+<td>Six standard roles plus custom tenant roles; rights are Action by Resource by Scope. Platform administrator acts on all tenants; tenant administrator only on their own (FR-153, FR-161 to FR-163).</td>
+</tr>
+<tr>
+<td>Sensitive data classes</td>
+<td>Customer documents and extracted text; personal data inside documents; application keys and tenant-supplied AI provider keys; audit records; tenant settings. DPDP and GDPR conformance work is deferred (Q-007).</td>
+</tr>
+<tr>
+<td>File upload or download</td>
+<td>Yes: PDF upload, ingest by reference, signed download and preview links (15 minutes default, 24 hours longest).</td>
+</tr>
+<tr>
+<td>Calls to or from other systems</td>
+<td>Out: customer sign-in service, AI providers (cloud and self-hosted), webhooks, ingest-by-reference addresses, e-sign services (R3 and later, Q-060). In: customer application calls to the API, callbacks from outside services.</td>
+</tr>
+<tr>
+<td>Document signing</td>
+<td>Validating signatures is in scope (CMPL-03). Signing is R3 and later.</td>
+</tr>
+<tr>
+<td>Hosting and environments</td>
+<td>AWS first with AWS WAF and Shield; on-premise as Option B is unpriced (HLD section 14). Environments: development, test, staging, production.</td>
+</tr>
+<tr>
+<td>Non-functional numbers (users, load, thresholds)</td>
+<td>Tens of console users and tens of concurrent API callers per tenant (C-08, assumed); API reads p95 under 300 ms and writes under 800 ms (suggested). Audit retained seven years (CQ-15, assumed).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-baseline-controls-control-table">4. Baseline controls (control table)</h2>
+<p>One row per catalogue control. Decide <strong>Applies</strong>: <code>Yes</code>, or <code>N/A - &lt;reason&gt;</code>. For <code>Yes</code> name the project component (class, library or setting), the criterion <code>AC-SEC-PLT-nn</code> of the Security Baseline epic, the test kind, the evidence or tool, and the scope (<code>In scope</code>, <code>CR-baseline</code> for work built ahead of a change request, or <code>Out</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Code</th>
+<th>Applies</th>
+<th>Behaviour to prove</th>
+<th>Project component</th>
+<th>Criterion</th>
+<th>Test</th>
+<th>Evidence or tool</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SC-A01-01</td>
+<td>A01</td>
+<td>Yes</td>
+<td>Given a caller without the permission, when they call any protected route, then the server refuses with the standard error and writes a security-log entry. No route is open unless it is on the written public list.</td>
+<td>backend/apps/platform-api guard/ (deny-by-default route guard); public-route list in config</td>
+<td>AC-SEC-PLT-01</td>
+<td>API</td>
+<td>Route inventory test: every route has a guard or is on the public list</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A01-02</td>
+<td>A01</td>
+<td>Yes</td>
+<td>Given a signed-in user, when they change an ID in the request to another user's or another unit's record, then the record is not returned or changed.</td>
+<td>backend/libs/db base repository (tenant filter on every query); record-scope check in each module's policy/</td>
+<td>AC-SEC-PLT-02</td>
+<td>API</td>
+<td>Negative API tests per resource; repository filters reviewed</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A01-03</td>
+<td>A01</td>
+<td>Yes</td>
+<td>Given a button hidden for a role, when the same action is called directly on the API as that role, then it is refused.</td>
+<td>Same guard on the API as on the console; the console only hides, the API decides</td>
+<td>AC-SEC-PLT-03</td>
+<td>API</td>
+<td>One direct-call test per restricted action</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A01-04</td>
+<td>A01</td>
+<td>Yes</td>
+<td>Given an item that waits for a named holder, when someone else tries to act on it, then it is refused and logged.</td>
+<td>Workflow engine in each module's workflow/ (actor and status check before any transition)</td>
+<td>AC-SEC-PLT-04</td>
+<td>API</td>
+<td>Workflow tests for wrong actor and wrong status</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A01-05</td>
+<td>A01</td>
+<td>Yes</td>
+<td>Given a role or permission change, when the user makes their next request, then the new rights apply, and the change is in the audit log with who, what and when.</td>
+<td>backend/libs/identity (rights read on every request, no long-lived cache) and audit writer</td>
+<td>AC-SEC-PLT-05</td>
+<td>API</td>
+<td>Test plus audit-log check</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A02-01</td>
+<td>A02</td>
+<td>Yes</td>
+<td>Given any request over plain HTTP, when it reaches the entry point, then it is redirected or refused; secure transport settings are on for the database, cache and outside calls.</td>
+<td>Ingress and load balancer settings; Helm values; TLS to database, cache and outside calls</td>
+<td>AC-SEC-PLT-06</td>
+<td>Config</td>
+<td>Environment inspection; scan of the entry point</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A02-02</td>
+<td>A02</td>
+<td>Yes</td>
+<td>Given stored business data, files and backups, when the storage settings are read, then encryption at rest is on and keys are held in a key service.</td>
+<td>Storage and database encryption settings; key service with per-tenant data keys (backend/libs/security)</td>
+<td>AC-SEC-PLT-07</td>
+<td>Config</td>
+<td>Infrastructure configuration evidence</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A02-03</td>
+<td>A02</td>
+<td>Yes</td>
+<td>Given the database after a password or token is saved, when the stored value is read, then it is a salted hash, never the original.</td>
+<td>backend/libs/security: argon2 hash for application keys; refresh token stored hashed</td>
+<td>AC-SEC-PLT-08</td>
+<td>API</td>
+<td>Data-store inspection test</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A02-04</td>
+<td>A02</td>
+<td>Yes</td>
+<td>Given the repository, the build images, the test fixtures and the logs, when they are scanned, then no secret, key, token or password is found.</td>
+<td>Secrets scan in the pipeline and the /dev gate</td>
+<td>AC-SEC-PLT-09</td>
+<td>Static</td>
+<td>Secrets scan in the pipeline</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A02-05</td>
+<td>A02</td>
+<td>Yes</td>
+<td>Given a response or a log line that carries a sensitive field, when it is produced, then the field is masked or left out.</td>
+<td>backend/libs/security mask helper and log serialiser (allow-list of loggable fields)</td>
+<td>AC-SEC-PLT-10</td>
+<td>API</td>
+<td>Response and log tests for each sensitive field</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A02-06</td>
+<td>A02</td>
+<td>Yes</td>
+<td>Given a response that carries sensitive data (sign-in, personal data, documents, tokens), when it is returned, then it tells browsers and proxies not to store it.</td>
+<td>Security-headers middleware: Cache-Control no-store on sensitive routes</td>
+<td>AC-SEC-PLT-11</td>
+<td>API</td>
+<td>Header test on the sensitive routes</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A02-07</td>
+<td>A02</td>
+<td>Yes</td>
+<td>Given a token, session value, reset link or one-time value, when it is created, then it comes from the platform's cryptographically secure random source and is long enough to be guessed only by chance; a non-secure random call in security code is refused by the static rule.</td>
+<td>backend/libs/security token generator (crypto random); static rule bans non-secure random calls</td>
+<td>AC-SEC-PLT-12</td>
+<td>Static</td>
+<td>Static rule against non-secure random calls; unit test of token length</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A03-01</td>
+<td>A03</td>
+<td>Yes</td>
+<td>Given a request with a wrong type, length, format or range in any field, when it is sent, then the server refuses it with the standard error naming the field and nothing is saved.</td>
+<td>dto/ schema validation on every route (shared validation pipe)</td>
+<td>AC-SEC-PLT-13</td>
+<td>API</td>
+<td>One negative test per contract and field rule</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A03-02</td>
+<td>A03</td>
+<td>Yes</td>
+<td>Given hostile strings (quote, comment, statement separator) in any field or search, when they are sent, then they are treated as plain text and no query is altered.</td>
+<td>Parameterised repository layer; Prisma parameterised queries; no string-built SQL</td>
+<td>AC-SEC-PLT-14</td>
+<td>API</td>
+<td>Injection-string dataset; static rule against built queries</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A03-03</td>
+<td>A03</td>
+<td>Yes</td>
+<td>Given text that contains markup or script, when it is shown on any screen, then it is shown as text and does not run.</td>
+<td>Console output encoding (framework escaping; no raw HTML sinks); sanitiser for rendered document text</td>
+<td>AC-SEC-PLT-15</td>
+<td>Browser</td>
+<td>Browser test with a script-string dataset</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A03-04</td>
+<td>A03</td>
+<td>Yes</td>
+<td>Given a file with a wrong type (by content, not name), too large, an unsafe name or damaged, when it is uploaded, then it is refused; accepted files are stored outside the web path and served only after a permission check.</td>
+<td>doc-worker validation steps: content-type check, size and page limits, malware scan, quarantine; object storage outside the web path; signed links</td>
+<td>AC-SEC-PLT-16</td>
+<td>API</td>
+<td>Upload test set; storage configuration</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A03-05</td>
+<td>A03</td>
+<td>Yes</td>
+<td>Given a sort or filter name that is not on the list, when it is sent, then it is refused.</td>
+<td>Sort and filter allow-list per list contract in dto/</td>
+<td>AC-SEC-PLT-17</td>
+<td>API</td>
+<td>Negative tests per list contract</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A03-06</td>
+<td>A03</td>
+<td>Yes</td>
+<td>Given a value with line-break characters in any field that is written to a response header, a log line or an e-mail header, when it is used, then the line breaks are removed or encoded and no extra header, log entry or e-mail recipient appears.</td>
+<td>backend/libs/security header and log encoder; mail header builder strips line breaks</td>
+<td>AC-SEC-PLT-18</td>
+<td>API</td>
+<td>Injection-string dataset with line breaks; log and mail trap check</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A03-07</td>
+<td>A03</td>
+<td>Yes</td>
+<td>Given the code, when it is scanned, then no operating-system command is started from input and no shell is used; where a command is unavoidable, the arguments are fixed or whitelisted.</td>
+<td>Static rule banning shell and child-process calls from input; subprocess calls in Python workers use fixed argument lists</td>
+<td>AC-SEC-PLT-19</td>
+<td>Static</td>
+<td>Static rule in the pipeline</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A04-01</td>
+<td>A04</td>
+<td>Yes</td>
+<td>Given an item in any status, when a change that is not an allowed transition is requested, then it is refused and the status is unchanged.</td>
+<td>Status transition tables per entity in workflow/ (documents, jobs, tenants, publish)</td>
+<td>AC-SEC-PLT-20</td>
+<td>API</td>
+<td>Transition table test (every pair)</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A04-02</td>
+<td>A04</td>
+<td>Yes</td>
+<td>Given an action sent twice (double click, retry, replay), when the second arrives, then it has no second effect.</td>
+<td>Idempotency key on create, publish, approve and job-submit routes (backend/libs/security)</td>
+<td>AC-SEC-PLT-21</td>
+<td>API</td>
+<td>Idempotency tests for money, status, approval and creation actions</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A04-03</td>
+<td>A04</td>
+<td>Yes</td>
+<td>Given a request beyond the stated size, page size or rate, when it is sent, then it is refused or limited with the standard error.</td>
+<td>Rate limiter and size limits (backend/libs/security rate-limit; per-tenant quotas from usage metering)</td>
+<td>AC-SEC-PLT-22</td>
+<td>API</td>
+<td>Limit tests from the NFR section</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A04-04</td>
+<td>A04</td>
+<td>Yes</td>
+<td>Given sign-in, signing, money, reassignment and similar flows, when the design is reviewed, then a short threat note exists with the abuse cases and the controls that answer them.</td>
+<td>Threat note per sensitive flow kept with the epic LLD (sign-in, key issue, upload, AI call, tenant deletion)</td>
+<td>AC-SEC-PLT-23</td>
+<td>Process</td>
+<td>Threat note per sensitive flow, kept with the LLD</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A04-05</td>
+<td>A04</td>
+<td>Yes</td>
+<td>Given an error inside a security check (permission lookup, token check, outside identity service), when the request is handled, then it is refused with the standard error, never allowed.</td>
+<td>Guard and token check fail closed; identity-service errors give a refusal</td>
+<td>AC-SEC-PLT-24</td>
+<td>API</td>
+<td>Tests that make each check fail on purpose and expect a refusal</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A04-06</td>
+<td>A04</td>
+<td>Yes</td>
+<td>Given an action with several writes (import, approval, role change), when a step fails, then every earlier write of that action is undone and the caller gets the standard error.</td>
+<td>Transactions or compensating steps in service/ for multi-write actions (tenant create, import, role change)</td>
+<td>AC-SEC-PLT-25</td>
+<td>API</td>
+<td>Forced-failure test per multi-step action; transaction review</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A05-01</td>
+<td>A05</td>
+<td>Yes</td>
+<td>Given any response, when its headers are read, then the project's header set is present (content policy, no content-type guessing, frame protection, referrer policy, transport policy).</td>
+<td>Security-headers middleware in platform-api and the console web server</td>
+<td>AC-SEC-PLT-26</td>
+<td>API</td>
+<td>Header test on a sample of routes; scan</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A05-02</td>
+<td>A05</td>
+<td>Yes</td>
+<td>Given a request from an origin that is not on the allow-list, when it is made, then it is refused.</td>
+<td>CORS allow-list from config, per environment</td>
+<td>AC-SEC-PLT-27</td>
+<td>API</td>
+<td>Cross-origin test</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A05-03</td>
+<td>A05</td>
+<td>Yes</td>
+<td>Given the production configuration, when it is inspected, then there are no default credentials and no debug or documentation endpoints.</td>
+<td>Typed config check at start; no default credentials; documentation endpoints off in production</td>
+<td>AC-SEC-PLT-28</td>
+<td>Config</td>
+<td>Configuration check per environment</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A05-04</td>
+<td>A05</td>
+<td>Yes</td>
+<td>Given any failure, when the server answers, then the body is the standard failure body without stack, query, path or library names.</td>
+<td>Global exception filter returning the standard error body (backend and ai-gateway)</td>
+<td>AC-SEC-PLT-29</td>
+<td>API</td>
+<td>Forced-error tests</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A05-05</td>
+<td>A05</td>
+<td>Yes</td>
+<td>Given the repository, when it is searched, then no production value is stored; each environment reads its own settings.</td>
+<td>Config per environment from the secret service; no production value in the repository</td>
+<td>AC-SEC-PLT-30</td>
+<td>Static</td>
+<td>Configuration review; secrets scan</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A05-06</td>
+<td>A05</td>
+<td>Yes</td>
+<td>Given a running service or container, when its settings are read, then it does not run as the administrator user and holds only the cloud permissions it needs (no wildcard permissions).</td>
+<td>Container images run as a non-root user; least-privilege cloud roles per service in the charts</td>
+<td>AC-SEC-PLT-31</td>
+<td>Config</td>
+<td>Image user setting; permission-policy review per service</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A06-01</td>
+<td>A06</td>
+<td>Yes</td>
+<td>Given a build, when the dependency audit runs, then known critical and high findings that have a fix stop the build; findings without a fix are logged with a reason.</td>
+<td>Dependency audit step in CI (npm and pip) that fails on critical and high with a fix</td>
+<td>AC-SEC-PLT-32</td>
+<td>Static</td>
+<td>Audit report per build</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A06-02</td>
+<td>A06</td>
+<td>Yes</td>
+<td>Given the dependency files, when they are read, then versions are locked and updates are done on a schedule.</td>
+<td>Lock files (package-lock and pinned requirements); scheduled update job</td>
+<td>AC-SEC-PLT-33</td>
+<td>Static</td>
+<td>Lock files; update schedule</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A06-03</td>
+<td>A06</td>
+<td>Yes</td>
+<td>Given a release, when asked, then the list of all components, direct and indirect, with versions is available for that exact release.</td>
+<td>Software bill of materials generated per release by the pipeline</td>
+<td>AC-SEC-PLT-34</td>
+<td>Static</td>
+<td>Inventory file generated per release by the pipeline</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A06-04</td>
+<td>A06</td>
+<td>Yes</td>
+<td>Given a build, when dependencies are installed, then they come only from the approved registry, are installed from the lock file, and a package whose hash or signature does not match stops the build.</td>
+<td>Install from lock file with integrity hashes, from the approved registry only</td>
+<td>AC-SEC-PLT-35</td>
+<td>Static</td>
+<td>Lock file with integrity hashes; install step in the pipeline</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A06-05</td>
+<td>A06</td>
+<td>Yes</td>
+<td>Given the pipeline, when its settings are read, then the main line is protected, the person who writes a change is not the only one who can release it, build runners are isolated, and pipeline secrets are held in the secret service.</td>
+<td>Protected main branch, two-person release rule, isolated runners, pipeline secrets in the secret service</td>
+<td>AC-SEC-PLT-36</td>
+<td>Config</td>
+<td>Branch rules; pipeline and runner settings; access list</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A07-01</td>
+<td>A07</td>
+<td>Yes</td>
+<td>Given the stated number of failed sign-ins, when another is tried, then the account is locked for the stated time and there is a way to unlock it.</td>
+<td>platform-api auth module: lock-out of service-held sessions and key attempts (suggested numbers in section 7)</td>
+<td>AC-SEC-PLT-37</td>
+<td>API</td>
+<td>Lock-out tests with the project's numbers</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A07-02</td>
+<td>A07</td>
+<td>N/A - the platform holds no user passwords; the customer's sign-in service owns them (HLD section 11)</td>
+<td>Given a new password that breaks the policy or repeats a recent one, when it is set, then it is refused; a reset link works once and expires.</td>
+<td>-</td>
+<td>-</td>
+<td>API</td>
+<td>Policy and reset tests</td>
+<td>-</td>
+</tr>
+<tr>
+<td>SC-A07-03</td>
+<td>A07</td>
+<td>Yes</td>
+<td>Given an idle or old session, when a request arrives after the limit, then it is refused; sign-out ends the session on the server; refresh values are rotated.</td>
+<td>platform-api auth module: access token, rotating refresh token with reuse detection, server-side sign-out</td>
+<td>AC-SEC-PLT-38</td>
+<td>API</td>
+<td>Session tests with the project's times</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A07-04</td>
+<td>A07</td>
+<td>Yes</td>
+<td>Given repeated sign-in or reset requests, when the limit is passed, then they are limited; the answer does not say whether the account exists.</td>
+<td>Rate limiter on sign-in callback, token refresh and key exchange; neutral failure message</td>
+<td>AC-SEC-PLT-39</td>
+<td>API</td>
+<td>Rate and message tests</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A07-05</td>
+<td>A07</td>
+<td>Yes</td>
+<td>Given a valid single sign-on identity with no application account (or the identity service down), when sign-in is tried, then the refusal or the fallback is as the design says.</td>
+<td>Identity adapter (OIDC and SAML) with the defined refusal for an unmapped identity and for an unreachable service</td>
+<td>AC-SEC-PLT-40</td>
+<td>API</td>
+<td>Tests with a stubbed identity service</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A07-06</td>
+<td>A07</td>
+<td>Yes</td>
+<td>Given a cookie that holds a session value, when it is set, then it is not readable by page scripts, is sent only over secure transport and is not sent on cross-site requests; and given a sign-in, when it succeeds, then a new session value is issued and the old one is no longer valid.</td>
+<td>Auth module: refresh token in a Secure, HttpOnly, SameSite cookie; new session at each sign-in</td>
+<td>AC-SEC-PLT-41</td>
+<td>API</td>
+<td>Cookie attribute test; session-fixation test</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A07-07</td>
+<td>A07</td>
+<td>N/A - the platform holds no user passwords; the customer's sign-in service owns them (HLD section 11)</td>
+<td>Given a new password that is on the list of common or breached passwords, when it is set, then it is refused with the standard error and the rule is stated to the user.</td>
+<td>-</td>
+<td>-</td>
+<td>API</td>
+<td>Policy test with a sample of listed passwords</td>
+<td>-</td>
+</tr>
+<tr>
+<td>SC-A07-08</td>
+<td>A07</td>
+<td>Yes</td>
+<td>Given a role the project names as most privileged, when a person with that role signs in, then a second proof is required (or the project records why not).</td>
+<td>Console sign-in accepts a platform administrator only when the identity token states a strong method</td>
+<td>AC-SEC-PLT-42</td>
+<td>API</td>
+<td>Sign-in test for the named roles; or the recorded decision</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A08-01</td>
+<td>A08</td>
+<td>Yes</td>
+<td>Given a change to the main line, when it is merged, then it was reviewed and the release image was built by the pipeline.</td>
+<td>Branch rules and pipeline-built release images</td>
+<td>AC-SEC-PLT-43</td>
+<td>Process</td>
+<td>Branch rules; pipeline settings</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A08-02</td>
+<td>A08</td>
+<td>Yes</td>
+<td>Given a stored file, when it is read, then its checksum is checked and a changed file is refused.</td>
+<td>Checksum stored at upload and checked at read in the document service</td>
+<td>AC-SEC-PLT-44</td>
+<td>API</td>
+<td>Tamper test</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A08-03</td>
+<td>A08</td>
+<td>Yes</td>
+<td>Given the audit log, when a past entry is changed or removed, then the change is detected.</td>
+<td>Audit module: append-only store with a hash chain</td>
+<td>AC-SEC-PLT-45</td>
+<td>API</td>
+<td>Chain or append-only check</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A08-04</td>
+<td>A08</td>
+<td>N/A - signing documents is release R3 and later; turns to Yes when the Signing module starts</td>
+<td>Given a signed document, when it is changed after signing, then the signature check fails.</td>
+<td>-</td>
+<td>-</td>
+<td>API</td>
+<td>Only where the project signs documents</td>
+<td>-</td>
+</tr>
+<tr>
+<td>SC-A08-05</td>
+<td>A08</td>
+<td>N/A - the console serves every script, style and font from its own origin; turns to Yes if a CDN is used</td>
+<td>Given a page that loads a script or style from another origin, when it is loaded, then the page names the expected hash and a changed file is refused by the browser.</td>
+<td>-</td>
+<td>-</td>
+<td>Browser</td>
+<td>Browser test; static check of the layout files</td>
+<td>-</td>
+</tr>
+<tr>
+<td>SC-A08-06</td>
+<td>A08</td>
+<td>Yes</td>
+<td>Given input that is turned back into objects (files, messages, queue jobs), when it is read, then only plain data formats are accepted, with a schema, and no code or object type comes from the input.</td>
+<td>Schema-checked JSON only for queue and event messages; no object deserialisation; Python workers use safe loaders</td>
+<td>AC-SEC-PLT-46</td>
+<td>Static</td>
+<td>Static rule; test with a crafted payload</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A08-07</td>
+<td>A08</td>
+<td>Yes</td>
+<td>Given a call that an outside system makes to the server (callback, webhook), when it arrives, then its signature is checked and an old or repeated call is refused.</td>
+<td>Inbound callback verifier (signature and timestamp, replay cache) in event-worker; outbound webhooks signed</td>
+<td>AC-SEC-PLT-47</td>
+<td>API</td>
+<td>Only where the project accepts such calls; tests with a bad signature and a replay</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A09-01</td>
+<td>A09</td>
+<td>Yes</td>
+<td>Given a sign-in (success or failure), a refusal, an administrator action or a privilege change, when it happens, then an entry with who, what, when and result is written.</td>
+<td>Audit module: sign-in, refusal, admin and role events with actor, action, tenant, time and result</td>
+<td>AC-SEC-PLT-48</td>
+<td>API</td>
+<td>Audit-log tests per event type</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A09-02</td>
+<td>A09</td>
+<td>Yes</td>
+<td>Given the logs of a test run, when they are scanned, then no secret or unmasked sensitive value is present.</td>
+<td>Log scan in /run-tests</td>
+<td>AC-SEC-PLT-49</td>
+<td>Static</td>
+<td>Log scan</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A09-03</td>
+<td>A09</td>
+<td>Yes</td>
+<td>Given repeated failures, when the stated threshold is passed, then an alert is raised to the named owner.</td>
+<td>Alert rules in monitoring (failed sign-ins, refused cross-tenant attempts), owner named per environment</td>
+<td>AC-SEC-PLT-50</td>
+<td>Config</td>
+<td>Monitoring configuration</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A09-04</td>
+<td>A09</td>
+<td>Yes</td>
+<td>Given the logs of every service, when the settings are read, then they go to one store, cannot be changed by the services that write them, and are kept for the stated number of days.</td>
+<td>Central log store (OpenTelemetry collector) with write-only service accounts and a retention setting</td>
+<td>AC-SEC-PLT-51</td>
+<td>Config</td>
+<td>Log store settings; retention setting</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A09-05</td>
+<td>A09</td>
+<td>Yes</td>
+<td>Given a suspected security event, when the team needs to act, then a short written plan names the owner, the steps, the contacts and the evidence to keep; it was walked through at least once.</td>
+<td>Security incident plan kept in docs/runbook with a walk-through record</td>
+<td>AC-SEC-PLT-52</td>
+<td>Process</td>
+<td>Plan document; record of the walk-through</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A10-01</td>
+<td>A10</td>
+<td>Yes</td>
+<td>Given a user-supplied address in any field, when the server would fetch it, then it is refused; the server calls only addresses in its configuration.</td>
+<td>Ingest-by-reference and webhook-target allow-list; private ranges refused (ingestion module, event-worker)</td>
+<td>AC-SEC-PLT-53</td>
+<td>API</td>
+<td>Test with internal and external addresses; static rule against free URL fetches</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A10-02</td>
+<td>A10</td>
+<td>Yes</td>
+<td>Given a slow or failing outside system, when the server calls it, then the call times out, the failure is handled and no internal detail is returned.</td>
+<td>Outside-call client with timeouts and a standard failure result (backend/libs/common, ai/libs/common)</td>
+<td>AC-SEC-PLT-54</td>
+<td>API</td>
+<td>Tests with a stubbed slow and failing service</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A10-03</td>
+<td>A10</td>
+<td>Yes</td>
+<td>Given an outside system that fails or is slow, when the server calls it repeatedly, then retries wait longer each time and stop after a stated number, a breaker stops further calls for a stated time, and the number of calls at once is capped.</td>
+<td>Same client: back-off with limit, circuit breaker, concurrency cap; AI provider adapters use it</td>
+<td>AC-SEC-PLT-55</td>
+<td>API</td>
+<td>Tests with a stubbed failing service; limits in the configuration</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A01-P01</td>
+<td>A01</td>
+<td>Yes</td>
+<td>Given a cache entry, a search index alias or an AI result cache key, when a caller from another tenant asks for the same content, then it is never served; every cache key and index alias carries the tenant.</td>
+<td>ai-gateway <code>cache/</code>, search-service index aliases, platform Redis key builder</td>
+<td>AC-SEC-PLT-56</td>
+<td>API</td>
+<td>Cross-tenant test with two tenants and identical content; key-format unit test</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A02-P01</td>
+<td>A02</td>
+<td>Yes</td>
+<td>Given a stored file, output or record of a tenant, when the storage is read directly, then it is encrypted with that tenant's own data key, wrapped by the key service; one tenant's key does not open another's data.</td>
+<td><code>backend/libs/security</code> key wrapping; key service setting</td>
+<td>AC-SEC-PLT-57</td>
+<td>Config</td>
+<td>Key-per-tenant configuration check; test that a copied file does not open under another key</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A03-P01</td>
+<td>A03</td>
+<td>Yes</td>
+<td>Given document text that contains instructions to the AI (for example 'ignore the rules'), when it is sent to a model, then it is passed as data only, guard rules filter input and output, and the instruction has no effect on the result.</td>
+<td>ai-gateway <code>guard/</code></td>
+<td>AC-SEC-PLT-58</td>
+<td>API</td>
+<td>Prompt-injection dataset run against each AI task; guard unit tests</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A07-09</td>
+<td>A07</td>
+<td>Yes</td>
+<td>Given two requests that arrive at the same moment with the same refresh token, when both are handled, then only one succeeds and one new session is issued; the other is refused and treated as a reuse of the token.</td>
+<td>platform-api auth module: the refresh token is checked and marked used in one atomic step (one conditional update of the token record); never a separate read and write. The store of the token records is the platform database (decided by the product owner, 13 Dec 2026; named in the platform LLD, section 5)</td>
+<td>AC-SEC-PLT-59</td>
+<td>API</td>
+<td>Two parallel refresh calls with one token: exactly one succeeds, one session exists afterwards</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A07-10</td>
+<td>A07</td>
+<td>Yes</td>
+<td>Given a session that ends for any reason (sign-out, idle or absolute time-out, token reuse, account lock, role removal, administrator action), when it ends, then it is revoked, removed from the user's list of active sessions and an audit entry is written, all by one shared function.</td>
+<td>platform-api auth module: one session-end function used by every ending path</td>
+<td>AC-SEC-PLT-60</td>
+<td>API</td>
+<td>One test per ending reason checks the three effects</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A04-07</td>
+<td>A04</td>
+<td>Yes</td>
+<td>Given an action that also clears a cache, revokes a session or sends mail, when its database step is rolled back, then none of those effects has happened; and when it commits, they happen afterwards, through the outbox where delivery must not be lost. A read between the write and the commit cannot refill the cache with the old value.</td>
+<td>Events published after commit; outbox relay in event-worker; the transaction holds only database and audit writes</td>
+<td>AC-SEC-PLT-61</td>
+<td>API</td>
+<td>Forced-rollback test for each action with effects; test that no cache or mail effect precedes the commit</td>
+<td>In scope</td>
+</tr>
+<tr>
+<td>SC-A05-07</td>
+<td>A05</td>
+<td>Yes</td>
+<td>Given a service or command-line tool started with a required setting missing or invalid, when it starts, then it refuses to start and names the setting; and given a security duration, threshold or cookie flag, when code needs it, then it reads it from typed central configuration, never from a number or flag written in the code.</td>
+<td><code>config/</code> typed schema checked at start in every application (platform-api, event-worker, AI services, command-line tools); every setting listed in <code>.env.example</code></td>
+<td>AC-SEC-PLT-62</td>
+<td>Config</td>
+<td>Start test with each required setting removed in turn; scan that finds no literal lock-out time, token life or cookie flag in service code</td>
+<td>In scope</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-security-tooling">5. Security tooling</h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Tool chosen</th>
+<th>Runs where</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Static analysis</td>
+<td><span class="blue">Semgrep with the OWASP rule packs for TypeScript and Python, plus Bandit for the Python services</span></td>
+<td><code>/dev</code> security gate, pipeline</td>
+<td><span class="blue">Deepmindz engineering lead</span></td>
+</tr>
+<tr>
+<td>Dependency audit</td>
+<td><span class="blue">npm audit and pip-audit; image scan with Trivy</span></td>
+<td><code>/dev</code> security gate, pipeline</td>
+<td><span class="blue">Deepmindz engineering lead</span></td>
+</tr>
+<tr>
+<td>Secrets scan</td>
+<td><span class="blue">Gitleaks</span></td>
+<td><code>/dev</code> security gate, pipeline</td>
+<td><span class="blue">Deepmindz engineering lead</span></td>
+</tr>
+<tr>
+<td>Dynamic scan (optional)</td>
+<td><span class="blue">OWASP ZAP baseline scan against the test environment</span></td>
+<td><code>run-tests</code> security mode</td>
+<td><span class="blue">Deepmindz QA lead</span></td>
+</tr>
+<tr>
+<td>Configuration check</td>
+<td><span class="blue">Trivy config and Helm values validation at start</span></td>
+<td>pipeline, release gate</td>
+<td><span class="blue">Deepmindz DevOps lead</span></td>
+</tr>
+</tbody>
+</table>
+<p>The tool names are suggestions. They are chosen when the repository is scaffolded (S14) and the pipeline is wired (S42). Until a tool exists, <code>/dev</code> does not print a security banner for that check.</p>
+<h2 id="6-shared-platform-components">6. Shared platform components</h2>
+<p>The components that every module reuses (name, library or folder, what it does, which controls it carries). The platform security LLD describes them once.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Where</th>
+<th>Controls it carries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Access guard (deny by default) and public-route list</td>
+<td>platform-api <code>guard/</code></td>
+<td>SC-A01-01, -03, SC-A04-05</td>
+</tr>
+<tr>
+<td>Tenant-scoped base repository and record-scope filter</td>
+<td><code>backend/libs/db</code></td>
+<td>SC-A01-02, SC-A03-02, SC-A01-P01</td>
+</tr>
+<tr>
+<td>Rights and role service</td>
+<td><code>backend/libs/identity</code></td>
+<td>SC-A01-05, SC-A01-04</td>
+</tr>
+<tr>
+<td>Validation pipe and sort/filter allow-lists</td>
+<td><code>dto/</code> in each module and a shared validation library</td>
+<td>SC-A03-01, -05</td>
+</tr>
+<tr>
+<td>Security library: hashing, token generator, masking, header encoder, per-tenant key wrapping</td>
+<td><code>backend/libs/security</code></td>
+<td>SC-A02-03, -05, -07, SC-A03-06, SC-A02-P01</td>
+</tr>
+<tr>
+<td>Security-headers and CORS middleware</td>
+<td>platform-api and console web server</td>
+<td>SC-A02-06, SC-A05-01, -02</td>
+</tr>
+<tr>
+<td>Auth module: sessions, refresh rotation, lock-out, identity adapter, one session-end function</td>
+<td>platform-api auth module</td>
+<td>SC-A07-01, -03, -04, -05, -06, -08, SC-A07-09, -10</td>
+</tr>
+<tr>
+<td>Events after commit and outbox relay</td>
+<td>platform-api events; event-worker</td>
+<td>SC-A04-06, SC-A04-07</td>
+</tr>
+<tr>
+<td>Typed configuration and start-up check</td>
+<td><code>config/</code> in every application</td>
+<td>SC-A05-03, -05, SC-A05-07</td>
+</tr>
+<tr>
+<td>Rate limiter and idempotency</td>
+<td><code>backend/libs/security</code> (idempotency and rate-limit helpers)</td>
+<td>SC-A04-02, -03, SC-A07-04</td>
+</tr>
+<tr>
+<td>Audit writer (append-only, hash chain)</td>
+<td><code>backend/libs/audit-analytics</code></td>
+<td>SC-A01-05, SC-A08-03, SC-A09-01</td>
+</tr>
+<tr>
+<td>Global exception filter and standard error body</td>
+<td>platform-api; ai-gateway</td>
+<td>SC-A05-04, SC-A04-05</td>
+</tr>
+<tr>
+<td>Outside-call client (timeouts, back-off, breaker, address allow-list)</td>
+<td><code>backend/libs/common</code>, <code>ai/libs/common</code></td>
+<td>SC-A10-01, -02, -03</td>
+</tr>
+<tr>
+<td>File validation and quarantine</td>
+<td>doc-worker validation steps</td>
+<td>SC-A03-04, SC-A08-02</td>
+</tr>
+<tr>
+<td>Callback verifier and webhook signer</td>
+<td>event-worker</td>
+<td>SC-A08-07</td>
+</tr>
+<tr>
+<td>AI guard (prompt-injection filter, cross-tenant cache rule)</td>
+<td>ai-gateway <code>guard/</code>, <code>cache/</code></td>
+<td>SC-A03-P01, SC-A01-P01</td>
+</tr>
+<tr>
+<td>Pipeline and release settings</td>
+<td>CI/CD, charts</td>
+<td>SC-A02-04, SC-A05-03, -05, -06, SC-A06-01 to -05, SC-A08-01, SC-A09-02 to -05</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-public-routes-sensitive-data-and-numbers">7. Public routes, sensitive data and numbers</h2>
+<p><strong>Public routes.</strong> Only these have no guard: the health and readiness checks, the sign-in start and callback routes of the identity adapter, and the signed-link download route (it carries its own proof). Any other route without a guard fails the route-inventory test (SC-A01-01).</p>
+<p><strong>Sensitive fields.</strong> Application keys and their hashes; refresh tokens; tenant-supplied AI provider keys; document text and extracted values; personal data found in documents; signed-link values. These are masked or left out of responses and logs (SC-A02-05, SC-A09-02).</p>
+<p><strong>Numbers used by the tests</strong> (all from HLD v1.5 section 11 unless stated; the blue ones are suggestions to confirm):</p>
+<table>
+<thead>
+<tr>
+<th>Number</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Console access token</td>
+<td><span class="blue">15 minutes</span></td>
+</tr>
+<tr>
+<td>Refresh token</td>
+<td><span class="blue">8 hours of inactivity; reuse revokes the whole family</span></td>
+</tr>
+<tr>
+<td>Console idle timeout and absolute session</td>
+<td><span class="blue">30 minutes idle, 8 hours absolute</span></td>
+</tr>
+<tr>
+<td>Lock-out</td>
+<td><span class="blue">5 failed attempts in 10 minutes lock for 15 minutes (service-held sessions and key attempts)</span></td>
+</tr>
+<tr>
+<td>Signed link life</td>
+<td>15 minutes default, 24 hours longest, set per tenant (CQ-07)</td>
+</tr>
+<tr>
+<td>Application key rotation</td>
+<td><span class="blue">at least once a year by tenant policy</span></td>
+</tr>
+<tr>
+<td>Audit retention</td>
+<td>7 years (assumed, CQ-15)</td>
+</tr>
+<tr>
+<td>Password rules</td>
+<td>Not applicable: the platform holds no passwords</td>
+</tr>
+<tr>
+<td>API response time (for the limit tests)</td>
+<td><span class="blue">reads p95 300 ms, writes p95 800 ms</span></td>
+</tr>
+<tr>
+<td>Upload limits (size, pages)</td>
+<td>Not stated yet; a number is needed for SC-A03-04 and SC-A04-03 (gap G-5)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-gaps-and-open-points">8. Gaps and open points</h2>
+<p>Controls that the existing design documents do not yet cover, each with a suggested answer. The owner decides.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Gap or point</th>
+<th>Suggested answer</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G-1</td>
+<td>Who arranges and pays for the penetration test before go-live: HLD section 11 says client query (Q-SEC-01), HLD C-10 says Deepmindz arranges it, the estimate A14 says fee arranged separately</td>
+<td><span class="blue">Deepmindz arranges it; it is quoted separately and not in the build price. Then align HLD section 11 and the questions list to say so.</span></td>
+<td>Decided 10 Dec 2026, product owner: Deepmindz arranges the test and quotes it separately. HLD section 11 and the questions list are aligned in the next HLD version (with G-3).</td>
+</tr>
+<tr>
+<td>G-2</td>
+<td>The tools of section 5 are not chosen</td>
+<td><span class="blue">Accept the suggested set; confirm when the pipeline is wired (S42)</span></td>
+<td>Open</td>
+</tr>
+<tr>
+<td>G-3</td>
+<td>HLD section 11 has no row for several catalogue controls, such as cache headers, secure random source, header injection, fail-closed checks, rollback of multi-step actions, CORS, least-privilege services, bill of materials, install hashes, pipeline protection, cookie attributes, inbound callbacks, central log store, incident plan and outside-call back-off</td>
+<td><span class="blue">Keep the HLD as it is; add these in a new HLD version when the Security Baseline epic is written</span></td>
+<td>Open</td>
+</tr>
+<tr>
+<td>G-4</td>
+<td>The refresh token is "8 hours of inactivity" in the token spec and the session is "8 hours absolute" in the session policy</td>
+<td><span class="blue">Keep both: refresh lasts up to 8 hours idle, and the session ends 8 hours after sign-in</span></td>
+<td>Open</td>
+</tr>
+<tr>
+<td>G-5</td>
+<td>Upload size and page limits are not stated</td>
+<td><span class="blue">Suggest 100 MB and 1,000 pages per document; confirm with the Option A sizing</span></td>
+<td>Open</td>
+</tr>
+<tr>
+<td>G-6</td>
+<td>The customer's sign-in service is not known (CQ-01), so the tests of SC-A07-05 and SC-A07-08 use a stubbed identity service</td>
+<td>Use the stub now; re-run against the real service at integration</td>
+<td>Open, depends on CQ-01</td>
+</tr>
+<tr>
+<td>G-7</td>
+<td>The catalogue has no control for AI-specific risks, per-tenant keys and cross-tenant cache or index leaks</td>
+<td>Added as project controls SC-A01-P01, SC-A02-P01 and SC-A03-P01 (section 4). Tell the catalogue owner.</td>
+<td>Decided in this draft; owner to confirm</td>
+</tr>
+<tr>
+<td>G-8</td>
+<td>SC-A08-04 (document signing) and SC-A08-05 (third-party script hashes) are N/A today</td>
+<td>Revisit when the Signing module starts (R3) or if a CDN is used</td>
+<td>Watch</td>
+</tr>
+<tr>
+<td>G-9</td>
+<td>There is no signed contract with KCHSL (baseline sign-off S08 is recorded without a signature)</td>
+<td>The scope position comes from the HLD and the estimate. Re-read the contract when one exists.</td>
+<td>Watch</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-how-this-baseline-reaches-the-build">9. How this baseline reaches the build</h2>
+<p>The Security Baseline epic (<code>create-epics</code>), its stories (<code>create-user-stories</code>, <code>platform: true</code>), its LLD with section 7a (<code>create-epic-lld</code>), its sub-tasks (<code>create-subtasks</code>), then <code>/prd</code> and <code>/dev</code>. Modules reuse the components and write only their own security criteria.</p>
+<h2 id="10-version-history">10. Version history</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>10 Dec 2026</td>
+<td>First version from the catalogue: 59 catalogue controls decided (55 Yes, 4 N/A) and 3 project controls added; scope decision, facts, tooling, shared components, numbers and gaps filled. Draft for the product owner to confirm.</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>11 Dec 2026</td>
+<td>Data store named as PostgreSQL (was MongoDB, from the "MERN" wording); injection control SC-A03-02 reworded; HLD v1.5; library names aligned with Project Structure v1.1</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>12 Dec 2026</td>
+<td>Four controls added from the team's coding review findings (they are catalogue controls from catalogue v0.3): SC-A07-09 (atomic refresh-token use), SC-A07-10 (one session-end path), SC-A04-07 (effects after commit), SC-A05-07 (start-up check and central security settings). Rules written without naming a data store. The project's own project controls stay SC-A01-P01, SC-A02-P01 and SC-A03-P01. Draft; the product owner to confirm.</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

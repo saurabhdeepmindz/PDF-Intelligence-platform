@@ -1,0 +1,1815 @@
+{
+ "meta": {
+  "file_stem": "EPIC-PLT-00-security-baseline-v0.1",
+  "title": "EPIC-PLT-00 Security Baseline",
+  "subtitle": "PDF Intelligence Platform",
+  "colour_note": "Text in black is stated in the baseline or agreed. Text in blue is suggested and needs confirmation."
+ },
+ "header": [
+  [
+   "EPIC ID",
+   "EPIC-PLT-00"
+  ],
+  [
+   "EPIC name",
+   "Security Baseline (shared platform controls)"
+  ],
+  [
+   "Module",
+   "Platform epic: no FRD module of its own; serves every module"
+  ],
+  [
+   "Client",
+   "KCHSL (first tenant)"
+  ],
+  [
+   "Author",
+   "Deepmindz presales"
+  ],
+  [
+   "Version",
+   "0.1 - Draft for review (11 Dec 2026)"
+  ],
+  [
+   "Controls",
+   "62 controls in the baseline; 58 apply, 4 not applicable"
+  ],
+  [
+   "Actors",
+   "All; no screen"
+  ],
+  [
+   "Screens",
+   "none (this epic has no screen)"
+  ],
+  [
+   "Sources",
+   "Secure coding baseline v0.2, FRD v1.4 (FR-159 to FR-166, FR-186), HLD v1.5 section 11 and 15, Project Structure v1.1"
+  ]
+ ],
+ "blocks": [
+  {
+   "t": "h3",
+   "text": "FRD Feature IDs"
+  },
+  {
+   "t": "p",
+   "text": "This epic has no FRD feature of its own. The identity and security features (FR-159 to FR-166) belong to EPIC-IDN-01 and the audit trail (FR-186) to EPIC-AUD-01. This epic builds the shared controls that those epics and every other epic reuse. Its criteria come from the secure coding baseline, and the requirement table below is therefore empty."
+  },
+  {
+   "t": "h3",
+   "text": "Screens in this EPIC"
+  },
+  {
+   "t": "p",
+   "text": "This epic has no screen."
+  },
+  {
+   "t": "h4",
+   "text": "Section 1 - EPIC Name"
+  },
+  {
+   "t": "p",
+   "text": "Security Baseline: the shared controls built once and reused by every module."
+  },
+  {
+   "t": "h4",
+   "text": "Section 2 - Initiative Reference"
+  },
+  {
+   "t": "p",
+   "text": "PDF Intelligence Platform, first release for KCHSL, stream 1. Built in the first sprint. Source: Secure coding baseline v0.2 (docs/foundation/SECURITY-BASELINE-v0.1.md)."
+  },
+  {
+   "t": "h4",
+   "text": "Section 3 - Summary"
+  },
+  {
+   "t": "p",
+   "text": "The baseline names what the platform must do to keep data and access safe. This epic builds the parts that every module shares, so that no module invents its own. The work covers six groups: Access control, Input handling, Session, credentials and secrets, Audit and logging, Configuration, delivery and outside calls, Safe design: limits, repeats and errors."
+  },
+  {
+   "t": "h4",
+   "text": "Section 4 - Business Context"
+  },
+  {
+   "t": "p",
+   "text": "KCHSL documents are sensitive and the platform serves several tenants. A tenant must never see another tenant's data, and every change must be traceable. Building these controls once makes every later epic smaller and every test the same. The wording is the secure coding baseline; the OWASP code is an internal tag, not a claim of compliance or certification."
+  },
+  {
+   "t": "h4",
+   "text": "Section 5 - Key Actors"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Actor",
+    "Role in this epic"
+   ],
+   "rows": [
+    [
+     "Every actor",
+     "Is protected by the controls"
+    ],
+    [
+     "Developers",
+     "Reuse the shared components and may not bypass them"
+    ],
+    [
+     "Auditor (A7)",
+     "Reads the audit trail and the security log"
+    ]
+   ],
+   "widths": [
+    30,
+    70
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 6 - High-Level Flow"
+  },
+  {
+   "t": "p",
+   "text": "A request reaches the platform. The route guard checks the caller and the right. The validation pipe checks the input. The tenant-aware repository adds the tenant filter. The change is written, the audit writer records it, and the standard error filter shapes any failure. The build pipeline scans the code and the libraries before release."
+  },
+  {
+   "t": "h4",
+   "text": "Section 7 - Pre-requisites"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Project structure v1.1 scaffold (S14) exists: libraries `common`, `db`, `security`, `messaging`, `mail`, `settings`, `identity`, `audit-analytics`.",
+    "The coding and documentation standard v0.2 is agreed.",
+    "Baseline gaps G-2 to G-9 are decided or accepted as open (section 8 of the baseline)."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 8 - Trigger"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Start of sprint 1: before any module epic is built."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 9 - Scope"
+  },
+  {
+   "t": "h5",
+   "text": "9a Module"
+  },
+  {
+   "t": "p",
+   "text": "Platform security controls; no FRD module."
+  },
+  {
+   "t": "h5",
+   "text": "9b Features"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Group",
+    "Controls (baseline IDs)"
+   ],
+   "rows": [
+    [
+     "Access control",
+     "SC-A01-01, SC-A01-02, SC-A01-03, SC-A01-04, SC-A01-05, SC-A01-P01"
+    ],
+    [
+     "Input handling",
+     "SC-A03-01, SC-A03-02, SC-A03-03, SC-A03-04, SC-A03-05, SC-A03-06, SC-A03-07, SC-A03-P01"
+    ],
+    [
+     "Session, credentials and secrets",
+     "SC-A02-01, SC-A02-02, SC-A02-03, SC-A02-04, SC-A02-05, SC-A02-06, SC-A02-07, SC-A07-01, SC-A07-03, SC-A07-04, SC-A07-05, SC-A07-06, SC-A07-08, SC-A02-P01"
+    ],
+    [
+     "Audit and logging",
+     "SC-A09-01, SC-A09-02, SC-A09-03, SC-A09-04, SC-A09-05"
+    ],
+    [
+     "Configuration, delivery and outside calls",
+     "SC-A05-01, SC-A05-02, SC-A05-03, SC-A05-04, SC-A05-05, SC-A05-06, SC-A06-01, SC-A06-02, SC-A06-03, SC-A06-04, SC-A06-05, SC-A08-01, SC-A08-02, SC-A08-03, SC-A08-06, SC-A08-07, SC-A10-01, SC-A10-02, SC-A10-03"
+    ],
+    [
+     "Safe design: limits, repeats and errors",
+     "SC-A04-01, SC-A04-02, SC-A04-03, SC-A04-04, SC-A04-05, SC-A04-06"
+    ]
+   ],
+   "widths": [
+    28,
+    72
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "9c Class and component inventory"
+  },
+  {
+   "t": "p",
+   "text": "Components from section 6 of the baseline. Names are suggestions; the platform security LLD fixes them. All are [security]."
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Component",
+    "Where",
+    "Controls it carries"
+   ],
+   "rows": [
+    [
+     "Access guard (deny by default) and public-route list",
+     "platform-api `guard/`",
+     "SC-A01-01, -03, SC-A04-05"
+    ],
+    [
+     "Tenant-scoped base repository and record-scope filter",
+     "`backend/libs/db`",
+     "SC-A01-02, SC-A03-02, SC-A01-P01"
+    ],
+    [
+     "Rights and role service",
+     "`backend/libs/identity`",
+     "SC-A01-05, SC-A01-04"
+    ],
+    [
+     "Validation pipe and sort/filter allow-lists",
+     "`dto/` in each module and a shared validation library",
+     "SC-A03-01, -05"
+    ],
+    [
+     "Security library: hashing, token generator, masking, header encoder, per-tenant key wrapping",
+     "`backend/libs/security`",
+     "SC-A02-03, -05, -07, SC-A03-06, SC-A02-P01"
+    ],
+    [
+     "Security-headers and CORS middleware",
+     "platform-api and console web server",
+     "SC-A02-06, SC-A05-01, -02"
+    ],
+    [
+     "Auth module: sessions, refresh rotation, lock-out, identity adapter",
+     "platform-api auth module",
+     "SC-A07-01, -03, -04, -05, -06, -08"
+    ],
+    [
+     "Rate limiter and idempotency",
+     "`backend/libs/security` (idempotency and rate-limit helpers)",
+     "SC-A04-02, -03, SC-A07-04"
+    ],
+    [
+     "Audit writer (append-only, hash chain)",
+     "`backend/libs/audit-analytics`",
+     "SC-A01-05, SC-A08-03, SC-A09-01"
+    ],
+    [
+     "Global exception filter and standard error body",
+     "platform-api; ai-gateway",
+     "SC-A05-04, SC-A04-05"
+    ],
+    [
+     "Outside-call client (timeouts, back-off, breaker, address allow-list)",
+     "`backend/libs/common`, `ai/libs/common`",
+     "SC-A10-01, -02, -03"
+    ],
+    [
+     "File validation and quarantine",
+     "doc-worker validation steps",
+     "SC-A03-04, SC-A08-02"
+    ],
+    [
+     "Callback verifier and webhook signer",
+     "event-worker",
+     "SC-A08-07"
+    ],
+    [
+     "AI guard (prompt-injection filter, cross-tenant cache rule)",
+     "ai-gateway `guard/`, `cache/`",
+     "SC-A03-P01, SC-A01-P01"
+    ],
+    [
+     "Pipeline and release settings",
+     "CI/CD, charts",
+     "SC-A02-04, SC-A05-03, -05, -06, SC-A06-01 to -05, SC-A08-01, SC-A09-02 to -05"
+    ]
+   ],
+   "widths": [
+    32,
+    38,
+    30
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "9d Edge cases"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "A public route that is missing from the written public list is refused (deny by default).",
+    "A caller with a valid sign-in but no tenant is refused.",
+    "A failure inside an outside call returns the standard error, never the inner message.",
+    "A request that is repeated returns the first result, not a second effect."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 10 - Module / Package Name"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "`backend/libs/security`, `backend/libs/db`, `backend/libs/identity`, `backend/libs/audit-analytics`, `backend/libs/common`",
+    "`backend/apps/platform-api` guard, interceptors and filters",
+    "`ai/libs/common` and `ai/apps/ai_gateway` guard"
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 11 - Integration Domains"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Integration",
+    "Status",
+    "Other epic",
+    "Assumed interface",
+    "Resolution trigger"
+   ],
+   "rows": [
+    [
+     "Customer sign-in service",
+     "EXTERNAL-CONFIRMED",
+     "EPIC-IDN-01",
+     "OIDC or SAML adapter (CQ-01 open)",
+     "KCHSL names its service"
+    ],
+    [
+     "Security tooling (scanners, secret scan)",
+     "INTERNAL-TBD-Future",
+     "CI/CD step (later)",
+     "Pipeline steps (baseline section 5)",
+     "CI/CD skill run"
+    ],
+    [
+     "Penetration test",
+     "EXTERNAL-CONFIRMED",
+     "-",
+     "Arranged by Deepmindz and quoted separately (decision G-1)",
+     "Quote issued"
+    ]
+   ],
+   "widths": [
+    24,
+    18,
+    16,
+    26,
+    16
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 12 - Acceptance Criteria"
+  },
+  {
+   "t": "p",
+   "text": "This epic has no screen. Each criterion below is a control of the secure coding baseline, written as behaviour a test can check, and keeps its baseline ID. Criteria in blue are suggestions."
+  },
+  {
+   "t": "h5",
+   "text": "Access control"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Criterion (Given / When / Then)",
+    "Baseline",
+    "Tag"
+   ],
+   "rows": [
+    [
+     "AC-SEC-PLT-01",
+     "Given a caller without the permission, when they call any protected route, then the server refuses with the standard error and writes a security-log entry. No route is open unless it is on the written public list.",
+     "SC-A01-01",
+     "OWASP: A01"
+    ],
+    [
+     "AC-SEC-PLT-02",
+     "Given a signed-in user, when they change an ID in the request to another user's or another unit's record, then the record is not returned or changed.",
+     "SC-A01-02",
+     "OWASP: A01"
+    ],
+    [
+     "AC-SEC-PLT-03",
+     "Given a button hidden for a role, when the same action is called directly on the API as that role, then it is refused.",
+     "SC-A01-03",
+     "OWASP: A01"
+    ],
+    [
+     "AC-SEC-PLT-04",
+     "Given an item that waits for a named holder, when someone else tries to act on it, then it is refused and logged.",
+     "SC-A01-04",
+     "OWASP: A01"
+    ],
+    [
+     "AC-SEC-PLT-05",
+     "Given a role or permission change, when the user makes their next request, then the new rights apply, and the change is in the audit log with who, what and when.",
+     "SC-A01-05",
+     "OWASP: A01"
+    ],
+    [
+     "AC-SEC-PLT-56",
+     "Given a cache entry, a search index alias or an AI result cache key, when a caller from another tenant asks for the same content, then it is never served; every cache key and index alias carries the tenant.",
+     "SC-A01-P01",
+     "OWASP: A01"
+    ]
+   ],
+   "widths": [
+    14,
+    62,
+    12,
+    12
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Input handling"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Criterion (Given / When / Then)",
+    "Baseline",
+    "Tag"
+   ],
+   "rows": [
+    [
+     "AC-SEC-PLT-13",
+     "Given a request with a wrong type, length, format or range in any field, when it is sent, then the server refuses it with the standard error naming the field and nothing is saved.",
+     "SC-A03-01",
+     "OWASP: A03"
+    ],
+    [
+     "AC-SEC-PLT-14",
+     "Given hostile strings (quote, comment, statement separator) in any field or search, when they are sent, then they are treated as plain text and no query is altered.",
+     "SC-A03-02",
+     "OWASP: A03"
+    ],
+    [
+     "AC-SEC-PLT-15",
+     "Given text that contains markup or script, when it is shown on any screen, then it is shown as text and does not run.",
+     "SC-A03-03",
+     "OWASP: A03"
+    ],
+    [
+     "AC-SEC-PLT-16",
+     "Given a file with a wrong type (by content, not name), too large, an unsafe name or damaged, when it is uploaded, then it is refused; accepted files are stored outside the web path and served only after a permission check.",
+     "SC-A03-04",
+     "OWASP: A03"
+    ],
+    [
+     "AC-SEC-PLT-17",
+     "Given a sort or filter name that is not on the list, when it is sent, then it is refused.",
+     "SC-A03-05",
+     "OWASP: A03"
+    ],
+    [
+     "AC-SEC-PLT-18",
+     "Given a value with line-break characters in any field that is written to a response header, a log line or an e-mail header, when it is used, then the line breaks are removed or encoded and no extra header, log entry or e-mail recipient appears.",
+     "SC-A03-06",
+     "OWASP: A03"
+    ],
+    [
+     "AC-SEC-PLT-19",
+     "Given the code, when it is scanned, then no operating-system command is started from input and no shell is used; where a command is unavoidable, the arguments are fixed or whitelisted.",
+     "SC-A03-07",
+     "OWASP: A03"
+    ],
+    [
+     "AC-SEC-PLT-58",
+     "Given document text that contains instructions to the AI (for example 'ignore the rules'), when it is sent to a model, then it is passed as data only, guard rules filter input and output, and the instruction has no effect on the result.",
+     "SC-A03-P01",
+     "OWASP: A03"
+    ]
+   ],
+   "widths": [
+    14,
+    62,
+    12,
+    12
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Session, credentials and secrets"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Criterion (Given / When / Then)",
+    "Baseline",
+    "Tag"
+   ],
+   "rows": [
+    [
+     "AC-SEC-PLT-06",
+     "Given any request over plain HTTP, when it reaches the entry point, then it is redirected or refused; secure transport settings are on for the database, cache and outside calls.",
+     "SC-A02-01",
+     "OWASP: A02"
+    ],
+    [
+     "AC-SEC-PLT-07",
+     "Given stored business data, files and backups, when the storage settings are read, then encryption at rest is on and keys are held in a key service.",
+     "SC-A02-02",
+     "OWASP: A02"
+    ],
+    [
+     "AC-SEC-PLT-08",
+     "Given the database after a password or token is saved, when the stored value is read, then it is a salted hash, never the original.",
+     "SC-A02-03",
+     "OWASP: A02"
+    ],
+    [
+     "AC-SEC-PLT-09",
+     "Given the repository, the build images, the test fixtures and the logs, when they are scanned, then no secret, key, token or password is found.",
+     "SC-A02-04",
+     "OWASP: A02"
+    ],
+    [
+     "AC-SEC-PLT-10",
+     "Given a response or a log line that carries a sensitive field, when it is produced, then the field is masked or left out.",
+     "SC-A02-05",
+     "OWASP: A02"
+    ],
+    [
+     "AC-SEC-PLT-11",
+     "Given a response that carries sensitive data (sign-in, personal data, documents, tokens), when it is returned, then it tells browsers and proxies not to store it.",
+     "SC-A02-06",
+     "OWASP: A02"
+    ],
+    [
+     "AC-SEC-PLT-12",
+     "Given a token, session value, reset link or one-time value, when it is created, then it comes from the platform's cryptographically secure random source and is long enough to be guessed only by chance; a non-secure random call in security code is refused by the static rule.",
+     "SC-A02-07",
+     "OWASP: A02"
+    ],
+    [
+     "AC-SEC-PLT-37",
+     "Given the stated number of failed sign-ins, when another is tried, then the account is locked for the stated time and there is a way to unlock it.",
+     "SC-A07-01",
+     "OWASP: A07"
+    ],
+    [
+     "AC-SEC-PLT-38",
+     "Given an idle or old session, when a request arrives after the limit, then it is refused; sign-out ends the session on the server; refresh values are rotated.",
+     "SC-A07-03",
+     "OWASP: A07"
+    ],
+    [
+     "AC-SEC-PLT-39",
+     "Given repeated sign-in or reset requests, when the limit is passed, then they are limited; the answer does not say whether the account exists.",
+     "SC-A07-04",
+     "OWASP: A07"
+    ],
+    [
+     "AC-SEC-PLT-40",
+     "Given a valid single sign-on identity with no application account (or the identity service down), when sign-in is tried, then the refusal or the fallback is as the design says.",
+     "SC-A07-05",
+     "OWASP: A07"
+    ],
+    [
+     "AC-SEC-PLT-41",
+     "Given a cookie that holds a session value, when it is set, then it is not readable by page scripts, is sent only over secure transport and is not sent on cross-site requests; and given a sign-in, when it succeeds, then a new session value is issued and the old one is no longer valid.",
+     "SC-A07-06",
+     "OWASP: A07"
+    ],
+    [
+     "AC-SEC-PLT-42",
+     "Given a role the project names as most privileged, when a person with that role signs in, then a second proof is required (or the project records why not).",
+     "SC-A07-08",
+     "OWASP: A07"
+    ],
+    [
+     "AC-SEC-PLT-57",
+     "Given a stored file, output or record of a tenant, when the storage is read directly, then it is encrypted with that tenant's own data key, wrapped by the key service; one tenant's key does not open another's data.",
+     "SC-A02-P01",
+     "OWASP: A02"
+    ]
+   ],
+   "widths": [
+    14,
+    62,
+    12,
+    12
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Audit and logging"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Criterion (Given / When / Then)",
+    "Baseline",
+    "Tag"
+   ],
+   "rows": [
+    [
+     "AC-SEC-PLT-48",
+     "Given a sign-in (success or failure), a refusal, an administrator action or a privilege change, when it happens, then an entry with who, what, when and result is written.",
+     "SC-A09-01",
+     "OWASP: A09"
+    ],
+    [
+     "AC-SEC-PLT-49",
+     "Given the logs of a test run, when they are scanned, then no secret or unmasked sensitive value is present.",
+     "SC-A09-02",
+     "OWASP: A09"
+    ],
+    [
+     "AC-SEC-PLT-50",
+     "Given repeated failures, when the stated threshold is passed, then an alert is raised to the named owner.",
+     "SC-A09-03",
+     "OWASP: A09"
+    ],
+    [
+     "AC-SEC-PLT-51",
+     "Given the logs of every service, when the settings are read, then they go to one store, cannot be changed by the services that write them, and are kept for the stated number of days.",
+     "SC-A09-04",
+     "OWASP: A09"
+    ],
+    [
+     "AC-SEC-PLT-52",
+     "Given a suspected security event, when the team needs to act, then a short written plan names the owner, the steps, the contacts and the evidence to keep; it was walked through at least once.",
+     "SC-A09-05",
+     "OWASP: A09"
+    ]
+   ],
+   "widths": [
+    14,
+    62,
+    12,
+    12
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Configuration, delivery and outside calls"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Criterion (Given / When / Then)",
+    "Baseline",
+    "Tag"
+   ],
+   "rows": [
+    [
+     "AC-SEC-PLT-26",
+     "Given any response, when its headers are read, then the project's header set is present (content policy, no content-type guessing, frame protection, referrer policy, transport policy).",
+     "SC-A05-01",
+     "OWASP: A05"
+    ],
+    [
+     "AC-SEC-PLT-27",
+     "Given a request from an origin that is not on the allow-list, when it is made, then it is refused.",
+     "SC-A05-02",
+     "OWASP: A05"
+    ],
+    [
+     "AC-SEC-PLT-28",
+     "Given the production configuration, when it is inspected, then there are no default credentials and no debug or documentation endpoints.",
+     "SC-A05-03",
+     "OWASP: A05"
+    ],
+    [
+     "AC-SEC-PLT-29",
+     "Given any failure, when the server answers, then the body is the standard failure body without stack, query, path or library names.",
+     "SC-A05-04",
+     "OWASP: A05"
+    ],
+    [
+     "AC-SEC-PLT-30",
+     "Given the repository, when it is searched, then no production value is stored; each environment reads its own settings.",
+     "SC-A05-05",
+     "OWASP: A05"
+    ],
+    [
+     "AC-SEC-PLT-31",
+     "Given a running service or container, when its settings are read, then it does not run as the administrator user and holds only the cloud permissions it needs (no wildcard permissions).",
+     "SC-A05-06",
+     "OWASP: A05"
+    ],
+    [
+     "AC-SEC-PLT-32",
+     "Given a build, when the dependency audit runs, then known critical and high findings that have a fix stop the build; findings without a fix are logged with a reason.",
+     "SC-A06-01",
+     "OWASP: A06"
+    ],
+    [
+     "AC-SEC-PLT-33",
+     "Given the dependency files, when they are read, then versions are locked and updates are done on a schedule.",
+     "SC-A06-02",
+     "OWASP: A06"
+    ],
+    [
+     "AC-SEC-PLT-34",
+     "Given a release, when asked, then the list of all components, direct and indirect, with versions is available for that exact release.",
+     "SC-A06-03",
+     "OWASP: A06"
+    ],
+    [
+     "AC-SEC-PLT-35",
+     "Given a build, when dependencies are installed, then they come only from the approved registry, are installed from the lock file, and a package whose hash or signature does not match stops the build.",
+     "SC-A06-04",
+     "OWASP: A06"
+    ],
+    [
+     "AC-SEC-PLT-36",
+     "Given the pipeline, when its settings are read, then the main line is protected, the person who writes a change is not the only one who can release it, build runners are isolated, and pipeline secrets are held in the secret service.",
+     "SC-A06-05",
+     "OWASP: A06"
+    ],
+    [
+     "AC-SEC-PLT-43",
+     "Given a change to the main line, when it is merged, then it was reviewed and the release image was built by the pipeline.",
+     "SC-A08-01",
+     "OWASP: A08"
+    ],
+    [
+     "AC-SEC-PLT-44",
+     "Given a stored file, when it is read, then its checksum is checked and a changed file is refused.",
+     "SC-A08-02",
+     "OWASP: A08"
+    ],
+    [
+     "AC-SEC-PLT-45",
+     "Given the audit log, when a past entry is changed or removed, then the change is detected.",
+     "SC-A08-03",
+     "OWASP: A08"
+    ],
+    [
+     "AC-SEC-PLT-46",
+     "Given input that is turned back into objects (files, messages, queue jobs), when it is read, then only plain data formats are accepted, with a schema, and no code or object type comes from the input.",
+     "SC-A08-06",
+     "OWASP: A08"
+    ],
+    [
+     "AC-SEC-PLT-47",
+     "Given a call that an outside system makes to the server (callback, webhook), when it arrives, then its signature is checked and an old or repeated call is refused.",
+     "SC-A08-07",
+     "OWASP: A08"
+    ],
+    [
+     "AC-SEC-PLT-53",
+     "Given a user-supplied address in any field, when the server would fetch it, then it is refused; the server calls only addresses in its configuration.",
+     "SC-A10-01",
+     "OWASP: A10"
+    ],
+    [
+     "AC-SEC-PLT-54",
+     "Given a slow or failing outside system, when the server calls it, then the call times out, the failure is handled and no internal detail is returned.",
+     "SC-A10-02",
+     "OWASP: A10"
+    ],
+    [
+     "AC-SEC-PLT-55",
+     "Given an outside system that fails or is slow, when the server calls it repeatedly, then retries wait longer each time and stop after a stated number, a breaker stops further calls for a stated time, and the number of calls at once is capped.",
+     "SC-A10-03",
+     "OWASP: A10"
+    ]
+   ],
+   "widths": [
+    14,
+    62,
+    12,
+    12
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Safe design: limits, repeats and errors"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Criterion (Given / When / Then)",
+    "Baseline",
+    "Tag"
+   ],
+   "rows": [
+    [
+     "AC-SEC-PLT-20",
+     "Given an item in any status, when a change that is not an allowed transition is requested, then it is refused and the status is unchanged.",
+     "SC-A04-01",
+     "OWASP: A04"
+    ],
+    [
+     "AC-SEC-PLT-21",
+     "Given an action sent twice (double click, retry, replay), when the second arrives, then it has no second effect.",
+     "SC-A04-02",
+     "OWASP: A04"
+    ],
+    [
+     "AC-SEC-PLT-22",
+     "Given a request beyond the stated size, page size or rate, when it is sent, then it is refused or limited with the standard error.",
+     "SC-A04-03",
+     "OWASP: A04"
+    ],
+    [
+     "AC-SEC-PLT-23",
+     "Given sign-in, signing, money, reassignment and similar flows, when the design is reviewed, then a short threat note exists with the abuse cases and the controls that answer them.",
+     "SC-A04-04",
+     "OWASP: A04"
+    ],
+    [
+     "AC-SEC-PLT-24",
+     "Given an error inside a security check (permission lookup, token check, outside identity service), when the request is handled, then it is refused with the standard error, never allowed.",
+     "SC-A04-05",
+     "OWASP: A04"
+    ],
+    [
+     "AC-SEC-PLT-25",
+     "Given an action with several writes (import, approval, role change), when a step fails, then every earlier write of that action is undone and the caller gets the standard error.",
+     "SC-A04-06",
+     "OWASP: A04"
+    ]
+   ],
+   "widths": [
+    14,
+    62,
+    12,
+    12
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 13 - NFRs"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Requirement",
+    "Source",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Every route denies by default",
+     "Baseline SC-A01-01",
+     "Confirmed"
+    ],
+    [
+     "Tenant filter on every query",
+     "FR-155, baseline SC-A01-02",
+     "Confirmed"
+    ],
+    [
+     "No secret in a repository or image",
+     "Baseline SC-A02, G11 of the structure rules",
+     "Confirmed"
+    ],
+    [
+     "{blue}Upload limit 100 MB and 1,000 pages",
+     "{blue}Baseline gap G-2 (suggested)",
+     "Requires Customer Input"
+    ],
+    [
+     "{blue}Penetration test scope and date",
+     "{blue}Decision G-1: quoted separately",
+     "Requires Customer Input"
+    ]
+   ],
+   "widths": [
+    44,
+    38,
+    18
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 14 - Business Value"
+  },
+  {
+   "t": "p",
+   "text": "One set of controls for every module, proved by one set of tests; no module can leave a door open that another module closed."
+  },
+  {
+   "t": "h4",
+   "text": "Section 15 - Integration with Other EPICs"
+  },
+  {
+   "t": "p",
+   "text": "Every other epic lists this epic as INTERNAL-CONFIRMED once its interfaces exist, or INTERNAL-TBD-Future before. It never blocks an epic."
+  },
+  {
+   "t": "h4",
+   "text": "Section 16 - Out of Scope"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The penetration test itself (arranged and quoted separately).",
+    "Certification or compliance statements.",
+    "Module-specific rules (they are in the module epics, as security criteria per screen)."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 17 - Risks"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Risk",
+    "Level",
+    "Mitigation"
+   ],
+   "rows": [
+    [
+     "A module builds its own check and skips the shared one",
+     "High",
+     "Structure checker and code review; one door per library"
+    ],
+    [
+     "Baseline gaps G-2 to G-9 stay open",
+     "Medium",
+     "Decide before the build sprint that needs each one"
+    ]
+   ],
+   "widths": [
+    60,
+    12,
+    28
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Appendix A - Traceability (RTM rows)"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Baseline control",
+    "Source",
+    "EPIC",
+    "Acceptance criterion",
+    "OWASP",
+    "Component",
+    "User story",
+    "LLD file",
+    "Sub-task",
+    "Test case",
+    "Sprint"
+   ],
+   "rows": [
+    [
+     "SC-A01-01",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-01",
+     "A01",
+     "backend/apps/platform-api guard/ (deny-by-default route guard); public-route list in config",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A01-02",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-02",
+     "A01",
+     "backend/libs/db base repository (tenant filter on every query); record-scope check in each module's policy/",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A01-03",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-03",
+     "A01",
+     "Same guard on the API as on the console; the console only hides, the API decides",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A01-04",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-04",
+     "A01",
+     "Workflow engine in each module's workflow/ (actor and status check before any transition)",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A01-05",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-05",
+     "A01",
+     "backend/libs/identity (rights read on every request, no long-lived cache) and audit writer",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A02-01",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-06",
+     "A02",
+     "Ingress and load balancer settings; Helm values; TLS to database, cache and outside calls",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A02-02",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-07",
+     "A02",
+     "Storage and database encryption settings; key service with per-tenant data keys (backend/libs/security)",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A02-03",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-08",
+     "A02",
+     "backend/libs/security: argon2 hash for application keys; refresh token stored hashed",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A02-04",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-09",
+     "A02",
+     "Secrets scan in the pipeline and the /dev gate",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A02-05",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-10",
+     "A02",
+     "backend/libs/security mask helper and log serialiser (allow-list of loggable fields)",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A02-06",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-11",
+     "A02",
+     "Security-headers middleware: Cache-Control no-store on sensitive routes",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A02-07",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-12",
+     "A02",
+     "backend/libs/security token generator (crypto random); static rule bans non-secure random calls",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A03-01",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-13",
+     "A03",
+     "dto/ schema validation on every route (shared validation pipe)",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A03-02",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-14",
+     "A03",
+     "Parameterised repository layer; Prisma parameterised queries; no string-built SQL",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A03-03",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-15",
+     "A03",
+     "Console output encoding (framework escaping; no raw HTML sinks); sanitiser for rendered document text",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A03-04",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-16",
+     "A03",
+     "doc-worker validation steps: content-type check, size and page limits, malware scan, quarantine; object storage outside the web path; signed links",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A03-05",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-17",
+     "A03",
+     "Sort and filter allow-list per list contract in dto/",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A03-06",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-18",
+     "A03",
+     "backend/libs/security header and log encoder; mail header builder strips line breaks",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A03-07",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-19",
+     "A03",
+     "Static rule banning shell and child-process calls from input; subprocess calls in Python workers use fixed argument lists",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A04-01",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-20",
+     "A04",
+     "Status transition tables per entity in workflow/ (documents, jobs, tenants, publish)",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A04-02",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-21",
+     "A04",
+     "Idempotency key on create, publish, approve and job-submit routes (backend/libs/security)",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A04-03",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-22",
+     "A04",
+     "Rate limiter and size limits (backend/libs/security rate-limit; per-tenant quotas from usage metering)",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A04-04",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-23",
+     "A04",
+     "Threat note per sensitive flow kept with the epic LLD (sign-in, key issue, upload, AI call, tenant deletion)",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A04-05",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-24",
+     "A04",
+     "Guard and token check fail closed; identity-service errors give a refusal",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A04-06",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-25",
+     "A04",
+     "Transactions or compensating steps in service/ for multi-write actions (tenant create, import, role change)",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A05-01",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-26",
+     "A05",
+     "Security-headers middleware in platform-api and the console web server",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A05-02",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-27",
+     "A05",
+     "CORS allow-list from config, per environment",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A05-03",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-28",
+     "A05",
+     "Typed config check at start; no default credentials; documentation endpoints off in production",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A05-04",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-29",
+     "A05",
+     "Global exception filter returning the standard error body (backend and ai-gateway)",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A05-05",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-30",
+     "A05",
+     "Config per environment from the secret service; no production value in the repository",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A05-06",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-31",
+     "A05",
+     "Container images run as a non-root user; least-privilege cloud roles per service in the charts",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A06-01",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-32",
+     "A06",
+     "Dependency audit step in CI (npm and pip) that fails on critical and high with a fix",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A06-02",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-33",
+     "A06",
+     "Lock files (package-lock and pinned requirements); scheduled update job",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A06-03",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-34",
+     "A06",
+     "Software bill of materials generated per release by the pipeline",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A06-04",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-35",
+     "A06",
+     "Install from lock file with integrity hashes, from the approved registry only",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A06-05",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-36",
+     "A06",
+     "Protected main branch, two-person release rule, isolated runners, pipeline secrets in the secret service",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A07-01",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-37",
+     "A07",
+     "platform-api auth module: lock-out of service-held sessions and key attempts (suggested numbers in section 7)",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A07-03",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-38",
+     "A07",
+     "platform-api auth module: access token, rotating refresh token with reuse detection, server-side sign-out",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A07-04",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-39",
+     "A07",
+     "Rate limiter on sign-in callback, token refresh and key exchange; neutral failure message",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A07-05",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-40",
+     "A07",
+     "Identity adapter (OIDC and SAML) with the defined refusal for an unmapped identity and for an unreachable service",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A07-06",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-41",
+     "A07",
+     "Auth module: refresh token in a Secure, HttpOnly, SameSite cookie; new session at each sign-in",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A07-08",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-42",
+     "A07",
+     "Console sign-in accepts a platform administrator only when the identity token states a strong method",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A08-01",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-43",
+     "A08",
+     "Branch rules and pipeline-built release images",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A08-02",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-44",
+     "A08",
+     "Checksum stored at upload and checked at read in the document service",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A08-03",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-45",
+     "A08",
+     "Audit module: append-only store with a hash chain",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A08-06",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-46",
+     "A08",
+     "Schema-checked JSON only for queue and event messages; no object deserialisation; Python workers use safe loaders",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A08-07",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-47",
+     "A08",
+     "Inbound callback verifier (signature and timestamp, replay cache) in event-worker; outbound webhooks signed",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A09-01",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-48",
+     "A09",
+     "Audit module: sign-in, refusal, admin and role events with actor, action, tenant, time and result",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A09-02",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-49",
+     "A09",
+     "Log scan in /run-tests",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A09-03",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-50",
+     "A09",
+     "Alert rules in monitoring (failed sign-ins, refused cross-tenant attempts), owner named per environment",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A09-04",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-51",
+     "A09",
+     "Central log store (OpenTelemetry collector) with write-only service accounts and a retention setting",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A09-05",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-52",
+     "A09",
+     "Security incident plan kept in docs/runbook with a walk-through record",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A10-01",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-53",
+     "A10",
+     "Ingest-by-reference and webhook-target allow-list; private ranges refused (ingestion module, event-worker)",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A10-02",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-54",
+     "A10",
+     "Outside-call client with timeouts and a standard failure result (backend/libs/common, ai/libs/common)",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A10-03",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-55",
+     "A10",
+     "Same client: back-off with limit, circuit breaker, concurrency cap; AI provider adapters use it",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A01-P01",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-56",
+     "A01",
+     "ai-gateway `cache/`, search-service index aliases, platform Redis key builder",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A02-P01",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-57",
+     "A02",
+     "`backend/libs/security` key wrapping; key service setting",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SC-A03-P01",
+     "Baseline v0.2",
+     "EPIC-PLT-00",
+     "AC-SEC-PLT-58",
+     "A03",
+     "ai-gateway `guard/`",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "widths": [
+    9,
+    8,
+    9,
+    10,
+    6,
+    28,
+    7,
+    7,
+    7,
+    8,
+    7
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Appendix B - Open Points"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Gap",
+    "Point",
+    "Owner (suggested)"
+   ],
+   "rows": [
+    [
+     "G-1",
+     "Who arranges and pays for the penetration test before go-live: HLD section 11 says client query (Q-SEC-01), HLD C-10 says Deepmindz arranges it, the estimate A14 says fee arranged separately Deepmindz arranges it; it is quoted separately and not in the build price. Then align HLD section 11 and the questions list to say so.",
+     "Product owner"
+    ],
+    [
+     "G-2",
+     "The tools of section 5 are not chosen Accept the suggested set; confirm when the pipeline is wired (S42)",
+     "Product owner"
+    ],
+    [
+     "G-3",
+     "HLD section 11 has no row for several catalogue controls, such as cache headers, secure random source, header injection, fail-closed checks, rollback of multi-step actions, CORS, least-privilege services, bill of materials, install hashes, pipeline protection, cookie attributes, inbound callbacks, central log store, incident plan and outside-call back-off Keep the HLD as it is; add these in a new HLD version when the Security Baseline epic is written",
+     "Product owner"
+    ],
+    [
+     "G-4",
+     "The refresh token is \"8 hours of inactivity\" in the token spec and the session is \"8 hours absolute\" in the session policy Keep both: refresh lasts up to 8 hours idle, and the session ends 8 hours after sign-in",
+     "Product owner"
+    ],
+    [
+     "G-5",
+     "Upload size and page limits are not stated Suggest 100 MB and 1,000 pages per document; confirm with the Option A sizing",
+     "Product owner"
+    ],
+    [
+     "G-6",
+     "The customer's sign-in service is not known (CQ-01), so the tests of SC-A07-05 and SC-A07-08 use a stubbed identity service Use the stub now; re-run against the real service at integration",
+     "Product owner"
+    ],
+    [
+     "G-7",
+     "The catalogue has no control for AI-specific risks, per-tenant keys and cross-tenant cache or index leaks Added as project controls SC-A01-P01, SC-A02-P01 and SC-A03-P01 (section 4). Tell the catalogue owner.",
+     "Product owner"
+    ],
+    [
+     "G-8",
+     "SC-A08-04 (document signing) and SC-A08-05 (third-party script hashes) are N/A today Revisit when the Signing module starts (R3) or if a CDN is used",
+     "Product owner"
+    ],
+    [
+     "G-9",
+     "There is no signed contract with KCHSL (baseline sign-off S08 is recorded without a signature) The scope position comes from the HLD and the estimate. Re-read the contract when one exists.",
+     "Product owner"
+    ]
+   ],
+   "widths": [
+    10,
+    70,
+    20
+   ]
+  }
+ ]
+}

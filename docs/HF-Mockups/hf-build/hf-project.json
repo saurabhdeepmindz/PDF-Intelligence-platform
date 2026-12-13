@@ -1,0 +1,41 @@
+{
+ "hf_root": "../HighFidelity",
+ "date": "10-Dec-2026",
+ "today": "2026-12-10",
+ "lang": "en",
+ "fonts_css": "assets/hf-fonts.css",
+ "product": {
+  "name": "PDF Intelligence",
+  "sub": "Administration console",
+  "footer": "Illustrative data, no backend. Prepared by Deepmindz presales (solution provider)."
+ },
+ "context": {
+  "company": [],
+  "year": []
+ },
+ "links": {
+  "signOut": "../01-Login/HF-LGN-01-login.html#signin"
+ },
+ "shell": {
+  "users": {
+   "pa": {
+    "n": "Anil Kapoor",
+    "d": "Platform administrator",
+    "roles": [
+     "Platform administrator"
+    ],
+    "email": "anil.kapoor@deepmindz.example"
+   },
+   "ta": {
+    "n": "Meera Shah",
+    "d": "Tenant administrator \u00b7 KCHSL",
+    "roles": [
+     "Tenant administrator"
+    ],
+    "email": "meera.shah@society.example"
+   }
+  },
+  "defaultUser": "pa",
+  "workspaces": {}
+ }
+}

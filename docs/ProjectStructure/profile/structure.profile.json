@@ -1,0 +1,12 @@
+{
+  "profile": "nextjs-nestjs",
+  "frontend": "frontend",
+  "backend": "backend",
+  "author": "Deepmindz presales",
+  "layerNames": [
+    "base",
+    "technical",
+    "domain",
+    "application core"
+  ]
+}

@@ -1,0 +1,63 @@
+# Pseudo-code of EPIC-DOC-01
+
+Status pseudo. Written 11 Dec 2026 from `LLD-EPIC-DOC-01-documents-versions-and-retention-v0.1.md` (v0.1). One file per class of the LLD file tables; bodies are `TODO` steps; `/prd` copies the files of the stories in a sprint into the source tree.
+
+| File | Class | Stories | Sub-tasks |
+|---|---|---|---|
+| frontend/src/features/documents/components/DocumentsPage/DocumentsPage.tsx | DocumentsPage | US-DOC01-001 | ST-DOC01-001-FE-01 |
+| frontend/src/features/documents/hooks/useDocuments.ts | useDocuments | US-DOC01-001 | ST-DOC01-001-FE-02 |
+| frontend/src/features/documents/services/documents.service.ts | DocumentsService | US-DOC01-001 | ST-DOC01-001-FE-03 |
+| frontend/src/features/documents/schemas/documents.schema.ts | DocumentsSchema | US-DOC01-001 | ST-DOC01-001-FE-04 |
+| frontend/src/features/documents/components/RetentionAndRecycleBinPage/RetentionAndRecycleBinPage.tsx | RetentionAndRecycleBinPage | US-DOC01-002 | ST-DOC01-002-FE-01 |
+| frontend/src/features/documents/hooks/useRetentionAndRecycleBin.ts | useRetentionAndRecycleBin | US-DOC01-002 | ST-DOC01-002-FE-02 |
+| frontend/src/features/documents/services/retentionandrecyclebin.service.ts | RetentionAndRecycleBinService | US-DOC01-002 | ST-DOC01-002-FE-03 |
+| frontend/src/features/documents/schemas/retentionandrecyclebin.schema.ts | RetentionAndRecycleBinSchema | US-DOC01-002 | ST-DOC01-002-FE-04 |
+| backend/libs/documents/src/services/secure-document-storage.rules.ts | SecureDocumentStorageRules | US-DOC01-003 | ST-DOC01-003-BE-01 |
+| backend/libs/documents/src/policies/secure-document-storage.policy.ts | SecureDocumentStoragePolicy | US-DOC01-003 | ST-DOC01-003-BE-02 |
+| ai/libs/storage/secure_document_storage_step.py | SecureDocumentStorageStep | US-DOC01-003 | ST-DOC01-003-BE-03 |
+| backend/apps/platform-api/src/controllers/documents/document-metadata-catalogue.controller.ts | DocumentMetadataCatalogueController | US-DOC01-004 | ST-DOC01-004-BE-01 |
+| backend/libs/documents/src/services/document-metadata-catalogue.service.ts | DocumentMetadataCatalogueService | US-DOC01-004 | ST-DOC01-004-BE-02 |
+| backend/libs/documents/src/repositories/document-metadata-catalogue/contract.ts | DocumentMetadataCatalogueRepository | US-DOC01-004 | ST-DOC01-004-BE-03 |
+| backend/libs/documents/src/repositories/document-metadata-catalogue/database.ts | DocumentMetadataCatalogueRepository | US-DOC01-004 | ST-DOC01-004-BE-03 |
+| backend/libs/documents/src/repositories/document-metadata-catalogue/index.ts | barrel | US-DOC01-004 | ST-DOC01-004-BE-03 |
+| backend/apps/platform-api/src/dtos/documents/document-metadata-catalogue.dto.ts | DocumentMetadataCatalogueDto | US-DOC01-004 | ST-DOC01-004-BE-04 |
+| ai/libs/storage/document_metadata_catalogue_step.py | DocumentMetadataCatalogueStep | US-DOC01-004 | ST-DOC01-004-BE-05 |
+| backend/apps/platform-api/src/controllers/documents/version-management.controller.ts | VersionManagementController | US-DOC01-005 | ST-DOC01-005-BE-01 |
+| backend/libs/documents/src/services/version-management.service.ts | VersionManagementService | US-DOC01-005 | ST-DOC01-005-BE-02 |
+| backend/libs/documents/src/repositories/version-management/contract.ts | VersionManagementRepository | US-DOC01-005 | ST-DOC01-005-BE-03 |
+| backend/libs/documents/src/repositories/version-management/database.ts | VersionManagementRepository | US-DOC01-005 | ST-DOC01-005-BE-03 |
+| backend/libs/documents/src/repositories/version-management/index.ts | barrel | US-DOC01-005 | ST-DOC01-005-BE-03 |
+| backend/apps/platform-api/src/dtos/documents/version-management.dto.ts | VersionManagementDto | US-DOC01-005 | ST-DOC01-005-BE-04 |
+| ai/libs/storage/version_management_step.py | VersionManagementStep | US-DOC01-005 | ST-DOC01-005-BE-05 |
+| backend/libs/documents/src/services/version-linkage-for-dependent-data.rules.ts | VersionLinkageForDependentDataRules | US-DOC01-006 | ST-DOC01-006-BE-01 |
+| backend/libs/documents/src/policies/version-linkage-for-dependent-data.policy.ts | VersionLinkageForDependentDataPolicy | US-DOC01-006 | ST-DOC01-006-BE-02 |
+| ai/libs/storage/version_linkage_for_dependent_data_step.py | VersionLinkageForDependentDataStep | US-DOC01-006 | ST-DOC01-006-BE-03 |
+| backend/apps/platform-api/src/controllers/documents/document-lifecycle-states.controller.ts | DocumentLifecycleStatesController | US-DOC01-007 | ST-DOC01-007-BE-01 |
+| backend/libs/documents/src/services/document-lifecycle-states.service.ts | DocumentLifecycleStatesService | US-DOC01-007 | ST-DOC01-007-BE-02 |
+| backend/libs/documents/src/repositories/document-lifecycle-states/contract.ts | DocumentLifecycleStatesRepository | US-DOC01-007 | ST-DOC01-007-BE-03 |
+| backend/libs/documents/src/repositories/document-lifecycle-states/database.ts | DocumentLifecycleStatesRepository | US-DOC01-007 | ST-DOC01-007-BE-03 |
+| backend/libs/documents/src/repositories/document-lifecycle-states/index.ts | barrel | US-DOC01-007 | ST-DOC01-007-BE-03 |
+| backend/apps/platform-api/src/dtos/documents/document-lifecycle-states.dto.ts | DocumentLifecycleStatesDto | US-DOC01-007 | ST-DOC01-007-BE-04 |
+| ai/libs/storage/document_lifecycle_states_step.py | DocumentLifecycleStatesStep | US-DOC01-007 | ST-DOC01-007-BE-05 |
+| backend/apps/platform-api/src/controllers/documents/retention-legal-hold.controller.ts | RetentionLegalHoldController | US-DOC01-008 | ST-DOC01-008-BE-01 |
+| backend/libs/documents/src/services/retention-legal-hold.service.ts | RetentionLegalHoldService | US-DOC01-008 | ST-DOC01-008-BE-02 |
+| backend/libs/documents/src/repositories/retention-legal-hold/contract.ts | RetentionLegalHoldRepository | US-DOC01-008 | ST-DOC01-008-BE-03 |
+| backend/libs/documents/src/repositories/retention-legal-hold/database.ts | RetentionLegalHoldRepository | US-DOC01-008 | ST-DOC01-008-BE-03 |
+| backend/libs/documents/src/repositories/retention-legal-hold/index.ts | barrel | US-DOC01-008 | ST-DOC01-008-BE-03 |
+| backend/apps/platform-api/src/dtos/documents/retention-legal-hold.dto.ts | RetentionLegalHoldDto | US-DOC01-008 | ST-DOC01-008-BE-04 |
+| ai/libs/storage/retention_legal_hold_step.py | RetentionLegalHoldStep | US-DOC01-008 | ST-DOC01-008-BE-05 |
+| backend/apps/platform-api/src/controllers/documents/soft-delete-restore.controller.ts | SoftDeleteRestoreController | US-DOC01-009 | ST-DOC01-009-BE-01 |
+| backend/libs/documents/src/services/soft-delete-restore.service.ts | SoftDeleteRestoreService | US-DOC01-009 | ST-DOC01-009-BE-02 |
+| backend/libs/documents/src/repositories/soft-delete-restore/contract.ts | SoftDeleteRestoreRepository | US-DOC01-009 | ST-DOC01-009-BE-03 |
+| backend/libs/documents/src/repositories/soft-delete-restore/database.ts | SoftDeleteRestoreRepository | US-DOC01-009 | ST-DOC01-009-BE-03 |
+| backend/libs/documents/src/repositories/soft-delete-restore/index.ts | barrel | US-DOC01-009 | ST-DOC01-009-BE-03 |
+| backend/apps/platform-api/src/dtos/documents/soft-delete-restore.dto.ts | SoftDeleteRestoreDto | US-DOC01-009 | ST-DOC01-009-BE-04 |
+| ai/libs/storage/soft_delete_restore_step.py | SoftDeleteRestoreStep | US-DOC01-009 | ST-DOC01-009-BE-05 |
+| backend/apps/platform-api/src/controllers/documents/pluggable-storage-backends.controller.ts | PluggableStorageBackendsController | US-DOC01-010 | ST-DOC01-010-BE-01 |
+| backend/libs/documents/src/services/pluggable-storage-backends.service.ts | PluggableStorageBackendsService | US-DOC01-010 | ST-DOC01-010-BE-02 |
+| backend/libs/documents/src/repositories/pluggable-storage-backends/contract.ts | PluggableStorageBackendsRepository | US-DOC01-010 | ST-DOC01-010-BE-03 |
+| backend/libs/documents/src/repositories/pluggable-storage-backends/database.ts | PluggableStorageBackendsRepository | US-DOC01-010 | ST-DOC01-010-BE-03 |
+| backend/libs/documents/src/repositories/pluggable-storage-backends/index.ts | barrel | US-DOC01-010 | ST-DOC01-010-BE-03 |
+| backend/apps/platform-api/src/dtos/documents/pluggable-storage-backends.dto.ts | PluggableStorageBackendsDto | US-DOC01-010 | ST-DOC01-010-BE-04 |
+| ai/libs/storage/pluggable_storage_backends_step.py | PluggableStorageBackendsStep | US-DOC01-010 | ST-DOC01-010-BE-05 |
+| tests/security/doc/test_security.py | DocumentsSecurityPack | US-DOC01-011 | ST-DOC01-011-IN-01 |

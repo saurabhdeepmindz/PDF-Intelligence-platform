@@ -1,0 +1,256 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Workflow test cases - EPIC-OPX-01 Deployment, scalability and operations</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Workflow test cases - EPIC-OPX-01 Deployment, scalability and operations</h1><p>Workflow test cases v0.1 Draft</p><a class='btn' href='../../../testcases-index.html'>Back</a></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose'>1. Purpose</a></li><li><a href='#2-journeys'>2. Journeys</a><ul><li><a href='#tc-opx01-001-w01-w32-install-and-update-the-platform'>TC-OPX01-001-W01 - W32 Install and update the platform</a></li></ul></li><li><a href='#3-rules-applied'>3. Rules applied</a></li><li><a href='#4-open-points'>4. Open points</a></li><li><a href='#5-version-history'>5. Version history</a></li></ul></nav><div class='wrap'><h1 id="workflow-test-cases-epic-opx-01-deployment-scalability-and-operations">Workflow test cases - EPIC-OPX-01 Deployment, scalability and operations</h1>
+<p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
+<h2 id="1-purpose">1. Purpose</h2>
+<p>One journey per workflow of the information architecture. A journey is a browser test (Playwright; API calls where the step is a call) that walks the workflow from the first step to the last and checks the audit trail and the result in the other epics it depends on. Its ID is <code>TC-&lt;epic&gt;&lt;no&gt;-&lt;story&gt;-W01</code> of the story that owns the workflow step; the other stories of the workflow carry a slice of it under their own W01.</p>
+<h2 id="2-journeys">2. Journeys</h2>
+<table>
+<thead>
+<tr>
+<th>Workflow</th>
+<th>Journey ID</th>
+<th>Owner story</th>
+<th>Roles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W32</td>
+<td>TC-OPX01-001-W01</td>
+<td>US-OPX01-001</td>
+<td>A3 Platform administrator</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tc-opx01-001-w01-w32-install-and-update-the-platform">TC-OPX01-001-W01 - W32 Install and update the platform</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Journey</td>
+<td>W32 - Install and update the platform (module)</td>
+</tr>
+<tr>
+<td>Owner story</td>
+<td>US-OPX01-001</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td>A3 Platform administrator</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>A new installation is needed, or a new version of the platform is ready.</td>
+</tr>
+<tr>
+<td>Pre-conditions</td>
+<td>The installation profile is chosen and the needed machines and settings are ready. The update package is available.</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>The platform runs the new version, jobs in progress are not lost, and the operator has seen the result.</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>T1 (accounts above) + T3 (states used by the alternatives); fresh seed before the run (<code>seed_test_data.py</code>) and reset after (<code>reset_test_data.py</code>)</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Screenshot per step and a video of the run, kept with the test results</td>
+</tr>
+<tr>
+<td>Run status</td>
+<td>Named skip until the console and the API are built; owner: delivery lead</td>
+</tr>
+<tr>
+<td>Story slices</td>
+<td>TC-OPX01-002-W01, TC-OPX01-003-W01, TC-OPX01-004-W01, TC-OPX01-005-W01, TC-OPX01-006-W01, TC-OPX01-007-W01, TC-OPX01-008-W01</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Steps</strong> (screen or call matches in blue are suggestions to confirm)</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Role and demo account</th>
+<th>Screen or call</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A3 Platform administrator: platform.admin@example.test (Platform administrator)</td>
+<td><span class="blue">Coming soon: no screen or call of this epic matches; the journey checks the coming-soon page or the other epic's screen</span></td>
+<td>The operator reads the published needs for the chosen installation profile. Audit entry is written.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A3 Platform administrator: platform.admin@example.test (Platform administrator)</td>
+<td><span class="blue">Coming soon: no screen or call of this epic matches; the journey checks the coming-soon page or the other epic's screen</span></td>
+<td>The operator runs the scripted installation steps, or applies the supplied update package.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A3 Platform administrator: platform.admin@example.test (Platform administrator)</td>
+<td><span class="blue">Coming soon: no screen or call of this epic matches; the journey checks the coming-soon page or the other epic's screen</span></td>
+<td>For an air-gapped site the platform first checks the signed package on arrival.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A3 Platform administrator: platform.admin@example.test (Platform administrator)</td>
+<td><span class="blue">Coming soon: no screen or call of this epic matches; the journey checks the coming-soon page or the other epic's screen</span></td>
+<td>The platform runs its own checks on the new version.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A3 Platform administrator: platform.admin@example.test (Platform administrator)</td>
+<td><span class="blue">Coming soon: no screen or call of this epic matches; the journey checks the coming-soon page or the other epic's screen</span></td>
+<td>Running jobs are completed or safely resumed.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A3 Platform administrator: platform.admin@example.test (Platform administrator)</td>
+<td><span class="blue">Coming soon: no screen or call of this epic matches; the journey checks the coming-soon page or the other epic's screen</span></td>
+<td>If the checks pass, the new version takes over for all tenants.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>A3 Platform administrator: platform.admin@example.test (Platform administrator)</td>
+<td><span class="blue">Coming soon: no screen or call of this epic matches; the journey checks the coming-soon page or the other epic's screen</span></td>
+<td>The operator confirms the result on Health and Status.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Negative steps</strong></p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Role</th>
+<th>Where</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RBAC-A6</td>
+<td>A6 End user / member: alpha.member@example.test (End user, tenant-alpha)</td>
+<td>Step 1 (screen or call)</td>
+<td>Refused: 403 or no entry on the screen; security-log entry written; nothing changes.</td>
+</tr>
+<tr>
+<td>RBAC-A5</td>
+<td>A5 Content reviewer / publisher: alpha.reviewer@example.test (Reviewer, tenant-alpha)</td>
+<td>Step 1 (screen or call)</td>
+<td>Refused: 403 or no entry on the screen; security-log entry written; nothing changes.</td>
+</tr>
+<tr>
+<td>ALT-1</td>
+<td>A3 Platform administrator</td>
+<td>The step the alternative names</td>
+<td>The checks fail: the platform returns to the earlier version without loss of data and tells the operator.</td>
+</tr>
+<tr>
+<td>ALT-2</td>
+<td>A3 Platform administrator</td>
+<td>The step the alternative names</td>
+<td>The signed package fails its check on arrival: the platform refuses it and the operator asks for a new package.</td>
+</tr>
+<tr>
+<td>ALT-3</td>
+<td>A3 Platform administrator</td>
+<td>The step the alternative names</td>
+<td>The new version is not ready for an old caller: the previous version's requests stay supported for an agreed period.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dependency checks (integration)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Epic</th>
+<th>Interface</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EPIC-ADM-01</td>
+<td>Health and status reads</td>
+<td>After the last step, check that the result is visible or usable through the interface of EPIC-ADM-01 (Platform services that are installed)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-rules-applied">3. Rules applied</h2>
+<ol>
+<li>Steps come from the workflow document; every step names a role and a screen or call. A step with no matching screen is marked Coming soon, never skipped silently.</li>
+<li>Roles are the demo accounts of test data set T1; refusal by another role is a negative step.</li>
+<li>After the last step the journey checks the result in the other epic it depends on.</li>
+<li>Each journey has its own data and cleans up or runs on a fresh seed.</li>
+<li>Screenshots and video are kept. A journey that cannot run yet is a named skip with an owner.</li>
+</ol>
+<h2 id="4-open-points">4. Open points</h2>
+<table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Suggested answer</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Screen or call for each step was matched by words, not by the IA's step table</td>
+<td><span class="blue">Confirm each match when the first journey is written</span></td>
+<td>Tester</td>
+</tr>
+<tr>
+<td>Pseudo-code and the console are not built, so no journey can run yet</td>
+<td><span class="blue">Named skip, owner delivery lead</span></td>
+<td>Delivery lead</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-version-history">5. Version history</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>11 Dec 2026</td>
+<td>First draft generated from the workflows, stories and demo accounts; for review</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

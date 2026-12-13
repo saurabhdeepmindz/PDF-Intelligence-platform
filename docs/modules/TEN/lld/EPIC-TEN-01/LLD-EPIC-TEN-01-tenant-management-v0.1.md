@@ -1,0 +1,578 @@
+# LLD - EPIC-TEN-01 Tenant management, isolation and regions
+
+**Version 0.1 · 11 Dec 2026 · Draft for review.** PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.
+
+## 1. Purpose, scope and status
+
+This design turns the user stories of **EPIC-TEN-01** into classes, methods and files, so that sub-tasks can be written without a new design discussion. It does not repeat the stories or the contracts; it names them.
+
+| Item | Value |
+|---|---|
+| Epic | EPIC-TEN-01 Tenant management, isolation and regions |
+| Module | M020 Multi-Tenancy & Tenant Management |
+| Stories | 11 (3 Frontend, 7 Backend, 1 Integration) |
+| Contracts owned | 18 |
+| Screens | PADM-04, PADM-05, PADM-06 |
+| Sources | Epic v0.1, stories v0.1, API contract draft v1.0.0-draft.1, Project Structure v1.1, Secure coding baseline v0.2, HLD v1.5, Coding standard v0.2 |
+| Pseudo-code | Written (Pass 2, 11 Dec 2026): 51 files in `pseudo-code/` (see `pseudo-code/README.md`); status pseudo; bodies are TODO steps |
+
+## 2. Approach in plain words
+
+- **Reuse first.** The shared security parts (access guard, validator, audit writer and the rest) are built once in the Security Baseline epic and only reused here.
+- **Thin controllers.** A controller has the route, the guard, the request shape and one call to a service. Rules live in services and policies; only the repository touches PostgreSQL.
+- **One owner per contract.** The Backend story that owns a contract builds it; Frontend stories use it by ID.
+- **Small classes.** A service that would pass 250 lines, or 30 lines in one method, is split here, before it is written.
+- **Assume, never block.** Work owned by another epic is reached through a named interface with a stand-in (section 8).
+- Class and file names below are suggestions; the sub-task step may rename them in agreement with this document.
+
+## 3. Reuse and change register
+
+| Item | Platform or domain | Action | Note |
+|---|---|---|---|
+| Back-end library `backend/libs/tenancy` | Domain | Exists from the structure scaffold (S14): extend | keep door and module; add services, repositories, errors |
+| Front-end feature `frontend/src/features/tenants` | Domain | Exists from the scaffold: extend | add components, hooks, services, schemas |
+| `AccessGuard` - Refuse the call unless the role holds the right; deny by default | Platform | Reuse (built in EPIC-PLT-00) | `backend/apps/platform-api/src/guards/access.guard.ts` |
+| `AuditWriter` - Write one audit entry: who, what, when, tenant, result | Platform | Reuse (built in EPIC-PLT-00) | `backend/libs/audit-analytics/src/services/audit-writer.service.ts` |
+| `FileInspector` - Check a file by content, size and type | Platform | Reuse (built in EPIC-PLT-00) | `backend/libs/security/src/file-inspector.ts` |
+| `IdempotencyInterceptor` - Return the first result for a repeated request | Platform | Reuse (built in EPIC-PLT-00) | `backend/apps/platform-api/src/interceptors/idempotency.interceptor.ts` |
+| `OutboundClient` - Call an outside address with a timeout, an allow-list and no internal detail in errors | Platform | Reuse (built in EPIC-PLT-00) | `backend/libs/security/src/outbound-client.ts` |
+| `RateLimiter` - Refuse calls over the limit with the standard headers | Platform | Reuse (built in EPIC-PLT-00) | `backend/libs/security/src/rate-limiter.ts` |
+| `RequestValidator` - Check type, length, format and range of every field | Platform | Reuse (built in EPIC-PLT-00) | `backend/libs/security/src/request-validator.ts` |
+| `TenantScopeFilter` - Add the caller's tenant to every read and write | Platform | Reuse (built in EPIC-PLT-00) | `backend/libs/security/src/tenant-scope.filter.ts` |
+| Controllers folder `backend/apps/platform-api/src/controllers/tenancy/` | Domain | Exists (empty, scaffold) | add the controllers of section 6 |
+
+## 4. Architecture
+
+Back end: a thin controller calls a service in `backend/libs/tenancy`; the service uses the repository and the shared security classes. Front end: a page uses a hook, the hook uses a service that calls the contract.
+
+```mermaid
+flowchart LR
+  FE[Front-end pages and hooks] -->|HTTPS contract| CT[Controllers]
+  CT --> SV[Services]
+  SV --> RP[Repositories]
+  RP --> DB[(PostgreSQL)]
+  CT -.-> SEC[Shared security classes]
+  SV -.-> SEC
+```
+
+Status diagram: this epic has no lifecycle of its own that needs one; statuses of documents and jobs are drawn in the epics that own them.
+
+## 5. Data
+
+The schema is in the HLD data dictionary and the foundation data model; it is not repeated here. What each story reads and writes:
+
+| Story | Reads | Writes | Note |
+|---|---|---|---|
+| US-TEN01-001 | none directly | none directly | Data comes through the contracts the screen uses |
+| US-TEN01-002 | none directly | none directly | Data comes through the contracts the screen uses |
+| US-TEN01-003 | none directly | none directly | Data comes through the contracts the screen uses |
+| US-TEN01-004 | `tenants`, `workspaces`, `tenant_settings`, `tenant_keys` | `tenants`, `workspaces`, `tenant_settings`, `tenant_keys` | Every row carries the tenant identifier; changes in one transaction |
+| US-TEN01-005 | `tenants`, `workspaces`, `tenant_settings`, `tenant_keys` | `tenants`, `workspaces`, `tenant_settings`, `tenant_keys` | Every row carries the tenant identifier; changes in one transaction |
+| US-TEN01-006 | `tenants`, `workspaces`, `tenant_settings`, `tenant_keys` | `tenants`, `workspaces`, `tenant_settings`, `tenant_keys` | Every row carries the tenant identifier; changes in one transaction |
+| US-TEN01-007 | `tenants`, `workspaces`, `tenant_settings`, `tenant_keys` | `tenants`, `workspaces`, `tenant_settings`, `tenant_keys` | Every row carries the tenant identifier; changes in one transaction |
+| US-TEN01-008 | `tenants`, `workspaces`, `tenant_settings`, `tenant_keys` | `tenants`, `workspaces`, `tenant_settings`, `tenant_keys` | Every row carries the tenant identifier; changes in one transaction |
+| US-TEN01-009 | `tenants`, `workspaces`, `tenant_settings`, `tenant_keys` | `tenants`, `workspaces`, `tenant_settings`, `tenant_keys` | Every row carries the tenant identifier; changes in one transaction |
+| US-TEN01-010 | `tenants`, `workspaces`, `tenant_settings`, `tenant_keys` | `tenants`, `workspaces`, `tenant_settings`, `tenant_keys` | Every row carries the tenant identifier; changes in one transaction |
+| US-TEN01-011 | test data only | test data only | Seed and reset scripts of the project |
+
+## 6. Slices
+
+One slice per story. Sub-task IDs are reserved here; the sub-task step adds detail and never changes an ID.
+
+### 6.1 US-TEN01-001 - Tenants screen (Frontend)
+
+Contracts: owns none; uses API-TEN-02, API-TEN-03, API-TEN-07, API-TEN-08, API-TEN-06, API-TEN-05. Screens: PADM-04.
+
+| File | Class and methods | Story | Contract | Sub-task |
+|---|---|---|---|---|
+| frontend/src/features/tenants/components/TenantsPage/TenantsPage.tsx | `TenantsPage`: render(), handleTenantList(), handleNewTenant(), handleStatus(), handleRowActions(), handleTenantName(), handlePlan(), renderRefusal(), maskSecret(), showLockedState() | US-TEN01-001 | API-TEN-02, API-TEN-03, API-TEN-07, API-TEN-08, API-TEN-06, API-TEN-05 | ST-TEN01-001-FE-01 |
+| frontend/src/features/tenants/hooks/useTenants.ts | `useTenants`: load(), submit(), reset() | US-TEN01-001 | API-TEN-02, API-TEN-03, API-TEN-07, API-TEN-08, API-TEN-06, API-TEN-05 | ST-TEN01-001-FE-02 |
+| frontend/src/features/tenants/services/tenants.service.ts | `TenantsService`: one method per contract used (listTenants, getTenant, requestTenantDeletion, cancelTenantDeletion, reactivateTenant, suspendTenant) | US-TEN01-001 | API-TEN-02, API-TEN-03, API-TEN-07, API-TEN-08, API-TEN-06, API-TEN-05 | ST-TEN01-001-FE-03 |
+| frontend/src/features/tenants/schemas/tenants.schema.ts | `TenantsSchema`: comfort checks of the fields (the server decides) | US-TEN01-001 | - | ST-TEN01-001-FE-04 |
+
+| Method | Steps (control steps named) | Depends on |
+|---|---|---|
+| TenantsPage.render | Draw the states of the HF page (HF-PADM-04-tenants.html states: Tenant list, New tenant, Suspend a tenant, Delete a tenant, Name already exists, Tier or region not available); show only what the role may see | useTenants.load |
+| TenantsPage.renderRefusal | Show the message of the contract when the server answers 401, 403 or 422; keep the user's input | none |
+| useTenants.submit | Check comfort rules, send once, disable the button until the answer, show the result | TenantsService |
+
+```mermaid
+sequenceDiagram
+  actor U as Platform administrator
+  participant P as TenantsPage
+  participant H as useTenants
+  participant A as TenantsService
+  participant API as platform-api
+  U->>P: open the screen
+  P->>H: load()
+  H->>A: call the contract
+  A->>API: HTTPS request
+  API-->>A: envelope or standard error
+  A-->>H: data or error
+  H-->>P: state to draw
+```
+
+### 6.2 US-TEN01-002 - Tenant Configuration screen (Frontend)
+
+Contracts: owns none; uses API-TEN-01. Screens: PADM-05.
+
+| File | Class and methods | Story | Contract | Sub-task |
+|---|---|---|---|---|
+| frontend/src/features/tenants/components/TenantConfigurationPage/TenantConfigurationPage.tsx | `TenantConfigurationPage`: render(), handleLimits(), handleEnabledModules(), handlePlatformDefault(), handleRetentionAndBranding(), handleChangeHistory(), handleWhoMayChangeWhat(), renderRefusal(), maskSecret(), showLockedState() | US-TEN01-002 | API-TEN-01 | ST-TEN01-002-FE-01 |
+| frontend/src/features/tenants/hooks/useTenantConfiguration.ts | `useTenantConfiguration`: load(), submit(), reset() | US-TEN01-002 | API-TEN-01 | ST-TEN01-002-FE-02 |
+| frontend/src/features/tenants/services/tenantconfiguration.service.ts | `TenantConfigurationService`: one method per contract used (createTenant) | US-TEN01-002 | API-TEN-01 | ST-TEN01-002-FE-03 |
+| frontend/src/features/tenants/schemas/tenantconfiguration.schema.ts | `TenantConfigurationSchema`: comfort checks of the fields (the server decides) | US-TEN01-002 | - | ST-TEN01-002-FE-04 |
+
+| Method | Steps (control steps named) | Depends on |
+|---|---|---|
+| TenantConfigurationPage.render | Draw the states of the HF page (HF-PADM-05-tenant-configuration.html states: Settings, Change history, Unsaved changes, Values need a correction, Tenant being deleted (read only)); show only what the role may see | useTenantConfiguration.load |
+| TenantConfigurationPage.renderRefusal | Show the message of the contract when the server answers 401, 403 or 422; keep the user's input | none |
+| useTenantConfiguration.submit | Check comfort rules, send once, disable the button until the answer, show the result | TenantConfigurationService |
+
+```mermaid
+sequenceDiagram
+  actor U as Platform administrator
+  participant P as TenantConfigurationPage
+  participant H as useTenantConfiguration
+  participant A as TenantConfigurationService
+  participant API as platform-api
+  U->>P: open the screen
+  P->>H: load()
+  H->>A: call the contract
+  A->>API: HTTPS request
+  API-->>A: envelope or standard error
+  A-->>H: data or error
+  H-->>P: state to draw
+```
+
+### 6.3 US-TEN01-003 - Isolation, Keys and Region screen (Frontend)
+
+Contracts: owns none; uses API-TEN-09, API-TEN-10, API-TEN-18, API-TEN-14, API-TEN-15, API-TEN-16, API-TEN-17, API-TEN-03, API-TEN-04, API-TEN-13, API-TEN-12, API-TEN-11. Screens: PADM-06.
+
+| File | Class and methods | Story | Contract | Sub-task |
+|---|---|---|---|---|
+| frontend/src/features/tenants/components/IsolationKeysAndRegionPage/IsolationKeysAndRegionPage.tsx | `IsolationKeysAndRegionPage`: render(), handleIsolationTier(), handleKeys(), handleTestAndWithdraw(), handleDataRegion(), handleWithdrawKeyConsequence(), renderRefusal(), maskSecret(), showLockedState() | US-TEN01-003 | API-TEN-09, API-TEN-10, API-TEN-18, API-TEN-14, API-TEN-15, API-TEN-16, API-TEN-17, API-TEN-03, API-TEN-04, API-TEN-13, API-TEN-12, API-TEN-11 | ST-TEN01-003-FE-01 |
+| frontend/src/features/tenants/hooks/useIsolationKeysAndRegion.ts | `useIsolationKeysAndRegion`: load(), submit(), reset() | US-TEN01-003 | API-TEN-09, API-TEN-10, API-TEN-18, API-TEN-14, API-TEN-15, API-TEN-16, API-TEN-17, API-TEN-03, API-TEN-04, API-TEN-13, API-TEN-12, API-TEN-11 | ST-TEN01-003-FE-02 |
+| frontend/src/features/tenants/services/isolationkeysandregion.service.ts | `IsolationKeysAndRegionService`: one method per contract used (getCurrentTenant, updateCurrentTenant, createTenantExport, listWorkspaces, createWorkspace, updateWorkspace, deleteWorkspace, getTenant, updateTenant, setTenantKeys, setIsolationTier, setTenantRegion) | US-TEN01-003 | API-TEN-09, API-TEN-10, API-TEN-18, API-TEN-14, API-TEN-15, API-TEN-16, API-TEN-17, API-TEN-03, API-TEN-04, API-TEN-13, API-TEN-12, API-TEN-11 | ST-TEN01-003-FE-03 |
+| frontend/src/features/tenants/schemas/isolationkeysandregion.schema.ts | `IsolationKeysAndRegionSchema`: comfort checks of the fields (the server decides) | US-TEN01-003 | - | ST-TEN01-003-FE-04 |
+
+| Method | Steps (control steps named) | Depends on |
+|---|---|---|
+| IsolationKeysAndRegionPage.render | Draw the states of the HF page (HF-PADM-06-isolation-keys-and-region.html states: Overview, Withdraw a key, Add a key, Key test failed, Plan a tier move, Change region); show only what the role may see | useIsolationKeysAndRegion.load |
+| IsolationKeysAndRegionPage.renderRefusal | Show the message of the contract when the server answers 401, 403 or 422; keep the user's input | none |
+| useIsolationKeysAndRegion.submit | Check comfort rules, send once, disable the button until the answer, show the result | IsolationKeysAndRegionService |
+
+```mermaid
+sequenceDiagram
+  actor U as Platform administrator
+  participant P as IsolationKeysAndRegionPage
+  participant H as useIsolationKeysAndRegion
+  participant A as IsolationKeysAndRegionService
+  participant API as platform-api
+  U->>P: open the screen
+  P->>H: load()
+  H->>A: call the contract
+  A->>API: HTTPS request
+  API-->>A: envelope or standard error
+  A-->>H: data or error
+  H-->>P: state to draw
+```
+
+### 6.4 US-TEN01-004 - Tenant onboarding: server rules (Backend)
+
+Contracts: owns API-TEN-01, API-TEN-02, API-TEN-03, API-TEN-07, API-TEN-08, API-TEN-06, API-TEN-05; uses none. Screens: none.
+
+| File | Class and methods | Story | Contract | Sub-task |
+|---|---|---|---|---|
+| backend/apps/platform-api/src/controllers/tenancy/tenant-onboarding.controller.ts | `TenantOnboardingController`: createTenant(), listTenants(), getTenant(), requestTenantDeletion(), cancelTenantDeletion(), reactivateTenant(), suspendTenant() | US-TEN01-004 | API-TEN-01, API-TEN-02, API-TEN-03, API-TEN-07, API-TEN-08, API-TEN-06, API-TEN-05 | ST-TEN01-004-BE-01 |
+| backend/libs/tenancy/src/services/tenant-onboarding.service.ts | `TenantOnboardingService`: createTenant(), listTenants(), getTenant(), requestTenantDeletion(), cancelTenantDeletion(), reactivateTenant(), suspendTenant() | US-TEN01-004 | API-TEN-01, API-TEN-02, API-TEN-03, API-TEN-07, API-TEN-08, API-TEN-06, API-TEN-05 | ST-TEN01-004-BE-02 |
+| backend/libs/tenancy/src/repositories/tenant-onboarding/contract.ts, database.ts, index.ts | `TenantOnboardingRepository`: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5) | US-TEN01-004 | - | ST-TEN01-004-BE-03 |
+| backend/apps/platform-api/src/dtos/tenancy/tenant-onboarding.dto.ts | `TenantOnboardingDto`: one request and one response shape per contract | US-TEN01-004 | API-TEN-01, API-TEN-02, API-TEN-03, API-TEN-07, API-TEN-08, API-TEN-06, API-TEN-05 | ST-TEN01-004-BE-04 |
+
+| Method | Steps (control steps named) | Depends on |
+|---|---|---|
+| TenantOnboardingService.createTenant | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, TenantOnboardingRepository.save, AuditWriter.write |
+| TenantOnboardingService.listTenants | Guard checks role and tenant; validator checks every field; apply the rules of the story; read only this tenant's rows and page the result | AccessGuard.canActivate, RequestValidator.validate, TenantOnboardingRepository.list |
+| TenantOnboardingService.getTenant | Guard checks role and tenant; validator checks every field; apply the rules of the story; read only this tenant's rows and page the result | AccessGuard.canActivate, RequestValidator.validate, TenantOnboardingRepository.list |
+| TenantOnboardingService.requestTenantDeletion | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, TenantOnboardingRepository.save, AuditWriter.write |
+| TenantOnboardingService.cancelTenantDeletion | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, TenantOnboardingRepository.save, AuditWriter.write |
+| TenantOnboardingService.reactivateTenant | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, TenantOnboardingRepository.save, AuditWriter.write |
+| TenantOnboardingService.suspendTenant | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, TenantOnboardingRepository.save, AuditWriter.write |
+
+```mermaid
+sequenceDiagram
+  participant C as Caller
+  participant K as TenantOnboardingController
+  participant G as AccessGuard
+  participant S as TenantOnboardingService
+  participant R as TenantOnboardingRepository
+  participant A as AuditWriter
+  C->>K: POST /api/v1/tenants
+  K->>G: canActivate
+  G-->>K: allowed or refused
+  K->>S: createTenant
+  S->>R: read or save
+  S->>A: write (changes only)
+  S-->>K: result
+  K-->>C: envelope or standard error
+```
+
+### 6.5 US-TEN01-005 - Data isolation: platform rules (Backend)
+
+Contracts: owns none; uses none. Screens: none.
+
+| File | Class and methods | Story | Contract | Sub-task |
+|---|---|---|---|---|
+| backend/libs/tenancy/src/services/data-isolation.rules.ts | `DataIsolationRules`: one method per requirement of the story (see the steps table) | US-TEN01-005 | - | ST-TEN01-005-BE-01 |
+| backend/libs/tenancy/src/policies/data-isolation.policy.ts | `DataIsolationPolicy`: the decision of each rule, no I/O | US-TEN01-005 | - | ST-TEN01-005-BE-02 |
+
+| Method | Steps (control steps named) | Depends on |
+|---|---|---|
+| DataIsolationRules.checkFR153_1 | Apply requirement FR-153.1 inside the operations that call it | AccessGuard.canActivate, AuditWriter.write |
+| DataIsolationRules.checkFR153_2 | Apply requirement FR-153.2 inside the operations that call it | AccessGuard.canActivate, AuditWriter.write |
+| DataIsolationRules.checkFR153_3 | Apply requirement FR-153.3 inside the operations that call it | AccessGuard.canActivate, AuditWriter.write |
+| DataIsolationRules.checkFR153_4 | Apply requirement FR-153.4 inside the operations that call it | AccessGuard.canActivate, AuditWriter.write |
+
+```mermaid
+sequenceDiagram
+  participant O as Operation of this module
+  participant R as DataIsolationRules
+  participant P as DataIsolationPolicy
+  participant A as AuditWriter
+  O->>R: check the rule
+  R->>P: decide
+  P-->>R: allowed or refused
+  R->>A: write when it changes data
+  R-->>O: result
+```
+
+### 6.6 US-TEN01-006 - Tenant-level configuration: server rules (Backend)
+
+Contracts: owns API-TEN-09, API-TEN-10, API-TEN-18, API-TEN-04; uses none. Screens: none.
+
+| File | Class and methods | Story | Contract | Sub-task |
+|---|---|---|---|---|
+| backend/apps/platform-api/src/controllers/tenancy/tenant-level-configuration.controller.ts | `TenantLevelConfigurationController`: getCurrentTenant(), updateCurrentTenant(), createTenantExport(), updateTenant() | US-TEN01-006 | API-TEN-09, API-TEN-10, API-TEN-18, API-TEN-04 | ST-TEN01-006-BE-01 |
+| backend/libs/tenancy/src/services/tenant-level-configuration.service.ts | `TenantLevelConfigurationService`: getCurrentTenant(), updateCurrentTenant(), createTenantExport(), updateTenant() | US-TEN01-006 | API-TEN-09, API-TEN-10, API-TEN-18, API-TEN-04 | ST-TEN01-006-BE-02 |
+| backend/libs/tenancy/src/repositories/tenant-level-configuration/contract.ts, database.ts, index.ts | `TenantLevelConfigurationRepository`: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5) | US-TEN01-006 | - | ST-TEN01-006-BE-03 |
+| backend/apps/platform-api/src/dtos/tenancy/tenant-level-configuration.dto.ts | `TenantLevelConfigurationDto`: one request and one response shape per contract | US-TEN01-006 | API-TEN-09, API-TEN-10, API-TEN-18, API-TEN-04 | ST-TEN01-006-BE-04 |
+
+| Method | Steps (control steps named) | Depends on |
+|---|---|---|
+| TenantLevelConfigurationService.getCurrentTenant | Guard checks role and tenant; validator checks every field; apply the rules of the story; read only this tenant's rows and page the result | AccessGuard.canActivate, RequestValidator.validate, TenantLevelConfigurationRepository.list |
+| TenantLevelConfigurationService.updateCurrentTenant | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, TenantLevelConfigurationRepository.save, AuditWriter.write |
+| TenantLevelConfigurationService.createTenantExport | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, TenantLevelConfigurationRepository.save, AuditWriter.write |
+| TenantLevelConfigurationService.updateTenant | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, TenantLevelConfigurationRepository.save, AuditWriter.write |
+
+```mermaid
+sequenceDiagram
+  participant C as Caller
+  participant K as TenantLevelConfigurationController
+  participant G as AccessGuard
+  participant S as TenantLevelConfigurationService
+  participant R as TenantLevelConfigurationRepository
+  participant A as AuditWriter
+  C->>K: GET /api/v1/tenants/current
+  K->>G: canActivate
+  G-->>K: allowed or refused
+  K->>S: getCurrentTenant
+  S->>R: read or save
+  S->>A: write (changes only)
+  S-->>K: result
+  K-->>C: envelope or standard error
+```
+
+### 6.7 US-TEN01-007 - Sub-tenants / workspaces: server rules (Backend)
+
+Contracts: owns API-TEN-14, API-TEN-15, API-TEN-16, API-TEN-17; uses none. Screens: none.
+
+| File | Class and methods | Story | Contract | Sub-task |
+|---|---|---|---|---|
+| backend/apps/platform-api/src/controllers/tenancy/sub-tenants-workspaces.controller.ts | `SubTenantsWorkspacesController`: listWorkspaces(), createWorkspace(), updateWorkspace(), deleteWorkspace() | US-TEN01-007 | API-TEN-14, API-TEN-15, API-TEN-16, API-TEN-17 | ST-TEN01-007-BE-01 |
+| backend/libs/tenancy/src/services/sub-tenants-workspaces.service.ts | `SubTenantsWorkspacesService`: listWorkspaces(), createWorkspace(), updateWorkspace(), deleteWorkspace() | US-TEN01-007 | API-TEN-14, API-TEN-15, API-TEN-16, API-TEN-17 | ST-TEN01-007-BE-02 |
+| backend/libs/tenancy/src/repositories/sub-tenants-workspaces/contract.ts, database.ts, index.ts | `SubTenantsWorkspacesRepository`: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5) | US-TEN01-007 | - | ST-TEN01-007-BE-03 |
+| backend/apps/platform-api/src/dtos/tenancy/sub-tenants-workspaces.dto.ts | `SubTenantsWorkspacesDto`: one request and one response shape per contract | US-TEN01-007 | API-TEN-14, API-TEN-15, API-TEN-16, API-TEN-17 | ST-TEN01-007-BE-04 |
+
+| Method | Steps (control steps named) | Depends on |
+|---|---|---|
+| SubTenantsWorkspacesService.listWorkspaces | Guard checks role and tenant; validator checks every field; apply the rules of the story; read only this tenant's rows and page the result | AccessGuard.canActivate, RequestValidator.validate, SubTenantsWorkspacesRepository.list |
+| SubTenantsWorkspacesService.createWorkspace | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, SubTenantsWorkspacesRepository.save, AuditWriter.write |
+| SubTenantsWorkspacesService.updateWorkspace | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, SubTenantsWorkspacesRepository.save, AuditWriter.write |
+| SubTenantsWorkspacesService.deleteWorkspace | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, SubTenantsWorkspacesRepository.save, AuditWriter.write |
+
+```mermaid
+sequenceDiagram
+  participant C as Caller
+  participant K as SubTenantsWorkspacesController
+  participant G as AccessGuard
+  participant S as SubTenantsWorkspacesService
+  participant R as SubTenantsWorkspacesRepository
+  participant A as AuditWriter
+  C->>K: GET /api/v1/tenants/current/workspaces
+  K->>G: canActivate
+  G-->>K: allowed or refused
+  K->>S: listWorkspaces
+  S->>R: read or save
+  S->>A: write (changes only)
+  S-->>K: result
+  K-->>C: envelope or standard error
+```
+
+### 6.8 US-TEN01-008 - Isolation tiers: server rules (Backend)
+
+Contracts: owns API-TEN-12; uses none. Screens: none.
+
+| File | Class and methods | Story | Contract | Sub-task |
+|---|---|---|---|---|
+| backend/apps/platform-api/src/controllers/tenancy/isolation-tiers.controller.ts | `IsolationTiersController`: setIsolationTier() | US-TEN01-008 | API-TEN-12 | ST-TEN01-008-BE-01 |
+| backend/libs/tenancy/src/services/isolation-tiers.service.ts | `IsolationTiersService`: setIsolationTier() | US-TEN01-008 | API-TEN-12 | ST-TEN01-008-BE-02 |
+| backend/libs/tenancy/src/repositories/isolation-tiers/contract.ts, database.ts, index.ts | `IsolationTiersRepository`: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5) | US-TEN01-008 | - | ST-TEN01-008-BE-03 |
+| backend/apps/platform-api/src/dtos/tenancy/isolation-tiers.dto.ts | `IsolationTiersDto`: one request and one response shape per contract | US-TEN01-008 | API-TEN-12 | ST-TEN01-008-BE-04 |
+
+| Method | Steps (control steps named) | Depends on |
+|---|---|---|
+| IsolationTiersService.setIsolationTier | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, IsolationTiersRepository.save, AuditWriter.write |
+
+```mermaid
+sequenceDiagram
+  participant C as Caller
+  participant K as IsolationTiersController
+  participant G as AccessGuard
+  participant S as IsolationTiersService
+  participant R as IsolationTiersRepository
+  participant A as AuditWriter
+  C->>K: PUT /api/v1/tenants/{tenant_id}/isolation-tier
+  K->>G: canActivate
+  G-->>K: allowed or refused
+  K->>S: setIsolationTier
+  S->>R: read or save
+  S->>A: write (changes only)
+  S-->>K: result
+  K-->>C: envelope or standard error
+```
+
+### 6.9 US-TEN01-009 - Bring-your-own keys & models: server rules (Backend)
+
+Contracts: owns API-TEN-13; uses none. Screens: none.
+
+| File | Class and methods | Story | Contract | Sub-task |
+|---|---|---|---|---|
+| backend/apps/platform-api/src/controllers/tenancy/bring-your-own-keys-models.controller.ts | `BringYourOwnKeysModelsController`: setTenantKeys() | US-TEN01-009 | API-TEN-13 | ST-TEN01-009-BE-01 |
+| backend/libs/tenancy/src/services/bring-your-own-keys-models.service.ts | `BringYourOwnKeysModelsService`: setTenantKeys() | US-TEN01-009 | API-TEN-13 | ST-TEN01-009-BE-02 |
+| backend/libs/tenancy/src/repositories/bring-your-own-keys-models/contract.ts, database.ts, index.ts | `BringYourOwnKeysModelsRepository`: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5) | US-TEN01-009 | - | ST-TEN01-009-BE-03 |
+| backend/apps/platform-api/src/dtos/tenancy/bring-your-own-keys-models.dto.ts | `BringYourOwnKeysModelsDto`: one request and one response shape per contract | US-TEN01-009 | API-TEN-13 | ST-TEN01-009-BE-04 |
+
+| Method | Steps (control steps named) | Depends on |
+|---|---|---|
+| BringYourOwnKeysModelsService.setTenantKeys | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, BringYourOwnKeysModelsRepository.save, AuditWriter.write |
+
+```mermaid
+sequenceDiagram
+  participant C as Caller
+  participant K as BringYourOwnKeysModelsController
+  participant G as AccessGuard
+  participant S as BringYourOwnKeysModelsService
+  participant R as BringYourOwnKeysModelsRepository
+  participant A as AuditWriter
+  C->>K: PUT /api/v1/tenants/{tenant_id}/encryption-keys
+  K->>G: canActivate
+  G-->>K: allowed or refused
+  K->>S: setTenantKeys
+  S->>R: read or save
+  S->>A: write (changes only)
+  S-->>K: result
+  K-->>C: envelope or standard error
+```
+
+### 6.10 US-TEN01-010 - Data residency: server rules (Backend)
+
+Contracts: owns API-TEN-11; uses none. Screens: none.
+
+| File | Class and methods | Story | Contract | Sub-task |
+|---|---|---|---|---|
+| backend/apps/platform-api/src/controllers/tenancy/data-residency.controller.ts | `DataResidencyController`: setTenantRegion() | US-TEN01-010 | API-TEN-11 | ST-TEN01-010-BE-01 |
+| backend/libs/tenancy/src/services/data-residency.service.ts | `DataResidencyService`: setTenantRegion() | US-TEN01-010 | API-TEN-11 | ST-TEN01-010-BE-02 |
+| backend/libs/tenancy/src/repositories/data-residency/contract.ts, database.ts, index.ts | `DataResidencyRepository`: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5) | US-TEN01-010 | - | ST-TEN01-010-BE-03 |
+| backend/apps/platform-api/src/dtos/tenancy/data-residency.dto.ts | `DataResidencyDto`: one request and one response shape per contract | US-TEN01-010 | API-TEN-11 | ST-TEN01-010-BE-04 |
+
+| Method | Steps (control steps named) | Depends on |
+|---|---|---|
+| DataResidencyService.setTenantRegion | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, DataResidencyRepository.save, AuditWriter.write |
+
+```mermaid
+sequenceDiagram
+  participant C as Caller
+  participant K as DataResidencyController
+  participant G as AccessGuard
+  participant S as DataResidencyService
+  participant R as DataResidencyRepository
+  participant A as AuditWriter
+  C->>K: PUT /api/v1/tenants/{tenant_id}/region
+  K->>G: canActivate
+  G-->>K: allowed or refused
+  K->>S: setTenantRegion
+  S->>R: read or save
+  S->>A: write (changes only)
+  S-->>K: result
+  K-->>C: envelope or standard error
+```
+
+### 6.11 US-TEN01-011 - Check access, input limits and audit of tenant management, isolation and regions end to end (Integration)
+
+Contracts: owns none; uses none. Screens: none.
+
+| File | Class and methods | Story | Contract | Sub-task |
+|---|---|---|---|---|
+| tests/security/ten/test_security.py | `TenancySecurityPack`: runs the security cases against every operation of the epic | US-TEN01-011 | all of the epic | ST-TEN01-011-IN-01 |
+
+| Method | Steps (control steps named) | Depends on |
+|---|---|---|
+| TenancySecurityPack.run | Seed the test data; call each operation as each caller type; check the answer; check the audit entry; reset | tests/data seed and reset scripts |
+
+```mermaid
+sequenceDiagram
+  participant Q as QA engineer
+  participant T as SecurityPack
+  participant API as platform-api
+  participant D as Test data
+  Q->>T: run
+  T->>D: seed
+  T->>API: calls per caller type
+  API-->>T: answers
+  T->>D: reset
+  T-->>Q: results
+```
+
+## 7. Contract ownership
+
+| Contract | Operation | Method and path | Owner story | Used by |
+|---|---|---|---|---|
+| API-TEN-01 | createTenant | POST /api/v1/tenants | US-TEN01-004 | US-TEN01-002 |
+| API-TEN-02 | listTenants | GET /api/v1/tenants | US-TEN01-004 | US-TEN01-001 |
+| API-TEN-09 | getCurrentTenant | GET /api/v1/tenants/current | US-TEN01-006 | US-TEN01-003 |
+| API-TEN-10 | updateCurrentTenant | PATCH /api/v1/tenants/current | US-TEN01-006 | US-TEN01-003 |
+| API-TEN-18 | createTenantExport | POST /api/v1/tenants/current/exports | US-TEN01-006 | US-TEN01-003 |
+| API-TEN-14 | listWorkspaces | GET /api/v1/tenants/current/workspaces | US-TEN01-007 | US-TEN01-003 |
+| API-TEN-15 | createWorkspace | POST /api/v1/tenants/current/workspaces | US-TEN01-007 | US-TEN01-003 |
+| API-TEN-16 | updateWorkspace | PATCH /api/v1/tenants/current/workspaces/{workspace_id} | US-TEN01-007 | US-TEN01-003 |
+| API-TEN-17 | deleteWorkspace | DELETE /api/v1/tenants/current/workspaces/{workspace_id} | US-TEN01-007 | US-TEN01-003 |
+| API-TEN-03 | getTenant | GET /api/v1/tenants/{tenant_id} | US-TEN01-004 | US-TEN01-001, US-TEN01-003 |
+| API-TEN-04 | updateTenant | PATCH /api/v1/tenants/{tenant_id} | US-TEN01-006 | US-TEN01-003 |
+| API-TEN-07 | requestTenantDeletion | DELETE /api/v1/tenants/{tenant_id} | US-TEN01-004 | US-TEN01-001 |
+| API-TEN-08 | cancelTenantDeletion | POST /api/v1/tenants/{tenant_id}/cancel-deletion | US-TEN01-004 | US-TEN01-001 |
+| API-TEN-13 | setTenantKeys | PUT /api/v1/tenants/{tenant_id}/encryption-keys | US-TEN01-009 | US-TEN01-003 |
+| API-TEN-12 | setIsolationTier | PUT /api/v1/tenants/{tenant_id}/isolation-tier | US-TEN01-008 | US-TEN01-003 |
+| API-TEN-06 | reactivateTenant | POST /api/v1/tenants/{tenant_id}/reactivate | US-TEN01-004 | US-TEN01-001 |
+| API-TEN-11 | setTenantRegion | PUT /api/v1/tenants/{tenant_id}/region | US-TEN01-010 | US-TEN01-003 |
+| API-TEN-05 | suspendTenant | POST /api/v1/tenants/{tenant_id}/suspend | US-TEN01-004 | US-TEN01-001 |
+
+## 7a. Security controls (OWASP control table)
+
+The codes are an internal tag of the secure coding baseline; they are not a claim of compliance or certification. One row per security criterion of the stories; every code A01 to A10 appears.
+
+| Code | Control (plain words) | Story or contract | Class.method | Sub-task | Epic criterion | Reuse or new |
+|---|---|---|---|---|---|---|
+| A01 | Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same... | US-TEN01-004 · API-TEN-01, API-TEN-02 | AccessGuard.canActivate | ST-TEN01-004-BE-01 | AC-SEC-PADM-04-01 | Reuse AccessGuard (LLD of EPIC-PLT-00) |
+| A01 | Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not... | US-TEN01-004 · API-TEN-01, API-TEN-02 | TenantScopeFilter.apply | ST-TEN01-004-BE-01 | AC-SEC-PADM-04-02 | Reuse TenantScopeFilter (LLD of EPIC-PLT-00) |
+| A01 | Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same... | US-TEN01-006 · API-TEN-09, API-TEN-10 | AccessGuard.canActivate | ST-TEN01-006-BE-01 | AC-SEC-PADM-05-01 | Reuse AccessGuard (LLD of EPIC-PLT-00) |
+| A01 | Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not... | US-TEN01-006 · API-TEN-09, API-TEN-10 | TenantScopeFilter.apply | ST-TEN01-006-BE-01 | AC-SEC-PADM-05-02 | Reuse TenantScopeFilter (LLD of EPIC-PLT-00) |
+| A01 | Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same... | US-TEN01-008 · API-TEN-12 | AccessGuard.canActivate | ST-TEN01-008-BE-01 | AC-SEC-PADM-06-01 | Reuse AccessGuard (LLD of EPIC-PLT-00) |
+| A01 | Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not... | US-TEN01-008 · API-TEN-12 | TenantScopeFilter.apply | ST-TEN01-008-BE-01 | AC-SEC-PADM-06-02 | Reuse TenantScopeFilter (LLD of EPIC-PLT-00) |
+| A01 | Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and ... | US-TEN01-007 · API-TEN-14, API-TEN-15 | AccessGuard.canActivate | ST-TEN01-007-BE-01 | AC-SEC-TEN-01 | Reuse AccessGuard (LLD of EPIC-PLT-00) |
+| A02 | Given a key, secret, token or password on this screen, when it is shown, listed, logged or exported, then only a masked form appears; a new secret is ... | US-TEN01-003 | IsolationKeysAndRegionPage.maskSecret | ST-TEN01-003-FE-01 | AC-SEC-PADM-06-06 | New (screen-specific) |
+| A03 | Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or... | US-TEN01-004 · API-TEN-01, API-TEN-02 | RequestValidator.validate | ST-TEN01-004-BE-02 | AC-SEC-PADM-04-03 | Reuse RequestValidator (LLD of EPIC-PLT-00) |
+| A03 | Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or... | US-TEN01-006 · API-TEN-09, API-TEN-10 | RequestValidator.validate | ST-TEN01-006-BE-02 | AC-SEC-PADM-05-03 | Reuse RequestValidator (LLD of EPIC-PLT-00) |
+| A03 | Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or... | US-TEN01-008 · API-TEN-12 | RequestValidator.validate | ST-TEN01-008-BE-02 | AC-SEC-PADM-06-03 | Reuse RequestValidator (LLD of EPIC-PLT-00) |
+| A03 | Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the serve... | US-TEN01-007 · API-TEN-14, API-TEN-15 | RequestValidator.validate | ST-TEN01-007-BE-02 | AC-SEC-TEN-02 | Reuse RequestValidator (LLD of EPIC-PLT-00) |
+| A04 | Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and th... | US-TEN01-004 · API-TEN-01, API-TEN-02 | IdempotencyInterceptor.intercept | ST-TEN01-004-BE-02 | AC-SEC-PADM-04-05 | Reuse IdempotencyInterceptor (LLD of EPIC-PLT-00) |
+| A04 | Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and th... | US-TEN01-006 · API-TEN-09, API-TEN-10 | IdempotencyInterceptor.intercept | ST-TEN01-006-BE-02 | AC-SEC-PADM-05-05 | Reuse IdempotencyInterceptor (LLD of EPIC-PLT-00) |
+| A04 | Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and th... | US-TEN01-008 · API-TEN-12 | IdempotencyInterceptor.intercept | ST-TEN01-008-BE-02 | AC-SEC-PADM-06-05 | Reuse IdempotencyInterceptor (LLD of EPIC-PLT-00) |
+| A04 | Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused w... | US-TEN01-007 · API-TEN-14, API-TEN-15 | RateLimiter.check | ST-TEN01-007-BE-02 | AC-SEC-TEN-03 | Reuse RateLimiter (LLD of EPIC-PLT-00) |
+| A05 | No control of this epic for settings and defaults | - | N/A | - | - | no setting or header of its own; the shared header set and error handling of the Security Baseline epic apply to every response |
+| A06 | No control of this epic for libraries and versions | - | N/A | - | - | no new library in this epic; the platform dependency scan covers every library |
+| A07 | No control of this epic for sign-in and session | - | N/A | - | - | no sign-in or session rule of its own in this epic; the identity epic and the shared session check apply |
+| A08 | Given a file that is uploaded or downloaded here, when it is processed, then its type and size are checked by content, it is stored outside the ... | US-TEN01-004 · API-TEN-01, API-TEN-02 | FileInspector.inspect | ST-TEN01-004-BE-02 | AC-SEC-PADM-04-06 | Reuse FileInspector (LLD of EPIC-PLT-00) |
+| A08 | Given a file that is uploaded or downloaded here, when it is processed, then its type and size are checked by content, it is stored outside the ... | US-TEN01-006 · API-TEN-09, API-TEN-10 | FileInspector.inspect | ST-TEN01-006-BE-02 | AC-SEC-PADM-05-06 | Reuse FileInspector (LLD of EPIC-PLT-00) |
+| A09 | Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused... | US-TEN01-004 · API-TEN-01, API-TEN-02 | AuditWriter.write | ST-TEN01-004-BE-02 | AC-SEC-PADM-04-04 | Reuse AuditWriter (LLD of EPIC-PLT-00) |
+| A09 | Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused... | US-TEN01-006 · API-TEN-09, API-TEN-10 | AuditWriter.write | ST-TEN01-006-BE-02 | AC-SEC-PADM-05-04 | Reuse AuditWriter (LLD of EPIC-PLT-00) |
+| A09 | Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused... | US-TEN01-008 · API-TEN-12 | AuditWriter.write | ST-TEN01-008-BE-02 | AC-SEC-PADM-06-04 | Reuse AuditWriter (LLD of EPIC-PLT-00) |
+| A09 | Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result. | US-TEN01-007 · API-TEN-14, API-TEN-15 | AuditWriter.write | ST-TEN01-007-BE-02 | AC-SEC-TEN-04 | Reuse AuditWriter (LLD of EPIC-PLT-00) |
+| A10 | Given an address, key or setting for an outside system, when the platform calls it, then the call times out, a failure is handled without showin... | US-TEN01-004 · API-TEN-01, API-TEN-02 | OutboundClient.call | ST-TEN01-004-BE-02 | AC-SEC-PADM-04-07 | Reuse OutboundClient (LLD of EPIC-PLT-00) |
+| A10 | Given an address, key or setting for an outside system, when the platform calls it, then the call times out, a failure is handled without showin... | US-TEN01-006 · API-TEN-09, API-TEN-10 | OutboundClient.call | ST-TEN01-006-BE-02 | AC-SEC-PADM-05-07 | Reuse OutboundClient (LLD of EPIC-PLT-00) |
+| A10 | Given an address, key or setting for an outside system, when the platform calls it, then the call times out, a failure is handled without showin... | US-TEN01-008 · API-TEN-12 | OutboundClient.call | ST-TEN01-008-BE-02 | AC-SEC-PADM-06-07 | Reuse OutboundClient (LLD of EPIC-PLT-00) |
+
+## 8. Integration and Dependencies
+
+**What this epic needs from others**
+
+| Dependency | Status | Epic | How it is reached | Stand-in until it exists | Resolved when |
+|---|---|---|---|---|---|
+| Security Baseline epic | INTERNAL-CONFIRMED | EPIC-PLT-00 | Guards, tenant filter, audit writer | Built before this epic in the build order | Baseline merged in sprint 1 |
+| Plans and quotas (plan chosen at creation) | INTERNAL-CONFIRMED | EPIC-USG-01 | listPlans (API-USG-01) | Fake or in-memory stand-in behind the same interface | Plans epic written |
+| Customer sign-in service (first administrator invited by e-mail) | EXTERNAL-CONFIRMED | EPIC-IDN-01 | Identity adapter; CQ-01 open | Real service or the test-data scripts | Sign-in service named by KCHSL |
+
+**What other epics need from this one**
+
+| Epic | Their dependency | Interface they expect |
+|---|---|---|
+| EPIC-ADM-01 | Tenant management (INTERNAL-CONFIRMED) | getCurrentTenant, updateCurrentTenant |
+| EPIC-IDN-01 | Tenant management (INTERNAL-CONFIRMED) | getCurrentTenant (API-TEN-09) |
+| EPIC-USG-01 | Tenant management (INTERNAL-CONFIRMED) | Plan on the tenant |
+
+**Risks**
+
+- A dependency listed as TBD-Future arrives late: the stand-in keeps the work moving, and the contract test proves the swap.
+- A contract changes after the stories are accepted: the owner story changes it first and tells every user story (rule of the join).
+
+## 9. Build order
+
+By dependency, not by story number. Sprint allocation comes at sprint planning.
+
+| Step | Story | Why here |
+|---|---|---|
+| 1 | US-TEN01-004 - Tenant onboarding: server rules | Owns the contracts the screens use |
+| 2 | US-TEN01-005 - Data isolation: platform rules | Platform rules, no route of its own |
+| 3 | US-TEN01-006 - Tenant-level configuration: server rules | Owns the contracts the screens use |
+| 4 | US-TEN01-007 - Sub-tenants / workspaces: server rules | Owns the contracts the screens use |
+| 5 | US-TEN01-008 - Isolation tiers: server rules | Owns the contracts the screens use |
+| 6 | US-TEN01-009 - Bring-your-own keys & models: server rules | Owns the contracts the screens use |
+| 7 | US-TEN01-010 - Data residency: server rules | Owns the contracts the screens use |
+| 8 | US-TEN01-001 - Tenants screen | Uses the contracts built before |
+| 9 | US-TEN01-002 - Tenant Configuration screen | Uses the contracts built before |
+| 10 | US-TEN01-003 - Isolation, Keys and Region screen | Uses the contracts built before |
+| 11 | US-TEN01-011 - Check access, input limits and audit of tenant management, isolation and regions end to end | Proves the whole epic; needs the stories above |
+
+## 10. Test plan summary
+
+| Type | Tool | Count (from the stories' test plans) | Result folder |
+|---|---|---|---|
+| Unit (J) | Jest (back end), Vitest (front end) | 42 | docs/releases/R<n>/sprints/S<nn>/test-results/unit-backend-jest or unit-frontend-vitest |
+| API (P) | pytest | 19 | .../test-results/api-pytest |
+| End-to-end (E) | Playwright | 23 | .../test-results/e2e-playwright |
+| Contract (C) | pytest and Playwright | 37 | .../test-results/api-pytest and e2e-playwright |
+| Security (S) | pytest API or Playwright | 43 (one per security criterion; also the control table above) | .../test-results/security |
+| UX (UX-*) | Playwright screenshots | 23 (one per screen state) | .../test-results/e2e-playwright |
+| Journeys (WF-, IT-) | Playwright and pytest | workflows of the epic: W22, W23 | .../test-results/e2e-playwright |
+
+The OWASP, negative-case and performance suites (letters O, N, F) are listed here by name when their skills exist. Pseudo-code (Pass 2) was written on 11 Dec 2026 from the file tables of section 6.
+
+## 11. Open points
+
+| Where | Point (suggested answer in blue) | Owner |
+|---|---|---|
+| PADM-04 New tenant | Which plans and starting configuration are offered? (CQ-02) | Customer (KCHSL) |
+| PADM-04 Delete confirmation | What happens to a deleted tenant's data, and after how long? (Queries list (M020)) | Customer (KCHSL) |
+| PADM-04 | The waiting period before deletion is not stated. | Product owner and KCHSL |
+| PADM-04 | Not drawn: Tenant detail page with its settings (see Tenant Configuration) | Product owner |
+| PADM-05 Who may change what | Which settings may a tenant administrator change? (CQ-04) | Customer (KCHSL) |
+| PADM-05 | Which settings the tenant administrator may change is not yet agreed. | Product owner and KCHSL |
+| PADM-05 | Not drawn: List of AI model sets | Product owner |
+| PADM-06 Data region | Which regions are offered, and do backups stay in the region? (CQ-05) | Customer (KCHSL) |
+| Class names | {blue}All class and file names are suggestions; the sub-task step may rename them in agreement with this document.{/blue} | Developers |
+| Sub-task IDs | {blue}IDs reserved here are final; a new class takes the next number in its story.{/blue} | Delivery lead |
+
+## 12. Version history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |

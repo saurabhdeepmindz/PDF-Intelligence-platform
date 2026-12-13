@@ -1,0 +1,1304 @@
+{
+ "meta": {
+  "file_stem": "STORIES-EPIC-PUB-01-publishing-and-viewer-v0.1",
+  "title": "User stories - EPIC-PUB-01 Publishing and document viewer (APIs)",
+  "subtitle": "PDF Intelligence Platform",
+  "colour_note": "Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation.",
+  "epic_id": "EPIC-PUB-01",
+  "module": "M013 Publishing & Document Viewer"
+ },
+ "sizing": {
+  "points": {
+   "Low": 1,
+   "Medium": 2,
+   "High": 3
+  },
+  "screens": 1,
+  "fe_hours_per_screen": 3.2,
+  "be_hours_per_screen": 185.1,
+  "baseline": "Estimate workbook v2, row B4 Review, publishing, feedback: front-end hours and back-end, AI, integration and hook-up hours, shared between the epics of the row by FRD requirement count (29 % for this epic); testing, UAT and go-live sit in the Testing line",
+  "reference": [
+   [
+    "Estimate workbook v2: allowance of this epic, shown as one block",
+    3.2,
+    185.1,
+    188.3
+   ]
+  ],
+  "observation": "13 points share 188.3 h, about 14.5 h per point. It is in a normal range."
+ },
+ "contract_note": "Contract draft v1.0.0-draft.1. The owner story holds the contract; the body fields follow the screens that call it and are fixed in the LLD.",
+ "screens": {},
+ "contracts": [
+  {
+   "id": "API-REV-11",
+   "method": "GET",
+   "path": "/api/v1/reviews/{review_id}/audience",
+   "purpose": "Read who may see the published document",
+   "owner": "US-PUB01-002",
+   "request": [
+    [
+     "review_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "internal": true
+  },
+  {
+   "id": "API-REV-12",
+   "method": "PUT",
+   "path": "/api/v1/reviews/{review_id}/audience",
+   "purpose": "Set who may see the published document",
+   "owner": "US-PUB01-002",
+   "request": [
+    [
+     "review_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "internal": true
+  },
+  {
+   "id": "API-REV-09",
+   "method": "POST",
+   "path": "/api/v1/reviews/{review_id}/publish",
+   "purpose": "Publish a document",
+   "owner": "US-PUB01-001",
+   "request": [
+    [
+     "review_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "internal": true
+  },
+  {
+   "id": "API-REV-13",
+   "method": "PUT",
+   "path": "/api/v1/reviews/{review_id}/schedule",
+   "purpose": "Schedule publishing or expiry",
+   "owner": "US-PUB01-008",
+   "request": [
+    [
+     "review_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R3+. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "internal": true
+  },
+  {
+   "id": "API-REV-10",
+   "method": "POST",
+   "path": "/api/v1/reviews/{review_id}/unpublish",
+   "purpose": "Take a document off publication",
+   "owner": "US-PUB01-001",
+   "request": [
+    [
+     "review_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "internal": true
+  }
+ ],
+ "stories": [
+  {
+   "key": "BFR-098",
+   "name": "Publish / unpublish: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-098.1",
+    "FR-098.2",
+    "FR-098.3",
+    "FR-098.4",
+    "FR-098.5"
+   ],
+   "workflow": "W14",
+   "wf_steps": "W14 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-REV-09",
+    "API-REV-10"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As a content reviewer / publisher, I want the platform to provide publish / unpublish (VIEW-01), so that the platform will publish an approved version of a document, making it visible to end users (VIEW-01).",
+   "actor": "Content reviewer / publisher",
+   "trigger": "A screen or a consuming application calls the operations of Publish / unpublish.",
+   "flow": [
+    "POST /api/v1/reviews/{review_id}/publish: Publish a document (API-REV-09).",
+    "POST /api/v1/reviews/{review_id}/unpublish: Take a document off publication (API-REV-10)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The structure is not approved, so publishing is refused.",
+    "A reader outside the audience tries to open it and is refused."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must publish an approved version of a document, making it visible to end users (VIEW-01).",
+    "The platform must hide an unpublished document from end users (VIEW-01).",
+    "A version that has not completed its approvals must not be publishable.",
+    "The platform must record who published or unpublished a document, and when.",
+    "Only one version of a document must be the published version at any time.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data.",
+    "Prevention: when the operation writes more than one row, all rows are written in one transaction; a failure leaves none (rollback test)."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Review and approval (INTERNAL-TBD-Future; EPIC-REV-01): Approved state of a document",
+    "Viewer components (INTERNAL-TBD-Future; Client UI stream): Share and view APIs",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PUB01-001-A01",
+     "AC-PUB-01",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Publish / unpublish (VIEW-01); when the caller uses it, the platform will publish an approved version of a document, making it visible to end users (VIEW-01)."
+    ],
+    [
+     "PUB01-001-A02",
+     "AC-PUB-02",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Publish / unpublish (VIEW-01); when the caller uses it, the platform will hide an unpublished document from end users (VIEW-01)."
+    ],
+    [
+     "PUB01-001-A03",
+     "AC-PUB-03",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Publish / unpublish (VIEW-01); when the caller uses it, a version that has not completed its approvals will not be publishable."
+    ],
+    [
+     "PUB01-001-A04",
+     "AC-PUB-04",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Publish / unpublish (VIEW-01); when the caller uses it, the platform will record who published or unpublished a document, and when."
+    ],
+    [
+     "PUB01-001-A05",
+     "AC-PUB-05",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Publish / unpublish (VIEW-01); when the caller uses it, only one version of a document will be the published version at any time."
+    ],
+    [
+     "PUB01-001-A06",
+     "AC-SEC-PUB-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "PUB01-001-A07",
+     "AC-SEC-PUB-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "PUB01-001-A08",
+     "AC-SEC-PUB-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "PUB01-001-A09",
+     "AC-SEC-PUB-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PUB-01": [
+     "A01"
+    ],
+    "AC-SEC-PUB-02": [
+     "A03"
+    ],
+    "AC-SEC-PUB-03": [
+     "A04"
+    ],
+    "AC-SEC-PUB-04": [
+     "A09"
+    ]
+   },
+   "cls": "backend/libs/publishing/src/module.ts, index.ts; backend/apps/platform-api/src/controllers/publishing/review.controller.ts (epic section 9c; the LLD fixes the final names for Publish / unpublish)",
+   "id": "US-PUB01-001"
+  },
+  {
+   "key": "BFR-099",
+   "name": "Audience & access rules: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-099.1",
+    "FR-099.2",
+    "FR-099.3",
+    "FR-099.4"
+   ],
+   "workflow": "W14",
+   "wf_steps": "W14 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-REV-11",
+    "API-REV-12"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As a content reviewer / publisher, I want the platform to provide audience & access rules (VIEW-02), so that the platform will let a document be published to all users, or to chosen roles or groups (VIEW-02).",
+   "actor": "Content reviewer / publisher",
+   "trigger": "A screen or a consuming application calls the operations of Audience & access rules.",
+   "flow": [
+    "GET /api/v1/reviews/{review_id}/audience: Read who may see the published document (API-REV-11).",
+    "PUT /api/v1/reviews/{review_id}/audience: Set who may see the published document (API-REV-12)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The structure is not approved, so publishing is refused.",
+    "A reader outside the audience tries to open it and is refused."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must let a document be published to all users, or to chosen roles or groups (VIEW-02).",
+    "Roles and groups must be the names supplied by the consuming application (VIEW-02).",
+    "The platform must check the audience every time a document is opened, not only when it is listed.",
+    "A change of audience must take effect for new requests at once.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data.",
+    "Prevention: when the operation writes more than one row, all rows are written in one transaction; a failure leaves none (rollback test)."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Review and approval (INTERNAL-TBD-Future; EPIC-REV-01): Approved state of a document",
+    "Viewer components (INTERNAL-TBD-Future; Client UI stream): Share and view APIs",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PUB01-002-A01",
+     "AC-PUB-06",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Audience & access rules (VIEW-02); when the caller uses it, the platform will let a document be published to all users, or to chosen roles or groups (VIEW-02)."
+    ],
+    [
+     "PUB01-002-A02",
+     "AC-PUB-07",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Audience & access rules (VIEW-02); when the caller uses it, roles and groups will be the names supplied by the consuming application (VIEW-02)."
+    ],
+    [
+     "PUB01-002-A03",
+     "AC-PUB-08",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Audience & access rules (VIEW-02); when the caller uses it, the platform will check the audience every time a document is opened, not only when it is listed."
+    ],
+    [
+     "PUB01-002-A04",
+     "AC-PUB-09",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Audience & access rules (VIEW-02); when the caller uses it, a change of audience will take effect for new requests at once."
+    ],
+    [
+     "PUB01-002-A05",
+     "AC-SEC-PUB-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "PUB01-002-A06",
+     "AC-SEC-PUB-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "PUB01-002-A07",
+     "AC-SEC-PUB-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "PUB01-002-A08",
+     "AC-SEC-PUB-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PUB-01": [
+     "A01"
+    ],
+    "AC-SEC-PUB-02": [
+     "A03"
+    ],
+    "AC-SEC-PUB-03": [
+     "A04"
+    ],
+    "AC-SEC-PUB-04": [
+     "A09"
+    ]
+   },
+   "cls": "backend/libs/publishing/src/module.ts, index.ts; backend/apps/platform-api/src/controllers/publishing/review.controller.ts (epic section 9c; the LLD fixes the final names for Audience & access rules)",
+   "id": "US-PUB01-002"
+  },
+  {
+   "key": "BFR-100",
+   "name": "Structured document viewer component: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-100.1",
+    "FR-100.2",
+    "FR-100.3",
+    "FR-100.4",
+    "FR-100.5"
+   ],
+   "workflow": "W14",
+   "wf_steps": "W14 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a content reviewer / publisher, I want the platform to provide structured document viewer component (VIEW-03), so that the platform will provide an embeddable viewer that shows a published document's hierarchy with expand and collapse (VIEW-03).",
+   "actor": "Content reviewer / publisher",
+   "trigger": "A request reaches a rule of Structured document viewer component inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must provide an embeddable viewer that shows a published document's hierarchy with expand and collapse (VIEW-03).",
+    "The viewer must show the content of the selected section (VIEW-03).",
+    "The viewer must show only published versions, and only to people in the audience.",
+    "The viewer must be embeddable in a host application with a small amount of setup and no separate sign-in."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The structure is not approved, so publishing is refused.",
+    "A reader outside the audience tries to open it and is refused."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must provide an embeddable viewer that shows a published document's hierarchy with expand and collapse (VIEW-03).",
+    "The viewer must show the content of the selected section (VIEW-03).",
+    "The viewer must show only published versions, and only to people in the audience.",
+    "The viewer must be embeddable in a host application with a small amount of setup and no separate sign-in.",
+    "The viewer must be delivered in the client-side stream after the API and the SDK.",
+    "Prevention: a call that arrives after the user has ended the session is refused."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Review and approval (INTERNAL-TBD-Future; EPIC-REV-01): Approved state of a document",
+    "Viewer components (INTERNAL-TBD-Future; Client UI stream): Share and view APIs",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PUB01-003-A01",
+     "AC-PUB-10",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Structured document viewer component (VIEW-03); when the caller uses it, the platform will provide an embeddable viewer that shows a published document's hierarchy with expand and collapse (VIEW-03)."
+    ],
+    [
+     "PUB01-003-A02",
+     "AC-PUB-11",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Structured document viewer component (VIEW-03); when the caller uses it, the viewer will show the content of the selected section (VIEW-03)."
+    ],
+    [
+     "PUB01-003-A03",
+     "AC-PUB-12",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Structured document viewer component (VIEW-03); when the caller uses it, the viewer will show only published versions, and only to people in the audience."
+    ],
+    [
+     "PUB01-003-A04",
+     "AC-PUB-13",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Structured document viewer component (VIEW-03); when the caller uses it, the viewer will be embeddable in a host application with a small amount of setup and no separate sign-in."
+    ],
+    [
+     "PUB01-003-A05",
+     "AC-PUB-14",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Structured document viewer component (VIEW-03); when the caller uses it, the viewer will be delivered in the client-side stream after the API and the SDK."
+    ]
+   ],
+   "owasp": {},
+   "cls": "backend/libs/publishing/src/module.ts, index.ts; backend/apps/platform-api/src/controllers/publishing/review.controller.ts (epic section 9c; the LLD fixes the final names for Structured document viewer component)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-PUB01-003"
+  },
+  {
+   "key": "BFR-101",
+   "name": "Original PDF viewer component: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-101.1",
+    "FR-101.2",
+    "FR-101.3",
+    "FR-101.4"
+   ],
+   "workflow": "W14",
+   "wf_steps": "W14 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a content reviewer / publisher, I want the platform to provide original PDF viewer component (VIEW-04), so that the platform will provide an embeddable viewer for the original PDF with zoom, search and page navigation (VIEW-04).",
+   "actor": "Content reviewer / publisher",
+   "trigger": "A request reaches a rule of Original PDF viewer component inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must provide an embeddable viewer for the original PDF with zoom, search and page navigation (VIEW-04).",
+    "The viewer must let a reader jump from a section to its page and back (VIEW-04).",
+    "The viewer must respect the download, print and copy controls set for the document.",
+    "The viewer must be delivered with the client-side components."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The structure is not approved, so publishing is refused.",
+    "A reader outside the audience tries to open it and is refused."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must provide an embeddable viewer for the original PDF with zoom, search and page navigation (VIEW-04).",
+    "The viewer must let a reader jump from a section to its page and back (VIEW-04).",
+    "The viewer must respect the download, print and copy controls set for the document.",
+    "The viewer must be delivered with the client-side components."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Review and approval (INTERNAL-TBD-Future; EPIC-REV-01): Approved state of a document",
+    "Viewer components (INTERNAL-TBD-Future; Client UI stream): Share and view APIs",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PUB01-004-A01",
+     "AC-PUB-15",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Original PDF viewer component (VIEW-04); when the caller uses it, the platform will provide an embeddable viewer for the original PDF with zoom, search and page navigation (VIEW-04)."
+    ],
+    [
+     "PUB01-004-A02",
+     "AC-PUB-16",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Original PDF viewer component (VIEW-04); when the caller uses it, the viewer will let a reader jump from a section to its page and back (VIEW-04)."
+    ],
+    [
+     "PUB01-004-A03",
+     "AC-PUB-17",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Original PDF viewer component (VIEW-04); when the caller uses it, the viewer will respect the download, print and copy controls set for the document."
+    ],
+    [
+     "PUB01-004-A04",
+     "AC-PUB-18",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Original PDF viewer component (VIEW-04); when the caller uses it, the viewer will be delivered with the client-side components."
+    ]
+   ],
+   "owasp": {},
+   "cls": "backend/libs/publishing/src/module.ts, index.ts; backend/apps/platform-api/src/controllers/publishing/review.controller.ts (epic section 9c; the LLD fixes the final names for Original PDF viewer component)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-PUB01-004"
+  },
+  {
+   "key": "BFR-102",
+   "name": "Theming & white-labelling: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-102.1",
+    "FR-102.2",
+    "FR-102.3",
+    "FR-102.4"
+   ],
+   "workflow": "W14",
+   "wf_steps": "W14 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a content reviewer / publisher, I want the platform to provide theming & white-labelling (VIEW-05), so that the platform will let a tenant set colours, fonts and logo of the viewer to match the host application (VIEW-05).",
+   "actor": "Content reviewer / publisher",
+   "trigger": "A request reaches a rule of Theming & white-labelling inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must let a tenant set colours, fonts and logo of the viewer to match the host application (VIEW-05).",
+    "The viewer must adapt to phone, tablet and desktop screen sizes (VIEW-05).",
+    "Theme settings must be stored per tenant and may be overridden by the host application on each use.",
+    "A theme must be checked so that text stays readable against its background."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The structure is not approved, so publishing is refused.",
+    "A reader outside the audience tries to open it and is refused."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must let a tenant set colours, fonts and logo of the viewer to match the host application (VIEW-05).",
+    "The viewer must adapt to phone, tablet and desktop screen sizes (VIEW-05).",
+    "Theme settings must be stored per tenant and may be overridden by the host application on each use.",
+    "A theme must be checked so that text stays readable against its background."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Review and approval (INTERNAL-TBD-Future; EPIC-REV-01): Approved state of a document",
+    "Viewer components (INTERNAL-TBD-Future; Client UI stream): Share and view APIs",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PUB01-005-A01",
+     "AC-PUB-19",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Theming & white-labelling (VIEW-05); when the caller uses it, the platform will let a tenant set colours, fonts and logo of the viewer to match the host application (VIEW-05)."
+    ],
+    [
+     "PUB01-005-A02",
+     "AC-PUB-20",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Theming & white-labelling (VIEW-05); when the caller uses it, the viewer will adapt to phone, tablet and desktop screen sizes (VIEW-05)."
+    ],
+    [
+     "PUB01-005-A03",
+     "AC-PUB-21",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Theming & white-labelling (VIEW-05); when the caller uses it, theme settings will be stored per tenant and may be overridden by the host application on each use."
+    ],
+    [
+     "PUB01-005-A04",
+     "AC-PUB-22",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Theming & white-labelling (VIEW-05); when the caller uses it, a theme will be checked so that text stays readable against its background."
+    ]
+   ],
+   "owasp": {},
+   "cls": "backend/libs/publishing/src/module.ts, index.ts; backend/apps/platform-api/src/controllers/publishing/review.controller.ts (epic section 9c; the LLD fixes the final names for Theming & white-labelling)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-PUB01-005"
+  },
+  {
+   "key": "BFR-103",
+   "name": "Download & export controls: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-103.1",
+    "FR-103.2",
+    "FR-103.3",
+    "FR-103.4"
+   ],
+   "workflow": "W14",
+   "wf_steps": "W14 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a content reviewer / publisher, I want the platform to provide download & export controls (VIEW-06), so that the platform will let download, print and copy be allowed or blocked for each document (VIEW-06).",
+   "actor": "Content reviewer / publisher",
+   "trigger": "A request reaches a rule of Download & export controls inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must let download, print and copy be allowed or blocked for each document (VIEW-06).",
+    "The platform must refuse a download request for a document where download is blocked, even if the button is hidden.",
+    "The viewer must hide or disable the blocked actions (VIEW-06).",
+    "Each download must be recorded with who, what and when."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The structure is not approved, so publishing is refused.",
+    "A reader outside the audience tries to open it and is refused."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must let download, print and copy be allowed or blocked for each document (VIEW-06).",
+    "The platform must refuse a download request for a document where download is blocked, even if the button is hidden.",
+    "The viewer must hide or disable the blocked actions (VIEW-06).",
+    "Each download must be recorded with who, what and when."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Review and approval (INTERNAL-TBD-Future; EPIC-REV-01): Approved state of a document",
+    "Viewer components (INTERNAL-TBD-Future; Client UI stream): Share and view APIs",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PUB01-006-A01",
+     "AC-PUB-23",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Download & export controls (VIEW-06); when the caller uses it, the platform will let download, print and copy be allowed or blocked for each document (VIEW-06)."
+    ],
+    [
+     "PUB01-006-A02",
+     "AC-PUB-24",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Download & export controls (VIEW-06); when the caller uses it, the platform will refuse a download request for a document where download is blocked, even if the button is hidden."
+    ],
+    [
+     "PUB01-006-A03",
+     "AC-PUB-25",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Download & export controls (VIEW-06); when the caller uses it, the viewer will hide or disable the blocked actions (VIEW-06)."
+    ],
+    [
+     "PUB01-006-A04",
+     "AC-PUB-26",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Download & export controls (VIEW-06); when the caller uses it, each download will be recorded with who, what and when."
+    ]
+   ],
+   "owasp": {},
+   "cls": "backend/libs/publishing/src/module.ts, index.ts; backend/apps/platform-api/src/controllers/publishing/review.controller.ts (epic section 9c; the LLD fixes the final names for Download & export controls)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-PUB01-006"
+  },
+  {
+   "key": "BFR-104",
+   "name": "Accessibility: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-104.1",
+    "FR-104.2",
+    "FR-104.3",
+    "FR-104.4"
+   ],
+   "workflow": "W14",
+   "wf_steps": "W14 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a content reviewer / publisher, I want the platform to provide accessibility (VIEW-07), so that the viewer will meet the WCAG accessibility guidelines at an agreed level (VIEW-07).",
+   "actor": "Content reviewer / publisher",
+   "trigger": "A request reaches a rule of Accessibility inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The viewer must meet the WCAG accessibility guidelines at an agreed level (VIEW-07).",
+    "The viewer's structure must be readable by screen readers, with sections as headings and levels (VIEW-07).",
+    "Every action in the viewer must be reachable with the keyboard alone.",
+    "Accessibility must be checked with automatic tests and with a manual test before each release."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The structure is not approved, so publishing is refused.",
+    "A reader outside the audience tries to open it and is refused."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The viewer must meet the WCAG accessibility guidelines at an agreed level (VIEW-07).",
+    "The viewer's structure must be readable by screen readers, with sections as headings and levels (VIEW-07).",
+    "Every action in the viewer must be reachable with the keyboard alone.",
+    "Accessibility must be checked with automatic tests and with a manual test before each release.",
+    "Prevention: a credential or key travels only in the request body (POST) and is never shown in the address or the log."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Review and approval (INTERNAL-TBD-Future; EPIC-REV-01): Approved state of a document",
+    "Viewer components (INTERNAL-TBD-Future; Client UI stream): Share and view APIs",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PUB01-007-A01",
+     "AC-PUB-27",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Accessibility (VIEW-07); when the caller uses it, the viewer will meet the WCAG accessibility guidelines at an agreed level (VIEW-07)."
+    ],
+    [
+     "PUB01-007-A02",
+     "AC-PUB-28",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Accessibility (VIEW-07); when the caller uses it, the viewer's structure will be readable by screen readers, with sections as headings and levels (VIEW-07)."
+    ],
+    [
+     "PUB01-007-A03",
+     "AC-PUB-29",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Accessibility (VIEW-07); when the caller uses it, every action in the viewer will be reachable with the keyboard alone."
+    ],
+    [
+     "PUB01-007-A04",
+     "AC-PUB-30",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Accessibility (VIEW-07); when the caller uses it, accessibility will be checked with automatic tests and with a manual test before each release."
+    ]
+   ],
+   "owasp": {},
+   "cls": "backend/libs/publishing/src/module.ts, index.ts; backend/apps/platform-api/src/controllers/publishing/review.controller.ts (epic section 9c; the LLD fixes the final names for Accessibility)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-PUB01-007"
+  },
+  {
+   "key": "BFR-105",
+   "name": "Scheduled publishing & expiry: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-105.1",
+    "FR-105.2",
+    "FR-105.3",
+    "FR-105.4",
+    "FR-105.5"
+   ],
+   "workflow": "W14",
+   "wf_steps": "W14 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-REV-13"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As a content reviewer / publisher, I want the platform to provide scheduled publishing & expiry (VIEW-08), so that the platform will publish an approved document at a future date and time chosen by the user (VIEW-08).",
+   "actor": "Content reviewer / publisher",
+   "trigger": "A screen or a consuming application calls the operations of Scheduled publishing & expiry.",
+   "flow": [
+    "PUT /api/v1/reviews/{review_id}/schedule: Schedule publishing or expiry (API-REV-13)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The structure is not approved, so publishing is refused.",
+    "A reader outside the audience tries to open it and is refused."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must publish an approved document at a future date and time chosen by the user (VIEW-08).",
+    "The platform must make a document unavailable automatically after an expiry date (VIEW-08).",
+    "A scheduled change must use the time zone set for the tenant.",
+    "An expired document must stay stored and be available to administrators, not deleted.",
+    "The platform must let a schedule be changed or cancelled before it runs.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data.",
+    "Prevention: when the operation writes more than one row, all rows are written in one transaction; a failure leaves none (rollback test).",
+    "Prevention: date comparisons use the shared day helper and a clock test, never the raw system clock."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Review and approval (INTERNAL-TBD-Future; EPIC-REV-01): Approved state of a document",
+    "Viewer components (INTERNAL-TBD-Future; Client UI stream): Share and view APIs",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PUB01-008-A01",
+     "AC-PUB-31",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Scheduled publishing & expiry (VIEW-08); when the caller uses it, the platform will publish an approved document at a future date and time chosen by the user (VIEW-08)."
+    ],
+    [
+     "PUB01-008-A02",
+     "AC-PUB-32",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Scheduled publishing & expiry (VIEW-08); when the caller uses it, the platform will make a document unavailable automatically after an expiry date (VIEW-08)."
+    ],
+    [
+     "PUB01-008-A03",
+     "AC-PUB-33",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Scheduled publishing & expiry (VIEW-08); when the caller uses it, a scheduled change will use the time zone set for the tenant."
+    ],
+    [
+     "PUB01-008-A04",
+     "AC-PUB-34",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Scheduled publishing & expiry (VIEW-08); when the caller uses it, an expired document will stay stored and be available to administrators, not deleted."
+    ],
+    [
+     "PUB01-008-A05",
+     "AC-PUB-35",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Scheduled publishing & expiry (VIEW-08); when the caller uses it, the platform will let a schedule be changed or cancelled before it runs."
+    ],
+    [
+     "PUB01-008-A06",
+     "AC-SEC-PUB-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "PUB01-008-A07",
+     "AC-SEC-PUB-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "PUB01-008-A08",
+     "AC-SEC-PUB-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "PUB01-008-A09",
+     "AC-SEC-PUB-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PUB-01": [
+     "A01"
+    ],
+    "AC-SEC-PUB-02": [
+     "A03"
+    ],
+    "AC-SEC-PUB-03": [
+     "A04"
+    ],
+    "AC-SEC-PUB-04": [
+     "A09"
+    ]
+   },
+   "cls": "backend/libs/publishing/src/module.ts, index.ts; backend/apps/platform-api/src/controllers/publishing/review.controller.ts (epic section 9c; the LLD fixes the final names for Scheduled publishing & expiry)",
+   "id": "US-PUB01-008"
+  },
+  {
+   "key": "INT",
+   "name": "Check access, input limits and audit of publishing and document viewer (apis) end to end",
+   "type": "INT",
+   "status": "CONFIRMED-PARTIAL",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-098.1",
+    "FR-098.2",
+    "FR-098.3"
+   ],
+   "workflow": "W14",
+   "wf_steps": "end-to-end run of W14",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "goal": "As a QA engineer, I want one test pack that proves access control, input limits, rate limits and audit for every operation of publishing and document viewer (apis), so that the epic is not released with a hole.",
+   "actor": "QA engineer",
+   "trigger": "A sprint of this epic closes, or a contract of this epic changes.",
+   "flow": [
+    "Run the security suite against every operation of the epic with a caller of each role, a caller of another tenant, and a caller with no sign-in.",
+    "Run the end-to-end flow of the epic workflows against the test data sets of the project.",
+    "Save the results in the security folder of the sprint."
+   ],
+   "alt": [
+    "A test fails: the owner of the contract is the first suspect (contract rule); the defect goes to the story that owns the contract."
+   ],
+   "states": "Pack planned → run → results saved; failed tests become defects.",
+   "fields": [],
+   "entities": [
+    "Test data sets of the project (tests/data), not production data"
+   ],
+   "rules": [
+    "Every operation is covered by at least one test per caller type.",
+    "No test uses real documents or real people; only the synthetic test data of the project."
+   ],
+   "vals": [],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Review and approval (INTERNAL-TBD-Future; EPIC-REV-01): Approved state of a document",
+    "Viewer components (INTERNAL-TBD-Future; Client UI stream): Share and view APIs",
+    "Uses the test data seed and reset scripts (S15) and the security suite folder."
+   ],
+   "algo": [
+    "Seed the test data sets.",
+    "For each operation of the epic, call it as each caller type and check the answer against the contract.",
+    "Check that every change wrote one audit entry and every refusal wrote a security-log entry.",
+    "Reset the test data and save the results."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PUB01-009-A01",
+     "AC-SEC-PUB-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "PUB01-009-A02",
+     "AC-SEC-PUB-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "PUB01-009-A03",
+     "AC-SEC-PUB-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "PUB01-009-A04",
+     "AC-SEC-PUB-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PUB-01": [
+     "A01"
+    ],
+    "AC-SEC-PUB-02": [
+     "A03"
+    ],
+    "AC-SEC-PUB-03": [
+     "A04"
+    ],
+    "AC-SEC-PUB-04": [
+     "A09"
+    ]
+   },
+   "cls": "Test pack under `tests/` (the LLD names files); no production class.",
+   "tbd": [
+    "TBD-Future: EPIC-REV-01",
+    "TBD-Future: Client UI stream"
+   ],
+   "id": "US-PUB01-009"
+  }
+ ]
+}

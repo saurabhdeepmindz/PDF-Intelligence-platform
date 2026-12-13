@@ -1,0 +1,252 @@
+{
+ "WF-02": [
+  {
+   "action": "New tenant",
+   "to": "WF-04",
+   "hash": "new",
+   "view": "",
+   "note": "Opens Tenants with the New tenant drawer"
+  },
+  {
+   "action": "Refresh",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Updates the 'updated' time and shows a toast"
+  },
+  {
+   "action": "Active tenants tile / View all",
+   "to": "WF-04",
+   "hash": "",
+   "view": "",
+   "note": "Opens the Tenants list; the count follows the shared tenants list"
+  },
+  {
+   "action": "Jobs running tile",
+   "to": "WF-14",
+   "hash": "",
+   "view": "",
+   "note": "Opens Jobs and Logs"
+  },
+  {
+   "action": "Failed in 24 hours tile",
+   "to": "WF-14",
+   "hash": "status=Failed",
+   "view": "",
+   "note": "Opens Jobs and Logs filtered to failed jobs"
+  },
+  {
+   "action": "Documents processed tile",
+   "to": "WF-16",
+   "hash": "",
+   "view": "",
+   "note": "Opens Usage and Billing Export"
+  },
+  {
+   "action": "Tenant row",
+   "to": "WF-05",
+   "hash": "",
+   "view": "",
+   "note": "Opens the configuration of that tenant"
+  },
+  {
+   "action": "Service health Open / rows",
+   "to": "WF-17",
+   "hash": "",
+   "view": "",
+   "note": "Opens Health and Status (AI services row opens WF-10)"
+  },
+  {
+   "action": "Alerts View",
+   "to": "WF-17",
+   "hash": "",
+   "view": "",
+   "note": "Opens Health and Status"
+  }
+ ],
+ "WF-04": [
+  {
+   "action": "New tenant",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Drawer; name (required, no duplicate), plan, starting configuration, administrator e-mail (valid); Create adds an Onboarding tenant, highlights it, toast"
+  },
+  {
+   "action": "Search, Status and Plan filters, column sorting, Export list",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Filter and sort the list; export shows a toast"
+  },
+  {
+   "action": "Open",
+   "to": "WF-05",
+   "hash": "",
+   "view": "",
+   "note": "Makes the tenant current and opens its configuration"
+  },
+  {
+   "action": "Suspend / Resume",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Confirm dialog, then status changes in the shared tenants list"
+  },
+  {
+   "action": "Row menu: Delete tenant",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Danger confirm, tenant removed from the list"
+  }
+ ],
+ "WF-05": [
+  {
+   "action": "Limits, modules, pipeline, AI model set, retention, branding, who may change what",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Editable with validation; Save changes stores them per tenant and writes the change history; Discard changes asks to confirm"
+  },
+  {
+   "action": "Change history / Back to settings",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Switches between the settings and the history of changes"
+  },
+  {
+   "action": "Semantic search toggle",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Toast: not on this plan"
+  },
+  {
+   "action": "See the plan and quotas",
+   "to": "WF-15",
+   "hash": "",
+   "view": "",
+   "note": "Opens Plans and Quotas"
+  },
+  {
+   "action": "Open Pipelines and Profiles / Open AI Providers",
+   "to": "WF-13",
+   "hash": "",
+   "view": "",
+   "note": "Opens WF-13 (AI Providers opens WF-10)"
+  },
+  {
+   "action": "Breadcrumb Tenants",
+   "to": "WF-04",
+   "hash": "",
+   "view": "",
+   "note": "Back to the tenants list"
+  }
+ ],
+ "WF-06": [
+  {
+   "action": "Isolation tier cards",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Show the current tier; choosing another shows why it cannot be changed here"
+  },
+  {
+   "action": "Plan a move to another tier",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Drawer; planned move shown with Cancel the move (confirm)"
+  },
+  {
+   "action": "Add key",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Drawer with validation; key shown masked afterwards"
+  },
+  {
+   "action": "Test / Withdraw / Supply again",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Test toast; Withdraw with danger confirm changes status; Supply again restores"
+  },
+  {
+   "action": "Region and Applies to",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Region change asks to confirm; stored per tenant"
+  },
+  {
+   "action": "Breadcrumb",
+   "to": "WF-04",
+   "hash": "",
+   "view": "",
+   "note": "Tenants and tenant name (WF-05)"
+  }
+ ],
+ "WF-08": [
+  {
+   "action": "Tabs Application keys / Single sign-in",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Switch tab"
+  },
+  {
+   "action": "New key",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Drawer with validation (name, duplicate, expiry date); then a drawer shows the secret once; afterwards only a masked value is shown"
+  },
+  {
+   "action": "Cancel key",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Danger confirm, status becomes Cancelled"
+  },
+  {
+   "action": "Single sign-in Save / Test the connection",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Validates issuer, certificate and attributes, saves, toast; test shows a toast"
+  }
+ ],
+ "WF-09": [
+  {
+   "action": "Encryption and secure-link lists",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Editable; Save checks default lifetime is not longer than the longest"
+  },
+  {
+   "action": "Add address / Remove",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Drawer with address or range validation and duplicate check; Remove asks to confirm"
+  },
+  {
+   "action": "Save",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "If the list would not include the admin's own address a warning dialog offers Back or Save anyway"
+  },
+  {
+   "action": "Discard changes",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Restores the saved settings"
+  }
+ ]
+}

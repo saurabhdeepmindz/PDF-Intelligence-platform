@@ -1,0 +1,1468 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>TESTCASES-EPIC-DEV-01-v0.1</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>TESTCASES-EPIC-DEV-01-v0.1</h1><p>PDF Intelligence Platform</p><a class='btn' href='../../../testcases-index.html'>Back</a></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#summary'>Summary</a></li><li><a href='#us-dev01-001-developer-portal-screen'>US-DEV01-001 - Developer Portal screen</a><ul><li><a href='#acceptance-criteria-to-test-cases'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-dev01-002-api-versions-and-limits-screen'>US-DEV01-002 - API Versions and Limits screen</a><ul><li><a href='#acceptance-criteria-to-test-cases_1'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_1'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_1'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-dev01-003-language-sdks-platform-rules'>US-DEV01-003 - Language SDKs: platform rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_2'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_2'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li><li><a href='#us-dev01-004-rest-api-platform-rules'>US-DEV01-004 - REST API: platform rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_3'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_3'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li><li><a href='#us-dev01-005-embeddable-ui-components-platform-rules'>US-DEV01-005 - Embeddable UI components: platform rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_4'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_4'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li><li><a href='#us-dev01-006-embedded-in-process-mode-platform-rules'>US-DEV01-006 - Embedded / in-process mode: platform rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_5'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_5'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li><li><a href='#us-dev01-007-api-keys-oauth-clients-server-rules'>US-DEV01-007 - API keys &amp; OAuth clients: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_6'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_6'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_2'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-dev01-008-developer-portal-docs-server-rules'>US-DEV01-008 - Developer portal &amp; docs: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_7'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_7'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_3'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-dev01-009-api-versioning-backward-compatibility-server-rules'>US-DEV01-009 - API versioning &amp; backward compatibility: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_8'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_8'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_4'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-dev01-010-cli-tool-platform-rules'>US-DEV01-010 - CLI tool: platform rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_9'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_9'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li><li><a href='#us-dev01-011-idempotency-rate-limit-headers-server-rules'>US-DEV01-011 - Idempotency &amp; rate-limit headers: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_10'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_10'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_5'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-dev01-012-check-access-input-limits-and-audit-of-developer-portal-api-versions-limits-and-oauth-clients-end-to-end'>US-DEV01-012 - Check access, input limits and audit of developer portal, api versions, limits and oauth clients end to end</a><ul><li><a href='#acceptance-criteria-to-test-cases_11'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_11'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li></ul></nav><div class='wrap'><h1 id="test-cases-epic-dev-01-v01">Test cases - EPIC-DEV-01 (v0.1)</h1>
+<p>Built by <code>build_cases.py</code> from <code>stories.json</code> and the tags <code>@tc</code> and <code>@ac</code> in the test files. Do not edit by hand: change the story or the test and run again.</p>
+<h2 id="summary">Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stories</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Acceptance criteria</td>
+<td>75</td>
+</tr>
+<tr>
+<td>Criteria with an automated test case</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Criteria without one (gap)</td>
+<td>75</td>
+</tr>
+<tr>
+<td>Automated test cases found for these stories</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Proposed cases (no test yet)</td>
+<td>213</td>
+</tr>
+</tbody>
+</table>
+<p>Letters (v1.1): per criterion J Jest or Vitest, P pytest, E Playwright (same IDs as the story test plan), S security, C contract; extra cases V validation, N negative or error, W workflow journey, K keyboard.</p>
+<h2 id="us-dev01-001-developer-portal-screen">US-DEV01-001 - Developer Portal screen</h2>
+<p>Type FE | workflow W21, W33 | screens PADM-20</p>
+<h3 id="acceptance-criteria-to-test-cases">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEV01-001-A01</td>
+<td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: Tabs Guides / Sandbox; then switches tab.</td>
+<td>TC-DEV01-001-J01 (proposed), TC-DEV01-001-E01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-001-A02</td>
+<td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: New guide / Edit; then drawer with validation; saves; highlights; audit row.</td>
+<td>TC-DEV01-001-J02 (proposed), TC-DEV01-001-E02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-001-A03</td>
+<td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: Published toggle; then publish or unpublish a guide; audit row.</td>
+<td>TC-DEV01-001-J03 (proposed), TC-DEV01-001-E03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-001-A04</td>
+<td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: Row menu &gt; Delete guide; then confirm, removes.</td>
+<td>TC-DEV01-001-J04 (proposed), TC-DEV01-001-E04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-001-A05</td>
+<td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: Reset now; then confirm, records reset time, audit row.</td>
+<td>TC-DEV01-001-J05 (proposed), TC-DEV01-001-E05 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-001-A06</td>
+<td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: Who may see the portal toggles; then confirm for public; audit row.</td>
+<td>TC-DEV01-001-J06 (proposed), TC-DEV01-001-E06 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-001-A07</td>
+<td>Given the Developer Portal screen is open for an allowed role; then applies to (Column): The platform version each guide applies to.</td>
+<td>TC-DEV01-001-J07 (proposed), TC-DEV01-001-E07 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-001-A08</td>
+<td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td>
+<td>TC-DEV01-001-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-001-A09</td>
+<td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td>
+<td>TC-DEV01-001-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-001-N01</td>
+<td>negative or error</td>
+<td>State drawn: Empty guides list</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-V01</td>
+<td>validation</td>
+<td>Any field: Type, length and format as in the contract -&gt; The server answers 422 with the field name</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-W01</td>
+<td>workflow</td>
+<td>Journey W21, W33: the steps of the workflow that touch this story (W21 steps of the user)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-001-C02</td>
+<td>API-DEV-02</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-C05</td>
+<td>API-DEV-05</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-C06</td>
+<td>API-DEV-06</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-C07</td>
+<td>API-DEV-07</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-C01</td>
+<td>API-DEV-01</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-dev01-002-api-versions-and-limits-screen">US-DEV01-002 - API Versions and Limits screen</h2>
+<p>Type FE | workflow W21, W33 | screens PADM-21</p>
+<h3 id="acceptance-criteria-to-test-cases_1">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEV01-002-A01</td>
+<td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Tabs Versions / Rate limits; then switch tab.</td>
+<td>TC-DEV01-002-J01 (proposed), TC-DEV01-002-E01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-002-A02</td>
+<td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Add a version; then drawer with version name (format and duplicate checks); optionally makes it current, with a confirm that deprecates the old one; toast and highlighted row.</td>
+<td>TC-DEV01-002-J02 (proposed), TC-DEV01-002-E02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-002-A03</td>
+<td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Change log; then drawer with sample change-log entries.</td>
+<td>TC-DEV01-002-J03 (proposed), TC-DEV01-002-E03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-002-A04</td>
+<td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Row menu &gt; Deprecate this version; then confirm, then status Deprecated with end date from the support period.</td>
+<td>TC-DEV01-002-J04 (proposed), TC-DEV01-002-E04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-002-A05</td>
+<td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Minimum support period; then dropdown; saved with toast.</td>
+<td>TC-DEV01-002-J05 (proposed), TC-DEV01-002-E05 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-002-A06</td>
+<td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Rate limits &gt; Edit; then drawer with per-minute and per-day validation; saved with toast.</td>
+<td>TC-DEV01-002-J06 (proposed), TC-DEV01-002-E06 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-002-A07</td>
+<td>Given the API Versions and Limits screen is open for an allowed role; then ends (Column): The end date of a deprecated version.</td>
+<td>TC-DEV01-002-J07 (proposed), TC-DEV01-002-E07 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-002-A08</td>
+<td>Given the API Versions and Limits screen is open for an allowed role; then deprecation policy (Field): How long an old version is supported.</td>
+<td>TC-DEV01-002-J08 (proposed), TC-DEV01-002-E08 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-002-A09</td>
+<td>Given the API Versions and Limits screen is open for an allowed role; then headers and repeats (Note): Every response shows the limit and what is left; a repeated request is carried out once.</td>
+<td>TC-DEV01-002-J09 (proposed), TC-DEV01-002-E09 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-002-A10</td>
+<td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td>
+<td>TC-DEV01-002-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-002-A11</td>
+<td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td>
+<td>TC-DEV01-002-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_1">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-002-N01</td>
+<td>negative or error</td>
+<td>The server refuses the action (permission, validation or limit): the screen shows the message of the contract and keeps the user's input.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-V01</td>
+<td>validation</td>
+<td>Deprecation policy: How long an old version is supported. -&gt; Shown beside the field; the server re-checks and answers 422 with the field name</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-W01</td>
+<td>workflow</td>
+<td>Journey W21, W33: the steps of the workflow that touch this story (W21 steps of the user)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_1">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-002-C03</td>
+<td>API-DEV-03</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-C04</td>
+<td>API-DEV-04</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-dev01-003-language-sdks-platform-rules">US-DEV01-003 - Language SDKs: platform rules</h2>
+<p>Type BE | workflow W21, W33 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_2">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEV01-003-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses it, the platform will provide client SDKs, starting with Python and JavaScript/TypeScript, which fit the platform's own stack (DEV-01).</td>
+<td>TC-DEV01-003-J01 (proposed), TC-DEV01-003-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-003-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses it, the platform will then provide SDKs for other languages, in an order agreed with the customer (DEV-01).</td>
+<td>TC-DEV01-003-J02 (proposed), TC-DEV01-003-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-003-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses it, every SDK will offer the same operations, names and behaviour as the REST operations it wraps.</td>
+<td>TC-DEV01-003-J03 (proposed), TC-DEV01-003-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-003-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses it, every SDK will be versioned and will state which platform versions it works with.</td>
+<td>TC-DEV01-003-J04 (proposed), TC-DEV01-003-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-003-A05</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses it, the SDKs will be delivered after the REST operations and the administration console, as the third step of the first stream.</td>
+<td>TC-DEV01-003-J05 (proposed), TC-DEV01-003-P05 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_2">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-003-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-N04</td>
+<td>negative or error</td>
+<td>The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-N05</td>
+<td>negative or error</td>
+<td>The credential is lost or its secret was not saved. The administrator cancels it and creates a new one.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-W01</td>
+<td>workflow</td>
+<td>Journey W21, W33: the steps of the workflow that touch this story (W21 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-dev01-004-rest-api-platform-rules">US-DEV01-004 - REST API: platform rules</h2>
+<p>Type BE | workflow W21, W33 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_3">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEV01-004-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, the platform will provide a documented, versioned REST API that covers every feature of the platform (DEV-02).</td>
+<td>TC-DEV01-004-J01 (proposed), TC-DEV01-004-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-004-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, the platform will publish an OpenAPI specification that describes every request and response (DEV-02).</td>
+<td>TC-DEV01-004-J02 (proposed), TC-DEV01-004-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-004-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, every response will use a consistent format, including a consistent form for errors with a reason and a code.</td>
+<td>TC-DEV01-004-J03 (proposed), TC-DEV01-004-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-004-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, long lists will be returned in pages, with a clear way to ask for the next page.</td>
+<td>TC-DEV01-004-J04 (proposed), TC-DEV01-004-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-004-A05</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, every request will be limited to the tenant it is authorised for.</td>
+<td>TC-DEV01-004-J05 (proposed), TC-DEV01-004-P05 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_3">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-004-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-N04</td>
+<td>negative or error</td>
+<td>The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-N05</td>
+<td>negative or error</td>
+<td>The credential is lost or its secret was not saved. The administrator cancels it and creates a new one.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-W01</td>
+<td>workflow</td>
+<td>Journey W21, W33: the steps of the workflow that touch this story (W21 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-dev01-005-embeddable-ui-components-platform-rules">US-DEV01-005 - Embeddable UI components: platform rules</h2>
+<p>Type BE | workflow W21, W33 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_4">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEV01-005-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the caller uses it, the platform will provide an upload widget, a structure editor, a viewer and a feedback panel as embeddable web components (DEV-03).</td>
+<td>TC-DEV01-005-J01 (proposed), TC-DEV01-005-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-005-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the caller uses it, each component will work with the platform's REST operations and the signed-in user's permissions.</td>
+<td>TC-DEV01-005-J02 (proposed), TC-DEV01-005-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-005-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the caller uses it, the host application will be able to adjust the colours, fonts and wording of a component to match its own look.</td>
+<td>TC-DEV01-005-J03 (proposed), TC-DEV01-005-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-005-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the caller uses it, the components will be delivered in the client-side stream, after the REST operations, the administration console and the SDKs.</td>
+<td>TC-DEV01-005-J04 (proposed), TC-DEV01-005-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_4">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-005-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-005-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-005-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-005-N04</td>
+<td>negative or error</td>
+<td>The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-005-N05</td>
+<td>negative or error</td>
+<td>The credential is lost or its secret was not saved. The administrator cancels it and creates a new one.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-005-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-005-W01</td>
+<td>workflow</td>
+<td>Journey W21, W33: the steps of the workflow that touch this story (W21 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-dev01-006-embedded-in-process-mode-platform-rules">US-DEV01-006 - Embedded / in-process mode: platform rules</h2>
+<p>Type BE | workflow W21, W33 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_5">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEV01-006-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the caller uses it, the platform will allow the core extraction to be used as a library inside an application, without a server, where licensing allows (DEV-04).</td>
+<td>TC-DEV01-006-J01 (proposed), TC-DEV01-006-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-006-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the caller uses it, the embedded mode will give the same results for the same document as the server mode.</td>
+<td>TC-DEV01-006-J02 (proposed), TC-DEV01-006-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-006-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the caller uses it, the platform will state which capabilities are available in the embedded mode and which need the server.</td>
+<td>TC-DEV01-006-J03 (proposed), TC-DEV01-006-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-006-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the caller uses it, the library will work without an internet connection, in line with the offline deployment principle.</td>
+<td>TC-DEV01-006-J04 (proposed), TC-DEV01-006-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_5">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-006-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-006-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-006-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-006-N04</td>
+<td>negative or error</td>
+<td>The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-006-N05</td>
+<td>negative or error</td>
+<td>The credential is lost or its secret was not saved. The administrator cancels it and creates a new one.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-006-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-006-W01</td>
+<td>workflow</td>
+<td>Journey W21, W33: the steps of the workflow that touch this story (W21 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-dev01-007-api-keys-oauth-clients-server-rules">US-DEV01-007 - API keys &amp; OAuth clients: server rules</h2>
+<p>Type BE | workflow W21, W33 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_6">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEV01-007-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the caller uses it, a tenant will be able to create and cancel credentials, as API keys and OAuth clients, for itself without help from the solution provider (DEV-05).</td>
+<td>TC-DEV01-007-J01 (proposed), TC-DEV01-007-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-007-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the caller uses it, credentials will be issued per tenant and per application (DEV-05).</td>
+<td>TC-DEV01-007-J02 (proposed), TC-DEV01-007-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-007-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the caller uses it, a secret will be shown once when it is created and will never be shown again.</td>
+<td>TC-DEV01-007-J03 (proposed), TC-DEV01-007-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-007-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the caller uses it, each credential will carry limits on what it may do and will be cancellable at once.</td>
+<td>TC-DEV01-007-J04 (proposed), TC-DEV01-007-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-007-A05</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the caller uses it, the last-used time of each credential will be recorded and shown to the administrator.</td>
+<td>TC-DEV01-007-J05 (proposed), TC-DEV01-007-P05 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-007-A06</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-DEV01-007-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-007-A07</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-DEV01-007-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-007-A08</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-DEV01-007-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-007-A09</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-DEV01-007-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_6">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-007-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-N04</td>
+<td>negative or error</td>
+<td>The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-N05</td>
+<td>negative or error</td>
+<td>The credential is lost or its secret was not saved. The administrator cancels it and creates a new one.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-W01</td>
+<td>workflow</td>
+<td>Journey W21, W33: the steps of the workflow that touch this story (W21 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_2">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-007-C09</td>
+<td>API-ACC-09</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-C10</td>
+<td>API-ACC-10</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-C12</td>
+<td>API-ACC-12</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-C11</td>
+<td>API-ACC-11</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-C05</td>
+<td>API-DEV-05</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-C06</td>
+<td>API-DEV-06</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-C07</td>
+<td>API-DEV-07</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-dev01-008-developer-portal-docs-server-rules">US-DEV01-008 - Developer portal &amp; docs: server rules</h2>
+<p>Type BE | workflow W21, W33 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_7">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEV01-008-A01</td>
+<td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td>
+<td>TC-DEV01-008-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-008-A02</td>
+<td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td>
+<td>TC-DEV01-008-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-008-A03</td>
+<td>Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.</td>
+<td>TC-DEV01-008-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-008-A04</td>
+<td>Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result.</td>
+<td>TC-DEV01-008-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-008-A05</td>
+<td>Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result.</td>
+<td>TC-DEV01-008-S05 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-008-A06</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Developer portal &amp; docs (DEV-06); when the caller uses it, the portal will show which version of the platform each guide applies to.</td>
+<td>TC-DEV01-008-J01 (proposed), TC-DEV01-008-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_7">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-008-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-008-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-008-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-008-N04</td>
+<td>negative or error</td>
+<td>The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-008-N05</td>
+<td>negative or error</td>
+<td>The credential is lost or its secret was not saved. The administrator cancels it and creates a new one.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-008-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-008-W01</td>
+<td>workflow</td>
+<td>Journey W21, W33: the steps of the workflow that touch this story (W21 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_3">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-008-C03</td>
+<td>API-DEV-03</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-008-C04</td>
+<td>API-DEV-04</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-dev01-009-api-versioning-backward-compatibility-server-rules">US-DEV01-009 - API versioning &amp; backward compatibility: server rules</h2>
+<p>Type BE | workflow W21, W33 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_8">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEV01-009-A01</td>
+<td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td>
+<td>TC-DEV01-009-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-009-A02</td>
+<td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td>
+<td>TC-DEV01-009-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-009-A03</td>
+<td>Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.</td>
+<td>TC-DEV01-009-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-009-A04</td>
+<td>Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result.</td>
+<td>TC-DEV01-009-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-009-A05</td>
+<td>Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result.</td>
+<td>TC-DEV01-009-S05 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-009-A06</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API versioning &amp; backward compatibility (DEV-07); when the caller uses it, a response to an old version will carry a notice of its coming end date.</td>
+<td>TC-DEV01-009-J01 (proposed), TC-DEV01-009-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-009-A07</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API versioning &amp; backward compatibility (DEV-07); when the caller uses it, the platform will list changes between versions in a published change log.</td>
+<td>TC-DEV01-009-J02 (proposed), TC-DEV01-009-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_8">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-009-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-009-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-009-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-009-N04</td>
+<td>negative or error</td>
+<td>The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-009-N05</td>
+<td>negative or error</td>
+<td>The credential is lost or its secret was not saved. The administrator cancels it and creates a new one.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-009-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-009-W01</td>
+<td>workflow</td>
+<td>Journey W21, W33: the steps of the workflow that touch this story (W21 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_4">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-009-C01</td>
+<td>API-DEV-01</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-dev01-010-cli-tool-platform-rules">US-DEV01-010 - CLI tool: platform rules</h2>
+<p>Type BE | workflow W21, W33 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_9">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEV01-010-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, the platform will provide a command-line tool for batch jobs, testing and administration (DEV-08).</td>
+<td>TC-DEV01-010-J01 (proposed), TC-DEV01-010-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-010-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, the tool will use the same REST operations and credentials as every other consumer.</td>
+<td>TC-DEV01-010-J02 (proposed), TC-DEV01-010-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-010-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, the tool will print results in a form that a person can read and in a form that a program can read.</td>
+<td>TC-DEV01-010-J03 (proposed), TC-DEV01-010-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-010-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, a command that fails will end with a clear message and a code that scripts can test.</td>
+<td>TC-DEV01-010-J04 (proposed), TC-DEV01-010-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_9">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-010-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-010-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-010-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-010-N04</td>
+<td>negative or error</td>
+<td>The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-010-N05</td>
+<td>negative or error</td>
+<td>The credential is lost or its secret was not saved. The administrator cancels it and creates a new one.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-010-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-010-W01</td>
+<td>workflow</td>
+<td>Journey W21, W33: the steps of the workflow that touch this story (W21 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-dev01-011-idempotency-rate-limit-headers-server-rules">US-DEV01-011 - Idempotency &amp; rate-limit headers: server rules</h2>
+<p>Type BE | workflow W21, W33 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_10">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEV01-011-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency &amp; rate-limit headers (DEV-09); when the caller uses it, a request refused because of a limit will say when the caller may try again.</td>
+<td>TC-DEV01-011-J01 (proposed), TC-DEV01-011-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-011-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency &amp; rate-limit headers (DEV-09); when the caller uses it, a repeated request will return the original answer for a period set by the platform.</td>
+<td>TC-DEV01-011-J02 (proposed), TC-DEV01-011-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-011-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency &amp; rate-limit headers (DEV-09); when the caller uses it, limits will be applied per tenant and per credential, and will follow the tenant's plan.</td>
+<td>TC-DEV01-011-J03 (proposed), TC-DEV01-011-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-011-A04</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-DEV01-011-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-011-A05</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-DEV01-011-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-011-A06</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-DEV01-011-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-011-A07</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-DEV01-011-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_10">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-011-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-011-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-011-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-011-N04</td>
+<td>negative or error</td>
+<td>The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-011-N05</td>
+<td>negative or error</td>
+<td>The credential is lost or its secret was not saved. The administrator cancels it and creates a new one.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-011-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-011-W01</td>
+<td>workflow</td>
+<td>Journey W21, W33: the steps of the workflow that touch this story (W21 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_5">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-011-C02</td>
+<td>API-DEV-02</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-dev01-012-check-access-input-limits-and-audit-of-developer-portal-api-versions-limits-and-oauth-clients-end-to-end">US-DEV01-012 - Check access, input limits and audit of developer portal, api versions, limits and oauth clients end to end</h2>
+<p>Type INT | workflow W21, W33 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_11">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEV01-012-A01</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-DEV01-012-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-012-A02</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-DEV01-012-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-012-A03</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-DEV01-012-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>DEV01-012-A04</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-DEV01-012-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_11">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-012-N01</td>
+<td>negative or error</td>
+<td>A test fails: the owner of the contract is the first suspect (contract rule); the defect goes to the story that owns the contract.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-DEV01-012-W01</td>
+<td>workflow</td>
+<td>Journey W21, W33: the steps of the workflow that touch this story (end-to-end run of W21, W33)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

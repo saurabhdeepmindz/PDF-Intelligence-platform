@@ -1,0 +1,616 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Sub-tasks - US-PLT00-003</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Sub-tasks - US-PLT00-003</h1><p>PDF Intelligence Platform, v0.1</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-and-status'>1. Purpose and status</a></li><li><a href='#2-acceptance-criteria-and-tests'>2. Acceptance criteria and tests</a></li><li><a href='#3-what-must-exist-first'>3. What must exist first</a></li><li><a href='#4-work-order-test-first'>4. Work order (test first)</a></li><li><a href='#5-the-sub-tasks'>5. The sub-tasks</a><ul><li><a href='#st-plt00-003-be-04-sessionverifier-service'>ST-PLT00-003-BE-04 - SessionVerifier (service)</a></li><li><a href='#st-plt00-003-be-03-secretmasker-platform'>ST-PLT00-003-BE-03 - SecretMasker (platform)</a></li><li><a href='#st-plt00-003-be-05-refreshtokenconsumer-service'>ST-PLT00-003-BE-05 - RefreshTokenConsumer (service)</a></li><li><a href='#st-plt00-003-be-06-sessionendservice-service'>ST-PLT00-003-BE-06 - SessionEndService (service)</a></li></ul></li><li><a href='#6-trace-of-the-storys-sub-tasks'>6. Trace of the story&#x27;s sub-tasks</a></li><li><a href='#7-rules-for-the-developer'>7. Rules for the developer</a></li><li><a href='#8-open-points'>8. Open points</a></li><li><a href='#9-version-history'>9. Version history</a></li></ul></nav><div class='wrap'><h1 id="sub-tasks-us-plt00-003-baseline-controls-session-credentials-and-secrets">Sub-tasks - US-PLT00-003 Baseline controls: Session, credentials and secrets</h1>
+<p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
+<h2 id="1-purpose-and-status">1. Purpose and status</h2>
+<p>Each card below is one piece of work a developer can pick up: it names the file, class and method, what to do, what it needs, the test written first and when it is done. The IDs were reserved by the LLD and are not changed here.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Story</td>
+<td>US-PLT00-003 - Baseline controls: Session, credentials and secrets (Backend)</td>
+</tr>
+<tr>
+<td>Epic</td>
+<td>EPIC-PLT-00 Security Baseline</td>
+</tr>
+<tr>
+<td>Built from</td>
+<td>Story set v0.1, LLD EPIC-PLT-00 v0.1 section 6.3, API contract draft v1.0.0-draft.1</td>
+</tr>
+<tr>
+<td>Sub-task cards</td>
+<td>4 (ST-PLT00-003-BE-03, ST-PLT00-003-BE-04, ST-PLT00-003-BE-05, ST-PLT00-003-BE-06)</td>
+</tr>
+<tr>
+<td>Contracts</td>
+<td>owns none; uses none</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td>Written in LLD Pass 2 (11 Dec 2026): <code>lld/EPIC-PLT-00/pseudo-code/</code>; each card names its file.</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>0.1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-acceptance-criteria-and-tests">2. Acceptance criteria and tests</h2>
+<p>Security criteria have one security test (S) each; the other criteria have the pair for the story type. Test IDs follow the story page.</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Meaning</th>
+<th>Jest case</th>
+<th>pytest case</th>
+<th>Made to pass by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PLT00-003-A01</td>
+<td>AC-SEC-PLT-06: Given any request over plain HTTP, when it reaches the entry point, then it is redirected or refused; secure transport settings are on for the ...</td>
+<td>TC-PLT00-003-S01 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-003-BE-03</td>
+</tr>
+<tr>
+<td>PLT00-003-A02</td>
+<td>AC-SEC-PLT-07: Given stored business data, files and backups, when the storage settings are read, then encryption at rest is on and keys are held in a key service.</td>
+<td>TC-PLT00-003-S02 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-003-BE-03</td>
+</tr>
+<tr>
+<td>PLT00-003-A03</td>
+<td>AC-SEC-PLT-08: Given the database after a password or token is saved, when the stored value is read, then it is a salted hash, never the original.</td>
+<td>TC-PLT00-003-S03 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-003-BE-03</td>
+</tr>
+<tr>
+<td>PLT00-003-A04</td>
+<td>AC-SEC-PLT-09: Given the repository, the build images, the test fixtures and the logs, when they are scanned, then no secret, key, token or password is found.</td>
+<td>TC-PLT00-003-S04 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-003-BE-03</td>
+</tr>
+<tr>
+<td>PLT00-003-A05</td>
+<td>AC-SEC-PLT-10: Given a response or a log line that carries a sensitive field, when it is produced, then the field is masked or left out.</td>
+<td>TC-PLT00-003-S05 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-003-BE-03</td>
+</tr>
+<tr>
+<td>PLT00-003-A06</td>
+<td>AC-SEC-PLT-11: Given a response that carries sensitive data (sign-in, personal data, documents, tokens), when it is returned, then it tells browsers and proxies not ...</td>
+<td>TC-PLT00-003-S06 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-003-BE-03</td>
+</tr>
+<tr>
+<td>PLT00-003-A07</td>
+<td>AC-SEC-PLT-12: Given a token, session value, reset link or one-time value, when it is created, then it comes from the platform's cryptographically secure random ...</td>
+<td>TC-PLT00-003-S07 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-003-BE-03</td>
+</tr>
+<tr>
+<td>PLT00-003-A08</td>
+<td>AC-SEC-PLT-37: Given the stated number of failed sign-ins, when another is tried, then the account is locked for the stated time and there is a way to unlock it.</td>
+<td>TC-PLT00-003-S08 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-003-BE-04</td>
+</tr>
+<tr>
+<td>PLT00-003-A09</td>
+<td>AC-SEC-PLT-38: Given an idle or old session, when a request arrives after the limit, then it is refused; sign-out ends the session on the server; refresh values are ...</td>
+<td>TC-PLT00-003-S09 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-003-BE-04</td>
+</tr>
+<tr>
+<td>PLT00-003-A10</td>
+<td>AC-SEC-PLT-39: Given repeated sign-in or reset requests, when the limit is passed, then they are limited; the answer does not say whether the account exists.</td>
+<td>TC-PLT00-003-S10 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-003-BE-04</td>
+</tr>
+<tr>
+<td>PLT00-003-A11</td>
+<td>AC-SEC-PLT-40: Given a valid single sign-on identity with no application account (or the identity service down), when sign-in is tried, then the refusal or the ...</td>
+<td>TC-PLT00-003-S11 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-003-BE-04</td>
+</tr>
+<tr>
+<td>PLT00-003-A12</td>
+<td>AC-SEC-PLT-41: Given a cookie that holds a session value, when it is set, then it is not readable by page scripts, is sent only over secure transport and is not ...</td>
+<td>TC-PLT00-003-S12 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-003-BE-04</td>
+</tr>
+<tr>
+<td>PLT00-003-A13</td>
+<td>AC-SEC-PLT-42: Given a role the project names as most privileged, when a person with that role signs in, then a second proof is required (or the project records why ...</td>
+<td>TC-PLT00-003-S13 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-003-BE-04</td>
+</tr>
+<tr>
+<td>PLT00-003-A14</td>
+<td>AC-SEC-PLT-57: Given a stored file, output or record of a tenant, when the storage is read directly, then it is encrypted with that tenant's own data key, wrapped ...</td>
+<td>TC-PLT00-003-S14 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-003-BE-03</td>
+</tr>
+<tr>
+<td>PLT00-003-A15</td>
+<td>AC-SEC-PLT-59: Given two requests that arrive at the same moment with the same refresh value, when both are handled, then only one succeeds and one new session is issued; the other is refused and treated as a reuse.</td>
+<td>TC-PLT00-003-S15 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-003-BE-05</td>
+</tr>
+<tr>
+<td>PLT00-003-A16</td>
+<td>AC-SEC-PLT-60: Given a session that ends for any reason (sign-out, idle or absolute time-out, reuse, account lock, role removal, administrator action), when it ends, then it is revoked, removed from the user's list of active sessions and an audit entry is written, all by one shared function.</td>
+<td>TC-PLT00-003-S16 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-003-BE-06</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-what-must-exist-first">3. What must exist first</h2>
+<p>Nothing: this epic is the foundation. Its cards build the shared security classes that every other epic reuses.</p>
+<h2 id="4-work-order-test-first">4. Work order (test first)</h2>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Sub-task</th>
+<th>Tests to write first</th>
+<th>Then write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ST-PLT00-003-BE-06</td>
+<td>TC-PLT00-003-S16</td>
+<td><code>SessionEndService</code>: end() - Revoke the session, remove it from the user's active list and write the audit entry; the one path for every ending</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ST-PLT00-003-BE-05</td>
+<td>TC-PLT00-003-S15</td>
+<td><code>RefreshTokenConsumer</code>: consume() - Check a refresh value and mark it used in one atomic step; refuse a second use</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ST-PLT00-003-BE-04</td>
+<td>TC-PLT00-003-S08, TC-PLT00-003-S09, TC-PLT00-003-S10, TC-PLT00-003-S11</td>
+<td><code>SessionVerifier</code>: verify() - Check the sign-in, the session age and the lock state</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ST-PLT00-003-BE-03</td>
+<td>TC-PLT00-003-S01, TC-PLT00-003-S02, TC-PLT00-003-S03, TC-PLT00-003-S04</td>
+<td><code>SecretMasker</code>: mask() - Show a secret only in masked form</td>
+</tr>
+</tbody>
+</table>
+<p>The last card, ST-PLT00-003-BE-03, also closes the story's tests: it holds the story's test files and the final run of all cases in section 2. The LLD reserves no separate test-pack ID; see section 8.</p>
+<h2 id="5-the-sub-tasks">5. The sub-tasks</h2>
+<h3 id="st-plt00-003-be-04-sessionverifier-service">ST-PLT00-003-BE-04 - SessionVerifier (service)</h3>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relative size</td>
+<td>Small</td>
+</tr>
+<tr>
+<td>Files</td>
+<td>backend/libs/identity/src/services/session-verifier.service.ts</td>
+</tr>
+<tr>
+<td>Classes and methods</td>
+<td><code>SessionVerifier</code>: verify() - Check the sign-in, the session age and the lock state</td>
+</tr>
+<tr>
+<td>What to do</td>
+<td>Write the use cases: verify: Check the sign-in, the session age and the lock state (criteria AC-SEC-PLT-37, AC-SEC-PLT-38, AC-SEC-PLT-39, AC-SEC-PLT-40 ...). Keep each method under 30 lines and the class under 250.</td>
+</tr>
+<tr>
+<td>OWASP</td>
+<td>A07 · AC-SEC-PLT-37 · Given the stated number of failed sign-ins, when another is tried, then the account is locked for the stated ...; A07 · AC-SEC-PLT-38 · Given an idle or old session, when a request arrives after the limit, then it is refused; sign-out ends the ...; A07 · AC-SEC-PLT-39 · Given repeated sign-in or reset requests, when the limit is passed, then they are limited; the answer does ...; A07 · AC-SEC-PLT-40 · Given a valid single sign-on identity with no application account (or the identity service down), when ...; A07 · AC-SEC-PLT-41 · Given a cookie that holds a session value, when it is set, then it is not readable by page scripts, is sent ...; A07 · AC-SEC-PLT-42 · Given a role the project names as most privileged, when a person with that role signs in, then a second proof ...</td>
+</tr>
+<tr>
+<td>Depends on</td>
+<td>AccessGuard.canActivate, AuditWriter.write</td>
+</tr>
+<tr>
+<td>Test first</td>
+<td>TC-PLT00-003-S08, TC-PLT00-003-S09, TC-PLT00-003-S10, TC-PLT00-003-S11, TC-PLT00-003-S12, TC-PLT00-003-S13 (written from the criterion before the code; supporting tests carry the same story ID)</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td><code>lld/EPIC-PLT-00/pseudo-code/backend/libs/identity/src/services/session-verifier.service.ts</code> (status pseudo, written in LLD Pass 2). Copy it first and keep the <code>@status</code> and <code>@lld</code> tags.</td>
+</tr>
+<tr>
+<td>Prevention checks</td>
+<td>Identifiers in the path: not applicable (no identifier in a path in this card); Rollback test: not applicable (no multi-row write in this card); Date rule: not applicable (no date comparison in the story rules); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: a call that arrives after the user ended the session is refused</td>
+</tr>
+<tr>
+<td>Done when</td>
+<td>TC-PLT00-003-S08, TC-PLT00-003-S09, TC-PLT00-003-S10, TC-PLT00-003-S11, TC-PLT00-003-S12, TC-PLT00-003-S13 pass; the class is under its size limits; the trace tags name story US-PLT00-003 and the contracts; the security test TC-PLT00-003-S08 of AC-SEC-PLT-37 passes and <code>@owasp A07 AC-SEC-PLT-37</code> is in the class block of the pseudo-code; the security test TC-PLT00-003-S09 of AC-SEC-PLT-38 passes and <code>@owasp A07 AC-SEC-PLT-38</code> is in the class block of the pseudo-code; the security test TC-PLT00-003-S10 of AC-SEC-PLT-39 passes and <code>@owasp A07 AC-SEC-PLT-39</code> is in the class block of the pseudo-code; the security test TC-PLT00-003-S11 of AC-SEC-PLT-40 passes and <code>@owasp A07 AC-SEC-PLT-40</code> is in the class block of the pseudo-code; the security test TC-PLT00-003-S12 of AC-SEC-PLT-41 passes and <code>@owasp A07 AC-SEC-PLT-41</code> is in the class block of the pseudo-code; the security test TC-PLT00-003-S13 of AC-SEC-PLT-42 passes and <code>@owasp A07 AC-SEC-PLT-42</code> is in the class block of the pseudo-code</td>
+</tr>
+</tbody>
+</table>
+<h3 id="st-plt00-003-be-03-secretmasker-platform">ST-PLT00-003-BE-03 - SecretMasker (platform)</h3>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relative size</td>
+<td>Small</td>
+</tr>
+<tr>
+<td>Files</td>
+<td>backend/libs/security/src/secret-masker.ts</td>
+</tr>
+<tr>
+<td>Classes and methods</td>
+<td><code>SecretMasker</code>: mask() - Show a secret only in masked form</td>
+</tr>
+<tr>
+<td>What to do</td>
+<td>Build the shared class as described in the LLD slice; reach it only through the library door.</td>
+</tr>
+<tr>
+<td>OWASP</td>
+<td>A02 · AC-SEC-PLT-06 · Given any request over plain HTTP, when it reaches the entry point, then it is redirected or refused; secure ...; A02 · AC-SEC-PLT-07 · Given stored business data, files and backups, when the storage settings are read, then encryption at rest is ...; A02 · AC-SEC-PLT-08 · Given the database after a password or token is saved, when the stored value is read, then it is a salted ...; A02 · AC-SEC-PLT-09 · Given the repository, the build images, the test fixtures and the logs, when they are scanned, then no ...; A02 · AC-SEC-PLT-10 · Given a response or a log line that carries a sensitive field, when it is produced, then the field is masked ...; A02 · AC-SEC-PLT-11 · Given a response that carries sensitive data (sign-in, personal data, documents, tokens), when it is ...; A02 · AC-SEC-PLT-12 · Given a token, session value, reset link or one-time value, when it is created, then it comes from the ...; A02 · AC-SEC-PLT-57 · Given a stored file, output or record of a tenant, when the storage is read directly, then it is encrypted ...</td>
+</tr>
+<tr>
+<td>Depends on</td>
+<td>none inside this story</td>
+</tr>
+<tr>
+<td>Test first</td>
+<td>TC-PLT00-003-S01, TC-PLT00-003-S02, TC-PLT00-003-S03, TC-PLT00-003-S04, TC-PLT00-003-S05, TC-PLT00-003-S06 (written from the criterion before the code; supporting tests carry the same story ID)</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td><code>lld/EPIC-PLT-00/pseudo-code/backend/libs/security/src/secret-masker.ts</code> (status pseudo, written in LLD Pass 2). Copy it first and keep the <code>@status</code> and <code>@lld</code> tags.</td>
+</tr>
+<tr>
+<td>Prevention checks</td>
+<td>Identifiers in the path: not applicable (not a route); Rollback test: not applicable (no write); Date rule: not applicable (no date comparison in the story rules); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: a call that arrives after the user ended the session is refused</td>
+</tr>
+<tr>
+<td>Done when</td>
+<td>TC-PLT00-003-S01, TC-PLT00-003-S02, TC-PLT00-003-S03, TC-PLT00-003-S04, TC-PLT00-003-S05, TC-PLT00-003-S06 pass; the class is under its size limits; the trace tags name story US-PLT00-003 and the contracts; the security test TC-PLT00-003-S01 of AC-SEC-PLT-06 passes and <code>@owasp A02 AC-SEC-PLT-06</code> is in the class block of the pseudo-code; the security test TC-PLT00-003-S02 of AC-SEC-PLT-07 passes and <code>@owasp A02 AC-SEC-PLT-07</code> is in the class block of the pseudo-code; the security test TC-PLT00-003-S03 of AC-SEC-PLT-08 passes and <code>@owasp A02 AC-SEC-PLT-08</code> is in the class block of the pseudo-code; the security test TC-PLT00-003-S04 of AC-SEC-PLT-09 passes and <code>@owasp A02 AC-SEC-PLT-09</code> is in the class block of the pseudo-code; the security test TC-PLT00-003-S05 of AC-SEC-PLT-10 passes and <code>@owasp A02 AC-SEC-PLT-10</code> is in the class block of the pseudo-code; the security test TC-PLT00-003-S06 of AC-SEC-PLT-11 passes and <code>@owasp A02 AC-SEC-PLT-11</code> is in the class block of the pseudo-code; the security test TC-PLT00-003-S07 of AC-SEC-PLT-12 passes and <code>@owasp A02 AC-SEC-PLT-12</code> is in the class block of the pseudo-code; the security test TC-PLT00-003-S14 of AC-SEC-PLT-57 passes and <code>@owasp A02 AC-SEC-PLT-57</code> is in the class block of the pseudo-code</td>
+</tr>
+</tbody>
+</table>
+<h3 id="st-plt00-003-be-05-refreshtokenconsumer-service">ST-PLT00-003-BE-05 - RefreshTokenConsumer (service)</h3>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relative size</td>
+<td>Small</td>
+</tr>
+<tr>
+<td>Files</td>
+<td>backend/libs/identity/src/services/refresh-token-consumer.service.ts</td>
+</tr>
+<tr>
+<td>Classes and methods</td>
+<td><code>RefreshTokenConsumer</code>: consume() - Check a refresh value and mark it used in one atomic step; refuse a second use</td>
+</tr>
+<tr>
+<td>What to do</td>
+<td>Write the use cases: consume: Check a refresh value and mark it used in one atomic step; refuse a second use (criteria AC-SEC-PLT-59). Keep each method under 30 lines and the class under 250.</td>
+</tr>
+<tr>
+<td>OWASP</td>
+<td>A07 · AC-SEC-PLT-59 · Given two requests that arrive at the same moment with the same refresh value, when both are handled...</td>
+</tr>
+<tr>
+<td>Depends on</td>
+<td>SessionEndService.end</td>
+</tr>
+<tr>
+<td>Test first</td>
+<td>TC-PLT00-003-S15 (written from the criterion before the code; supporting tests carry the same story ID)</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td><code>lld/EPIC-PLT-00/pseudo-code/backend/libs/identity/src/services/refresh-token-consumer.service.ts</code> (status pseudo, written in LLD Pass 2, added 12 Dec 2026). Copy it first and keep the <code>@status</code> and <code>@lld</code> tags.</td>
+</tr>
+<tr>
+<td>Prevention checks</td>
+<td>Identifiers in the path: not applicable (not a route); Rollback test: a forced failure after the value is marked used must not leave a second session; Late call: a refresh that arrives after the session ended is refused; Date rule: not applicable (no date comparison in the story rules); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen)</td>
+</tr>
+<tr>
+<td>Done when</td>
+<td>TC-PLT00-003-S15 pass; the class is under its size limits; the trace tags name story US-PLT00-003 and the contracts; the security test TC-PLT00-003-S15 of AC-SEC-PLT-59 passes and <code>@owasp A07 AC-SEC-PLT-59</code> is in the class block of the pseudo-code</td>
+</tr>
+</tbody>
+</table>
+<h3 id="st-plt00-003-be-06-sessionendservice-service">ST-PLT00-003-BE-06 - SessionEndService (service)</h3>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relative size</td>
+<td>Small</td>
+</tr>
+<tr>
+<td>Files</td>
+<td>backend/libs/identity/src/services/session-end.service.ts</td>
+</tr>
+<tr>
+<td>Classes and methods</td>
+<td><code>SessionEndService</code>: end() - Revoke the session, remove it from the user's active list and write the audit entry; the one path for every ending</td>
+</tr>
+<tr>
+<td>What to do</td>
+<td>Write the use cases: end: Revoke the session, remove it from the user's active list and write the audit entry; the one path for every ending (criteria AC-SEC-PLT-60). Keep each method under 30 lines and the class under 250.</td>
+</tr>
+<tr>
+<td>OWASP</td>
+<td>A07 · AC-SEC-PLT-60 · Given a session that ends for any reason (sign-out, idle or absolute time-out, reuse, account lock, ...</td>
+</tr>
+<tr>
+<td>Depends on</td>
+<td>AuditWriter.write</td>
+</tr>
+<tr>
+<td>Test first</td>
+<td>TC-PLT00-003-S16 (written from the criterion before the code; supporting tests carry the same story ID)</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td><code>lld/EPIC-PLT-00/pseudo-code/backend/libs/identity/src/services/session-end.service.ts</code> (status pseudo, written in LLD Pass 2, added 12 Dec 2026). Copy it first and keep the <code>@status</code> and <code>@lld</code> tags.</td>
+</tr>
+<tr>
+<td>Prevention checks</td>
+<td>Identifiers in the path: not applicable (not a route); Rollback test: a failed audit write must not leave a revoked session without its entry in the list cleanup; Late call: a call that arrives after the session ended is refused; Date rule: not applicable (no date comparison in the story rules); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen)</td>
+</tr>
+<tr>
+<td>Done when</td>
+<td>TC-PLT00-003-S16 pass; the class is under its size limits; the trace tags name story US-PLT00-003 and the contracts; the security test TC-PLT00-003-S16 of AC-SEC-PLT-60 passes and <code>@owasp A07 AC-SEC-PLT-60</code> is in the class block of the pseudo-code</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-trace-of-the-storys-sub-tasks">6. Trace of the story's sub-tasks</h2>
+<table>
+<thead>
+<tr>
+<th>Epic criterion</th>
+<th>Test cases</th>
+<th>Sub-task</th>
+<th>File</th>
+<th>LLD section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AC-SEC-PLT-06</td>
+<td>TC-PLT00-003-S01</td>
+<td>ST-PLT00-003-BE-03</td>
+<td>backend/libs/security/src/secret-masker.ts</td>
+<td>LLD EPIC-PLT-00 section 6.3</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-07</td>
+<td>TC-PLT00-003-S02</td>
+<td>ST-PLT00-003-BE-03</td>
+<td>backend/libs/security/src/secret-masker.ts</td>
+<td>LLD EPIC-PLT-00 section 6.3</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-08</td>
+<td>TC-PLT00-003-S03</td>
+<td>ST-PLT00-003-BE-03</td>
+<td>backend/libs/security/src/secret-masker.ts</td>
+<td>LLD EPIC-PLT-00 section 6.3</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-09</td>
+<td>TC-PLT00-003-S04</td>
+<td>ST-PLT00-003-BE-03</td>
+<td>backend/libs/security/src/secret-masker.ts</td>
+<td>LLD EPIC-PLT-00 section 6.3</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-10</td>
+<td>TC-PLT00-003-S05</td>
+<td>ST-PLT00-003-BE-03</td>
+<td>backend/libs/security/src/secret-masker.ts</td>
+<td>LLD EPIC-PLT-00 section 6.3</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-11</td>
+<td>TC-PLT00-003-S06</td>
+<td>ST-PLT00-003-BE-03</td>
+<td>backend/libs/security/src/secret-masker.ts</td>
+<td>LLD EPIC-PLT-00 section 6.3</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-12</td>
+<td>TC-PLT00-003-S07</td>
+<td>ST-PLT00-003-BE-03</td>
+<td>backend/libs/security/src/secret-masker.ts</td>
+<td>LLD EPIC-PLT-00 section 6.3</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-37</td>
+<td>TC-PLT00-003-S08</td>
+<td>ST-PLT00-003-BE-04</td>
+<td>backend/libs/identity/src/services/session-verifier.service.ts</td>
+<td>LLD EPIC-PLT-00 section 6.3</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-38</td>
+<td>TC-PLT00-003-S09</td>
+<td>ST-PLT00-003-BE-04</td>
+<td>backend/libs/identity/src/services/session-verifier.service.ts</td>
+<td>LLD EPIC-PLT-00 section 6.3</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-39</td>
+<td>TC-PLT00-003-S10</td>
+<td>ST-PLT00-003-BE-04</td>
+<td>backend/libs/identity/src/services/session-verifier.service.ts</td>
+<td>LLD EPIC-PLT-00 section 6.3</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-40</td>
+<td>TC-PLT00-003-S11</td>
+<td>ST-PLT00-003-BE-04</td>
+<td>backend/libs/identity/src/services/session-verifier.service.ts</td>
+<td>LLD EPIC-PLT-00 section 6.3</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-41</td>
+<td>TC-PLT00-003-S12</td>
+<td>ST-PLT00-003-BE-04</td>
+<td>backend/libs/identity/src/services/session-verifier.service.ts</td>
+<td>LLD EPIC-PLT-00 section 6.3</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-42</td>
+<td>TC-PLT00-003-S13</td>
+<td>ST-PLT00-003-BE-04</td>
+<td>backend/libs/identity/src/services/session-verifier.service.ts</td>
+<td>LLD EPIC-PLT-00 section 6.3</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-57</td>
+<td>TC-PLT00-003-S14</td>
+<td>ST-PLT00-003-BE-03</td>
+<td>backend/libs/security/src/secret-masker.ts</td>
+<td>LLD EPIC-PLT-00 section 6.3</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-59</td>
+<td>TC-PLT00-003-S15</td>
+<td>ST-PLT00-003-BE-05</td>
+<td>backend/libs/identity/src/services/refresh-token-consumer.service.ts</td>
+<td>LLD EPIC-PLT-00 section 6.3</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-60</td>
+<td>TC-PLT00-003-S16</td>
+<td>ST-PLT00-003-BE-06</td>
+<td>backend/libs/identity/src/services/session-end.service.ts</td>
+<td>LLD EPIC-PLT-00 section 6.3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-rules-for-the-developer">7. Rules for the developer</h2>
+<ol>
+<li>Start from the copied pseudo-code when it exists; until then start from the LLD file table.</li>
+<li>Write the test first, from the criterion; watch it fail; then write the code.</li>
+<li>When the code differs from the LLD, update the LLD in the same piece of work and raise its version.</li>
+<li>Status values of a class: <code>pseudo</code>, <code>elaborated</code>, <code>built</code>. A class that carries a security control is not <code>built</code> until its security test passes.</li>
+<li>No secrets, keys, passwords or personal data in logs, tests or screenshots; use the synthetic test data of the project.</li>
+<li>Keep to the class limits (250 lines a class, 30 lines a method) and call shared classes through their library door.</li>
+</ol>
+<h2 id="8-open-points">8. Open points</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Point</th>
+<th>Suggested answer</th>
+<th>Decision made</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test-pack card</td>
+<td>The LLD reserves no separate test-pack sub-task for this story. Suggested: the last card above closes the tests; add a <code>-TS</code> card in LLD v0.2 if the team prefers a separate one.</td>
+<td><span class="blue">Last card closes the tests</span></td>
+<td>Open</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td>Resolved 11 Dec 2026: the pseudo-code is written (LLD Pass 2); cards name their files.</td>
+<td>Bodies are TODO steps; <code>/prd</code> elaborates them</td>
+<td>Closed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-version-history">9. Version history</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>11 Dec 2026</td>
+<td>First draft generated from the story, the LLD slice and the control table; for review</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>12 Dec 2026</td>
+<td>Baseline v0.3 delta (no version change): ST-PLT00-003-BE-05, ST-PLT00-003-BE-06 added for AC-SEC-PLT-59, AC-SEC-PLT-60</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

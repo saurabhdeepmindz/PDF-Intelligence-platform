@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B03 Detailed component view</title><style>html,body{margin:0;background:#fff}body{padding:14px}
+.hb-card{font-family:Inter,Segoe UI,Arial,sans-serif;color:#141413;background:#fff;border:1px solid #E5E2DD;border-radius:10px;padding:14px;width:760px;box-sizing:border-box}
+.hb-card *{box-sizing:border-box}
+.hb-title{font-size:15px;font-weight:600;margin:0 0 8px}
+.hb-intro{font-size:11.5px;color:#3D3D3A;margin:0 0 10px;line-height:1.4}
+.hb-band{margin:0 0 4px}
+.hb-band.outer{border:1px solid #888780;border-radius:12px;padding:10px 12px 12px}
+.hb-band.dashed{border:1px dashed #888780;border-radius:12px;padding:10px 12px 12px}
+.hb-band.shade{background:#F8FAFC;border:1px solid #E5E2DD;border-radius:8px;padding:10px}
+.hb-band-title{font-size:12.5px;font-weight:600;margin:0 0 7px}
+.hb-band-title span{font-weight:400;color:#3D3D3A;font-size:11px}
+.hb-grid{display:grid;gap:7px}
+.hb-tile{position:relative;border:1px solid;border-radius:6px;padding:7px 9px;text-align:center}
+.hb-tile.wide{grid-column:1/-1}
+.hb-name{font-size:12.5px;font-weight:500;line-height:1.25}
+.hb-sub{font-size:10.5px;line-height:1.25;margin-top:2px}
+.hb-tile.ico{display:flex;align-items:center;gap:8px;text-align:left;background:#fff;border-color:#E5E2DD;color:#141413}
+.hb-tile.ico img{width:30px;height:30px;flex:none;border-radius:4px}
+.hb-tile.ico .hb-sub{color:#6B6963}
+.hb-badge{position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;font-size:9.5px;font-weight:600;color:#fff;display:flex;align-items:center;justify-content:center}
+.hb-chips{font-size:11px;margin:7px 0 0;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.hb-chip{border:1px solid;border-radius:999px;padding:1px 9px}
+.hb-conn{width:0;height:14px;margin:3px auto;border-left:1px dashed #888780}
+.hb-group{border:1px solid #888780;border-radius:12px;padding:10px 12px 8px;margin:0 0 4px}
+.hb-group-title{font-size:13px;font-weight:600;margin:0 0 8px}
+.hb-group-title span{font-weight:400;color:#3D3D3A;font-size:11px}
+.hb-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:#3D3D3A;border-top:1px solid #E5E2DD;margin-top:10px;padding-top:8px}
+.hb-legend i{display:inline-flex;width:16px;height:16px;border-radius:50%;color:#fff;font-style:normal;font-size:9.5px;font-weight:600;align-items:center;justify-content:center;margin-right:5px}
+.hb-caption{font-size:11px;color:#6B6963;margin:8px 0 0}
+.hb-card svg text{font-family:Inter,Segoe UI,Arial,sans-serif}
+</style></head><body><div class="hb-card"><div class="hb-title">Detailed component view</div>
+<div class="hb-band"><div class="hb-band-title">1. Users and roles <span>- Role-based access control</span></div>
+<div class="hb-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">Platform administrator</div><div class="hb-sub">A3 · all tenants</div></div>
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">Tenant administrator</div><div class="hb-sub">A4 · own tenant</div></div>
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">Developer</div><div class="hb-sub">A2 · keys · webhooks</div></div>
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">Consuming application</div><div class="hb-sub">A1 · calls the API</div></div>
+</div>
+</div>
+<div class="hb-band"><div class="hb-band-title">2. Presentation and client <span>- Single-page apps and generated clients</span></div>
+<div class="hb-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">console-web</div><div class="hb-sub">React 19 · Vite · role-aware menus</div></div>
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">Developer portal</div><div class="hb-sub">static guides · API reference from OpenAPI</div></div>
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">sdk-python</div><div class="hb-sub">generated + hand-written helpers</div><span class="hb-badge" style="background:#4F46B5">1</span></div>
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">sdk-js</div><div class="hb-sub">TypeScript · same contract</div><span class="hb-badge" style="background:#4F46B5">1</span></div>
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">ui-components</div><div class="hb-sub">web components · stream 3</div><span class="hb-badge" style="background:#A6325C">3</span></div>
+</div>
+</div>
+<div class="hb-band"><div class="hb-band-title">3. Edge, API gateway, security <span>- Network before application</span></div>
+<div class="hb-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="hb-tile" style="background:#F3F2EF;border-color:#CFCBC4;color:#55524C"><div class="hb-name">Ingress and WAF</div><div class="hb-sub">TLS 1.2+ · OWASP rules</div></div>
+<div class="hb-tile" style="background:#F3F2EF;border-color:#CFCBC4;color:#55524C"><div class="hb-name">Rate limiter</div><div class="hb-sub">per plan · per key · headers</div></div>
+<div class="hb-tile" style="background:#F3F2EF;border-color:#CFCBC4;color:#55524C"><div class="hb-name">IP allow-list</div><div class="hb-sub">per tenant · refuses before auth</div></div>
+<div class="hb-tile" style="background:#F3F2EF;border-color:#CFCBC4;color:#55524C"><div class="hb-name">Link signer</div><div class="hb-sub">HMAC-signed · 15 min default</div></div>
+</div>
+</div>
+<div class="hb-band"><div class="hb-band-title">4. Authentication and authorisation <span>- Token-based stateless · refresh rotation</span></div>
+<div class="hb-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="hb-tile" style="background:#ECEBFB;border-color:#B9B0EC;color:#4F46B5"><div class="hb-name">Key verifier</div><div class="hb-sub">hashed keys · optional expiry</div></div>
+<div class="hb-tile" style="background:#ECEBFB;border-color:#B9B0EC;color:#4F46B5"><div class="hb-name">OIDC and SAML broker</div><div class="hb-sub">users created on first sign-in</div></div>
+<div class="hb-tile" style="background:#ECEBFB;border-color:#B9B0EC;color:#4F46B5"><div class="hb-name">Permission service</div><div class="hb-sub">action by resource by scope</div></div>
+<div class="hb-tile" style="background:#ECEBFB;border-color:#B9B0EC;color:#4F46B5"><div class="hb-name">Role mapper</div><div class="hb-sub">unmapped role gets minimum rights</div></div>
+</div>
+</div>
+<div class="hb-band"><div class="hb-band-title">5. Application services <span>- Modular core · job steps as sagas · outbox</span></div>
+<div class="hb-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">platform-api</div><div class="hb-sub">Express modules · REST /api/v1</div></div>
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">pipeline-orchestrator</div><div class="hb-sub">Celery chains · retry · timers</div></div>
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">doc-worker</div><div class="hb-sub">stateless · scaled on CPU</div></div>
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">ai-worker</div><div class="hb-sub">calls ai-gateway only</div></div>
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">search-service</div><div class="hb-sub">hybrid ranking · permission filter</div></div>
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">event-worker</div><div class="hb-sub">webhook signing · digests · metering</div></div>
+</div>
+</div>
+<div class="hb-band"><div class="hb-band-title">6. AI and ML layer <span>- Gateway · adapter · strategy</span></div>
+<div class="hb-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="hb-tile" style="background:#FBE8EF;border-color:#E6A8BF;color:#A6325C"><div class="hb-name">ai-gateway</div><div class="hb-sub">route by task and tenant · fall-back</div></div>
+<div class="hb-tile" style="background:#FBE8EF;border-color:#E6A8BF;color:#A6325C"><div class="hb-name">Provider adapters</div><div class="hb-sub">common interface · plug-in connectors</div><span class="hb-badge" style="background:#B7791F">2</span></div>
+<div class="hb-tile" style="background:#FBE8EF;border-color:#E6A8BF;color:#A6325C"><div class="hb-name">OCR adapters</div><div class="hb-sub">offline default · optional cloud engine</div><span class="hb-badge" style="background:#B7791F">2</span></div>
+<div class="hb-tile" style="background:#FBE8EF;border-color:#E6A8BF;color:#A6325C"><div class="hb-name">Guardrails</div><div class="hb-sub">tenant rules · prompt-injection filter</div></div>
+</div>
+</div>
+<div class="hb-band"><div class="hb-band-title">7. Event bus and async messaging <span>- At-least-once delivery · idempotent consumers</span></div>
+<div class="hb-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="hb-tile" style="background:#FBF0DF;border-color:#E8C891;color:#8A5A14"><div class="hb-name">Job queues</div><div class="hb-sub">priority lanes per plan</div></div>
+<div class="hb-tile" style="background:#FBF0DF;border-color:#E8C891;color:#8A5A14"><div class="hb-name">Dead-letter queue</div><div class="hb-sub">after final retry</div></div>
+<div class="hb-tile" style="background:#FBF0DF;border-color:#E8C891;color:#8A5A14"><div class="hb-name">Beat scheduler</div><div class="hb-sub">purge · publish · digests</div></div>
+<div class="hb-tile" style="background:#FBF0DF;border-color:#E8C891;color:#8A5A14"><div class="hb-name">Outbox relay</div><div class="hb-sub">publish after commit</div></div>
+</div>
+</div>
+<div class="hb-band"><div class="hb-band-title">8. Data layer <span>- Tenant key on every record</span></div>
+<div class="hb-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">MongoDB collections</div><div class="hb-sub">45 · see Appendix A</div></div>
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">OpenSearch indices</div><div class="hb-sub">per tenant alias · vectors</div></div>
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">Object store buckets</div><div class="hb-sub">per tenant prefix and key</div></div>
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">Redis</div><div class="hb-sub">cache · locks · counters</div></div>
+</div>
+</div>
+<div class="hb-band"><div class="hb-band-title">9. Platform, DevOps, observability <span>- One release for every hosting form</span></div>
+<div class="hb-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="hb-tile" style="background:#F3F2EF;border-color:#CFCBC4;color:#55524C"><div class="hb-name">Helm charts</div><div class="hb-sub">per service · per sizing profile</div></div>
+<div class="hb-tile" style="background:#F3F2EF;border-color:#CFCBC4;color:#55524C"><div class="hb-name">Terraform modules</div><div class="hb-sub">AWS · on-premise helpers</div></div>
+<div class="hb-tile" style="background:#F3F2EF;border-color:#CFCBC4;color:#55524C"><div class="hb-name">Jenkins pipeline</div><div class="hb-sub">build · scan · deploy</div></div>
+<div class="hb-tile" style="background:#F3F2EF;border-color:#CFCBC4;color:#55524C"><div class="hb-name">OTel collector</div><div class="hb-sub">to console and customer tools</div></div>
+</div>
+</div>
+<div class="hb-legend"><span><i style="background:#4F46B5">1</i>suggested</span><span><i style="background:#B7791F">2</i>awaiting client input</span><span><i style="background:#A6325C">3</i>later stream (stream 3)</span></div></div></body></html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Skill execution run RUN-001 - PDF Intelligence Platform</title><style>body{font:15px/1.5 -apple-system,Segoe UI,Arial,sans-serif;color:#1f2937;max-width:1180px;margin:2rem auto;padding:0 1.2rem}h1{font-size:1.7rem;border-bottom:3px solid #1f4e79;padding-bottom:.4rem;color:#1f4e79}h2{margin-top:2rem;color:#1f4e79}table{border-collapse:collapse;width:100%;margin:.6rem 0 1.2rem;font-size:.9rem}th{background:#1f4e79;color:#fff;text-align:left}th,td{border:1px solid #cbd5e1;padding:.4rem .55rem;vertical-align:top}tr:nth-child(even) td{background:#f4f7fb}.High{background:#fde2e2!important;font-weight:600}.Medium{background:#fff1d6!important}.Low,.Info{background:#e8f3ea!important}code{background:#eef2f7;padding:0 .25rem;border-radius:3px}</style></head><body>
+<h1>Skill execution run RUN-001 - PDF Intelligence Platform</h1>
+<p>Date: 2026-12-09. Mode: Selected: phase 0, phase A, phase B. Confirmed by: User (Saurabh Verma), 2026-12-09, in session.</p>
+<p>Purpose of this run: Discovery and baseline for a backend-first platform: API and admin UI (platform user, tenant admin) first, SDK and client-side UI in later phases</p>
+<p>This file records which skills run, in which sequence, and what was left out and why. It was written by <code>master-skill-execution</code> after the impact was shown. The tracker (<code>create-pipeline</code>) holds the status of each step.</p>
+<h2>1. Scope decision</h2>
+<table><tr><th>Item</th><th>Steps</th></tr>
+<tr class=''><td class=''>In this run (in order)</td><td class=''>S38, S01, S02, S03, S04, S05, S06, S07, S08</td></tr>
+<tr class=''><td class=''>Deferred (kept in the list, not run now)</td><td class=''>S39, S40</td></tr>
+<tr class=''><td class=''>Skipped (not applicable)</td><td class=''>-</td></tr>
+<tr class=''><td class=''>Already Done (not repeated)</td><td class=''>-</td></tr>
+<tr class=''><td class=''>Project profile</td><td class=''>ui,api,sdk</td></tr>
+<tr class=''><td class=''>Not applicable for the profile</td><td class=''>-</td></tr>
+<tr class=''><td class=''>Modules / epics covered by repeated steps</td><td class=''>(not stated)</td></tr>
+</table>
+<p>Reason for deferring or skipping: Placeholder skills S39 and S40 are not needed before planning starts; to be defined after due diligence</p>
+<h2>2. Impact of this scope</h2>
+<table><tr><th>Level</th><th>Step</th><th>Impact</th></tr>
+<tr class='Low'><td class='Low'>Low</td><td class='Low'>S39</td><td class='Low'>Leaving out S39 (Coding and documentation standard (placeholder skill, content to be defined)) affects no other step in this run.</td></tr>
+<tr class='Low'><td class='Low'>Low</td><td class='Low'>S40</td><td class='Low'>Leaving out S40 (API contract (OpenAPI) and contract versioning (placeholder skill, content to be defined)) affects no other step in this run.</td></tr>
+<tr class='Info'><td class='Info'>Info</td><td class='Info'>-</td><td class='Info'>Not in scope of this run and not Done: S09, S37, S10, S11, S12, S13, S14, S41, S42, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24, S43, S25, S26, S27, S28, S29, S30, S31, S44, S32, S33, S45, S34, S35. They stay Not started.</td></tr>
+</table>
+<h2>3. Execution sequence</h2>
+<table><tr><th>#</th><th>Step</th><th>Phase</th><th>Kind</th><th>Skill</th><th>Version</th><th>Repeated</th><th>Needs</th><th>Done-check</th></tr>
+<tr class=''><td class=''>1</td><td class=''>S38</td><td class=''>Project setup</td><td class=''>Skill</td><td class=''>setup-project-docs</td><td class=''>v1.0</td><td class=''>No</td><td class=''>-</td><td class=''>Tree exists, docs spelled in lowercase, master_run.py preflight reports PASS</td></tr>
+<tr class=''><td class=''>2</td><td class=''>S01</td><td class=''>Requirements and design</td><td class=''>Skill</td><td class=''>frd-from-transcript-v2</td><td class=''>v2.4</td><td class=''>Yes</td><td class=''>-</td><td class=''>scripts/verify.py ends RESULT: PASS; FRD master and renders produced</td></tr>
+<tr class=''><td class=''>3</td><td class=''>S02</td><td class=''>Requirements and design</td><td class=''>Skill</td><td class=''>screen-mockups</td><td class=''>v1.4.0</td><td class=''>No</td><td class=''>S01</td><td class=''>Wireframe pages open; customer-inputs register produced</td></tr>
+<tr class=''><td class=''>4</td><td class=''>S03</td><td class=''>Requirements and design</td><td class=''>Skill</td><td class=''>create-hld</td><td class=''>v2.4</td><td class=''>No</td><td class=''>S01</td><td class=''>scripts/verify.py ends RESULT: PASS</td></tr>
+<tr class=''><td class=''>5</td><td class=''>S04</td><td class=''>Requirements and design</td><td class=''>Skill</td><td class=''>create-project-structure</td><td class=''>v1.5</td><td class=''>Yes</td><td class=''>S03</td><td class=''>Structure document issued; structure profile valid</td></tr>
+<tr class=''><td class=''>6</td><td class=''>S05</td><td class=''>Requirements and design</td><td class=''>Manual</td><td class=''>(manual)</td><td class=''>-</td><td class=''>No</td><td class=''>S01, S03</td><td class=''>Site reachable; link and date noted</td></tr>
+<tr class=''><td class=''>7</td><td class=''>S06</td><td class=''>Customer and commercial</td><td class=''>Manual</td><td class=''>(manual)</td><td class=''>-</td><td class=''>No</td><td class=''>S01, S03</td><td class=''>Sent; date and recipient noted</td></tr>
+<tr class=''><td class=''>8</td><td class=''>S07</td><td class=''>Customer and commercial</td><td class=''>Skill</td><td class=''>estimation</td><td class=''>v2.3.2</td><td class=''>No</td><td class=''>S01, S03</td><td class=''>scripts/check_estimate.py all PASS; workbook delivered</td></tr>
+<tr class=''><td class=''>9</td><td class=''>S08</td><td class=''>Customer and commercial</td><td class=''>Manual</td><td class=''>(manual)</td><td class=''>-</td><td class=''>No</td><td class=''>S06</td><td class=''>Sign-off recorded with document versions and date</td></tr>
+</table>
+<h2>4. Safeguards for steps that run more than once</h2>
+<p>Applies to: S01, S04. Fill these in before each of those steps starts.</p>
+<ul><li>Scope: write down which IA, epic, story or module this run covers, and which inputs it reads.</li><li>Mode: new, or update of an existing output. In update mode change only what the new inputs affect.</li><li>Must not change: name the signed-off artifacts that stay as they are (for example the baseline FRD and HLD).</li><li>Snapshot: copy the previous output to an archive folder (or tag it in git) before the run.</li><li>Version: compare the skill version with the one the earlier run used (the tracker shows Re-run advised).</li><li>Done: run the done-check, show the result and a diff, and record the evidence. The user confirms.</li></ul>
+<table><tr><th>Step</th><th>Scope (IA / epic / story)</th><th>Mode (new / update)</th><th>Must not change</th><th>Snapshot taken</th></tr>
+<tr class=''><td class=''>S01</td><td class=''></td><td class=''></td><td class=''></td><td class=''></td></tr>
+<tr class=''><td class=''>S04</td><td class=''></td><td class=''></td><td class=''></td><td class=''></td></tr>
+</table>
+<h2>5. Left out of this run</h2>
+<table><tr><th>Step</th><th>Title</th><th>Status</th></tr>
+<tr class=''><td class=''>S39</td><td class=''>Coding and documentation standard (placeholder skill, content to be defined)</td><td class=''>Deferred</td></tr>
+<tr class=''><td class=''>S40</td><td class=''>API contract (OpenAPI) and contract versioning (placeholder skill, content to be defined)</td><td class=''>Deferred</td></tr>
+</table>
+<h2>6. Run log (filled in while the run goes)</h2>
+<table><tr><th>Step (pass)</th><th>Started</th><th>Finished</th><th>Skill version used</th><th>Check result / evidence</th><th>User confirmed</th></tr>
+<tr class=''><td class=''>S38</td><td class=''></td><td class=''></td><td class=''></td><td class=''></td><td class=''></td></tr>
+<tr class=''><td class=''>S01</td><td class=''></td><td class=''></td><td class=''></td><td class=''></td><td class=''></td></tr>
+<tr class=''><td class=''>S02</td><td class=''></td><td class=''></td><td class=''></td><td class=''></td><td class=''></td></tr>
+<tr class=''><td class=''>S03</td><td class=''></td><td class=''></td><td class=''></td><td class=''></td><td class=''></td></tr>
+<tr class=''><td class=''>S04</td><td class=''></td><td class=''></td><td class=''></td><td class=''></td><td class=''></td></tr>
+<tr class=''><td class=''>S05</td><td class=''></td><td class=''></td><td class=''></td><td class=''></td><td class=''></td></tr>
+<tr class=''><td class=''>S06</td><td class=''></td><td class=''></td><td class=''></td><td class=''></td><td class=''></td></tr>
+<tr class=''><td class=''>S07</td><td class=''></td><td class=''></td><td class=''></td><td class=''></td><td class=''></td></tr>
+<tr class=''><td class=''>S08</td><td class=''></td><td class=''></td><td class=''></td><td class=''></td><td class=''></td></tr>
+</table>
+<h2>7. Hand-off to the tracker</h2>
+<p>Apply the same sequence in the tracker so there is one source of status:</p>
+<ul><li><code>python create-pipeline/scripts/pipeline.py plan --state &lt;project&gt;/Docs/Pipeline/pipeline-state.json --order S38,S01,S02,S03,S04,S05,S06,S07,S08 --defer S39,S40</code></li><li>Then <code>pipeline.py confirm</code>, and run one step at a time with a pause after each (see create-pipeline).</li></ul>
+</body></html>

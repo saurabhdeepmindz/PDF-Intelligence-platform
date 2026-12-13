@@ -1,0 +1,34 @@
+/**
+ * @file    corruption-detection-repair.policy.ts
+ * @module  EPIC-VAL-01 Validation, preflight and security scanning
+ *
+ * @description
+ * Decides who may do what. In plain words: this checks that the user may do the action.
+ *
+ * @author  Deepmindz presales
+ * @version 0.1.0
+ * @since   2026-12-11
+ *
+ * @lld           LLD-EPIC-VAL-01-validation-and-security-scanning-v0.1.md
+ * @lld-file      docs/modules/VAL/lld/EPIC-VAL-01/LLD-EPIC-VAL-01-validation-and-security-scanning-v0.1.md
+ * @pseudo-source docs/modules/VAL/lld/EPIC-VAL-01/pseudo-code/backend/libs/tenancy/src/policies/corruption-detection-repair.policy.ts
+ * @lld-synced    v0.1
+ * @status        pseudo
+ *
+ * @story   US-VAL01-003
+ * @subtask ST-VAL01-003-BE-02
+ */
+
+/**
+ * CorruptionDetectionRepairPolicy
+ * Decides who may do what.
+ * In plain words: this checks that the user may do the action.
+ *
+ * @rtm      epic EPIC-VAL-01; stories US-VAL01-003; workflows W3; frd FR-012.1, FR-012.2, FR-012.3, FR-012.4, FR-012.5; contracts none
+ * @story    US-VAL01-003
+ * @contract none
+ * @ac       AC-VAL-09, AC-VAL-10, AC-VAL-11, AC-VAL-12, AC-VAL-13
+ */
+export class CorruptionDetectionRepairPolicy {
+    // TODO: fields of the corruption detection repair policy: to be listed from the story fields
+}

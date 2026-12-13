@@ -1,0 +1,47 @@
+# Machine-made and local files (rule G4). Never commit these.
+node_modules/
+dist/
+build/
+coverage/
+.next/
+storybook-static/
+test-results/
+playwright-report/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Secrets and local settings (the example file is committed)
+.env
+.env.*
+!.env.example
+**/.env
+
+# Generated clients and large model files
+backend/libs/**/generated/
+ai/models/*
+!ai/models/.gitkeep
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test data: files built on demand
+tests/data/samples/large-*.pdf
+tests/data/samples/eicar-test.pdf
+
+# Added 13 Dec 2026 at git init
+# Published copy of the documents (made by StartStopScripts/build/rebuild-site.sh from docs/); holds Vercel local settings
+SOW-HTML/
+.vercel/
+# Local Claude settings
+.claude/settings.local.json
+# The generic "build/" rule above must not hide the site build scripts
+!StartStopScripts/build/

@@ -1,0 +1,13 @@
+﻿Epic,Story,Test case,Scenario,State
+EPIC-USG-01,US-USG01-001,TC-USG01-001-F01,Console load,Proposed
+EPIC-USG-01,US-USG01-002,TC-USG01-002-F01,Console load,Proposed
+EPIC-USG-01,US-USG01-003,TC-USG01-003-F01,Console load,Proposed
+EPIC-USG-01,US-USG01-004,TC-USG01-004-F01,Read latency,Proposed
+EPIC-USG-01,US-USG01-005,TC-USG01-005-F01,Read latency,Proposed
+EPIC-USG-01,US-USG01-005,TC-USG01-005-F02,Write latency,Proposed
+EPIC-USG-01,US-USG01-006,TC-USG01-006-F01,Read latency,Proposed
+EPIC-USG-01,US-USG01-006,TC-USG01-006-F02,Write latency,Proposed
+EPIC-USG-01,US-USG01-007,TC-USG01-007-F01,Read latency,Proposed
+EPIC-USG-01,US-USG01-007,TC-USG01-007-F02,Write latency,Proposed
+EPIC-USG-01,US-USG01-008,TC-USG01-008-F01,Read latency,Proposed
+EPIC-USG-01,US-USG01-008,TC-USG01-008-F02,Write latency,Proposed

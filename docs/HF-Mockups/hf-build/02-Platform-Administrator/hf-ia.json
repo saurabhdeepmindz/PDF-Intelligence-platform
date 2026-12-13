@@ -1,0 +1,526 @@
+{
+ "code": "PADM",
+ "label": "Platform Administrator",
+ "role": "Platform administrator",
+ "ia_kind": "signin",
+ "reached_from": [],
+ "variant_of": null,
+ "ia_png": "IA-05-Platform-Administrator.png",
+ "wireframes": "../wireframes/",
+ "pages": [
+  "p02",
+  "p04",
+  "p05",
+  "p06",
+  "p07",
+  "p08",
+  "p09",
+  "p10",
+  "p11",
+  "p12",
+  "p13",
+  "p14",
+  "p15",
+  "p16",
+  "p17",
+  "p18",
+  "p19",
+  "p20",
+  "p21",
+  "p22"
+ ],
+ "screens": {
+  "PADM-02": {
+   "title": "Platform Dashboard",
+   "source": "Wireframe WF-02",
+   "workflow": "none",
+   "wireframe": "wf-02-platform-dashboard.html"
+  },
+  "PADM-04": {
+   "title": "Tenants",
+   "source": "Wireframe WF-04",
+   "workflow": "W22, W23, IBW1, IBW6",
+   "wireframe": "wf-04-tenants.html"
+  },
+  "PADM-05": {
+   "title": "Tenant Configuration",
+   "source": "Wireframe WF-05",
+   "workflow": "W22",
+   "wireframe": "wf-05-tenant-configuration.html"
+  },
+  "PADM-06": {
+   "title": "Isolation, Keys and Region",
+   "source": "Wireframe WF-06",
+   "workflow": "W22",
+   "wireframe": "wf-06-isolation-keys-and-region.html"
+  },
+  "PADM-07": {
+   "title": "Users and Roles",
+   "source": "Wireframe WF-07",
+   "workflow": "W24",
+   "wireframe": "wf-07-users-and-roles.html"
+  },
+  "PADM-08": {
+   "title": "Sign-in and Application Keys",
+   "source": "Wireframe WF-08",
+   "workflow": "W21, W25, IBW1",
+   "wireframe": "wf-08-sign-in-and-application-keys.html"
+  },
+  "PADM-09": {
+   "title": "Security Settings",
+   "source": "Wireframe WF-09",
+   "workflow": "none",
+   "wireframe": "wf-09-security-settings.html"
+  },
+  "PADM-10": {
+   "title": "AI Providers and Routing",
+   "source": "Wireframe WF-10",
+   "workflow": "W26",
+   "wireframe": "wf-10-ai-providers-and-routing.html"
+  },
+  "PADM-11": {
+   "title": "Prompt Library",
+   "source": "Wireframe WF-11",
+   "workflow": "W27",
+   "wireframe": "wf-11-prompt-library.html"
+  },
+  "PADM-12": {
+   "title": "AI Cost, Cache and Quality",
+   "source": "Wireframe WF-12",
+   "workflow": "W27",
+   "wireframe": "wf-12-ai-cost-cache-and-quality.html"
+  },
+  "PADM-13": {
+   "title": "Pipelines and Profiles",
+   "source": "Wireframe WF-13",
+   "workflow": "W19, IBW1",
+   "wireframe": "wf-13-pipelines-and-profiles.html"
+  },
+  "PADM-14": {
+   "title": "Jobs and Logs",
+   "source": "Wireframe WF-14",
+   "workflow": "W20",
+   "wireframe": "wf-14-jobs-and-logs.html"
+  },
+  "PADM-15": {
+   "title": "Plans and Quotas",
+   "source": "Wireframe WF-15",
+   "workflow": "W29, IBW5",
+   "wireframe": "wf-15-plans-and-quotas.html"
+  },
+  "PADM-16": {
+   "title": "Usage and Billing Export",
+   "source": "Wireframe WF-16",
+   "workflow": "W30, IBW5",
+   "wireframe": "wf-16-usage-and-billing-export.html"
+  },
+  "PADM-17": {
+   "title": "Health and Status",
+   "source": "Wireframe WF-17",
+   "workflow": "W28, W32, IBW5",
+   "wireframe": "wf-17-health-and-status.html"
+  },
+  "PADM-18": {
+   "title": "Audit Trail",
+   "source": "Wireframe WF-18",
+   "workflow": "W31, IBW5, IBW6",
+   "wireframe": "wf-18-audit-trail.html"
+  },
+  "PADM-19": {
+   "title": "Analytics",
+   "source": "Wireframe WF-19",
+   "workflow": "none",
+   "wireframe": "wf-19-analytics.html"
+  },
+  "PADM-20": {
+   "title": "Developer Portal",
+   "source": "Wireframe WF-20",
+   "workflow": "W21",
+   "wireframe": "wf-20-developer-portal.html"
+  },
+  "PADM-21": {
+   "title": "API Versions and Limits",
+   "source": "Wireframe WF-21",
+   "workflow": "none",
+   "wireframe": "wf-21-api-versions-and-limits.html"
+  },
+  "PADM-22": {
+   "title": "Engines and Storage",
+   "source": "Wireframe WF-22",
+   "workflow": "none",
+   "wireframe": "wf-22-engines-and-storage.html"
+  }
+ },
+ "shell": {
+  "nav": [
+   {
+    "id": "wf-02",
+    "label": "Platform Dashboard",
+    "icon": "dashboard",
+    "href": "HF-PADM-02-platform-dashboard.html"
+   },
+   {
+    "id": "wf-04",
+    "label": "Tenants",
+    "icon": "building",
+    "href": "HF-PADM-04-tenants.html",
+    "group": "Tenants"
+   },
+   {
+    "id": "wf-05",
+    "label": "Tenant Configuration",
+    "icon": "settings",
+    "href": "HF-PADM-05-tenant-configuration.html",
+    "group": "Tenants"
+   },
+   {
+    "id": "wf-06",
+    "label": "Isolation, Keys and Region",
+    "icon": "lock",
+    "href": "HF-PADM-06-isolation-keys-and-region.html",
+    "group": "Tenants"
+   },
+   {
+    "id": "wf-07",
+    "label": "Users and Roles",
+    "icon": "users",
+    "href": "HF-PADM-07-users-and-roles.html",
+    "group": "Access and Security"
+   },
+   {
+    "id": "wf-08",
+    "label": "Sign-in and Application Keys",
+    "icon": "key",
+    "href": "HF-PADM-08-sign-in-and-application-keys.html",
+    "group": "Access and Security"
+   },
+   {
+    "id": "wf-09",
+    "label": "Security Settings",
+    "icon": "shield",
+    "href": "HF-PADM-09-security-settings.html",
+    "group": "Access and Security"
+   },
+   {
+    "id": "wf-10",
+    "label": "AI Providers and Routing",
+    "icon": "layers",
+    "href": "HF-PADM-10-ai-providers-and-routing.html",
+    "group": "AI Models"
+   },
+   {
+    "id": "wf-11",
+    "label": "Prompt Library",
+    "icon": "file",
+    "href": "HF-PADM-11-prompt-library.html",
+    "group": "AI Models"
+   },
+   {
+    "id": "wf-12",
+    "label": "AI Cost, Cache and Quality",
+    "icon": "chart",
+    "href": "HF-PADM-12-ai-cost-cache-and-quality.html",
+    "group": "AI Models"
+   },
+   {
+    "id": "wf-13",
+    "label": "Pipelines and Profiles",
+    "icon": "swap",
+    "href": "HF-PADM-13-pipelines-and-profiles.html",
+    "group": "Processing"
+   },
+   {
+    "id": "wf-14",
+    "label": "Jobs and Logs",
+    "icon": "activity",
+    "href": "HF-PADM-14-jobs-and-logs.html",
+    "group": "Processing"
+   },
+   {
+    "id": "wf-15",
+    "label": "Plans and Quotas",
+    "icon": "flag",
+    "href": "HF-PADM-15-plans-and-quotas.html",
+    "group": "Plans and Usage"
+   },
+   {
+    "id": "wf-16",
+    "label": "Usage and Billing Export",
+    "icon": "chart",
+    "href": "HF-PADM-16-usage-and-billing-export.html",
+    "group": "Plans and Usage"
+   },
+   {
+    "id": "wf-22",
+    "label": "Engines and Storage",
+    "icon": "settings",
+    "href": "HF-PADM-22-engines-and-storage.html",
+    "group": "Engines"
+   },
+   {
+    "id": "wf-21",
+    "label": "API Versions and Limits",
+    "icon": "clip",
+    "href": "HF-PADM-21-api-versions-and-limits.html",
+    "group": "Developer Services"
+   },
+   {
+    "id": "wf-20",
+    "label": "Developer Portal",
+    "icon": "help",
+    "href": "HF-PADM-20-developer-portal.html",
+    "group": "Developer Services"
+   },
+   {
+    "id": "wf-17",
+    "label": "Health and Status",
+    "icon": "activity",
+    "href": "HF-PADM-17-health-and-status.html",
+    "group": "Monitoring"
+   },
+   {
+    "id": "wf-18",
+    "label": "Audit Trail",
+    "icon": "audit",
+    "href": "HF-PADM-18-audit-trail.html",
+    "group": "Audit and Analytics"
+   },
+   {
+    "id": "wf-19",
+    "label": "Analytics",
+    "icon": "chart",
+    "href": "HF-PADM-19-analytics.html",
+    "group": "Audit and Analytics"
+   }
+  ],
+  "notifications": [
+   {
+    "id": "n1",
+    "role": "Platform administrator",
+    "ic": "alertC",
+    "tone": "err",
+    "t": "2026-12-10T09:42",
+    "title": "Text recognition queue over its limit",
+    "body": "Depth 412, limit 300. Open health alert (FR-180.2).",
+    "href": "HF-PADM-17-health-and-status.html#alert",
+    "unread": 1
+   },
+   {
+    "id": "n2",
+    "role": "Platform administrator",
+    "ic": "alert",
+    "tone": "warn",
+    "t": "2026-12-10T06:10",
+    "title": "Retention purge failed",
+    "body": "A scheduled purge did not finish (HLD 5.3). Opens the audit trail.",
+    "href": "HF-PADM-18-audit-trail.html",
+    "unread": 1
+   }
+  ],
+  "defaultUser": "pa",
+  "bellNote": "List per P-D27 (decided - product owner)"
+ },
+ "index": {
+  "intro": "All 20 platform screens, with the answers of the approved decision sheet drawn. Illustrative data; the demo date is 10 Dec 2026.",
+  "how_to_review": "Open each screen, then each state from the review strip or by its #id. Sign in from the Login set as Anil Kapoor (platform administrator) or open any page directly; the first tenant is KCHSL, the other tenants are fictional. The bell lists the P-D27 answer.",
+  "links": [
+   [
+    "IA diagram",
+    "IA-05-Platform-Administrator.png"
+   ],
+   [
+    "Login set",
+    "../01-Login/index.html"
+   ]
+  ],
+  "decisions": [
+   [
+    "P-D1",
+    "Login placement and landing page per role",
+    "One login set outside both IAs; this IA lands on Platform Dashboard (WF-02).",
+    "Decided - product owner"
+   ],
+   [
+    "P-D2",
+    "Sign-in service, first sign-in and strong sign-in for platform administrators",
+    "Login state \"Stronger sign-in needed\" for platform administrators (Login set).",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D3",
+    "One person holding both roles (role switcher)",
+    "No role switcher: the header has a fixed Role box, the bell and Sign out.",
+    "Decided - product owner"
+   ],
+   [
+    "P-D4",
+    "Working inside one tenant on the shared screens",
+    "One tenant picker (one tenant at a time) on Users and Roles, Sign-in and Application Keys and the My pipelines tab of Pipelines and Profiles (read only). Jobs and Logs, Usage and Billing Export and Audit Trail stay all-tenant with a Tenant filter or column.",
+    "Decided - product owner"
+   ],
+   [
+    "P-D5",
+    "Standard roles and their rights",
+    "The six standard roles and their rights on Users and Roles.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D6",
+    "Where the platform's own staff are managed",
+    "First entry of the tenant picker is \"Platform (own staff)\"; only a platform administrator can give the Platform Admin role.",
+    "Decided - product owner"
+   ],
+   [
+    "P-D7",
+    "Who may change which tenant settings, including retention",
+    "Tenant Configuration: \"Who may change what\" switches; platform sets modules, plan, isolation, region, and a minimum and maximum for retention.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D8",
+    "What the tenant administrator can do while the tenant is suspended",
+    "Suspended tenants: status and Resume on Tenants; the tenant screens show the banner \"Suspended - no new documents or jobs\".",
+    "Decided - product owner"
+   ],
+   [
+    "P-D9",
+    "Waiting period before a deleted tenant's data is removed, and who is told",
+    "A deleted tenant shows status Deleting with a waiting period of 30 days (set per tenant), with Cancel deletion; e-mail notices. The 30 days is our proposal.",
+    "Proposal - KCHSL to confirm (the 30 days is our proposal, not stated by KCHSL)"
+   ],
+   [
+    "P-D10",
+    "When a tenant changes from Onboarding to Active",
+    "Onboarding until the first tenant administrator signs in; \"Send the invitation again\" on Onboarding rows.",
+    "Decided - product owner"
+   ],
+   [
+    "P-D11",
+    "Workspaces (organisation, department, project) in the console",
+    "Workspaces are a count on Tenants and a scope in roles; there is no workspaces screen.",
+    "Decided - product owner"
+   ],
+   [
+    "P-D12",
+    "Regions and backups",
+    "India is the only region offered in New tenant and on Isolation, Keys and Region.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D13",
+    "Plans offered, what a new tenant starts with, plan limits",
+    "Plans Trial, Standard, Enterprise; a new tenant starts on Standard.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D14",
+    "First application sign-in method and key lifetime",
+    "Access keys first with an optional expiry date; the other methods are listed but cannot be chosen.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D15",
+    "Secure link lifetimes",
+    "Secure link lifetime default 15 minutes, longest 24 hours.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D16",
+    "Ready-made pipelines at the start",
+    "Ready-made pipelines: Extract only, Extract and AI structure, Scan to published.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D17",
+    "Retries, who is told, and what happens after the re-run limit",
+    "Three attempts, then the tenant administrator is told; the platform administrator can re-run beyond the limit and it is recorded.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D18",
+    "AI providers and models first, private models",
+    "One cloud provider and one private model per tenant (AI Providers and Routing).",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D19",
+    "Who approves a new prompt version",
+    "The platform administrator approves new prompt versions.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D20",
+    "Price tables and the quality bar",
+    "Prices entered by the platform administrator; quality bar per document type.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D21",
+    "Billing export format and fields",
+    "Billing export: spreadsheet, one line per tenant and month.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D22",
+    "Does the tenant administrator export its own usage and audit records",
+    "Usage and Billing Export and Audit Trail: the platform administrator exports all tenants; each export is recorded in the audit trail.",
+    "Decided - product owner"
+   ],
+   [
+    "P-D23",
+    "Audit retention and export form",
+    "Audit records kept seven years; spreadsheet export.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D24",
+    "Developer portal: public or signed-in customers only",
+    "Developer Portal for signed-in customers; the Who may see switch.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D25",
+    "How long an old API version is supported; rate limits per plan",
+    "API versions supported twelve months after the successor.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D26",
+    "Clouds, storage and text-recognition engines",
+    "Offline text-recognition engine for all; one cloud engine where the tenant allows it.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D27",
+    "What the bell shows the platform administrator",
+    "Bell: open health alerts (opens Health and Status) and a failed retention purge (opens the Audit Trail).",
+    "Decided - product owner"
+   ],
+   [
+    "CQ-09",
+    "After how many retries is a job failed, and who is told",
+    "Open customer query; the retry note on Jobs and Logs is marked as an open query.",
+    "Open query"
+   ],
+   [
+    "Gaps",
+    "Gap states added without a decision (P-G*)",
+    "Listed in the platform review under section 3; each screen carries the states named there.",
+    "No decision needed - built from the wireframe and the gap list"
+   ]
+  ],
+  "decisions_intro": "The product owner approved the decision sheet (S11). \"Decided - product owner\" rows are settled. \"Assumption - KCHSL to confirm\" rows are decided by the product owner but stay assumptions until KCHSL confirms; the screens carry the same tags. The 30 days of P-D9 is our proposal. CQ rows are customer queries that are still open.",
+  "notes": [
+   [
+    "No workflow covers WF-09, WF-19, WF-21 and WF-22 (states come from wireframe notes and the gap list).",
+    "Menu follows IA picture V05; the dashboard is the landing page.",
+    "Users and Roles, Sign-in and Application Keys, Pipelines and Profiles, Usage and Billing Export and Audit Trail are shared with the tenant set; this folder holds the platform view."
+   ],
+   [
+    "Components added to the kit in this project: sub-tabs, pagination, charts, empty state, progress, radio cards, switch, chips, date range, decision tags, read-only mark, banner, tenant picker, side panel, file upload zone, stepper.",
+    "Words: solution provider; English only; no real data."
+   ]
+  ],
+  "mapping_note": "Every menu item of this IA opens a built screen."
+ }
+}

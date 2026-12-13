@@ -1,0 +1,415 @@
+{
+ "code": "TADM",
+ "label": "Tenant Administrator",
+ "role": "Tenant administrator",
+ "ia_kind": "signin",
+ "reached_from": [],
+ "variant_of": null,
+ "ia_png": "IA-06-Tenant-Administrator.png",
+ "wireframes": "../wireframes/",
+ "pages": [
+  "p03",
+  "p07",
+  "p08",
+  "p13",
+  "p14",
+  "p16",
+  "p18",
+  "p23",
+  "p24",
+  "p25",
+  "p26",
+  "p27"
+ ],
+ "screens": {
+  "TADM-03": {
+   "title": "Tenant Home",
+   "source": "Wireframe WF-03",
+   "workflow": "none",
+   "wireframe": "wf-03-tenant-home.html"
+  },
+  "TADM-07": {
+   "title": "Users and Roles",
+   "source": "Wireframe WF-07",
+   "workflow": "W24",
+   "wireframe": "wf-07-users-and-roles.html"
+  },
+  "TADM-08": {
+   "title": "Sign-in and Application Keys",
+   "source": "Wireframe WF-08",
+   "workflow": "W21, W25, IBW1",
+   "wireframe": "wf-08-sign-in-and-application-keys.html"
+  },
+  "TADM-13": {
+   "title": "Pipelines and Profiles",
+   "source": "Wireframe WF-13",
+   "workflow": "W19, IBW1",
+   "wireframe": "wf-13-pipelines-and-profiles.html"
+  },
+  "TADM-14": {
+   "title": "Jobs and Logs",
+   "source": "Wireframe WF-14",
+   "workflow": "W20",
+   "wireframe": "wf-14-jobs-and-logs.html"
+  },
+  "TADM-16": {
+   "title": "Usage and Billing Export",
+   "source": "Wireframe WF-16",
+   "workflow": "none claimed (platform workflows)",
+   "wireframe": "wf-16-usage-and-billing-export.html"
+  },
+  "TADM-18": {
+   "title": "Audit Trail",
+   "source": "Wireframe WF-18",
+   "workflow": "none claimed (platform workflows)",
+   "wireframe": "wf-18-audit-trail.html"
+  },
+  "TADM-23": {
+   "title": "Tenant Settings and Branding",
+   "source": "Wireframe WF-23",
+   "workflow": "none",
+   "wireframe": "wf-23-tenant-settings-and-branding.html"
+  },
+  "TADM-24": {
+   "title": "Documents",
+   "source": "Wireframe WF-24",
+   "workflow": "W5",
+   "wireframe": "wf-24-documents.html"
+  },
+  "TADM-25": {
+   "title": "Feedback Console",
+   "source": "Wireframe WF-25",
+   "workflow": "W15, IBW3",
+   "wireframe": "wf-25-feedback-console.html"
+  },
+  "TADM-26": {
+   "title": "Notifications and Webhooks",
+   "source": "Wireframe WF-26",
+   "workflow": "W16",
+   "wireframe": "wf-26-notifications-and-webhooks.html"
+  },
+  "TADM-27": {
+   "title": "Retention and Recycle Bin",
+   "source": "Wireframe WF-27",
+   "workflow": "W5, IBW6",
+   "wireframe": "wf-27-retention-and-recycle-bin.html"
+  }
+ },
+ "shell": {
+  "nav": [
+   {
+    "id": "wf-03",
+    "label": "Tenant Home",
+    "icon": "dashboard",
+    "href": "HF-TADM-03-tenant-home.html",
+    "group": "Home"
+   },
+   {
+    "id": "wf-23",
+    "label": "Tenant Settings and Branding",
+    "icon": "edit",
+    "href": "HF-TADM-23-tenant-settings-and-branding.html",
+    "group": "Home"
+   },
+   {
+    "id": "wf-24",
+    "label": "Documents",
+    "icon": "file",
+    "href": "HF-TADM-24-documents.html",
+    "group": "Documents"
+   },
+   {
+    "id": "wf-27",
+    "label": "Retention and Recycle Bin",
+    "icon": "refresh",
+    "href": "HF-TADM-27-retention-and-recycle-bin.html",
+    "group": "Documents"
+   },
+   {
+    "id": "wf-07",
+    "label": "Users and Roles",
+    "icon": "users",
+    "href": "HF-TADM-07-users-and-roles.html",
+    "group": "People and Access"
+   },
+   {
+    "id": "wf-08",
+    "label": "Sign-in and Application Keys",
+    "icon": "key",
+    "href": "HF-TADM-08-sign-in-and-application-keys.html",
+    "group": "People and Access"
+   },
+   {
+    "id": "wf-13",
+    "label": "Pipelines and Profiles",
+    "icon": "swap",
+    "href": "HF-TADM-13-pipelines-and-profiles.html",
+    "group": "Processing"
+   },
+   {
+    "id": "wf-14",
+    "label": "Jobs and Logs",
+    "icon": "activity",
+    "href": "HF-TADM-14-jobs-and-logs.html",
+    "group": "Processing"
+   },
+   {
+    "id": "wf-25",
+    "label": "Feedback Console",
+    "icon": "inbox",
+    "href": "HF-TADM-25-feedback-console.html",
+    "group": "Feedback"
+   },
+   {
+    "id": "wf-26",
+    "label": "Notifications and Webhooks",
+    "icon": "bell",
+    "href": "HF-TADM-26-notifications-and-webhooks.html",
+    "group": "Notices"
+   },
+   {
+    "id": "wf-16",
+    "label": "Usage and Billing Export",
+    "icon": "chart",
+    "href": "HF-TADM-16-usage-and-billing-export.html",
+    "group": "Usage and Audit"
+   },
+   {
+    "id": "wf-18",
+    "label": "Audit Trail",
+    "icon": "audit",
+    "href": "HF-TADM-18-audit-trail.html",
+    "group": "Usage and Audit"
+   }
+  ],
+  "notifications": [
+   {
+    "id": "n1",
+    "role": "Tenant administrator",
+    "ic": "alertC",
+    "tone": "err",
+    "t": "2026-12-10T08:55",
+    "title": "Webhook delivery failed after its retries",
+    "body": "erp.society.example did not accept the Failed event (CQ-23).",
+    "href": "HF-TADM-26-notifications-and-webhooks.html#delivery-failed",
+    "unread": 1
+   },
+   {
+    "id": "n2",
+    "role": "Tenant administrator",
+    "ic": "inbox",
+    "tone": "warn",
+    "t": "2026-12-10T08:00",
+    "title": "Feedback past its due date",
+    "body": "F-204 and F-207 are past due (CQ-22, HLD 5.3).",
+    "href": "HF-TADM-25-feedback-console.html#items",
+    "unread": 1
+   },
+   {
+    "id": "n3",
+    "role": "Tenant administrator",
+    "ic": "activity",
+    "tone": "err",
+    "t": "2026-12-09T17:20",
+    "title": "A job failed after its last retry",
+    "body": "J-20927, Scan 441.pdf (CQ-09). Opens its processing log.",
+    "href": "HF-TADM-14-jobs-and-logs.html#detail",
+    "unread": 0
+   }
+  ],
+  "defaultUser": "ta",
+  "bellNote": "List per T-D13 (decided - product owner)"
+ },
+ "index": {
+  "intro": "All 12 tenant screens and the Document Details side panel, with the answers of the approved decision sheet drawn. Illustrative data; the demo date is 10 Dec 2026; the tenant is KCHSL.",
+  "how_to_review": "Open each screen, then each state from the review strip or by its #id. Sign in from the Login set as Meera Shah (tenant administrator). The bell lists the T-D13 answer.",
+  "links": [
+   [
+    "IA diagram",
+    "IA-06-Tenant-Administrator.png"
+   ],
+   [
+    "Login set",
+    "../01-Login/index.html"
+   ]
+  ],
+  "decisions": [
+   [
+    "P-D1",
+    "Login placement and landing page per role",
+    "Landing is Tenant Home (WF-03).",
+    "Decided - product owner"
+   ],
+   [
+    "P-D3",
+    "One person holding both roles (role switcher)",
+    "No role switcher: fixed Role box, bell, Sign out.",
+    "Decided - product owner"
+   ],
+   [
+    "P-D4",
+    "Working inside one tenant on the shared screens",
+    "No tenant picker: the tenant administrator always works inside its own tenant on every shared screen.",
+    "Decided - product owner"
+   ],
+   [
+    "P-D5",
+    "Standard roles and their rights",
+    "Users and Roles: the six standard roles; cannot give a right the person does not hold.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D7",
+    "Who may change which tenant settings, including retention",
+    "Tenant sets branding, limits within the plan and retention within the platform minimum and maximum; read-only fields say \"set by the platform administrator\".",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D8",
+    "What the tenant administrator can do while the tenant is suspended",
+    "Suspended banner \"Suspended - no new documents or jobs\" on every tenant screen; upload and re-run off; view, restore, removal and audit stay.",
+    "Decided - product owner"
+   ],
+   [
+    "P-D14",
+    "First application sign-in method and key lifetime",
+    "Sign-in and Application Keys: access keys with an optional expiry.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D15",
+    "Secure link lifetimes",
+    "Secure link lifetime shown on Sign-in and Application Keys.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D16",
+    "Ready-made pipelines at the start",
+    "Ready-made pipelines are read only (View, Copy).",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D17",
+    "Retries, who is told, and what happens after the re-run limit",
+    "Three attempts, then the tenant administrator is told; the tenant administrator re-runs a limited number of times, then asks the platform administrator.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "P-D22",
+    "Does the tenant administrator export its own usage and audit records",
+    "Usage and Audit Trail: the tenant exports only its own records; each export is recorded in the audit trail.",
+    "Decided - product owner"
+   ],
+   [
+    "P-D23",
+    "Audit retention and export form",
+    "Audit records kept seven years.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "T-D1",
+    "Which parts of the look a tenant may change",
+    "Product name, logo and one main colour (WF-23).",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "T-D2",
+    "Details the document list shows and searches by, and the actions of the tenant administrator",
+    "Documents columns: number, title, type, status, step, uploader, date; actions re-run, legal hold, move to the recycle bin.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "T-D3",
+    "Document Details (WF-28): page or side panel, and what it shows",
+    "Document Details is a side panel on Documents with Overview, Steps, Versions and Actions; no new page.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "T-D4",
+    "Moving a document between lifecycle states in the console",
+    "The lifecycle state is read only in the list and the side panel.",
+    "Decided - product owner"
+   ],
+   [
+    "T-D5",
+    "Where 'who can reach this item and why' is shown",
+    "No Access tab in the side panel (not in Phase 1).",
+    "Decided - product owner"
+   ],
+   [
+    "T-D6",
+    "Does the tenant administrator upload documents from the console",
+    "Single upload from Documents, title required; bulk upload later.",
+    "Decided - product owner"
+   ],
+   [
+    "T-D7",
+    "Time to answer feedback, and who is told when it is overdue",
+    "Feedback: five working days, then the tenant administrator is told.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "T-D8",
+    "Notification channels at the start and webhook retries",
+    "E-mail and in-app first; four channels show Later; webhooks retried five times.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "T-D9",
+    "Digests and per-person preferences in the console",
+    "Digests shown as later; preferences as a read-only note.",
+    "Decided - product owner"
+   ],
+   [
+    "T-D10",
+    "Retention period and how long a deleted document can be restored",
+    "Retention seven years and 30 days to restore, set by the tenant; shortening asks for confirmation.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "T-D11",
+    "Analytics for the tenant administrator (new screen)",
+    "No tenant Analytics screen and no menu item; Tenant Home keeps its tiles and usage figures.",
+    "Assumption - KCHSL to confirm (decided by the product owner, not yet confirmed by KCHSL)"
+   ],
+   [
+    "T-D12",
+    "How a tenant administrator asks for a higher limit or another re-run",
+    "No in-app request for a higher limit or re-run: the message says to contact the platform administrator.",
+    "Decided - product owner"
+   ],
+   [
+    "T-D13",
+    "What the bell shows the tenant administrator",
+    "Bell: failed job after the last retry; feedback past its due date; webhook delivery failed after the retries; each opens its screen.",
+    "Decided - product owner"
+   ],
+   [
+    "CQ-09",
+    "After how many retries is a job failed, and who is told",
+    "Open customer query; the retry note on Jobs and Logs is marked as an open query.",
+    "Open query"
+   ],
+   [
+    "Gaps",
+    "Gap states added without a decision (T-G*)",
+    "Listed in the tenant review under section 3; each screen carries the states named there.",
+    "No decision needed - built from the wireframe and the gap list"
+   ]
+  ],
+  "decisions_intro": "The product owner approved the decision sheet (S11). \"Decided - product owner\" rows are settled. \"Assumption - KCHSL to confirm\" rows are decided by the product owner but stay assumptions until KCHSL confirms; the screens carry the same tags. The 30 days of P-D9 is our proposal. CQ rows are customer queries that are still open.",
+  "notes": [
+   [
+    "Workflow W20 covers Jobs and Logs; no workflow covers WF-03 and WF-23 (states come from wireframe notes and the gap list).",
+    "Document Details (WF-28) is a side panel on Documents (T-D3), not a page and not a menu item; its states are in the Documents page.",
+    "IA wording change for the FRD: the tenant administrator row for Usage and Billing Export and Audit Trail should read \"view and export own\" instead of \"view\" (P-D22). The FRD is not edited here."
+   ],
+   [
+    "The suspended-tenant banner (P-D8) is one pattern shown as a state on the tenant screens.",
+    "There is no tenant Analytics screen (T-D11): the tenant's own analytics come through the API now and the screen follows in release 2.",
+    "Words: solution provider; English only; no real data."
+   ]
+  ],
+  "mapping_note": "Every menu item of this IA opens a built screen."
+ }
+}

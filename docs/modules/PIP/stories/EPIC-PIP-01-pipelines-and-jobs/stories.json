@@ -1,0 +1,2576 @@
+{
+ "meta": {
+  "file_stem": "STORIES-EPIC-PIP-01-pipelines-and-jobs-v0.1",
+  "title": "User stories - EPIC-PIP-01 Pipelines, profiles, jobs and processing logs",
+  "subtitle": "PDF Intelligence Platform",
+  "colour_note": "Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation.",
+  "epic_id": "EPIC-PIP-01",
+  "module": "M018 Workflow & Pipeline Orchestration"
+ },
+ "sizing": {
+  "points": {
+   "Low": 1,
+   "Medium": 2,
+   "High": 3
+  },
+  "screens": 1,
+  "fe_hours_per_screen": 54.0,
+  "be_hours_per_screen": 224.0,
+  "baseline": "Estimate workbook v2, row B6 Pipeline orchestration: front-end hours and back-end, AI, integration and hook-up hours, shared between the epics of the row by FRD requirement count (100 % for this epic); testing, UAT and go-live sit in the Testing line",
+  "reference": [
+   [
+    "Estimate workbook v2: allowance of this epic, shown as one block",
+    54.0,
+    224.0,
+    278.0
+   ]
+  ],
+  "observation": "26 points share 278.0 h, about 10.7 h per point. It is in a normal range."
+ },
+ "contract_note": "Contract draft v1.0.0-draft.1. The owner story holds the contract; the body fields follow the screens that call it and are fixed in the LLD.",
+ "screens": {
+  "PADM-13": {
+   "name": "Pipelines and Profiles",
+   "image": "images/padm-13-ready.png",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-13-pipelines-and-profiles.html"
+  },
+  "PADM-14": {
+   "name": "Jobs and Logs",
+   "image": "images/padm-14-jobs.png",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-14-jobs-and-logs.html"
+  },
+  "TADM-13": {
+   "name": "Pipelines and Profiles",
+   "image": "images/tadm-13-ready.png",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-13-pipelines-and-profiles.html"
+  },
+  "TADM-14": {
+   "name": "Jobs and Logs",
+   "image": "images/tadm-14-jobs.png",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-14-jobs-and-logs.html"
+  }
+ },
+ "contracts": [
+  {
+   "id": "API-JOB-01",
+   "method": "GET",
+   "path": "/api/v1/jobs",
+   "purpose": "List jobs",
+   "owner": "US-PIP01-007",
+   "request": [
+    [
+     "limit",
+     "integer (query)",
+     "No",
+     "{blue}Default 25 and maximum 100 are suggested.{/blue}."
+    ],
+    [
+     "cursor",
+     "string (query)",
+     "No",
+     "Opaque value from meta.next_cursor of the previous page."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1."
+  },
+  {
+   "id": "API-JOB-02",
+   "method": "GET",
+   "path": "/api/v1/jobs/{job_id}",
+   "purpose": "Get one job and its steps",
+   "owner": "US-PIP01-007",
+   "request": [
+    [
+     "job_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1."
+  },
+  {
+   "id": "API-JOB-05",
+   "method": "POST",
+   "path": "/api/v1/jobs/{job_id}/cancel",
+   "purpose": "Cancel a queued or running job",
+   "owner": "US-PIP01-009",
+   "request": [
+    [
+     "job_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R2."
+  },
+  {
+   "id": "API-JOB-04",
+   "method": "GET",
+   "path": "/api/v1/jobs/{job_id}/logs",
+   "purpose": "Read the processing log of a job",
+   "owner": "US-PIP01-012",
+   "request": [
+    [
+     "job_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "limit",
+     "integer (query)",
+     "No",
+     "{blue}Default 25 and maximum 100 are suggested.{/blue}."
+    ],
+    [
+     "cursor",
+     "string (query)",
+     "No",
+     "Opaque value from meta.next_cursor of the previous page."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1."
+  },
+  {
+   "id": "API-JOB-03",
+   "method": "POST",
+   "path": "/api/v1/jobs/{job_id}/rerun",
+   "purpose": "Run a failed job again",
+   "owner": "US-PIP01-008",
+   "request": [
+    [
+     "job_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+    ]
+   ],
+   "response": "202 Accepted. A job was started; follow it with the job reference. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1."
+  },
+  {
+   "id": "API-PIP-01",
+   "method": "GET",
+   "path": "/api/v1/pipelines",
+   "purpose": "List ready-made and own pipelines",
+   "owner": "US-PIP01-005",
+   "request": [
+    [
+     "limit",
+     "integer (query)",
+     "No",
+     "{blue}Default 25 and maximum 100 are suggested.{/blue}."
+    ],
+    [
+     "cursor",
+     "string (query)",
+     "No",
+     "Opaque value from meta.next_cursor of the previous page."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1."
+  },
+  {
+   "id": "API-PIP-02",
+   "method": "GET",
+   "path": "/api/v1/pipelines/{pipeline_id}",
+   "purpose": "Get one pipeline",
+   "owner": "US-PIP01-005",
+   "request": [
+    [
+     "pipeline_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1."
+  },
+  {
+   "id": "API-PIP-04",
+   "method": "PUT",
+   "path": "/api/v1/pipelines/{pipeline_id}",
+   "purpose": "Change the steps and settings of a pipeline",
+   "owner": "US-PIP01-006",
+   "request": [
+    [
+     "pipeline_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R2."
+  },
+  {
+   "id": "API-PIP-03",
+   "method": "POST",
+   "path": "/api/v1/pipelines/{pipeline_id}/copy",
+   "purpose": "Copy a pipeline to change it",
+   "owner": "US-PIP01-006",
+   "request": [
+    [
+     "pipeline_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+    ]
+   ],
+   "response": "201 Created. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R2."
+  },
+  {
+   "id": "API-PIP-07",
+   "method": "GET",
+   "path": "/api/v1/pipelines/{pipeline_id}/routing-rules",
+   "purpose": "Read the routing rules",
+   "owner": "US-PIP01-011",
+   "request": [
+    [
+     "pipeline_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R2."
+  },
+  {
+   "id": "API-PIP-08",
+   "method": "PUT",
+   "path": "/api/v1/pipelines/{pipeline_id}/routing-rules",
+   "purpose": "Change the routing rules",
+   "owner": "US-PIP01-011",
+   "request": [
+    [
+     "pipeline_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R2."
+  },
+  {
+   "id": "API-PIP-05",
+   "method": "POST",
+   "path": "/api/v1/pipelines/{pipeline_id}/runs",
+   "purpose": "Run a pipeline on documents",
+   "owner": "US-PIP01-005",
+   "request": [
+    [
+     "pipeline_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+    ]
+   ],
+   "response": "202 Accepted. A job was started; follow it with the job reference. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "internal": true
+  }
+ ],
+ "stories": [
+  {
+   "key": "FPADM-13",
+   "name": "Pipelines and Profiles screen",
+   "type": "FE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Medium",
+   "frd": [
+    "FR-135.1",
+    "FR-136.1",
+    "FR-136.3",
+    "FR-140.2",
+    "FR-141.1"
+   ],
+   "workflow": "W19, W20",
+   "wf_steps": "W19 steps of the user",
+   "screens": [
+    "PADM-13"
+   ],
+   "pictures": [
+    "PADM-13"
+   ],
+   "owns": [],
+   "uses": [
+    "API-PIP-01",
+    "API-PIP-02",
+    "API-PIP-04",
+    "API-PIP-03",
+    "API-PIP-07",
+    "API-PIP-08"
+   ],
+   "ui_only": false,
+   "hf": [
+    {
+     "file": "02-Platform-Administrator/HF-PADM-13-pipelines-and-profiles.html",
+     "states": [
+      "Ready-made",
+      "Edit a ready-made pipeline",
+      "My pipeline (tenant, read only)",
+      "Invalid pipeline",
+      "Routing rules",
+      "Step options",
+      "Version history",
+      "No pipelines yet"
+     ]
+    }
+   ],
+   "goal": "As a platform administrator, I want to choose ready-made pipelines, copy and edit them, and set the rules that route documents, so that the work is done without a developer.",
+   "actor": "Platform administrator",
+   "trigger": "The platform administrator opens the Pipelines and Profiles screen (page HF-PADM-13-pipelines-and-profiles.html).",
+   "flow": [
+    "Open the high-fidelity page HF-PADM-13-pipelines-and-profiles.html in its first state.",
+    "View / Edit (ready-made): Tenant: read-only steps; platform admin: toggle steps and save as a new platform version.",
+    "Copy: Copies a ready-made pipeline to My pipelines (unique name) and opens it.",
+    "New pipeline: Name required and unique; start blank or from a ready-made one.",
+    "Step toggle / Up / Down / Add a step / Options: Reorders, enables, adds steps with an unsaved marker; Options toasts.",
+    "Save as new version: Checks order rules; an invalid pipeline (for example Publish not last) is refused with the reason, otherwise version goes up.",
+    "Discard changes / Delete: Reverts or deletes (confirm) the pipeline.",
+    "New rule / Edit / Delete / Test: Rule form with validation and duplicates; Test takes a sample value and says whether the rule matches."
+   ],
+   "alt": [
+    "Save as new version - Checks order rules; an invalid pipeline (for example Publish not last) is refused with the reason, otherwise version goes up."
+   ],
+   "states": "States drawn on the high-fidelity page: Ready-made; Edit a ready-made pipeline; My pipeline (tenant, read only); Invalid pipeline; Routing rules; Step options; Version history; No pipelines yet.",
+   "fields": [
+    [
+     "Ready-made pipelines",
+     "Table",
+     "Screen element 1; FRD FR-135.1"
+    ],
+    [
+     "My pipelines",
+     "Tab",
+     "Screen element 2; FRD FR-136.1"
+    ],
+    [
+     "Add a step",
+     "Button",
+     "Screen element 3; FRD FR-140.2"
+    ],
+    [
+     "Invalid pipeline",
+     "Message",
+     "Screen element 4; FRD FR-136.3"
+    ],
+    [
+     "Routing rules",
+     "Tab",
+     "Screen element 5; FRD FR-141.1"
+    ]
+   ],
+   "entities": [
+    "None (display only; data comes from the contracts it uses)"
+   ],
+   "rules": [
+    "The platform must offer ready-made pipelines that chain steps such as validate, extract, text recognition, structure, review and publish (WF-01).",
+    "A tenant must be able to enable, disable, reorder and set options for the steps of a pipeline without writing code (WF-02).",
+    "A custom step must be placeable in a pipeline like any other step.",
+    "The platform must refuse a pipeline whose steps cannot work together, for example a publish step before extraction, and must say why.",
+    "The platform must route a document along different paths depending on its type, its confidence or rules set by the tenant (WF-07)."
+   ],
+   "vals": [
+    [
+     "Any field",
+     "Type, length and format as in the contract",
+     "The server answers 422 with the field name"
+    ]
+   ],
+   "integ": [
+    "Uses contract API-PIP-01 through the platform API.",
+    "Uses contract API-PIP-02 through the platform API.",
+    "Uses contract API-PIP-04 through the platform API.",
+    "Uses contract API-PIP-03 through the platform API.",
+    "Uses contract API-PIP-07 through the platform API.",
+    "Uses contract API-PIP-08 through the platform API.",
+    "Uses the console's shared access guard, error display and audit view (EPIC-PLT-00, EPIC-IDN-01)."
+   ],
+   "algo": [],
+   "errors": [
+    [
+     "Server refuses",
+     "401, 403 or 422 from the contract",
+     "Show the contract message; keep the user's input; show nothing the user may not see"
+    ],
+    [
+     "Server unavailable",
+     "Timeout or 5xx",
+     "Show a plain message and let the user retry; a create action is not repeated without the same idempotency key"
+    ]
+   ],
+   "ac": [
+    [
+     "PIP01-001-A01",
+     "AC-PADM-13-01",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: View / Edit (ready-made); then tenant: read-only steps; platform admin: toggle steps and save as a new platform version."
+    ],
+    [
+     "PIP01-001-A02",
+     "AC-PADM-13-02",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: Copy; then copies a ready-made pipeline to My pipelines (unique name) and opens it."
+    ],
+    [
+     "PIP01-001-A03",
+     "AC-PADM-13-03",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: New pipeline; then name required and unique; start blank or from a ready-made one."
+    ],
+    [
+     "PIP01-001-A04",
+     "AC-PADM-13-04",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: Step toggle / Up / Down / Add a step / Options; then reorders, enables, adds steps with an unsaved marker; Options toasts."
+    ],
+    [
+     "PIP01-001-A05",
+     "AC-PADM-13-05",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: Save as new version; then checks order rules; an invalid pipeline (for example Publish not last) is refused with the reason, otherwise version goes up."
+    ],
+    [
+     "PIP01-001-A06",
+     "AC-PADM-13-06",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: Discard changes / Delete; then reverts or deletes (confirm) the pipeline."
+    ],
+    [
+     "PIP01-001-A07",
+     "AC-PADM-13-07",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: New rule / Edit / Delete / Test; then rule form with validation and duplicates; Test takes a sample value and says whether the rule matches."
+    ],
+    [
+     "PIP01-001-A08",
+     "AC-PADM-13-08",
+     "Given the Pipelines and Profiles screen is open for an allowed role; then my pipelines (Tab): Enable, disable, reorder and set options of steps; saved as a new version (FR-136.4)."
+    ],
+    [
+     "PIP01-001-A09",
+     "AC-PADM-13-09",
+     "Given the Pipelines and Profiles screen is open for an allowed role; then invalid pipeline (Message): Refuses a pipeline whose steps cannot work together and says why."
+    ],
+    [
+     "PIP01-001-A10",
+     "AC-PADM-13-10",
+     "Given the Pipelines and Profiles screen is open for an allowed role; then routing rules (Tab): A condition and an action, testable before use; low confidence goes to review (FR-141.2)."
+    ],
+    [
+     "PIP01-001-A11",
+     "AC-SEC-PADM-13-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry."
+    ],
+    [
+     "PIP01-001-A12",
+     "AC-SEC-PADM-13-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PADM-13-01": [
+     "A01"
+    ],
+    "AC-SEC-PADM-13-02": [
+     "A01"
+    ]
+   },
+   "cls": "Front-end feature page under `frontend/src/features/` for Pipelines and Profiles (epic section 9c; the LLD fixes names).",
+   "id": "US-PIP01-001"
+  },
+  {
+   "key": "FPADM-14",
+   "name": "Jobs and Logs screen",
+   "type": "FE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Medium",
+   "frd": [
+    "FR-137.1",
+    "FR-137.2",
+    "FR-138.1",
+    "FR-138.3",
+    "FR-142.1"
+   ],
+   "workflow": "W19, W20",
+   "wf_steps": "W19 steps of the user",
+   "screens": [
+    "PADM-14"
+   ],
+   "pictures": [
+    "PADM-14"
+   ],
+   "owns": [],
+   "uses": [
+    "API-JOB-01",
+    "API-JOB-02",
+    "API-JOB-05",
+    "API-JOB-04",
+    "API-JOB-03"
+   ],
+   "ui_only": false,
+   "hf": [
+    {
+     "file": "02-Platform-Administrator/HF-PADM-14-jobs-and-logs.html",
+     "states": [
+      "Jobs",
+      "Failed jobs",
+      "Processing log of a job",
+      "Re-run limit reached",
+      "Scheduled and off-peak jobs"
+     ]
+    }
+   ],
+   "goal": "As a platform administrator, I want to follow background jobs, retry failed ones and read the processing log, so that the work is done without a developer.",
+   "actor": "Platform administrator",
+   "trigger": "The platform administrator opens the Jobs and Logs screen (page HF-PADM-14-jobs-and-logs.html).",
+   "flow": [
+    "Open the high-fidelity page HF-PADM-14-jobs-and-logs.html in its first state.",
+    "Waiting / Running / Failed tiles: Filter the job list by status.",
+    "Search and filters: Status, pipeline, tenant (platform admin only; tenant admin sees own tenant).",
+    "Re-run: Confirm; job runs again, linked document in the shared Documents list becomes Processing; limited number of re-runs; failed documents of Documents appear as jobs.",
+    "Job id / Log, tab Processing log: Shows the step-by-step log of the chosen job.",
+    "Open in Documents: Goes to Documents filtered by status.",
+    "Refresh: Running jobs move on."
+   ],
+   "alt": [
+    "Waiting / Running / Failed tiles - Filter the job list by status.",
+    "State drawn: Failed jobs"
+   ],
+   "states": "States drawn on the high-fidelity page: Jobs; Failed jobs; Processing log of a job; Re-run limit reached; Scheduled and off-peak jobs.",
+   "fields": [
+    [
+     "Queue figures",
+     "Tiles",
+     "Screen element 1; FRD FR-137.1"
+    ],
+    [
+     "Job list",
+     "Table",
+     "Screen element 2; FRD FR-137.2"
+    ],
+    [
+     "Re-run",
+     "Button",
+     "Screen element 3; FRD FR-138.3"
+    ],
+    [
+     "Processing log",
+     "Tab",
+     "Screen element 4; FRD FR-142.1"
+    ],
+    [
+     "Retry and failure rule",
+     "Note",
+     "Screen element 5; FRD FR-138.1"
+    ]
+   ],
+   "entities": [
+    "None (display only; data comes from the contracts it uses)"
+   ],
+   "rules": [
+    "The platform must run every heavy processing step as a background job, and must answer the request at once with a job reference (WF-03).",
+    "The platform must show the progress of a job while it runs (WF-03).",
+    "A person must be able to re-run a failed job manually (WF-04).",
+    "The platform must keep a step-by-step processing log for each document (WF-08).",
+    "The platform must retry a failed step automatically, waiting longer after each attempt (WF-04)."
+   ],
+   "vals": [
+    [
+     "Any field",
+     "Type, length and format as in the contract",
+     "The server answers 422 with the field name"
+    ]
+   ],
+   "integ": [
+    "Uses contract API-JOB-01 through the platform API.",
+    "Uses contract API-JOB-02 through the platform API.",
+    "Uses contract API-JOB-05 through the platform API.",
+    "Uses contract API-JOB-04 through the platform API.",
+    "Uses contract API-JOB-03 through the platform API.",
+    "Uses the console's shared access guard, error display and audit view (EPIC-PLT-00, EPIC-IDN-01)."
+   ],
+   "algo": [],
+   "errors": [
+    [
+     "Server refuses",
+     "401, 403 or 422 from the contract",
+     "Show the contract message; keep the user's input; show nothing the user may not see"
+    ],
+    [
+     "Server unavailable",
+     "Timeout or 5xx",
+     "Show a plain message and let the user retry; a create action is not repeated without the same idempotency key"
+    ]
+   ],
+   "ac": [
+    [
+     "PIP01-002-A01",
+     "AC-PADM-14-01",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Waiting / Running / Failed tiles; then filter the job list by status."
+    ],
+    [
+     "PIP01-002-A02",
+     "AC-PADM-14-02",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Search and filters; then status, pipeline, tenant (platform admin only; tenant admin sees own tenant)."
+    ],
+    [
+     "PIP01-002-A03",
+     "AC-PADM-14-03",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Re-run; then confirm; job runs again, linked document in the shared Documents list becomes Processing; limited number of re-runs; failed documents of Documents appear as jobs."
+    ],
+    [
+     "PIP01-002-A04",
+     "AC-PADM-14-04",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Job id / Log, tab Processing log; then shows the step-by-step log of the chosen job."
+    ],
+    [
+     "PIP01-002-A05",
+     "AC-PADM-14-05",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Open in Documents; then goes to Documents filtered by status."
+    ],
+    [
+     "PIP01-002-A06",
+     "AC-PADM-14-06",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Refresh; then running jobs move on."
+    ],
+    [
+     "PIP01-002-A07",
+     "AC-PADM-14-07",
+     "Given the Jobs and Logs screen is open for an allowed role; then job list (Table): Each job with its current step and progress."
+    ],
+    [
+     "PIP01-002-A08",
+     "AC-PADM-14-08",
+     "Given the Jobs and Logs screen is open for an allowed role; then retry and failure rule (Note): Automatic retries with growing waits, then failed with a reason; who is told is open."
+    ],
+    [
+     "PIP01-002-A09",
+     "AC-SEC-PADM-14-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry."
+    ],
+    [
+     "PIP01-002-A10",
+     "AC-SEC-PADM-14-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PADM-14-01": [
+     "A01"
+    ],
+    "AC-SEC-PADM-14-02": [
+     "A01"
+    ]
+   },
+   "cls": "Front-end feature page under `frontend/src/features/` for Jobs and Logs (epic section 9c; the LLD fixes names).",
+   "id": "US-PIP01-002"
+  },
+  {
+   "key": "FTADM-13",
+   "name": "Pipelines and Profiles screen",
+   "type": "FE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Medium",
+   "frd": [
+    "FR-135.1",
+    "FR-136.1",
+    "FR-136.3",
+    "FR-140.2",
+    "FR-141.1"
+   ],
+   "workflow": "W19, W20",
+   "wf_steps": "W19 steps of the user",
+   "screens": [
+    "TADM-13"
+   ],
+   "pictures": [
+    "TADM-13"
+   ],
+   "owns": [],
+   "uses": [
+    "API-PIP-01",
+    "API-PIP-02",
+    "API-PIP-04",
+    "API-PIP-03",
+    "API-PIP-07",
+    "API-PIP-08"
+   ],
+   "ui_only": false,
+   "hf": [
+    {
+     "file": "03-Tenant-Administrator/HF-TADM-13-pipelines-and-profiles.html",
+     "states": [
+      "Ready-made",
+      "View a ready-made pipeline",
+      "Copy a ready-made pipeline",
+      "My pipeline",
+      "Invalid pipeline",
+      "Routing rules",
+      "Test a routing rule",
+      "Step options",
+      "Version history",
+      "No pipelines yet",
+      "Tenant suspended"
+     ]
+    }
+   ],
+   "goal": "As a tenant administrator, I want to choose ready-made pipelines, copy and edit them, and set the rules that route documents, so that the work is done without a developer.",
+   "actor": "Tenant administrator",
+   "trigger": "The tenant administrator opens the Pipelines and Profiles screen (page HF-TADM-13-pipelines-and-profiles.html).",
+   "flow": [
+    "Open the high-fidelity page HF-TADM-13-pipelines-and-profiles.html in its first state.",
+    "View / Edit (ready-made): Tenant: read-only steps; platform admin: toggle steps and save as a new platform version.",
+    "Copy: Copies a ready-made pipeline to My pipelines (unique name) and opens it.",
+    "New pipeline: Name required and unique; start blank or from a ready-made one.",
+    "Step toggle / Up / Down / Add a step / Options: Reorders, enables, adds steps with an unsaved marker; Options toasts.",
+    "Save as new version: Checks order rules; an invalid pipeline (for example Publish not last) is refused with the reason, otherwise version goes up.",
+    "Discard changes / Delete: Reverts or deletes (confirm) the pipeline.",
+    "New rule / Edit / Delete / Test: Rule form with validation and duplicates; Test takes a sample value and says whether the rule matches."
+   ],
+   "alt": [
+    "Save as new version - Checks order rules; an invalid pipeline (for example Publish not last) is refused with the reason, otherwise version goes up."
+   ],
+   "states": "States drawn on the high-fidelity page: Ready-made; View a ready-made pipeline; Copy a ready-made pipeline; My pipeline; Invalid pipeline; Routing rules; Test a routing rule; Step options; Version history; No pipelines yet; Tenant suspended.",
+   "fields": [
+    [
+     "Ready-made pipelines",
+     "Table",
+     "Screen element 1; FRD FR-135.1"
+    ],
+    [
+     "My pipelines",
+     "Tab",
+     "Screen element 2; FRD FR-136.1"
+    ],
+    [
+     "Add a step",
+     "Button",
+     "Screen element 3; FRD FR-140.2"
+    ],
+    [
+     "Invalid pipeline",
+     "Message",
+     "Screen element 4; FRD FR-136.3"
+    ],
+    [
+     "Routing rules",
+     "Tab",
+     "Screen element 5; FRD FR-141.1"
+    ]
+   ],
+   "entities": [
+    "None (display only; data comes from the contracts it uses)"
+   ],
+   "rules": [
+    "The platform must offer ready-made pipelines that chain steps such as validate, extract, text recognition, structure, review and publish (WF-01).",
+    "A tenant must be able to enable, disable, reorder and set options for the steps of a pipeline without writing code (WF-02).",
+    "A custom step must be placeable in a pipeline like any other step.",
+    "The platform must refuse a pipeline whose steps cannot work together, for example a publish step before extraction, and must say why.",
+    "The platform must route a document along different paths depending on its type, its confidence or rules set by the tenant (WF-07)."
+   ],
+   "vals": [
+    [
+     "Any field",
+     "Type, length and format as in the contract",
+     "The server answers 422 with the field name"
+    ]
+   ],
+   "integ": [
+    "Uses contract API-PIP-01 through the platform API.",
+    "Uses contract API-PIP-02 through the platform API.",
+    "Uses contract API-PIP-04 through the platform API.",
+    "Uses contract API-PIP-03 through the platform API.",
+    "Uses contract API-PIP-07 through the platform API.",
+    "Uses contract API-PIP-08 through the platform API.",
+    "Uses the console's shared access guard, error display and audit view (EPIC-PLT-00, EPIC-IDN-01)."
+   ],
+   "algo": [],
+   "errors": [
+    [
+     "Server refuses",
+     "401, 403 or 422 from the contract",
+     "Show the contract message; keep the user's input; show nothing the user may not see"
+    ],
+    [
+     "Server unavailable",
+     "Timeout or 5xx",
+     "Show a plain message and let the user retry; a create action is not repeated without the same idempotency key"
+    ]
+   ],
+   "ac": [
+    [
+     "PIP01-003-A01",
+     "AC-TADM-13-01",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: View / Edit (ready-made); then tenant: read-only steps; platform admin: toggle steps and save as a new platform version."
+    ],
+    [
+     "PIP01-003-A02",
+     "AC-TADM-13-02",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: Copy; then copies a ready-made pipeline to My pipelines (unique name) and opens it."
+    ],
+    [
+     "PIP01-003-A03",
+     "AC-TADM-13-03",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: New pipeline; then name required and unique; start blank or from a ready-made one."
+    ],
+    [
+     "PIP01-003-A04",
+     "AC-TADM-13-04",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: Step toggle / Up / Down / Add a step / Options; then reorders, enables, adds steps with an unsaved marker; Options toasts."
+    ],
+    [
+     "PIP01-003-A05",
+     "AC-TADM-13-05",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: Save as new version; then checks order rules; an invalid pipeline (for example Publish not last) is refused with the reason, otherwise version goes up."
+    ],
+    [
+     "PIP01-003-A06",
+     "AC-TADM-13-06",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: Discard changes / Delete; then reverts or deletes (confirm) the pipeline."
+    ],
+    [
+     "PIP01-003-A07",
+     "AC-TADM-13-07",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: New rule / Edit / Delete / Test; then rule form with validation and duplicates; Test takes a sample value and says whether the rule matches."
+    ],
+    [
+     "PIP01-003-A08",
+     "AC-SEC-TADM-13-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry."
+    ],
+    [
+     "PIP01-003-A09",
+     "AC-SEC-TADM-13-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-TADM-13-01": [
+     "A01"
+    ],
+    "AC-SEC-TADM-13-02": [
+     "A01"
+    ]
+   },
+   "cls": "Front-end feature page under `frontend/src/features/` for Pipelines and Profiles (epic section 9c; the LLD fixes names).",
+   "id": "US-PIP01-003"
+  },
+  {
+   "key": "FTADM-14",
+   "name": "Jobs and Logs screen",
+   "type": "FE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Medium",
+   "frd": [
+    "FR-137.1",
+    "FR-137.2",
+    "FR-138.1",
+    "FR-138.3",
+    "FR-142.1"
+   ],
+   "workflow": "W19, W20",
+   "wf_steps": "W19 steps of the user",
+   "screens": [
+    "TADM-14"
+   ],
+   "pictures": [
+    "TADM-14"
+   ],
+   "owns": [],
+   "uses": [
+    "API-JOB-01",
+    "API-JOB-02",
+    "API-JOB-05",
+    "API-JOB-04",
+    "API-JOB-03"
+   ],
+   "ui_only": false,
+   "hf": [
+    {
+     "file": "03-Tenant-Administrator/HF-TADM-14-jobs-and-logs.html",
+     "states": [
+      "Jobs",
+      "Failed jobs",
+      "Processing log of a job",
+      "Re-run limit reached",
+      "Scheduled and off-peak jobs"
+     ]
+    }
+   ],
+   "goal": "As a tenant administrator, I want to follow background jobs, retry failed ones and read the processing log, so that the work is done without a developer.",
+   "actor": "Tenant administrator",
+   "trigger": "The tenant administrator opens the Jobs and Logs screen (page HF-TADM-14-jobs-and-logs.html).",
+   "flow": [
+    "Open the high-fidelity page HF-TADM-14-jobs-and-logs.html in its first state.",
+    "Waiting / Running / Failed tiles: Filter the job list by status.",
+    "Search and filters: Status, pipeline, tenant (platform admin only; tenant admin sees own tenant).",
+    "Re-run: Confirm; job runs again, linked document in the shared Documents list becomes Processing; limited number of re-runs; failed documents of Documents appear as jobs.",
+    "Job id / Log, tab Processing log: Shows the step-by-step log of the chosen job.",
+    "Open in Documents: Goes to Documents filtered by status.",
+    "Refresh: Running jobs move on."
+   ],
+   "alt": [
+    "Waiting / Running / Failed tiles - Filter the job list by status.",
+    "State drawn: Failed jobs"
+   ],
+   "states": "States drawn on the high-fidelity page: Jobs; Failed jobs; Processing log of a job; Re-run limit reached; Scheduled and off-peak jobs.",
+   "fields": [
+    [
+     "Queue figures",
+     "Tiles",
+     "Screen element 1; FRD FR-137.1"
+    ],
+    [
+     "Job list",
+     "Table",
+     "Screen element 2; FRD FR-137.2"
+    ],
+    [
+     "Re-run",
+     "Button",
+     "Screen element 3; FRD FR-138.3"
+    ],
+    [
+     "Processing log",
+     "Tab",
+     "Screen element 4; FRD FR-142.1"
+    ],
+    [
+     "Retry and failure rule",
+     "Note",
+     "Screen element 5; FRD FR-138.1"
+    ]
+   ],
+   "entities": [
+    "None (display only; data comes from the contracts it uses)"
+   ],
+   "rules": [
+    "The platform must run every heavy processing step as a background job, and must answer the request at once with a job reference (WF-03).",
+    "The platform must show the progress of a job while it runs (WF-03).",
+    "A person must be able to re-run a failed job manually (WF-04).",
+    "The platform must keep a step-by-step processing log for each document (WF-08).",
+    "The platform must retry a failed step automatically, waiting longer after each attempt (WF-04)."
+   ],
+   "vals": [
+    [
+     "Any field",
+     "Type, length and format as in the contract",
+     "The server answers 422 with the field name"
+    ]
+   ],
+   "integ": [
+    "Uses contract API-JOB-01 through the platform API.",
+    "Uses contract API-JOB-02 through the platform API.",
+    "Uses contract API-JOB-05 through the platform API.",
+    "Uses contract API-JOB-04 through the platform API.",
+    "Uses contract API-JOB-03 through the platform API.",
+    "Uses the console's shared access guard, error display and audit view (EPIC-PLT-00, EPIC-IDN-01)."
+   ],
+   "algo": [],
+   "errors": [
+    [
+     "Server refuses",
+     "401, 403 or 422 from the contract",
+     "Show the contract message; keep the user's input; show nothing the user may not see"
+    ],
+    [
+     "Server unavailable",
+     "Timeout or 5xx",
+     "Show a plain message and let the user retry; a create action is not repeated without the same idempotency key"
+    ]
+   ],
+   "ac": [
+    [
+     "PIP01-004-A01",
+     "AC-TADM-14-01",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Waiting / Running / Failed tiles; then filter the job list by status."
+    ],
+    [
+     "PIP01-004-A02",
+     "AC-TADM-14-02",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Search and filters; then status, pipeline, tenant (platform admin only; tenant admin sees own tenant)."
+    ],
+    [
+     "PIP01-004-A03",
+     "AC-TADM-14-03",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Re-run; then confirm; job runs again, linked document in the shared Documents list becomes Processing; limited number of re-runs; failed documents of Documents appear as jobs."
+    ],
+    [
+     "PIP01-004-A04",
+     "AC-TADM-14-04",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Job id / Log, tab Processing log; then shows the step-by-step log of the chosen job."
+    ],
+    [
+     "PIP01-004-A05",
+     "AC-TADM-14-05",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Open in Documents; then goes to Documents filtered by status."
+    ],
+    [
+     "PIP01-004-A06",
+     "AC-TADM-14-06",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Refresh; then running jobs move on."
+    ],
+    [
+     "PIP01-004-A07",
+     "AC-SEC-TADM-14-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry."
+    ],
+    [
+     "PIP01-004-A08",
+     "AC-SEC-TADM-14-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-TADM-14-01": [
+     "A01"
+    ],
+    "AC-SEC-TADM-14-02": [
+     "A01"
+    ]
+   },
+   "cls": "Front-end feature page under `frontend/src/features/` for Jobs and Logs (epic section 9c; the LLD fixes names).",
+   "id": "US-PIP01-004"
+  },
+  {
+   "key": "BFR-135",
+   "name": "Predefined pipelines: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "High",
+   "frd": [
+    "FR-135.1",
+    "FR-135.2",
+    "FR-135.3",
+    "FR-135.4"
+   ],
+   "workflow": "W19, W20",
+   "wf_steps": "W19 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-PIP-01",
+    "API-PIP-02",
+    "API-PIP-05"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As a platform administrator, I want the platform to provide predefined pipelines (WF-01), so that the platform will offer ready-made pipelines that chain steps such as validate, extract, text recognition, structure, review and publish (WF-01).",
+   "actor": "Platform administrator",
+   "trigger": "A screen or a consuming application calls the operations of Predefined pipelines.",
+   "flow": [
+    "GET /api/v1/pipelines: List ready-made and own pipelines (API-PIP-01).",
+    "GET /api/v1/pipelines/{pipeline_id}: Get one pipeline (API-PIP-02).",
+    "POST /api/v1/pipelines/{pipeline_id}/runs: Run a pipeline on documents (API-PIP-05)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The steps cannot work together, for example a publish step comes before extraction. The platform refuses to save and says why.",
+    "A running job was started on an earlier version of the pipeline. It finishes on that version and records it."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`pipelines` (HLD data dictionary)",
+    "`profiles` (HLD data dictionary)",
+    "`jobs` (HLD data dictionary)",
+    "`job_steps` (HLD data dictionary)",
+    "`job_logs` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must offer ready-made pipelines that chain steps such as validate, extract, text recognition, structure, review and publish (WF-01).",
+    "The caller must be able to name a ready-made pipeline when sending a document.",
+    "Each ready-made pipeline must be described in the platform's documentation, with its steps and their order.",
+    "Ready-made pipelines must be available to every tenant and must not be changeable by a tenant; changes are made on a copy.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data.",
+    "Prevention: when the operation writes more than one row, all rows are written in one transaction; a failure leaves none (rollback test).",
+    "Prevention: date comparisons use the shared day helper and a clock test, never the raw system clock."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, audit writer",
+    "Processing modules (steps a pipeline runs) (INTERNAL-CONFIRMED; EPIC-ING-01 to EPIC-RDX-01 (batch 2)): Step contract in the pipeline library",
+    "Message broker (EXTERNAL-CONFIRMED): Queue contracts in libs/queues",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PIP01-005-A01",
+     "AC-SEC-PADM-13-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry."
+    ],
+    [
+     "PIP01-005-A02",
+     "AC-SEC-PADM-13-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed."
+    ],
+    [
+     "PIP01-005-A03",
+     "AC-SEC-PADM-13-03",
+     "{blue}Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server."
+    ],
+    [
+     "PIP01-005-A04",
+     "AC-SEC-PADM-13-04",
+     "Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result."
+    ],
+    [
+     "PIP01-005-A05",
+     "AC-SEC-PADM-13-05",
+     "{blue}Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result."
+    ],
+    [
+     "PIP01-005-A06",
+     "AC-SEC-TADM-13-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry."
+    ],
+    [
+     "PIP01-005-A07",
+     "AC-SEC-TADM-13-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed."
+    ],
+    [
+     "PIP01-005-A08",
+     "AC-SEC-TADM-13-03",
+     "{blue}Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server."
+    ],
+    [
+     "PIP01-005-A09",
+     "AC-SEC-TADM-13-04",
+     "Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result."
+    ],
+    [
+     "PIP01-005-A10",
+     "AC-SEC-TADM-13-05",
+     "{blue}Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result."
+    ],
+    [
+     "PIP01-005-A11",
+     "AC-PIP-01",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Predefined pipelines (WF-01); when the caller uses it, the caller will be able to name a ready-made pipeline when sending a document."
+    ],
+    [
+     "PIP01-005-A12",
+     "AC-PIP-02",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Predefined pipelines (WF-01); when the caller uses it, each ready-made pipeline will be described in the platform's documentation, with its steps and their order."
+    ],
+    [
+     "PIP01-005-A13",
+     "AC-PIP-03",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Predefined pipelines (WF-01); when the caller uses it, ready-made pipelines will be available to every tenant and will not be changeable by a tenant; changes are made on a copy."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PADM-13-01": [
+     "A01"
+    ],
+    "AC-SEC-PADM-13-02": [
+     "A01"
+    ],
+    "AC-SEC-PADM-13-03": [
+     "A03"
+    ],
+    "AC-SEC-PADM-13-04": [
+     "A09"
+    ],
+    "AC-SEC-PADM-13-05": [
+     "A04"
+    ],
+    "AC-SEC-TADM-13-01": [
+     "A01"
+    ],
+    "AC-SEC-TADM-13-02": [
+     "A01"
+    ],
+    "AC-SEC-TADM-13-03": [
+     "A03"
+    ],
+    "AC-SEC-TADM-13-04": [
+     "A09"
+    ],
+    "AC-SEC-TADM-13-05": [
+     "A04"
+    ]
+   },
+   "cls": "ai/libs/pipelines-api/__init__.py; backend/apps/platform-api/src/controllers/pipelines/pipelines.controller.ts (epic section 9c; the LLD fixes the final names for Predefined pipelines)",
+   "id": "US-PIP01-005"
+  },
+  {
+   "key": "BFR-136",
+   "name": "Configurable pipelines: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-136.1",
+    "FR-136.2",
+    "FR-136.3",
+    "FR-136.4",
+    "FR-136.5"
+   ],
+   "workflow": "W19, W20",
+   "wf_steps": "W19 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-PIP-04",
+    "API-PIP-03"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As a platform administrator, I want the platform to provide configurable pipelines (WF-02), so that a tenant will be able to enable, disable, reorder and set options for the steps of a pipeline without writing code (WF-02).",
+   "actor": "Platform administrator",
+   "trigger": "A screen or a consuming application calls the operations of Configurable pipelines.",
+   "flow": [
+    "PUT /api/v1/pipelines/{pipeline_id}: Change the steps and settings of a pipeline (API-PIP-04).",
+    "POST /api/v1/pipelines/{pipeline_id}/copy: Copy a pipeline to change it (API-PIP-03)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The steps cannot work together, for example a publish step comes before extraction. The platform refuses to save and says why.",
+    "A running job was started on an earlier version of the pipeline. It finishes on that version and records it."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`pipelines` (HLD data dictionary)",
+    "`profiles` (HLD data dictionary)",
+    "`jobs` (HLD data dictionary)",
+    "`job_steps` (HLD data dictionary)",
+    "`job_logs` (HLD data dictionary)"
+   ],
+   "rules": [
+    "A tenant must be able to enable, disable, reorder and set options for the steps of a pipeline without writing code (WF-02).",
+    "A configured pipeline must be saved under a name and be reusable.",
+    "The platform must refuse a pipeline whose steps cannot work together, for example a publish step before extraction, and must say why.",
+    "Each change to a pipeline must be saved as a new version, and documents must record which version processed them.",
+    "A pipeline must be visible and usable only by the tenant that made it.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data.",
+    "Prevention: when the operation writes more than one row, all rows are written in one transaction; a failure leaves none (rollback test)."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, audit writer",
+    "Processing modules (steps a pipeline runs) (INTERNAL-CONFIRMED; EPIC-ING-01 to EPIC-RDX-01 (batch 2)): Step contract in the pipeline library",
+    "Message broker (EXTERNAL-CONFIRMED): Queue contracts in libs/queues",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PIP01-006-A01",
+     "AC-PIP-04",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Configurable pipelines (WF-02); when the caller uses it, a configured pipeline will be saved under a name and be reusable."
+    ],
+    [
+     "PIP01-006-A02",
+     "AC-PIP-05",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Configurable pipelines (WF-02); when the caller uses it, each change to a pipeline will be saved as a new version, and documents will record which version processed them."
+    ],
+    [
+     "PIP01-006-A03",
+     "AC-PIP-06",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Configurable pipelines (WF-02); when the caller uses it, a pipeline will be visible and usable only by the tenant that made it."
+    ],
+    [
+     "PIP01-006-A04",
+     "AC-SEC-PIP-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "PIP01-006-A05",
+     "AC-SEC-PIP-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "PIP01-006-A06",
+     "AC-SEC-PIP-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "PIP01-006-A07",
+     "AC-SEC-PIP-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PIP-01": [
+     "A01"
+    ],
+    "AC-SEC-PIP-02": [
+     "A03"
+    ],
+    "AC-SEC-PIP-03": [
+     "A04"
+    ],
+    "AC-SEC-PIP-04": [
+     "A09"
+    ]
+   },
+   "cls": "ai/libs/pipelines-api/__init__.py; backend/apps/platform-api/src/controllers/pipelines/pipelines.controller.ts (epic section 9c; the LLD fixes the final names for Configurable pipelines)",
+   "id": "US-PIP01-006"
+  },
+  {
+   "key": "BFR-137",
+   "name": "Asynchronous job processing: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-137.1",
+    "FR-137.2",
+    "FR-137.3",
+    "FR-137.4",
+    "FR-137.5"
+   ],
+   "workflow": "W19, W20",
+   "wf_steps": "W19 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-JOB-01",
+    "API-JOB-02"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As a platform administrator, I want the platform to provide asynchronous job processing (WF-03), so that the platform will run every heavy processing step as a background job, and will answer the request at once with a job reference (WF-03).",
+   "actor": "Platform administrator",
+   "trigger": "A screen or a consuming application calls the operations of Asynchronous job processing.",
+   "flow": [
+    "GET /api/v1/jobs: List jobs (API-JOB-01).",
+    "GET /api/v1/jobs/{job_id}: Get one job and its steps (API-JOB-02)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The steps cannot work together, for example a publish step comes before extraction. The platform refuses to save and says why.",
+    "A running job was started on an earlier version of the pipeline. It finishes on that version and records it."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`pipelines` (HLD data dictionary)",
+    "`profiles` (HLD data dictionary)",
+    "`jobs` (HLD data dictionary)",
+    "`job_steps` (HLD data dictionary)",
+    "`job_logs` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must run every heavy processing step as a background job, and must answer the request at once with a job reference (WF-03).",
+    "The platform must show the progress of a job while it runs (WF-03).",
+    "The platform must retry a job step that fails and must stop a step that runs beyond its time limit (WF-03).",
+    "Time limits for steps must be settings that can differ per step and per tenant.",
+    "A job must survive a restart of the platform and continue from its last finished step.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, audit writer",
+    "Processing modules (steps a pipeline runs) (INTERNAL-CONFIRMED; EPIC-ING-01 to EPIC-RDX-01 (batch 2)): Step contract in the pipeline library",
+    "Message broker (EXTERNAL-CONFIRMED): Queue contracts in libs/queues",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Read only what belongs to the caller's tenant and page the result.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PIP01-007-A01",
+     "AC-SEC-PADM-14-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry."
+    ],
+    [
+     "PIP01-007-A02",
+     "AC-SEC-PADM-14-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed."
+    ],
+    [
+     "PIP01-007-A03",
+     "AC-SEC-PADM-14-03",
+     "{blue}Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server."
+    ],
+    [
+     "PIP01-007-A04",
+     "AC-SEC-TADM-14-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry."
+    ],
+    [
+     "PIP01-007-A05",
+     "AC-SEC-TADM-14-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed."
+    ],
+    [
+     "PIP01-007-A06",
+     "AC-SEC-TADM-14-03",
+     "{blue}Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server."
+    ],
+    [
+     "PIP01-007-A07",
+     "AC-PIP-07",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Asynchronous job processing (WF-03); when the caller uses it, the platform will retry a job step that fails and will stop a step that runs beyond its time limit (WF-03)."
+    ],
+    [
+     "PIP01-007-A08",
+     "AC-PIP-08",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Asynchronous job processing (WF-03); when the caller uses it, time limits for steps will be settings that can differ per step and per tenant."
+    ],
+    [
+     "PIP01-007-A09",
+     "AC-PIP-09",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Asynchronous job processing (WF-03); when the caller uses it, a job will survive a restart of the platform and continue from its last finished step."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PADM-14-01": [
+     "A01"
+    ],
+    "AC-SEC-PADM-14-02": [
+     "A01"
+    ],
+    "AC-SEC-PADM-14-03": [
+     "A03"
+    ],
+    "AC-SEC-TADM-14-01": [
+     "A01"
+    ],
+    "AC-SEC-TADM-14-02": [
+     "A01"
+    ],
+    "AC-SEC-TADM-14-03": [
+     "A03"
+    ]
+   },
+   "cls": "ai/libs/pipelines-api/__init__.py; backend/apps/platform-api/src/controllers/pipelines/pipelines.controller.ts (epic section 9c; the LLD fixes the final names for Asynchronous job processing)",
+   "id": "US-PIP01-007"
+  },
+  {
+   "key": "BFR-138",
+   "name": "Error handling & retry: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-138.1",
+    "FR-138.2",
+    "FR-138.3",
+    "FR-138.4",
+    "FR-138.5"
+   ],
+   "workflow": "W19, W20",
+   "wf_steps": "W19 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-JOB-03"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As a platform administrator, I want the platform to provide error handling & retry (WF-04), so that the platform will retry a failed step automatically, waiting longer after each attempt (WF-04).",
+   "actor": "Platform administrator",
+   "trigger": "A screen or a consuming application calls the operations of Error handling & retry.",
+   "flow": [
+    "POST /api/v1/jobs/{job_id}/rerun: Run a failed job again (API-JOB-03)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The steps cannot work together, for example a publish step comes before extraction. The platform refuses to save and says why.",
+    "A running job was started on an earlier version of the pipeline. It finishes on that version and records it."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`pipelines` (HLD data dictionary)",
+    "`profiles` (HLD data dictionary)",
+    "`jobs` (HLD data dictionary)",
+    "`job_steps` (HLD data dictionary)",
+    "`job_logs` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must retry a failed step automatically, waiting longer after each attempt (WF-04).",
+    "A job that cannot be completed must be visible as failed together with its reason (WF-04).",
+    "A person must be able to re-run a failed job manually (WF-04).",
+    "The platform must raise a 'failed' event when a job is finally declared failed.",
+    "The number of retries must be a setting per step and per tenant.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data.",
+    "Prevention: when the operation writes more than one row, all rows are written in one transaction; a failure leaves none (rollback test).",
+    "Prevention: date comparisons use the shared day helper and a clock test, never the raw system clock."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, audit writer",
+    "Processing modules (steps a pipeline runs) (INTERNAL-CONFIRMED; EPIC-ING-01 to EPIC-RDX-01 (batch 2)): Step contract in the pipeline library",
+    "Message broker (EXTERNAL-CONFIRMED): Queue contracts in libs/queues",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PIP01-008-A01",
+     "AC-PIP-10",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Error handling & retry (WF-04); when the caller uses it, a job that cannot be completed will be visible as failed together with its reason (WF-04)."
+    ],
+    [
+     "PIP01-008-A02",
+     "AC-PIP-11",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Error handling & retry (WF-04); when the caller uses it, the platform will raise a 'failed' event when a job is finally declared failed."
+    ],
+    [
+     "PIP01-008-A03",
+     "AC-PIP-12",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Error handling & retry (WF-04); when the caller uses it, the number of retries will be a setting per step and per tenant."
+    ],
+    [
+     "PIP01-008-A04",
+     "AC-SEC-PIP-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "PIP01-008-A05",
+     "AC-SEC-PIP-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "PIP01-008-A06",
+     "AC-SEC-PIP-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "PIP01-008-A07",
+     "AC-SEC-PIP-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PIP-01": [
+     "A01"
+    ],
+    "AC-SEC-PIP-02": [
+     "A03"
+    ],
+    "AC-SEC-PIP-03": [
+     "A04"
+    ],
+    "AC-SEC-PIP-04": [
+     "A09"
+    ]
+   },
+   "cls": "ai/libs/pipelines-api/__init__.py; backend/apps/platform-api/src/controllers/pipelines/pipelines.controller.ts (epic section 9c; the LLD fixes the final names for Error handling & retry)",
+   "id": "US-PIP01-008"
+  },
+  {
+   "key": "BFR-139",
+   "name": "Priority & scheduling: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-139.1",
+    "FR-139.2",
+    "FR-139.3",
+    "FR-139.4"
+   ],
+   "workflow": "W19, W20",
+   "wf_steps": "W19 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-JOB-05"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As a platform administrator, I want the platform to provide priority & scheduling (WF-05), so that the platform will support priority lanes per tenant or plan (WF-05).",
+   "actor": "Platform administrator",
+   "trigger": "A screen or a consuming application calls the operations of Priority & scheduling.",
+   "flow": [
+    "POST /api/v1/jobs/{job_id}/cancel: Cancel a queued or running job (API-JOB-05)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The steps cannot work together, for example a publish step comes before extraction. The platform refuses to save and says why.",
+    "A running job was started on an earlier version of the pipeline. It finishes on that version and records it."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`pipelines` (HLD data dictionary)",
+    "`profiles` (HLD data dictionary)",
+    "`jobs` (HLD data dictionary)",
+    "`job_steps` (HLD data dictionary)",
+    "`job_logs` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must support priority lanes per tenant or plan (WF-05).",
+    "The platform must let a caller schedule batch runs for a chosen time or for off-peak hours (WF-05).",
+    "A lower-priority job must not be starved forever by higher-priority work.",
+    "The definition of off-peak hours must be a setting of the platform and of the tenant.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data.",
+    "Prevention: when the operation writes more than one row, all rows are written in one transaction; a failure leaves none (rollback test).",
+    "Prevention: date comparisons use the shared day helper and a clock test, never the raw system clock."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, audit writer",
+    "Processing modules (steps a pipeline runs) (INTERNAL-CONFIRMED; EPIC-ING-01 to EPIC-RDX-01 (batch 2)): Step contract in the pipeline library",
+    "Message broker (EXTERNAL-CONFIRMED): Queue contracts in libs/queues",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PIP01-009-A01",
+     "AC-PIP-13",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Priority & scheduling (WF-05); when the caller uses it, the platform will support priority lanes per tenant or plan (WF-05)."
+    ],
+    [
+     "PIP01-009-A02",
+     "AC-PIP-14",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Priority & scheduling (WF-05); when the caller uses it, the platform will let a caller schedule batch runs for a chosen time or for off-peak hours (WF-05)."
+    ],
+    [
+     "PIP01-009-A03",
+     "AC-PIP-15",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Priority & scheduling (WF-05); when the caller uses it, a lower-priority job will not be starved forever by higher-priority work."
+    ],
+    [
+     "PIP01-009-A04",
+     "AC-PIP-16",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Priority & scheduling (WF-05); when the caller uses it, the definition of off-peak hours will be a setting of the platform and of the tenant."
+    ],
+    [
+     "PIP01-009-A05",
+     "AC-SEC-PIP-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "PIP01-009-A06",
+     "AC-SEC-PIP-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "PIP01-009-A07",
+     "AC-SEC-PIP-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "PIP01-009-A08",
+     "AC-SEC-PIP-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PIP-01": [
+     "A01"
+    ],
+    "AC-SEC-PIP-02": [
+     "A03"
+    ],
+    "AC-SEC-PIP-03": [
+     "A04"
+    ],
+    "AC-SEC-PIP-04": [
+     "A09"
+    ]
+   },
+   "cls": "ai/libs/pipelines-api/__init__.py; backend/apps/platform-api/src/controllers/pipelines/pipelines.controller.ts (epic section 9c; the LLD fixes the final names for Priority & scheduling)",
+   "id": "US-PIP01-009"
+  },
+  {
+   "key": "BFR-140",
+   "name": "Custom steps / plug-ins: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-140.1",
+    "FR-140.2",
+    "FR-140.3",
+    "FR-140.4",
+    "FR-140.5"
+   ],
+   "workflow": "W19, W20",
+   "wf_steps": "W19 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a platform administrator, I want the platform to provide custom steps / plug-ins (WF-06), so that the platform will let consuming projects add their own processing steps through a published plug-in contract (WF-06).",
+   "actor": "Platform administrator",
+   "trigger": "A request reaches a rule of Custom steps / plug-ins inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must let consuming projects add their own processing steps through a published plug-in contract (WF-06).",
+    "A custom step must be placeable in a pipeline like any other step.",
+    "A custom step must run with the same limits, retries and logs as the platform's own steps.",
+    "A custom step must see only the data of its own tenant."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The steps cannot work together, for example a publish step comes before extraction. The platform refuses to save and says why.",
+    "A running job was started on an earlier version of the pipeline. It finishes on that version and records it."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`pipelines` (HLD data dictionary)",
+    "`profiles` (HLD data dictionary)",
+    "`jobs` (HLD data dictionary)",
+    "`job_steps` (HLD data dictionary)",
+    "`job_logs` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must let consuming projects add their own processing steps through a published plug-in contract (WF-06).",
+    "A custom step must be placeable in a pipeline like any other step.",
+    "A custom step must run with the same limits, retries and logs as the platform's own steps.",
+    "A custom step must see only the data of its own tenant.",
+    "A failing custom step must not stop other tenants' jobs."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, audit writer",
+    "Processing modules (steps a pipeline runs) (INTERNAL-CONFIRMED; EPIC-ING-01 to EPIC-RDX-01 (batch 2)): Step contract in the pipeline library",
+    "Message broker (EXTERNAL-CONFIRMED): Queue contracts in libs/queues",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PIP01-010-A01",
+     "AC-PIP-17",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Custom steps / plug-ins (WF-06); when the caller uses it, the platform will let consuming projects add their own processing steps through a published plug-in contract (WF-06)."
+    ],
+    [
+     "PIP01-010-A02",
+     "AC-PIP-18",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Custom steps / plug-ins (WF-06); when the caller uses it, a custom step will run with the same limits, retries and logs as the platform's own steps."
+    ],
+    [
+     "PIP01-010-A03",
+     "AC-PIP-19",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Custom steps / plug-ins (WF-06); when the caller uses it, a custom step will see only the data of its own tenant."
+    ],
+    [
+     "PIP01-010-A04",
+     "AC-PIP-20",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Custom steps / plug-ins (WF-06); when the caller uses it, a failing custom step will not stop other tenants' jobs."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/pipelines-api/__init__.py; backend/apps/platform-api/src/controllers/pipelines/pipelines.controller.ts (epic section 9c; the LLD fixes the final names for Custom steps / plug-ins)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-PIP01-010"
+  },
+  {
+   "key": "BFR-141",
+   "name": "Conditional routing: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-141.1",
+    "FR-141.2",
+    "FR-141.3",
+    "FR-141.4"
+   ],
+   "workflow": "W19, W20",
+   "wf_steps": "W19 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-PIP-07",
+    "API-PIP-08"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As a platform administrator, I want the platform to provide conditional routing (WF-07), so that the platform will route a document along different paths depending on its type, its confidence or rules set by the tenant (WF-07).",
+   "actor": "Platform administrator",
+   "trigger": "A screen or a consuming application calls the operations of Conditional routing.",
+   "flow": [
+    "GET /api/v1/pipelines/{pipeline_id}/routing-rules: Read the routing rules (API-PIP-07).",
+    "PUT /api/v1/pipelines/{pipeline_id}/routing-rules: Change the routing rules (API-PIP-08)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The steps cannot work together, for example a publish step comes before extraction. The platform refuses to save and says why.",
+    "A running job was started on an earlier version of the pipeline. It finishes on that version and records it."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`pipelines` (HLD data dictionary)",
+    "`profiles` (HLD data dictionary)",
+    "`jobs` (HLD data dictionary)",
+    "`job_steps` (HLD data dictionary)",
+    "`job_logs` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must route a document along different paths depending on its type, its confidence or rules set by the tenant (WF-07).",
+    "A document with low confidence must be sent to review (WF-07).",
+    "A rule must be written as a simple condition and an action, and must be testable before use.",
+    "The platform must record which route a document took and why.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data.",
+    "Prevention: when the operation writes more than one row, all rows are written in one transaction; a failure leaves none (rollback test)."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, audit writer",
+    "Processing modules (steps a pipeline runs) (INTERNAL-CONFIRMED; EPIC-ING-01 to EPIC-RDX-01 (batch 2)): Step contract in the pipeline library",
+    "Message broker (EXTERNAL-CONFIRMED): Queue contracts in libs/queues",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PIP01-011-A01",
+     "AC-PIP-21",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Conditional routing (WF-07); when the caller uses it, a document with low confidence will be sent to review (WF-07)."
+    ],
+    [
+     "PIP01-011-A02",
+     "AC-PIP-22",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Conditional routing (WF-07); when the caller uses it, a rule will be written as a simple condition and an action, and will be testable before use."
+    ],
+    [
+     "PIP01-011-A03",
+     "AC-PIP-23",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Conditional routing (WF-07); when the caller uses it, the platform will record which route a document took and why."
+    ],
+    [
+     "PIP01-011-A04",
+     "AC-SEC-PIP-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "PIP01-011-A05",
+     "AC-SEC-PIP-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "PIP01-011-A06",
+     "AC-SEC-PIP-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "PIP01-011-A07",
+     "AC-SEC-PIP-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PIP-01": [
+     "A01"
+    ],
+    "AC-SEC-PIP-02": [
+     "A03"
+    ],
+    "AC-SEC-PIP-03": [
+     "A04"
+    ],
+    "AC-SEC-PIP-04": [
+     "A09"
+    ]
+   },
+   "cls": "ai/libs/pipelines-api/__init__.py; backend/apps/platform-api/src/controllers/pipelines/pipelines.controller.ts (epic section 9c; the LLD fixes the final names for Conditional routing)",
+   "id": "US-PIP01-011"
+  },
+  {
+   "key": "BFR-142",
+   "name": "Processing logs: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-142.1",
+    "FR-142.2",
+    "FR-142.3",
+    "FR-142.4"
+   ],
+   "workflow": "W19, W20",
+   "wf_steps": "W19 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-JOB-04"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As a platform administrator, I want the platform to provide processing logs (WF-08), so that the platform will keep a step-by-step processing log for each document (WF-08).",
+   "actor": "Platform administrator",
+   "trigger": "A screen or a consuming application calls the operations of Processing logs.",
+   "flow": [
+    "GET /api/v1/jobs/{job_id}/logs: Read the processing log of a job (API-JOB-04)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The steps cannot work together, for example a publish step comes before extraction. The platform refuses to save and says why.",
+    "A running job was started on an earlier version of the pipeline. It finishes on that version and records it."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`pipelines` (HLD data dictionary)",
+    "`profiles` (HLD data dictionary)",
+    "`jobs` (HLD data dictionary)",
+    "`job_steps` (HLD data dictionary)",
+    "`job_logs` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must keep a step-by-step processing log for each document (WF-08).",
+    "Each log entry must carry the step, its start and end time, its result and any error.",
+    "The log must be available to the tenant's administrators and to support staff of the platform.",
+    "Processing logs must be kept for a period set per tenant and must be read only.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data.",
+    "Prevention: date comparisons use the shared day helper and a clock test, never the raw system clock."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, audit writer",
+    "Processing modules (steps a pipeline runs) (INTERNAL-CONFIRMED; EPIC-ING-01 to EPIC-RDX-01 (batch 2)): Step contract in the pipeline library",
+    "Message broker (EXTERNAL-CONFIRMED): Queue contracts in libs/queues",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Read only what belongs to the caller's tenant and page the result.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PIP01-012-A01",
+     "AC-PIP-24",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Processing logs (WF-08); when the caller uses it, each log entry will carry the step, its start and end time, its result and any error."
+    ],
+    [
+     "PIP01-012-A02",
+     "AC-PIP-25",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Processing logs (WF-08); when the caller uses it, the log will be available to the tenant's administrators and to support staff of the platform."
+    ],
+    [
+     "PIP01-012-A03",
+     "AC-PIP-26",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Processing logs (WF-08); when the caller uses it, processing logs will be kept for a period set per tenant and will be read only."
+    ],
+    [
+     "PIP01-012-A04",
+     "AC-SEC-PIP-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "PIP01-012-A05",
+     "AC-SEC-PIP-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "PIP01-012-A06",
+     "AC-SEC-PIP-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "PIP01-012-A07",
+     "AC-SEC-PIP-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PIP-01": [
+     "A01"
+    ],
+    "AC-SEC-PIP-02": [
+     "A03"
+    ],
+    "AC-SEC-PIP-03": [
+     "A04"
+    ],
+    "AC-SEC-PIP-04": [
+     "A09"
+    ]
+   },
+   "cls": "ai/libs/pipelines-api/__init__.py; backend/apps/platform-api/src/controllers/pipelines/pipelines.controller.ts (epic section 9c; the LLD fixes the final names for Processing logs)",
+   "id": "US-PIP01-012"
+  },
+  {
+   "key": "INT",
+   "name": "Check access, input limits and audit of pipelines, profiles, jobs and processing logs end to end",
+   "type": "INT",
+   "status": "CONFIRMED-PARTIAL",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-135.1",
+    "FR-135.2",
+    "FR-135.3"
+   ],
+   "workflow": "W19, W20",
+   "wf_steps": "end-to-end run of W19, W20",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "goal": "As a QA engineer, I want one test pack that proves access control, input limits, rate limits and audit for every operation of pipelines, profiles, jobs and processing logs, so that the epic is not released with a hole.",
+   "actor": "QA engineer",
+   "trigger": "A sprint of this epic closes, or a contract of this epic changes.",
+   "flow": [
+    "Run the security suite against every operation of the epic with a caller of each role, a caller of another tenant, and a caller with no sign-in.",
+    "Run the end-to-end flow of the epic workflows against the test data sets of the project.",
+    "Save the results in the security folder of the sprint."
+   ],
+   "alt": [
+    "A test fails: the owner of the contract is the first suspect (contract rule); the defect goes to the story that owns the contract."
+   ],
+   "states": "Pack planned → run → results saved; failed tests become defects.",
+   "fields": [],
+   "entities": [
+    "Test data sets of the project (tests/data), not production data"
+   ],
+   "rules": [
+    "Every operation is covered by at least one test per caller type.",
+    "No test uses real documents or real people; only the synthetic test data of the project."
+   ],
+   "vals": [],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, audit writer",
+    "Processing modules (steps a pipeline runs) (INTERNAL-CONFIRMED; EPIC-ING-01 to EPIC-RDX-01 (batch 2)): Step contract in the pipeline library",
+    "Message broker (EXTERNAL-CONFIRMED): Queue contracts in libs/queues",
+    "Uses the test data seed and reset scripts (S15) and the security suite folder."
+   ],
+   "algo": [
+    "Seed the test data sets.",
+    "For each operation of the epic, call it as each caller type and check the answer against the contract.",
+    "Check that every change wrote one audit entry and every refusal wrote a security-log entry.",
+    "Reset the test data and save the results."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PIP01-013-A01",
+     "AC-SEC-PIP-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "PIP01-013-A02",
+     "AC-SEC-PIP-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "PIP01-013-A03",
+     "AC-SEC-PIP-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "PIP01-013-A04",
+     "AC-SEC-PIP-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PIP-01": [
+     "A01"
+    ],
+    "AC-SEC-PIP-02": [
+     "A03"
+    ],
+    "AC-SEC-PIP-03": [
+     "A04"
+    ],
+    "AC-SEC-PIP-04": [
+     "A09"
+    ]
+   },
+   "cls": "Test pack under `tests/` (the LLD names files); no production class.",
+   "tbd": [
+    "TBD-Future: EPIC-ING-01 to EPIC-RDX-01 (batch 2)"
+   ],
+   "id": "US-PIP01-013"
+  }
+ ]
+}

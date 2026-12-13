@@ -1,0 +1,10 @@
+{
+  "name": "@pdf-intelligence/frontend",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Administration console and developer portal",
+  "scripts": {
+    "lint:structure": "node scripts/check-structure.mjs .",
+    "lint": "npm run lint:structure"
+  }
+}

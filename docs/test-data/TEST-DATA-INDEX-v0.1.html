@@ -1,0 +1,350 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Test data index</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Test data index</h1><p>PDF Intelligence Platform · v0.1 draft</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-data-sets'>1. Data sets</a></li><li><a href='#2-accounts-t1'>2. Accounts (T1)</a></li><li><a href='#3-sample-files-t5'>3. Sample files (T5)</a></li><li><a href='#4-how-it-was-checked'>4. How it was checked</a></li><li><a href='#5-open-points'>5. Open points</a></li><li><a href='#version-history'>Version history</a></li></ul></nav><div class='wrap'><h1 id="test-data-index-pdf-intelligence-platform-v01">Test data index: PDF Intelligence Platform (v0.1)</h1>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client</td>
+<td>KCHSL (first tenant)</td>
+</tr>
+<tr>
+<td>Author</td>
+<td>Deepmindz presales</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Draft for review (S15). No test case exists yet, so every "Used by" cell is empty; the data is checked against the contract draft, not against a running system.</td>
+</tr>
+<tr>
+<td>Environment guard</td>
+<td><code>APP_ENV</code> must be <code>test</code> or <code>staging</code>; both scripts refuse anything else</td>
+</tr>
+<tr>
+<td>Data file</td>
+<td><code>tests/data/datasets.json</code> (6 sets, 40 items)</td>
+</tr>
+<tr>
+<td>Build</td>
+<td><code>python tests/data/seed_test_data.py --data tests/data/datasets.json [--sets T4,T2] [--dry-run]</code></td>
+</tr>
+<tr>
+<td>Reset</td>
+<td><code>python tests/data/reset_test_data.py --data tests/data/datasets.json</code></td>
+</tr>
+<tr>
+<td>Check</td>
+<td><code>python tests/data/check_test_data.py --data tests/data/datasets.json --index docs/test-data/TEST-DATA-INDEX-v0.1.md --samples tests/data/samples --phase planning</code></td>
+</tr>
+<tr>
+<td>Sample files</td>
+<td><code>python tests/data/make_sample_pdfs.py --out tests/data/samples [--large-pages 1000] [--with-eicar]</code></td>
+</tr>
+<tr>
+<td>Skill</td>
+<td><code>create-test-data</code> v1.1</td>
+</tr>
+</tbody>
+</table>
+<p>Environment variables (names only; values are never written in a file): <code>APP_ENV</code>, <code>TEST_API_BASE_URL</code>, <code>TEST_PLATFORM_ADMIN_TOKEN</code>, <code>TEST_TOKEN_ALPHA_ADMIN</code>, <code>TEST_TOKEN_BETA_ADMIN</code>.</p>
+<h2 id="1-data-sets">1. Data sets</h2>
+<p>Built in this order: T4, T2, T3, T1, T5, T6.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Purpose</th>
+<th>Owner</th>
+<th>Used by (test cases)</th>
+<th>Build</th>
+<th>Items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T4</td>
+<td>Platform masters</td>
+<td>Plans (standard, enterprise, tiny), a stub AI provider. Ready-made pipelines, prompts, price tables and default roles come from the platform's own seed scripts</td>
+<td>Deepmindz presales</td>
+<td>to be named when the test cases are written</td>
+<td>API seed</td>
+<td>4 built, 1 note</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>Tenants and workspaces</td>
+<td>Tenant alpha (shared tier) and tenant beta (dedicated database), so separation between tenants can be tested; a workspace tree each</td>
+<td>Deepmindz presales</td>
+<td>to be named</td>
+<td>API seed</td>
+<td>2 tenants, 3 workspaces</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>States</td>
+<td>Tenants in onboarding, suspended, being deleted and over quota; user states (locked, deactivated, two tenants, no workspace, future role); an expired key</td>
+<td>Deepmindz presales</td>
+<td>to be named</td>
+<td>API seed plus notes</td>
+<td>4 tenants, 6 notes</td>
+</tr>
+<tr>
+<td>T1</td>
+<td>Accounts by actor</td>
+<td>One demo account for each of A2 to A7 and two application keys for A1</td>
+<td>Deepmindz presales</td>
+<td>to be named</td>
+<td>API seed (keys) plus test identity file (users)</td>
+<td>7 accounts, 2 keys</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>Sample documents</td>
+<td>Synthetic PDFs: text, table, form, scanned, password-protected, corrupt, wrong type; a large file and an anti-virus test string on request</td>
+<td>Deepmindz presales</td>
+<td>to be named</td>
+<td>Generated</td>
+<td>9 listed, 7 committed</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>Volumes</td>
+<td>200 users and 5,000 documents in tenant alpha</td>
+<td>Deepmindz presales</td>
+<td>to be named</td>
+<td>On request only (<code>--sets T6</code>)</td>
+<td>2 notes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-accounts-t1">2. Accounts (T1)</h2>
+<p>Passwords exist only in the test data file, start with <code>TEST-</code>, and are never used in any other environment. E-mail addresses use the reserved domain <code>example.test</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Actor</th>
+<th>Tenant</th>
+<th>Roles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>acct-a3-platform-admin</td>
+<td>A3 platform administrator</td>
+<td>none</td>
+<td>Platform administrator</td>
+</tr>
+<tr>
+<td>acct-a4-alpha-admin</td>
+<td>A4 tenant administrator</td>
+<td>alpha</td>
+<td>Tenant administrator</td>
+</tr>
+<tr>
+<td>acct-a4-beta-admin</td>
+<td>A4 tenant administrator</td>
+<td>beta</td>
+<td>Tenant administrator</td>
+</tr>
+<tr>
+<td>acct-a2-developer</td>
+<td>A2 developer</td>
+<td>alpha</td>
+<td>Developer</td>
+</tr>
+<tr>
+<td>acct-a5-reviewer</td>
+<td>A5 reviewer</td>
+<td>alpha</td>
+<td>Reviewer</td>
+</tr>
+<tr>
+<td>acct-a6-member</td>
+<td>A6 end user</td>
+<td>alpha</td>
+<td>End user</td>
+</tr>
+<tr>
+<td>acct-a7-auditor</td>
+<td>A7 auditor</td>
+<td>alpha</td>
+<td>Auditor</td>
+</tr>
+<tr>
+<td>key-alpha-app, key-beta-app</td>
+<td>A1 consuming application</td>
+<td>alpha, beta</td>
+<td>application keys made through the API</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-sample-files-t5">3. Sample files (T5)</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Pages</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>native-text-3p.pdf</td>
+<td>3</td>
+<td>accepted; text extracted without OCR</td>
+</tr>
+<tr>
+<td>table-heavy-1p.pdf</td>
+<td>1</td>
+<td>accepted; one ruled 8 by 4 table</td>
+</tr>
+<tr>
+<td>form-fields-1p.pdf</td>
+<td>1</td>
+<td>accepted; two text fields and one checkbox</td>
+</tr>
+<tr>
+<td>scanned-image-2p.pdf</td>
+<td>2</td>
+<td>accepted; needs OCR</td>
+</tr>
+<tr>
+<td>password-protected-1p.pdf</td>
+<td>1</td>
+<td>asks for a password (open password <code>test-open</code>, test only)</td>
+</tr>
+<tr>
+<td>corrupt-truncated.pdf</td>
+<td>n/a</td>
+<td>rejected or repaired</td>
+</tr>
+<tr>
+<td>not-a-pdf.pdf</td>
+<td>n/a</td>
+<td>rejected (not a PDF)</td>
+</tr>
+<tr>
+<td>large-1000p.pdf</td>
+<td>1,000</td>
+<td>built on demand; depends on the page limit (assumed 1,000, suggested)</td>
+</tr>
+<tr>
+<td>eicar-test.pdf</td>
+<td>n/a</td>
+<td>quarantined by the scanner; built only with <code>--with-eicar</code></td>
+</tr>
+</tbody>
+</table>
+<p>The files are synthetic: no KCHSL or personal data. The generator is repeatable; PDF files carry a random id, so the manifest records page count, size and text length, not a hash.</p>
+<h2 id="4-how-it-was-checked">4. How it was checked</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>check_test_data.py</code> (planning phase)</td>
+<td>PASS: 6 sets, 40 items, 6 tenants, all 188 contract operations known; the only warnings are the empty "Used by" lists</td>
+</tr>
+<tr>
+<td><code>seed_test_data.py --dry-run</code></td>
+<td>PASS: every operation named in the data exists in the contract (platform-api.v1.json); plan of 15 items (17 calls with 2 follow-up calls)</td>
+</tr>
+<tr>
+<td>Real run against a throw-away fake API</td>
+<td>Seed twice (second run created only the tenant that the fake had deleted), reset removed 10 items; guard refused when <code>APP_ENV</code> was not set</td>
+</tr>
+<tr>
+<td>Skill tests</td>
+<td><code>create-test-data</code> test_skill.py: 7 of 7 OK</td>
+</tr>
+</tbody>
+</table>
+<p>Not checked: a run against the real platform (it does not exist yet), the test identity file (not written), and field names in request bodies (the contract operations are drafts; four are detailed).</p>
+<h2 id="5-open-points">5. Open points</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TD-1</td>
+<td>No test case exists, so "Used by" is empty</td>
+<td>fill when the test cases are written; the check turns the warning into an error with <code>--phase ready</code></td>
+</tr>
+<tr>
+<td>TD-2</td>
+<td>Console users are created on first sign-in by the organisation's sign-in service (CQ-01 is open)</td>
+<td>a test identity provider and a test identity file that creates T1 and T3 users</td>
+</tr>
+<tr>
+<td>TD-3</td>
+<td>Tokens of the tenant administrators (<code>TEST_TOKEN_*</code>) come from the sign-in step</td>
+<td>decide with the identity design</td>
+</tr>
+<tr>
+<td>TD-4</td>
+<td>Request bodies are guesses from the data dictionary (HLD Appendix A)</td>
+<td>re-check when the operations are detailed</td>
+</tr>
+<tr>
+<td>TD-5</td>
+<td>T6 volume generators are listed, not written</td>
+<td>write when a performance test case needs them</td>
+</tr>
+<tr>
+<td>TD-6</td>
+<td>Large file limit (1,000 pages) and the anti-virus test string depend on assumptions</td>
+<td>confirm with the upload limits (baseline gap G-2)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="version-history">Version history</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>2026-12-11</td>
+<td>First draft from the skill <code>create-test-data</code> v1.1</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

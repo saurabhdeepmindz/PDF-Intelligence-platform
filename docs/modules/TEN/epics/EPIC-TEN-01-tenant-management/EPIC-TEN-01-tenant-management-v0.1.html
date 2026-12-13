@@ -1,0 +1,398 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>EPIC-TEN-01 Tenant management, isolation and regions</title><style>
+:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--blue:#1F4FBF;--line:#cfdede}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}
+header.top p{margin:0;opacity:.9}.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0}
+nav.toc a{display:inline-block;margin:2px 10px 2px 0;color:var(--teal);text-decoration:none;font-size:13px}
+h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:34px}
+h3{color:var(--teal);margin-top:26px}h4{color:var(--teal);margin-top:22px}h5{margin:14px 0 4px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}
+th{background:var(--teal);color:#fff;text-align:left;padding:7px 9px}td{border:1px solid var(--line);padding:6px 9px;vertical-align:top}
+table.hdr td:first-child{background:#e6f2f2;font-weight:600;width:200px}
+.blue{color:var(--blue)}code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}
+pre{background:#fff;border:1px solid var(--line);padding:10px;overflow:auto;font-size:12.5px}
+figure{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line)}figcaption{font-size:13px;color:#445;margin-top:6px;text-align:left}
+.note{font-style:italic;color:#445;margin:6px 0}.cn{font-size:13px;color:#445}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-right:8px;margin-top:10px}
+@media print{header.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav.toc{display:none}}
+
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid #cfdede;padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid #cfdede}
+nav.side a{display:block;color:#1c2b2b;text-decoration:none;padding:3px 8px;border-radius:4px}nav.side a:hover{background:#eef6f6}
+nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.layout nav.toc{display:none}.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;box-shadow:4px 0 16px #0004}
+nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px}}
+@media print{nav.side,.menubtn{display:none}.layout{display:block}}
+</style></head><body>
+<header class='top'><div class='wrap' style='padding:0 16px'><h1>EPIC-TEN-01 Tenant management, isolation and regions</h1><p>PDF Intelligence Platform</p>
+<a class='btn' href='EPIC-TEN-01-tenant-management-v0.1.docx'>Download Word file</a>
+<a class='btn' href='../index.html'>Epics of this module</a>
+</div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><ul><li><a href='#m1'>FRD Feature IDs</a></li><li><a href='#m2'>Screens in this EPIC</a></li></ul></li><li><a href='#3'>Section 1 - EPIC Name</a></li><li><a href='#4'>Section 2 - Initiative Reference</a></li><li><a href='#5'>Section 3 - Summary</a></li><li><a href='#6'>Section 4 - Business Context</a></li><li><a href='#7'>Section 5 - Key Actors</a></li><li><a href='#8'>Section 6 - High-Level Flow</a></li><li><a href='#9'>Section 7 - Pre-requisites</a></li><li><a href='#10'>Section 8 - Trigger</a></li><li><a href='#11'>Section 9 - Scope</a></li><li><a href='#12'>Section 10 - Module / Package Name</a></li><li><a href='#13'>Section 11 - Integration Domains</a></li><li><a href='#14'>Section 12 - Acceptance Criteria</a></li><li><a href='#15'>Section 13 - NFRs</a></li><li><a href='#16'>Section 14 - Business Value</a></li><li><a href='#17'>Section 15 - Integration with Other EPICs</a></li><li><a href='#18'>Section 16 - Out of Scope</a></li><li><a href='#19'>Section 17 - Risks</a></li></ul></nav><div class='wrap'>
+<p class='cn'>Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation.</p>
+<nav class='toc'><b>Contents:</b> <a href='#0'>PADM-04 - Tenants (WF-04)</a> <a href='#1'>PADM-05 - Tenant Configuration (WF-05)</a> <a href='#2'>PADM-06 - Isolation, Keys and Region (WF-06)</a> <a href='#3'>Section 1 - EPIC Name</a> <a href='#4'>Section 2 - Initiative Reference</a> <a href='#5'>Section 3 - Summary</a> <a href='#6'>Section 4 - Business Context</a> <a href='#7'>Section 5 - Key Actors</a> <a href='#8'>Section 6 - High-Level Flow</a> <a href='#9'>Section 7 - Pre-requisites</a> <a href='#10'>Section 8 - Trigger</a> <a href='#11'>Section 9 - Scope</a> <a href='#12'>Section 10 - Module / Package Name</a> <a href='#13'>Section 11 - Integration Domains</a> <a href='#14'>Section 12 - Acceptance Criteria</a> <a href='#15'>Section 13 - NFRs</a> <a href='#16'>Section 14 - Business Value</a> <a href='#17'>Section 15 - Integration with Other EPICs</a> <a href='#18'>Section 16 - Out of Scope</a> <a href='#19'>Section 17 - Risks</a> <a href='#20'>Appendix A - Traceability (RTM rows)</a> <a href='#21'>Appendix B - Open Points</a></nav>
+<table class='hdr'>
+<tr><td>EPIC ID</td><td>EPIC-TEN-01</td></tr>
+<tr><td>EPIC name</td><td>Tenant management, isolation and regions</td></tr>
+<tr><td>Module</td><td>M020 Multi-Tenancy &amp; Tenant Management</td></tr>
+<tr><td>Client</td><td>KCHSL (first tenant)</td></tr>
+<tr><td>Author</td><td>Deepmindz presales</td></tr>
+<tr><td>Version</td><td>0.1 - Draft for review (11 Dec 2026)</td></tr>
+<tr><td>Releases</td><td>R1: 3, R2: 4 (7 features, 28 requirements)</td></tr>
+<tr><td>Actors</td><td>A3 Platform administrator</td></tr>
+<tr><td>Screens</td><td>PADM-04, PADM-05, PADM-06</td></tr>
+<tr><td>Sources</td><td>FRD v1.4, high-fidelity screens, IA workflows, HLD v1.5, API contract draft, Secure coding baseline v0.2, Project Structure v1.1</td></tr>
+</table>
+<h3 id='m1'>FRD Feature IDs</h3>
+<p>The FRD feature numbers are the spine of this epic. Every requirement of these features belongs to this epic and to no other.</p>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>FR family</th><th>Name</th><th>Release</th><th>Requirements</th></tr>
+<tr><td>TEN-01</td><td>FR-152</td><td>Tenant onboarding</td><td>R1</td><td>4</td></tr>
+<tr><td>TEN-02</td><td>FR-153</td><td>Data isolation</td><td>R1</td><td>4</td></tr>
+<tr><td>TEN-03</td><td>FR-154</td><td>Tenant-level configuration</td><td>R1</td><td>4</td></tr>
+<tr><td>TEN-04</td><td>FR-155</td><td>Sub-tenants / workspaces</td><td>R2</td><td>4</td></tr>
+<tr><td>TEN-05</td><td>FR-156</td><td>Isolation tiers</td><td>R2</td><td>4</td></tr>
+<tr><td>TEN-06</td><td>FR-157</td><td>Bring-your-own keys &amp; models</td><td>R2</td><td>4</td></tr>
+<tr><td>TEN-07</td><td>FR-158</td><td>Data residency</td><td>R2</td><td>4</td></tr>
+</table></div>
+<p>Count: 7 features, 28 requirements. Text in blue is a suggestion that KCHSL has not confirmed.</p>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Statement</th><th>Release</th></tr>
+<tr><td>FR-152.1</td><td>The platform shall let a platform administrator create, configure, suspend and delete a tenant through the console and through the API (TEN-01).</td><td>R1</td></tr>
+<tr><td>FR-152.2</td><td><span class="blue">A suspended tenant shall be unable to submit new work, while its data stays intact and can be resumed (TEN-01).</span></td><td>R1</td></tr>
+<tr><td>FR-152.3</td><td><span class="blue">The platform shall give each new tenant a unique tenant identifier that appears on every record the tenant owns.</span></td><td>R1</td></tr>
+<tr><td>FR-152.4</td><td><span class="blue">Deleting a tenant shall remove its documents, outputs, indexes and logs after an agreed waiting period, and the removal shall be recorded in the audit trail.</span></td><td>R1</td></tr>
+<tr><td>FR-153.1</td><td>The platform shall keep the documents, outputs, search indexes and logs of each tenant separate from those of every other tenant (TEN-02).</td><td>R1</td></tr>
+<tr><td>FR-153.2</td><td><span class="blue">Every request shall be tied to one tenant, and the platform shall refuse any request that tries to reach another tenant&#x27;s records.</span></td><td>R1</td></tr>
+<tr><td>FR-153.3</td><td>Search, comparison and AI processing shall only draw on content belonging to the requesting tenant (TEN-02).</td><td>R1</td></tr>
+<tr><td>FR-153.4</td><td><span class="blue">The platform shall record each refused cross-tenant attempt in the audit trail.</span></td><td>R1</td></tr>
+<tr><td>FR-154.1</td><td>The platform shall let limits, enabled modules, pipelines, AI models, retention and branding be set separately for each tenant (TEN-03).</td><td>R1</td></tr>
+<tr><td>FR-154.2</td><td><span class="blue">A setting not chosen by a tenant shall take a platform default, shown clearly as such.</span></td><td>R1</td></tr>
+<tr><td>FR-154.3</td><td><span class="blue">A change to tenant settings shall apply to new work from the moment it is saved and shall not alter work already finished.</span></td><td>R1</td></tr>
+<tr><td>FR-154.4</td><td><span class="blue">Every change to a tenant setting shall be recorded with who changed it, when, and the old and new values.</span></td><td>R1</td></tr>
+<tr><td>FR-155.1</td><td>The platform shall let a tenant arrange itself as a hierarchy of organisation, department and project (TEN-04).</td><td>R2</td></tr>
+<tr><td>FR-155.2</td><td><span class="blue">Documents and members shall belong to one place in the hierarchy, and access shall follow that place.</span></td><td>R2</td></tr>
+<tr><td>FR-155.3</td><td><span class="blue">The platform shall let settings be inherited from a parent level and overridden at a lower level where the tenant allows it.</span></td><td>R2</td></tr>
+<tr><td>FR-155.4</td><td><span class="blue">Usage shall be countable at each level of the hierarchy and rolled up to the tenant.</span></td><td>R2</td></tr>
+<tr><td>FR-156.1</td><td>The platform shall support three isolation tiers for a tenant: shared, dedicated database and fully dedicated deployment (TEN-05).</td><td>R2</td></tr>
+<tr><td>FR-156.2</td><td><span class="blue">The tier shall be chosen when the tenant is created, and the platform shall describe what each tier changes.</span></td><td>R2</td></tr>
+<tr><td>FR-156.3</td><td><span class="blue">The platform shall let a tenant move to another tier through a planned, tested move with no loss of data.</span></td><td>R2</td></tr>
+<tr><td>FR-156.4</td><td><span class="blue">All features shall behave the same in every tier, so that only the level of separation differs.</span></td><td>R2</td></tr>
+<tr><td>FR-157.1</td><td>The platform shall let a tenant supply its own encryption keys and its own AI provider keys (TEN-06).</td><td>R2</td></tr>
+<tr><td>FR-157.2</td><td><span class="blue">Supplied keys shall be stored securely, shown only in masked form and never written to logs.</span></td><td>R2</td></tr>
+<tr><td>FR-157.3</td><td><span class="blue">The platform shall refuse a key that fails a test check and shall tell the administrator why.</span></td><td>R2</td></tr>
+<tr><td>FR-157.4</td><td><span class="blue">Withdrawing a key shall be allowed, and the platform shall state clearly what becomes unreadable or unavailable.</span></td><td>R2</td></tr>
+<tr><td>FR-158.1</td><td>The platform shall let a tenant&#x27;s data and processing be pinned to a chosen region or to on-premise (TEN-07).</td><td>R2</td></tr>
+<tr><td>FR-158.2</td><td><span class="blue">The platform shall refuse to use storage, processing or AI services outside the pinned location for that tenant.</span></td><td>R2</td></tr>
+<tr><td>FR-158.3</td><td><span class="blue">The platform shall show the tenant where its data currently sits.</span></td><td>R2</td></tr>
+<tr><td>FR-158.4</td><td><span class="blue">Changing the pinned location shall be a controlled operation recorded in the audit trail.</span></td><td>R2</td></tr>
+</table></div>
+<h3 id='m2'>Screens in this EPIC</h3>
+<h4 id='0'>PADM-04 - Tenants (WF-04)</h4>
+<p>Live page (the master; the pictures are snapshots): <a href="https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-04-tenants.html" target="_blank" rel="noopener">https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-04-tenants.html</a></p>
+<p>Create, set up, suspend and delete the organisations that use the platform. The platform administrator manages the tenant list here. Every action is also available through the programming interface.</p>
+<figure><a href='images/padm-04-list.png' target='_blank'><img src='images/padm-04-list.png' alt='PADM-04: Tenant list'></a><figcaption>PADM-04: Tenant list <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-04-tenants.html' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<figure><a href='images/padm-04-create.png' target='_blank'><img src='images/padm-04-create.png' alt='PADM-04: New tenant'></a><figcaption>PADM-04: New tenant <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-04-tenants.html#create' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<figure><a href='images/padm-04-suspend.png' target='_blank'><img src='images/padm-04-suspend.png' alt='PADM-04: Suspend a tenant'></a><figcaption>PADM-04: Suspend a tenant <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-04-tenants.html#suspend' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<div style='overflow-x:auto'><table><tr><th>#</th><th>Element</th><th>Control</th><th>FRD</th><th>What it does</th></tr>
+<tr><td>1</td><td>Tenant list</td><td>Table</td><td>FR-152.1</td><td>All tenants with identifier, status, plan, workspaces and documents.</td></tr>
+<tr><td>2</td><td>New tenant</td><td>Button + dialog</td><td>FR-152.1</td><td>Creates a tenant and invites its first administrator.</td></tr>
+<tr><td>3</td><td>Status</td><td>Label</td><td>FR-152.2</td><td>Onboarding, Active or Suspended; a suspended tenant cannot send new work.</td></tr>
+<tr><td>4</td><td>Row actions</td><td>Buttons</td><td>FR-152.1</td><td>Open, suspend or resume a tenant.</td></tr>
+<tr><td>5</td><td>Tenant name</td><td>Text field</td><td>FR-152.1</td><td>Name of the organisation.</td></tr>
+<tr><td>6</td><td>Plan</td><td>Choice</td><td>FR-183.1</td><td><span class="blue">Plan the tenant is on.</span></td></tr>
+<tr><td>7</td><td>Starting configuration</td><td>Choice</td><td>FR-152.1</td><td>Copy of the platform defaults or of another tenant.</td></tr>
+<tr><td>8</td><td>First administrator</td><td>Text field</td><td>FR-152.1</td><td>E-mail of the first tenant administrator, who is invited.</td></tr>
+<tr><td>9</td><td>Suspend confirmation</td><td>Dialog</td><td>FR-176.4</td><td>Asks for confirmation before a tenant is suspended.</td></tr>
+<tr><td>10</td><td>Delete confirmation</td><td>Dialog</td><td>FR-152.4</td><td>Explains the waiting period before data is removed.</td></tr>
+</table></div>
+<p>States drawn: Tenant list; New tenant; Suspend a tenant; Delete a tenant; Name already exists; Tier or region not available; Resume a tenant; Tenant created; Invitation sent again; Tenant being deleted (waiting period); Cancel a deletion; No tenants yet.</p>
+<h4 id='1'>PADM-05 - Tenant Configuration (WF-05)</h4>
+<p>Live page (the master; the pictures are snapshots): <a href="https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-05-tenant-configuration.html" target="_blank" rel="noopener">https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-05-tenant-configuration.html</a></p>
+<p>Set the limits, modules, pipelines, AI models, retention and branding of one tenant. A setting not chosen shows the platform default. Every change is recorded and applies only to new work.</p>
+<figure><a href='images/padm-05-settings.png' target='_blank'><img src='images/padm-05-settings.png' alt='PADM-05: Settings'></a><figcaption>PADM-05: Settings <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-05-tenant-configuration.html' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<figure><a href='images/padm-05-unsaved.png' target='_blank'><img src='images/padm-05-unsaved.png' alt='PADM-05: Unsaved changes'></a><figcaption>PADM-05: Unsaved changes <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-05-tenant-configuration.html#unsaved' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<figure><a href='images/padm-05-history.png' target='_blank'><img src='images/padm-05-history.png' alt='PADM-05: Change history'></a><figcaption>PADM-05: Change history <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-05-tenant-configuration.html#history' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<div style='overflow-x:auto'><table><tr><th>#</th><th>Element</th><th>Control</th><th>FRD</th><th>What it does</th></tr>
+<tr><td>1</td><td>Limits</td><td>Fields</td><td>FR-154.1</td><td>Largest file, most pages and most files in a batch for this tenant.</td></tr>
+<tr><td>2</td><td>Enabled modules</td><td>Switches</td><td>FR-154.1</td><td>Which modules the tenant may use.</td></tr>
+<tr><td>3</td><td>Platform default</td><td>Tag + note</td><td>FR-154.2</td><td>Shows which settings are still the platform default; a change applies to new work only (FR-154.3).</td></tr>
+<tr><td>4</td><td>Retention and branding</td><td>Fields</td><td>FR-154.1</td><td>Retention period, product name and logo.</td></tr>
+<tr><td>5</td><td>Change history</td><td>Table</td><td>FR-154.4</td><td>Who changed which setting, when, with the old and new value.</td></tr>
+<tr><td>6</td><td>Who may change what</td><td>Switches</td><td>FR-177.3</td><td>Chooses the settings the tenant administrator may change.</td></tr>
+</table></div>
+<p>States drawn: Settings; Change history; Unsaved changes; Values need a correction; Tenant being deleted (read only).</p>
+<h4 id='2'>PADM-06 - Isolation, Keys and Region (WF-06)</h4>
+<p>Live page (the master; the pictures are snapshots): <a href="https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-06-isolation-keys-and-region.html" target="_blank" rel="noopener">https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-06-isolation-keys-and-region.html</a></p>
+<p>See how the tenant is kept apart, which keys protect it and where its data stays. Isolation tier, keys supplied by the tenant and the pinned region of its data.</p>
+<figure><a href='images/padm-06-overview.png' target='_blank'><img src='images/padm-06-overview.png' alt='PADM-06: Overview'></a><figcaption>PADM-06: Overview <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-06-isolation-keys-and-region.html' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<figure><a href='images/padm-06-withdraw.png' target='_blank'><img src='images/padm-06-withdraw.png' alt='PADM-06: Withdraw a key'></a><figcaption>PADM-06: Withdraw a key <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-06-isolation-keys-and-region.html#withdraw' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<figure><a href='images/padm-06-add-key.png' target='_blank'><img src='images/padm-06-add-key.png' alt='PADM-06: Add a key'></a><figcaption>PADM-06: Add a key <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-06-isolation-keys-and-region.html#add-key' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<div style='overflow-x:auto'><table><tr><th>#</th><th>Element</th><th>Control</th><th>FRD</th><th>What it does</th></tr>
+<tr><td>1</td><td>Isolation tier</td><td>Choice cards</td><td>FR-156.1</td><td>Shared, dedicated database or fully dedicated; chosen at creation, moved by a planned move (FR-156.3).</td></tr>
+<tr><td>2</td><td>Keys</td><td>Table</td><td>FR-157.1</td><td>Encryption and AI provider keys, shown only masked and never written to logs (FR-157.2).</td></tr>
+<tr><td>3</td><td>Test and withdraw</td><td>Buttons</td><td>FR-157.3</td><td>A key that fails its test is refused with a reason; a key can be withdrawn.</td></tr>
+<tr><td>4</td><td>Data region</td><td>Fields</td><td>FR-158.1</td><td>Pins data and processing to a region; shows where the data sits now (FR-158.3).</td></tr>
+<tr><td>5</td><td>Withdraw key consequence</td><td>Dialog</td><td>FR-157.4</td><td>States what becomes unreadable or unavailable when a key is withdrawn.</td></tr>
+</table></div>
+<p>States drawn: Overview; Withdraw a key; Add a key; Key test failed; Plan a tier move; Change region.</p>
+<h4 id='3'>Section 1 - EPIC Name</h4>
+<p>Tenant management, isolation and regions.</p>
+<h4 id='4'>Section 2 - Initiative Reference</h4>
+<p>PDF Intelligence Platform, first release for KCHSL, stream 1 (APIs and administration consoles). FRD module M020. Features: TEN-01, TEN-02, TEN-03, TEN-04, TEN-05, TEN-06, TEN-07.</p>
+<h4 id='5'>Section 3 - Summary</h4>
+<p>Allows many organisations or projects to share one platform installation with complete separation of data, configuration and usage.</p>
+<p>A platform administrator creates a new tenant, chooses its isolation tier and region, and sets its limits, modules and defaults. The platform gives the tenant a unique identifier that appears on every record it owns.</p>
+<p>A platform administrator suspends a tenant so it cannot submit new work while its data stays safe, or deletes it. Deletion removes the tenant&#x27;s data only after an agreed waiting period.</p>
+<h4 id='6'>Section 4 - Business Context</h4>
+<p>The source lets an operator create, configure, suspend and delete tenants through the console and the API (Features §5.20, TEN-01). KCHSL runs as one tenant.</p>
+<p>The source requires strict separation of documents, outputs, search indexes and logs for each tenant (Features §5.20, TEN-02). It is the foundation of the sharing model described in the product principles.</p>
+<p>Screens this epic builds: PADM-04 - Tenants; PADM-05 - Tenant Configuration; PADM-06 - Isolation, Keys and Region.</p>
+<p>In everyday words: Think of a building manager handing out flats. A new family gets a key, a flat number and a set of house rules; if they stop paying, the flat can be locked for a while, and when they leave it is emptied and cleaned. Tenant onboarding is the same for organisations using the platform. An operator creates a tenant, sets it up, can pause it, and can finally remove it. This is built as a controlled routine, not a manual job, so that every organisation starts from a known, safe position and nothing is left behind when one leaves.</p>
+<h4 id='7'>Section 5 - Key Actors</h4>
+<div style='overflow-x:auto'><table><tr><th>Actor</th><th>Role in this epic</th></tr>
+<tr><td>A3 Platform administrator</td><td>Uses the screens or the API of this epic</td></tr>
+</table></div>
+<h4 id='8'>Section 6 - High-Level Flow</h4>
+<p><b>W22 - Onboard a tenant</b>. Trigger: A customer organisation is accepted onto the platform.</p>
+<ol><li>The platform administrator opens the list of tenants and starts a new tenant.</li><li>The administrator enters the tenant name and chooses its plan.</li><li>The administrator chooses the isolation tier and the region where data stays.</li><li>The administrator sets the modules, limits, retention and branding, or accepts the defaults, which are shown as defaults.</li><li>The platform creates the tenant and its unique identifier.</li><li>The administrator invites the first tenant administrator.</li><li>The platform records the creation and each setting in the audit trail.</li></ol>
+<p><b>W23 - Suspend or delete a tenant</b>. Trigger: A tenant stops using the platform, or must be stopped for a stated reason.</p>
+<ol><li>The platform administrator opens the tenant on the list of tenants.</li><li>The administrator chooses to suspend or to delete.</li><li>The console asks the administrator to confirm the action.</li><li>For a suspension, the platform stops new work for the tenant and keeps all data.</li><li>For a deletion, the platform starts the waiting period.</li><li>After the waiting period, the platform removes the documents, outputs, indexes and logs of the tenant.</li><li>The platform records each step in the audit trail.</li></ol>
+<h4 id='9'>Section 7 - Pre-requisites</h4>
+<ul><li>The platform administrator is signed in to the console. A plan exists for the tenant.</li><li>The platform administrator is signed in. The reason for the action is known.</li><li>The Security Baseline epic (EPIC-PLT-00) is merged or its interfaces are agreed (section 15).</li><li>Test data sets T1 to T5 of the test data index exist for the tests of this epic.</li></ul>
+<h4 id='10'>Section 8 - Trigger</h4>
+<ul><li>W22: A customer organisation is accepted onto the platform.</li><li>W23: A tenant stops using the platform, or must be stopped for a stated reason.</li></ul>
+<h4 id='11'>Section 9 - Scope</h4>
+<h5>9a Module</h5>
+<p>M020 Multi-Tenancy &amp; Tenant Management. Related contract operations: 18 of the draft API contract (list in 9c).</p>
+<h5>9b Features</h5>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>Name</th><th>Release</th><th>In Phase 1 (R1 and R2)?</th></tr>
+<tr><td>TEN-01</td><td>Tenant onboarding</td><td>R1</td><td>Yes</td></tr>
+<tr><td>TEN-02</td><td>Data isolation</td><td>R1</td><td>Yes</td></tr>
+<tr><td>TEN-03</td><td>Tenant-level configuration</td><td>R1</td><td>Yes</td></tr>
+<tr><td>TEN-04</td><td>Sub-tenants / workspaces</td><td>R2</td><td>Yes</td></tr>
+<tr><td>TEN-05</td><td>Isolation tiers</td><td>R2</td><td>Yes</td></tr>
+<tr><td>TEN-06</td><td>Bring-your-own keys &amp; models</td><td>R2</td><td>Yes</td></tr>
+<tr><td>TEN-07</td><td>Data residency</td><td>R2</td><td>Yes</td></tr>
+</table></div>
+<h5>9c Class and component inventory</h5>
+<p>Names are suggestions; the LLD fixes them. Every class traces to a sub-task later. [security] marks a class that carries a security control; it reuses the shared platform class named in the last column.</p>
+<div style='overflow-x:auto'><table><tr><th>Location</th><th>Purpose</th><th>State</th><th>Security reuse</th></tr>
+<tr><td>backend/libs/tenancy/src/module.ts, index.ts</td><td>Library door and module</td><td>new</td><td>-</td></tr>
+<tr><td>backend/apps/platform-api/src/controllers/tenancy/tenants.controller.ts</td><td>Thin controller: route, guard, one service call, for 18 operations in the contract</td><td>new</td><td>[security] access guard</td></tr>
+<tr><td>backend/libs/tenancy/src/repositories/tenants/ (contract.ts, database.ts, index.ts)</td><td>Repository for the tenants table</td><td>new</td><td>[security] tenant-aware base repository (libs/db)</td></tr>
+<tr><td>backend/libs/tenancy/src/repositories/workspaces/ (contract.ts, database.ts, index.ts)</td><td>Repository for the workspaces table</td><td>new</td><td>[security] tenant-aware base repository (libs/db)</td></tr>
+<tr><td>backend/libs/tenancy/src/repositories/tenant-settings/ (contract.ts, database.ts, index.ts)</td><td>Repository for the tenant_settings table</td><td>new</td><td>[security] tenant-aware base repository (libs/db)</td></tr>
+<tr><td>backend/libs/tenancy/src/repositories/tenant-keys/ (contract.ts, database.ts, index.ts)</td><td>Repository for the tenant_keys table</td><td>new</td><td>[security] tenant-aware base repository (libs/db)</td></tr>
+<tr><td>backend/libs/tenancy/src/services/*.service.ts</td><td>Use cases of the features above, one service per capability</td><td>new</td><td>[security] rights service (libs/identity)</td></tr>
+<tr><td>backend/libs/tenancy/src/errors/*.exception.ts</td><td>One exception per reason, mapped to the standard error body</td><td>new</td><td>[security] global exception filter</td></tr>
+<tr><td>frontend/src/features/tenants/components/&lt;Name&gt;Page/ (one per screen), hooks/, services/, schemas/</td><td>Screens, data hooks, API calls, form rules</td><td>new</td><td>[security] no secret kept in the browser</td></tr>
+</table></div>
+<h5>Contract operations (draft API contract)</h5>
+<div style='overflow-x:auto'><table><tr><th>Contract ID</th><th>Operation</th><th>Method and path</th><th>FRD</th><th>Release</th></tr>
+<tr><td>API-TEN-01</td><td>createTenant</td><td>POST /api/v1/tenants</td><td>FR-152</td><td>R1</td></tr>
+<tr><td>API-TEN-02</td><td>listTenants</td><td>GET /api/v1/tenants</td><td>FR-152</td><td>R1</td></tr>
+<tr><td>API-TEN-09</td><td>getCurrentTenant</td><td>GET /api/v1/tenants/current</td><td>FR-154</td><td>R1</td></tr>
+<tr><td>API-TEN-10</td><td>updateCurrentTenant</td><td>PATCH /api/v1/tenants/current</td><td>FR-154</td><td>R1</td></tr>
+<tr><td>API-TEN-18</td><td>createTenantExport</td><td>POST /api/v1/tenants/current/exports</td><td>FR-154</td><td>R1</td></tr>
+<tr><td>API-TEN-14</td><td>listWorkspaces</td><td>GET /api/v1/tenants/current/workspaces</td><td>FR-155</td><td>R2</td></tr>
+<tr><td>API-TEN-15</td><td>createWorkspace</td><td>POST /api/v1/tenants/current/workspaces</td><td>FR-155</td><td>R2</td></tr>
+<tr><td>API-TEN-16</td><td>updateWorkspace</td><td>PATCH /api/v1/tenants/current/workspaces/{workspace_id}</td><td>FR-155</td><td>R2</td></tr>
+<tr><td>API-TEN-17</td><td>deleteWorkspace</td><td>DELETE /api/v1/tenants/current/workspaces/{workspace_id}</td><td>FR-155</td><td>R2</td></tr>
+<tr><td>API-TEN-03</td><td>getTenant</td><td>GET /api/v1/tenants/{tenant_id}</td><td>FR-152</td><td>R1</td></tr>
+<tr><td>API-TEN-04</td><td>updateTenant</td><td>PATCH /api/v1/tenants/{tenant_id}</td><td>FR-154</td><td>R1</td></tr>
+<tr><td>API-TEN-07</td><td>requestTenantDeletion</td><td>DELETE /api/v1/tenants/{tenant_id}</td><td>FR-152</td><td>R1</td></tr>
+<tr><td>API-TEN-08</td><td>cancelTenantDeletion</td><td>POST /api/v1/tenants/{tenant_id}/cancel-deletion</td><td>FR-152</td><td>R1</td></tr>
+<tr><td>API-TEN-13</td><td>setTenantKeys</td><td>PUT /api/v1/tenants/{tenant_id}/encryption-keys</td><td>FR-157</td><td>R2</td></tr>
+<tr><td>API-TEN-12</td><td>setIsolationTier</td><td>PUT /api/v1/tenants/{tenant_id}/isolation-tier</td><td>FR-156</td><td>R2</td></tr>
+<tr><td>API-TEN-06</td><td>reactivateTenant</td><td>POST /api/v1/tenants/{tenant_id}/reactivate</td><td>FR-152</td><td>R1</td></tr>
+<tr><td>API-TEN-11</td><td>setTenantRegion</td><td>PUT /api/v1/tenants/{tenant_id}/region</td><td>FR-158</td><td>R2</td></tr>
+<tr><td>API-TEN-05</td><td>suspendTenant</td><td>POST /api/v1/tenants/{tenant_id}/suspend</td><td>FR-152</td><td>R1</td></tr>
+</table></div>
+<h5>9d Edge cases</h5>
+<ul><li>W22: The chosen region or tier is not available. The administrator picks another and the choice is recorded.</li><li>W22: The tenant name already exists. The platform refuses and the administrator enters another name.</li><li>W23: The administrator does not confirm. Nothing changes.</li><li>W23: A suspended tenant is resumed. New work is accepted again and nothing is lost.</li><li>W23: Stored documents of the tenant must be handled before removal.</li><li>PADM-04: New tenant - Drawer; name (required, no duplicate), plan, starting configuration, administrator e-mail (valid); Create adds an Onboarding tenant, highlights it, toast</li><li>PADM-04 state: Name already exists</li><li>PADM-04 state: No tenants yet</li><li>PADM-06: Isolation tier cards - Show the current tier; choosing another shows why it cannot be changed here</li><li>PADM-06 state: Key test failed</li></ul>
+<h4 id='12'>Section 10 - Module / Package Name</h4>
+<ul><li>backend library <code>backend/libs/tenancy</code></li><li>front-end feature(s) <code>frontend/src/features/tenants</code></li></ul>
+<h4 id='13'>Section 11 - Integration Domains</h4>
+<div style='overflow-x:auto'><table><tr><th>Integration</th><th>Status</th><th>Other epic</th><th>Assumed interface</th><th>Resolution trigger</th></tr>
+<tr><td>Security Baseline epic</td><td>INTERNAL-CONFIRMED</td><td>EPIC-PLT-00</td><td>Guards, tenant filter, audit writer</td><td>Baseline merged in sprint 1</td></tr>
+<tr><td>Plans and quotas (plan chosen at creation)</td><td>INTERNAL-CONFIRMED</td><td>EPIC-USG-01</td><td>listPlans (API-USG-01)</td><td>Plans epic written</td></tr>
+<tr><td>Customer sign-in service (first administrator invited by e-mail)</td><td>EXTERNAL-CONFIRMED</td><td>EPIC-IDN-01</td><td>Identity adapter; CQ-01 open</td><td>Sign-in service named by KCHSL</td></tr>
+</table></div>
+<h4 id='14'>Section 12 - Acceptance Criteria</h4>
+<p>Given / When / Then, one block per screen. Each criterion names the requirement it serves. Security criteria follow each screen and carry an OWASP tag (an internal tag, not a claim of compliance).</p>
+<h5>PADM-04 - Tenants</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Given / When</th><th>Then</th><th>FRD</th></tr>
+<tr><td>AC-PADM-04-01</td><td>Given Platform administrator (Full) is on the Tenants screen, when they use: New tenant</td><td>Drawer; name (required, no duplicate), plan, starting configuration, administrator e-mail (valid); Create adds an Onboarding tenant, highlights it, toast.</td><td>FR-152.1</td></tr>
+<tr><td>AC-PADM-04-02</td><td>Given Platform administrator (Full) is on the Tenants screen, when they use: Search, Status and Plan filters, column sorting, Export list</td><td>Filter and sort the list; export shows a toast.</td><td>FR-152.2</td></tr>
+<tr><td>AC-PADM-04-03</td><td>Given Platform administrator (Full) is on the Tenants screen, when they use: Open</td><td>Makes the tenant current and opens its configuration.</td><td>FR-152.1</td></tr>
+<tr><td>AC-PADM-04-04</td><td>Given Platform administrator (Full) is on the Tenants screen, when they use: Suspend / Resume</td><td>Confirm dialog, then status changes in the shared tenants list.</td><td>FR-152.1</td></tr>
+<tr><td>AC-PADM-04-05</td><td>Given Platform administrator (Full) is on the Tenants screen, when they use: Row menu: Delete tenant</td><td>Danger confirm, tenant removed from the list.</td><td>FR-152.1</td></tr>
+<tr><td>AC-PADM-04-06</td><td>Given the Tenants screen is open for an allowed role</td><td>Plan (Choice): Plan the tenant is on.</td><td>FR-183.1</td></tr>
+</table></div>
+<h5>Security acceptance criteria - PADM-04</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Criterion</th><th>Tag</th><th>Serves</th></tr>
+<tr><td>AC-SEC-PADM-04-01</td><td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td><td>OWASP: A01</td><td>FR-161.1 (role-based access)</td></tr>
+<tr><td>AC-SEC-PADM-04-02</td><td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td><td>OWASP: A01</td><td>FR-155 (tenant separation)</td></tr>
+<tr><td>AC-SEC-PADM-04-03</td><td><span class="blue">Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.</span></td><td>OWASP: A03</td><td><span class="blue">Security NFR: input validation (baseline SC-A03-01, SC-A03-02)</span></td></tr>
+<tr><td>AC-SEC-PADM-04-04</td><td>Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result.</td><td>OWASP: A09</td><td>FR-186 (audit trail)</td></tr>
+<tr><td>AC-SEC-PADM-04-05</td><td><span class="blue">Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result.</span></td><td>OWASP: A04</td><td><span class="blue">Security NFR: repeat safety (baseline SC-A04-02)</span></td></tr>
+<tr><td>AC-SEC-PADM-04-06</td><td><span class="blue">Given a file that is uploaded or downloaded here, when it is processed, then its type and size are checked by content, it is stored outside the web path, and only a person with the right can download it.</span></td><td>OWASP: A08</td><td><span class="blue">Security NFR: file handling (baseline SC-A03-04, SC-A08-02)</span></td></tr>
+<tr><td>AC-SEC-PADM-04-07</td><td><span class="blue">Given an address, key or setting for an outside system, when the platform calls it, then the call times out, a failure is handled without showing internal detail, and an address outside the allowed list is refused.</span></td><td>OWASP: A10</td><td><span class="blue">Security NFR: outside calls (baseline SC-A10-01, SC-A10-02)</span></td></tr>
+</table></div>
+<h5>PADM-05 - Tenant Configuration</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Given / When</th><th>Then</th><th>FRD</th></tr>
+<tr><td>AC-PADM-05-01</td><td>Given Platform administrator (Full) is on the Tenant Configuration screen, when they use: Limits, modules, pipeline, AI model set, retention, branding, who may change what</td><td>Editable with validation; Save changes stores them per tenant and writes the change history; Discard changes asks to confirm.</td><td>FR-154.1</td></tr>
+<tr><td>AC-PADM-05-02</td><td>Given Platform administrator (Full) is on the Tenant Configuration screen, when they use: Change history / Back to settings</td><td>Switches between the settings and the history of changes.</td><td>FR-154.4</td></tr>
+<tr><td>AC-PADM-05-03</td><td>Given Platform administrator (Full) is on the Tenant Configuration screen, when they use: Semantic search toggle</td><td>Toast: not on this plan.</td><td>FR-154.1</td></tr>
+<tr><td>AC-PADM-05-04</td><td>Given Platform administrator (Full) is on the Tenant Configuration screen, when they use: See the plan and quotas</td><td>Opens Plans and Quotas.</td><td>FR-154.1</td></tr>
+<tr><td>AC-PADM-05-05</td><td>Given Platform administrator (Full) is on the Tenant Configuration screen, when they use: Open Pipelines and Profiles / Open AI Providers</td><td>Opens WF-13 (AI Providers opens WF-10).</td><td>FR-154.1</td></tr>
+<tr><td>AC-PADM-05-06</td><td>Given Platform administrator (Full) is on the Tenant Configuration screen, when they use: Breadcrumb Tenants</td><td>Back to the tenants list.</td><td>FR-154.1</td></tr>
+<tr><td>AC-PADM-05-07</td><td>Given the Tenant Configuration screen is open for an allowed role</td><td>Platform default (Tag + note): Shows which settings are still the platform default; a change applies to new work only (FR-154.3).</td><td>FR-154.2</td></tr>
+<tr><td>AC-PADM-05-08</td><td>Given the Tenant Configuration screen is open for an allowed role</td><td>Who may change what (Switches): Chooses the settings the tenant administrator may change.</td><td>FR-177.3</td></tr>
+</table></div>
+<h5>Security acceptance criteria - PADM-05</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Criterion</th><th>Tag</th><th>Serves</th></tr>
+<tr><td>AC-SEC-PADM-05-01</td><td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td><td>OWASP: A01</td><td>FR-161.1 (role-based access)</td></tr>
+<tr><td>AC-SEC-PADM-05-02</td><td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td><td>OWASP: A01</td><td>FR-155 (tenant separation)</td></tr>
+<tr><td>AC-SEC-PADM-05-03</td><td><span class="blue">Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.</span></td><td>OWASP: A03</td><td><span class="blue">Security NFR: input validation (baseline SC-A03-01, SC-A03-02)</span></td></tr>
+<tr><td>AC-SEC-PADM-05-04</td><td>Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result.</td><td>OWASP: A09</td><td>FR-186 (audit trail)</td></tr>
+<tr><td>AC-SEC-PADM-05-05</td><td><span class="blue">Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result.</span></td><td>OWASP: A04</td><td><span class="blue">Security NFR: repeat safety (baseline SC-A04-02)</span></td></tr>
+<tr><td>AC-SEC-PADM-05-06</td><td><span class="blue">Given a file that is uploaded or downloaded here, when it is processed, then its type and size are checked by content, it is stored outside the web path, and only a person with the right can download it.</span></td><td>OWASP: A08</td><td><span class="blue">Security NFR: file handling (baseline SC-A03-04, SC-A08-02)</span></td></tr>
+<tr><td>AC-SEC-PADM-05-07</td><td><span class="blue">Given an address, key or setting for an outside system, when the platform calls it, then the call times out, a failure is handled without showing internal detail, and an address outside the allowed list is refused.</span></td><td>OWASP: A10</td><td><span class="blue">Security NFR: outside calls (baseline SC-A10-01, SC-A10-02)</span></td></tr>
+</table></div>
+<h5>PADM-06 - Isolation, Keys and Region</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Given / When</th><th>Then</th><th>FRD</th></tr>
+<tr><td>AC-PADM-06-01</td><td>Given Platform administrator (Full) is on the Isolation, Keys and Region screen, when they use: Isolation tier cards</td><td>Show the current tier; choosing another shows why it cannot be changed here.</td><td>FR-156.1</td></tr>
+<tr><td>AC-PADM-06-02</td><td>Given Platform administrator (Full) is on the Isolation, Keys and Region screen, when they use: Plan a move to another tier</td><td>Drawer; planned move shown with Cancel the move (confirm).</td><td>FR-156.1</td></tr>
+<tr><td>AC-PADM-06-03</td><td>Given Platform administrator (Full) is on the Isolation, Keys and Region screen, when they use: Add key</td><td>Drawer with validation; key shown masked afterwards.</td><td>FR-156.1</td></tr>
+<tr><td>AC-PADM-06-04</td><td>Given Platform administrator (Full) is on the Isolation, Keys and Region screen, when they use: Test / Withdraw / Supply again</td><td>Test toast; Withdraw with danger confirm changes status; Supply again restores.</td><td>FR-156.1</td></tr>
+<tr><td>AC-PADM-06-05</td><td>Given Platform administrator (Full) is on the Isolation, Keys and Region screen, when they use: Region and Applies to</td><td>Region change asks to confirm; stored per tenant.</td><td>FR-156.1</td></tr>
+<tr><td>AC-PADM-06-06</td><td>Given Platform administrator (Full) is on the Isolation, Keys and Region screen, when they use: Breadcrumb</td><td>Tenants and tenant name (WF-05).</td><td>FR-156.1</td></tr>
+<tr><td>AC-PADM-06-07</td><td>Given the Isolation, Keys and Region screen is open for an allowed role</td><td>Keys (Table): Encryption and AI provider keys, shown only masked and never written to logs (FR-157.2).</td><td>FR-157.1</td></tr>
+<tr><td>AC-PADM-06-08</td><td>Given the Isolation, Keys and Region screen is open for an allowed role</td><td>Test and withdraw (Buttons): A key that fails its test is refused with a reason; a key can be withdrawn.</td><td>FR-157.3</td></tr>
+<tr><td>AC-PADM-06-09</td><td>Given the Isolation, Keys and Region screen is open for an allowed role</td><td>Data region (Fields): Pins data and processing to a region; shows where the data sits now (FR-158.3).</td><td>FR-158.1</td></tr>
+</table></div>
+<h5>Security acceptance criteria - PADM-06</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Criterion</th><th>Tag</th><th>Serves</th></tr>
+<tr><td>AC-SEC-PADM-06-01</td><td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td><td>OWASP: A01</td><td>FR-161.1 (role-based access)</td></tr>
+<tr><td>AC-SEC-PADM-06-02</td><td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td><td>OWASP: A01</td><td>FR-155 (tenant separation)</td></tr>
+<tr><td>AC-SEC-PADM-06-03</td><td><span class="blue">Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.</span></td><td>OWASP: A03</td><td><span class="blue">Security NFR: input validation (baseline SC-A03-01, SC-A03-02)</span></td></tr>
+<tr><td>AC-SEC-PADM-06-04</td><td>Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result.</td><td>OWASP: A09</td><td>FR-186 (audit trail)</td></tr>
+<tr><td>AC-SEC-PADM-06-05</td><td><span class="blue">Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result.</span></td><td>OWASP: A04</td><td><span class="blue">Security NFR: repeat safety (baseline SC-A04-02)</span></td></tr>
+<tr><td>AC-SEC-PADM-06-06</td><td>Given a key, secret, token or password on this screen, when it is shown, listed, logged or exported, then only a masked form appears; a new secret is shown once, at creation, and never again.</td><td>OWASP: A02</td><td>FR-164 (encryption), baseline SC-A02-05</td></tr>
+<tr><td>AC-SEC-PADM-06-07</td><td><span class="blue">Given an address, key or setting for an outside system, when the platform calls it, then the call times out, a failure is handled without showing internal detail, and an address outside the allowed list is refused.</span></td><td>OWASP: A10</td><td><span class="blue">Security NFR: outside calls (baseline SC-A10-01, SC-A10-02)</span></td></tr>
+</table></div>
+<h5>Behaviour of the API and of the platform (requirements without a screen element)</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Given</th><th>Then</th><th>FRD</th></tr>
+<tr><td>AC-TEN-01</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Tenant onboarding (TEN-01)</td><td>When the caller uses it, the platform will give each new tenant a unique tenant identifier that appears on every record the tenant owns.</td><td>FR-152.3</td></tr>
+<tr><td>AC-TEN-02</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Tenant onboarding (TEN-01)</td><td>When the caller uses it, deleting a tenant will remove its documents, outputs, indexes and logs after an agreed waiting period, and the removal will be recorded in the audit trail.</td><td>FR-152.4</td></tr>
+<tr><td>AC-TEN-03</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Data isolation (TEN-02)</td><td>When the caller uses it, the platform will keep the documents, outputs, search indexes and logs of each tenant separate from those of every other tenant (TEN-02).</td><td>FR-153.1</td></tr>
+<tr><td>AC-TEN-04</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Data isolation (TEN-02)</td><td>When the caller uses it, every request will be tied to one tenant, and the platform will refuse any request that tries to reach another tenant&#x27;s records.</td><td>FR-153.2</td></tr>
+<tr><td>AC-TEN-05</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Data isolation (TEN-02)</td><td>When the caller uses it, search, comparison and AI processing will only draw on content belonging to the requesting tenant (TEN-02).</td><td>FR-153.3</td></tr>
+<tr><td>AC-TEN-06</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Data isolation (TEN-02)</td><td>When the caller uses it, the platform will record each refused cross-tenant attempt in the audit trail.</td><td>FR-153.4</td></tr>
+<tr><td>AC-TEN-07</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Tenant-level configuration (TEN-03)</td><td>When the caller uses it, a change to tenant settings will apply to new work from the moment it is saved and will not alter work already finished.</td><td>FR-154.3</td></tr>
+<tr><td>AC-TEN-08</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Sub-tenants / workspaces (TEN-04)</td><td>When the caller uses it, the platform will let a tenant arrange itself as a hierarchy of organisation, department and project (TEN-04).</td><td>FR-155.1</td></tr>
+<tr><td>AC-TEN-09</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Sub-tenants / workspaces (TEN-04)</td><td>When the caller uses it, documents and members will belong to one place in the hierarchy, and access will follow that place.</td><td>FR-155.2</td></tr>
+<tr><td>AC-TEN-10</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Sub-tenants / workspaces (TEN-04)</td><td>When the caller uses it, the platform will let settings be inherited from a parent level and overridden at a lower level where the tenant allows it.</td><td>FR-155.3</td></tr>
+<tr><td>AC-TEN-11</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Sub-tenants / workspaces (TEN-04)</td><td>When the caller uses it, usage will be countable at each level of the hierarchy and rolled up to the tenant.</td><td>FR-155.4</td></tr>
+<tr><td>AC-TEN-12</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Isolation tiers (TEN-05)</td><td>When the caller uses it, the tier will be chosen when the tenant is created, and the platform will describe what each tier changes.</td><td>FR-156.2</td></tr>
+<tr><td>AC-TEN-13</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Isolation tiers (TEN-05)</td><td>When the caller uses it, the platform will let a tenant move to another tier through a planned, tested move with no loss of data.</td><td>FR-156.3</td></tr>
+<tr><td>AC-TEN-14</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Isolation tiers (TEN-05)</td><td>When the caller uses it, all features will behave the same in every tier, so that only the level of separation differs.</td><td>FR-156.4</td></tr>
+<tr><td>AC-TEN-15</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Bring-your-own keys &amp; models (TEN-06)</td><td>When the caller uses it, supplied keys will be stored securely, shown only in masked form and never written to logs.</td><td>FR-157.2</td></tr>
+<tr><td>AC-TEN-16</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Bring-your-own keys &amp; models (TEN-06)</td><td>When the caller uses it, withdrawing a key will be allowed, and the platform will state clearly what becomes unreadable or unavailable.</td><td>FR-157.4</td></tr>
+<tr><td>AC-TEN-17</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Data residency (TEN-07)</td><td>When the caller uses it, the platform will refuse to use storage, processing or AI services outside the pinned location for that tenant.</td><td>FR-158.2</td></tr>
+<tr><td>AC-TEN-18</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Data residency (TEN-07)</td><td>When the caller uses it, the platform will show the tenant where its data currently sits.</td><td>FR-158.3</td></tr>
+<tr><td>AC-TEN-19</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Data residency (TEN-07)</td><td>When the caller uses it, changing the pinned location will be a controlled operation recorded in the audit trail.</td><td>FR-158.4</td></tr>
+</table></div>
+<h5>Security acceptance criteria - API of this epic</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Criterion</th><th>Tag</th><th>Serves</th></tr>
+<tr><td>AC-SEC-TEN-01</td><td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td><td>OWASP: A01</td><td>FR-161.1; baseline SC-A01-01</td></tr>
+<tr><td>AC-SEC-TEN-02</td><td><span class="blue">Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</span></td><td>OWASP: A03</td><td><span class="blue">Security NFR: input validation (baseline SC-A03-01)</span></td></tr>
+<tr><td>AC-SEC-TEN-03</td><td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td><td>OWASP: A04</td><td>FR-151 (rate-limit headers); baseline SC-A04-03</td></tr>
+<tr><td>AC-SEC-TEN-04</td><td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td><td>OWASP: A09</td><td>FR-186</td></tr>
+</table></div>
+<h4 id='15'>Section 13 - NFRs</h4>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Source</th><th>Status</th></tr>
+<tr><td>Access control (server-enforced, role-based)</td><td>FR-161, baseline SC-A01-01 to -05</td><td>Confirmed</td></tr>
+<tr><td>Authentication and session rules</td><td>FR-159, FR-160, baseline SC-A07</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Input validation on every field and query</span></td><td><span class="blue">Secure coding baseline SC-A03</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td>Protection of sensitive data (keys and secrets masked, per-tenant encryption)</td><td>FR-164, baseline SC-A02</td><td>Confirmed</td></tr>
+<tr><td>Audit logging of every change</td><td>FR-186, baseline SC-A09</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Secure configuration and dependency checks in the build</span></td><td><span class="blue">Baseline SC-A05, SC-A06</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td><span class="blue">Response time and throughput for this module</span></td><td>HLD section 15 gives system figures only</td><td>Requires Customer Input</td></tr>
+<tr><td><span class="blue">Availability and recovery for this module</span></td><td>HLD section 7 and 15 (system level)</td><td>Requires Customer Input</td></tr>
+</table></div>
+<h4 id='16'>Section 14 - Business Value</h4>
+<p>Tenant onboarding; Data isolation; Tenant-level configuration; Sub-tenants / workspaces; Isolation tiers; Bring-your-own keys &amp; models; Data residency. These let KCHSL and later tenants run the platform without asking the solution provider for each change.</p>
+<h4 id='17'>Section 15 - Integration with Other EPICs</h4>
+<div style='overflow-x:auto'><table><tr><th>Other epic</th><th>Status</th><th>What this epic needs or gives</th></tr>
+<tr><td>EPIC-PLT-00</td><td>INTERNAL-CONFIRMED</td><td>Security Baseline epic - Guards, tenant filter, audit writer</td></tr>
+<tr><td>EPIC-USG-01</td><td>INTERNAL-CONFIRMED</td><td>Plans and quotas (plan chosen at creation) - listPlans (API-USG-01)</td></tr>
+<tr><td>EPIC-IDN-01</td><td>EXTERNAL-CONFIRMED</td><td>Customer sign-in service (first administrator invited by e-mail) - Identity adapter; CQ-01 open</td></tr>
+</table></div>
+<h4 id='18'>Section 16 - Out of Scope</h4>
+<ul><li>No feature of this module is planned later than R2.</li><li>Screens for the end user, reviewer and auditor roles (client-side stream, built last).</li><li>Formal security testing or certification (a separate decision; see Appendix B).</li></ul>
+<h4 id='19'>Section 17 - Risks</h4>
+<div style='overflow-x:auto'><table><tr><th>Risk</th><th>Level</th><th>Mitigation</th></tr>
+<tr><td>Requirements marked in blue stay suggestions until KCHSL confirms them</td><td>Medium</td><td>Confirm in the FRD review</td></tr>
+<tr><td>The API contract for this module is a draft (fields not detailed)</td><td>Medium</td><td>Detail each operation with its story</td></tr>
+</table></div>
+<h4 id='20'>Appendix A - Traceability (RTM rows)</h4>
+<div style='overflow-x:auto'><table><tr><th>FRD ID</th><th>Source</th><th>IA workflow</th><th>Screen</th><th>EPIC</th><th>HLD ref</th><th>Acceptance criteria</th><th>OWASP</th><th>User story</th><th>LLD file</th><th>Sub-task</th><th>Test case</th><th>Sprint</th></tr>
+<tr><td>FR-152.1</td><td>FRD v1.4</td><td>W22, W23</td><td>PADM-04</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-PADM-04-01, AC-PADM-04-03, AC-PADM-04-04, AC-PADM-04-05</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-152.2</td><td>FRD v1.4</td><td>W23</td><td>PADM-04</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-PADM-04-02</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-152.3</td><td>FRD v1.4</td><td>W22</td><td>-</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-TEN-01</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-152.4</td><td>FRD v1.4</td><td>W23</td><td>-</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-TEN-02</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-153.1</td><td>FRD v1.4</td><td>W23</td><td>-</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-TEN-03</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-153.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-TEN-04</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-153.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-TEN-05</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-153.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-TEN-06</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-154.1</td><td>FRD v1.4</td><td>W22</td><td>PADM-05</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-PADM-05-01, AC-PADM-05-03, AC-PADM-05-04, AC-PADM-05-05, AC-PADM-05-06</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-154.2</td><td>FRD v1.4</td><td>W22</td><td>PADM-05</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-PADM-05-07</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-154.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-TEN-07</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-154.4</td><td>FRD v1.4</td><td>-</td><td>PADM-05</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-PADM-05-02</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-155.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-TEN-08</td><td>A01</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-155.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-TEN-09</td><td>A01</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-155.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-TEN-10</td><td>A01</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-155.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-TEN-11</td><td>A01</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-156.1</td><td>FRD v1.4</td><td>-</td><td>PADM-06</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-PADM-06-01, AC-PADM-06-02, AC-PADM-06-03, AC-PADM-06-04, AC-PADM-06-05, AC-PADM-06-06</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-156.2</td><td>FRD v1.4</td><td>W22</td><td>-</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-TEN-12</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-156.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-TEN-13</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-156.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-TEN-14</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-157.1</td><td>FRD v1.4</td><td>-</td><td>PADM-06</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-PADM-06-07</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-157.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-TEN-15</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-157.3</td><td>FRD v1.4</td><td>-</td><td>PADM-06</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-PADM-06-08</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-157.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-TEN-16</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-158.1</td><td>FRD v1.4</td><td>W22</td><td>PADM-06</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-PADM-06-09</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-158.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-TEN-17</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-158.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-TEN-18</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-158.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-TEN-01</td><td>§14, §19</td><td>AC-TEN-19</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+<h4 id='21'>Appendix B - Open Points</h4>
+<div style='overflow-x:auto'><table><tr><th>Where</th><th>Point</th><th>Owner (suggested)</th></tr>
+<tr><td>PADM-04 New tenant</td><td>Which plans and starting configuration are offered? (CQ-02)</td><td>Customer (KCHSL)</td></tr>
+<tr><td>PADM-04 Delete confirmation</td><td>What happens to a deleted tenant&#x27;s data, and after how long? (Queries list (M020))</td><td>Customer (KCHSL)</td></tr>
+<tr><td>PADM-04</td><td>The waiting period before deletion is not stated.</td><td>Product owner and KCHSL</td></tr>
+<tr><td>PADM-04</td><td>Not drawn: Tenant detail page with its settings (see Tenant Configuration)</td><td>Product owner</td></tr>
+<tr><td>PADM-05 Who may change what</td><td>Which settings may a tenant administrator change? (CQ-04)</td><td>Customer (KCHSL)</td></tr>
+<tr><td>PADM-05</td><td>Which settings the tenant administrator may change is not yet agreed.</td><td>Product owner and KCHSL</td></tr>
+<tr><td>PADM-05</td><td>Not drawn: List of AI model sets</td><td>Product owner</td></tr>
+<tr><td>PADM-06 Data region</td><td>Which regions are offered, and do backups stay in the region? (CQ-05)</td><td>Customer (KCHSL)</td></tr>
+<tr><td>PADM-06</td><td>The regions to offer are not decided.</td><td>Product owner and KCHSL</td></tr>
+<tr><td>PADM-06</td><td>Not drawn: The planned-move steps</td><td>Product owner</td></tr>
+<tr><td>W22</td><td>Assumed - confirm: the isolation tier is fixed at creation and later changed only by a planned move.</td><td>Customer (KCHSL)</td></tr>
+<tr><td>W22</td><td>Assumed - confirm: the first tenant administrator is invited by e-mail through the customer&#x27;s identity service.</td><td>Customer (KCHSL)</td></tr>
+<tr><td>W23</td><td>Assumed - confirm: the length of the waiting period and who is told are settings agreed with the customer.</td><td>Customer (KCHSL)</td></tr>
+<tr><td>All screens</td><td>Security criteria marked blue are suggestions from the secure coding baseline. The baseline is built ahead of the decision whether formal security testing is a change request (baseline gap G-9: contract not signed).</td><td>Product owner</td></tr>
+<tr><td>API</td><td>The contract operations of this epic are drafts (fields not detailed). The sample bodies of the test data are guesses until they are detailed.</td><td>Deepmindz engineering</td></tr>
+</table></div>
+</div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script></body></html>

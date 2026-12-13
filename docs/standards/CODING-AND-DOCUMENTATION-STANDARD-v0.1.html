@@ -1,0 +1,761 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Coding and documentation standard</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Coding and documentation standard</h1><p>PDF Intelligence Platform, v0.3</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-and-status'>1. Purpose and status</a></li><li><a href='#2-hard-limits'>2. Hard limits</a></li><li><a href='#3-file-header'>3. File header</a></li><li><a href='#4-trace-tags'>4. Trace tags</a><ul><li><a href='#41-plain-words-and-documentation-of-a-method'>4.1 Plain words and documentation of a method</a></li></ul></li><li><a href='#5-back-end'>5. Back end</a><ul><li><a href='#51-layers-and-files-nestjs'>5.1 Layers and files (NestJS)</a></li><li><a href='#52-logging-and-errors'>5.2 Logging and errors</a></li><li><a href='#53-api-documentation'>5.3 API documentation</a></li><li><a href='#54-settings-and-start-up-checks'>5.4 Settings and start-up checks</a></li><li><a href='#55-effects-after-commit'>5.5 Effects after commit</a></li><li><a href='#56-sessions-and-refresh-tokens'>5.6 Sessions and refresh tokens</a></li></ul></li><li><a href='#6-data-layer'>6. Data layer</a><ul><li><a href='#61-prisma-orm-on-postgresql'>6.1 Prisma (ORM) on PostgreSQL</a></li><li><a href='#62-repository-contract-plus-implementation'>6.2 Repository: contract plus implementation</a></li></ul></li><li><a href='#7-python-services'>7. Python services</a></li><li><a href='#8-front-end'>8. Front end</a><ul><li><a href='#81-styling-order-the-most-important-rule'>8.1 Styling order (the most important rule)</a></li><li><a href='#82-components-hooks-and-forms'>8.2 Components, hooks and forms</a></li><li><a href='#83-sign-in-tokens-and-security'>8.3 Sign-in tokens and security</a></li><li><a href='#84-accessibility-and-dialogs'>8.4 Accessibility and dialogs</a></li><li><a href='#84a-field-help-and-errors'>8.4a Field help and errors</a></li><li><a href='#85-storybook'>8.5 Storybook</a></li><li><a href='#86-query-driven-screens'>8.6 Query-driven screens</a></li></ul></li><li><a href='#9-tests'>9. Tests</a></li><li><a href='#10-pseudo-code-and-the-living-lld'>10. Pseudo-code and the living LLD</a></li><li><a href='#11-commits-format-and-hooks'>11. Commits, format and hooks</a></li><li><a href='#12-security-rules-in-code'>12. Security rules in code</a></li><li><a href='#13-reviewer-checklist-and-automatic-checks'>13. Reviewer checklist and automatic checks</a></li><li><a href='#14-version-history'>14. Version history</a></li></ul></nav><div class='wrap'><h1 id="coding-and-documentation-standard">Coding and Documentation Standard</h1>
+<div class="toc">
+<ul>
+<li><a href="#1-purpose-and-status">1. Purpose and status</a></li>
+<li><a href="#2-hard-limits">2. Hard limits</a></li>
+<li><a href="#3-file-header">3. File header</a></li>
+<li><a href="#4-trace-tags">4. Trace tags</a><ul>
+<li><a href="#41-plain-words-and-documentation-of-a-method">4.1 Plain words and documentation of a method</a></li>
+</ul>
+</li>
+<li><a href="#5-back-end">5. Back end</a><ul>
+<li><a href="#51-layers-and-files-nestjs">5.1 Layers and files (NestJS)</a></li>
+<li><a href="#52-logging-and-errors">5.2 Logging and errors</a></li>
+<li><a href="#53-api-documentation">5.3 API documentation</a></li>
+<li><a href="#54-settings-and-start-up-checks">5.4 Settings and start-up checks</a></li>
+<li><a href="#55-effects-after-commit">5.5 Effects after commit</a></li>
+<li><a href="#56-sessions-and-refresh-tokens">5.6 Sessions and refresh tokens</a></li>
+</ul>
+</li>
+<li><a href="#6-data-layer">6. Data layer</a><ul>
+<li><a href="#61-prisma-orm-on-postgresql">6.1 Prisma (ORM) on PostgreSQL</a></li>
+<li><a href="#62-repository-contract-plus-implementation">6.2 Repository: contract plus implementation</a></li>
+</ul>
+</li>
+<li><a href="#7-python-services">7. Python services</a></li>
+<li><a href="#8-front-end">8. Front end</a><ul>
+<li><a href="#81-styling-order-the-most-important-rule">8.1 Styling order (the most important rule)</a></li>
+<li><a href="#82-components-hooks-and-forms">8.2 Components, hooks and forms</a></li>
+<li><a href="#83-sign-in-tokens-and-security">8.3 Sign-in tokens and security</a></li>
+<li><a href="#84-accessibility-and-dialogs">8.4 Accessibility and dialogs</a></li>
+<li><a href="#84a-field-help-and-errors">8.4a Field help and errors</a></li>
+<li><a href="#85-storybook">8.5 Storybook</a></li>
+<li><a href="#86-query-driven-screens">8.6 Query-driven screens</a></li>
+</ul>
+</li>
+<li><a href="#9-tests">9. Tests</a></li>
+<li><a href="#10-pseudo-code-and-the-living-lld">10. Pseudo-code and the living LLD</a></li>
+<li><a href="#11-commits-format-and-hooks">11. Commits, format and hooks</a></li>
+<li><a href="#12-security-rules-in-code">12. Security rules in code</a></li>
+<li><a href="#13-reviewer-checklist-and-automatic-checks">13. Reviewer checklist and automatic checks</a></li>
+<li><a href="#14-version-history">14. Version history</a></li>
+</ul>
+</div>
+<h2 id="1-purpose-and-status">1. Purpose and status</h2>
+<p>This standard says how every source file of PDF Intelligence Platform is written and documented, so that <strong>any line of code can be traced back to a requirement</strong> and any developer can understand a method without reading its body. Folders and layers are in the Project Structure document v1.1 (<code>docs/ProjectStructure</code>); security controls are in the secure coding baseline (<code>docs/foundation/SECURITY-BASELINE-v0.1</code>); colours, fonts and sizes are in the project system guide (<code>docs/SystemDesign</code>). This standard does not repeat them.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Built from</td>
+<td>HLD v1.5 (sections 7, 11, 15, 17) · Project Structure v1.1 · the team JSDoc guideline v1.0.0 and the standard of an earlier reference project (v0.5)</td>
+</tr>
+<tr>
+<td>Applies to</td>
+<td>Back end (NestJS, TypeScript, Prisma on PostgreSQL), Python services (FastAPI), front end (Next.js, React, TypeScript), tests (Jest, Vitest, pytest, Playwright), pseudo-code in the LLD</td>
+</tr>
+<tr>
+<td>Differences from the reference standard</td>
+<td>Tenant instead of company; a Python section; the project system guide instead of a government design system; trace tags trimmed (<code>@rtm</code> generated, <code>@dependencies</code> on services only)</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Draft v0.3 by Deepmindz presales, 12 Dec 2026 (first draft 11 Dec 2026). Decided by the product owner on 11 Dec 2026: NestJS for the Node core; trace-tag strictness as in section 4. Items marked [S] are suggestions to confirm</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Golden rule:</strong> documentation is written before the code is merged. A file that does not pass the checklist in section 13 is not merged.</p>
+<h2 id="2-hard-limits">2. Hard limits</h2>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Back end</th>
+<th>Front end</th>
+<th>If exceeded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Class or component length</td>
+<td>250 lines (without imports)</td>
+<td>200 lines</td>
+<td>Split: read and write services, a mapper, a validator; for a screen, smaller components</td>
+</tr>
+<tr>
+<td>Method or function length</td>
+<td>30 lines</td>
+<td>30 lines</td>
+<td>Extract a private helper; guard clauses at the top</td>
+</tr>
+<tr>
+<td>Parameters</td>
+<td>4</td>
+<td>4 (props: 7)</td>
+<td>Use a DTO or a props object</td>
+</tr>
+<tr>
+<td>Nesting depth</td>
+<td>3</td>
+<td>3</td>
+<td>Return early; extract</td>
+</tr>
+<tr>
+<td>Exported classes per file</td>
+<td>1</td>
+<td>1 component per file</td>
+<td>Related small types (under 40 lines) may share a file</td>
+</tr>
+</tbody>
+</table>
+<p>Enforced by: ESLint <code>max-lines</code>, <code>max-lines-per-function</code>, <code>max-params</code> and <code>max-depth</code>, and <code>scripts/check_headers.py</code> (header and length). Python services use the same numbers with <code>ruff</code> complexity and length rules.</p>
+<h2 id="3-file-header">3. File header</h2>
+<p>Every source file starts with a header before the first import (TypeScript: a <code>/** */</code> block; Python: the module docstring). It names the file, its module and its purpose in plain words.</p>
+<pre><code class="language-ts">/**
+ * @file    tenants-command.service.ts
+ * @module  TenantsModule
+ *
+ * @description
+ * Creates, changes and suspends tenants. In plain words: this is where the platform administrator's Add tenant, Edit tenant and Suspend actions are carried out.
+ *
+ * @author  Deepmindz presales
+ * @version 1.0.0
+ * @since   2026-12-11
+ */
+</code></pre>
+<ul>
+<li><code>@author</code> is the team, not a person's e-mail.</li>
+<li>A file with no class or method (an <code>index.ts</code>, interfaces, constants, a decorator file, a Python <code>conftest.py</code>) carries <code>@story</code> and <code>@subtask</code> in its header.</li>
+<li>A file that is generated, or copied from a vendor, is listed in the allow-list and carries <code>@generated</code> or <code>@vendor</code>.</li>
+<li>Pseudo-code files in the LLD add <code>@lld</code>, <code>@lld-file</code>, <code>@pseudo-source</code>, <code>@lld-synced</code> and <code>@status</code> (section 10).</li>
+</ul>
+<h2 id="4-trace-tags">4. Trace tags</h2>
+<p>The tags sit in the doc block <strong>above every class and every public method</strong> (and above every React component, hook and page). A private helper needs only <code>@story</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Meaning</th>
+<th>ID pattern</th>
+<th>Made by</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@story</code></td>
+<td>The user story or stories</td>
+<td><code>US-&lt;EPIC short&gt;-nnn</code></td>
+<td><code>create-user-stories</code></td>
+<td>Every public method, class and no-class file</td>
+</tr>
+<tr>
+<td><code>@subtask</code></td>
+<td>The sub-task that builds it (the LLD reserves the ID)</td>
+<td><code>ST-&lt;EPIC short&gt;-&lt;story no&gt;-&lt;layer&gt;-nn (layer BE, FE, PY, IN)</code></td>
+<td><code>create-epic-lld</code>, <code>create-subtasks</code></td>
+<td>Every public method</td>
+</tr>
+<tr>
+<td><code>@contract</code></td>
+<td>The API contract used or owned, or <code>none</code></td>
+<td><code>API-&lt;AREA&gt;-nn [S]</code></td>
+<td><code>create-epics</code>, <code>create-openapi-contract</code></td>
+<td>Every route, service method that serves one, and API client</td>
+</tr>
+<tr>
+<td><code>@ac</code></td>
+<td>Acceptance criteria the method satisfies</td>
+<td><code>AC-&lt;SCREEN&gt;-nn, or AC-SEC-PLT-nn for security</code></td>
+<td><code>create-user-stories</code></td>
+<td>Every public method</td>
+</tr>
+<tr>
+<td><code>@epic</code>, <code>@frd</code>, <code>@workflow</code>, <code>@screen</code></td>
+<td>Epic, FRD requirement, workflow, screen</td>
+<td><code>EPIC-&lt;IA&gt;-nn</code>, <code>FR-nnn</code>, <code>WF-nn</code> (screen), workflow IDs as in the FRD</td>
+<td>FRD, IA, <code>create-epics</code></td>
+<td>Optional on methods; filled in the class block</td>
+</tr>
+<tr>
+<td><code>@owasp</code></td>
+<td>Security control the class carries, with its criterion</td>
+<td><code>A01..A10 AC-SEC-...</code></td>
+<td><code>create-secure-coding-baseline</code></td>
+<td>Classes that carry a control</td>
+</tr>
+<tr>
+<td><code>@tc</code></td>
+<td>Test case the test proves</td>
+<td>TC-<MODULE><EPIC NO>-<STORY NO>-<LETTER><NN></td>
+<td>test-case skills</td>
+<td>Every test</td>
+</tr>
+<tr>
+<td><code>@rtm</code></td>
+<td>Class block listing epics, stories, workflows, FRD, contracts</td>
+<td>generated</td>
+<td>script <code>scripts/build_rtm_blocks.py (to be written with the scaffold, S14) [S]</code></td>
+<td>Every class (written by the script, never by hand)</td>
+</tr>
+<tr>
+<td><code>@dependencies</code></td>
+<td><code>Class.method</code> calls</td>
+<td>free</td>
+<td>author</td>
+<td>Service methods only</td>
+</tr>
+</tbody>
+</table>
+<p>Rules:
+1. Only IDs that exist in the epic, the stories or the LLD may be written. An unknown ID fails the check.
+2. A method that serves several stories lists all of them.
+3. A change of requirement changes the tag in the same commit.
+4. A tag not made by any step in the table is not allowed.</p>
+<h3 id="41-plain-words-and-documentation-of-a-method">4.1 Plain words and documentation of a method</h3>
+<p>Every class and public method has: a one-line summary; <strong>"In plain words:"</strong> one or two sentences a business reader understands (no framework words); the tags of section 4; <code>@param</code>, <code>@returns</code>, <code>@throws</code> that do not repeat the type; and <code>@example</code> where it helps (examples must compile).</p>
+<pre><code class="language-ts">/**
+ * Creates a tenant with its first administrator.
+ *
+ * In plain words: the platform administrator fills in the Add tenant form and presses Save; this saves the organisation so that it can start using the platform.
+ *
+ * @story    US-TEN01-003
+ * @subtask  ST-TEN01-003-BE-02
+ * @contract API-TEN-02
+ * @ac       AC-WF04-01
+ *
+ * @dependencies TenantRepository.create, AuditService.record
+ *
+ * @async
+ * @param dto - What the form sent: name, region, plan and the first administrator's e-mail
+ * @returns The saved tenant and whether the invitation was sent
+ * @throws {DuplicateException} The tenant name is already used (HTTP 409)
+ */
+</code></pre>
+<h2 id="5-back-end">5. Back end</h2>
+<blockquote>
+<p>The product owner decided on 11 Dec 2026 that the Node core is <strong>NestJS</strong>; HLD v1.4 and later say so, and the structure document uses the NestJS profile.</p>
+</blockquote>
+<h3 id="51-layers-and-files-nestjs">5.1 Layers and files (NestJS)</h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Controller</td>
+<td>Thin: route, guards, pipes, call one service method. No business rule</td>
+</tr>
+<tr>
+<td>DTO</td>
+<td>Validation with <code>class-validator</code> (or the shared schema library); one exported class per file; every field commented</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>The business rules. Described by an interface (<code>I...Service</code>) and injected by token; consumers never import the concrete class</td>
+</tr>
+<tr>
+<td>Repository</td>
+<td>Contract plus implementation (section 6)</td>
+</tr>
+<tr>
+<td>Policy</td>
+<td>"Who may do what" checks</td>
+</tr>
+<tr>
+<td>Exception</td>
+<td>Documented with its HTTP code and an example: <code>class XNotFoundException extends NotFoundException</code></td>
+</tr>
+</tbody>
+</table>
+<p>Folder names and layer order are in the Project Structure document v1.1 (<code>docs/ProjectStructure</code>). Interface first; <code>{@inheritDoc}</code> on the implementation; <code>@private</code> helpers get a short block comment.</p>
+<h3 id="52-logging-and-errors">5.2 Logging and errors</h3>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>debug</code></td>
+<td>Method entry and exit (development only)</td>
+</tr>
+<tr>
+<td><code>log</code></td>
+<td>A significant business event, for example "tenant suspended"</td>
+</tr>
+<tr>
+<td><code>warn</code></td>
+<td>A recoverable problem</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>An exception, always with the stack</td>
+</tr>
+</tbody>
+</table>
+<p>Never swallow an unknown error: wrap it in a typed exception that keeps the cause. Never log a password, token, key or document text. Every log line carries the request and tenant identifiers where they exist.</p>
+<h3 id="53-api-documentation">5.3 API documentation</h3>
+<p>Every route has an OpenAPI summary, its parameters and responses, and names its contract ID (<code>@contract</code>). The OpenAPI document is [S] generated from the controllers and checked by contract test against the OpenAPI file (S40).</p>
+<h3 id="54-settings-and-start-up-checks">5.4 Settings and start-up checks</h3>
+<ul>
+<li>Every timeout, threshold, lock-out rule, token life and cookie attribute is declared once in <code>config/</code> and read through the typed configuration service. A service or controller never holds such a number or flag as a literal (baseline SC-A05-07).</li>
+<li>Every application and command-line tool checks its required settings when it starts and refuses to start, naming the missing setting. The check covers database, cache, security, identity-service and other integration settings. A setting read by code must also be declared in the configuration layer and in <code>.env.example</code>; no undocumented reads.</li>
+<li>The checking schema lives beside the configuration, not in each app, so that a new entry point cannot skip it.</li>
+</ul>
+<h3 id="55-effects-after-commit">5.5 Effects after commit</h3>
+<ul>
+<li>A database transaction holds only database and audit writes. Cache clears, session revokes, queue messages and mail happen after the commit succeeds (baseline SC-A04-07).</li>
+<li>When delivery must not be lost, write an outbox record in the same transaction and let the relay publish it.</li>
+<li>A read between the write and the commit must not be able to refill a cache with the old value.</li>
+</ul>
+<h3 id="56-sessions-and-refresh-tokens">5.6 Sessions and refresh tokens</h3>
+<ul>
+<li>A refresh token is checked and marked used in one atomic step (one conditional update, one script), never as a separate read and write (baseline SC-A07-09). Two simultaneous requests with the same token give one success and one refusal.</li>
+<li>Every way a session can end (sign-out, time-out, token reuse, lock, role removal, administrator action) calls one shared session-end function that revokes the session, removes it from the user's active list and writes the audit entry (baseline SC-A07-10).</li>
+</ul>
+<h2 id="6-data-layer">6. Data layer</h2>
+<h3 id="61-prisma-orm-on-postgresql">6.1 Prisma (ORM) on PostgreSQL</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model</td>
+<td>PascalCase singular; table snake_case plural through <code>@@map</code>; fields camelCase with <code>@map</code></td>
+</tr>
+<tr>
+<td>Comments</td>
+<td><code>///</code> on every model and field, with the stories that use it</td>
+</tr>
+<tr>
+<td>Tenant</td>
+<td>A <code>tenant_id</code> column on every tenant-owned table, first in every index; the filter is applied once, by a client extension in <code>libs/db</code></td>
+</tr>
+<tr>
+<td>Timestamps</td>
+<td><code>@default(now())</code>, <code>@updatedAt</code>; the actor of a change goes to the audit log, not into extra fields</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>Pinned; the generated client folder is not committed and is skipped by lint</td>
+</tr>
+<tr>
+<td>Migrations</td>
+<td><code>prisma migrate dev --name &lt;story-or-topic&gt;</code>; the story is named in the migration; a migration that has run in a shared environment is never edited; each is backward compatible for one release</td>
+</tr>
+<tr>
+<td>Access</td>
+<td>Only repository implementations import the client</td>
+</tr>
+<tr>
+<td>Queries</td>
+<td>No string-built SQL; raw queries only through the parameterised Prisma forms and only in a reviewed repository method</td>
+</tr>
+<tr>
+<td>Seeds</td>
+<td>In one seed folder, documented like any file</td>
+</tr>
+</tbody>
+</table>
+<h3 id="62-repository-contract-plus-implementation">6.2 Repository: contract plus implementation</h3>
+<pre><code>repositories/&lt;entity&gt;/
+  contract.ts    I&lt;Entity&gt;Repository and its token
+  database.ts    the only file that imports the Prisma client
+  index.ts       exports
+</code></pre>
+<p>Services depend on the token, never on Prisma. A repository method returns a domain type or a DTO. Each method has the standard block and <code>@dependencies &lt;model&gt;.&lt;operation&gt;</code>.</p>
+<h2 id="7-python-services">7. Python services</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Version and tools</td>
+<td>Python 3.12 (HLD section 17); dependencies in <code>pyproject.toml</code> with a lock file; <code>ruff</code> (lint and format), <code>mypy</code> strict on libs, <code>pytest</code></td>
+</tr>
+<tr>
+<td>Names</td>
+<td>snake_case files, functions and variables; PascalCase classes; folders as in the Project Structure document v1.1.1 (<code>docs/ProjectStructure</code>): <code>ai/apps/&lt;app&gt;</code> and <code>ai/libs/&lt;lib&gt;</code>, all snake_case</td>
+</tr>
+<tr>
+<td>Header</td>
+<td>Module docstring with <code>@file</code>, <code>@module</code>, <code>@description</code> (the same tags as section 3)</td>
+</tr>
+<tr>
+<td>Methods</td>
+<td>A docstring with a one-line summary, "In plain words:", the trace tags of section 4, <code>Args</code>, <code>Returns</code>, <code>Raises</code></td>
+</tr>
+<tr>
+<td>Routers</td>
+<td>Thin: validate with Pydantic, call one service, return; no database access. Python code never touches the database: it reads and writes records through <code>libs/platform_client</code> (Project Structure v1.1)</td>
+</tr>
+<tr>
+<td>Schemas</td>
+<td>Pydantic models, one per request and response, every field described; shared with the OpenAPI file</td>
+</tr>
+<tr>
+<td>Errors</td>
+<td>Typed exceptions with a code; one handler produces the standard error body; no stack or library names to the caller</td>
+</tr>
+<tr>
+<td>Outside calls</td>
+<td>One client with timeout, back-off and a breaker; model and queue access behind a port with a fake for tests</td>
+</tr>
+<tr>
+<td>Logging</td>
+<td>Structured; tenant and request identifiers; never document text, keys or tokens</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td><code>pytest</code>; fixtures create and remove their own data; model calls use recorded or fake responses</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-front-end">8. Front end</h2>
+<h3 id="81-styling-order-the-most-important-rule">8.1 Styling order (the most important rule)</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Use</th>
+<th>Do not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A component of the project system guide (the component library is chosen at build start, HLD section 17) through the typed wrappers in the shared UI folder</td>
+<td>Build your own modal, tabs, button, card or table when one exists</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Design tokens as CSS variables</td>
+<td>Write a colour, font or size value by hand in a component</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Utility classes (with a prefix, if a utility library is chosen at build start) for layout gaps only (spacing, flex, grid, responsive)</td>
+<td>Use it for colours, borders or component looks</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A feature style module, only when nothing exists, and only with tokens</td>
+<td>Add a new global style file</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Inline <code>style</code> only for a value known at run time</td>
+<td>Use inline style for a fixed value</td>
+</tr>
+</tbody>
+</table>
+<p>Tokens: only <code>docs/SystemDesign/tokens/brand.json</code> (copied to the front end at S14) is edited by hand; the CSS file is generated. A new colour, font or size is added to the tokens first.</p>
+<h3 id="82-components-hooks-and-forms">8.2 Components, hooks and forms</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page</td>
+<td>Tags of section 4 and the route; composes feature components; no data logic</td>
+</tr>
+<tr>
+<td>Component</td>
+<td>Tags, a plain-words line, a props interface with a comment on every prop, one component per file, 200 lines at most</td>
+</tr>
+<tr>
+<td>Hook</td>
+<td>Tags, what it returns, the query key it uses</td>
+</tr>
+<tr>
+<td>Query keys</td>
+<td>One place per feature</td>
+</tr>
+<tr>
+<td>Forms</td>
+<td>[S] React Hook Form with Zod with a schema beside the form; field names equal the contract's</td>
+</tr>
+<tr>
+<td>API client</td>
+<td>Generated from the OpenAPI file, or one function per contract; the block names the contract and the error codes handled</td>
+</tr>
+<tr>
+<td>State</td>
+<td>Server data in the query library; screen state local; shared state (session, tenant) in the store; no mock data stands in for an API once the contract exists</td>
+</tr>
+<tr>
+<td>Test ids</td>
+<td><code>data-testid="&lt;feature&gt;-&lt;element&gt;"</code></td>
+</tr>
+<tr>
+<td>Features</td>
+<td>A feature imports another feature only through its <code>index.ts</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-sign-in-tokens-and-security">8.3 Sign-in tokens and security</h3>
+<ul>
+<li>The refresh token is held only in an HTTP-only, same-site cookie set by the back end; the front end never reads or stores it.</li>
+<li>The access token is kept in memory only; never in <code>localStorage</code> or <code>sessionStorage</code>.</li>
+<li>No secret in code. Environment values go through a typed loader; only the public prefix reaches the browser.</li>
+<li>User text is never rendered as raw HTML.</li>
+</ul>
+<h3 id="84-accessibility-and-dialogs">8.4 Accessibility and dialogs</h3>
+<ul>
+<li>WCAG 2.1 AA. Every control has a label. Status is never shown by colour alone.</li>
+<li>A visible focus ring on every focusable element; never <code>outline: none</code> without a replacement.</li>
+<li>Every dialog and drawer uses one shared component with a focus trap; first focus on the first field or the safe button; focus returns to the opener; Escape closes unless the screen says otherwise. Each dialog has a keyboard test.</li>
+</ul>
+<h3 id="84a-field-help-and-errors">8.4a Field help and errors</h3>
+<ul>
+<li>Each field has a stable id for its help text and its error text. The control points to them with <code>aria-describedby</code>, sets <code>aria-invalid</code> when it is invalid, and every field has a place for its own error (including select lists).</li>
+<li>A form error that appears after a failed save is cleared when the user changes a field that took part in the request.</li>
+</ul>
+<h3 id="85-storybook">8.5 Storybook</h3>
+<p>Every shared component has a story with its states (default, loading, empty, error, disabled, dark where it applies). Stories use the real component and tokens. Behaviour is a <code>play</code> function that also runs as a test.</p>
+<h3 id="86-query-driven-screens">8.6 Query-driven screens</h3>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Three states</td>
+<td>A screen that waits for data shows pending (an accessible status message), error (an alert with a retry action) and ready. It never renders an empty area while data is undefined.</td>
+</tr>
+<tr>
+<td>Check again on submit</td>
+<td>A selection (company, year, owner) is checked against the latest data both before the form is usable and again on submit. Choose a valid default or block the submit with a clear message.</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>Trim and debounce typed search by about 250 to 300 ms. Reset the page to 1 when a filter changes.</td>
+</tr>
+<tr>
+<td>Retry</td>
+<td>Retry only network failures and transient answers (5xx, 408, 429). An ordinary 4xx answer is not retried.</td>
+</tr>
+<tr>
+<td>Large lists</td>
+<td>A list that can pass one page (users, managers, documents) uses server-side search, not a first-page dropdown. In edit mode the saved value stays in the list even when it is outside the current results.</td>
+</tr>
+<tr>
+<td>One key per resource</td>
+<td>One shared hook and one query key for the same resource. No inline key that differs from the shared one.</td>
+</tr>
+<tr>
+<td>Review then save</td>
+<td>When a person reviews changes before saving, capture the edits and the version they reviewed together, and send exactly that pair. A background refresh must not swap in a newer version.</td>
+</tr>
+<tr>
+<td>Effects</td>
+<td>Keep <code>useEffect</code> for outside systems (timers, storage, events, redirects). Derive display values during render.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-tests">9. Tests</h2>
+<p>Test first: the test is written before the code, from the story's test plan.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Tool</th>
+<th>Where</th>
+<th>Result folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Back-end unit</td>
+<td>Jest</td>
+<td>beside the code: <code>*.spec.ts</code></td>
+<td><code>docs/modules/&lt;MODULE&gt;/test-results-index/unit-backend-jest/</code></td>
+</tr>
+<tr>
+<td>Front-end unit and component</td>
+<td>Vitest and Testing Library</td>
+<td>beside the code</td>
+<td><code>docs/modules/&lt;MODULE&gt;/test-results-index/unit-frontend-vitest/</code></td>
+</tr>
+<tr>
+<td>Python unit</td>
+<td>pytest</td>
+<td><code>tests/</code> of the service</td>
+<td><code>docs/modules/&lt;MODULE&gt;/test-results-index/unit-python-pytest/</code></td>
+</tr>
+<tr>
+<td>API and contract</td>
+<td>Supertest (Node) and pytest (Python)</td>
+<td><code>tests/api/</code></td>
+<td><code>docs/modules/&lt;MODULE&gt;/test-results-index/api-contract/</code></td>
+</tr>
+<tr>
+<td>End to end</td>
+<td>Playwright</td>
+<td><code>tests/e2e/</code></td>
+<td><code>docs/modules/&lt;MODULE&gt;/test-results-index/e2e-playwright/</code> (report, screenshots, traces) (report, screenshots, traces)</td>
+</tr>
+</tbody>
+</table>
+<p>Every test has a header with its test-case ID:</p>
+<pre><code class="language-ts">/**
+ * @tc       TC-TEN01-003-J01
+ * @story    US-TEN01-003
+ * @ac       AC-WF04-01
+ * @contract API-TEN-02
+ * In plain words: creating a tenant whose name already exists is refused and nothing is saved.
+ */
+</code></pre>
+<ol>
+<li><strong>No empty test.</strong> A test not written yet is <code>it.todo('...')</code> (Python: <code>pytest.skip</code> with a reason). Every test is seen failing for the right reason before the code is written.</li>
+<li>Names read as a sentence; arrange, act, assert in that order.</li>
+<li>Tests make and remove their own data; they never change seeded rows.</li>
+<li>Each run is saved in a dated folder and never overwrites an earlier run; a one-line summary lists the stories covered and the counts.</li>
+<li>A <strong>contract test</strong> exists for every contract.</li>
+<li>A spec file has the same 250-line limit; shared fakes go in <code>&lt;name&gt;.fakes.ts</code>.</li>
+<li>Coverage target: 80 percent (HLD section 15), measured by the coverage reports of Jest and pytest; it is a floor, not the goal.</li>
+<li>Test data is synthetic and comes from the test-data step (S15).</li>
+</ol>
+<h2 id="10-pseudo-code-and-the-living-lld">10. Pseudo-code and the living LLD</h2>
+<p>The LLD of each epic comes with pseudo-code files in the same tree as the real repository.</p>
+<ol>
+<li>A pseudo-code file has the full header, class block and method blocks of this standard. Its header adds <code>@lld</code>, <code>@lld-file</code>, <code>@pseudo-source</code>, <code>@lld-synced</code> and <code>@status pseudo</code>. Bodies are <code>// TODO:</code> steps, one per step of the algorithm.</li>
+<li><code>prd-from-lld</code> copies the files of the stories in the sprint into the real source folder and never overwrites an existing file. <code>@status</code> goes <code>pseudo</code>, then <code>elaborated</code> when written, then <code>built</code> when tested and merged.</li>
+<li>When the code changes on the ground, the pseudo-code in the LLD is updated in the same piece of work and the LLD version is raised. A class is never added to the code without a line in the LLD.</li>
+<li><code>check_pseudo.py</code> (skill <code>create-epic-lld</code>) runs before a commit and in the build.</li>
+</ol>
+<h2 id="11-commits-format-and-hooks">11. Commits, format and hooks</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Commit message</td>
+<td>Conventional: <code>type(scope): subject</code>, lower case, no full stop, header at most 100 characters; types <code>feat fix docs style refactor perf test build ci chore revert</code></td>
+</tr>
+<tr>
+<td>Reference</td>
+<td>The body or footer names the story and sub-task: <code>Refs: US-TEN01-003 ST-TEN01-003-BE-02</code></td>
+</tr>
+<tr>
+<td>Format</td>
+<td>Prettier: print width 110, single quotes, trailing commas, semicolons, LF line ends [S]; Python: <code>ruff format</code>; Python: <code>ruff format</code></td>
+</tr>
+<tr>
+<td>Hooks</td>
+<td>Before a commit: format and lint on the changed files. Before a push: tests of the changed area. A hook is never skipped to merge</td>
+</tr>
+<tr>
+<td>Branches</td>
+<td><code>feature/&lt;story&gt;</code> and <code>fix/&lt;defect&gt;</code>; the main line is protected and a second person releases a change (baseline SC-A06-05, SC-A08-01)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-security-rules-in-code">12. Security rules in code</h2>
+<p>The controls are in the secure coding baseline (<code>docs/foundation/SECURITY-BASELINE-v0.1</code>). In code:
+1. A class that carries a control has <code>@owasp &lt;code&gt; &lt;AC-SEC-...&gt;</code> in its class block.
+2. No secret, key, token or document text in code, logs, fixtures or error bodies.
+3. Every cache key and index alias carries the tenant.
+4. A security check fails closed: an error inside it refuses the call.
+5. No shell command from input; no string-built query; no raw HTML from user text.
+6. A dependency is added only through the lock file and passes the dependency audit.
+7. A refresh token is used in one atomic step, and every session end goes through the one shared function (section 5.6).
+8. Cache, session and mail effects follow the commit (section 5.5); settings are read from central configuration and checked at start (section 5.4).</p>
+<h2 id="13-reviewer-checklist-and-automatic-checks">13. Reviewer checklist and automatic checks</h2>
+<p>For every changed file the reviewer checks:</p>
+<ul>
+<li>[ ] File header present; one exported class per file; limits respected (section 2)</li>
+<li>[ ] Class has the generated <code>@rtm</code> block; every public method has the required tags of section 4 with known IDs</li>
+<li>[ ] "In plain words" line present; <code>@dependencies</code> present on service methods</li>
+<li>[ ] <code>@param</code>, <code>@returns</code>, <code>@throws</code> match the signature</li>
+<li>[ ] No data-client import outside repository implementations; no <code>any</code> without a reason</li>
+<li>[ ] The test for the method exists, has a test-case ID, and its result is saved</li>
+<li>[ ] No secret, password, token or document text in code or logs</li>
+<li>[ ] <code>@owasp</code> present where a control is carried</li>
+<li>[ ] No timeout, threshold or cookie flag written as a literal; a new setting is in <code>config/</code> and <code>.env.example</code>; the application checks its settings at start</li>
+<li>[ ] No cache clear, session revoke or mail inside an open transaction</li>
+<li>[ ] Refresh-token use is atomic; session ends use the shared function</li>
+<li>[ ] A query-driven screen handles pending, error with retry, and ready; selections are checked again on submit</li>
+<li>[ ] Search is debounced; retry is limited to transient errors; filter changes reset the page</li>
+<li>[ ] A large list has server-side search and keeps the saved value in edit mode; one shared hook and query key per resource</li>
+<li>[ ] A review-then-save screen sends the edits with the version reviewed</li>
+<li>[ ] Field help and errors are linked with <code>aria-describedby</code> and <code>aria-invalid</code></li>
+</ul>
+<p>Automatic checks: <code>`scripts/check_headers.py</code> (from the skill <code>create-coding-standard</code>)<code>(header, tags, ID patterns, length), ESLint with the jsdoc plugin, and</code>ruff` with the documentation plugin, the structure checker, the dependency audit and the secrets scan of the security baseline. Anything marked "by review" is not enforced by a script.</p>
+<h2 id="14-version-history">14. Version history</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>2026-12-11</td>
+<td>First draft from the template of the skill <code>create-coding-standard</code> v1.0; stack decisions of 11 Dec 2026</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>2026-12-11</td>
+<td>Data store changed from MongoDB to PostgreSQL: section 6 is now Prisma; repository file is <code>database.ts</code> (as structure rule B5); HLD v1.5</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>2026-12-12</td>
+<td>Added from the team's coding review findings: 5.4 settings and start-up checks, 5.5 effects after commit, 5.6 sessions and refresh tokens, 8.4a field help and errors, 8.6 query-driven screens; two security rules in section 12 and nine lines in the reviewer checklist. Written without naming a data store or a client.</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

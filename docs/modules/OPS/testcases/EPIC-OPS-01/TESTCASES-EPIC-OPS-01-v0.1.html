@@ -1,0 +1,1328 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>TESTCASES-EPIC-OPS-01-v0.1</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>TESTCASES-EPIC-OPS-01-v0.1</h1><p>PDF Intelligence Platform</p><a class='btn' href='../../../testcases-index.html'>Back</a></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#summary'>Summary</a></li><li><a href='#us-ops01-001-merge-split-server-rules'>US-OPS01-001 - Merge &amp; split: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-ops01-002-page-operations-server-rules'>US-OPS01-002 - Page operations: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_1'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_1'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_1'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-ops01-003-compression-optimisation-server-rules'>US-OPS01-003 - Compression &amp; optimisation: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_2'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_2'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_2'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-ops01-004-watermarking-stamping-server-rules'>US-OPS01-004 - Watermarking &amp; stamping: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_3'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_3'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_3'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-ops01-005-password-protection-permissions-server-rules'>US-OPS01-005 - Password protection &amp; permissions: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_4'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_4'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_4'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-ops01-006-bookmarks-outline-server-rules'>US-OPS01-006 - Bookmarks &amp; outline: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_5'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_5'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_5'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-ops01-007-flatten-sanitise-server-rules'>US-OPS01-007 - Flatten &amp; sanitise: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_6'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_6'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_6'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-ops01-008-pdfa-conversion-platform-rules'>US-OPS01-008 - PDF/A conversion: platform rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_7'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_7'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li><li><a href='#us-ops01-009-thumbnails-page-rendering-server-rules'>US-OPS01-009 - Thumbnails &amp; page rendering: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_8'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_8'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_7'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-ops01-010-check-access-input-limits-and-audit-of-pdf-core-operations-merge-split-rotate-stamp-and-more-end-to-end'>US-OPS01-010 - Check access, input limits and audit of pdf core operations: merge, split, rotate, stamp and more end to end</a><ul><li><a href='#acceptance-criteria-to-test-cases_9'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_9'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li></ul></nav><div class='wrap'><h1 id="test-cases-epic-ops-01-v01">Test cases - EPIC-OPS-01 (v0.1)</h1>
+<p>Built by <code>build_cases.py</code> from <code>stories.json</code> and the tags <code>@tc</code> and <code>@ac</code> in the test files. Do not edit by hand: change the story or the test and run again.</p>
+<h2 id="summary">Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stories</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Acceptance criteria</td>
+<td>72</td>
+</tr>
+<tr>
+<td>Criteria with an automated test case</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Criteria without one (gap)</td>
+<td>72</td>
+</tr>
+<tr>
+<td>Automated test cases found for these stories</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Proposed cases (no test yet)</td>
+<td>182</td>
+</tr>
+</tbody>
+</table>
+<p>Letters (v1.1): per criterion J Jest or Vitest, P pytest, E Playwright (same IDs as the story test plan), S security, C contract; extra cases V validation, N negative or error, W workflow journey, K keyboard.</p>
+<h2 id="us-ops01-001-merge-split-server-rules">US-OPS01-001 - Merge &amp; split: server rules</h2>
+<p>Type BE | workflow W6 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPS01-001-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Merge &amp; split (OPS-01); when the caller uses it, the platform will combine several PDFs into one document, in the order given by the caller (OPS-01).</td>
+<td>TC-OPS01-001-J01 (proposed), TC-OPS01-001-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-001-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Merge &amp; split (OPS-01); when the caller uses it, the platform will split a PDF by page ranges, bookmarks, size or detected sections (OPS-01).</td>
+<td>TC-OPS01-001-J02 (proposed), TC-OPS01-001-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-001-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Merge &amp; split (OPS-01); when the caller uses it, the results will be stored as new documents, and the source documents will be left unchanged, subject to the answer to the query.</td>
+<td>TC-OPS01-001-J03 (proposed), TC-OPS01-001-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-001-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Merge &amp; split (OPS-01); when the caller uses it, the platform will refuse a request whose page ranges fall outside the document, with a clear reason.</td>
+<td>TC-OPS01-001-J04 (proposed), TC-OPS01-001-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-001-A05</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-OPS01-001-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-001-A06</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-OPS01-001-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-001-A07</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-OPS01-001-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-001-A08</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-OPS01-001-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPS01-001-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-001-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-001-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-001-N04</td>
+<td>negative or error</td>
+<td>A page range falls outside the document, so the platform refuses the request and says which range is wrong.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-001-N05</td>
+<td>negative or error</td>
+<td>A source document is quarantined or not yet checked, so it cannot be used.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-001-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-001-W01</td>
+<td>workflow</td>
+<td>Journey W6: the steps of the workflow that touch this story (W6 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPS01-001-C18</td>
+<td>API-DOC-18</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-001-C19</td>
+<td>API-DOC-19</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-ops01-002-page-operations-server-rules">US-OPS01-002 - Page operations: server rules</h2>
+<p>Type BE | workflow W6 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_1">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPS01-002-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Page operations (OPS-02); when the caller uses it, the platform will extract, delete, insert, reorder, rotate and crop pages of a PDF (OPS-02).</td>
+<td>TC-OPS01-002-J01 (proposed), TC-OPS01-002-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-002-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Page operations (OPS-02); when the caller uses it, several page operations will be possible in one request, applied in the order given.</td>
+<td>TC-OPS01-002-J02 (proposed), TC-OPS01-002-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-002-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Page operations (OPS-02); when the caller uses it, each operation will be recorded in the processing history of the document.</td>
+<td>TC-OPS01-002-J03 (proposed), TC-OPS01-002-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-002-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Page operations (OPS-02); when the caller uses it, the platform will confirm the result by returning the new page count.</td>
+<td>TC-OPS01-002-J04 (proposed), TC-OPS01-002-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-002-A05</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-OPS01-002-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-002-A06</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-OPS01-002-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-002-A07</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-OPS01-002-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-002-A08</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-OPS01-002-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_1">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPS01-002-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-002-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-002-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-002-N04</td>
+<td>negative or error</td>
+<td>A page range falls outside the document, so the platform refuses the request and says which range is wrong.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-002-N05</td>
+<td>negative or error</td>
+<td>A source document is quarantined or not yet checked, so it cannot be used.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-002-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-002-W01</td>
+<td>workflow</td>
+<td>Journey W6: the steps of the workflow that touch this story (W6 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_1">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPS01-002-C20</td>
+<td>API-DOC-20</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-ops01-003-compression-optimisation-server-rules">US-OPS01-003 - Compression &amp; optimisation: server rules</h2>
+<p>Type BE | workflow W6 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_2">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPS01-003-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Compression &amp; optimisation (OPS-03); when the caller uses it, the platform will reduce the size of a PDF by compressing its content and downsampling its images (OPS-03).</td>
+<td>TC-OPS01-003-J01 (proposed), TC-OPS01-003-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-003-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Compression &amp; optimisation (OPS-03); when the caller uses it, the platform will prepare a file for fast viewing on the web (OPS-03).</td>
+<td>TC-OPS01-003-J02 (proposed), TC-OPS01-003-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-003-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Compression &amp; optimisation (OPS-03); when the caller uses it, the caller will choose a quality level, and the platform will report the size before and after.</td>
+<td>TC-OPS01-003-J03 (proposed), TC-OPS01-003-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-003-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Compression &amp; optimisation (OPS-03); when the caller uses it, the original file will be kept unchanged unless the caller asks for it to be replaced.</td>
+<td>TC-OPS01-003-J04 (proposed), TC-OPS01-003-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-003-A05</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-OPS01-003-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-003-A06</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-OPS01-003-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-003-A07</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-OPS01-003-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-003-A08</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-OPS01-003-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_2">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPS01-003-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-003-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-003-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-003-N04</td>
+<td>negative or error</td>
+<td>A page range falls outside the document, so the platform refuses the request and says which range is wrong.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-003-N05</td>
+<td>negative or error</td>
+<td>A source document is quarantined or not yet checked, so it cannot be used.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-003-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-003-W01</td>
+<td>workflow</td>
+<td>Journey W6: the steps of the workflow that touch this story (W6 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_2">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPS01-003-C21</td>
+<td>API-DOC-21</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-ops01-004-watermarking-stamping-server-rules">US-OPS01-004 - Watermarking &amp; stamping: server rules</h2>
+<p>Type BE | workflow W6 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_3">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPS01-004-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Watermarking &amp; stamping (OPS-04); when the caller uses it, the platform will add text or image watermarks to the pages of a PDF (OPS-04).</td>
+<td>TC-OPS01-004-J01 (proposed), TC-OPS01-004-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-004-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Watermarking &amp; stamping (OPS-04); when the caller uses it, the platform will add headers, footers and page numbers, including Bates numbering (OPS-04).</td>
+<td>TC-OPS01-004-J02 (proposed), TC-OPS01-004-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-004-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Watermarking &amp; stamping (OPS-04); when the caller uses it, the position, size and transparency of a stamp will be chosen by the caller.</td>
+<td>TC-OPS01-004-J03 (proposed), TC-OPS01-004-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-004-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Watermarking &amp; stamping (OPS-04); when the caller uses it, a stamped document will be created as a new document, leaving the original unchanged.</td>
+<td>TC-OPS01-004-J04 (proposed), TC-OPS01-004-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-004-A05</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-OPS01-004-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-004-A06</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-OPS01-004-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-004-A07</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-OPS01-004-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-004-A08</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-OPS01-004-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_3">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPS01-004-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-004-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-004-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-004-N04</td>
+<td>negative or error</td>
+<td>A page range falls outside the document, so the platform refuses the request and says which range is wrong.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-004-N05</td>
+<td>negative or error</td>
+<td>A source document is quarantined or not yet checked, so it cannot be used.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-004-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-004-W01</td>
+<td>workflow</td>
+<td>Journey W6: the steps of the workflow that touch this story (W6 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_3">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPS01-004-C22</td>
+<td>API-DOC-22</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-ops01-005-password-protection-permissions-server-rules">US-OPS01-005 - Password protection &amp; permissions: server rules</h2>
+<p>Type BE | workflow W6 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_4">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPS01-005-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Password protection &amp; permissions (OPS-05); when the caller uses it, the platform will encrypt a PDF with a password supplied by the caller (OPS-05).</td>
+<td>TC-OPS01-005-J01 (proposed), TC-OPS01-005-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-005-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Password protection &amp; permissions (OPS-05); when the caller uses it, the platform will decrypt a PDF when the correct password is supplied (OPS-05).</td>
+<td>TC-OPS01-005-J02 (proposed), TC-OPS01-005-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-005-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Password protection &amp; permissions (OPS-05); when the caller uses it, the platform will set print, copy and edit permissions on a PDF (OPS-05).</td>
+<td>TC-OPS01-005-J03 (proposed), TC-OPS01-005-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-005-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Password protection &amp; permissions (OPS-05); when the caller uses it, passwords supplied for these operations will not be stored or written to logs.</td>
+<td>TC-OPS01-005-J04 (proposed), TC-OPS01-005-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-005-A05</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-OPS01-005-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-005-A06</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-OPS01-005-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-005-A07</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-OPS01-005-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-005-A08</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-OPS01-005-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_4">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPS01-005-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-005-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-005-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-005-N04</td>
+<td>negative or error</td>
+<td>A page range falls outside the document, so the platform refuses the request and says which range is wrong.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-005-N05</td>
+<td>negative or error</td>
+<td>A source document is quarantined or not yet checked, so it cannot be used.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-005-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-005-W01</td>
+<td>workflow</td>
+<td>Journey W6: the steps of the workflow that touch this story (W6 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_4">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPS01-005-C23</td>
+<td>API-DOC-23</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-ops01-006-bookmarks-outline-server-rules">US-OPS01-006 - Bookmarks &amp; outline: server rules</h2>
+<p>Type BE | workflow W6 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_5">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPS01-006-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Bookmarks &amp; outline (OPS-06); when the caller uses it, the platform will read, create and edit the bookmarks of a PDF (OPS-06).</td>
+<td>TC-OPS01-006-J01 (proposed), TC-OPS01-006-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-006-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Bookmarks &amp; outline (OPS-06); when the caller uses it, the platform will generate bookmarks automatically from the detected structure of the document (OPS-06).</td>
+<td>TC-OPS01-006-J02 (proposed), TC-OPS01-006-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-006-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Bookmarks &amp; outline (OPS-06); when the caller uses it, generated bookmarks will be marked as generated, so that a person can tell them apart from those the author made.</td>
+<td>TC-OPS01-006-J03 (proposed), TC-OPS01-006-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-006-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Bookmarks &amp; outline (OPS-06); when the caller uses it, each bookmark will carry its title, its page number and its level in the outline.</td>
+<td>TC-OPS01-006-J04 (proposed), TC-OPS01-006-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-006-A05</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-OPS01-006-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-006-A06</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-OPS01-006-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-006-A07</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-OPS01-006-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-006-A08</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-OPS01-006-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_5">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPS01-006-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-006-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-006-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-006-N04</td>
+<td>negative or error</td>
+<td>A page range falls outside the document, so the platform refuses the request and says which range is wrong.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-006-N05</td>
+<td>negative or error</td>
+<td>A source document is quarantined or not yet checked, so it cannot be used.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-006-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-006-W01</td>
+<td>workflow</td>
+<td>Journey W6: the steps of the workflow that touch this story (W6 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_5">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPS01-006-C25</td>
+<td>API-DOC-25</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-ops01-007-flatten-sanitise-server-rules">US-OPS01-007 - Flatten &amp; sanitise: server rules</h2>
+<p>Type BE | workflow W6 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_6">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPS01-007-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Flatten &amp; sanitise (OPS-07); when the caller uses it, the platform will flatten forms and annotations into the page content (OPS-07).</td>
+<td>TC-OPS01-007-J01 (proposed), TC-OPS01-007-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-007-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Flatten &amp; sanitise (OPS-07); when the caller uses it, the platform will remove metadata, scripts and hidden content from a PDF (OPS-07).</td>
+<td>TC-OPS01-007-J02 (proposed), TC-OPS01-007-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-007-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Flatten &amp; sanitise (OPS-07); when the caller uses it, the platform will report what was removed, by kind and count.</td>
+<td>TC-OPS01-007-J03 (proposed), TC-OPS01-007-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-007-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Flatten &amp; sanitise (OPS-07); when the caller uses it, the caller will choose which of these actions to apply, so that, for example, metadata can be kept.</td>
+<td>TC-OPS01-007-J04 (proposed), TC-OPS01-007-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-007-A05</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-OPS01-007-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-007-A06</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-OPS01-007-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-007-A07</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-OPS01-007-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-007-A08</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-OPS01-007-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_6">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPS01-007-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-007-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-007-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-007-N04</td>
+<td>negative or error</td>
+<td>A page range falls outside the document, so the platform refuses the request and says which range is wrong.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-007-N05</td>
+<td>negative or error</td>
+<td>A source document is quarantined or not yet checked, so it cannot be used.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-007-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-007-W01</td>
+<td>workflow</td>
+<td>Journey W6: the steps of the workflow that touch this story (W6 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_6">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPS01-007-C24</td>
+<td>API-DOC-24</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-ops01-008-pdfa-conversion-platform-rules">US-OPS01-008 - PDF/A conversion: platform rules</h2>
+<p>Type BE | workflow W6 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_7">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPS01-008-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use PDF/A conversion (OPS-08); when the caller uses it, the platform will convert a PDF to an archival PDF/A format (OPS-08).</td>
+<td>TC-OPS01-008-J01 (proposed), TC-OPS01-008-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-008-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use PDF/A conversion (OPS-08); when the caller uses it, the platform will report whether the conversion succeeded and what had to be changed.</td>
+<td>TC-OPS01-008-J02 (proposed), TC-OPS01-008-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-008-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use PDF/A conversion (OPS-08); when the caller uses it, the converted file will be a new document linked to its source, leaving the source unchanged.</td>
+<td>TC-OPS01-008-J03 (proposed), TC-OPS01-008-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-008-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use PDF/A conversion (OPS-08); when the caller uses it, the PDF/A level to be produced will be a choice made by the caller.</td>
+<td>TC-OPS01-008-J04 (proposed), TC-OPS01-008-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_7">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPS01-008-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-008-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-008-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-008-N04</td>
+<td>negative or error</td>
+<td>A page range falls outside the document, so the platform refuses the request and says which range is wrong.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-008-N05</td>
+<td>negative or error</td>
+<td>A source document is quarantined or not yet checked, so it cannot be used.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-008-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-008-W01</td>
+<td>workflow</td>
+<td>Journey W6: the steps of the workflow that touch this story (W6 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-ops01-009-thumbnails-page-rendering-server-rules">US-OPS01-009 - Thumbnails &amp; page rendering: server rules</h2>
+<p>Type BE | workflow W6 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_8">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPS01-009-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Thumbnails &amp; page rendering (OPS-09); when the caller uses it, the platform will render the pages of a PDF as images in PNG, JPEG or WebP format (OPS-09).</td>
+<td>TC-OPS01-009-J01 (proposed), TC-OPS01-009-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-009-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Thumbnails &amp; page rendering (OPS-09); when the caller uses it, the caller will be able to choose the resolution of the rendered image (OPS-09).</td>
+<td>TC-OPS01-009-J02 (proposed), TC-OPS01-009-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-009-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Thumbnails &amp; page rendering (OPS-09); when the caller uses it, the platform will render a single page, a range of pages or the whole document on request.</td>
+<td>TC-OPS01-009-J03 (proposed), TC-OPS01-009-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-009-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Thumbnails &amp; page rendering (OPS-09); when the caller uses it, rendered images will be kept for reuse, so that the same request is answered quickly the second time.</td>
+<td>TC-OPS01-009-J04 (proposed), TC-OPS01-009-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-009-A05</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-OPS01-009-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-009-A06</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-OPS01-009-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-009-A07</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-OPS01-009-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-009-A08</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-OPS01-009-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_8">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPS01-009-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-009-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-009-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-009-N04</td>
+<td>negative or error</td>
+<td>A page range falls outside the document, so the platform refuses the request and says which range is wrong.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-009-N05</td>
+<td>negative or error</td>
+<td>A source document is quarantined or not yet checked, so it cannot be used.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-009-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-009-W01</td>
+<td>workflow</td>
+<td>Journey W6: the steps of the workflow that touch this story (W6 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_7">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPS01-009-C17</td>
+<td>API-DOC-17</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-ops01-010-check-access-input-limits-and-audit-of-pdf-core-operations-merge-split-rotate-stamp-and-more-end-to-end">US-OPS01-010 - Check access, input limits and audit of pdf core operations: merge, split, rotate, stamp and more end to end</h2>
+<p>Type INT | workflow W6 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_9">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPS01-010-A01</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-OPS01-010-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-010-A02</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-OPS01-010-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-010-A03</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-OPS01-010-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPS01-010-A04</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-OPS01-010-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_9">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPS01-010-N01</td>
+<td>negative or error</td>
+<td>A test fails: the owner of the contract is the first suspect (contract rule); the defect goes to the story that owns the contract.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPS01-010-W01</td>
+<td>workflow</td>
+<td>Journey W6: the steps of the workflow that touch this story (end-to-end run of W6)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

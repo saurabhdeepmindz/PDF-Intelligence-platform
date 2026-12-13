@@ -1,0 +1,57 @@
+[12:47:11.35] ===========================================================
+[12:47:11.36] START  ::  12-DEC-2026-12-47-11
+[12:47:11.37] ===========================================================
+[12:47:11.38] Site folder    : D:\Saurabh Verma\COE\PDF-Intelligence-platform\SOW-HTML
+[12:47:11.39] Vercel project : pdf-intelligence-sow
+[12:47:11.40] Log file       : D:\Saurabh Verma\COE\PDF-Intelligence-platform\StartStopScripts\logs\start-12-DEC-2026-12-47-11.log
+[12:47:11.41] Loaded VERCEL_TOKEN from .env (value masked: vcp_7v********)
+[12:47:11.52] Vercel CLI present.
+[12:47:11.53] -----------------------------------------------------------
+[12:47:11.54] Deploying to Vercel production...
+<claude-code-hint v="1" type="plugin" value="vercel@claude-plugins-official" />
+Vercel CLI 65.9.0 (Node.js 24.20.0)
+  Inspect         https://vercel.com/saurabh-kumar-vermas-projects/pdf-intelligence-sow/6i5X5BYd9wKjEZ1oLh1erEn5vjiK
+  Production      https://pdf-intelligence-loviejohv-saurabh-kumar-vermas-projects.vercel.app
+▲ Aliased         https://pdf-intelligence-sow.vercel.app
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_6i5X5BYd9wKjEZ1oLh1erEn5vjiK",
+    "url": "https://pdf-intelligence-loviejohv-saurabh-kumar-vermas-projects.vercel.app",
+    "productionUrl": "https://pdf-intelligence-sow.vercel.app",
+    "inspectorUrl": "https://vercel.com/saurabh-kumar-vermas-projects/pdf-intelligence-sow/6i5X5BYd9wKjEZ1oLh1erEn5vjiK",
+    "readyState": "READY",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_6i5X5BYd9wKjEZ1oLh1erEn5vjiK",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "message": "Deployment pdf-intelligence-loviejohv-saurabh-kumar-vermas-projects.vercel.app ready. Production URL: https://pdf-intelligence-sow.vercel.app",
+  "next": [
+    {
+      "command": "vercel curl https://pdf-intelligence-sow.vercel.app",
+      "when": "Verify deployment, including when Deployment Protection is enabled"
+    },
+    {
+      "command": "vercel inspect pdf-intelligence-loviejohv-saurabh-kumar-vermas-projects.vercel.app --scope saurabh-kumar-vermas-projects --cwd D:\\Saurabh Verma\\COE\\PDF-Intelligence-platform\\SOW-HTML",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod --scope saurabh-kumar-vermas-projects --cwd D:\\Saurabh Verma\\COE\\PDF-Intelligence-platform\\SOW-HTML",
+      "when": "Promote to production"
+    }
+  ]
+}
+[12:47:29.72] Deployment finished. Production alias: https://pdf-intelligence-sow.vercel.app
+[12:47:30.82] HTTP check (no password) = 401   (401 is expected: the gate is on)
+[12:47:30.82] [OK] Site is LIVE and password protected.
+[12:47:30.83] -----------------------------------------------------------
+[12:47:30.84] END    ::  exit code 0

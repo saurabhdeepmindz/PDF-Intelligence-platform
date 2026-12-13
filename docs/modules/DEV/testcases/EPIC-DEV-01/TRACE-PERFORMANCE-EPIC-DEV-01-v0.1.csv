@@ -1,0 +1,10 @@
+﻿Epic,Story,Test case,Scenario,State
+EPIC-DEV-01,US-DEV01-001,TC-DEV01-001-F01,Console load,Proposed
+EPIC-DEV-01,US-DEV01-002,TC-DEV01-002-F01,Console load,Proposed
+EPIC-DEV-01,US-DEV01-007,TC-DEV01-007-F01,Read latency,Proposed
+EPIC-DEV-01,US-DEV01-007,TC-DEV01-007-F02,Write latency,Proposed
+EPIC-DEV-01,US-DEV01-008,TC-DEV01-008-F01,Read latency,Proposed
+EPIC-DEV-01,US-DEV01-008,TC-DEV01-008-F02,Write latency,Proposed
+EPIC-DEV-01,US-DEV01-009,TC-DEV01-009-F01,Read latency,Proposed
+EPIC-DEV-01,US-DEV01-011,TC-DEV01-011-F01,Refusal past the rate limit,Proposed
+EPIC-DEV-01,US-DEV01-011,TC-DEV01-011-F02,Read latency,Proposed

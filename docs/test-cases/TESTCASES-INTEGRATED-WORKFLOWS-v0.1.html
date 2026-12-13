@@ -1,0 +1,708 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Integrated workflow test cases (cross-module chains)</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Integrated workflow test cases (cross-module chains)</h1><p>Integrated workflow test cases v0.1 Draft</p><a class='btn' href='../MASTER-INDEX.md'>Back</a></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose'>1. Purpose</a></li><li><a href='#2-chains'>2. Chains</a><ul><li><a href='#tc-ibw1-001-w01-ibw1-bring-kchsl-onto-the-platform-and-process-its-first-document'>TC-IBW1-001-W01 - IBW1 Bring KCHSL onto the platform and process its first document</a></li><li><a href='#tc-ibw2-001-w01-ibw2-from-a-scanned-document-to-an-approved-structure'>TC-IBW2-001-W01 - IBW2 From a scanned document to an approved structure</a></li><li><a href='#tc-ibw3-001-w01-ibw3-publish-a-document-and-collect-feedback'>TC-IBW3-001-W01 - IBW3 Publish a document and collect feedback</a></li><li><a href='#tc-ibw4-001-w01-ibw4-release-a-new-version-of-a-document'>TC-IBW4-001-W01 - IBW4 Release a new version of a document</a></li><li><a href='#tc-ibw5-001-w01-ibw5-month-end-usage-and-billing'>TC-IBW5-001-W01 - IBW5 Month-end usage and billing</a></li><li><a href='#tc-ibw6-001-w01-ibw6-close-down-a-tenant'>TC-IBW6-001-W01 - IBW6 Close down a tenant</a></li></ul></li><li><a href='#3-open-points'>3. Open points</a></li><li><a href='#4-version-history'>4. Version history</a></li></ul></nav><div class='wrap'><h1 id="integrated-workflow-test-cases-cross-module-chains">Integrated workflow test cases (cross-module chains)</h1>
+<p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
+<h2 id="1-purpose">1. Purpose</h2>
+<p>Each chain follows one scenario across several workflows and epics. A chain is made of the module journeys it uses (their IDs are in the table) and checks, at the end of each link, that the next epic can use the result.</p>
+<table>
+<thead>
+<tr>
+<th>Chain</th>
+<th>Journey ID</th>
+<th>Title</th>
+<th>Uses (journey ID)</th>
+<th>Roles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IBW1</td>
+<td>TC-IBW1-001-W01</td>
+<td>Bring KCHSL onto the platform and process its first document</td>
+<td>W22 (TC-TEN01-001-W01), W25 (TC-IDN01-002-W01), W19 (TC-PIP01-001-W01), W1 (TC-ING01-001-W01), W3 (TC-VAL01-001-W01), W9 (TC-STR01-001-W01)</td>
+<td>A3 Platform administrator, A4 Tenant administrator, A1 Consuming application (system)</td>
+</tr>
+<tr>
+<td>IBW2</td>
+<td>TC-IBW2-001-W01</td>
+<td>From a scanned document to an approved structure</td>
+<td>W1 (TC-ING01-001-W01), W3 (TC-VAL01-001-W01), W7 (TC-EXT01-001-W01), W9 (TC-STR01-001-W01), W13 (TC-REV01-001-W01)</td>
+<td>A1 Consuming application (system), A5 Content reviewer / publisher</td>
+</tr>
+<tr>
+<td>IBW3</td>
+<td>TC-IBW3-001-W01</td>
+<td>Publish a document and collect feedback</td>
+<td>W13 (TC-REV01-001-W01), W14 (TC-PUB01-001-W01), W15 (TC-FBK01-001-W01), W16 (TC-NOT01-001-W01)</td>
+<td>A5 Content reviewer / publisher, A6 End user / member, A4 Tenant administrator</td>
+</tr>
+<tr>
+<td>IBW4</td>
+<td>TC-IBW4-001-W01</td>
+<td>Release a new version of a document</td>
+<td>W4 (TC-DOC01-001-W01), W12 (TC-CMP01-001-W01), W9 (TC-STR01-001-W01), W15 (TC-FBK01-001-W01)</td>
+<td>A1 Consuming application (system), A6 End user / member</td>
+</tr>
+<tr>
+<td>IBW5</td>
+<td>TC-IBW5-001-W01</td>
+<td>Month-end usage and billing</td>
+<td>W29 (TC-USG01-001-W01), W30 (TC-USG01-002-W01), W28 (TC-ADM01-001-W01), W31 (TC-AUD01-001-W01)</td>
+<td>A3 Platform administrator</td>
+</tr>
+<tr>
+<td>IBW6</td>
+<td>TC-IBW6-001-W01</td>
+<td>Close down a tenant</td>
+<td>W23 (TC-TEN01-002-W01), W5 (TC-DOC01-002-W01), W31 (TC-AUD01-001-W01)</td>
+<td>A3 Platform administrator, A4 Tenant administrator</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-chains">2. Chains</h2>
+<h3 id="tc-ibw1-001-w01-ibw1-bring-kchsl-onto-the-platform-and-process-its-first-document">TC-IBW1-001-W01 - IBW1 Bring KCHSL onto the platform and process its first document</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scenario</td>
+<td>The KCHSL housing society is onboarded, gets an application key and a pipeline, and then its portal sends its first by-law document, D-1042, which is checked and structured.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>KCHSL signs up for the platform.</td>
+</tr>
+<tr>
+<td>Pre-conditions</td>
+<td>The contract is agreed and the platform administrator has the tenant details.</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>KCHSL has a working tenant and its first document has a structure.</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>T1 + T2 + T3 + T5 as the linked journeys need; fresh seed before, reset after</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Screenshot per step and video, kept with the results</td>
+</tr>
+<tr>
+<td>Run status</td>
+<td>Named skip until the platform is built; owner: delivery lead</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Role and demo account</th>
+<th>Journey used</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A3 Platform administrator: platform.admin@example.test (Platform administrator)</td>
+<td>W22 -&gt; TC-TEN01-001-W01</td>
+<td>The platform administrator onboards the tenant (W22).</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A4 Tenant administrator: alpha.admin@example.test (Tenant administrator, tenant-alpha)</td>
+<td>W25 -&gt; TC-IDN01-002-W01</td>
+<td>The tenant administrator creates an application key for the portal (W25).</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A4 Tenant administrator: alpha.admin@example.test (Tenant administrator, tenant-alpha)</td>
+<td>W19 -&gt; TC-PIP01-001-W01</td>
+<td>The tenant administrator chooses or copies a pipeline (W19).</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A3 Platform administrator: platform.admin@example.test (Platform administrator)</td>
+<td>W1 -&gt; TC-ING01-001-W01</td>
+<td>The portal sends the first document (W1).</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A3 Platform administrator: platform.admin@example.test (Platform administrator)</td>
+<td>W3 -&gt; TC-VAL01-001-W01</td>
+<td>The platform checks the file (W3).</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A3 Platform administrator: platform.admin@example.test (Platform administrator)</td>
+<td>W9 -&gt; TC-STR01-001-W01</td>
+<td>The platform builds the structure (W9).</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Where</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALT-1</td>
+<td>W3</td>
+<td>The file fails the check: the portal is told why and sends a corrected file.</td>
+</tr>
+<tr>
+<td>ALT-2</td>
+<td>W19</td>
+<td>The pipeline is not suited to the document type: the tenant administrator copies and changes it.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tc-ibw2-001-w01-ibw2-from-a-scanned-document-to-an-approved-structure">TC-IBW2-001-W01 - IBW2 From a scanned document to an approved structure</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scenario</td>
+<td>A scanned society circular, D-1042, is uploaded, checked, read with text recognition, structured, and approved by a reviewer.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>The portal sends a scanned document.</td>
+</tr>
+<tr>
+<td>Pre-conditions</td>
+<td>The tenant has a pipeline that includes text recognition and structuring.</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>The document has an approved structure that is grounded to page and position.</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>T1 + T2 + T3 + T5 as the linked journeys need; fresh seed before, reset after</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Screenshot per step and video, kept with the results</td>
+</tr>
+<tr>
+<td>Run status</td>
+<td>Named skip until the platform is built; owner: delivery lead</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Role and demo account</th>
+<th>Journey used</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A1 Consuming application (system):</td>
+<td>W1 -&gt; TC-ING01-001-W01</td>
+<td>The portal sends the document (W1).</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A1 Consuming application (system):</td>
+<td>W3 -&gt; TC-VAL01-001-W01</td>
+<td>The platform checks the file (W3).</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A1 Consuming application (system):</td>
+<td>W7 -&gt; TC-EXT01-001-W01</td>
+<td>The platform reads the scanned pages (W7).</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A1 Consuming application (system):</td>
+<td>W9 -&gt; TC-STR01-001-W01</td>
+<td>The platform builds the structure (W9).</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A5 Content reviewer / publisher: alpha.reviewer@example.test (Reviewer, tenant-alpha)</td>
+<td>W13 -&gt; TC-REV01-001-W01</td>
+<td>A reviewer checks and approves the structure (W13).</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Where</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALT-1</td>
+<td>W3</td>
+<td>The check fails: the portal is told and sends another file.</td>
+</tr>
+<tr>
+<td>ALT-2</td>
+<td>W13</td>
+<td>The reviewer finds errors: the structure is corrected before approval.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tc-ibw3-001-w01-ibw3-publish-a-document-and-collect-feedback">TC-IBW3-001-W01 - IBW3 Publish a document and collect feedback</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scenario</td>
+<td>An approved by-law is published to society members, a member comments on a clause, the tenant administrator answers, and an event tells the portal.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>A structure has been approved.</td>
+</tr>
+<tr>
+<td>Pre-conditions</td>
+<td>The structure is approved and a webhook is set up.</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>The document is published, feedback is answered, and the portal has been told.</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>T1 + T2 + T3 + T5 as the linked journeys need; fresh seed before, reset after</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Screenshot per step and video, kept with the results</td>
+</tr>
+<tr>
+<td>Run status</td>
+<td>Named skip until the platform is built; owner: delivery lead</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Role and demo account</th>
+<th>Journey used</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A5 Content reviewer / publisher: alpha.reviewer@example.test (Reviewer, tenant-alpha)</td>
+<td>W13 -&gt; TC-REV01-001-W01</td>
+<td>A reviewer approves the structure (W13).</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A5 Content reviewer / publisher: alpha.reviewer@example.test (Reviewer, tenant-alpha)</td>
+<td>W14 -&gt; TC-PUB01-001-W01</td>
+<td>The reviewer publishes it to readers (W14).</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A6 End user / member: alpha.member@example.test (End user, tenant-alpha)</td>
+<td>W15 -&gt; TC-FBK01-001-W01</td>
+<td>A member gives feedback and the tenant administrator answers (W15).</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A5 Content reviewer / publisher: alpha.reviewer@example.test (Reviewer, tenant-alpha)</td>
+<td>W16 -&gt; TC-NOT01-001-W01</td>
+<td>The platform sends an event to the portal (W16).</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Where</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALT-1</td>
+<td>W13</td>
+<td>The reviewer does not approve: the document is not published.</td>
+</tr>
+<tr>
+<td>ALT-2</td>
+<td>W16</td>
+<td>The portal does not receive the event: the platform retries.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tc-ibw4-001-w01-ibw4-release-a-new-version-of-a-document">TC-IBW4-001-W01 - IBW4 Release a new version of a document</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scenario</td>
+<td>Society by-law D-1042 gets a new version, the platform compares it with the old one, rebuilds the structure, and earlier feedback is carried forward.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>The portal sends a new version of an existing document.</td>
+</tr>
+<tr>
+<td>Pre-conditions</td>
+<td>An earlier version with a structure and feedback exists.</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>The new version has a structure and its feedback, and the changes are known.</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>T1 + T2 + T3 + T5 as the linked journeys need; fresh seed before, reset after</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Screenshot per step and video, kept with the results</td>
+</tr>
+<tr>
+<td>Run status</td>
+<td>Named skip until the platform is built; owner: delivery lead</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Role and demo account</th>
+<th>Journey used</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A1 Consuming application (system):</td>
+<td>W4 -&gt; TC-DOC01-001-W01</td>
+<td>The portal adds the new version (W4).</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A1 Consuming application (system):</td>
+<td>W12 -&gt; TC-CMP01-001-W01</td>
+<td>The platform compares the two versions (W12).</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A1 Consuming application (system):</td>
+<td>W9 -&gt; TC-STR01-001-W01</td>
+<td>The platform builds the structure of the new version (W9).</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A1 Consuming application (system):</td>
+<td>W15 -&gt; TC-FBK01-001-W01</td>
+<td>Earlier feedback is carried forward and answered (W15).</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Where</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALT-1</td>
+<td>W4</td>
+<td>The new version is the same as the old: the platform tells the portal.</td>
+</tr>
+<tr>
+<td>ALT-2</td>
+<td>W15</td>
+<td>Feedback no longer fits the new text: it is marked for a person to check.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tc-ibw5-001-w01-ibw5-month-end-usage-and-billing">TC-IBW5-001-W01 - IBW5 Month-end usage and billing</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scenario</td>
+<td>At month end the platform administrator checks the plan and limits, health, and the audit trail, and then issues and exports each tenant's usage statement.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>A month ends.</td>
+</tr>
+<tr>
+<td>Pre-conditions</td>
+<td>Metering ran through the period.</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>Each tenant has an issued statement and an export for billing.</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>T1 + T2 + T3 + T5 as the linked journeys need; fresh seed before, reset after</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Screenshot per step and video, kept with the results</td>
+</tr>
+<tr>
+<td>Run status</td>
+<td>Named skip until the platform is built; owner: delivery lead</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Role and demo account</th>
+<th>Journey used</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A4 Tenant administrator: alpha.admin@example.test (Tenant administrator, tenant-alpha)</td>
+<td>W29 -&gt; TC-USG01-001-W01</td>
+<td>The administrator checks the plan and limits (W29).</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A4 Tenant administrator: alpha.admin@example.test (Tenant administrator, tenant-alpha)</td>
+<td>W28 -&gt; TC-ADM01-001-W01</td>
+<td>The administrator checks platform health (W28).</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A4 Tenant administrator: alpha.admin@example.test (Tenant administrator, tenant-alpha)</td>
+<td>W31 -&gt; TC-AUD01-001-W01</td>
+<td>The administrator looks into any odd event (W31).</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A4 Tenant administrator: alpha.admin@example.test (Tenant administrator, tenant-alpha)</td>
+<td>W30 -&gt; TC-USG01-002-W01</td>
+<td>The administrator issues and exports usage (W30).</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Where</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALT-1</td>
+<td>W31</td>
+<td>An odd count is found: the administrator checks the audit trail before issuing.</td>
+</tr>
+<tr>
+<td>ALT-2</td>
+<td>W28</td>
+<td>The platform is unwell: figures are reviewed after it recovers.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tc-ibw6-001-w01-ibw6-close-down-a-tenant">TC-IBW6-001-W01 - IBW6 Close down a tenant</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scenario</td>
+<td>The KCHSL tenant leaves the platform: access is suspended, documents are purged after retention, and the audit trail is kept for evidence.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>A tenant contract ends.</td>
+</tr>
+<tr>
+<td>Pre-conditions</td>
+<td>The contract end is agreed and no legal hold applies.</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>The tenant is closed, its documents are removed as allowed, and the record of what happened remains.</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>T1 + T2 + T3 + T5 as the linked journeys need; fresh seed before, reset after</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Screenshot per step and video, kept with the results</td>
+</tr>
+<tr>
+<td>Run status</td>
+<td>Named skip until the platform is built; owner: delivery lead</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Role and demo account</th>
+<th>Journey used</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A3 Platform administrator: platform.admin@example.test (Platform administrator)</td>
+<td>W23 -&gt; TC-TEN01-002-W01</td>
+<td>The platform administrator suspends or deletes the tenant (W23).</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A4 Tenant administrator: alpha.admin@example.test (Tenant administrator, tenant-alpha)</td>
+<td>W5 -&gt; TC-DOC01-002-W01</td>
+<td>The tenant administrator deletes and purges documents (W5).</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A4 Tenant administrator: alpha.admin@example.test (Tenant administrator, tenant-alpha)</td>
+<td>W31 -&gt; TC-AUD01-001-W01</td>
+<td>The administrator reviews the audit trail (W31).</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A3 Platform administrator: platform.admin@example.test (Platform administrator)</td>
+<td>link between journeys</td>
+<td>The platform keeps the audit records unchanged.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Where</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALT-1</td>
+<td>W5</td>
+<td>A legal hold applies: documents stay until the hold ends.</td>
+</tr>
+<tr>
+<td>ALT-2</td>
+<td>W23</td>
+<td>The tenant asks to return: it is restored while still suspended.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-open-points">3. Open points</h2>
+<table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Suggested answer</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The order of some set-up steps can vary (stated in the workflow notes)</td>
+<td><span class="blue">Run the main order first; add the variants when the journeys run</span></td>
+<td>Tester</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-version-history">4. Version history</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>11 Dec 2026</td>
+<td>First draft generated from the integrated workflows; for review</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

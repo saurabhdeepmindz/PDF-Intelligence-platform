@@ -1,0 +1,342 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>EPIC-STR-01 AI document structuring</title><style>
+:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--blue:#1F4FBF;--line:#cfdede}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}
+header.top p{margin:0;opacity:.9}.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0}
+nav.toc a{display:inline-block;margin:2px 10px 2px 0;color:var(--teal);text-decoration:none;font-size:13px}
+h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:34px}
+h3{color:var(--teal);margin-top:26px}h4{color:var(--teal);margin-top:22px}h5{margin:14px 0 4px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}
+th{background:var(--teal);color:#fff;text-align:left;padding:7px 9px}td{border:1px solid var(--line);padding:6px 9px;vertical-align:top}
+table.hdr td:first-child{background:#e6f2f2;font-weight:600;width:200px}
+.blue{color:var(--blue)}code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}
+pre{background:#fff;border:1px solid var(--line);padding:10px;overflow:auto;font-size:12.5px}
+figure{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line)}figcaption{font-size:13px;color:#445;margin-top:6px;text-align:left}
+.note{font-style:italic;color:#445;margin:6px 0}.cn{font-size:13px;color:#445}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-right:8px;margin-top:10px}
+@media print{header.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav.toc{display:none}}
+
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid #cfdede;padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid #cfdede}
+nav.side a{display:block;color:#1c2b2b;text-decoration:none;padding:3px 8px;border-radius:4px}nav.side a:hover{background:#eef6f6}
+nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.layout nav.toc{display:none}.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;box-shadow:4px 0 16px #0004}
+nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px}}
+@media print{nav.side,.menubtn{display:none}.layout{display:block}}
+</style></head><body>
+<header class='top'><div class='wrap' style='padding:0 16px'><h1>EPIC-STR-01 AI document structuring</h1><p>PDF Intelligence Platform</p>
+<a class='btn' href='EPIC-STR-01-ai-document-structuring-v0.1.docx'>Download Word file</a>
+<a class='btn' href='../index.html'>Epics of this module</a>
+</div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><ul><li><a href='#m1'>FRD Feature IDs</a></li><li><a href='#m2'>Screens in this EPIC</a></li></ul></li><li><a href='#0'>Section 1 - EPIC Name</a></li><li><a href='#1'>Section 2 - Initiative Reference</a></li><li><a href='#2'>Section 3 - Summary</a></li><li><a href='#3'>Section 4 - Business Context</a></li><li><a href='#4'>Section 5 - Key Actors</a></li><li><a href='#5'>Section 6 - High-Level Flow</a></li><li><a href='#6'>Section 7 - Pre-requisites</a></li><li><a href='#7'>Section 8 - Trigger</a></li><li><a href='#8'>Section 9 - Scope</a></li><li><a href='#9'>Section 10 - Module / Package Name</a></li><li><a href='#10'>Section 11 - Integration Domains</a></li><li><a href='#11'>Section 12 - Acceptance Criteria</a></li><li><a href='#12'>Section 13 - NFRs</a></li><li><a href='#13'>Section 14 - Business Value</a></li><li><a href='#14'>Section 15 - Integration with Other EPICs</a></li><li><a href='#15'>Section 16 - Out of Scope</a></li><li><a href='#16'>Section 17 - Risks</a></li></ul></nav><div class='wrap'>
+<p class='cn'>Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation.</p>
+<nav class='toc'><b>Contents:</b> <a href='#0'>Section 1 - EPIC Name</a> <a href='#1'>Section 2 - Initiative Reference</a> <a href='#2'>Section 3 - Summary</a> <a href='#3'>Section 4 - Business Context</a> <a href='#4'>Section 5 - Key Actors</a> <a href='#5'>Section 6 - High-Level Flow</a> <a href='#6'>Section 7 - Pre-requisites</a> <a href='#7'>Section 8 - Trigger</a> <a href='#8'>Section 9 - Scope</a> <a href='#9'>Section 10 - Module / Package Name</a> <a href='#10'>Section 11 - Integration Domains</a> <a href='#11'>Section 12 - Acceptance Criteria</a> <a href='#12'>Section 13 - NFRs</a> <a href='#13'>Section 14 - Business Value</a> <a href='#14'>Section 15 - Integration with Other EPICs</a> <a href='#15'>Section 16 - Out of Scope</a> <a href='#16'>Section 17 - Risks</a> <a href='#17'>Appendix A - Traceability (RTM rows)</a> <a href='#18'>Appendix B - Open Points</a></nav>
+<table class='hdr'>
+<tr><td>EPIC ID</td><td>EPIC-STR-01</td></tr>
+<tr><td>EPIC name</td><td>AI document structuring</td></tr>
+<tr><td>Module</td><td>M008 AI Document Structuring</td></tr>
+<tr><td>Client</td><td>KCHSL (first tenant)</td></tr>
+<tr><td>Author</td><td>Deepmindz presales</td></tr>
+<tr><td>Version</td><td>0.1 - Draft for review (11 Dec 2026)</td></tr>
+<tr><td>Releases</td><td>R1: 9, R2: 1, R3+: 1 (11 features, 49 requirements)</td></tr>
+<tr><td>Actors</td><td>A1 Consuming application (system)</td></tr>
+<tr><td>Screens</td><td>none (no screen is drawn for this epic)</td></tr>
+<tr><td>Sources</td><td>FRD v1.4, high-fidelity screens, IA workflows, HLD v1.5, API contract draft, Secure coding baseline v0.2, Project Structure v1.1</td></tr>
+</table>
+<h3 id='m1'>FRD Feature IDs</h3>
+<p>The FRD feature numbers are the spine of this epic. Every requirement of these features belongs to this epic and to no other.</p>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>FR family</th><th>Name</th><th>Release</th><th>Requirements</th></tr>
+<tr><td>STR-01</td><td>FR-058</td><td>Heading &amp; hierarchy detection</td><td>R1</td><td>4</td></tr>
+<tr><td>STR-02</td><td>FR-059</td><td>Content-to-section association</td><td>R1</td><td>4</td></tr>
+<tr><td>STR-03</td><td>FR-060</td><td>Numbering &amp; sequence preservation</td><td>R1</td><td>4</td></tr>
+<tr><td>STR-04</td><td>FR-061</td><td>Hybrid rule + AI approach</td><td>R1</td><td>5</td></tr>
+<tr><td>STR-05</td><td>FR-062</td><td>Large document handling</td><td>R1</td><td>5</td></tr>
+<tr><td>STR-06</td><td>FR-063</td><td>Canonical structured output</td><td>R1</td><td>5</td></tr>
+<tr><td>STR-07</td><td>FR-064</td><td>Output validation</td><td>R1</td><td>5</td></tr>
+<tr><td>STR-08</td><td>FR-065</td><td>Confidence &amp; ambiguity flags</td><td>R1</td><td>4</td></tr>
+<tr><td>STR-09</td><td>FR-066</td><td>Re-generation</td><td>R1</td><td>5</td></tr>
+<tr><td>STR-10</td><td>FR-067</td><td>Document templates / type profiles</td><td>R2</td><td>4</td></tr>
+<tr><td>STR-11</td><td>FR-068</td><td>Learning from corrections</td><td>R3+</td><td>4</td></tr>
+</table></div>
+<p>Count: 11 features, 49 requirements. Text in blue is a suggestion that KCHSL has not confirmed.</p>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Statement</th><th>Release</th></tr>
+<tr><td>FR-058.1</td><td>The platform shall identify main sections, subsections and nested subsections of a document (STR-01).</td><td>R1</td></tr>
+<tr><td>FR-058.2</td><td>The platform shall support nesting to any depth found in the document (STR-01).</td><td>R1</td></tr>
+<tr><td>FR-058.3</td><td><span class="blue">Each heading shall be tied to its page and position in the source.</span></td><td>R1</td></tr>
+<tr><td>FR-058.4</td><td><span class="blue">A document with no recognisable headings shall be returned as a single section with a note, not refused.</span></td><td>R1</td></tr>
+<tr><td>FR-059.1</td><td>The platform shall attach each paragraph, list, table and image to the correct section (STR-02).</td><td>R1</td></tr>
+<tr><td>FR-059.2</td><td><span class="blue">Content shall keep its original order within each section.</span></td><td>R1</td></tr>
+<tr><td>FR-059.3</td><td><span class="blue">No piece of content shall be left without a section; content before the first heading shall be placed in an opening section.</span></td><td>R1</td></tr>
+<tr><td>FR-059.4</td><td><span class="blue">Content that cannot be placed with certainty shall be flagged for human review.</span></td><td>R1</td></tr>
+<tr><td>FR-060.1</td><td>The platform shall preserve the original section numbering exactly as it appears, including forms such as 1.1.a and Annexure A (STR-03).</td><td>R1</td></tr>
+<tr><td>FR-060.2</td><td>The platform shall preserve the original order of sections and content (STR-03).</td><td>R1</td></tr>
+<tr><td>FR-060.3</td><td><span class="blue">The printed number shall be stored separately from any internal identifier given by the platform.</span></td><td>R1</td></tr>
+<tr><td>FR-060.4</td><td><span class="blue">Gaps and repeats in the original numbering shall be kept as found and listed as observations.</span></td><td>R1</td></tr>
+<tr><td>FR-061.1</td><td>The platform shall use the file&#x27;s native outline, font and layout rules first when building the structure (STR-04).</td><td>R1</td></tr>
+<tr><td>FR-061.2</td><td>The platform shall use AI reasoning only for the parts the rules cannot settle, to control cost (STR-04).</td><td>R1</td></tr>
+<tr><td>FR-061.3</td><td><span class="blue">The result shall record, for each node, whether it came from rules or from AI.</span></td><td>R1</td></tr>
+<tr><td>FR-061.4</td><td><span class="blue">The AI service shall be called through the model gateway and shall be replaceable, including by a service installed offline.</span></td><td>R1</td></tr>
+<tr><td>FR-061.5</td><td><span class="blue">A tenant shall be able to set a limit on AI use per document.</span></td><td>R1</td></tr>
+<tr><td>FR-062.1</td><td>The platform shall process very large documents by dividing them into chunks that overlap (STR-05).</td><td>R1</td></tr>
+<tr><td>FR-062.2</td><td>The platform shall join the results of all chunks into one consistent hierarchy (STR-05).</td><td>R1</td></tr>
+<tr><td>FR-062.3</td><td><span class="blue">A section that crosses a chunk boundary shall appear once in the final result.</span></td><td>R1</td></tr>
+<tr><td>FR-062.4</td><td><span class="blue">If one chunk fails, the platform shall retry that chunk and report the failure without discarding the others.</span></td><td>R1</td></tr>
+<tr><td>FR-062.5</td><td><span class="blue">The chunk size and overlap shall be settings that can be changed per profile.</span></td><td>R1</td></tr>
+<tr><td>FR-063.1</td><td>The platform shall produce the structure in one documented, versioned schema made of document, sections and blocks (STR-06).</td><td>R1</td></tr>
+<tr><td>FR-063.2</td><td>The platform shall offer the same content as Markdown or HTML when requested (STR-06).</td><td>R1</td></tr>
+<tr><td>FR-063.3</td><td><span class="blue">A caller shall be able to ask for a specific schema version, and an older version shall remain available for an agreed period.</span></td><td>R1</td></tr>
+<tr><td>FR-063.4</td><td><span class="blue">The schema shall be published to developers with examples.</span></td><td>R1</td></tr>
+<tr><td>FR-063.5</td><td><span class="blue">Every block shall carry its page and position, so that it can be traced to the source.</span></td><td>R1</td></tr>
+<tr><td>FR-064.1</td><td>The platform shall validate the AI output against the published schema before saving it (STR-07).</td><td>R1</td></tr>
+<tr><td>FR-064.2</td><td>The platform shall compare the output with the source text to detect invented or lost content before saving (STR-07).</td><td>R1</td></tr>
+<tr><td>FR-064.3</td><td><span class="blue">Output that fails the check shall not be saved as final and shall be retried within an agreed number of attempts.</span></td><td>R1</td></tr>
+<tr><td>FR-064.4</td><td><span class="blue">When retries are used up, the document shall be marked for human review, with the reason shown.</span></td><td>R1</td></tr>
+<tr><td>FR-064.5</td><td><span class="blue">The platform shall keep a record of each check made and its result.</span></td><td>R1</td></tr>
+<tr><td>FR-065.1</td><td>The platform shall give every node of the structure a confidence score (STR-08).</td><td>R1</td></tr>
+<tr><td>FR-065.2</td><td>The platform shall flag unclear or ambiguous structure for human review (STR-08).</td><td>R1</td></tr>
+<tr><td>FR-065.3</td><td><span class="blue">Each flag shall state what is unclear and the page and position concerned.</span></td><td>R1</td></tr>
+<tr><td>FR-065.4</td><td><span class="blue">The score that triggers a flag shall be a setting per tenant and per profile.</span></td><td>R1</td></tr>
+<tr><td>FR-066.1</td><td>The platform shall re-run structuring for a whole document, a page range or a single section (STR-09).</td><td>R1</td></tr>
+<tr><td>FR-066.2</td><td>The caller shall be able to choose a different profile or model for the re-run (STR-09).</td><td>R1</td></tr>
+<tr><td>FR-066.3</td><td><span class="blue">A re-run shall not change parts of the document outside the chosen range.</span></td><td>R1</td></tr>
+<tr><td>FR-066.4</td><td><span class="blue">The earlier result shall be kept as a version so that it can be compared or restored.</span></td><td>R1</td></tr>
+<tr><td>FR-066.5</td><td><span class="blue">The platform shall record who asked for the re-run, the range and the model used.</span></td><td>R1</td></tr>
+<tr><td>FR-067.1</td><td>A tenant shall be able to define profiles for known document types such as policy, contract, tender and bye-law (STR-10).</td><td>R2</td></tr>
+<tr><td>FR-067.2</td><td>The platform shall use the chosen profile to improve structuring accuracy for documents of that type (STR-10).</td><td>R2</td></tr>
+<tr><td>FR-067.3</td><td><span class="blue">A profile shall be owned by one tenant and shall not be visible to another.</span></td><td>R2</td></tr>
+<tr><td>FR-067.4</td><td><span class="blue">Profiles shall be versioned, and each structured result shall record the profile version used.</span></td><td>R2</td></tr>
+<tr><td>FR-068.1</td><td>The platform shall use reviewer corrections to improve future structuring for the same tenant or document type (STR-11).</td><td>R3+</td></tr>
+<tr><td>FR-068.2</td><td><span class="blue">Learning from corrections shall stay within the tenant that made them and shall never be used for another tenant.</span></td><td>R3+</td></tr>
+<tr><td>FR-068.3</td><td><span class="blue">A tenant shall be able to switch learning off and to remove what has been learned.</span></td><td>R3+</td></tr>
+<tr><td>FR-068.4</td><td><span class="blue">The platform shall show which learned corrections influenced a result.</span></td><td>R3+</td></tr>
+</table></div>
+<h3 id='m2'>Screens in this EPIC</h3>
+<p>This epic has no screen. Its work is reached through the API.</p>
+<h4 id='0'>Section 1 - EPIC Name</h4>
+<p>AI document structuring.</p>
+<h4 id='1'>Section 2 - Initiative Reference</h4>
+<p>PDF Intelligence Platform, first release for KCHSL, stream 1 (APIs and administration consoles). FRD module M008. Features: STR-01, STR-02, STR-03, STR-04, STR-05, STR-06, STR-07, STR-08, STR-09, STR-10, STR-11.</p>
+<h4 id='2'>Section 3 - Summary</h4>
+<p>Uses layout signals and AI to build a faithful hierarchy of the document (sections, subsections, nested levels) and attach content to each node, producing a standard structured output.</p>
+<p>After the text and layout of a document are read, the platform builds its structure: headings, levels, numbering and the content that belongs under each heading. It combines fixed rules with AI, checks the result and marks anything it is unsure about. The consuming application receives the structure in a standard form.</p>
+<h4 id='3'>Section 4 - Business Context</h4>
+<p>The source asks the platform to identify main sections, subsections and nested subsections to any depth (Features §5.8, STR-01). This is the base of the faithful hierarchy the module exists to build.</p>
+<p>The source asks the platform to attach each paragraph, list, table and image to the correct section node (Features §5.8, STR-02).</p>
+<p>In everyday words: Think of a person drawing the family tree of a large family from a long guest list. The elders sit at the top, their children below, and the grandchildren below those, and the tree can go as deep as the family does. Heading detection draws such a tree for a document. It finds the main sections, the subsections inside them and the smaller parts inside those. It is built to follow the document&#x27;s own shape, however deep, so that every later step knows what belongs under what.</p>
+<h4 id='4'>Section 5 - Key Actors</h4>
+<div style='overflow-x:auto'><table><tr><th>Actor</th><th>Role in this epic</th></tr>
+<tr><td>A1 Consuming application (system)</td><td>Uses the screens or the API of this epic</td></tr>
+</table></div>
+<h4 id='5'>Section 6 - High-Level Flow</h4>
+<p><b>W9 - Build the structure of a document</b>. Trigger: The consuming application asks for a structure, or the chosen pipeline reaches the structuring step.</p>
+<ol><li>The consuming application requests the structure of a document, or the pipeline reaches this step.</li><li>The platform gathers the extracted text, layout and font signals.</li><li>The platform finds headings and their levels using rules first and AI where rules are not enough.</li><li>The platform attaches paragraphs, tables and figures to the right section and keeps the original numbering.</li><li>Long documents are handled in parts and joined back into one structure.</li><li>The platform checks the structure against the standard output form.</li><li>Uncertain headings and placements are flagged with a confidence value.</li><li>The structure is stored and the consuming application is told it is ready.</li></ol>
+<h4 id='6'>Section 7 - Pre-requisites</h4>
+<ul><li>The document is stored, validated and its text and layout have been extracted.</li><li>The Security Baseline epic (EPIC-PLT-00) is merged or its interfaces are agreed (section 15).</li><li>Test data sets T1 to T5 of the test data index exist for the tests of this epic.</li></ul>
+<h4 id='7'>Section 8 - Trigger</h4>
+<ul><li>W9: The consuming application asks for a structure, or the chosen pipeline reaches the structuring step.</li></ul>
+<h4 id='8'>Section 9 - Scope</h4>
+<h5>9a Module</h5>
+<p>M008 AI Document Structuring. Related contract operations: 3 of the draft API contract (list in 9c).</p>
+<h5>9b Features</h5>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>Name</th><th>Release</th><th>In Phase 1 (R1 and R2)?</th></tr>
+<tr><td>STR-01</td><td>Heading &amp; hierarchy detection</td><td>R1</td><td>Yes</td></tr>
+<tr><td>STR-02</td><td>Content-to-section association</td><td>R1</td><td>Yes</td></tr>
+<tr><td>STR-03</td><td>Numbering &amp; sequence preservation</td><td>R1</td><td>Yes</td></tr>
+<tr><td>STR-04</td><td>Hybrid rule + AI approach</td><td>R1</td><td>Yes</td></tr>
+<tr><td>STR-05</td><td>Large document handling</td><td>R1</td><td>Yes</td></tr>
+<tr><td>STR-06</td><td>Canonical structured output</td><td>R1</td><td>Yes</td></tr>
+<tr><td>STR-07</td><td>Output validation</td><td>R1</td><td>Yes</td></tr>
+<tr><td>STR-08</td><td>Confidence &amp; ambiguity flags</td><td>R1</td><td>Yes</td></tr>
+<tr><td>STR-09</td><td>Re-generation</td><td>R1</td><td>Yes</td></tr>
+<tr><td>STR-10</td><td>Document templates / type profiles</td><td>R2</td><td>Yes</td></tr>
+<tr><td>STR-11</td><td>Learning from corrections</td><td>R3+</td><td>No, later release</td></tr>
+</table></div>
+<h5>9c Class and component inventory</h5>
+<p>Names are suggestions; the LLD fixes them. Every class traces to a sub-task later. [security] marks a class that carries a security control; it reuses the shared platform class named in the last column.</p>
+<div style='overflow-x:auto'><table><tr><th>Location</th><th>Purpose</th><th>State</th><th>Security reuse</th></tr>
+<tr><td>ai/libs/structuring/__init__.py</td><td>Library door and module</td><td>new</td><td>-</td></tr>
+<tr><td>backend/apps/platform-api/src/controllers/content/content.controller.ts</td><td>Thin controller: route, guard, one service call, for 3 operations in the contract</td><td>new</td><td>[security] access guard</td></tr>
+<tr><td>backend/libs/structuring/src/repositories/structure-nodes/ (contract.ts, database.ts, index.ts)</td><td>Repository for the structure_nodes table</td><td>new</td><td>[security] tenant-aware base repository (libs/db)</td></tr>
+<tr><td>backend/libs/structuring/src/services/*.service.ts</td><td>Use cases of the features above, one service per capability</td><td>new</td><td>[security] rights service (libs/identity)</td></tr>
+<tr><td>backend/libs/structuring/src/errors/*.exception.ts</td><td>One exception per reason, mapped to the standard error body</td><td>new</td><td>[security] global exception filter</td></tr>
+<tr><td>frontend/src/features/content/components/&lt;Name&gt;Page/ (one per screen), hooks/, services/, schemas/</td><td>Screens, data hooks, API calls, form rules</td><td>new</td><td>[security] no secret kept in the browser</td></tr>
+<tr><td>ai/libs/structuring/</td><td>Python library of this module (no database access; records through platform_client)</td><td>new</td><td>-</td></tr>
+<tr><td>ai/libs/model_gateway/</td><td>Python library of this module (no database access; records through platform_client)</td><td>new</td><td>-</td></tr>
+<tr><td>ai/libs/platform_client/</td><td>Python library of this module (no database access; records through platform_client)</td><td>new</td><td>-</td></tr>
+</table></div>
+<h5>Contract operations (draft API contract)</h5>
+<div style='overflow-x:auto'><table><tr><th>Contract ID</th><th>Operation</th><th>Method and path</th><th>FRD</th><th>Release</th></tr>
+<tr><td>API-CNT-06</td><td>getContentStructure</td><td>GET /api/v1/documents/{document_id}/content/structure</td><td>FR-063</td><td>R1</td></tr>
+<tr><td>API-CNT-07</td><td>regenerateStructure</td><td>POST /api/v1/documents/{document_id}/content/structure/regenerate</td><td>FR-066</td><td>R1</td></tr>
+<tr><td>API-PIP-06</td><td>listProcessingProfiles</td><td>GET /api/v1/pipelines/profiles</td><td>FR-007, FR-067</td><td>R1</td></tr>
+</table></div>
+<h5>9d Edge cases</h5>
+<ul><li>W9: The check finds a problem, so the platform corrects the structure once more before storing it.</li><li>W9: Many items are flagged as uncertain, so the document is sent to review.</li><li>W9: The text could not be read well enough, so structuring waits for a better reading.</li></ul>
+<h4 id='9'>Section 10 - Module / Package Name</h4>
+<ul><li>Python library <code>ai/libs/structuring</code></li><li>front-end feature(s) <code>frontend/src/features/content</code></li><li>Python library <code>ai/libs/structuring</code></li><li>Python library <code>ai/libs/model_gateway</code></li></ul>
+<h4 id='10'>Section 11 - Integration Domains</h4>
+<div style='overflow-x:auto'><table><tr><th>Integration</th><th>Status</th><th>Other epic</th><th>Assumed interface</th><th>Resolution trigger</th></tr>
+<tr><td>Security Baseline epic</td><td>INTERNAL-CONFIRMED</td><td>EPIC-PLT-00</td><td>Guards, tenant filter, file validation, audit writer</td><td>Baseline merged in sprint 1</td></tr>
+<tr><td>Documents (stored files and versions)</td><td>INTERNAL-CONFIRMED</td><td>EPIC-DOC-01</td><td>Document and version references</td><td>Documents epic merged</td></tr>
+<tr><td>Pipeline runner (runs this step)</td><td>INTERNAL-CONFIRMED</td><td>EPIC-PIP-01</td><td>Step contract in the pipeline library</td><td>Pipelines epic merged</td></tr>
+<tr><td>AI gateway (model calls and prompts)</td><td>INTERNAL-CONFIRMED</td><td>EPIC-AIG-01</td><td>Model gateway port; prompt library</td><td>AI gateway epic merged</td></tr>
+<tr><td>Content extraction</td><td>INTERNAL-CONFIRMED</td><td>EPIC-EXT-01</td><td>Layout signals</td><td>Extraction epic merged</td></tr>
+</table></div>
+<h4 id='11'>Section 12 - Acceptance Criteria</h4>
+<p>Given / When / Then, one block per screen. Each criterion names the requirement it serves. Security criteria follow each screen and carry an OWASP tag (an internal tag, not a claim of compliance).</p>
+<h5>Behaviour of the API and of the platform (requirements without a screen element)</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Given</th><th>Then</th><th>FRD</th></tr>
+<tr><td>AC-STR-01</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Heading &amp; hierarchy detection (STR-01)</td><td>When the caller uses it, the platform will identify main sections, subsections and nested subsections of a document (STR-01).</td><td>FR-058.1</td></tr>
+<tr><td>AC-STR-02</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Heading &amp; hierarchy detection (STR-01)</td><td>When the caller uses it, the platform will support nesting to any depth found in the document (STR-01).</td><td>FR-058.2</td></tr>
+<tr><td>AC-STR-03</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Heading &amp; hierarchy detection (STR-01)</td><td>When the caller uses it, each heading will be tied to its page and position in the source.</td><td>FR-058.3</td></tr>
+<tr><td>AC-STR-04</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Heading &amp; hierarchy detection (STR-01)</td><td>When the caller uses it, a document with no recognisable headings will be returned as a single section with a note, not refused.</td><td>FR-058.4</td></tr>
+<tr><td>AC-STR-05</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Content-to-section association (STR-02)</td><td>When the caller uses it, the platform will attach each paragraph, list, table and image to the correct section (STR-02).</td><td>FR-059.1</td></tr>
+<tr><td>AC-STR-06</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Content-to-section association (STR-02)</td><td>When the caller uses it, content will keep its original order within each section.</td><td>FR-059.2</td></tr>
+<tr><td>AC-STR-07</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Content-to-section association (STR-02)</td><td>When the caller uses it, no piece of content will be left without a section; content before the first heading will be placed in an opening section.</td><td>FR-059.3</td></tr>
+<tr><td>AC-STR-08</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Content-to-section association (STR-02)</td><td>When the caller uses it, content that cannot be placed with certainty will be flagged for human review.</td><td>FR-059.4</td></tr>
+<tr><td>AC-STR-09</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Numbering &amp; sequence preservation (STR-03)</td><td>When the caller uses it, the platform will preserve the original section numbering exactly as it appears, including forms such as 1.1.a and Annexure A (STR-03).</td><td>FR-060.1</td></tr>
+<tr><td>AC-STR-10</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Numbering &amp; sequence preservation (STR-03)</td><td>When the caller uses it, the platform will preserve the original order of sections and content (STR-03).</td><td>FR-060.2</td></tr>
+<tr><td>AC-STR-11</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Numbering &amp; sequence preservation (STR-03)</td><td>When the caller uses it, the printed number will be stored separately from any internal identifier given by the platform.</td><td>FR-060.3</td></tr>
+<tr><td>AC-STR-12</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Numbering &amp; sequence preservation (STR-03)</td><td>When the caller uses it, gaps and repeats in the original numbering will be kept as found and listed as observations.</td><td>FR-060.4</td></tr>
+<tr><td>AC-STR-13</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Hybrid rule + AI approach (STR-04)</td><td>When the caller uses it, the platform will use the file&#x27;s native outline, font and layout rules first when building the structure (STR-04).</td><td>FR-061.1</td></tr>
+<tr><td>AC-STR-14</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Hybrid rule + AI approach (STR-04)</td><td>When the caller uses it, the platform will use AI reasoning only for the parts the rules cannot settle, to control cost (STR-04).</td><td>FR-061.2</td></tr>
+<tr><td>AC-STR-15</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Hybrid rule + AI approach (STR-04)</td><td>When the caller uses it, the result will record, for each node, whether it came from rules or from AI.</td><td>FR-061.3</td></tr>
+<tr><td>AC-STR-16</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Hybrid rule + AI approach (STR-04)</td><td>When the caller uses it, the AI service will be called through the model gateway and will be replaceable, including by a service installed offline.</td><td>FR-061.4</td></tr>
+<tr><td>AC-STR-17</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Hybrid rule + AI approach (STR-04)</td><td>When the caller uses it, a tenant will be able to set a limit on AI use per document.</td><td>FR-061.5</td></tr>
+<tr><td>AC-STR-18</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Large document handling (STR-05)</td><td>When the caller uses it, the platform will process very large documents by dividing them into chunks that overlap (STR-05).</td><td>FR-062.1</td></tr>
+<tr><td>AC-STR-19</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Large document handling (STR-05)</td><td>When the caller uses it, the platform will join the results of all chunks into one consistent hierarchy (STR-05).</td><td>FR-062.2</td></tr>
+<tr><td>AC-STR-20</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Large document handling (STR-05)</td><td>When the caller uses it, a section that crosses a chunk boundary will appear once in the final result.</td><td>FR-062.3</td></tr>
+<tr><td>AC-STR-21</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Large document handling (STR-05)</td><td>When the caller uses it, if one chunk fails, the platform will retry that chunk and report the failure without discarding the others.</td><td>FR-062.4</td></tr>
+<tr><td>AC-STR-22</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Large document handling (STR-05)</td><td>When the caller uses it, the chunk size and overlap will be settings that can be changed per profile.</td><td>FR-062.5</td></tr>
+<tr><td>AC-STR-23</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Canonical structured output (STR-06)</td><td>When the caller uses it, the platform will produce the structure in one documented, versioned schema made of document, sections and blocks (STR-06).</td><td>FR-063.1</td></tr>
+<tr><td>AC-STR-24</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Canonical structured output (STR-06)</td><td>When the caller uses it, the platform will offer the same content as Markdown or HTML when requested (STR-06).</td><td>FR-063.2</td></tr>
+<tr><td>AC-STR-25</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Canonical structured output (STR-06)</td><td>When the caller uses it, a caller will be able to ask for a specific schema version, and an older version will remain available for an agreed period.</td><td>FR-063.3</td></tr>
+<tr><td>AC-STR-26</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Canonical structured output (STR-06)</td><td>When the caller uses it, the schema will be published to developers with examples.</td><td>FR-063.4</td></tr>
+<tr><td>AC-STR-27</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Canonical structured output (STR-06)</td><td>When the caller uses it, every block will carry its page and position, so that it can be traced to the source.</td><td>FR-063.5</td></tr>
+<tr><td>AC-STR-28</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Output validation (STR-07)</td><td>When the caller uses it, the platform will validate the AI output against the published schema before saving it (STR-07).</td><td>FR-064.1</td></tr>
+<tr><td>AC-STR-29</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Output validation (STR-07)</td><td>When the caller uses it, the platform will compare the output with the source text to detect invented or lost content before saving (STR-07).</td><td>FR-064.2</td></tr>
+<tr><td>AC-STR-30</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Output validation (STR-07)</td><td>When the caller uses it, output that fails the check will not be saved as final and will be retried within an agreed number of attempts.</td><td>FR-064.3</td></tr>
+<tr><td>AC-STR-31</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Output validation (STR-07)</td><td>When the caller uses it, when retries are used up, the document will be marked for human review, with the reason shown.</td><td>FR-064.4</td></tr>
+<tr><td>AC-STR-32</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Output validation (STR-07)</td><td>When the caller uses it, the platform will keep a record of each check made and its result.</td><td>FR-064.5</td></tr>
+<tr><td>AC-STR-33</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Confidence &amp; ambiguity flags (STR-08)</td><td>When the caller uses it, the platform will give every node of the structure a confidence score (STR-08).</td><td>FR-065.1</td></tr>
+<tr><td>AC-STR-34</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Confidence &amp; ambiguity flags (STR-08)</td><td>When the caller uses it, the platform will flag unclear or ambiguous structure for human review (STR-08).</td><td>FR-065.2</td></tr>
+<tr><td>AC-STR-35</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Confidence &amp; ambiguity flags (STR-08)</td><td>When the caller uses it, each flag will state what is unclear and the page and position concerned.</td><td>FR-065.3</td></tr>
+<tr><td>AC-STR-36</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Confidence &amp; ambiguity flags (STR-08)</td><td>When the caller uses it, the score that triggers a flag will be a setting per tenant and per profile.</td><td>FR-065.4</td></tr>
+<tr><td>AC-STR-37</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Re-generation (STR-09)</td><td>When the caller uses it, the platform will re-run structuring for a whole document, a page range or a single section (STR-09).</td><td>FR-066.1</td></tr>
+<tr><td>AC-STR-38</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Re-generation (STR-09)</td><td>When the caller uses it, the caller will be able to choose a different profile or model for the re-run (STR-09).</td><td>FR-066.2</td></tr>
+<tr><td>AC-STR-39</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Re-generation (STR-09)</td><td>When the caller uses it, a re-run will not change parts of the document outside the chosen range.</td><td>FR-066.3</td></tr>
+<tr><td>AC-STR-40</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Re-generation (STR-09)</td><td>When the caller uses it, the earlier result will be kept as a version so that it can be compared or restored.</td><td>FR-066.4</td></tr>
+<tr><td>AC-STR-41</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Re-generation (STR-09)</td><td>When the caller uses it, the platform will record who asked for the re-run, the range and the model used.</td><td>FR-066.5</td></tr>
+<tr><td>AC-STR-42</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Document templates / type profiles (STR-10)</td><td>When the caller uses it, a tenant will be able to define profiles for known document types such as policy, contract, tender and bye-law (STR-10).</td><td>FR-067.1</td></tr>
+<tr><td>AC-STR-43</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Document templates / type profiles (STR-10)</td><td>When the caller uses it, the platform will use the chosen profile to improve structuring accuracy for documents of that type (STR-10).</td><td>FR-067.2</td></tr>
+<tr><td>AC-STR-44</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Document templates / type profiles (STR-10)</td><td>When the caller uses it, a profile will be owned by one tenant and will not be visible to another.</td><td>FR-067.3</td></tr>
+<tr><td>AC-STR-45</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Document templates / type profiles (STR-10)</td><td>When the caller uses it, profiles will be versioned, and each structured result will record the profile version used.</td><td>FR-067.4</td></tr>
+<tr><td>AC-STR-46</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Learning from corrections (STR-11)</td><td>When the caller uses it, the platform will use reviewer corrections to improve future structuring for the same tenant or document type (STR-11).</td><td>FR-068.1</td></tr>
+<tr><td>AC-STR-47</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Learning from corrections (STR-11)</td><td>When the caller uses it, learning from corrections will stay within the tenant that made them and will never be used for another tenant.</td><td>FR-068.2</td></tr>
+<tr><td>AC-STR-48</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Learning from corrections (STR-11)</td><td>When the caller uses it, a tenant will be able to switch learning off and to remove what has been learned.</td><td>FR-068.3</td></tr>
+<tr><td>AC-STR-49</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Learning from corrections (STR-11)</td><td>When the caller uses it, the platform will show which learned corrections influenced a result.</td><td>FR-068.4</td></tr>
+</table></div>
+<h5>Security acceptance criteria - API of this epic</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Criterion</th><th>Tag</th><th>Serves</th></tr>
+<tr><td>AC-SEC-STR-01</td><td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td><td>OWASP: A01</td><td>FR-161.1; baseline SC-A01-01</td></tr>
+<tr><td>AC-SEC-STR-02</td><td><span class="blue">Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</span></td><td>OWASP: A03</td><td><span class="blue">Security NFR: input validation (baseline SC-A03-01)</span></td></tr>
+<tr><td>AC-SEC-STR-03</td><td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td><td>OWASP: A04</td><td>FR-151 (rate-limit headers); baseline SC-A04-03</td></tr>
+<tr><td>AC-SEC-STR-04</td><td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td><td>OWASP: A09</td><td>FR-186</td></tr>
+</table></div>
+<h4 id='12'>Section 13 - NFRs</h4>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Source</th><th>Status</th></tr>
+<tr><td>Access control (server-enforced, role-based)</td><td>FR-161, baseline SC-A01-01 to -05</td><td>Confirmed</td></tr>
+<tr><td>Authentication and session rules</td><td>FR-159, FR-160, baseline SC-A07</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Input validation on every field and query</span></td><td><span class="blue">Secure coding baseline SC-A03</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td>Protection of sensitive data (keys and secrets masked, per-tenant encryption)</td><td>FR-164, baseline SC-A02</td><td>Confirmed</td></tr>
+<tr><td>Audit logging of every change</td><td>FR-186, baseline SC-A09</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Secure configuration and dependency checks in the build</span></td><td><span class="blue">Baseline SC-A05, SC-A06</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td><span class="blue">Response time and throughput for this module</span></td><td>HLD section 15 gives system figures only</td><td>Requires Customer Input</td></tr>
+<tr><td><span class="blue">Availability and recovery for this module</span></td><td>HLD section 7 and 15 (system level)</td><td>Requires Customer Input</td></tr>
+</table></div>
+<h4 id='13'>Section 14 - Business Value</h4>
+<p>Heading &amp; hierarchy detection; Content-to-section association; Numbering &amp; sequence preservation; Hybrid rule + AI approach; Large document handling; Canonical structured output; Output validation; Confidence &amp; ambiguity flags; Re-generation; Document templates / type profiles. These let KCHSL and later tenants run the platform without asking the solution provider for each change.</p>
+<h4 id='14'>Section 15 - Integration with Other EPICs</h4>
+<div style='overflow-x:auto'><table><tr><th>Other epic</th><th>Status</th><th>What this epic needs or gives</th></tr>
+<tr><td>EPIC-PLT-00</td><td>INTERNAL-CONFIRMED</td><td>Security Baseline epic - Guards, tenant filter, file validation, audit writer</td></tr>
+<tr><td>EPIC-DOC-01</td><td>INTERNAL-CONFIRMED</td><td>Documents (stored files and versions) - Document and version references</td></tr>
+<tr><td>EPIC-PIP-01</td><td>INTERNAL-CONFIRMED</td><td>Pipeline runner (runs this step) - Step contract in the pipeline library</td></tr>
+<tr><td>EPIC-AIG-01</td><td>INTERNAL-CONFIRMED</td><td>AI gateway (model calls and prompts) - Model gateway port; prompt library</td></tr>
+<tr><td>EPIC-EXT-01</td><td>INTERNAL-CONFIRMED</td><td>Content extraction - Layout signals</td></tr>
+</table></div>
+<h4 id='15'>Section 16 - Out of Scope</h4>
+<ul><li>STR-11 Learning from corrections (R3+)</li><li>Screens for the end user, reviewer and auditor roles (client-side stream, built last).</li><li>Formal security testing or certification (a separate decision; see Appendix B).</li></ul>
+<h4 id='16'>Section 17 - Risks</h4>
+<div style='overflow-x:auto'><table><tr><th>Risk</th><th>Level</th><th>Mitigation</th></tr>
+<tr><td>Requirements marked in blue stay suggestions until KCHSL confirms them</td><td>Medium</td><td>Confirm in the FRD review</td></tr>
+<tr><td>The API contract for this module is a draft (fields not detailed)</td><td>Medium</td><td>Detail each operation with its story</td></tr>
+</table></div>
+<h4 id='17'>Appendix A - Traceability (RTM rows)</h4>
+<div style='overflow-x:auto'><table><tr><th>FRD ID</th><th>Source</th><th>IA workflow</th><th>Screen</th><th>EPIC</th><th>HLD ref</th><th>Acceptance criteria</th><th>OWASP</th><th>User story</th><th>LLD file</th><th>Sub-task</th><th>Test case</th><th>Sprint</th></tr>
+<tr><td>FR-058.1</td><td>FRD v1.4</td><td>W9</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-01</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-058.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-02</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-058.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-03</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-058.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-04</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-059.1</td><td>FRD v1.4</td><td>W9</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-05</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-059.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-06</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-059.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-07</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-059.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-08</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-060.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-09</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-060.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-10</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-060.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-11</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-060.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-12</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-061.1</td><td>FRD v1.4</td><td>W9</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-13</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-061.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-14</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-061.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-15</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-061.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-16</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-061.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-17</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-062.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-18</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-062.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-19</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-062.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-20</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-062.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-21</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-062.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-22</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-063.1</td><td>FRD v1.4</td><td>W9</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-23</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-063.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-24</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-063.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-25</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-063.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-26</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-063.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-27</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-064.1</td><td>FRD v1.4</td><td>W9</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-28</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-064.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-29</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-064.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-30</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-064.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-31</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-064.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-32</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-065.1</td><td>FRD v1.4</td><td>W9</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-33</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-065.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-34</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-065.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-35</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-065.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-36</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-066.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-37</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-066.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-38</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-066.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-39</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-066.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-40</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-066.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-41</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-067.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-42</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-067.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-43</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-067.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-44</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-067.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-45</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-068.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-46</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-068.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-47</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-068.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-48</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-068.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-STR-01</td><td>§12, §18, §19</td><td>AC-STR-49</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+<h4 id='18'>Appendix B - Open Points</h4>
+<div style='overflow-x:auto'><table><tr><th>Where</th><th>Point</th><th>Owner (suggested)</th></tr>
+<tr><td>W9</td><td>Assumed - confirm: the share of flagged items that sends a document to review is a limit set per tenant.</td><td>Customer (KCHSL)</td></tr>
+<tr><td>All screens</td><td>Security criteria marked blue are suggestions from the secure coding baseline. The baseline is built ahead of the decision whether formal security testing is a change request (baseline gap G-9: contract not signed).</td><td>Product owner</td></tr>
+<tr><td>API</td><td>The contract operations of this epic are drafts (fields not detailed). The sample bodies of the test data are guesses until they are detailed.</td><td>Deepmindz engineering</td></tr>
+</table></div>
+</div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script></body></html>

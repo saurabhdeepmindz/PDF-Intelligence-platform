@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Versions and Limits · PDF Intelligence</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Manage the live versions of the interface and the rate limits of each plan.">
+<link rel="stylesheet" href="assets/hf-fonts.css">
+<link rel="stylesheet" href="assets/hf-tokens.css">
+<link rel="stylesheet" href="assets/hf-ui.css">
+
+</head>
+<body data-nav="wf-21" data-sid="PADM-21" data-wf="wf-21-api-versions-and-limits.html" data-states="versions:Versions|limits:Rate limits|ending-soon:Version ending soon:versions">
+<div class="app"><aside class="side" id="side"></aside>
+<div class="main"><div class="proto" id="proto"></div><header class="topbar" id="topbar"></header>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><span>Developer Services</span> <span aria-hidden="true">/</span> <span>API Versions and Limits</span></nav><div class="page-head"><div><h1>API Versions and Limits</h1><p>Which versions of the interface are live, and the rate limits of each plan. An old version is kept for a published period before it ends.</p></div><div class="page-actions"><button type="button" class="btn btn-primary" data-open="avD"><span data-icon="plus"></span>Add a version</button></div></div><div class="sub-tabs" role="tablist"><button type="button" role="tab" data-go="versions" aria-selected="false">Versions</button><button type="button" role="tab" data-go="limits" aria-selected="false">Rate limits</button></div><div data-view="versions"><div id="endBan" hidden class="rb"><div class="alert warning"><span data-icon="alert"></span><div><b>Version v0 (beta) ends soon</b>v0 (beta) is deprecated and stops working on 31 Mar 2027. Callers receive a warning on every response; developers should move to v1.</div></div></div><section class="card"><div class="table-wrap"><table class="tbl "><thead><tr><th>Version</th><th>Status</th><th>Ends</th><th class="act">Actions</th></tr></thead><tbody><tr><td><b>v1</b></td><td><span class="badge b-success">Current</span></td><td>No end date</td><td class="act"><button type="button" class="btn btn-neutral sm" data-open="logD">Change log</button></td></tr><tr><td><b>v0 (beta)</b></td><td><span class="badge b-warning">Deprecated</span></td><td>31 Mar 2027</td><td class="act"><button type="button" class="btn btn-neutral sm" data-open="logD">Change log</button></td></tr></tbody></table></div></section><section class="card"><div class="card-head"><div><h2>Deprecation policy</h2><p>An old version is kept for a published period before it ends</p></div></div><div class="card-body"><div class="form-grid"><div class="field"><label for="pol">Minimum support period</label><select class="select" id="pol"><option>3 months</option><option>6 months</option><option selected>12 months</option><option>18 months</option><option>24 months</option></select><span class="err"><span data-icon="alertC" data-icon-cls="sm"></span><span></span></span><span class="help"><span data-icon="info" data-icon-cls="sm"></span>How long an old version is kept after a new one is released</span></div></div><div style="margin-top:12px"><button type="button" class="btn btn-primary" onclick="HF.toast('success','Minimum support period is now 12 months','It applies to versions deprecated from now on.')">Save</button></div><div class="assume"><span data-icon="info"></span><div>Twelve months after the successor is released; rate limits as on Plans and Quotas. <span class="dec" title="Decided by the product owner; an assumption until KCHSL confirms">P-D25 · assumption - KCHSL to confirm</span> <span class="dec" title="Customer query, still open">CQ-18 · open query</span></div></div></div></section></div><div data-view="limits" hidden><section class="card"><div class="table-wrap"><table class="tbl "><thead><tr><th>Plan</th><th class="num">Per minute</th><th class="num">Per day</th><th class="act">Actions</th></tr></thead><tbody><tr><td><b>Trial</b></td><td class="num">30 / min</td><td class="num">2,000 / day</td><td class="act"><button type="button" class="btn btn-neutral sm" data-open="rlD">Edit</button></td></tr><tr><td><b>Standard</b></td><td class="num">120 / min</td><td class="num">50,000 / day</td><td class="act"><button type="button" class="btn btn-neutral sm" data-open="rlD">Edit</button></td></tr><tr><td><b>Enterprise</b></td><td class="num">Agreed</td><td class="num">Agreed</td><td class="act"><button type="button" class="btn btn-neutral sm" data-open="rlD">Edit</button></td></tr></tbody></table></div></section><div class="note-box"><b>Headers and repeats</b>Every response shows the limit and what is left. A refused request says when to try again. A repeated request carries a label and is carried out only once.</div></div>
+</main></div></div>
+<div class="scrim drawer-scrim" id="avD"><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="avD-t"><div class="modal-head"><h2 id="avD-t">Add a version</h2><button class="btn btn-text sm" type="button" data-close="avD" aria-label="Close"><span data-icon="x"></span></button></div><div class="modal-body"><form id="fAv" novalidate class="stack"><div class="field"><label for="av">Version<span class="req">*</span></label><input class="input" id="av" type="text" value="" data-rule="req"><span class="err"><span data-icon="alertC" data-icon-cls="sm"></span><span></span></span><span class="help"><span data-icon="info" data-icon-cls="sm"></span>Use the form v2, v3 and so on</span></div><label class="switch"><input type="checkbox" checked><span class="track"></span><span class="lbl"><b>Make it the current version</b><small>The present one is deprecated and ends after the support period.</small></span></label></form></div><div class="modal-foot"><button class="btn btn-neutral" type="button" data-close="avD">Cancel</button><button class="btn btn-primary" type="button" id="avGo">Add version</button></div></aside></div><div class="scrim drawer-scrim" id="logD"><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="logD-t"><div class="modal-head"><h2 id="logD-t">Change log of v1</h2><button class="btn btn-text sm" type="button" data-close="logD" aria-label="Close"><span data-icon="x"></span></button></div><div class="modal-body"><ul style="margin:0;padding-left:18px"><li>Added document search</li><li>Added the feedback calls</li><li>Paging made consistent</li></ul><p class="help" style="margin:12px 0 0">Sample entries.</p></div><div class="modal-foot"><button class="btn btn-neutral" type="button" data-close="logD">Close</button></div></aside></div><div class="scrim drawer-scrim" id="rlD"><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="rlD-t"><div class="modal-head"><h2 id="rlD-t">Rate limits of Standard</h2><button class="btn btn-text sm" type="button" data-close="rlD" aria-label="Close"><span data-icon="x"></span></button></div><div class="modal-body"><form id="fRl" novalidate class="stack"><p class="muted" style="margin:0">Applies to every tenant on this plan.</p><div class="field"><label for="rm">Requests per minute<span class="req">*</span></label><input class="input" id="rm" type="text" value="120" data-rule="req"><span class="err"><span data-icon="alertC" data-icon-cls="sm"></span><span></span></span></div><div class="field"><label for="rd">Requests per day<span class="req">*</span></label><input class="input" id="rd" type="text" value="50,000" data-rule="req"><span class="err"><span data-icon="alertC" data-icon-cls="sm"></span><span></span></span></div></form></div><div class="modal-foot"><button class="btn btn-neutral" type="button" data-close="rlD">Cancel</button><button class="btn btn-primary" type="button" id="rlGo">Save limits</button></div></aside></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="assets/hf-config.js"></script>
+<script src="assets/hf-shell.js"></script>
+<script>
+var A = window.HF;
+
+function bad(id, msg) { var f = $(id).closest('.field'); f.classList.add('invalid'); f.querySelector('.err span').textContent = msg; }
+$('avGo').onclick = function () {
+  if (!A.validate($('fAv'))) return;
+  if (!/^v\d+$/i.test($('av').value.trim())) { bad('av', 'Use the form v2, v3 and so on.'); return; }
+  A.close('avD'); A.toast('success', $('av').value.trim().toLowerCase() + ' added', 'The change is recorded in the audit trail.');
+};
+$('rlGo').onclick = function () {
+  if (!A.validate($('fRl'))) return;
+  var m = +$('rm').value.replace(/,/g, ''), d = +$('rd').value.replace(/,/g, '');
+  if (!(m > 0)) { bad('rm', 'Enter a whole number above zero.'); return; }
+  if (!(d > 0)) { bad('rd', 'Enter a whole number above zero.'); return; }
+  if (d < m) { bad('rd', 'The daily limit cannot be lower than the per-minute limit.'); return; }
+  A.close('rlD'); A.toast('success', 'Standard limits saved', 'They apply to new requests at once.');
+};
+window.onState = function (s) { $('endBan').hidden = s !== 'ending-soon'; };
+
+</script>
+</body>
+</html>

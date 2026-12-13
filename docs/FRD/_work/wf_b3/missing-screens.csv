@@ -1,0 +1,2 @@
+﻿Id,IA screen set,Missing screen,Status,Developed as,Opened from,Description,Source / reason,Kind,Customer query,Found while
+WF-28,Tenant Administrator › Documents,Document Details,Identified,-,WF-24 Documents > Open,"Shows one document: title, type, status, versions, the steps it went through with times and results, the reason for a failure and the actions that apply (re-run, legal hold, move to recycle bin).","FR-178.1, FR-178.2, FR-003; not discussed (CQ-25)","Screen, or a side panel on Documents",CQ-25,"Linking the clickable pilot, 2026-12-09"

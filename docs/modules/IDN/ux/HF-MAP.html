@@ -1,0 +1,568 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>HF map - module IDN</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>HF map - module IDN</h1><p>UX fidelity inventory v0.1 Draft</p><a class='btn' href='../MODULE-HOME.html'>Back</a></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-what-this-is'>1. What this is</a></li><li><a href='#2-map'>2. Map</a></li><li><a href='#3-coming-soon-register'>3. Coming soon register</a></li><li><a href='#4-open-points'>4. Open points</a></li></ul></nav><div class='wrap'><h1 id="hf-map-module-idn">HF map - module IDN</h1>
+<p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Written by step 1 (inventory) of <code>check-hf-fidelity</code>. Text in blue is suggested and needs confirmation.</p>
+<h2 id="1-what-this-is">1. What this is</h2>
+<p>Every high-fidelity (HF) page of the module, with each state it offers, the story that builds it, the wireframe it came from, the application route and the UX test case. No application screen exists yet, so every row says so. The HF page is the source of truth for look and wording; the UX test opens the HF page and the application at the same size and state and counts differing pixels (limit 0.5 percent of pixels, a colour channel difference over 24 counts). Sizes: desktop 1440 x 900 and mobile 390 x 844.</p>
+<h2 id="2-map">2. Map</h2>
+<table>
+<thead>
+<tr>
+<th>HF file</th>
+<th>State</th>
+<th>Deep link in the HF page</th>
+<th>Application route</th>
+<th>Story</th>
+<th>Wireframe</th>
+<th>UX test case</th>
+<th>Sizes</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01-Login/HF-LGN-01-login.html</td>
+<td>Sign in</td>
+<td>#signin</td>
+<td><span class="blue">/sign-in?state=sign-in</span></td>
+<td>US-IDN01-001</td>
+<td>wf-01-login.html</td>
+<td>UX-LGN-01-sign-in</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>01-Login/HF-LGN-01-login.html</td>
+<td>Sign-in failed</td>
+<td>#error</td>
+<td><span class="blue">/sign-in?state=sign-in-failed</span></td>
+<td>US-IDN01-001</td>
+<td>wf-01-login.html</td>
+<td>UX-LGN-01-sign-in-failed</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>01-Login/HF-LGN-01-login.html</td>
+<td>No access</td>
+<td>#locked</td>
+<td><span class="blue">/sign-in?state=no-access</span></td>
+<td>US-IDN01-001</td>
+<td>wf-01-login.html</td>
+<td>UX-LGN-01-no-access</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>01-Login/HF-LGN-01-login.html</td>
+<td>Stronger sign-in needed</td>
+<td>#strong</td>
+<td><span class="blue">/sign-in?state=stronger-sign-in-needed</span></td>
+<td>US-IDN01-001</td>
+<td>wf-01-login.html</td>
+<td>UX-LGN-01-stronger-sign-in-needed</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>01-Login/HF-LGN-01-login.html</td>
+<td>Session ended</td>
+<td>#expired</td>
+<td><span class="blue">/sign-in?state=session-ended</span></td>
+<td>US-IDN01-001</td>
+<td>wf-01-login.html</td>
+<td>UX-LGN-01-session-ended</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-07-users-and-roles.html</td>
+<td>Users</td>
+<td>#users</td>
+<td><span class="blue">/platform/users-and-roles?state=users</span></td>
+<td>US-IDN01-002</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-PADM-07-users</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-07-users-and-roles.html</td>
+<td>Platform (own staff)</td>
+<td>#platform-staff</td>
+<td><span class="blue">/platform/users-and-roles?state=platform-own-staff</span></td>
+<td>US-IDN01-002</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-PADM-07-platform-own-staff</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-07-users-and-roles.html</td>
+<td>Roles</td>
+<td>#roles</td>
+<td><span class="blue">/platform/users-and-roles?state=roles</span></td>
+<td>US-IDN01-002</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-PADM-07-roles</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-07-users-and-roles.html</td>
+<td>Edit a custom role</td>
+<td>#role-edit</td>
+<td><span class="blue">/platform/users-and-roles?state=edit-a-custom-role</span></td>
+<td>US-IDN01-002</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-PADM-07-edit-a-custom-role</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-07-users-and-roles.html</td>
+<td>Host role mapping</td>
+<td>#mapping</td>
+<td><span class="blue">/platform/users-and-roles?state=host-role-mapping</span></td>
+<td>US-IDN01-002</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-PADM-07-host-role-mapping</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-07-users-and-roles.html</td>
+<td>Add a user</td>
+<td>#invite</td>
+<td><span class="blue">/platform/users-and-roles?state=add-a-user</span></td>
+<td>US-IDN01-002</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-PADM-07-add-a-user</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-07-users-and-roles.html</td>
+<td>Change a role</td>
+<td>#change-role</td>
+<td><span class="blue">/platform/users-and-roles?state=change-a-role</span></td>
+<td>US-IDN01-002</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-PADM-07-change-a-role</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-07-users-and-roles.html</td>
+<td>Remove a user</td>
+<td>#remove-user</td>
+<td><span class="blue">/platform/users-and-roles?state=remove-a-user</span></td>
+<td>US-IDN01-002</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-PADM-07-remove-a-user</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-07-users-and-roles.html</td>
+<td>Right refused</td>
+<td>#refused</td>
+<td><span class="blue">/platform/users-and-roles?state=right-refused</span></td>
+<td>US-IDN01-002</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-PADM-07-right-refused</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-07-users-and-roles.html</td>
+<td>No users yet</td>
+<td>#empty</td>
+<td><span class="blue">/platform/users-and-roles?state=no-users-yet</span></td>
+<td>US-IDN01-002</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-PADM-07-no-users-yet</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-07-users-and-roles.html</td>
+<td>Tenant suspended</td>
+<td>#suspended-access</td>
+<td><span class="blue">/platform/users-and-roles?state=tenant-suspended</span></td>
+<td>US-IDN01-002</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-PADM-07-tenant-suspended</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-08-sign-in-and-application-keys.html</td>
+<td>Application keys</td>
+<td>#keys</td>
+<td><span class="blue">/platform/sign-in-and-application-keys?state=application-keys</span></td>
+<td>US-IDN01-003</td>
+<td>wf-08-sign-in-and-application-keys.html</td>
+<td>UX-PADM-08-application-keys</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-08-sign-in-and-application-keys.html</td>
+<td>New key</td>
+<td>#create</td>
+<td><span class="blue">/platform/sign-in-and-application-keys?state=new-key</span></td>
+<td>US-IDN01-003</td>
+<td>wf-08-sign-in-and-application-keys.html</td>
+<td>UX-PADM-08-new-key</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-08-sign-in-and-application-keys.html</td>
+<td>Key created</td>
+<td>#created</td>
+<td><span class="blue">/platform/sign-in-and-application-keys?state=key-created</span></td>
+<td>US-IDN01-003</td>
+<td>wf-08-sign-in-and-application-keys.html</td>
+<td>UX-PADM-08-key-created</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-08-sign-in-and-application-keys.html</td>
+<td>Single sign-in</td>
+<td>#sso</td>
+<td><span class="blue">/platform/sign-in-and-application-keys?state=single-sign-in</span></td>
+<td>US-IDN01-003</td>
+<td>wf-08-sign-in-and-application-keys.html</td>
+<td>UX-PADM-08-single-sign-in</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-08-sign-in-and-application-keys.html</td>
+<td>Cancel a key</td>
+<td>#cancel-confirm</td>
+<td><span class="blue">/platform/sign-in-and-application-keys?state=cancel-a-key</span></td>
+<td>US-IDN01-003</td>
+<td>wf-08-sign-in-and-application-keys.html</td>
+<td>UX-PADM-08-cancel-a-key</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-08-sign-in-and-application-keys.html</td>
+<td>Expired key</td>
+<td>#expired</td>
+<td><span class="blue">/platform/sign-in-and-application-keys?state=expired-key</span></td>
+<td>US-IDN01-003</td>
+<td>wf-08-sign-in-and-application-keys.html</td>
+<td>UX-PADM-08-expired-key</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-08-sign-in-and-application-keys.html</td>
+<td>No keys yet</td>
+<td>#empty</td>
+<td><span class="blue">/platform/sign-in-and-application-keys?state=no-keys-yet</span></td>
+<td>US-IDN01-003</td>
+<td>wf-08-sign-in-and-application-keys.html</td>
+<td>UX-PADM-08-no-keys-yet</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-08-sign-in-and-application-keys.html</td>
+<td>Sign-in test failed</td>
+<td>#sso-test-failed</td>
+<td><span class="blue">/platform/sign-in-and-application-keys?state=sign-in-test-failed</span></td>
+<td>US-IDN01-003</td>
+<td>wf-08-sign-in-and-application-keys.html</td>
+<td>UX-PADM-08-sign-in-test-failed</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-09-security-settings.html</td>
+<td>Settings</td>
+<td>#settings</td>
+<td><span class="blue">/platform/security-settings?state=settings</span></td>
+<td>US-IDN01-004</td>
+<td>wf-09-security-settings.html</td>
+<td>UX-PADM-09-settings</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-09-security-settings.html</td>
+<td>Lock-out warning</td>
+<td>#warning</td>
+<td><span class="blue">/platform/security-settings?state=lock-out-warning</span></td>
+<td>US-IDN01-004</td>
+<td>wf-09-security-settings.html</td>
+<td>UX-PADM-09-lock-out-warning</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-09-security-settings.html</td>
+<td>Rotation in progress</td>
+<td>#rotating</td>
+<td><span class="blue">/platform/security-settings?state=rotation-in-progress</span></td>
+<td>US-IDN01-004</td>
+<td>wf-09-security-settings.html</td>
+<td>UX-PADM-09-rotation-in-progress</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-09-security-settings.html</td>
+<td>Blocked attempts</td>
+<td>#blocked</td>
+<td><span class="blue">/platform/security-settings?state=blocked-attempts</span></td>
+<td>US-IDN01-004</td>
+<td>wf-09-security-settings.html</td>
+<td>UX-PADM-09-blocked-attempts</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-07-users-and-roles.html</td>
+<td>Users</td>
+<td>#users</td>
+<td><span class="blue">/tenant/users-and-roles?state=users</span></td>
+<td>US-IDN01-005</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-TADM-07-users</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-07-users-and-roles.html</td>
+<td>Roles</td>
+<td>#roles</td>
+<td><span class="blue">/tenant/users-and-roles?state=roles</span></td>
+<td>US-IDN01-005</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-TADM-07-roles</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-07-users-and-roles.html</td>
+<td>Edit a custom role</td>
+<td>#role-edit</td>
+<td><span class="blue">/tenant/users-and-roles?state=edit-a-custom-role</span></td>
+<td>US-IDN01-005</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-TADM-07-edit-a-custom-role</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-07-users-and-roles.html</td>
+<td>Host role mapping</td>
+<td>#mapping</td>
+<td><span class="blue">/tenant/users-and-roles?state=host-role-mapping</span></td>
+<td>US-IDN01-005</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-TADM-07-host-role-mapping</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-07-users-and-roles.html</td>
+<td>Add a user</td>
+<td>#invite</td>
+<td><span class="blue">/tenant/users-and-roles?state=add-a-user</span></td>
+<td>US-IDN01-005</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-TADM-07-add-a-user</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-07-users-and-roles.html</td>
+<td>Change a role</td>
+<td>#change-role</td>
+<td><span class="blue">/tenant/users-and-roles?state=change-a-role</span></td>
+<td>US-IDN01-005</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-TADM-07-change-a-role</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-07-users-and-roles.html</td>
+<td>Remove a user</td>
+<td>#remove-user</td>
+<td><span class="blue">/tenant/users-and-roles?state=remove-a-user</span></td>
+<td>US-IDN01-005</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-TADM-07-remove-a-user</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-07-users-and-roles.html</td>
+<td>Right refused</td>
+<td>#refused</td>
+<td><span class="blue">/tenant/users-and-roles?state=right-refused</span></td>
+<td>US-IDN01-005</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-TADM-07-right-refused</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-07-users-and-roles.html</td>
+<td>No users yet</td>
+<td>#empty</td>
+<td><span class="blue">/tenant/users-and-roles?state=no-users-yet</span></td>
+<td>US-IDN01-005</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-TADM-07-no-users-yet</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-07-users-and-roles.html</td>
+<td>Tenant suspended</td>
+<td>#suspended-access</td>
+<td><span class="blue">/tenant/users-and-roles?state=tenant-suspended</span></td>
+<td>US-IDN01-005</td>
+<td>wf-07-users-and-roles.html</td>
+<td>UX-TADM-07-tenant-suspended</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-08-sign-in-and-application-keys.html</td>
+<td>Application keys</td>
+<td>#keys</td>
+<td><span class="blue">/tenant/sign-in-and-application-keys?state=application-keys</span></td>
+<td>US-IDN01-006</td>
+<td>wf-08-sign-in-and-application-keys.html</td>
+<td>UX-TADM-08-application-keys</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-08-sign-in-and-application-keys.html</td>
+<td>New key</td>
+<td>#create</td>
+<td><span class="blue">/tenant/sign-in-and-application-keys?state=new-key</span></td>
+<td>US-IDN01-006</td>
+<td>wf-08-sign-in-and-application-keys.html</td>
+<td>UX-TADM-08-new-key</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-08-sign-in-and-application-keys.html</td>
+<td>Key created</td>
+<td>#created</td>
+<td><span class="blue">/tenant/sign-in-and-application-keys?state=key-created</span></td>
+<td>US-IDN01-006</td>
+<td>wf-08-sign-in-and-application-keys.html</td>
+<td>UX-TADM-08-key-created</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-08-sign-in-and-application-keys.html</td>
+<td>Single sign-in</td>
+<td>#sso</td>
+<td><span class="blue">/tenant/sign-in-and-application-keys?state=single-sign-in</span></td>
+<td>US-IDN01-006</td>
+<td>wf-08-sign-in-and-application-keys.html</td>
+<td>UX-TADM-08-single-sign-in</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-08-sign-in-and-application-keys.html</td>
+<td>Cancel a key</td>
+<td>#cancel-confirm</td>
+<td><span class="blue">/tenant/sign-in-and-application-keys?state=cancel-a-key</span></td>
+<td>US-IDN01-006</td>
+<td>wf-08-sign-in-and-application-keys.html</td>
+<td>UX-TADM-08-cancel-a-key</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-08-sign-in-and-application-keys.html</td>
+<td>Expired key</td>
+<td>#expired</td>
+<td><span class="blue">/tenant/sign-in-and-application-keys?state=expired-key</span></td>
+<td>US-IDN01-006</td>
+<td>wf-08-sign-in-and-application-keys.html</td>
+<td>UX-TADM-08-expired-key</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-08-sign-in-and-application-keys.html</td>
+<td>No keys yet</td>
+<td>#empty</td>
+<td><span class="blue">/tenant/sign-in-and-application-keys?state=no-keys-yet</span></td>
+<td>US-IDN01-006</td>
+<td>wf-08-sign-in-and-application-keys.html</td>
+<td>UX-TADM-08-no-keys-yet</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-08-sign-in-and-application-keys.html</td>
+<td>Sign-in test failed</td>
+<td>#sso-test-failed</td>
+<td><span class="blue">/tenant/sign-in-and-application-keys?state=sign-in-test-failed</span></td>
+<td>US-IDN01-006</td>
+<td>wf-08-sign-in-and-application-keys.html</td>
+<td>UX-TADM-08-sign-in-test-failed</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-08-sign-in-and-application-keys.html</td>
+<td>Tenant suspended</td>
+<td>#suspended</td>
+<td><span class="blue">/tenant/sign-in-and-application-keys?state=tenant-suspended</span></td>
+<td>US-IDN01-006</td>
+<td>wf-08-sign-in-and-application-keys.html</td>
+<td>UX-TADM-08-tenant-suspended</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-coming-soon-register">3. Coming soon register</h2>
+<p>No line. Every menu item of the information architecture opens a built screen, and this module's design shows no screen, menu item, button or bell that a later release builds.</p>
+<h2 id="4-open-points">4. Open points</h2>
+<ol>
+<li>The routes are suggestions; the application structure (Next.js app router, routes by shell) fixes them.</li>
+<li>Dynamic text (clock, reference numbers) will be fixed or masked when the screens are built; the reason is written beside each mask.</li>
+<li>The HF stylesheets are not yet ported into the front end (step 2); no front end exists.</li>
+<li>UX decisions (<code>UX-ACC-nn</code>) appear only after the first comparison.</li>
+</ol></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

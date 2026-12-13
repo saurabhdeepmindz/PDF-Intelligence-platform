@@ -1,0 +1,35 @@
+﻿Epic,Story,Criterion,Test case,State,OWASP code,Where
+EPIC-FBK-01,US-FBK01-001,shared control: AC-SEC-TADM-03-01,TC-FBK01-001-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-001,shared control: AC-SEC-PADM-02-02,TC-FBK01-001-S02,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-002,AC-SEC-FBK-01,TC-FBK01-002-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-002,AC-SEC-FBK-02,TC-FBK01-002-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-002,AC-SEC-FBK-03,TC-FBK01-002-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-002,AC-SEC-FBK-04,TC-FBK01-002-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-005,shared control: AC-SEC-ADM-01,TC-FBK01-005-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-005,shared control: AC-SEC-ADM-02,TC-FBK01-005-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-005,shared control: AC-SEC-ADM-03,TC-FBK01-005-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-005,shared control: AC-SEC-ADM-04,TC-FBK01-005-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-006,shared control: AC-SEC-ADM-01,TC-FBK01-006-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-006,shared control: AC-SEC-ADM-02,TC-FBK01-006-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-006,shared control: AC-SEC-ADM-03,TC-FBK01-006-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-006,shared control: AC-SEC-ADM-04,TC-FBK01-006-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-008,AC-SEC-TADM-25-01,TC-FBK01-008-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-008,AC-SEC-TADM-25-02,TC-FBK01-008-S02,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-008,AC-SEC-TADM-25-03,TC-FBK01-008-S03,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-008,AC-SEC-TADM-25-04,TC-FBK01-008-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-008,AC-SEC-TADM-25-05,TC-FBK01-008-S05,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-008,AC-SEC-TADM-25-06,TC-FBK01-008-S06,Proposed,A08,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-009,shared control: AC-SEC-ADM-01,TC-FBK01-009-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-009,shared control: AC-SEC-ADM-02,TC-FBK01-009-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-009,shared control: AC-SEC-ADM-03,TC-FBK01-009-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-009,shared control: AC-SEC-ADM-04,TC-FBK01-009-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-010,shared control: AC-SEC-ADM-01,TC-FBK01-010-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-010,shared control: AC-SEC-ADM-02,TC-FBK01-010-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-010,shared control: AC-SEC-ADM-03,TC-FBK01-010-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-010,shared control: AC-SEC-ADM-04,TC-FBK01-010-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-013,shared control: AC-SEC-ADM-01,TC-FBK01-013-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-013,shared control: AC-SEC-ADM-02,TC-FBK01-013-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-013,shared control: AC-SEC-ADM-03,TC-FBK01-013-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-FBK-01,US-FBK01-013,shared control: AC-SEC-ADM-04,TC-FBK01-013-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-FBK-01,,,TC-SEC01-FBK01-S90,Proposed,A03,API sweep
+EPIC-FBK-01,,,TC-SEC01-FBK01-S91,Proposed,A01,API

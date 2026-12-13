@@ -1,0 +1,2008 @@
+{
+ "meta": {
+  "file_stem": "STORIES-EPIC-DEV-01-developer-experience-v0.1",
+  "title": "User stories - EPIC-DEV-01 Developer portal, API versions, limits and OAuth clients",
+  "subtitle": "PDF Intelligence Platform",
+  "colour_note": "Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation.",
+  "epic_id": "EPIC-DEV-01",
+  "module": "M019 SDKs, APIs & Developer Experience"
+ },
+ "sizing": {
+  "points": {
+   "Low": 1,
+   "Medium": 2,
+   "High": 3
+  },
+  "screens": 1,
+  "fe_hours_per_screen": 22.0,
+  "be_hours_per_screen": 256.0,
+  "baseline": "Estimate workbook v2, row B7 Developer experience and SDKs: front-end hours and back-end, AI, integration and hook-up hours, shared between the epics of the row by FRD requirement count (100 % for this epic); testing, UAT and go-live sit in the Testing line",
+  "reference": [
+   [
+    "Estimate workbook v2: allowance of this epic, shown as one block",
+    22.0,
+    256.0,
+    278.0
+   ]
+  ],
+  "observation": "20 points share 278.0 h, about 13.9 h per point. It is in a normal range."
+ },
+ "contract_note": "Contract draft v1.0.0-draft.1. The owner story holds the contract; the body fields follow the screens that call it and are fixed in the LLD.",
+ "screens": {
+  "PADM-20": {
+   "name": "Developer Portal",
+   "image": "images/padm-20-guides.png",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-20-developer-portal.html"
+  },
+  "PADM-21": {
+   "name": "API Versions and Limits",
+   "image": "images/padm-21-versions.png",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-21-api-versions-and-limits.html"
+  }
+ },
+ "contracts": [
+  {
+   "id": "API-ACC-09",
+   "method": "GET",
+   "path": "/api/v1/access/keys",
+   "purpose": "List application keys",
+   "owner": "US-DEV01-007",
+   "request": [
+    [
+     "limit",
+     "integer (query)",
+     "No",
+     "{blue}Default 25 and maximum 100 are suggested.{/blue}."
+    ],
+    [
+     "cursor",
+     "string (query)",
+     "No",
+     "Opaque value from meta.next_cursor of the previous page."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "internal": true
+  },
+  {
+   "id": "API-ACC-10",
+   "method": "POST",
+   "path": "/api/v1/access/keys",
+   "purpose": "Create an application key (shown once)",
+   "owner": "US-DEV01-007",
+   "request": [
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+    ]
+   ],
+   "response": "201 Created. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "internal": true
+  },
+  {
+   "id": "API-ACC-12",
+   "method": "DELETE",
+   "path": "/api/v1/access/keys/{key_id}",
+   "purpose": "Revoke an application key",
+   "owner": "US-DEV01-007",
+   "request": [
+    [
+     "key_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ]
+   ],
+   "response": "204 Done. No body. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "internal": true
+  },
+  {
+   "id": "API-ACC-11",
+   "method": "POST",
+   "path": "/api/v1/access/keys/{key_id}/rotate",
+   "purpose": "Replace an application key",
+   "owner": "US-DEV01-007",
+   "request": [
+    [
+     "key_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "internal": true
+  },
+  {
+   "id": "API-DEV-02",
+   "method": "GET",
+   "path": "/api/v1/developer/limits",
+   "purpose": "Read the rate limits of the caller",
+   "owner": "US-DEV01-011",
+   "request": [
+    [
+     "(none)",
+     "-",
+     "-",
+     "No parameter."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1."
+  },
+  {
+   "id": "API-DEV-05",
+   "method": "GET",
+   "path": "/api/v1/developer/oauth-clients",
+   "purpose": "List OAuth clients",
+   "owner": "US-DEV01-007",
+   "request": [
+    [
+     "limit",
+     "integer (query)",
+     "No",
+     "{blue}Default 25 and maximum 100 are suggested.{/blue}."
+    ],
+    [
+     "cursor",
+     "string (query)",
+     "No",
+     "Opaque value from meta.next_cursor of the previous page."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1."
+  },
+  {
+   "id": "API-DEV-06",
+   "method": "POST",
+   "path": "/api/v1/developer/oauth-clients",
+   "purpose": "Create an OAuth client",
+   "owner": "US-DEV01-007",
+   "request": [
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+    ]
+   ],
+   "response": "201 Created. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1."
+  },
+  {
+   "id": "API-DEV-07",
+   "method": "DELETE",
+   "path": "/api/v1/developer/oauth-clients/{client_id}",
+   "purpose": "Delete an OAuth client",
+   "owner": "US-DEV01-007",
+   "request": [
+    [
+     "client_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ]
+   ],
+   "response": "204 Done. No body. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1."
+  },
+  {
+   "id": "API-DEV-03",
+   "method": "GET",
+   "path": "/api/v1/developer/portal/content",
+   "purpose": "List developer portal pages",
+   "owner": "US-DEV01-008",
+   "request": [
+    [
+     "limit",
+     "integer (query)",
+     "No",
+     "{blue}Default 25 and maximum 100 are suggested.{/blue}."
+    ],
+    [
+     "cursor",
+     "string (query)",
+     "No",
+     "Opaque value from meta.next_cursor of the previous page."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R2."
+  },
+  {
+   "id": "API-DEV-04",
+   "method": "PUT",
+   "path": "/api/v1/developer/portal/content/{page_id}",
+   "purpose": "Change a developer portal page",
+   "owner": "US-DEV01-008",
+   "request": [
+    [
+     "page_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R2."
+  },
+  {
+   "id": "API-DEV-01",
+   "method": "GET",
+   "path": "/api/v1/developer/versions",
+   "purpose": "List API versions and their support dates",
+   "owner": "US-DEV01-009",
+   "request": [
+    [
+     "limit",
+     "integer (query)",
+     "No",
+     "{blue}Default 25 and maximum 100 are suggested.{/blue}."
+    ],
+    [
+     "cursor",
+     "string (query)",
+     "No",
+     "Opaque value from meta.next_cursor of the previous page."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1."
+  }
+ ],
+ "stories": [
+  {
+   "key": "FPADM-20",
+   "name": "Developer Portal screen",
+   "type": "FE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Medium",
+   "frd": [
+    "FR-148.1",
+    "FR-148.2",
+    "FR-148.3",
+    "FR-148.4"
+   ],
+   "workflow": "W21, W33",
+   "wf_steps": "W21 steps of the user",
+   "screens": [
+    "PADM-20"
+   ],
+   "pictures": [
+    "PADM-20"
+   ],
+   "owns": [],
+   "uses": [
+    "API-DEV-02",
+    "API-DEV-05",
+    "API-DEV-06",
+    "API-DEV-07",
+    "API-DEV-01"
+   ],
+   "ui_only": false,
+   "hf": [
+    {
+     "file": "02-Platform-Administrator/HF-PADM-20-developer-portal.html",
+     "states": [
+      "Guides",
+      "Sandbox",
+      "Empty guides list",
+      "Reset a practice tenant"
+     ]
+    }
+   ],
+   "goal": "As a platform administrator, I want to publish guides and the reference for developers and look after the practice tenants, so that the work is done without a developer.",
+   "actor": "Platform administrator",
+   "trigger": "The platform administrator opens the Developer Portal screen (page HF-PADM-20-developer-portal.html).",
+   "flow": [
+    "Open the high-fidelity page HF-PADM-20-developer-portal.html in its first state.",
+    "Tabs Guides / Sandbox: Switches tab",
+    "New guide / Edit: Drawer with validation; saves; highlights; audit row",
+    "Published toggle: Publish or unpublish a guide; audit row",
+    "Row menu > Delete guide: Confirm, removes",
+    "Reset now: Confirm, records reset time, audit row",
+    "Who may see the portal toggles: Confirm for public; audit row"
+   ],
+   "alt": [
+    "State drawn: Empty guides list"
+   ],
+   "states": "States drawn on the high-fidelity page: Guides; Sandbox; Empty guides list; Reset a practice tenant.",
+   "fields": [
+    [
+     "Guides and reference",
+     "Tab",
+     "Screen element 1; FRD FR-148.1"
+    ],
+    [
+     "Applies to",
+     "Column",
+     "Screen element 2; FRD FR-148.2"
+    ],
+    [
+     "Sandbox",
+     "Tab",
+     "Screen element 3; FRD FR-148.3"
+    ],
+    [
+     "Who may see",
+     "Switch",
+     "Screen element 4; FRD FR-148.4"
+    ]
+   ],
+   "entities": [
+    "None (display only; data comes from the contracts it uses)"
+   ],
+   "rules": [
+    "The platform must provide a developer portal with guides, an API reference and code samples (DEV-06).",
+    "The platform must provide a sandbox tenant in which developers can try operations without touching real data (DEV-06).",
+    "The reference must be generated from the published specification, so that it never disagrees with the platform.",
+    "The sandbox must be separate from every real tenant and must be reset on a schedule."
+   ],
+   "vals": [
+    [
+     "Any field",
+     "Type, length and format as in the contract",
+     "The server answers 422 with the field name"
+    ]
+   ],
+   "integ": [
+    "Uses contract API-DEV-02 through the platform API.",
+    "Uses contract API-DEV-05 through the platform API.",
+    "Uses contract API-DEV-06 through the platform API.",
+    "Uses contract API-DEV-07 through the platform API.",
+    "Uses contract API-DEV-01 through the platform API.",
+    "Uses the console's shared access guard, error display and audit view (EPIC-PLT-00, EPIC-IDN-01)."
+   ],
+   "algo": [],
+   "errors": [
+    [
+     "Server refuses",
+     "401, 403 or 422 from the contract",
+     "Show the contract message; keep the user's input; show nothing the user may not see"
+    ],
+    [
+     "Server unavailable",
+     "Timeout or 5xx",
+     "Show a plain message and let the user retry; a create action is not repeated without the same idempotency key"
+    ]
+   ],
+   "ac": [
+    [
+     "DEV01-001-A01",
+     "AC-PADM-20-01",
+     "Given Platform administrator (Full) is on the Developer Portal screen, when they use: Tabs Guides / Sandbox; then switches tab."
+    ],
+    [
+     "DEV01-001-A02",
+     "AC-PADM-20-02",
+     "Given Platform administrator (Full) is on the Developer Portal screen, when they use: New guide / Edit; then drawer with validation; saves; highlights; audit row."
+    ],
+    [
+     "DEV01-001-A03",
+     "AC-PADM-20-03",
+     "Given Platform administrator (Full) is on the Developer Portal screen, when they use: Published toggle; then publish or unpublish a guide; audit row."
+    ],
+    [
+     "DEV01-001-A04",
+     "AC-PADM-20-04",
+     "Given Platform administrator (Full) is on the Developer Portal screen, when they use: Row menu > Delete guide; then confirm, removes."
+    ],
+    [
+     "DEV01-001-A05",
+     "AC-PADM-20-05",
+     "Given Platform administrator (Full) is on the Developer Portal screen, when they use: Reset now; then confirm, records reset time, audit row."
+    ],
+    [
+     "DEV01-001-A06",
+     "AC-PADM-20-06",
+     "Given Platform administrator (Full) is on the Developer Portal screen, when they use: Who may see the portal toggles; then confirm for public; audit row."
+    ],
+    [
+     "DEV01-001-A07",
+     "AC-PADM-20-07",
+     "Given the Developer Portal screen is open for an allowed role; then applies to (Column): The platform version each guide applies to."
+    ],
+    [
+     "DEV01-001-A08",
+     "AC-SEC-PADM-20-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry."
+    ],
+    [
+     "DEV01-001-A09",
+     "AC-SEC-PADM-20-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PADM-20-01": [
+     "A01"
+    ],
+    "AC-SEC-PADM-20-02": [
+     "A01"
+    ]
+   },
+   "cls": "Front-end feature page under `frontend/src/features/` for Developer Portal (epic section 9c; the LLD fixes names).",
+   "id": "US-DEV01-001"
+  },
+  {
+   "key": "FPADM-21",
+   "name": "API Versions and Limits screen",
+   "type": "FE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Medium",
+   "frd": [
+    "FR-149.1",
+    "FR-149.2",
+    "FR-149.3",
+    "FR-151.1",
+    "FR-151.2"
+   ],
+   "workflow": "W21, W33",
+   "wf_steps": "W21 steps of the user",
+   "screens": [
+    "PADM-21"
+   ],
+   "pictures": [
+    "PADM-21"
+   ],
+   "owns": [],
+   "uses": [
+    "API-DEV-03",
+    "API-DEV-04"
+   ],
+   "ui_only": false,
+   "hf": [
+    {
+     "file": "02-Platform-Administrator/HF-PADM-21-api-versions-and-limits.html",
+     "states": [
+      "Versions",
+      "Rate limits",
+      "Version ending soon"
+     ]
+    }
+   ],
+   "goal": "As a platform administrator, I want to control which interface versions are live and the rate limits of each plan, so that the work is done without a developer.",
+   "actor": "Platform administrator",
+   "trigger": "The platform administrator opens the API Versions and Limits screen (page HF-PADM-21-api-versions-and-limits.html).",
+   "flow": [
+    "Open the high-fidelity page HF-PADM-21-api-versions-and-limits.html in its first state.",
+    "Tabs Versions / Rate limits: Switch tab",
+    "Add a version: Drawer with version name (format and duplicate checks); optionally makes it current, with a confirm that deprecates the old one; toast and highlighted row",
+    "Change log: Drawer with sample change-log entries",
+    "Row menu > Deprecate this version: Confirm, then status Deprecated with end date from the support period",
+    "Minimum support period: Dropdown; saved with toast",
+    "Rate limits > Edit: Drawer with per-minute and per-day validation; saved with toast"
+   ],
+   "alt": [
+    "The server refuses the action (permission, validation or limit): the screen shows the message of the contract and keeps the user's input."
+   ],
+   "states": "States drawn on the high-fidelity page: Versions; Rate limits; Version ending soon.",
+   "fields": [
+    [
+     "Versions",
+     "Tab",
+     "Screen element 1; FRD FR-149.1"
+    ],
+    [
+     "Ends",
+     "Column",
+     "Screen element 2; FRD FR-149.2"
+    ],
+    [
+     "Rate limits",
+     "Tab",
+     "Screen element 3; FRD FR-151.1"
+    ],
+    [
+     "Deprecation policy",
+     "Field",
+     "Screen element 4; FRD FR-149.3"
+    ],
+    [
+     "Headers and repeats",
+     "Note",
+     "Screen element 5; FRD FR-151.2"
+    ]
+   ],
+   "entities": [
+    "None (display only; data comes from the contracts it uses)"
+   ],
+   "rules": [
+    "The platform must version its interface, so that existing consumers keep working when a new version is released (DEV-07).",
+    "The platform must publish a deprecation policy that says how long an old version is supported and how consumers are warned (DEV-07).",
+    "The platform must accept a caller-supplied label on a request so that a repeated request is carried out only once (DEV-09).",
+    "A change that adds only new optional items must not require a new version.",
+    "The platform must show rate-limit information in every response, so that callers can see their limit and what remains (DEV-09)."
+   ],
+   "vals": [
+    [
+     "Deprecation policy",
+     "How long an old version is supported.",
+     "Shown beside the field; the server re-checks and answers 422 with the field name"
+    ]
+   ],
+   "integ": [
+    "Uses contract API-DEV-03 through the platform API.",
+    "Uses contract API-DEV-04 through the platform API.",
+    "Uses the console's shared access guard, error display and audit view (EPIC-PLT-00, EPIC-IDN-01)."
+   ],
+   "algo": [],
+   "errors": [
+    [
+     "Server refuses",
+     "401, 403 or 422 from the contract",
+     "Show the contract message; keep the user's input; show nothing the user may not see"
+    ],
+    [
+     "Server unavailable",
+     "Timeout or 5xx",
+     "Show a plain message and let the user retry; a create action is not repeated without the same idempotency key"
+    ]
+   ],
+   "ac": [
+    [
+     "DEV01-002-A01",
+     "AC-PADM-21-01",
+     "Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Tabs Versions / Rate limits; then switch tab."
+    ],
+    [
+     "DEV01-002-A02",
+     "AC-PADM-21-02",
+     "Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Add a version; then drawer with version name (format and duplicate checks); optionally makes it current, with a confirm that deprecates the old one; toast and highlighted row."
+    ],
+    [
+     "DEV01-002-A03",
+     "AC-PADM-21-03",
+     "Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Change log; then drawer with sample change-log entries."
+    ],
+    [
+     "DEV01-002-A04",
+     "AC-PADM-21-04",
+     "Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Row menu > Deprecate this version; then confirm, then status Deprecated with end date from the support period."
+    ],
+    [
+     "DEV01-002-A05",
+     "AC-PADM-21-05",
+     "Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Minimum support period; then dropdown; saved with toast."
+    ],
+    [
+     "DEV01-002-A06",
+     "AC-PADM-21-06",
+     "Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Rate limits > Edit; then drawer with per-minute and per-day validation; saved with toast."
+    ],
+    [
+     "DEV01-002-A07",
+     "AC-PADM-21-07",
+     "Given the API Versions and Limits screen is open for an allowed role; then ends (Column): The end date of a deprecated version."
+    ],
+    [
+     "DEV01-002-A08",
+     "AC-PADM-21-08",
+     "Given the API Versions and Limits screen is open for an allowed role; then deprecation policy (Field): How long an old version is supported."
+    ],
+    [
+     "DEV01-002-A09",
+     "AC-PADM-21-09",
+     "Given the API Versions and Limits screen is open for an allowed role; then headers and repeats (Note): Every response shows the limit and what is left; a repeated request is carried out once."
+    ],
+    [
+     "DEV01-002-A10",
+     "AC-SEC-PADM-21-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry."
+    ],
+    [
+     "DEV01-002-A11",
+     "AC-SEC-PADM-21-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PADM-21-01": [
+     "A01"
+    ],
+    "AC-SEC-PADM-21-02": [
+     "A01"
+    ]
+   },
+   "cls": "Front-end feature page under `frontend/src/features/` for API Versions and Limits (epic section 9c; the LLD fixes names).",
+   "id": "US-DEV01-002"
+  },
+  {
+   "key": "BFR-143",
+   "name": "Language SDKs: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-143.1",
+    "FR-143.2",
+    "FR-143.3",
+    "FR-143.4",
+    "FR-143.5"
+   ],
+   "workflow": "W21, W33",
+   "wf_steps": "W21 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a platform administrator, I want the platform to provide language SDKs (DEV-01), so that the platform will provide client SDKs, starting with Python and JavaScript/TypeScript, which fit the platform's own stack (DEV-01).",
+   "actor": "Platform administrator",
+   "trigger": "A request reaches a rule of Language SDKs inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must provide client SDKs, starting with Python and JavaScript/TypeScript, which fit the platform's own stack (DEV-01).",
+    "The platform must then provide SDKs for other languages, in an order agreed with the customer (DEV-01).",
+    "Every SDK must offer the same operations, names and behaviour as the REST operations it wraps.",
+    "Every SDK must be versioned and must state which platform versions it works with."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.",
+    "The credential is lost or its secret was not saved. The administrator cancels it and creates a new one."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must provide client SDKs, starting with Python and JavaScript/TypeScript, which fit the platform's own stack (DEV-01).",
+    "The platform must then provide SDKs for other languages, in an order agreed with the customer (DEV-01).",
+    "Every SDK must offer the same operations, names and behaviour as the REST operations it wraps.",
+    "Every SDK must be versioned and must state which platform versions it works with.",
+    "The SDKs must be delivered after the REST operations and the administration console, as the third step of the first stream."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, rate limiter",
+    "Identity (application keys and OAuth clients) (INTERNAL-CONFIRMED; EPIC-IDN-01): createApplicationKey (API-ACC-10)",
+    "API contract and SDKs (INTERNAL-TBD-Future; SDK epics (later stream)): packages/api-contract",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "DEV01-003-A01",
+     "AC-DEV-01",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses it, the platform will provide client SDKs, starting with Python and JavaScript/TypeScript, which fit the platform's own stack (DEV-01)."
+    ],
+    [
+     "DEV01-003-A02",
+     "AC-DEV-02",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses it, the platform will then provide SDKs for other languages, in an order agreed with the customer (DEV-01)."
+    ],
+    [
+     "DEV01-003-A03",
+     "AC-DEV-03",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses it, every SDK will offer the same operations, names and behaviour as the REST operations it wraps."
+    ],
+    [
+     "DEV01-003-A04",
+     "AC-DEV-04",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses it, every SDK will be versioned and will state which platform versions it works with."
+    ],
+    [
+     "DEV01-003-A05",
+     "AC-DEV-05",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses it, the SDKs will be delivered after the REST operations and the administration console, as the third step of the first stream."
+    ]
+   ],
+   "owasp": {},
+   "cls": "backend/libs/developer/src/module.ts, index.ts; backend/apps/platform-api/src/controllers/developer/developer.controller.ts (epic section 9c; the LLD fixes the final names for Language SDKs)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-DEV01-003"
+  },
+  {
+   "key": "BFR-144",
+   "name": "REST API: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-144.1",
+    "FR-144.2",
+    "FR-144.3",
+    "FR-144.4",
+    "FR-144.5"
+   ],
+   "workflow": "W21, W33",
+   "wf_steps": "W21 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a platform administrator, I want the platform to provide rEST API (DEV-02), so that the platform will provide a documented, versioned REST API that covers every feature of the platform (DEV-02).",
+   "actor": "Platform administrator",
+   "trigger": "A request reaches a rule of REST API inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must provide a documented, versioned REST API that covers every feature of the platform (DEV-02).",
+    "The platform must publish an OpenAPI specification that describes every request and response (DEV-02).",
+    "Every response must use a consistent format, including a consistent form for errors with a reason and a code.",
+    "Long lists must be returned in pages, with a clear way to ask for the next page."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.",
+    "The credential is lost or its secret was not saved. The administrator cancels it and creates a new one."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must provide a documented, versioned REST API that covers every feature of the platform (DEV-02).",
+    "The platform must publish an OpenAPI specification that describes every request and response (DEV-02).",
+    "Every response must use a consistent format, including a consistent form for errors with a reason and a code.",
+    "Long lists must be returned in pages, with a clear way to ask for the next page.",
+    "Every request must be limited to the tenant it is authorised for."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, rate limiter",
+    "Identity (application keys and OAuth clients) (INTERNAL-CONFIRMED; EPIC-IDN-01): createApplicationKey (API-ACC-10)",
+    "API contract and SDKs (INTERNAL-TBD-Future; SDK epics (later stream)): packages/api-contract",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "DEV01-004-A01",
+     "AC-DEV-06",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, the platform will provide a documented, versioned REST API that covers every feature of the platform (DEV-02)."
+    ],
+    [
+     "DEV01-004-A02",
+     "AC-DEV-07",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, the platform will publish an OpenAPI specification that describes every request and response (DEV-02)."
+    ],
+    [
+     "DEV01-004-A03",
+     "AC-DEV-08",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, every response will use a consistent format, including a consistent form for errors with a reason and a code."
+    ],
+    [
+     "DEV01-004-A04",
+     "AC-DEV-09",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, long lists will be returned in pages, with a clear way to ask for the next page."
+    ],
+    [
+     "DEV01-004-A05",
+     "AC-DEV-10",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, every request will be limited to the tenant it is authorised for."
+    ]
+   ],
+   "owasp": {},
+   "cls": "backend/libs/developer/src/module.ts, index.ts; backend/apps/platform-api/src/controllers/developer/developer.controller.ts (epic section 9c; the LLD fixes the final names for REST API)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-DEV01-004"
+  },
+  {
+   "key": "BFR-145",
+   "name": "Embeddable UI components: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-145.1",
+    "FR-145.2",
+    "FR-145.3",
+    "FR-145.4"
+   ],
+   "workflow": "W21, W33",
+   "wf_steps": "W21 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a platform administrator, I want the platform to provide embeddable UI components (DEV-03), so that the platform will provide an upload widget, a structure editor, a viewer and a feedback panel as embeddable web components (DEV-03).",
+   "actor": "Platform administrator",
+   "trigger": "A request reaches a rule of Embeddable UI components inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must provide an upload widget, a structure editor, a viewer and a feedback panel as embeddable web components (DEV-03).",
+    "Each component must work with the platform's REST operations and the signed-in user's permissions.",
+    "The host application must be able to adjust the colours, fonts and wording of a component to match its own look.",
+    "The components must be delivered in the client-side stream, after the REST operations, the administration console and the SDKs."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.",
+    "The credential is lost or its secret was not saved. The administrator cancels it and creates a new one."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must provide an upload widget, a structure editor, a viewer and a feedback panel as embeddable web components (DEV-03).",
+    "Each component must work with the platform's REST operations and the signed-in user's permissions.",
+    "The host application must be able to adjust the colours, fonts and wording of a component to match its own look.",
+    "The components must be delivered in the client-side stream, after the REST operations, the administration console and the SDKs."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, rate limiter",
+    "Identity (application keys and OAuth clients) (INTERNAL-CONFIRMED; EPIC-IDN-01): createApplicationKey (API-ACC-10)",
+    "API contract and SDKs (INTERNAL-TBD-Future; SDK epics (later stream)): packages/api-contract",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "DEV01-005-A01",
+     "AC-DEV-11",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the caller uses it, the platform will provide an upload widget, a structure editor, a viewer and a feedback panel as embeddable web components (DEV-03)."
+    ],
+    [
+     "DEV01-005-A02",
+     "AC-DEV-12",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the caller uses it, each component will work with the platform's REST operations and the signed-in user's permissions."
+    ],
+    [
+     "DEV01-005-A03",
+     "AC-DEV-13",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the caller uses it, the host application will be able to adjust the colours, fonts and wording of a component to match its own look."
+    ],
+    [
+     "DEV01-005-A04",
+     "AC-DEV-14",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the caller uses it, the components will be delivered in the client-side stream, after the REST operations, the administration console and the SDKs."
+    ]
+   ],
+   "owasp": {},
+   "cls": "backend/libs/developer/src/module.ts, index.ts; backend/apps/platform-api/src/controllers/developer/developer.controller.ts (epic section 9c; the LLD fixes the final names for Embeddable UI components)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-DEV01-005"
+  },
+  {
+   "key": "BFR-146",
+   "name": "Embedded / in-process mode: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-146.1",
+    "FR-146.2",
+    "FR-146.3",
+    "FR-146.4"
+   ],
+   "workflow": "W21, W33",
+   "wf_steps": "W21 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a platform administrator, I want the platform to provide embedded / in-process mode (DEV-04), so that the platform will allow the core extraction to be used as a library inside an application, without a server, where licensing allows (DEV-04).",
+   "actor": "Platform administrator",
+   "trigger": "A request reaches a rule of Embedded / in-process mode inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must allow the core extraction to be used as a library inside an application, without a server, where licensing allows (DEV-04).",
+    "The embedded mode must give the same results for the same document as the server mode.",
+    "The platform must state which capabilities are available in the embedded mode and which need the server.",
+    "The library must work without an internet connection, in line with the offline deployment principle."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.",
+    "The credential is lost or its secret was not saved. The administrator cancels it and creates a new one."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must allow the core extraction to be used as a library inside an application, without a server, where licensing allows (DEV-04).",
+    "The embedded mode must give the same results for the same document as the server mode.",
+    "The platform must state which capabilities are available in the embedded mode and which need the server.",
+    "The library must work without an internet connection, in line with the offline deployment principle."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, rate limiter",
+    "Identity (application keys and OAuth clients) (INTERNAL-CONFIRMED; EPIC-IDN-01): createApplicationKey (API-ACC-10)",
+    "API contract and SDKs (INTERNAL-TBD-Future; SDK epics (later stream)): packages/api-contract",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "DEV01-006-A01",
+     "AC-DEV-15",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the caller uses it, the platform will allow the core extraction to be used as a library inside an application, without a server, where licensing allows (DEV-04)."
+    ],
+    [
+     "DEV01-006-A02",
+     "AC-DEV-16",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the caller uses it, the embedded mode will give the same results for the same document as the server mode."
+    ],
+    [
+     "DEV01-006-A03",
+     "AC-DEV-17",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the caller uses it, the platform will state which capabilities are available in the embedded mode and which need the server."
+    ],
+    [
+     "DEV01-006-A04",
+     "AC-DEV-18",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the caller uses it, the library will work without an internet connection, in line with the offline deployment principle."
+    ]
+   ],
+   "owasp": {},
+   "cls": "backend/libs/developer/src/module.ts, index.ts; backend/apps/platform-api/src/controllers/developer/developer.controller.ts (epic section 9c; the LLD fixes the final names for Embedded / in-process mode)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-DEV01-006"
+  },
+  {
+   "key": "BFR-147",
+   "name": "API keys & OAuth clients: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "High",
+   "frd": [
+    "FR-147.1",
+    "FR-147.2",
+    "FR-147.3",
+    "FR-147.4",
+    "FR-147.5"
+   ],
+   "workflow": "W21, W33",
+   "wf_steps": "W21 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-ACC-09",
+    "API-ACC-10",
+    "API-ACC-12",
+    "API-ACC-11",
+    "API-DEV-05",
+    "API-DEV-06",
+    "API-DEV-07"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As a platform administrator, I want the platform to provide aPI keys & OAuth clients (DEV-05), so that a tenant will be able to create and cancel credentials, as API keys and OAuth clients, for itself without help from the solution provider (DEV-05).",
+   "actor": "Platform administrator",
+   "trigger": "A screen or a consuming application calls the operations of API keys & OAuth clients.",
+   "flow": [
+    "GET /api/v1/access/keys: List application keys (API-ACC-09).",
+    "POST /api/v1/access/keys: Create an application key (shown once) (API-ACC-10).",
+    "DELETE /api/v1/access/keys/{key_id}: Revoke an application key (API-ACC-12).",
+    "POST /api/v1/access/keys/{key_id}/rotate: Replace an application key (API-ACC-11).",
+    "GET /api/v1/developer/oauth-clients: List OAuth clients (API-DEV-05).",
+    "POST /api/v1/developer/oauth-clients: Create an OAuth client (API-DEV-06).",
+    "DELETE /api/v1/developer/oauth-clients/{client_id}: Delete an OAuth client (API-DEV-07)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.",
+    "The credential is lost or its secret was not saved. The administrator cancels it and creates a new one."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "A tenant must be able to create and cancel credentials, as API keys and OAuth clients, for itself without help from the solution provider (DEV-05).",
+    "Credentials must be issued per tenant and per application (DEV-05).",
+    "A secret must be shown once when it is created and must never be shown again.",
+    "Each credential must carry limits on what it may do and must be cancellable at once.",
+    "The last-used time of each credential must be recorded and shown to the administrator.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data.",
+    "Prevention: a credential or key travels only in the request body (POST) and is never shown in the address or the log.",
+    "Prevention: when the operation writes more than one row, all rows are written in one transaction; a failure leaves none (rollback test)."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, rate limiter",
+    "Identity (application keys and OAuth clients) (INTERNAL-CONFIRMED; EPIC-IDN-01): createApplicationKey (API-ACC-10)",
+    "API contract and SDKs (INTERNAL-TBD-Future; SDK epics (later stream)): packages/api-contract",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "DEV01-007-A01",
+     "AC-DEV-19",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use API keys & OAuth clients (DEV-05); when the caller uses it, a tenant will be able to create and cancel credentials, as API keys and OAuth clients, for itself without help from the solution provider (DEV-05)."
+    ],
+    [
+     "DEV01-007-A02",
+     "AC-DEV-20",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use API keys & OAuth clients (DEV-05); when the caller uses it, credentials will be issued per tenant and per application (DEV-05)."
+    ],
+    [
+     "DEV01-007-A03",
+     "AC-DEV-21",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use API keys & OAuth clients (DEV-05); when the caller uses it, a secret will be shown once when it is created and will never be shown again."
+    ],
+    [
+     "DEV01-007-A04",
+     "AC-DEV-22",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use API keys & OAuth clients (DEV-05); when the caller uses it, each credential will carry limits on what it may do and will be cancellable at once."
+    ],
+    [
+     "DEV01-007-A05",
+     "AC-DEV-23",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use API keys & OAuth clients (DEV-05); when the caller uses it, the last-used time of each credential will be recorded and shown to the administrator."
+    ],
+    [
+     "DEV01-007-A06",
+     "AC-SEC-DEV-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "DEV01-007-A07",
+     "AC-SEC-DEV-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "DEV01-007-A08",
+     "AC-SEC-DEV-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "DEV01-007-A09",
+     "AC-SEC-DEV-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-DEV-01": [
+     "A01"
+    ],
+    "AC-SEC-DEV-02": [
+     "A03"
+    ],
+    "AC-SEC-DEV-03": [
+     "A04"
+    ],
+    "AC-SEC-DEV-04": [
+     "A09"
+    ]
+   },
+   "cls": "backend/libs/developer/src/module.ts, index.ts; backend/apps/platform-api/src/controllers/developer/developer.controller.ts (epic section 9c; the LLD fixes the final names for API keys & OAuth clients)",
+   "id": "US-DEV01-007"
+  },
+  {
+   "key": "BFR-148",
+   "name": "Developer portal & docs: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-148.1",
+    "FR-148.2",
+    "FR-148.3",
+    "FR-148.4",
+    "FR-148.5"
+   ],
+   "workflow": "W21, W33",
+   "wf_steps": "W21 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-DEV-03",
+    "API-DEV-04"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As a platform administrator, I want the platform to provide developer portal & docs (DEV-06), so that the platform will provide a developer portal with guides, an API reference and code samples (DEV-06).",
+   "actor": "Platform administrator",
+   "trigger": "A screen or a consuming application calls the operations of Developer portal & docs.",
+   "flow": [
+    "GET /api/v1/developer/portal/content: List developer portal pages (API-DEV-03).",
+    "PUT /api/v1/developer/portal/content/{page_id}: Change a developer portal page (API-DEV-04)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.",
+    "The credential is lost or its secret was not saved. The administrator cancels it and creates a new one."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must provide a developer portal with guides, an API reference and code samples (DEV-06).",
+    "The platform must provide a sandbox tenant in which developers can try operations without touching real data (DEV-06).",
+    "The reference must be generated from the published specification, so that it never disagrees with the platform.",
+    "The sandbox must be separate from every real tenant and must be reset on a schedule.",
+    "The portal must show which version of the platform each guide applies to.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data.",
+    "Prevention: when the operation writes more than one row, all rows are written in one transaction; a failure leaves none (rollback test).",
+    "Prevention: date comparisons use the shared day helper and a clock test, never the raw system clock."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, rate limiter",
+    "Identity (application keys and OAuth clients) (INTERNAL-CONFIRMED; EPIC-IDN-01): createApplicationKey (API-ACC-10)",
+    "API contract and SDKs (INTERNAL-TBD-Future; SDK epics (later stream)): packages/api-contract",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "DEV01-008-A01",
+     "AC-SEC-PADM-20-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry."
+    ],
+    [
+     "DEV01-008-A02",
+     "AC-SEC-PADM-20-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed."
+    ],
+    [
+     "DEV01-008-A03",
+     "AC-SEC-PADM-20-03",
+     "{blue}Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server."
+    ],
+    [
+     "DEV01-008-A04",
+     "AC-SEC-PADM-20-04",
+     "Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result."
+    ],
+    [
+     "DEV01-008-A05",
+     "AC-SEC-PADM-20-05",
+     "{blue}Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result."
+    ],
+    [
+     "DEV01-008-A06",
+     "AC-DEV-24",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Developer portal & docs (DEV-06); when the caller uses it, the portal will show which version of the platform each guide applies to."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PADM-20-01": [
+     "A01"
+    ],
+    "AC-SEC-PADM-20-02": [
+     "A01"
+    ],
+    "AC-SEC-PADM-20-03": [
+     "A03"
+    ],
+    "AC-SEC-PADM-20-04": [
+     "A09"
+    ],
+    "AC-SEC-PADM-20-05": [
+     "A04"
+    ]
+   },
+   "cls": "backend/libs/developer/src/module.ts, index.ts; backend/apps/platform-api/src/controllers/developer/developer.controller.ts (epic section 9c; the LLD fixes the final names for Developer portal & docs)",
+   "id": "US-DEV01-008"
+  },
+  {
+   "key": "BFR-149",
+   "name": "API versioning & backward compatibility: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-149.1",
+    "FR-149.2",
+    "FR-149.3",
+    "FR-149.4",
+    "FR-149.5"
+   ],
+   "workflow": "W21, W33",
+   "wf_steps": "W21 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-DEV-01"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As a platform administrator, I want the platform to provide aPI versioning & backward compatibility (DEV-07), so that the platform will version its interface, so that existing consumers keep working when a new version is released (DEV-07).",
+   "actor": "Platform administrator",
+   "trigger": "A screen or a consuming application calls the operations of API versioning & backward compatibility.",
+   "flow": [
+    "GET /api/v1/developer/versions: List API versions and their support dates (API-DEV-01)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.",
+    "The credential is lost or its secret was not saved. The administrator cancels it and creates a new one."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must version its interface, so that existing consumers keep working when a new version is released (DEV-07).",
+    "The platform must publish a deprecation policy that says how long an old version is supported and how consumers are warned (DEV-07).",
+    "A change that adds only new optional items must not require a new version.",
+    "A response to an old version must carry a notice of its coming end date.",
+    "The platform must list changes between versions in a published change log.",
+    "Prevention: date comparisons use the shared day helper and a clock test, never the raw system clock."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, rate limiter",
+    "Identity (application keys and OAuth clients) (INTERNAL-CONFIRMED; EPIC-IDN-01): createApplicationKey (API-ACC-10)",
+    "API contract and SDKs (INTERNAL-TBD-Future; SDK epics (later stream)): packages/api-contract",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Read only what belongs to the caller's tenant and page the result.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "DEV01-009-A01",
+     "AC-SEC-PADM-21-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry."
+    ],
+    [
+     "DEV01-009-A02",
+     "AC-SEC-PADM-21-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed."
+    ],
+    [
+     "DEV01-009-A03",
+     "AC-SEC-PADM-21-03",
+     "{blue}Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server."
+    ],
+    [
+     "DEV01-009-A04",
+     "AC-SEC-PADM-21-04",
+     "Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result."
+    ],
+    [
+     "DEV01-009-A05",
+     "AC-SEC-PADM-21-05",
+     "{blue}Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result."
+    ],
+    [
+     "DEV01-009-A06",
+     "AC-DEV-25",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use API versioning & backward compatibility (DEV-07); when the caller uses it, a response to an old version will carry a notice of its coming end date."
+    ],
+    [
+     "DEV01-009-A07",
+     "AC-DEV-26",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use API versioning & backward compatibility (DEV-07); when the caller uses it, the platform will list changes between versions in a published change log."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PADM-21-01": [
+     "A01"
+    ],
+    "AC-SEC-PADM-21-02": [
+     "A01"
+    ],
+    "AC-SEC-PADM-21-03": [
+     "A03"
+    ],
+    "AC-SEC-PADM-21-04": [
+     "A09"
+    ],
+    "AC-SEC-PADM-21-05": [
+     "A04"
+    ]
+   },
+   "cls": "backend/libs/developer/src/module.ts, index.ts; backend/apps/platform-api/src/controllers/developer/developer.controller.ts (epic section 9c; the LLD fixes the final names for API versioning & backward compatibility)",
+   "id": "US-DEV01-009"
+  },
+  {
+   "key": "BFR-150",
+   "name": "CLI tool: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-150.1",
+    "FR-150.2",
+    "FR-150.3",
+    "FR-150.4"
+   ],
+   "workflow": "W21, W33",
+   "wf_steps": "W21 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a platform administrator, I want the platform to provide cLI tool (DEV-08), so that the platform will provide a command-line tool for batch jobs, testing and administration (DEV-08).",
+   "actor": "Platform administrator",
+   "trigger": "A request reaches a rule of CLI tool inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must provide a command-line tool for batch jobs, testing and administration (DEV-08).",
+    "The tool must use the same REST operations and credentials as every other consumer.",
+    "The tool must print results in a form that a person can read and in a form that a program can read.",
+    "A command that fails must end with a clear message and a code that scripts can test."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.",
+    "The credential is lost or its secret was not saved. The administrator cancels it and creates a new one."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must provide a command-line tool for batch jobs, testing and administration (DEV-08).",
+    "The tool must use the same REST operations and credentials as every other consumer.",
+    "The tool must print results in a form that a person can read and in a form that a program can read.",
+    "A command that fails must end with a clear message and a code that scripts can test.",
+    "Prevention: a credential or key travels only in the request body (POST) and is never shown in the address or the log."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, rate limiter",
+    "Identity (application keys and OAuth clients) (INTERNAL-CONFIRMED; EPIC-IDN-01): createApplicationKey (API-ACC-10)",
+    "API contract and SDKs (INTERNAL-TBD-Future; SDK epics (later stream)): packages/api-contract",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "DEV01-010-A01",
+     "AC-DEV-27",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, the platform will provide a command-line tool for batch jobs, testing and administration (DEV-08)."
+    ],
+    [
+     "DEV01-010-A02",
+     "AC-DEV-28",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, the tool will use the same REST operations and credentials as every other consumer."
+    ],
+    [
+     "DEV01-010-A03",
+     "AC-DEV-29",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, the tool will print results in a form that a person can read and in a form that a program can read."
+    ],
+    [
+     "DEV01-010-A04",
+     "AC-DEV-30",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, a command that fails will end with a clear message and a code that scripts can test."
+    ]
+   ],
+   "owasp": {},
+   "cls": "backend/libs/developer/src/module.ts, index.ts; backend/apps/platform-api/src/controllers/developer/developer.controller.ts (epic section 9c; the LLD fixes the final names for CLI tool)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-DEV01-010"
+  },
+  {
+   "key": "BFR-151",
+   "name": "Idempotency & rate-limit headers: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-151.1",
+    "FR-151.2",
+    "FR-151.3",
+    "FR-151.4",
+    "FR-151.5"
+   ],
+   "workflow": "W21, W33",
+   "wf_steps": "W21 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-DEV-02"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As a platform administrator, I want the platform to provide idempotency & rate-limit headers (DEV-09), so that the platform will accept a caller-supplied label on a request so that a repeated request is carried out only once (DEV-09).",
+   "actor": "Platform administrator",
+   "trigger": "A screen or a consuming application calls the operations of Idempotency & rate-limit headers.",
+   "flow": [
+    "GET /api/v1/developer/limits: Read the rate limits of the caller (API-DEV-02)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.",
+    "The credential is lost or its secret was not saved. The administrator cancels it and creates a new one."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must accept a caller-supplied label on a request so that a repeated request is carried out only once (DEV-09).",
+    "The platform must show rate-limit information in every response, so that callers can see their limit and what remains (DEV-09).",
+    "A request refused because of a limit must say when the caller may try again.",
+    "A repeated request must return the original answer for a period set by the platform.",
+    "Limits must be applied per tenant and per credential, and must follow the tenant's plan.",
+    "Prevention: a credential or key travels only in the request body (POST) and is never shown in the address or the log.",
+    "Prevention: date comparisons use the shared day helper and a clock test, never the raw system clock."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, rate limiter",
+    "Identity (application keys and OAuth clients) (INTERNAL-CONFIRMED; EPIC-IDN-01): createApplicationKey (API-ACC-10)",
+    "API contract and SDKs (INTERNAL-TBD-Future; SDK epics (later stream)): packages/api-contract",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Read only what belongs to the caller's tenant and page the result.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "DEV01-011-A01",
+     "AC-DEV-31",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency & rate-limit headers (DEV-09); when the caller uses it, a request refused because of a limit will say when the caller may try again."
+    ],
+    [
+     "DEV01-011-A02",
+     "AC-DEV-32",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency & rate-limit headers (DEV-09); when the caller uses it, a repeated request will return the original answer for a period set by the platform."
+    ],
+    [
+     "DEV01-011-A03",
+     "AC-DEV-33",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency & rate-limit headers (DEV-09); when the caller uses it, limits will be applied per tenant and per credential, and will follow the tenant's plan."
+    ],
+    [
+     "DEV01-011-A04",
+     "AC-SEC-DEV-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "DEV01-011-A05",
+     "AC-SEC-DEV-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "DEV01-011-A06",
+     "AC-SEC-DEV-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "DEV01-011-A07",
+     "AC-SEC-DEV-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-DEV-01": [
+     "A01"
+    ],
+    "AC-SEC-DEV-02": [
+     "A03"
+    ],
+    "AC-SEC-DEV-03": [
+     "A04"
+    ],
+    "AC-SEC-DEV-04": [
+     "A09"
+    ]
+   },
+   "cls": "backend/libs/developer/src/module.ts, index.ts; backend/apps/platform-api/src/controllers/developer/developer.controller.ts (epic section 9c; the LLD fixes the final names for Idempotency & rate-limit headers)",
+   "id": "US-DEV01-011"
+  },
+  {
+   "key": "INT",
+   "name": "Check access, input limits and audit of developer portal, api versions, limits and oauth clients end to end",
+   "type": "INT",
+   "status": "CONFIRMED-PARTIAL",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-143.1",
+    "FR-143.2",
+    "FR-143.3"
+   ],
+   "workflow": "W21, W33",
+   "wf_steps": "end-to-end run of W21, W33",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "goal": "As a QA engineer, I want one test pack that proves access control, input limits, rate limits and audit for every operation of developer portal, api versions, limits and oauth clients, so that the epic is not released with a hole.",
+   "actor": "QA engineer",
+   "trigger": "A sprint of this epic closes, or a contract of this epic changes.",
+   "flow": [
+    "Run the security suite against every operation of the epic with a caller of each role, a caller of another tenant, and a caller with no sign-in.",
+    "Run the end-to-end flow of the epic workflows against the test data sets of the project.",
+    "Save the results in the security folder of the sprint."
+   ],
+   "alt": [
+    "A test fails: the owner of the contract is the first suspect (contract rule); the defect goes to the story that owns the contract."
+   ],
+   "states": "Pack planned → run → results saved; failed tests become defects.",
+   "fields": [],
+   "entities": [
+    "Test data sets of the project (tests/data), not production data"
+   ],
+   "rules": [
+    "Every operation is covered by at least one test per caller type.",
+    "No test uses real documents or real people; only the synthetic test data of the project."
+   ],
+   "vals": [],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, rate limiter",
+    "Identity (application keys and OAuth clients) (INTERNAL-CONFIRMED; EPIC-IDN-01): createApplicationKey (API-ACC-10)",
+    "API contract and SDKs (INTERNAL-TBD-Future; SDK epics (later stream)): packages/api-contract",
+    "Uses the test data seed and reset scripts (S15) and the security suite folder."
+   ],
+   "algo": [
+    "Seed the test data sets.",
+    "For each operation of the epic, call it as each caller type and check the answer against the contract.",
+    "Check that every change wrote one audit entry and every refusal wrote a security-log entry.",
+    "Reset the test data and save the results."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "DEV01-012-A01",
+     "AC-SEC-DEV-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "DEV01-012-A02",
+     "AC-SEC-DEV-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "DEV01-012-A03",
+     "AC-SEC-DEV-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "DEV01-012-A04",
+     "AC-SEC-DEV-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-DEV-01": [
+     "A01"
+    ],
+    "AC-SEC-DEV-02": [
+     "A03"
+    ],
+    "AC-SEC-DEV-03": [
+     "A04"
+    ],
+    "AC-SEC-DEV-04": [
+     "A09"
+    ]
+   },
+   "cls": "Test pack under `tests/` (the LLD names files); no production class.",
+   "tbd": [
+    "TBD-Future: SDK epics (later stream)"
+   ],
+   "id": "US-DEV01-012"
+  }
+ ]
+}

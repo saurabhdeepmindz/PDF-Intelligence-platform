@@ -1,0 +1,169 @@
+{
+ "project": "PDF-Intelligence-platform",
+ "changes": [
+  {
+   "id": "ICR-01",
+   "type": "internal",
+   "title": "Secure coding baseline v0.3 and coding standard v0.3 from the team's findings; HLD v1.5 wording; platform module reopened",
+   "why": "Team findings of 11 Dec 2026 adopted as four new controls (SC-A07-09, SC-A07-10, SC-A04-07, SC-A05-07) and new rules; make design text match",
+   "baseline": "Baseline v0.2 (62 catalogue controls), standard v0.2, HLD v1.5 token and security sections",
+   "requested_by": "Product owner",
+   "date": "12 Dec 2026",
+   "status": "Implemented",
+   "effect": {
+    "scope": "no",
+    "cost": "no",
+    "schedule": "no",
+    "responsibility": "no"
+   },
+   "affects": {
+    "epics": [
+     "EPIC-PLT-00"
+    ],
+    "stories": [
+     "US-PLT00-003",
+     "US-PLT00-005",
+     "US-PLT00-006"
+    ],
+    "lld": [],
+    "tests": [],
+    "hld": [
+     "token spec",
+     "18.8",
+     "security misconfiguration row"
+    ]
+   },
+   "estimate_effect": "None",
+   "cr_baseline": [],
+   "reopen": [],
+   "note": "PLT done; IDN module still to reopen (BASE-IDN)",
+   "approved_by": "Product owner",
+   "approved_date": "12 Dec 2026"
+  },
+  {
+   "id": "ICR-02",
+   "type": "internal",
+   "title": "Identity module reopened for session end on role change; refresh-token store named; blue marking removed from baseline SC-A07-09",
+   "why": "Product owner decisions of 13 Dec 2026 (BASE-IDN, BASE-TOKEN): removing a role ends the user's sessions at once through the shared session-end function; refresh-token records are kept in the platform database. The platform design already lists role removal in AC-SEC-PLT-60, so the identity text is made to match",
+   "baseline": "IDN stories had no criterion for session end on role change or suspension; baseline SC-A07-09 and the platform LLD left the token store open",
+   "requested_by": "Product owner",
+   "date": "13 Dec 2026",
+   "status": "Implemented",
+   "effect": {
+    "scope": "no",
+    "cost": "no",
+    "schedule": "no",
+    "responsibility": "no"
+   },
+   "affects": {
+    "epics": [
+     "EPIC-IDN-01",
+     "EPIC-PLT-00"
+    ],
+    "stories": [
+     "US-IDN01-002",
+     "US-IDN01-005",
+     "US-IDN01-009",
+     "US-PLT00-003"
+    ],
+    "lld": [
+     "LLD EPIC-IDN-01 6.2",
+     "6.5",
+     "6.9",
+     "7a",
+     "8; LLD EPIC-PLT-00 section 5"
+    ],
+    "tests": [
+     "TC-IDN01-002-J08",
+     "TC-IDN01-002-E08",
+     "TC-IDN01-005-J05",
+     "TC-IDN01-005-E05",
+     "TC-IDN01-009-S11"
+    ],
+    "hld": [
+     "none (data dictionary gap noted as an open decision)"
+    ]
+   },
+   "estimate_effect": "None; three small sub-tasks added (ST-IDN01-009-BE-05, ST-IDN01-002-FE-05, ST-IDN01-005-FE-05)",
+   "cr_baseline": [],
+   "reopen": [],
+   "note": "Done in documents only; no code. RTM of IDN rebuilt.",
+   "approved_by": "Product owner",
+   "approved_date": "13 Dec 2026"
+  },
+  {
+   "id": "ICR-03",
+   "type": "internal",
+   "title": "Hosting for the demo: Railway, with all functionality tested there; production on AWS later",
+   "why": "Product owner decision of 13 Dec 2026: the demo (POC) runs on Railway and every function is tested there, not a subset, as was done for FaceDetectionAPI; production moves to AWS afterwards. On-premise stays offered",
+   "baseline": "HLD and decision register named only AWS (hosted) and on-premise; CI/CD stopped at images with no deploy stage",
+   "requested_by": "Product owner",
+   "date": "13 Dec 2026",
+   "status": "Implemented",
+   "effect": {
+    "scope": "no",
+    "cost": "no",
+    "schedule": "no",
+    "responsibility": "no"
+   },
+   "affects": {
+    "epics": [
+     "EPIC-PLT-00"
+    ],
+    "stories": [],
+    "lld": [],
+    "tests": [],
+    "hld": [
+     "next version: hosting forms (Railway demo",
+     "AWS production",
+     "on-premise)"
+    ]
+   },
+   "estimate_effect": "None for the customer; Railway services are paid by Deepmindz for the demo",
+   "cr_baseline": [],
+   "reopen": [],
+   "note": "",
+   "approved_by": "Product owner",
+   "approved_date": "13 Dec 2026"
+  },
+  {
+   "id": "ICR-04",
+   "type": "internal",
+   "title": "HLD v1.6: demonstration on Railway, tool choices decided, platform-side second factor, refresh_tokens table",
+   "why": "Carries the product owner decisions of 12 and 13 Dec 2026 (DEC-85, DEC-02, 03, 04, 07, 08, 10, 65, 84) into the HLD so that the baseline matches the decision register",
+   "baseline": "HLD v1.5 named only AWS and on-premise, left the tool choices open, had no table for refresh-token records, and said no demonstration environment was planned",
+   "requested_by": "Product owner",
+   "date": "13 Dec 2026",
+   "status": "Implemented",
+   "effect": {
+    "scope": "no",
+    "cost": "no",
+    "schedule": "no",
+    "responsibility": "no"
+   },
+   "affects": {
+    "epics": [],
+    "stories": [],
+    "lld": [],
+    "tests": [],
+    "hld": [
+     "7.6.3",
+     "7.7",
+     "7.9",
+     "9",
+     "9.1",
+     "11",
+     "19",
+     "A.M2",
+     "G.1; diagram B09"
+    ]
+   },
+   "estimate_effect": "None; 46 tables instead of 45",
+   "cr_baseline": [],
+   "reopen": [],
+   "note": "",
+   "approved_by": "Product owner",
+   "approved_date": "13 Dec 2026"
+  }
+ ]
+}

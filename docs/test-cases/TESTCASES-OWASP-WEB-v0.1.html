@@ -1,0 +1,916 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>OWASP web test cases: probes of the running application</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>OWASP web test cases: probes of the running application</h1><p>Test cases v0.1 Draft</p><a class='btn' href='../MASTER-INDEX.md'>Back</a></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-and-scope'>1. Purpose and scope</a></li><li><a href='#2-plan-per-code'>2. Plan per code</a></li><li><a href='#3-probes'>3. Probes</a></li><li><a href='#4-findings-and-reporting'>4. Findings and reporting</a></li><li><a href='#5-rows-without-a-probe'>5. Rows without a probe</a></li><li><a href='#6-open-points'>6. Open points</a></li><li><a href='#7-version-history'>7. Version history</a></li></ul></nav><div class='wrap'><h1 id="owasp-web-test-cases-probes-of-the-running-application">OWASP web test cases: probes of the running application</h1>
+<p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. The codes A01 to A10 are an internal tag of the secure coding baseline. This document does not claim compliance or certification; certification is out of this stage and a penetration test before go-live is outside the build price (see the baseline, gap G-1).</p>
+<h2 id="1-purpose-and-scope">1. Purpose and scope</h2>
+<p>Where the security test cases (S23) test the code controls of each story, this document probes the <strong>running</strong> application and API from outside, one probe per applicable row of the secure coding baseline. Probes run only against the test or staging environment owned by the project, never against a client production system without written permission. The scope and the environment are named in the test plan before the first run.</p>
+<p>Totals: 58 probes for 62 baseline rows; 4 rows are not applicable and carry no probe (reason shown in section 5). Route list: 188 operations in <code>OWASP-WEB-ROUTE-MATRIX-v0.1.csv</code> (every probe of type API runs over the rows that apply to it).</p>
+<h2 id="2-plan-per-code">2. Plan per code</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Area</th>
+<th>Probes</th>
+<th>Tool</th>
+<th>Over which routes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A01</td>
+<td>Broken access control</td>
+<td>6</td>
+<td>Playwright and pytest role matrix</td>
+<td>all routes (role matrix); routes with an identifier in the path for forged-ID checks</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>Cryptographic failures</td>
+<td>8</td>
+<td>pytest and header check</td>
+<td>the environment or the build, not individual routes</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>Injection</td>
+<td>8</td>
+<td>pytest with the payload list; ZAP baseline</td>
+<td>all routes with a body or a query; every text field of the console</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>Insecure design</td>
+<td>6</td>
+<td>Playwright journeys; pytest</td>
+<td>the workflows of the workflow test cases</td>
+</tr>
+<tr>
+<td>A05</td>
+<td>Security misconfiguration</td>
+<td>6</td>
+<td>Header check; ZAP baseline</td>
+<td>a sample of every epic plus the console web server</td>
+</tr>
+<tr>
+<td>A06</td>
+<td>Vulnerable and outdated components</td>
+<td>5</td>
+<td>Dependency audit (npm audit production, pip audit); component list</td>
+<td>the environment or the build, not individual routes</td>
+</tr>
+<tr>
+<td>A07</td>
+<td>Identification and authentication failures</td>
+<td>6</td>
+<td>pytest; Playwright</td>
+<td>sign-in, refresh, key exchange and reset routes of the identity epic</td>
+</tr>
+<tr>
+<td>A08</td>
+<td>Software and data integrity failures</td>
+<td>5</td>
+<td>Static checks; pipeline review</td>
+<td>the environment or the build, not individual routes</td>
+</tr>
+<tr>
+<td>A09</td>
+<td>Logging and monitoring failures</td>
+<td>5</td>
+<td>pytest on the audit store</td>
+<td>all routes that change data</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>Server-side request forgery</td>
+<td>3</td>
+<td>pytest with blocked hosts</td>
+<td>the environment or the build, not individual routes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-probes">3. Probes</h2>
+<p>Each probe has an ID <code>TC-OWA-&lt;code&gt;-&lt;nn&gt;</code> that matches its baseline row <code>SC-&lt;code&gt;-&lt;nn&gt;</code>. Evidence: the request and response (or screenshot or scan output), kept with the test results.</p>
+<table>
+<thead>
+<tr>
+<th>Probe</th>
+<th>Baseline row</th>
+<th>Given, when, then</th>
+<th>Where the control lives</th>
+<th>Criterion</th>
+<th>Type</th>
+<th>Who or what runs it</th>
+<th>How</th>
+<th>Run status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OWA-A01-01</td>
+<td>SC-A01-01</td>
+<td>Given a caller without the permission, when they call any protected route, then the server refuses with the standard error and writes a security-log entry. No route is open unless it is on the written public list.</td>
+<td>backend/apps/platform-api guard/ (deny-by-default route guard); public-route list in config</td>
+<td>AC-SEC-PLT-01</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Route inventory test: every route has a guard or is on the public list</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A01-02</td>
+<td>SC-A01-02</td>
+<td>Given a signed-in user, when they change an ID in the request to another user's or another unit's record, then the record is not returned or changed.</td>
+<td>backend/libs/db base repository (tenant filter on every query); record-scope check in each module's policy/</td>
+<td>AC-SEC-PLT-02</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Negative API tests per resource; repository filters reviewed</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A01-03</td>
+<td>SC-A01-03</td>
+<td>Given a button hidden for a role, when the same action is called directly on the API as that role, then it is refused.</td>
+<td>Same guard on the API as on the console; the console only hides, the API decides</td>
+<td>AC-SEC-PLT-03</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>One direct-call test per restricted action</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A01-04</td>
+<td>SC-A01-04</td>
+<td>Given an item that waits for a named holder, when someone else tries to act on it, then it is refused and logged.</td>
+<td>Workflow engine in each module's workflow/ (actor and status check before any transition)</td>
+<td>AC-SEC-PLT-04</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Workflow tests for wrong actor and wrong status</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A01-05</td>
+<td>SC-A01-05</td>
+<td>Given a role or permission change, when the user makes their next request, then the new rights apply, and the change is in the audit log with who, what and when.</td>
+<td>backend/libs/identity (rights read on every request, no long-lived cache) and audit writer</td>
+<td>AC-SEC-PLT-05</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Test plus audit-log check</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A02-01</td>
+<td>SC-A02-01</td>
+<td>Given any request over plain HTTP, when it reaches the entry point, then it is redirected or refused; secure transport settings are on for the database, cache and outside calls.</td>
+<td>Ingress and load balancer settings; Helm values; TLS to database, cache and outside calls</td>
+<td>AC-SEC-PLT-06</td>
+<td>Config</td>
+<td>No role; the running environment is read</td>
+<td>Environment inspection; scan of the entry point</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A02-02</td>
+<td>SC-A02-02</td>
+<td>Given stored business data, files and backups, when the storage settings are read, then encryption at rest is on and keys are held in a key service.</td>
+<td>Storage and database encryption settings; key service with per-tenant data keys (backend/libs/security)</td>
+<td>AC-SEC-PLT-07</td>
+<td>Config</td>
+<td>No role; the running environment is read</td>
+<td>Infrastructure configuration evidence</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A02-03</td>
+<td>SC-A02-03</td>
+<td>Given the database after a password or token is saved, when the stored value is read, then it is a salted hash, never the original.</td>
+<td>backend/libs/security: argon2 hash for application keys; refresh token stored hashed</td>
+<td>AC-SEC-PLT-08</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Data-store inspection test</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A02-04</td>
+<td>SC-A02-04</td>
+<td>Given the repository, the build images, the test fixtures and the logs, when they are scanned, then no secret, key, token or password is found.</td>
+<td>Secrets scan in the pipeline and the /dev gate</td>
+<td>AC-SEC-PLT-09</td>
+<td>Static</td>
+<td>No role; files and build output are read</td>
+<td>Secrets scan in the pipeline</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A02-05</td>
+<td>SC-A02-05</td>
+<td>Given a response or a log line that carries a sensitive field, when it is produced, then the field is masked or left out.</td>
+<td>backend/libs/security mask helper and log serialiser (allow-list of loggable fields)</td>
+<td>AC-SEC-PLT-10</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Response and log tests for each sensitive field</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A02-06</td>
+<td>SC-A02-06</td>
+<td>Given a response that carries sensitive data (sign-in, personal data, documents, tokens), when it is returned, then it tells browsers and proxies not to store it.</td>
+<td>Security-headers middleware: Cache-Control no-store on sensitive routes</td>
+<td>AC-SEC-PLT-11</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Header test on the sensitive routes</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A02-07</td>
+<td>SC-A02-07</td>
+<td>Given a token, session value, reset link or one-time value, when it is created, then it comes from the platform's cryptographically secure random source and is long enough to be guessed only by chance; a non-secure random call in security code is refused by the static rule.</td>
+<td>backend/libs/security token generator (crypto random); static rule bans non-secure random calls</td>
+<td>AC-SEC-PLT-12</td>
+<td>Static</td>
+<td>No role; files and build output are read</td>
+<td>Static rule against non-secure random calls; unit test of token length</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A03-01</td>
+<td>SC-A03-01</td>
+<td>Given a request with a wrong type, length, format or range in any field, when it is sent, then the server refuses it with the standard error naming the field and nothing is saved.</td>
+<td>dto/ schema validation on every route (shared validation pipe)</td>
+<td>AC-SEC-PLT-13</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>One negative test per contract and field rule</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A03-02</td>
+<td>SC-A03-02</td>
+<td>Given hostile strings (quote, comment, statement separator) in any field or search, when they are sent, then they are treated as plain text and no query is altered.</td>
+<td>Parameterised repository layer; Prisma parameterised queries; no string-built SQL</td>
+<td>AC-SEC-PLT-14</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Injection-string dataset; static rule against built queries</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A03-03</td>
+<td>SC-A03-03</td>
+<td>Given text that contains markup or script, when it is shown on any screen, then it is shown as text and does not run.</td>
+<td>Console output encoding (framework escaping; no raw HTML sinks); sanitiser for rendered document text</td>
+<td>AC-SEC-PLT-15</td>
+<td>Browser</td>
+<td>A3 and A4 in the console; A6 in the client UI</td>
+<td>Browser test with a script-string dataset</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A03-04</td>
+<td>SC-A03-04</td>
+<td>Given a file with a wrong type (by content, not name), too large, an unsafe name or damaged, when it is uploaded, then it is refused; accepted files are stored outside the web path and served only after a permission check.</td>
+<td>doc-worker validation steps: content-type check, size and page limits, malware scan, quarantine; object storage outside the web path; signed links</td>
+<td>AC-SEC-PLT-16</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Upload test set; storage configuration</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A03-05</td>
+<td>SC-A03-05</td>
+<td>Given a sort or filter name that is not on the list, when it is sent, then it is refused.</td>
+<td>Sort and filter allow-list per list contract in dto/</td>
+<td>AC-SEC-PLT-17</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Negative tests per list contract</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A03-06</td>
+<td>SC-A03-06</td>
+<td>Given a value with line-break characters in any field that is written to a response header, a log line or an e-mail header, when it is used, then the line breaks are removed or encoded and no extra header, log entry or e-mail recipient appears.</td>
+<td>backend/libs/security header and log encoder; mail header builder strips line breaks</td>
+<td>AC-SEC-PLT-18</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Injection-string dataset with line breaks; log and mail trap check</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A03-07</td>
+<td>SC-A03-07</td>
+<td>Given the code, when it is scanned, then no operating-system command is started from input and no shell is used; where a command is unavoidable, the arguments are fixed or whitelisted.</td>
+<td>Static rule banning shell and child-process calls from input; subprocess calls in Python workers use fixed argument lists</td>
+<td>AC-SEC-PLT-19</td>
+<td>Static</td>
+<td>No role; files and build output are read</td>
+<td>Static rule in the pipeline</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A04-01</td>
+<td>SC-A04-01</td>
+<td>Given an item in any status, when a change that is not an allowed transition is requested, then it is refused and the status is unchanged.</td>
+<td>Status transition tables per entity in workflow/ (documents, jobs, tenants, publish)</td>
+<td>AC-SEC-PLT-20</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Transition table test (every pair)</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A04-02</td>
+<td>SC-A04-02</td>
+<td>Given an action sent twice (double click, retry, replay), when the second arrives, then it has no second effect.</td>
+<td>Idempotency key on create, publish, approve and job-submit routes (backend/libs/security)</td>
+<td>AC-SEC-PLT-21</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Idempotency tests for money, status, approval and creation actions</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A04-03</td>
+<td>SC-A04-03</td>
+<td>Given a request beyond the stated size, page size or rate, when it is sent, then it is refused or limited with the standard error.</td>
+<td>Rate limiter and size limits (backend/libs/security rate-limit; per-tenant quotas from usage metering)</td>
+<td>AC-SEC-PLT-22</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Limit tests from the NFR section</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A04-04</td>
+<td>SC-A04-04</td>
+<td>Given sign-in, signing, money, reassignment and similar flows, when the design is reviewed, then a short threat note exists with the abuse cases and the controls that answer them.</td>
+<td>Threat note per sensitive flow kept with the epic LLD (sign-in, key issue, upload, AI call, tenant deletion)</td>
+<td>AC-SEC-PLT-23</td>
+<td>Process</td>
+<td>No role; the delivery pipeline and its records are read</td>
+<td>Threat note per sensitive flow, kept with the LLD</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A04-05</td>
+<td>SC-A04-05</td>
+<td>Given an error inside a security check (permission lookup, token check, outside identity service), when the request is handled, then it is refused with the standard error, never allowed.</td>
+<td>Guard and token check fail closed; identity-service errors give a refusal</td>
+<td>AC-SEC-PLT-24</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Tests that make each check fail on purpose and expect a refusal</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A04-06</td>
+<td>SC-A04-06</td>
+<td>Given an action with several writes (import, approval, role change), when a step fails, then every earlier write of that action is undone and the caller gets the standard error.</td>
+<td>Transactions or compensating steps in service/ for multi-write actions (tenant create, import, role change)</td>
+<td>AC-SEC-PLT-25</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Forced-failure test per multi-step action; transaction review</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A05-01</td>
+<td>SC-A05-01</td>
+<td>Given any response, when its headers are read, then the project's header set is present (content policy, no content-type guessing, frame protection, referrer policy, transport policy).</td>
+<td>Security-headers middleware in platform-api and the console web server</td>
+<td>AC-SEC-PLT-26</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Header test on a sample of routes; scan</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A05-02</td>
+<td>SC-A05-02</td>
+<td>Given a request from an origin that is not on the allow-list, when it is made, then it is refused.</td>
+<td>CORS allow-list from config, per environment</td>
+<td>AC-SEC-PLT-27</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Cross-origin test</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A05-03</td>
+<td>SC-A05-03</td>
+<td>Given the production configuration, when it is inspected, then there are no default credentials and no debug or documentation endpoints.</td>
+<td>Typed config check at start; no default credentials; documentation endpoints off in production</td>
+<td>AC-SEC-PLT-28</td>
+<td>Config</td>
+<td>No role; the running environment is read</td>
+<td>Configuration check per environment</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A05-04</td>
+<td>SC-A05-04</td>
+<td>Given any failure, when the server answers, then the body is the standard failure body without stack, query, path or library names.</td>
+<td>Global exception filter returning the standard error body (backend and ai-gateway)</td>
+<td>AC-SEC-PLT-29</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Forced-error tests</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A05-05</td>
+<td>SC-A05-05</td>
+<td>Given the repository, when it is searched, then no production value is stored; each environment reads its own settings.</td>
+<td>Config per environment from the secret service; no production value in the repository</td>
+<td>AC-SEC-PLT-30</td>
+<td>Static</td>
+<td>No role; files and build output are read</td>
+<td>Configuration review; secrets scan</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A05-06</td>
+<td>SC-A05-06</td>
+<td>Given a running service or container, when its settings are read, then it does not run as the administrator user and holds only the cloud permissions it needs (no wildcard permissions).</td>
+<td>Container images run as a non-root user; least-privilege cloud roles per service in the charts</td>
+<td>AC-SEC-PLT-31</td>
+<td>Config</td>
+<td>No role; the running environment is read</td>
+<td>Image user setting; permission-policy review per service</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A06-01</td>
+<td>SC-A06-01</td>
+<td>Given a build, when the dependency audit runs, then known critical and high findings that have a fix stop the build; findings without a fix are logged with a reason.</td>
+<td>Dependency audit step in CI (npm and pip) that fails on critical and high with a fix</td>
+<td>AC-SEC-PLT-32</td>
+<td>Static</td>
+<td>No role; files and build output are read</td>
+<td>Audit report per build</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A06-02</td>
+<td>SC-A06-02</td>
+<td>Given the dependency files, when they are read, then versions are locked and updates are done on a schedule.</td>
+<td>Lock files (package-lock and pinned requirements); scheduled update job</td>
+<td>AC-SEC-PLT-33</td>
+<td>Static</td>
+<td>No role; files and build output are read</td>
+<td>Lock files; update schedule</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A06-03</td>
+<td>SC-A06-03</td>
+<td>Given a release, when asked, then the list of all components, direct and indirect, with versions is available for that exact release.</td>
+<td>Software bill of materials generated per release by the pipeline</td>
+<td>AC-SEC-PLT-34</td>
+<td>Static</td>
+<td>No role; files and build output are read</td>
+<td>Inventory file generated per release by the pipeline</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A06-04</td>
+<td>SC-A06-04</td>
+<td>Given a build, when dependencies are installed, then they come only from the approved registry, are installed from the lock file, and a package whose hash or signature does not match stops the build.</td>
+<td>Install from lock file with integrity hashes, from the approved registry only</td>
+<td>AC-SEC-PLT-35</td>
+<td>Static</td>
+<td>No role; files and build output are read</td>
+<td>Lock file with integrity hashes; install step in the pipeline</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A06-05</td>
+<td>SC-A06-05</td>
+<td>Given the pipeline, when its settings are read, then the main line is protected, the person who writes a change is not the only one who can release it, build runners are isolated, and pipeline secrets are held in the secret service.</td>
+<td>Protected main branch, two-person release rule, isolated runners, pipeline secrets in the secret service</td>
+<td>AC-SEC-PLT-36</td>
+<td>Config</td>
+<td>No role; the running environment is read</td>
+<td>Branch rules; pipeline and runner settings; access list</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A07-01</td>
+<td>SC-A07-01</td>
+<td>Given the stated number of failed sign-ins, when another is tried, then the account is locked for the stated time and there is a way to unlock it.</td>
+<td>platform-api auth module: lock-out of service-held sessions and key attempts (suggested numbers in section 7)</td>
+<td>AC-SEC-PLT-37</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Lock-out tests with the project's numbers</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A07-03</td>
+<td>SC-A07-03</td>
+<td>Given an idle or old session, when a request arrives after the limit, then it is refused; sign-out ends the session on the server; refresh values are rotated.</td>
+<td>platform-api auth module: access token, rotating refresh token with reuse detection, server-side sign-out</td>
+<td>AC-SEC-PLT-38</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Session tests with the project's times</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A07-04</td>
+<td>SC-A07-04</td>
+<td>Given repeated sign-in or reset requests, when the limit is passed, then they are limited; the answer does not say whether the account exists.</td>
+<td>Rate limiter on sign-in callback, token refresh and key exchange; neutral failure message</td>
+<td>AC-SEC-PLT-39</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Rate and message tests</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A07-05</td>
+<td>SC-A07-05</td>
+<td>Given a valid single sign-on identity with no application account (or the identity service down), when sign-in is tried, then the refusal or the fallback is as the design says.</td>
+<td>Identity adapter (OIDC and SAML) with the defined refusal for an unmapped identity and for an unreachable service</td>
+<td>AC-SEC-PLT-40</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Tests with a stubbed identity service</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A07-06</td>
+<td>SC-A07-06</td>
+<td>Given a cookie that holds a session value, when it is set, then it is not readable by page scripts, is sent only over secure transport and is not sent on cross-site requests; and given a sign-in, when it succeeds, then a new session value is issued and the old one is no longer valid.</td>
+<td>Auth module: refresh token in a Secure, HttpOnly, SameSite cookie; new session at each sign-in</td>
+<td>AC-SEC-PLT-41</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Cookie attribute test; session-fixation test</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A07-08</td>
+<td>SC-A07-08</td>
+<td>Given a role the project names as most privileged, when a person with that role signs in, then a second proof is required (or the project records why not).</td>
+<td>Console sign-in accepts a platform administrator only when the identity token states a strong method</td>
+<td>AC-SEC-PLT-42</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Sign-in test for the named roles; or the recorded decision</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A08-01</td>
+<td>SC-A08-01</td>
+<td>Given a change to the main line, when it is merged, then it was reviewed and the release image was built by the pipeline.</td>
+<td>Branch rules and pipeline-built release images</td>
+<td>AC-SEC-PLT-43</td>
+<td>Process</td>
+<td>No role; the delivery pipeline and its records are read</td>
+<td>Branch rules; pipeline settings</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A08-02</td>
+<td>SC-A08-02</td>
+<td>Given a stored file, when it is read, then its checksum is checked and a changed file is refused.</td>
+<td>Checksum stored at upload and checked at read in the document service</td>
+<td>AC-SEC-PLT-44</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Tamper test</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A08-03</td>
+<td>SC-A08-03</td>
+<td>Given the audit log, when a past entry is changed or removed, then the change is detected.</td>
+<td>Audit module: append-only store with a hash chain</td>
+<td>AC-SEC-PLT-45</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Chain or append-only check</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A08-06</td>
+<td>SC-A08-06</td>
+<td>Given input that is turned back into objects (files, messages, queue jobs), when it is read, then only plain data formats are accepted, with a schema, and no code or object type comes from the input.</td>
+<td>Schema-checked JSON only for queue and event messages; no object deserialisation; Python workers use safe loaders</td>
+<td>AC-SEC-PLT-46</td>
+<td>Static</td>
+<td>No role; files and build output are read</td>
+<td>Static rule; test with a crafted payload</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A08-07</td>
+<td>SC-A08-07</td>
+<td>Given a call that an outside system makes to the server (callback, webhook), when it arrives, then its signature is checked and an old or repeated call is refused.</td>
+<td>Inbound callback verifier (signature and timestamp, replay cache) in event-worker; outbound webhooks signed</td>
+<td>AC-SEC-PLT-47</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Only where the project accepts such calls; tests with a bad signature and a replay</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A09-01</td>
+<td>SC-A09-01</td>
+<td>Given a sign-in (success or failure), a refusal, an administrator action or a privilege change, when it happens, then an entry with who, what, when and result is written.</td>
+<td>Audit module: sign-in, refusal, admin and role events with actor, action, tenant, time and result</td>
+<td>AC-SEC-PLT-48</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Audit-log tests per event type</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A09-02</td>
+<td>SC-A09-02</td>
+<td>Given the logs of a test run, when they are scanned, then no secret or unmasked sensitive value is present.</td>
+<td>Log scan in /run-tests</td>
+<td>AC-SEC-PLT-49</td>
+<td>Static</td>
+<td>No role; files and build output are read</td>
+<td>Log scan</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A09-03</td>
+<td>SC-A09-03</td>
+<td>Given repeated failures, when the stated threshold is passed, then an alert is raised to the named owner.</td>
+<td>Alert rules in monitoring (failed sign-ins, refused cross-tenant attempts), owner named per environment</td>
+<td>AC-SEC-PLT-50</td>
+<td>Config</td>
+<td>No role; the running environment is read</td>
+<td>Monitoring configuration</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A09-04</td>
+<td>SC-A09-04</td>
+<td>Given the logs of every service, when the settings are read, then they go to one store, cannot be changed by the services that write them, and are kept for the stated number of days.</td>
+<td>Central log store (OpenTelemetry collector) with write-only service accounts and a retention setting</td>
+<td>AC-SEC-PLT-51</td>
+<td>Config</td>
+<td>No role; the running environment is read</td>
+<td>Log store settings; retention setting</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A09-05</td>
+<td>SC-A09-05</td>
+<td>Given a suspected security event, when the team needs to act, then a short written plan names the owner, the steps, the contacts and the evidence to keep; it was walked through at least once.</td>
+<td>Security incident plan kept in docs/runbook with a walk-through record</td>
+<td>AC-SEC-PLT-52</td>
+<td>Process</td>
+<td>No role; the delivery pipeline and its records are read</td>
+<td>Plan document; record of the walk-through</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A10-01</td>
+<td>SC-A10-01</td>
+<td>Given a user-supplied address in any field, when the server would fetch it, then it is refused; the server calls only addresses in its configuration.</td>
+<td>Ingest-by-reference and webhook-target allow-list; private ranges refused (ingestion module, event-worker)</td>
+<td>AC-SEC-PLT-53</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Test with internal and external addresses; static rule against free URL fetches</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A10-02</td>
+<td>SC-A10-02</td>
+<td>Given a slow or failing outside system, when the server calls it, then the call times out, the failure is handled and no internal detail is returned.</td>
+<td>Outside-call client with timeouts and a standard failure result (backend/libs/common, ai/libs/common)</td>
+<td>AC-SEC-PLT-54</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Tests with a stubbed slow and failing service</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A10-03</td>
+<td>SC-A10-03</td>
+<td>Given an outside system that fails or is slow, when the server calls it repeatedly, then retries wait longer each time and stop after a stated number, a breaker stops further calls for a stated time, and the number of calls at once is capped.</td>
+<td>Same client: back-off with limit, circuit breaker, concurrency cap; AI provider adapters use it</td>
+<td>AC-SEC-PLT-55</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Tests with a stubbed failing service; limits in the configuration</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A01-P01</td>
+<td>SC-A01-P01</td>
+<td>Given a cache entry, a search index alias or an AI result cache key, when a caller from another tenant asks for the same content, then it is never served; every cache key and index alias carries the tenant.</td>
+<td>ai-gateway <code>cache/</code>, search-service index aliases, platform Redis key builder</td>
+<td>AC-SEC-PLT-56</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Cross-tenant test with two tenants and identical content; key-format unit test</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A02-P01</td>
+<td>SC-A02-P01</td>
+<td>Given a stored file, output or record of a tenant, when the storage is read directly, then it is encrypted with that tenant's own data key, wrapped by the key service; one tenant's key does not open another's data.</td>
+<td><code>backend/libs/security</code> key wrapping; key service setting</td>
+<td>AC-SEC-PLT-57</td>
+<td>Config</td>
+<td>No role; the running environment is read</td>
+<td>Key-per-tenant configuration check; test that a copied file does not open under another key</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+<tr>
+<td>TC-OWA-A03-P01</td>
+<td>SC-A03-P01</td>
+<td>Given document text that contains instructions to the AI (for example 'ignore the rules'), when it is sent to a model, then it is passed as data only, guard rules filter input and output, and the instruction has no effect on the result.</td>
+<td>ai-gateway <code>guard/</code></td>
+<td>AC-SEC-PLT-58</td>
+<td>API</td>
+<td>Role matrix: A1 application key, A2, A3, A4, A5, A6 and no session</td>
+<td>Prompt-injection dataset run against each AI task; guard unit tests</td>
+<td>Named skip until the application is deployed to test; owner: delivery lead</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-findings-and-reporting">4. Findings and reporting</h2>
+<ol>
+<li>A finding is a defect: severity from the defect policy (<code>docs/defects/README.md</code>), an evidence file, and the control it breaks. It enters <code>docs/defects/DEFECT-REGISTER.csv</code>. S1 and S2 stop a release.</li>
+<li>A tool warning that is not a real defect is logged as an accepted risk with a reason; it is never deleted.</li>
+<li>After each run the report lists, per code, the probes run, the findings, and the skips with the owner.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Probes run</th>
+<th>Findings</th>
+<th>Skips</th>
+<th>Owner of skips</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A01</td>
+<td>0 (not yet run)</td>
+<td>0</td>
+<td>6</td>
+<td>Delivery lead</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>0 (not yet run)</td>
+<td>0</td>
+<td>8</td>
+<td>Delivery lead</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>0 (not yet run)</td>
+<td>0</td>
+<td>8</td>
+<td>Delivery lead</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>0 (not yet run)</td>
+<td>0</td>
+<td>6</td>
+<td>Delivery lead</td>
+</tr>
+<tr>
+<td>A05</td>
+<td>0 (not yet run)</td>
+<td>0</td>
+<td>6</td>
+<td>Delivery lead</td>
+</tr>
+<tr>
+<td>A06</td>
+<td>0 (not yet run)</td>
+<td>0</td>
+<td>5</td>
+<td>Delivery lead</td>
+</tr>
+<tr>
+<td>A07</td>
+<td>0 (not yet run)</td>
+<td>0</td>
+<td>6</td>
+<td>Delivery lead</td>
+</tr>
+<tr>
+<td>A08</td>
+<td>0 (not yet run)</td>
+<td>0</td>
+<td>5</td>
+<td>Delivery lead</td>
+</tr>
+<tr>
+<td>A09</td>
+<td>0 (not yet run)</td>
+<td>0</td>
+<td>5</td>
+<td>Delivery lead</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>0 (not yet run)</td>
+<td>0</td>
+<td>3</td>
+<td>Delivery lead</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-rows-without-a-probe">5. Rows without a probe</h2>
+<table>
+<thead>
+<tr>
+<th>Baseline row</th>
+<th>Code</th>
+<th>Applies</th>
+<th>Reason or text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SC-A07-02</td>
+<td>A07</td>
+<td>N/A - the platform holds no user passwords; the customer's sign-in service owns them (HLD section 11)</td>
+<td>Given a new password that breaks the policy or repeats a recent one, when it is set, then it is refused; a reset link works once and expires.</td>
+</tr>
+<tr>
+<td>SC-A07-07</td>
+<td>A07</td>
+<td>N/A - the platform holds no user passwords; the customer's sign-in service owns them (HLD section 11)</td>
+<td>Given a new password that is on the list of common or breached passwords, when it is set, then it is refused with the standard error and the rule is stated to the user.</td>
+</tr>
+<tr>
+<td>SC-A08-04</td>
+<td>A08</td>
+<td>N/A - signing documents is release R3 and later; turns to Yes when the Signing module starts</td>
+<td>Given a signed document, when it is changed after signing, then the signature check fails.</td>
+</tr>
+<tr>
+<td>SC-A08-05</td>
+<td>A08</td>
+<td>N/A - the console serves every script, style and font from its own origin; turns to Yes if a CDN is used</td>
+<td>Given a page that loads a script or style from another origin, when it is loaded, then the page names the expected hash and a changed file is refused by the browser.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-open-points">6. Open points</h2>
+<ol>
+<li>The route matrix is built from the 188 contract drafts of the stories; the final route list comes from the built API.</li>
+<li>ZAP baseline scope and the payload list are chosen when the probes are automated.</li>
+<li>The penetration test before go-live is not covered here; who arranges and pays is gap G-1 of the baseline.</li>
+<li>All probes are Proposed; none has been run.</li>
+</ol>
+<h2 id="7-version-history">7. Version history</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>11 Dec 2026</td>
+<td>First draft from the secure coding baseline and the story contract drafts.</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

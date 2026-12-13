@@ -1,0 +1,10 @@
+{
+  "name": "@pdf-intelligence/backend",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Node.js core: platform-api and event-worker",
+  "scripts": {
+    "lint:structure": "node scripts/check-structure.js .",
+    "lint": "npm run lint:structure"
+  }
+}

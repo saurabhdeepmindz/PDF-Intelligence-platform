@@ -1,0 +1,1681 @@
+{
+ "project": "PDF Intelligence Platform",
+ "version": "0.1",
+ "base_url": "wireframes",
+ "design_system": {
+  "path": "docs/SystemDesign",
+  "tokens": "docs/SystemDesign/tokens/brand.json",
+  "guide": "docs/SystemDesign/visual-style-guide.html",
+  "storybook": "sources only, not built (no front end yet)"
+ },
+ "ias": [
+  {
+   "id": "V05",
+   "label": "Information architecture - Platform Administrator",
+   "code": "PADM",
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator"
+    }
+   ],
+   "ia_kind": "signin",
+   "reached_from": [],
+   "variant_of": "",
+   "landing": "",
+   "index": "ia-v05.html",
+   "screens": [
+    "WF-01",
+    "WF-02",
+    "WF-04",
+    "WF-05",
+    "WF-06",
+    "WF-07",
+    "WF-08",
+    "WF-09",
+    "WF-10",
+    "WF-11",
+    "WF-12",
+    "WF-13",
+    "WF-14",
+    "WF-15",
+    "WF-16",
+    "WF-22",
+    "WF-21",
+    "WF-20",
+    "WF-17",
+    "WF-18",
+    "WF-19"
+   ]
+  },
+  {
+   "id": "V06",
+   "label": "Information architecture - Tenant Administrator",
+   "code": "TADM",
+   "roles": [
+    {
+     "id": "A4",
+     "name": "Tenant administrator"
+    }
+   ],
+   "ia_kind": "signin",
+   "reached_from": [],
+   "variant_of": "",
+   "landing": "",
+   "index": "ia-v06.html",
+   "screens": [
+    "WF-01",
+    "WF-03",
+    "WF-23",
+    "WF-24",
+    "WF-27",
+    "WF-28",
+    "WF-07",
+    "WF-08",
+    "WF-13",
+    "WF-14",
+    "WF-25",
+    "WF-26",
+    "WF-16",
+    "WF-18"
+   ]
+  }
+ ],
+ "screens": {
+  "WF-01": {
+   "id": "WF-01",
+   "title": "Login",
+   "kind": "screen",
+   "group": "Access",
+   "headline": "Sign in to the administration console with your organisation's own sign-in.",
+   "page": "wf-01-login.html",
+   "states": [
+    {
+     "id": "signin",
+     "label": "Sign in"
+    },
+    {
+     "id": "error",
+     "label": "Sign-in failed"
+    },
+    {
+     "id": "locked",
+     "label": "No access"
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-01"
+   ],
+   "drawn": true,
+   "batch": 1,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    },
+    {
+     "id": "A4",
+     "name": "Tenant administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-160",
+    "FR-163"
+   ],
+   "ia": [
+    [
+     "*",
+     "#login"
+    ]
+   ]
+  },
+  "WF-02": {
+   "id": "WF-02",
+   "title": "Platform Dashboard",
+   "kind": "screen",
+   "group": "Home",
+   "headline": "See tenants, jobs, usage and the health of the platform at a glance.",
+   "page": "wf-02-platform-dashboard.html",
+   "states": [
+    {
+     "id": "normal",
+     "label": "Normal"
+    },
+    {
+     "id": "alert",
+     "label": "With an open alert"
+    }
+   ],
+   "hf": {},
+   "queries": [],
+   "drawn": true,
+   "batch": 1,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-176",
+    "FR-180",
+    "FR-181",
+    "FR-137"
+   ],
+   "ia": [
+    [
+     "V05",
+     "#dashboard"
+    ]
+   ]
+  },
+  "WF-03": {
+   "id": "WF-03",
+   "title": "Tenant Home",
+   "kind": "screen",
+   "group": "Home",
+   "headline": "See the tenant's documents, jobs, usage and feedback at a glance.",
+   "page": "wf-03-tenant-home.html",
+   "states": [
+    {
+     "id": "normal",
+     "label": "Normal"
+    },
+    {
+     "id": "empty",
+     "label": "New tenant, nothing yet"
+    }
+   ],
+   "hf": {},
+   "queries": [],
+   "drawn": true,
+   "batch": 2,
+   "roles": [
+    {
+     "id": "A4",
+     "name": "Tenant administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-177",
+    "FR-178"
+   ],
+   "ia": [
+    [
+     "V06",
+     "#dashboard"
+    ],
+    [
+     "V06",
+     "Tenant Home"
+    ]
+   ]
+  },
+  "WF-04": {
+   "id": "WF-04",
+   "title": "Tenants",
+   "kind": "screen",
+   "group": "Tenants",
+   "headline": "Create, set up, suspend and delete the organisations that use the platform.",
+   "page": "wf-04-tenants.html",
+   "states": [
+    {
+     "id": "list",
+     "label": "Tenant list"
+    },
+    {
+     "id": "create",
+     "label": "New tenant",
+     "view": "list",
+     "modal": true
+    },
+    {
+     "id": "suspend",
+     "label": "Suspend a tenant",
+     "view": "list",
+     "modal": true
+    },
+    {
+     "id": "delete",
+     "label": "Delete a tenant",
+     "view": "list",
+     "modal": true
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-02"
+   ],
+   "drawn": true,
+   "batch": 1,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-152",
+    "FR-155",
+    "FR-176"
+   ],
+   "ia": [
+    [
+     "V05",
+     "Tenants"
+    ]
+   ]
+  },
+  "WF-05": {
+   "id": "WF-05",
+   "title": "Tenant Configuration",
+   "kind": "screen",
+   "group": "Tenants",
+   "headline": "Set the limits, modules, pipelines, AI models, retention and branding of one tenant.",
+   "page": "wf-05-tenant-configuration.html",
+   "states": [
+    {
+     "id": "settings",
+     "label": "Settings"
+    },
+    {
+     "id": "history",
+     "label": "Change history"
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-04"
+   ],
+   "drawn": true,
+   "batch": 2,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-154",
+    "FR-177"
+   ],
+   "ia": [
+    [
+     "V05",
+     "Tenant Configuration"
+    ]
+   ]
+  },
+  "WF-06": {
+   "id": "WF-06",
+   "title": "Isolation, Keys and Region",
+   "kind": "screen",
+   "group": "Tenants",
+   "headline": "See how the tenant is kept apart, which keys protect it and where its data stays.",
+   "page": "wf-06-isolation-keys-and-region.html",
+   "states": [
+    {
+     "id": "overview",
+     "label": "Overview"
+    },
+    {
+     "id": "withdraw",
+     "label": "Withdraw a key",
+     "view": "overview",
+     "modal": true
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-05"
+   ],
+   "drawn": true,
+   "batch": 2,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-153",
+    "FR-156",
+    "FR-157",
+    "FR-158"
+   ],
+   "ia": [
+    [
+     "V05",
+     "Isolation, Keys and Region"
+    ]
+   ]
+  },
+  "WF-07": {
+   "id": "WF-07",
+   "title": "Users and Roles",
+   "kind": "screen",
+   "group": "Access and Security",
+   "headline": "Give people roles, create custom roles and map the roles of the host application.",
+   "page": "wf-07-users-and-roles.html",
+   "states": [
+    {
+     "id": "users",
+     "label": "Users"
+    },
+    {
+     "id": "roles",
+     "label": "Roles"
+    },
+    {
+     "id": "role-edit",
+     "label": "Edit a custom role",
+     "view": "roles",
+     "modal": true
+    },
+    {
+     "id": "mapping",
+     "label": "Host role mapping"
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-03"
+   ],
+   "drawn": true,
+   "batch": 1,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    },
+    {
+     "id": "A4",
+     "name": "Tenant administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-161",
+    "FR-162",
+    "FR-163"
+   ],
+   "ia": [
+    [
+     "V05",
+     "Users and Roles"
+    ],
+    [
+     "V06",
+     "Users and Roles"
+    ]
+   ]
+  },
+  "WF-08": {
+   "id": "WF-08",
+   "title": "Sign-in and Application Keys",
+   "kind": "screen",
+   "group": "Access and Security",
+   "headline": "Create and cancel application keys and set up single sign-in.",
+   "page": "wf-08-sign-in-and-application-keys.html",
+   "states": [
+    {
+     "id": "keys",
+     "label": "Application keys"
+    },
+    {
+     "id": "create",
+     "label": "New key",
+     "view": "keys",
+     "modal": true
+    },
+    {
+     "id": "created",
+     "label": "Key created",
+     "view": "keys",
+     "modal": true
+    },
+    {
+     "id": "sso",
+     "label": "Single sign-in"
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-06"
+   ],
+   "drawn": true,
+   "batch": 2,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    },
+    {
+     "id": "A4",
+     "name": "Tenant administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-147",
+    "FR-159",
+    "FR-160"
+   ],
+   "ia": [
+    [
+     "V05",
+     "Sign-in and Application Keys"
+    ],
+    [
+     "V06",
+     "Sign-in and Application Keys"
+    ]
+   ]
+  },
+  "WF-09": {
+   "id": "WF-09",
+   "title": "Security Settings",
+   "kind": "screen",
+   "group": "Access and Security",
+   "headline": "Set encryption, secure link lifetimes and network access.",
+   "page": "wf-09-security-settings.html",
+   "states": [
+    {
+     "id": "settings",
+     "label": "Settings"
+    },
+    {
+     "id": "warning",
+     "label": "Lock-out warning",
+     "view": "settings",
+     "modal": true
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-07"
+   ],
+   "drawn": true,
+   "batch": 2,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-164",
+    "FR-165",
+    "FR-166"
+   ],
+   "ia": [
+    [
+     "V05",
+     "Security Settings"
+    ]
+   ]
+  },
+  "WF-10": {
+   "id": "WF-10",
+   "title": "AI Providers and Routing",
+   "kind": "screen",
+   "group": "AI Gateway",
+   "headline": "Set which AI providers and models are available and how work is routed between them.",
+   "page": "wf-10-ai-providers-and-routing.html",
+   "states": [
+    {
+     "id": "providers",
+     "label": "Providers"
+    },
+    {
+     "id": "routing",
+     "label": "Routing"
+    },
+    {
+     "id": "add",
+     "label": "Add a provider",
+     "view": "providers",
+     "modal": true
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-10"
+   ],
+   "drawn": true,
+   "batch": 3,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-167",
+    "FR-168",
+    "FR-169"
+   ],
+   "ia": [
+    [
+     "V05",
+     "AI Providers and Routing"
+    ]
+   ]
+  },
+  "WF-11": {
+   "id": "WF-11",
+   "title": "Prompt Library",
+   "kind": "screen",
+   "group": "AI Gateway",
+   "headline": "Keep every prompt with its versions and see which one is in use.",
+   "page": "wf-11-prompt-library.html",
+   "states": [
+    {
+     "id": "list",
+     "label": "Prompts"
+    },
+    {
+     "id": "versions",
+     "label": "Versions of a prompt"
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-11"
+   ],
+   "drawn": true,
+   "batch": 3,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-170",
+    "FR-171"
+   ],
+   "ia": [
+    [
+     "V05",
+     "Prompt Library"
+    ]
+   ]
+  },
+  "WF-12": {
+   "id": "WF-12",
+   "title": "AI Cost, Cache and Quality",
+   "kind": "screen",
+   "group": "AI Gateway",
+   "headline": "Watch what the AI costs, what is reused from the cache and how good the answers are.",
+   "page": "wf-12-ai-cost-cache-and-quality.html",
+   "states": [
+    {
+     "id": "cost",
+     "label": "Cost"
+    },
+    {
+     "id": "cache",
+     "label": "Cache"
+    },
+    {
+     "id": "quality",
+     "label": "Quality"
+    },
+    {
+     "id": "guardrails",
+     "label": "Guardrails"
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-12"
+   ],
+   "drawn": true,
+   "batch": 3,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-172",
+    "FR-173",
+    "FR-174",
+    "FR-175"
+   ],
+   "ia": [
+    [
+     "V05",
+     "AI Cost, Cache and Quality"
+    ]
+   ]
+  },
+  "WF-13": {
+   "id": "WF-13",
+   "title": "Pipelines and Profiles",
+   "kind": "screen",
+   "group": "Processing",
+   "headline": "Choose ready-made pipelines, copy and edit them, and set the rules that route documents.",
+   "page": "wf-13-pipelines-and-profiles.html",
+   "states": [
+    {
+     "id": "ready",
+     "label": "Ready-made"
+    },
+    {
+     "id": "editor",
+     "label": "My pipeline"
+    },
+    {
+     "id": "invalid",
+     "label": "Invalid pipeline",
+     "view": "editor"
+    },
+    {
+     "id": "routing",
+     "label": "Routing rules"
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-08"
+   ],
+   "drawn": true,
+   "batch": 2,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    },
+    {
+     "id": "A4",
+     "name": "Tenant administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-135",
+    "FR-136",
+    "FR-140",
+    "FR-141"
+   ],
+   "ia": [
+    [
+     "V05",
+     "Pipelines and Profiles"
+    ],
+    [
+     "V06",
+     "Pipelines and Profiles"
+    ]
+   ]
+  },
+  "WF-14": {
+   "id": "WF-14",
+   "title": "Jobs and Logs",
+   "kind": "screen",
+   "group": "Processing",
+   "headline": "Follow background jobs, retry failed ones and read the processing log.",
+   "page": "wf-14-jobs-and-logs.html",
+   "states": [
+    {
+     "id": "jobs",
+     "label": "Jobs"
+    },
+    {
+     "id": "failed",
+     "label": "Failed jobs"
+    },
+    {
+     "id": "detail",
+     "label": "Processing log of a job"
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-09"
+   ],
+   "drawn": true,
+   "batch": 2,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    },
+    {
+     "id": "A4",
+     "name": "Tenant administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-137",
+    "FR-138",
+    "FR-139",
+    "FR-142",
+    "FR-178"
+   ],
+   "ia": [
+    [
+     "V05",
+     "Jobs and Logs"
+    ],
+    [
+     "V06",
+     "Jobs and Logs"
+    ]
+   ]
+  },
+  "WF-15": {
+   "id": "WF-15",
+   "title": "Plans and Quotas",
+   "kind": "screen",
+   "group": "Tenants",
+   "headline": "Define the plans and see each tenant's limits and how much is used.",
+   "page": "wf-15-plans-and-quotas.html",
+   "states": [
+    {
+     "id": "plans",
+     "label": "Plans"
+    },
+    {
+     "id": "tenant",
+     "label": "Limits of a tenant"
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-13"
+   ],
+   "drawn": true,
+   "batch": 3,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-182",
+    "FR-183"
+   ],
+   "ia": [
+    [
+     "V05",
+     "Plans and Quotas"
+    ]
+   ]
+  },
+  "WF-16": {
+   "id": "WF-16",
+   "title": "Usage and Billing Export",
+   "kind": "screen",
+   "group": "Usage",
+   "headline": "See what each tenant used, issue monthly statements and manage on-premise licences.",
+   "page": "wf-16-usage-and-billing-export.html",
+   "states": [
+    {
+     "id": "usage",
+     "label": "Usage"
+    },
+    {
+     "id": "statement",
+     "label": "Monthly statements"
+    },
+    {
+     "id": "licence",
+     "label": "Licences"
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-14"
+   ],
+   "drawn": true,
+   "batch": 3,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    },
+    {
+     "id": "A4",
+     "name": "Tenant administrator",
+     "access": "View"
+    }
+   ],
+   "fr_ids": [
+    "FR-181",
+    "FR-184",
+    "FR-185"
+   ],
+   "ia": [
+    [
+     "V05",
+     "Usage and Billing Export"
+    ],
+    [
+     "V06",
+     "Usage and Billing Export"
+    ]
+   ]
+  },
+  "WF-17": {
+   "id": "WF-17",
+   "title": "Health and Status",
+   "kind": "screen",
+   "group": "Operations",
+   "headline": "See whether each service is healthy, how long the queues are and when an alert fires.",
+   "page": "wf-17-health-and-status.html",
+   "states": [
+    {
+     "id": "normal",
+     "label": "Normal"
+    },
+    {
+     "id": "alert",
+     "label": "Alert"
+    },
+    {
+     "id": "thresholds",
+     "label": "Alert limits"
+    }
+   ],
+   "hf": {},
+   "queries": [],
+   "drawn": true,
+   "batch": 3,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-180"
+   ],
+   "ia": [
+    [
+     "V05",
+     "Health and Status"
+    ]
+   ]
+  },
+  "WF-18": {
+   "id": "WF-18",
+   "title": "Audit Trail",
+   "kind": "screen",
+   "group": "Operations",
+   "headline": "Read the unchangeable record of who did what and when.",
+   "page": "wf-18-audit-trail.html",
+   "states": [
+    {
+     "id": "normal",
+     "label": "All records"
+    },
+    {
+     "id": "filtered",
+     "label": "Filtered"
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-15"
+   ],
+   "drawn": true,
+   "batch": 3,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    },
+    {
+     "id": "A4",
+     "name": "Tenant administrator",
+     "access": "View"
+    }
+   ],
+   "fr_ids": [
+    "FR-186"
+   ],
+   "ia": [
+    [
+     "V05",
+     "Audit Trail"
+    ],
+    [
+     "V06",
+     "Audit Trail"
+    ]
+   ]
+  },
+  "WF-19": {
+   "id": "WF-19",
+   "title": "Analytics",
+   "kind": "screen",
+   "group": "Operations",
+   "headline": "Understand how the platform works, how good the answers are and how documents are used.",
+   "page": "wf-19-analytics.html",
+   "states": [
+    {
+     "id": "processing",
+     "label": "Processing"
+    },
+    {
+     "id": "quality",
+     "label": "Quality"
+    },
+    {
+     "id": "engagement",
+     "label": "Engagement"
+    },
+    {
+     "id": "export",
+     "label": "Monitoring export"
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-16"
+   ],
+   "drawn": true,
+   "batch": 3,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-187",
+    "FR-188",
+    "FR-189",
+    "FR-190"
+   ],
+   "ia": [
+    [
+     "V05",
+     "Analytics"
+    ]
+   ]
+  },
+  "WF-20": {
+   "id": "WF-20",
+   "title": "Developer Portal",
+   "kind": "screen",
+   "group": "Developer Services",
+   "headline": "Publish guides and the reference for developers and look after the practice tenants.",
+   "page": "wf-20-developer-portal.html",
+   "states": [
+    {
+     "id": "guides",
+     "label": "Guides"
+    },
+    {
+     "id": "sandbox",
+     "label": "Sandbox"
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-17"
+   ],
+   "drawn": true,
+   "batch": 3,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-148"
+   ],
+   "ia": [
+    [
+     "V05",
+     "Developer Portal"
+    ]
+   ]
+  },
+  "WF-21": {
+   "id": "WF-21",
+   "title": "API Versions and Limits",
+   "kind": "screen",
+   "group": "Developer Services",
+   "headline": "Control which interface versions are live and the rate limits of each plan.",
+   "page": "wf-21-api-versions-and-limits.html",
+   "states": [
+    {
+     "id": "versions",
+     "label": "Versions"
+    },
+    {
+     "id": "limits",
+     "label": "Rate limits"
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-18"
+   ],
+   "drawn": true,
+   "batch": 3,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-149",
+    "FR-151"
+   ],
+   "ia": [
+    [
+     "V05",
+     "API Versions and Limits"
+    ]
+   ]
+  },
+  "WF-22": {
+   "id": "WF-22",
+   "title": "Engines and Storage",
+   "kind": "screen",
+   "group": "Platform",
+   "headline": "Choose which text-recognition engines and storage back ends can be used.",
+   "page": "wf-22-engines-and-storage.html",
+   "states": [
+    {
+     "id": "engines",
+     "label": "Engines"
+    },
+    {
+     "id": "storage",
+     "label": "Storage back ends"
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-19"
+   ],
+   "drawn": true,
+   "batch": 3,
+   "roles": [
+    {
+     "id": "A3",
+     "name": "Platform administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-049",
+    "FR-024"
+   ],
+   "ia": [
+    [
+     "V05",
+     "Engines and Storage"
+    ]
+   ]
+  },
+  "WF-23": {
+   "id": "WF-23",
+   "title": "Tenant Settings and Branding",
+   "kind": "screen",
+   "group": "Settings",
+   "headline": "Set the look of your organisation and the choices that belong to it.",
+   "page": "wf-23-tenant-settings-and-branding.html",
+   "states": [
+    {
+     "id": "branding",
+     "label": "Branding"
+    },
+    {
+     "id": "limits",
+     "label": "Limits"
+    },
+    {
+     "id": "types",
+     "label": "Feedback types"
+    },
+    {
+     "id": "statuses",
+     "label": "Feedback statuses"
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-20"
+   ],
+   "drawn": true,
+   "batch": 4,
+   "roles": [
+    {
+     "id": "A4",
+     "name": "Tenant administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-107",
+    "FR-110",
+    "FR-177",
+    "FR-179"
+   ],
+   "ia": [
+    [
+     "V06",
+     "Tenant Settings and Branding"
+    ]
+   ]
+  },
+  "WF-24": {
+   "id": "WF-24",
+   "title": "Documents",
+   "kind": "screen",
+   "group": "Documents",
+   "headline": "See every document of the tenant, where it is in processing and act on it.",
+   "page": "wf-24-documents.html",
+   "states": [
+    {
+     "id": "list",
+     "label": "Documents"
+    },
+    {
+     "id": "failed",
+     "label": "Failed only"
+    },
+    {
+     "id": "delete",
+     "label": "Move to recycle bin",
+     "view": "list",
+     "modal": true
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-21"
+   ],
+   "drawn": true,
+   "batch": 4,
+   "roles": [
+    {
+     "id": "A4",
+     "name": "Tenant administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-002",
+    "FR-022",
+    "FR-023",
+    "FR-178"
+   ],
+   "ia": [
+    [
+     "V06",
+     "Documents"
+    ]
+   ]
+  },
+  "WF-25": {
+   "id": "WF-25",
+   "title": "Feedback Console",
+   "kind": "screen",
+   "group": "Feedback",
+   "headline": "Read the feedback of readers by document and section, answer it and follow it up.",
+   "page": "wf-25-feedback-console.html",
+   "states": [
+    {
+     "id": "sections",
+     "label": "By section"
+    },
+    {
+     "id": "items",
+     "label": "Items of a section"
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-22"
+   ],
+   "drawn": true,
+   "batch": 4,
+   "roles": [
+    {
+     "id": "A4",
+     "name": "Tenant administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-109",
+    "FR-110",
+    "FR-112",
+    "FR-113",
+    "FR-114",
+    "FR-115"
+   ],
+   "ia": [
+    [
+     "V06",
+     "Feedback Console"
+    ]
+   ]
+  },
+  "WF-26": {
+   "id": "WF-26",
+   "title": "Notifications and Webhooks",
+   "kind": "screen",
+   "group": "Notifications",
+   "headline": "Set where events are sent and how people are told.",
+   "page": "wf-26-notifications-and-webhooks.html",
+   "states": [
+    {
+     "id": "webhooks",
+     "label": "Webhooks"
+    },
+    {
+     "id": "channels",
+     "label": "Channels"
+    },
+    {
+     "id": "templates",
+     "label": "Wording"
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-23"
+   ],
+   "drawn": true,
+   "batch": 4,
+   "roles": [
+    {
+     "id": "A4",
+     "name": "Tenant administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-117",
+    "FR-118",
+    "FR-119",
+    "FR-120",
+    "FR-122"
+   ],
+   "ia": [
+    [
+     "V06",
+     "Notifications and Webhooks"
+    ]
+   ]
+  },
+  "WF-27": {
+   "id": "WF-27",
+   "title": "Retention and Recycle Bin",
+   "kind": "screen",
+   "group": "Documents",
+   "headline": "Set how long documents are kept, review what is due to be removed and restore deleted ones.",
+   "page": "wf-27-retention-and-recycle-bin.html",
+   "states": [
+    {
+     "id": "policy",
+     "label": "Policy"
+    },
+    {
+     "id": "due",
+     "label": "Due to be removed"
+    },
+    {
+     "id": "bin",
+     "label": "Recycle bin"
+    }
+   ],
+   "hf": {},
+   "queries": [
+    "CQ-24"
+   ],
+   "drawn": true,
+   "batch": 4,
+   "roles": [
+    {
+     "id": "A4",
+     "name": "Tenant administrator",
+     "access": "Full"
+    }
+   ],
+   "fr_ids": [
+    "FR-022",
+    "FR-023"
+   ],
+   "ia": [
+    [
+     "V06",
+     "Retention and Recycle Bin"
+    ]
+   ]
+  },
+  "WF-28": {
+   "id": "WF-28",
+   "title": "Document Details",
+   "kind": "gap",
+   "group": "Documents",
+   "headline": "See one document with its versions, steps and results.",
+   "page": "wf-28-document-details.html",
+   "states": [],
+   "hf": {},
+   "queries": [
+    "CQ-25"
+   ],
+   "drawn": false,
+   "batch": null,
+   "roles": [],
+   "fr_ids": [],
+   "ia": []
+  }
+ },
+ "queries": [
+  {
+   "id": "CQ-01",
+   "wf": "WF-01",
+   "area": "Sign-in",
+   "question": "Which sign-in service does the customer use for its console users, and are users created on first sign-in?",
+   "assumption": "Single sign-in with the organisation's own service; a person is created on first sign-in with no rights until a role is given.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-02",
+   "wf": "WF-04",
+   "area": "Starting configuration and plans",
+   "question": "Which plans are offered when a tenant is created, and what should a new tenant start with?",
+   "assumption": "A new tenant starts as a copy of the platform defaults on the Standard plan.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-03",
+   "wf": "WF-07",
+   "area": "Standard roles",
+   "question": "What are the exact rights of each standard role, and which roles does KCHSL use?",
+   "assumption": "The six standard roles of the source with the rights shown; custom roles for anything else.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-04",
+   "wf": "WF-05",
+   "area": "Who may change settings",
+   "question": "Which settings may a tenant administrator change, and which stay with the platform administrator?",
+   "assumption": "The tenant administrator may change limits within the plan and branding; the platform administrator keeps modules and retention.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-05",
+   "wf": "WF-06",
+   "area": "Regions and backups",
+   "question": "Which regions are offered, and must backups also stay in the chosen region?",
+   "assumption": "India is the first region; backups stay in the same region.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-06",
+   "wf": "WF-08",
+   "area": "Application sign-in method",
+   "question": "Which method will the customer use first for applications (access key, client credential or signed request), and how long should a key live?",
+   "assumption": "Access keys first, with an optional expiry date set by the tenant.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-07",
+   "wf": "WF-09",
+   "area": "Secure links",
+   "question": "What are the default and longest lifetimes of a download or preview link?",
+   "assumption": "A default of 15 minutes and a longest of 24 hours, both set per tenant.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-08",
+   "wf": "WF-13",
+   "area": "Ready-made pipelines",
+   "question": "Which ready-made pipelines are needed at the start?",
+   "assumption": "Three: Extract only, Extract and AI structure, and Scan to published.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-09",
+   "wf": "WF-14",
+   "area": "Retries and notices",
+   "question": "After how many retries is a job declared failed, and who is told?",
+   "assumption": "Three attempts, then the tenant administrator is told.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-10",
+   "wf": "WF-10",
+   "area": "Providers and models",
+   "question": "Which AI providers and models will the customer allow first, and must any run only inside the customer's own network?",
+   "assumption": "One cloud provider and one private model; the tenant chooses which one is used.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-11",
+   "wf": "WF-11",
+   "area": "Who approves prompts",
+   "question": "Who approves a new prompt version before it is used for live documents?",
+   "assumption": "The platform administrator approves; a tenant cannot change shared prompts.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-12",
+   "wf": "WF-12",
+   "area": "Prices and quality bar",
+   "question": "Which price tables should be used for cost, and what accuracy level is the bar for a document type?",
+   "assumption": "The prices of each provider are entered by the platform administrator; the bar is set per document type.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-13",
+   "wf": "WF-15",
+   "area": "Plans",
+   "question": "Which plans are offered at launch and what are their limits?",
+   "assumption": "Trial, Standard and Enterprise; limits are set by the platform administrator.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-14",
+   "wf": "WF-16",
+   "area": "Billing export",
+   "question": "Which format and fields does the customer need for billing?",
+   "assumption": "A spreadsheet file with one line per tenant and month, plus a data feed.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-15",
+   "wf": "WF-18",
+   "area": "Audit retention and export",
+   "question": "How long must audit records be kept, and in what form are they handed to auditors?",
+   "assumption": "Kept for seven years; exported as a spreadsheet file.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-16",
+   "wf": "WF-19",
+   "area": "Analytics visibility",
+   "question": "Which analytics may the tenant administrator see, and over which periods?",
+   "assumption": "The tenant sees its own figures for the last 12 months.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-17",
+   "wf": "WF-20",
+   "area": "Developer portal access",
+   "question": "Should the developer portal be public or only for signed-in customers?",
+   "assumption": "Signed-in customers only; guides can be made public later.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-18",
+   "wf": "WF-21",
+   "area": "Deprecation and limits",
+   "question": "How long is an old interface version supported, and what are the rate limits of each plan?",
+   "assumption": "Twelve months of support; limits as on the plans screen.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-19",
+   "wf": "WF-22",
+   "area": "Clouds and engines",
+   "question": "Which clouds, storage and text-recognition engines will the customer run on?",
+   "assumption": "Offline engine for all; one cloud engine only where the tenant allows it; storage on the hosted platform.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-20",
+   "wf": "WF-23",
+   "area": "Branding",
+   "question": "Which parts of the look may a tenant change: product name, logo, colour, or also its own web address?",
+   "assumption": "Product name, logo and one main colour; own web address later.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-21",
+   "wf": "WF-24",
+   "area": "Document details",
+   "question": "Which details must the document list show and search by, and which actions may a tenant administrator take?",
+   "assumption": "Number, title, type, status, step, uploader and date; re-run, legal hold and move to the recycle bin.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-22",
+   "wf": "WF-25",
+   "area": "Response times",
+   "question": "Within what time must feedback be answered, and who is told when it is overdue?",
+   "assumption": "Five working days, then the tenant administrator is told.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-23",
+   "wf": "WF-26",
+   "area": "Channels and retries",
+   "question": "Which channels are needed at the start, and how many times is a webhook retried?",
+   "assumption": "Email and in-app first; five retries with growing waits.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-24",
+   "wf": "WF-27",
+   "area": "Retention and restore",
+   "question": "What retention period applies, and for how long can a deleted document be restored?",
+   "assumption": "Seven years retention and a 30-day restore period, both set by the tenant.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  },
+  {
+   "id": "CQ-25",
+   "wf": "WF-28",
+   "area": "Document details",
+   "question": "Should the console show a page for one document, or is the list with its steps enough?",
+   "assumption": "A page for one document with its steps, versions and the actions of the list.",
+   "oi": "",
+   "status": "open",
+   "answer": "",
+   "review": ""
+  }
+ ]
+}

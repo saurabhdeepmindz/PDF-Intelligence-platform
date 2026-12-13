@@ -1,0 +1,2082 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Test cases - EPIC-IDN-01</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Test cases - EPIC-IDN-01</h1><p>PDF Intelligence Platform, v0.1</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#summary'>Summary</a></li><li><a href='#us-idn01-001-lgn-01-screen'>US-IDN01-001 - LGN-01 screen</a><ul><li><a href='#acceptance-criteria-to-test-cases'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li><li><a href='#us-idn01-002-users-and-roles-screen'>US-IDN01-002 - Users and Roles screen</a><ul><li><a href='#acceptance-criteria-to-test-cases_1'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_1'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-idn01-003-sign-in-and-application-keys-screen'>US-IDN01-003 - Sign-in and Application Keys screen</a><ul><li><a href='#acceptance-criteria-to-test-cases_2'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_2'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_1'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-idn01-004-security-settings-screen'>US-IDN01-004 - Security Settings screen</a><ul><li><a href='#acceptance-criteria-to-test-cases_3'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_3'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_2'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-idn01-005-users-and-roles-screen'>US-IDN01-005 - Users and Roles screen</a><ul><li><a href='#acceptance-criteria-to-test-cases_4'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_4'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_3'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-idn01-006-sign-in-and-application-keys-screen'>US-IDN01-006 - Sign-in and Application Keys screen</a><ul><li><a href='#acceptance-criteria-to-test-cases_5'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_5'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_4'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-idn01-007-application-authentication-server-rules'>US-IDN01-007 - Application authentication: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_6'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_6'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_5'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-idn01-008-user-identity-federation-server-rules'>US-IDN01-008 - User identity federation: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_7'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_7'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_6'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-idn01-009-role-based-access-control-server-rules'>US-IDN01-009 - Role-based access control: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_8'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_8'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_7'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-idn01-010-fine-grained-permissions-server-rules'>US-IDN01-010 - Fine-grained permissions: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_9'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_9'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_8'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-idn01-011-map-host-roles-server-rules'>US-IDN01-011 - Map host roles: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_10'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_10'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_9'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-idn01-012-encryption-platform-rules'>US-IDN01-012 - Encryption: platform rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_11'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_11'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li><li><a href='#us-idn01-013-secure-links-server-rules'>US-IDN01-013 - Secure links: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_12'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_12'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_10'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-idn01-014-ip-allow-listing-network-controls-platform-rules'>US-IDN01-014 - IP allow-listing &amp; network controls: platform rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_13'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_13'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li><li><a href='#us-idn01-015-check-access-input-limits-and-audit-of-sign-in-users-roles-keys-and-security-settings-end-to-end'>US-IDN01-015 - Check access, input limits and audit of sign-in, users, roles, keys and security settings end to end</a><ul><li><a href='#acceptance-criteria-to-test-cases_14'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_14'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li></ul></nav><div class='wrap'><h1 id="test-cases-epic-idn-01-v01">Test cases - EPIC-IDN-01 (v0.1)</h1>
+<p>Built by <code>build_cases.py</code> from <code>stories.json</code> and the tags <code>@tc</code> and <code>@ac</code> in the test files. Do not edit by hand: change the story or the test and run again.</p>
+<h2 id="summary">Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stories</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Acceptance criteria</td>
+<td>122</td>
+</tr>
+<tr>
+<td>Criteria with an automated test case</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Criteria without one (gap)</td>
+<td>122</td>
+</tr>
+<tr>
+<td>Automated test cases found for these stories</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Proposed cases (no test yet)</td>
+<td>296</td>
+</tr>
+</tbody>
+</table>
+<p>Letters (v1.1): per criterion J Jest or Vitest, P pytest, E Playwright (same IDs as the story test plan), S security, C contract; extra cases V validation, N negative or error, W workflow journey, K keyboard.</p>
+<h2 id="us-idn01-001-lgn-01-screen">US-IDN01-001 - LGN-01 screen</h2>
+<p>Type FE | workflow W24, W25 | screens LGN-01</p>
+<h3 id="acceptance-criteria-to-test-cases">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDN01-001-A01</td>
+<td>Given a signed-in user whose role is not in the access list of this screen (A3 Platform administrator, A4 Tenant administrator, A1 Consuming application (system), A2 Developer / integrator), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td>
+<td>TC-IDN01-001-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-001-A02</td>
+<td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td>
+<td>TC-IDN01-001-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-001-N01</td>
+<td>negative or error</td>
+<td>State drawn: Sign-in failed</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-001-V01</td>
+<td>validation</td>
+<td>Any field: Type, length and format as in the contract -&gt; The server answers 422 with the field name</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-001-W01</td>
+<td>workflow</td>
+<td>Journey W24, W25: the steps of the workflow that touch this story (W24 steps of the user)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-idn01-002-users-and-roles-screen">US-IDN01-002 - Users and Roles screen</h2>
+<p>Type FE | workflow W24, W25 | screens PADM-07</p>
+<h3 id="acceptance-criteria-to-test-cases_1">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDN01-002-A01</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Add user; then side panel with checks for the name, a valid e-mail and a duplicate e-mail.</td>
+<td>TC-IDN01-002-J01 (proposed), TC-IDN01-002-E01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-002-A02</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Change role / Suspend access / Send the invitation again; then updates the user and says it is recorded.</td>
+<td>TC-IDN01-002-J02 (proposed), TC-IDN01-002-E02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-002-A03</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Roles tab: New custom role; then side panel; name required; rights ticked; the role appears in the list.</td>
+<td>TC-IDN01-002-J03 (proposed), TC-IDN01-002-E03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-002-A04</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Search, Role and Status filters, sort; then work on the sample users.</td>
+<td>TC-IDN01-002-J04 (proposed), TC-IDN01-002-E04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-002-A05</td>
+<td>Given the Users and Roles screen is open for an allowed role; then host role mapping (Tab): Maps each role of the consuming application to platform roles.</td>
+<td>TC-IDN01-002-J05 (proposed), TC-IDN01-002-E05 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-002-A06</td>
+<td>Given the Users and Roles screen is open for an allowed role; then tenant picker (Selector): Platform administrator only: chooses which tenant's users are shown.</td>
+<td>TC-IDN01-002-J06 (proposed), TC-IDN01-002-E06 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-002-A07</td>
+<td>Given the Users and Roles screen is open for an allowed role; then unmapped roles (Note): An unmapped host role gets only the minimum rights; a changed mapping applies at the next sign-in.</td>
+<td>TC-IDN01-002-J07 (proposed), TC-IDN01-002-E07 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-002-A08</td>
+<td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td>
+<td>TC-IDN01-002-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-002-A09</td>
+<td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td>
+<td>TC-IDN01-002-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-002-A10</td>
+<td>Given repeated wrong sign-ins or an idle session, when the limit or the timeout is reached, then the account is locked or the session ends as set, and the message does not say which part was wrong.</td>
+<td>TC-IDN01-002-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-002-A11</td>
+<td>Given the Users and Roles screen is open for an allowed role; then session notice (Note): The confirm dialog for Change role and Suspend access says that the user's open sessions end immediately.</td>
+<td>TC-IDN01-002-J08 (proposed), TC-IDN01-002-E08 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_1">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-002-N01</td>
+<td>negative or error</td>
+<td>The server refuses the action (permission, validation or limit): the screen shows the message of the contract and keeps the user's input.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-V01</td>
+<td>validation</td>
+<td>Any field: Type, length and format as in the contract -&gt; The server answers 422 with the field name</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-W01</td>
+<td>workflow</td>
+<td>Journey W24, W25: the steps of the workflow that touch this story (W24 steps of the user)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-002-C13</td>
+<td>API-ACC-13</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-C14</td>
+<td>API-ACC-14</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-C01</td>
+<td>API-ACC-01</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-C02</td>
+<td>API-ACC-02</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-C03</td>
+<td>API-ACC-03</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-idn01-003-sign-in-and-application-keys-screen">US-IDN01-003 - Sign-in and Application Keys screen</h2>
+<p>Type FE | workflow W24, W25 | screens PADM-08</p>
+<h3 id="acceptance-criteria-to-test-cases_2">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDN01-003-A01</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: Tabs Application keys / Single sign-in; then switch tab.</td>
+<td>TC-IDN01-003-J01 (proposed), TC-IDN01-003-E01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-003-A02</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: New key; then drawer with validation (name, duplicate, expiry date); then a drawer shows the secret once; afterwards only a masked value is shown.</td>
+<td>TC-IDN01-003-J02 (proposed), TC-IDN01-003-E02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-003-A03</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: Cancel key; then danger confirm, status becomes Cancelled.</td>
+<td>TC-IDN01-003-J03 (proposed), TC-IDN01-003-E03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-003-A04</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: Single sign-in Save / Test the connection; then validates issuer, certificate and attributes, saves, toast; test shows a toast.</td>
+<td>TC-IDN01-003-J04 (proposed), TC-IDN01-003-E04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-003-A05</td>
+<td>Given the Sign-in and Application Keys screen is open for an allowed role; then last used (Column): Shows when each key was last used.</td>
+<td>TC-IDN01-003-J05 (proposed), TC-IDN01-003-E05 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-003-A06</td>
+<td>Given the Sign-in and Application Keys screen is open for an allowed role; then application name (Field): Keys are issued per tenant and per application.</td>
+<td>TC-IDN01-003-J06 (proposed), TC-IDN01-003-E06 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-003-A07</td>
+<td>Given the Sign-in and Application Keys screen is open for an allowed role; then method (Choice): Access key, client credential or signed request.</td>
+<td>TC-IDN01-003-J07 (proposed), TC-IDN01-003-E07 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-003-A08</td>
+<td>Given the Sign-in and Application Keys screen is open for an allowed role; then allowed operations and expiry (Fields): Optional list of operations and optional expiry date.</td>
+<td>TC-IDN01-003-J08 (proposed), TC-IDN01-003-E08 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-003-A09</td>
+<td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td>
+<td>TC-IDN01-003-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-003-A10</td>
+<td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td>
+<td>TC-IDN01-003-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-003-A11</td>
+<td>Given a key, secret, token or password on this screen, when it is shown, listed, logged or exported, then only a masked form appears; a new secret is shown once, at creation, and never again.</td>
+<td>TC-IDN01-003-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-003-A12</td>
+<td>Given repeated wrong sign-ins or an idle session, when the limit or the timeout is reached, then the account is locked or the session ends as set, and the message does not say which part was wrong.</td>
+<td>TC-IDN01-003-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_2">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-003-N01</td>
+<td>negative or error</td>
+<td>State drawn: Expired key</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-N02</td>
+<td>negative or error</td>
+<td>State drawn: Sign-in test failed</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-V01</td>
+<td>validation</td>
+<td>Application name: Keys are issued per tenant and per application. -&gt; Shown beside the field; the server re-checks and answers 422 with the field name</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-V02</td>
+<td>validation</td>
+<td>Allowed operations and expiry: Optional list of operations and optional expiry date. -&gt; Shown beside the field; the server re-checks and answers 422 with the field name</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-W01</td>
+<td>workflow</td>
+<td>Journey W24, W25: the steps of the workflow that touch this story (W24 steps of the user)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_1">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-003-C08</td>
+<td>API-ACC-08</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-C04</td>
+<td>API-ACC-04</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-C05</td>
+<td>API-ACC-05</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-C06</td>
+<td>API-ACC-06</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-C07</td>
+<td>API-ACC-07</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-idn01-004-security-settings-screen">US-IDN01-004 - Security Settings screen</h2>
+<p>Type FE | workflow W24, W25 | screens PADM-09</p>
+<h3 id="acceptance-criteria-to-test-cases_3">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDN01-004-A01</td>
+<td>Given Platform administrator (Full) is on the Security Settings screen, when they use: Encryption and secure-link lists; then editable; Save checks default lifetime is not longer than the longest.</td>
+<td>TC-IDN01-004-J01 (proposed), TC-IDN01-004-E01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-004-A02</td>
+<td>Given Platform administrator (Full) is on the Security Settings screen, when they use: Add address / Remove; then drawer with address or range validation and duplicate check; Remove asks to confirm.</td>
+<td>TC-IDN01-004-J02 (proposed), TC-IDN01-004-E02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-004-A03</td>
+<td>Given Platform administrator (Full) is on the Security Settings screen, when they use: Save; then if the list would not include the admin's own address a warning dialog offers Back or Save anyway.</td>
+<td>TC-IDN01-004-J03 (proposed), TC-IDN01-004-E03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-004-A04</td>
+<td>Given Platform administrator (Full) is on the Security Settings screen, when they use: Discard changes; then restores the saved settings.</td>
+<td>TC-IDN01-004-J04 (proposed), TC-IDN01-004-E04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-004-A05</td>
+<td>Given the Security Settings screen is open for an allowed role; then link lifetimes (Fields): Default and longest lifetime of signed download and preview links.</td>
+<td>TC-IDN01-004-J05 (proposed), TC-IDN01-004-E05 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-004-A06</td>
+<td>Given the Security Settings screen is open for an allowed role; then link rules (Note): One item per link; expired or changed links refused; links can be cancelled and every use recorded.</td>
+<td>TC-IDN01-004-J06 (proposed), TC-IDN01-004-E06 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-004-A07</td>
+<td>Given the Security Settings screen is open for an allowed role; then network allow-list (Table): Addresses or ranges that may reach the console or the interface.</td>
+<td>TC-IDN01-004-J07 (proposed), TC-IDN01-004-E07 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-004-A08</td>
+<td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td>
+<td>TC-IDN01-004-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-004-A09</td>
+<td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td>
+<td>TC-IDN01-004-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-004-A10</td>
+<td>Given a key, secret, token or password on this screen, when it is shown, listed, logged or exported, then only a masked form appears; a new secret is shown once, at creation, and never again.</td>
+<td>TC-IDN01-004-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-004-A11</td>
+<td>Given repeated wrong sign-ins or an idle session, when the limit or the timeout is reached, then the account is locked or the session ends as set, and the message does not say which part was wrong.</td>
+<td>TC-IDN01-004-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_3">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-004-N01</td>
+<td>negative or error</td>
+<td>State drawn: Blocked attempts</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-V01</td>
+<td>validation</td>
+<td>Encryption: Key rotation period and source; keys never appear in screens, logs or exports (FR-164.4). -&gt; Shown beside the field; the server re-checks and answers 422 with the field name</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-V02</td>
+<td>validation</td>
+<td>Link lifetimes: Default and longest lifetime of signed download and preview links. -&gt; Shown beside the field; the server re-checks and answers 422 with the field name</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-W01</td>
+<td>workflow</td>
+<td>Journey W24, W25: the steps of the workflow that touch this story (W24 steps of the user)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_2">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-004-C15</td>
+<td>API-ACC-15</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-C16</td>
+<td>API-ACC-16</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-idn01-005-users-and-roles-screen">US-IDN01-005 - Users and Roles screen</h2>
+<p>Type FE | workflow W24, W25 | screens TADM-07</p>
+<h3 id="acceptance-criteria-to-test-cases_4">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDN01-005-A01</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Add user; then side panel with checks for the name, a valid e-mail and a duplicate e-mail.</td>
+<td>TC-IDN01-005-J01 (proposed), TC-IDN01-005-E01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-005-A02</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Change role / Suspend access / Send the invitation again; then updates the user and says it is recorded.</td>
+<td>TC-IDN01-005-J02 (proposed), TC-IDN01-005-E02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-005-A03</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Roles tab: New custom role; then side panel; name required; rights ticked; the role appears in the list.</td>
+<td>TC-IDN01-005-J03 (proposed), TC-IDN01-005-E03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-005-A04</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Search, Role and Status filters, sort; then work on the sample users.</td>
+<td>TC-IDN01-005-J04 (proposed), TC-IDN01-005-E04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-005-A05</td>
+<td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td>
+<td>TC-IDN01-005-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-005-A06</td>
+<td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td>
+<td>TC-IDN01-005-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-005-A07</td>
+<td>Given repeated wrong sign-ins or an idle session, when the limit or the timeout is reached, then the account is locked or the session ends as set, and the message does not say which part was wrong.</td>
+<td>TC-IDN01-005-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-005-A08</td>
+<td>Given the Users and Roles screen is open for an allowed role; then session notice (Note): The confirm dialog for Change role and Suspend access says that the user's open sessions end immediately.</td>
+<td>TC-IDN01-005-J05 (proposed), TC-IDN01-005-E05 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_4">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-005-N01</td>
+<td>negative or error</td>
+<td>The server refuses the action (permission, validation or limit): the screen shows the message of the contract and keeps the user's input.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-V01</td>
+<td>validation</td>
+<td>Any field: Type, length and format as in the contract -&gt; The server answers 422 with the field name</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-W01</td>
+<td>workflow</td>
+<td>Journey W24, W25: the steps of the workflow that touch this story (W24 steps of the user)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_3">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-005-C13</td>
+<td>API-ACC-13</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-C14</td>
+<td>API-ACC-14</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-C01</td>
+<td>API-ACC-01</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-C02</td>
+<td>API-ACC-02</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-C03</td>
+<td>API-ACC-03</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-idn01-006-sign-in-and-application-keys-screen">US-IDN01-006 - Sign-in and Application Keys screen</h2>
+<p>Type FE | workflow W24, W25 | screens TADM-08</p>
+<h3 id="acceptance-criteria-to-test-cases_5">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDN01-006-A01</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: Tabs Application keys / Single sign-in; then switch tab.</td>
+<td>TC-IDN01-006-J01 (proposed), TC-IDN01-006-E01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-006-A02</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: New key; then drawer with validation (name, duplicate, expiry date); then a drawer shows the secret once; afterwards only a masked value is shown.</td>
+<td>TC-IDN01-006-J02 (proposed), TC-IDN01-006-E02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-006-A03</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: Cancel key; then danger confirm, status becomes Cancelled.</td>
+<td>TC-IDN01-006-J03 (proposed), TC-IDN01-006-E03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-006-A04</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: Single sign-in Save / Test the connection; then validates issuer, certificate and attributes, saves, toast; test shows a toast.</td>
+<td>TC-IDN01-006-J04 (proposed), TC-IDN01-006-E04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-006-A05</td>
+<td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td>
+<td>TC-IDN01-006-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-006-A06</td>
+<td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td>
+<td>TC-IDN01-006-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-006-A07</td>
+<td>Given a key, secret, token or password on this screen, when it is shown, listed, logged or exported, then only a masked form appears; a new secret is shown once, at creation, and never again.</td>
+<td>TC-IDN01-006-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-006-A08</td>
+<td>Given repeated wrong sign-ins or an idle session, when the limit or the timeout is reached, then the account is locked or the session ends as set, and the message does not say which part was wrong.</td>
+<td>TC-IDN01-006-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_5">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-006-N01</td>
+<td>negative or error</td>
+<td>State drawn: Expired key</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-N02</td>
+<td>negative or error</td>
+<td>State drawn: Sign-in test failed</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-V01</td>
+<td>validation</td>
+<td>Application name: Keys are issued per tenant and per application. -&gt; Shown beside the field; the server re-checks and answers 422 with the field name</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-V02</td>
+<td>validation</td>
+<td>Allowed operations and expiry: Optional list of operations and optional expiry date. -&gt; Shown beside the field; the server re-checks and answers 422 with the field name</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-W01</td>
+<td>workflow</td>
+<td>Journey W24, W25: the steps of the workflow that touch this story (W24 steps of the user)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_4">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-006-C08</td>
+<td>API-ACC-08</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-C04</td>
+<td>API-ACC-04</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-C05</td>
+<td>API-ACC-05</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-C06</td>
+<td>API-ACC-06</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-C07</td>
+<td>API-ACC-07</td>
+<td>Playwright</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-idn01-007-application-authentication-server-rules">US-IDN01-007 - Application authentication: server rules</h2>
+<p>Type BE | workflow W24, W25 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_6">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDN01-007-A01</td>
+<td>Given a signed-in user whose role is not in the access list of this screen (A3 Platform administrator, A4 Tenant administrator, A1 Consuming application (system), A2 Developer / integrator), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td>
+<td>TC-IDN01-007-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-007-A02</td>
+<td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td>
+<td>TC-IDN01-007-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-007-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Application authentication (SEC-01); when the caller uses it, the platform will refuse any request that carries no valid proof of identity and will say which check failed without revealing secrets.</td>
+<td>TC-IDN01-007-J01 (proposed), TC-IDN01-007-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-007-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Application authentication (SEC-01); when the caller uses it, a key will belong to one tenant, will be shown in full only once at creation, and will be revocable at any time.</td>
+<td>TC-IDN01-007-J02 (proposed), TC-IDN01-007-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_6">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-007-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-007-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-007-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-007-N04</td>
+<td>negative or error</td>
+<td>The administrator tries to give a right they do not hold. The platform refuses and says so.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-007-N05</td>
+<td>negative or error</td>
+<td>The person should only reach one collection. The administrator narrows access to that collection.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-007-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-007-W01</td>
+<td>workflow</td>
+<td>Journey W24, W25: the steps of the workflow that touch this story (W24 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_5">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-007-C17</td>
+<td>API-ACC-17</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-idn01-008-user-identity-federation-server-rules">US-IDN01-008 - User identity federation: server rules</h2>
+<p>Type BE | workflow W24, W25 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_7">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDN01-008-A01</td>
+<td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td>
+<td>TC-IDN01-008-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-008-A02</td>
+<td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td>
+<td>TC-IDN01-008-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-008-A03</td>
+<td>Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.</td>
+<td>TC-IDN01-008-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-008-A04</td>
+<td>Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result.</td>
+<td>TC-IDN01-008-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-008-A05</td>
+<td>Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result.</td>
+<td>TC-IDN01-008-S05 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-008-A06</td>
+<td>Given an address, key or setting for an outside system, when the platform calls it, then the call times out, a failure is handled without showing internal detail, and an address outside the allowed list is refused.</td>
+<td>TC-IDN01-008-S06 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-008-A07</td>
+<td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td>
+<td>TC-IDN01-008-S07 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-008-A08</td>
+<td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td>
+<td>TC-IDN01-008-S08 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-008-A09</td>
+<td>Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.</td>
+<td>TC-IDN01-008-S09 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-008-A10</td>
+<td>Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result.</td>
+<td>TC-IDN01-008-S10 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-008-A11</td>
+<td>Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result.</td>
+<td>TC-IDN01-008-S11 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-008-A12</td>
+<td>Given an address, key or setting for an outside system, when the platform calls it, then the call times out, a failure is handled without showing internal detail, and an address outside the allowed list is refused.</td>
+<td>TC-IDN01-008-S12 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-008-A13</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use User identity federation (SEC-02); when the caller uses it, the platform will accept users signed in to the host application by passing their identity token through (SEC-02).</td>
+<td>TC-IDN01-008-J01 (proposed), TC-IDN01-008-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-008-A14</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use User identity federation (SEC-02); when the caller uses it, the platform will accept an identity token only if it is correctly signed, not expired and issued for the right tenant.</td>
+<td>TC-IDN01-008-J02 (proposed), TC-IDN01-008-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-008-A15</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use User identity federation (SEC-02); when the caller uses it, each sign-in will be recorded with the user, the method and the result.</td>
+<td>TC-IDN01-008-J03 (proposed), TC-IDN01-008-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_7">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-008-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-N04</td>
+<td>negative or error</td>
+<td>The administrator tries to give a right they do not hold. The platform refuses and says so.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-N05</td>
+<td>negative or error</td>
+<td>The person should only reach one collection. The administrator narrows access to that collection.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-W01</td>
+<td>workflow</td>
+<td>Journey W24, W25: the steps of the workflow that touch this story (W24 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_6">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-008-C18</td>
+<td>API-ACC-18</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-C15</td>
+<td>API-ACC-15</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-C16</td>
+<td>API-ACC-16</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-idn01-009-role-based-access-control-server-rules">US-IDN01-009 - Role-based access control: server rules</h2>
+<p>Type BE | workflow W24, W25 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_8">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDN01-009-A01</td>
+<td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td>
+<td>TC-IDN01-009-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-009-A02</td>
+<td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td>
+<td>TC-IDN01-009-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-009-A03</td>
+<td>Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.</td>
+<td>TC-IDN01-009-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-009-A04</td>
+<td>Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result.</td>
+<td>TC-IDN01-009-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-009-A05</td>
+<td>Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result.</td>
+<td>TC-IDN01-009-S05 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-009-A06</td>
+<td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td>
+<td>TC-IDN01-009-S06 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-009-A07</td>
+<td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td>
+<td>TC-IDN01-009-S07 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-009-A08</td>
+<td>Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.</td>
+<td>TC-IDN01-009-S08 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-009-A09</td>
+<td>Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result.</td>
+<td>TC-IDN01-009-S09 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-009-A10</td>
+<td>Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result.</td>
+<td>TC-IDN01-009-S10 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-009-A11</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Role-based access control (SEC-03); when the caller uses it, the platform will let a tenant administrator create custom roles from a list of available rights (SEC-03).</td>
+<td>TC-IDN01-009-J01 (proposed), TC-IDN01-009-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-009-A12</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Role-based access control (SEC-03); when the caller uses it, a person will not be able to give another person more rights than they hold themselves.</td>
+<td>TC-IDN01-009-J02 (proposed), TC-IDN01-009-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-009-A13</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Role-based access control (SEC-03); when the caller uses it, changes to roles and role assignments will be recorded in the audit trail.</td>
+<td>TC-IDN01-009-J03 (proposed), TC-IDN01-009-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-009-A14</td>
+<td>Given a role removed from a user, a changed role set or a suspended access, when the change is saved, then every open session of the user ends at once through the shared session-end function and an audit entry is written.</td>
+<td>TC-IDN01-009-S11 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_8">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-009-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-N04</td>
+<td>negative or error</td>
+<td>The administrator tries to give a right they do not hold. The platform refuses and says so.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-N05</td>
+<td>negative or error</td>
+<td>The person should only reach one collection. The administrator narrows access to that collection.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-W01</td>
+<td>workflow</td>
+<td>Journey W24, W25: the steps of the workflow that touch this story (W24 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_7">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-009-C04</td>
+<td>API-ACC-04</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-C05</td>
+<td>API-ACC-05</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-C06</td>
+<td>API-ACC-06</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-C07</td>
+<td>API-ACC-07</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-C01</td>
+<td>API-ACC-01</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-C02</td>
+<td>API-ACC-02</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-C03</td>
+<td>API-ACC-03</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-idn01-010-fine-grained-permissions-server-rules">US-IDN01-010 - Fine-grained permissions: server rules</h2>
+<p>Type BE | workflow W24, W25 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_9">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDN01-010-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Fine-grained permissions (SEC-04); when the caller uses it, the platform will let permissions be set on a collection, a document, a version and a section (SEC-04).</td>
+<td>TC-IDN01-010-J01 (proposed), TC-IDN01-010-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-010-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Fine-grained permissions (SEC-04); when the caller uses it, a permission set at a lower level will be able to narrow or widen the access given at the level above, by clear rules.</td>
+<td>TC-IDN01-010-J02 (proposed), TC-IDN01-010-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-010-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Fine-grained permissions (SEC-04); when the caller uses it, search, comparison and export will respect these permissions and never reveal restricted text.</td>
+<td>TC-IDN01-010-J03 (proposed), TC-IDN01-010-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-010-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Fine-grained permissions (SEC-04); when the caller uses it, the platform will show an administrator who can reach a given item and why.</td>
+<td>TC-IDN01-010-J04 (proposed), TC-IDN01-010-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-010-A05</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-IDN01-010-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-010-A06</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-IDN01-010-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-010-A07</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-IDN01-010-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-010-A08</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-IDN01-010-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_9">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-010-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-010-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-010-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-010-N04</td>
+<td>negative or error</td>
+<td>The administrator tries to give a right they do not hold. The platform refuses and says so.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-010-N05</td>
+<td>negative or error</td>
+<td>The person should only reach one collection. The administrator narrows access to that collection.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-010-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-010-W01</td>
+<td>workflow</td>
+<td>Journey W24, W25: the steps of the workflow that touch this story (W24 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_8">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-010-C08</td>
+<td>API-ACC-08</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-idn01-011-map-host-roles-server-rules">US-IDN01-011 - Map host roles: server rules</h2>
+<p>Type BE | workflow W24, W25 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_10">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDN01-011-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Map host roles (SEC-05); when the caller uses it, the platform will apply a changed mapping at the next sign-in of each user.</td>
+<td>TC-IDN01-011-J01 (proposed), TC-IDN01-011-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-011-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Map host roles (SEC-05); when the caller uses it, the mapping will be kept separately for each tenant.</td>
+<td>TC-IDN01-011-J02 (proposed), TC-IDN01-011-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-011-A03</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-IDN01-011-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-011-A04</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-IDN01-011-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-011-A05</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-IDN01-011-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-011-A06</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-IDN01-011-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_10">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-011-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-011-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-011-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-011-N04</td>
+<td>negative or error</td>
+<td>The administrator tries to give a right they do not hold. The platform refuses and says so.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-011-N05</td>
+<td>negative or error</td>
+<td>The person should only reach one collection. The administrator narrows access to that collection.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-011-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-011-W01</td>
+<td>workflow</td>
+<td>Journey W24, W25: the steps of the workflow that touch this story (W24 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_9">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-011-C13</td>
+<td>API-ACC-13</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-011-C14</td>
+<td>API-ACC-14</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-idn01-012-encryption-platform-rules">US-IDN01-012 - Encryption: platform rules</h2>
+<p>Type BE | workflow W24, W25 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_11">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDN01-012-A01</td>
+<td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td>
+<td>TC-IDN01-012-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-012-A02</td>
+<td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td>
+<td>TC-IDN01-012-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-012-A03</td>
+<td>Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.</td>
+<td>TC-IDN01-012-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-012-A04</td>
+<td>Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result.</td>
+<td>TC-IDN01-012-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-012-A05</td>
+<td>Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result.</td>
+<td>TC-IDN01-012-S05 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-012-A06</td>
+<td>Given a file that is uploaded or downloaded here, when it is processed, then its type and size are checked by content, it is stored outside the web path, and only a person with the right can download it.</td>
+<td>TC-IDN01-012-S06 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-012-A07</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Encryption (SEC-06); when the caller uses it, the platform will encrypt all data sent to and from the platform (SEC-06).</td>
+<td>TC-IDN01-012-J01 (proposed), TC-IDN01-012-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-012-A08</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Encryption (SEC-06); when the caller uses it, the platform will encrypt all stored documents, outputs and records (SEC-06).</td>
+<td>TC-IDN01-012-J02 (proposed), TC-IDN01-012-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-012-A09</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Encryption (SEC-06); when the caller uses it, keys will never appear in logs, screens or exported files.</td>
+<td>TC-IDN01-012-J03 (proposed), TC-IDN01-012-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_11">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-012-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-012-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-012-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-012-N04</td>
+<td>negative or error</td>
+<td>The administrator tries to give a right they do not hold. The platform refuses and says so.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-012-N05</td>
+<td>negative or error</td>
+<td>The person should only reach one collection. The administrator narrows access to that collection.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-012-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-012-W01</td>
+<td>workflow</td>
+<td>Journey W24, W25: the steps of the workflow that touch this story (W24 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-idn01-013-secure-links-server-rules">US-IDN01-013 - Secure links: server rules</h2>
+<p>Type BE | workflow W24, W25 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_12">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDN01-013-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Secure links (SEC-07); when the caller uses it, the platform will refuse a link that has expired or has been altered, and will say which.</td>
+<td>TC-IDN01-013-J01 (proposed), TC-IDN01-013-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-013-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Secure links (SEC-07); when the caller uses it, the platform will let an authorised user cancel a link before it expires.</td>
+<td>TC-IDN01-013-J02 (proposed), TC-IDN01-013-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-013-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Secure links (SEC-07); when the caller uses it, each use of a link will be recorded in the audit trail.</td>
+<td>TC-IDN01-013-J03 (proposed), TC-IDN01-013-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-013-A04</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-IDN01-013-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-013-A05</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-IDN01-013-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-013-A06</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-IDN01-013-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-013-A07</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-IDN01-013-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_12">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-013-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-013-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-013-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-013-N04</td>
+<td>negative or error</td>
+<td>The administrator tries to give a right they do not hold. The platform refuses and says so.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-013-N05</td>
+<td>negative or error</td>
+<td>The person should only reach one collection. The administrator narrows access to that collection.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-013-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-013-W01</td>
+<td>workflow</td>
+<td>Journey W24, W25: the steps of the workflow that touch this story (W24 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_10">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-013-C34</td>
+<td>API-DOC-34</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-013-C35</td>
+<td>API-DOC-35</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-idn01-014-ip-allow-listing-network-controls-platform-rules">US-IDN01-014 - IP allow-listing &amp; network controls: platform rules</h2>
+<p>Type BE | workflow W24, W25 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_13">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDN01-014-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use IP allow-listing &amp; network controls (SEC-08); when the caller uses it, the platform will refuse requests from other addresses even when the sign-in proof is valid.</td>
+<td>TC-IDN01-014-J01 (proposed), TC-IDN01-014-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-014-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use IP allow-listing &amp; network controls (SEC-08); when the caller uses it, the platform will warn an administrator before saving a list that would block their own current address.</td>
+<td>TC-IDN01-014-J02 (proposed), TC-IDN01-014-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-014-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use IP allow-listing &amp; network controls (SEC-08); when the caller uses it, every refused request will be recorded with the address and the time.</td>
+<td>TC-IDN01-014-J03 (proposed), TC-IDN01-014-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_13">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-014-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-014-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-014-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-014-N04</td>
+<td>negative or error</td>
+<td>The administrator tries to give a right they do not hold. The platform refuses and says so.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-014-N05</td>
+<td>negative or error</td>
+<td>The person should only reach one collection. The administrator narrows access to that collection.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-014-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-014-W01</td>
+<td>workflow</td>
+<td>Journey W24, W25: the steps of the workflow that touch this story (W24 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-idn01-015-check-access-input-limits-and-audit-of-sign-in-users-roles-keys-and-security-settings-end-to-end">US-IDN01-015 - Check access, input limits and audit of sign-in, users, roles, keys and security settings end to end</h2>
+<p>Type INT | workflow W24, W25 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_14">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDN01-015-A01</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-IDN01-015-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-015-A02</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-IDN01-015-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-015-A03</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-IDN01-015-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IDN01-015-A04</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-IDN01-015-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_14">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-015-N01</td>
+<td>negative or error</td>
+<td>A test fails: the owner of the contract is the first suspect (contract rule); the defect goes to the story that owns the contract.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-IDN01-015-W01</td>
+<td>workflow</td>
+<td>Journey W24, W25: the steps of the workflow that touch this story (end-to-end run of W24, W25)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

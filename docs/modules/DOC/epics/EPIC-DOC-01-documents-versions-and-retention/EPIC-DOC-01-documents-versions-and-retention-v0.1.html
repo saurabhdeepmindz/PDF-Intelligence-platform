@@ -1,0 +1,375 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>EPIC-DOC-01 Document repository, versions, retention and recycle bin</title><style>
+:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--blue:#1F4FBF;--line:#cfdede}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}
+header.top p{margin:0;opacity:.9}.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0}
+nav.toc a{display:inline-block;margin:2px 10px 2px 0;color:var(--teal);text-decoration:none;font-size:13px}
+h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:34px}
+h3{color:var(--teal);margin-top:26px}h4{color:var(--teal);margin-top:22px}h5{margin:14px 0 4px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}
+th{background:var(--teal);color:#fff;text-align:left;padding:7px 9px}td{border:1px solid var(--line);padding:6px 9px;vertical-align:top}
+table.hdr td:first-child{background:#e6f2f2;font-weight:600;width:200px}
+.blue{color:var(--blue)}code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}
+pre{background:#fff;border:1px solid var(--line);padding:10px;overflow:auto;font-size:12.5px}
+figure{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line)}figcaption{font-size:13px;color:#445;margin-top:6px;text-align:left}
+.note{font-style:italic;color:#445;margin:6px 0}.cn{font-size:13px;color:#445}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-right:8px;margin-top:10px}
+@media print{header.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav.toc{display:none}}
+
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid #cfdede;padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid #cfdede}
+nav.side a{display:block;color:#1c2b2b;text-decoration:none;padding:3px 8px;border-radius:4px}nav.side a:hover{background:#eef6f6}
+nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.layout nav.toc{display:none}.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;box-shadow:4px 0 16px #0004}
+nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px}}
+@media print{nav.side,.menubtn{display:none}.layout{display:block}}
+</style></head><body>
+<header class='top'><div class='wrap' style='padding:0 16px'><h1>EPIC-DOC-01 Document repository, versions, retention and recycle bin</h1><p>PDF Intelligence Platform</p>
+<a class='btn' href='EPIC-DOC-01-documents-versions-and-retention-v0.1.docx'>Download Word file</a>
+<a class='btn' href='../index.html'>Epics of this module</a>
+</div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><ul><li><a href='#m1'>FRD Feature IDs</a></li><li><a href='#m2'>Screens in this EPIC</a></li></ul></li><li><a href='#2'>Section 1 - EPIC Name</a></li><li><a href='#3'>Section 2 - Initiative Reference</a></li><li><a href='#4'>Section 3 - Summary</a></li><li><a href='#5'>Section 4 - Business Context</a></li><li><a href='#6'>Section 5 - Key Actors</a></li><li><a href='#7'>Section 6 - High-Level Flow</a></li><li><a href='#8'>Section 7 - Pre-requisites</a></li><li><a href='#9'>Section 8 - Trigger</a></li><li><a href='#10'>Section 9 - Scope</a></li><li><a href='#11'>Section 10 - Module / Package Name</a></li><li><a href='#12'>Section 11 - Integration Domains</a></li><li><a href='#13'>Section 12 - Acceptance Criteria</a></li><li><a href='#14'>Section 13 - NFRs</a></li><li><a href='#15'>Section 14 - Business Value</a></li><li><a href='#16'>Section 15 - Integration with Other EPICs</a></li><li><a href='#17'>Section 16 - Out of Scope</a></li><li><a href='#18'>Section 17 - Risks</a></li></ul></nav><div class='wrap'>
+<p class='cn'>Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation.</p>
+<nav class='toc'><b>Contents:</b> <a href='#0'>TADM-24 - Documents (WF-24)</a> <a href='#1'>TADM-27 - Retention and Recycle Bin (WF-27)</a> <a href='#2'>Section 1 - EPIC Name</a> <a href='#3'>Section 2 - Initiative Reference</a> <a href='#4'>Section 3 - Summary</a> <a href='#5'>Section 4 - Business Context</a> <a href='#6'>Section 5 - Key Actors</a> <a href='#7'>Section 6 - High-Level Flow</a> <a href='#8'>Section 7 - Pre-requisites</a> <a href='#9'>Section 8 - Trigger</a> <a href='#10'>Section 9 - Scope</a> <a href='#11'>Section 10 - Module / Package Name</a> <a href='#12'>Section 11 - Integration Domains</a> <a href='#13'>Section 12 - Acceptance Criteria</a> <a href='#14'>Section 13 - NFRs</a> <a href='#15'>Section 14 - Business Value</a> <a href='#16'>Section 15 - Integration with Other EPICs</a> <a href='#17'>Section 16 - Out of Scope</a> <a href='#18'>Section 17 - Risks</a> <a href='#19'>Appendix A - Traceability (RTM rows)</a> <a href='#20'>Appendix B - Open Points</a></nav>
+<table class='hdr'>
+<tr><td>EPIC ID</td><td>EPIC-DOC-01</td></tr>
+<tr><td>EPIC name</td><td>Document repository, versions, retention and recycle bin</td></tr>
+<tr><td>Module</td><td>M003 Document Repository, Versioning &amp; Lifecycle</td></tr>
+<tr><td>Client</td><td>KCHSL (first tenant)</td></tr>
+<tr><td>Author</td><td>Deepmindz presales</td></tr>
+<tr><td>Version</td><td>0.1 - Draft for review (11 Dec 2026)</td></tr>
+<tr><td>Releases</td><td>R1: 6, R2: 2 (8 features, 36 requirements)</td></tr>
+<tr><td>Actors</td><td>A4 Tenant administrator, A1 Consuming application (system), A5 Content reviewer / publisher</td></tr>
+<tr><td>Screens</td><td>TADM-24, TADM-27</td></tr>
+<tr><td>Sources</td><td>FRD v1.4, high-fidelity screens, IA workflows, HLD v1.5, API contract draft, Secure coding baseline v0.2, Project Structure v1.1</td></tr>
+</table>
+<h3 id='m1'>FRD Feature IDs</h3>
+<p>The FRD feature numbers are the spine of this epic. Every requirement of these features belongs to this epic and to no other.</p>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>FR family</th><th>Name</th><th>Release</th><th>Requirements</th></tr>
+<tr><td>REP-01</td><td>FR-017</td><td>Secure document storage</td><td>R1</td><td>5</td></tr>
+<tr><td>REP-02</td><td>FR-018</td><td>Document metadata catalogue</td><td>R1</td><td>5</td></tr>
+<tr><td>REP-03</td><td>FR-019</td><td>Version management</td><td>R1</td><td>4</td></tr>
+<tr><td>REP-04</td><td>FR-020</td><td>Version linkage for dependent data</td><td>R1</td><td>4</td></tr>
+<tr><td>REP-05</td><td>FR-021</td><td>Document lifecycle states</td><td>R1</td><td>5</td></tr>
+<tr><td>REP-06</td><td>FR-022</td><td>Retention &amp; legal hold</td><td>R2</td><td>5</td></tr>
+<tr><td>REP-07</td><td>FR-023</td><td>Soft delete &amp; restore</td><td>R2</td><td>4</td></tr>
+<tr><td>REP-08</td><td>FR-024</td><td>Pluggable storage backends</td><td>R1</td><td>4</td></tr>
+</table></div>
+<p>Count: 8 features, 36 requirements. Text in blue is a suggestion that KCHSL has not confirmed.</p>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Statement</th><th>Release</th></tr>
+<tr><td>FR-017.1</td><td>The platform shall store original files and all derived outputs, including text, images and structured data (REP-01).</td><td>R1</td></tr>
+<tr><td>FR-017.2</td><td>All stored content shall be encrypted at rest (REP-01).</td><td>R1</td></tr>
+<tr><td>FR-017.3</td><td>Stored content shall be isolated by tenant, so that no request can reach another tenant&#x27;s content (REP-01).</td><td>R1</td></tr>
+<tr><td>FR-017.4</td><td><span class="blue">The platform shall support keys held by the customer, subject to the answer to the query on key ownership.</span></td><td>R1</td></tr>
+<tr><td>FR-017.5</td><td><span class="blue">Every read and write of stored content shall be written to the audit record.</span></td><td>R1</td></tr>
+<tr><td>FR-018.1</td><td>The platform shall keep a catalogue entry for every document, with its metadata, uploader, dates, size and page count (REP-02).</td><td>R1</td></tr>
+<tr><td>FR-018.2</td><td>The catalogue shall be searchable (REP-02).</td><td>R1</td></tr>
+<tr><td>FR-018.3</td><td>Each entry shall show the processing history of the document (REP-02).</td><td>R1</td></tr>
+<tr><td>FR-018.4</td><td><span class="blue">A catalogue search shall return only the documents of the caller&#x27;s tenant that the caller may see.</span></td><td>R1</td></tr>
+<tr><td>FR-018.5</td><td><span class="blue">Results shall be returned in pages, with an agreed maximum page size.</span></td><td>R1</td></tr>
+<tr><td>FR-019.1</td><td>The platform shall accept a new version of an existing document under the same document number (REP-03).</td><td>R1</td></tr>
+<tr><td>FR-019.2</td><td>The platform shall keep the version number, date and uploader of every version (REP-03).</td><td>R1</td></tr>
+<tr><td>FR-019.3</td><td>The platform shall keep the previous files and keep them retrievable (REP-03).</td><td>R1</td></tr>
+<tr><td>FR-019.4</td><td><span class="blue">One version of a document shall always be marked as the current version, and the caller may ask for any earlier version by number.</span></td><td>R1</td></tr>
+<tr><td>FR-020.1</td><td>The platform shall tie structures, annotations and feedback to the exact version of the document on which they were created (REP-04).</td><td>R1</td></tr>
+<tr><td>FR-020.2</td><td>The platform shall preserve this dependent data when a new version of the document arrives (REP-04).</td><td>R1</td></tr>
+<tr><td>FR-020.3</td><td><span class="blue">A request for dependent data shall name the version, and shall default to the current version when none is named.</span></td><td>R1</td></tr>
+<tr><td>FR-020.4</td><td><span class="blue">The carrying over of dependent data to a new version shall be a separate action that a person chooses, if the customer agrees to it.</span></td><td>R1</td></tr>
+<tr><td>FR-021.1</td><td>The platform shall give every document one of the states Draft, In Review, Approved, Published, Archived or Deleted (REP-05).</td><td>R1</td></tr>
+<tr><td>FR-021.2</td><td>The allowed transitions between states shall be configurable (REP-05).</td><td>R1</td></tr>
+<tr><td>FR-021.3</td><td><span class="blue">A transition that is not allowed shall be refused with a clear reason.</span></td><td>R1</td></tr>
+<tr><td>FR-021.4</td><td><span class="blue">Every change of state shall be recorded with the person, time and, where given, a comment.</span></td><td>R1</td></tr>
+<tr><td>FR-021.5</td><td><span class="blue">Moves between states shall be limited to the roles that the tenant permits.</span></td><td>R1</td></tr>
+<tr><td>FR-022.1</td><td>The platform shall support retention policies set at tenant level (REP-06).</td><td>R2</td></tr>
+<tr><td>FR-022.2</td><td>The platform shall purge documents automatically when their retention period ends (REP-06).</td><td>R2</td></tr>
+<tr><td>FR-022.3</td><td>The platform shall allow a legal hold on a document, and a document on hold shall not be deleted by any route (REP-06).</td><td>R2</td></tr>
+<tr><td>FR-022.4</td><td><span class="blue">The platform shall list the documents due to be purged ahead of the purge date, so that a person can review them.</span></td><td>R2</td></tr>
+<tr><td>FR-022.5</td><td><span class="blue">Each purge and each hold or release shall be written to the audit record.</span></td><td>R2</td></tr>
+<tr><td>FR-023.1</td><td>The platform shall move a deleted document to a recycle bin instead of removing it at once (REP-07).</td><td>R2</td></tr>
+<tr><td>FR-023.2</td><td>The platform shall allow a deleted document to be restored within a configurable window (REP-07).</td><td>R2</td></tr>
+<tr><td>FR-023.3</td><td><span class="blue">A document in the recycle bin shall not appear in searches or lists except in the recycle bin view.</span></td><td>R2</td></tr>
+<tr><td>FR-023.4</td><td><span class="blue">A document on legal hold shall not be moved out of the recycle bin to permanent removal.</span></td><td>R2</td></tr>
+<tr><td>FR-024.1</td><td>The platform shall offer the same storage features over local disk, NFS, S3-compatible object storage and Azure or GCP storage (REP-08).</td><td>R1</td></tr>
+<tr><td>FR-024.2</td><td>The storage backend shall be chosen for each deployment (REP-08).</td><td>R1</td></tr>
+<tr><td>FR-024.3</td><td><span class="blue">A new storage backend shall be addable without changes to the other modules.</span></td><td>R1</td></tr>
+<tr><td>FR-024.4</td><td><span class="blue">The platform shall run a connection check on the chosen storage at start-up and report a clear message if it fails.</span></td><td>R1</td></tr>
+</table></div>
+<h3 id='m2'>Screens in this EPIC</h3>
+<h4 id='0'>TADM-24 - Documents (WF-24)</h4>
+<p>Live page (the master; the pictures are snapshots): <a href="https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-24-documents.html" target="_blank" rel="noopener">https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-24-documents.html</a></p>
+<p>See every document of the tenant, where it is in processing and act on it. Shows only the tenant&#x27;s own documents. A failed document says why in plain words.</p>
+<figure><a href='images/tadm-24-list.png' target='_blank'><img src='images/tadm-24-list.png' alt='TADM-24: Documents'></a><figcaption>TADM-24: Documents <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-24-documents.html' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<figure><a href='images/tadm-24-delete.png' target='_blank'><img src='images/tadm-24-delete.png' alt='TADM-24: Move to recycle bin'></a><figcaption>TADM-24: Move to recycle bin <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-24-documents.html#delete' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<figure><a href='images/tadm-24-upload.png' target='_blank'><img src='images/tadm-24-upload.png' alt='TADM-24: Upload a document'></a><figcaption>TADM-24: Upload a document <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-24-documents.html#upload' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<div style='overflow-x:auto'><table><tr><th>#</th><th>Element</th><th>Control</th><th>FRD</th><th>What it does</th></tr>
+<tr><td>1</td><td>Filters</td><td>Filter bar</td><td>FR-178.1</td><td>Narrow the list by status, type and date, and search.</td></tr>
+<tr><td>2</td><td>Status</td><td>Tag</td><td>FR-178.1</td><td>Waiting, processing, completed or failed, with the document&#x27;s status.</td></tr>
+<tr><td>3</td><td>Where it is</td><td>Column</td><td>FR-178.2</td><td>The current step, or the reason for a failure in plain words.</td></tr>
+<tr><td>4</td><td>Re-run</td><td>Button</td><td>FR-178.3</td><td>Runs a failed job again; repeated re-runs are limited and recorded (FR-178.4).</td></tr>
+<tr><td>5</td><td>More actions</td><td>Menu</td><td>FR-023.1</td><td><span class="blue">Move a document to the recycle bin, or put it on legal hold (FR-022.3).</span></td></tr>
+</table></div>
+<p>States drawn: Documents; Failed only; Move to recycle bin; Upload a document; No documents yet; Loading; Delete refused (legal hold); Re-run limit reached; Tenant suspended; Panel - details; Panel - processing; Panel - failed; Panel - re-run limit reached; Panel - versions; Panel - on legal hold; Panel - in the recycle bin; Panel - not found; Confirm re-run; Confirm legal hold; Confirm move to recycle bin.</p>
+<h4 id='1'>TADM-27 - Retention and Recycle Bin (WF-27)</h4>
+<p>Live page (the master; the pictures are snapshots): <a href="https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-27-retention-and-recycle-bin.html" target="_blank" rel="noopener">https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-27-retention-and-recycle-bin.html</a></p>
+<p>Set how long documents are kept, review what is due to be removed and restore deleted ones. A document on legal hold is never removed by any route. Every removal or hold is recorded.</p>
+<figure><a href='images/tadm-27-policy.png' target='_blank'><img src='images/tadm-27-policy.png' alt='TADM-27: Policy'></a><figcaption>TADM-27: Policy <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-27-retention-and-recycle-bin.html' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<figure><a href='images/tadm-27-shorten-confirm.png' target='_blank'><img src='images/tadm-27-shorten-confirm.png' alt='TADM-27: Shorten the period'></a><figcaption>TADM-27: Shorten the period <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-27-retention-and-recycle-bin.html#shorten-confirm' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<figure><a href='images/tadm-27-restore-confirm.png' target='_blank'><img src='images/tadm-27-restore-confirm.png' alt='TADM-27: Restore confirmation'></a><figcaption>TADM-27: Restore confirmation <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-27-retention-and-recycle-bin.html#restore-confirm' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<div style='overflow-x:auto'><table><tr><th>#</th><th>Element</th><th>Control</th><th>FRD</th><th>What it does</th></tr>
+<tr><td>1</td><td>Retention policy</td><td>Tab</td><td>FR-022.1</td><td>The retention period of the tenant; documents are removed automatically at its end (FR-022.2).</td></tr>
+<tr><td>2</td><td>Due to be removed</td><td>Tab</td><td>FR-022.4</td><td>Documents due for removal, listed ahead of the date so a person can review them.</td></tr>
+<tr><td>3</td><td>Legal hold</td><td>Column</td><td>FR-022.3</td><td>Put a document on hold or release it.</td></tr>
+<tr><td>4</td><td>Recycle bin</td><td>Tab</td><td>FR-023.1</td><td>Deleted documents, restorable within a set window (FR-023.2).</td></tr>
+<tr><td>5</td><td>Audit</td><td>Note</td><td>FR-022.5</td><td>Each removal, hold and release is written to the audit record.</td></tr>
+</table></div>
+<p>States drawn: Policy; Due to be removed; Recycle bin; Shorten the period; Restore confirmation; Restore no longer possible; Removal refused (legal hold); Remove for good; Nothing due to be removed; Recycle bin empty; Tenant suspended.</p>
+<h4 id='2'>Section 1 - EPIC Name</h4>
+<p>Document repository, versions, retention and recycle bin.</p>
+<h4 id='3'>Section 2 - Initiative Reference</h4>
+<p>PDF Intelligence Platform, first release for KCHSL, stream 1 (APIs and administration consoles). FRD module M003. Features: REP-01, REP-02, REP-03, REP-04, REP-05, REP-06, REP-07, REP-08.</p>
+<h4 id='4'>Section 3 - Summary</h4>
+<p>Secure, tenant-isolated storage of original files, derived artefacts and their versions, with lifecycle rules for retention and deletion.</p>
+<p>The consuming application sends a new file under the number of an existing document. The platform keeps every earlier version, marks the new one as current, and keeps structures and feedback tied to the version they belong to.</p>
+<p>The tenant administrator removes a document from use. It goes to the recycle bin first, can be restored for a set time, and is permanently removed only when retention rules allow it and no legal hold applies.</p>
+<h4 id='5'>Section 4 - Business Context</h4>
+<p>The source says the platform stores originals and all derived outputs, such as text, images and structured data, with encryption at rest and tenant isolation (Features §5.3, REP-01). The KCHSL relevance line refers to secure storage in Phase 2.</p>
+<p>The source describes a searchable catalogue of documents with their metadata, uploader, dates, size, page count and processing history (Features §5.3, REP-02). The KCHSL relevance line refers to metadata in Phase 2.</p>
+<p>Screens this epic builds: TADM-24 - Documents; TADM-27 - Retention and Recycle Bin.</p>
+<p>In everyday words: Think of a bank&#x27;s safe deposit room. Every customer has a box that only they can open, the boxes are inside a locked vault, and even a staff member who walks past cannot read what is inside. The platform stores documents in the same spirit. The original file and everything made from it, such as extracted text and page pictures, is scrambled while at rest, and each organisation&#x27;s material is kept apart from every other organisation&#x27;s. This is done so that a mistake in one place can never expose another organisation&#x27;s papers.</p>
+<h4 id='6'>Section 5 - Key Actors</h4>
+<div style='overflow-x:auto'><table><tr><th>Actor</th><th>Role in this epic</th></tr>
+<tr><td>A4 Tenant administrator</td><td>Uses the screens or the API of this epic</td></tr>
+<tr><td>A1 Consuming application (system)</td><td>Uses the screens or the API of this epic</td></tr>
+<tr><td>A5 Content reviewer / publisher</td><td>Uses the screens or the API of this epic</td></tr>
+</table></div>
+<h4 id='7'>Section 6 - High-Level Flow</h4>
+<p><b>W4 - Add a new version of a document</b>. Trigger: A document has been revised and the application sends the new file.</p>
+<ol><li>The application sends the new file with the existing document number.</li><li>The platform runs the same checks as for any new file.</li><li>The platform stores the new version with its version number, date and uploader.</li><li>The platform marks the new version as the current one and keeps the earlier files.</li><li>The platform keeps structures, annotations and feedback tied to the version they were made on.</li><li>The platform processes the new version with the profile of the document.</li><li>The application can ask for any version by number, and gets the current one if it names none.</li></ol>
+<p><b>W5 - Delete, restore and purge a document</b>. Trigger: A tenant administrator decides that a document is no longer needed.</p>
+<ol><li>The tenant administrator finds the document on the Documents screen.</li><li>The administrator deletes the document, which moves it to the recycle bin.</li><li>The platform hides the document from normal use but keeps it for the retention period.</li><li>The administrator opens the Retention and Recycle Bin screen to see deleted documents.</li><li>The administrator restores the document, or leaves it to be removed.</li><li>When the retention period ends and no legal hold applies, the platform purges the document permanently.</li><li>The platform records each step in the audit trail.</li></ol>
+<h4 id='8'>Section 7 - Pre-requisites</h4>
+<ul><li>The document exists for the tenant and the application is allowed to change it.</li><li>The administrator is signed in to the console, and the document is not under a legal hold.</li><li>The Security Baseline epic (EPIC-PLT-00) is merged or its interfaces are agreed (section 15).</li><li>Test data sets T1 to T5 of the test data index exist for the tests of this epic.</li></ul>
+<h4 id='9'>Section 8 - Trigger</h4>
+<ul><li>W4: A document has been revised and the application sends the new file.</li><li>W5: A tenant administrator decides that a document is no longer needed.</li></ul>
+<h4 id='10'>Section 9 - Scope</h4>
+<h5>9a Module</h5>
+<p>M003 Document Repository, Versioning &amp; Lifecycle. Related contract operations: 13 of the draft API contract (list in 9c).</p>
+<h5>9b Features</h5>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>Name</th><th>Release</th><th>In Phase 1 (R1 and R2)?</th></tr>
+<tr><td>REP-01</td><td>Secure document storage</td><td>R1</td><td>Yes</td></tr>
+<tr><td>REP-02</td><td>Document metadata catalogue</td><td>R1</td><td>Yes</td></tr>
+<tr><td>REP-03</td><td>Version management</td><td>R1</td><td>Yes</td></tr>
+<tr><td>REP-04</td><td>Version linkage for dependent data</td><td>R1</td><td>Yes</td></tr>
+<tr><td>REP-05</td><td>Document lifecycle states</td><td>R1</td><td>Yes</td></tr>
+<tr><td>REP-06</td><td>Retention &amp; legal hold</td><td>R2</td><td>Yes</td></tr>
+<tr><td>REP-07</td><td>Soft delete &amp; restore</td><td>R2</td><td>Yes</td></tr>
+<tr><td>REP-08</td><td>Pluggable storage backends</td><td>R1</td><td>Yes</td></tr>
+</table></div>
+<h5>9c Class and component inventory</h5>
+<p>Names are suggestions; the LLD fixes them. Every class traces to a sub-task later. [security] marks a class that carries a security control; it reuses the shared platform class named in the last column.</p>
+<div style='overflow-x:auto'><table><tr><th>Location</th><th>Purpose</th><th>State</th><th>Security reuse</th></tr>
+<tr><td>backend/libs/documents/src/module.ts, index.ts</td><td>Library door and module</td><td>new</td><td>-</td></tr>
+<tr><td>backend/apps/platform-api/src/controllers/documents/documents.controller.ts</td><td>Thin controller: route, guard, one service call, for 13 operations in the contract</td><td>new</td><td>[security] access guard</td></tr>
+<tr><td>backend/libs/documents/src/repositories/storage-backends/ (contract.ts, database.ts, index.ts)</td><td>Repository for the storage_backends table</td><td>new</td><td>[security] tenant-aware base repository (libs/db)</td></tr>
+<tr><td>backend/libs/documents/src/repositories/documents/ (contract.ts, database.ts, index.ts)</td><td>Repository for the documents table</td><td>new</td><td>[security] tenant-aware base repository (libs/db)</td></tr>
+<tr><td>backend/libs/documents/src/repositories/document-versions/ (contract.ts, database.ts, index.ts)</td><td>Repository for the document_versions table</td><td>new</td><td>[security] tenant-aware base repository (libs/db)</td></tr>
+<tr><td>backend/libs/documents/src/repositories/stored-files/ (contract.ts, database.ts, index.ts)</td><td>Repository for the stored_files table</td><td>new</td><td>[security] tenant-aware base repository (libs/db)</td></tr>
+<tr><td>backend/libs/documents/src/services/*.service.ts</td><td>Use cases of the features above, one service per capability</td><td>new</td><td>[security] rights service (libs/identity)</td></tr>
+<tr><td>backend/libs/documents/src/errors/*.exception.ts</td><td>One exception per reason, mapped to the standard error body</td><td>new</td><td>[security] global exception filter</td></tr>
+<tr><td>frontend/src/features/documents/components/&lt;Name&gt;Page/ (one per screen), hooks/, services/, schemas/</td><td>Screens, data hooks, API calls, form rules</td><td>new</td><td>[security] no secret kept in the browser</td></tr>
+<tr><td>ai/libs/storage/</td><td>Python library of this module (no database access; records through platform_client)</td><td>new</td><td>-</td></tr>
+<tr><td>ai/libs/platform_client/</td><td>Python library of this module (no database access; records through platform_client)</td><td>new</td><td>-</td></tr>
+</table></div>
+<h5>Contract operations (draft API contract)</h5>
+<div style='overflow-x:auto'><table><tr><th>Contract ID</th><th>Operation</th><th>Method and path</th><th>FRD</th><th>Release</th></tr>
+<tr><td>API-DOC-06</td><td>listDocuments</td><td>GET /api/v1/documents</td><td>FR-018, FR-009</td><td>R1</td></tr>
+<tr><td>API-DOC-07</td><td>getDocument</td><td>GET /api/v1/documents/{document_id}</td><td>FR-018</td><td>R1</td></tr>
+<tr><td>API-DOC-08</td><td>updateDocumentMetadata</td><td>PATCH /api/v1/documents/{document_id}</td><td>FR-006, FR-018</td><td>R1</td></tr>
+<tr><td>API-DOC-09</td><td>deleteDocument</td><td>DELETE /api/v1/documents/{document_id}</td><td>FR-021, FR-023</td><td>R1</td></tr>
+<tr><td>API-DOC-15</td><td>setLegalHold</td><td>PUT /api/v1/documents/{document_id}/legal-hold</td><td>FR-022</td><td>R2</td></tr>
+<tr><td>API-DOC-16</td><td>releaseLegalHold</td><td>DELETE /api/v1/documents/{document_id}/legal-hold</td><td>FR-022</td><td>R2</td></tr>
+<tr><td>API-DOC-10</td><td>restoreDocument</td><td>POST /api/v1/documents/{document_id}/restore</td><td>FR-023</td><td>R2</td></tr>
+<tr><td>API-DOC-12</td><td>listDocumentVersions</td><td>GET /api/v1/documents/{document_id}/versions</td><td>FR-019</td><td>R1</td></tr>
+<tr><td>API-DOC-14</td><td>createDocumentVersion</td><td>POST /api/v1/documents/{document_id}/versions</td><td>FR-019, FR-020</td><td>R1</td></tr>
+<tr><td>API-DOC-13</td><td>getDocumentVersion</td><td>GET /api/v1/documents/{document_id}/versions/{version_id}</td><td>FR-019</td><td>R1</td></tr>
+<tr><td>API-ENG-04</td><td>listStorageBackends</td><td>GET /api/v1/engines/storage</td><td>FR-024</td><td>R1</td></tr>
+<tr><td>API-ENG-05</td><td>updateStorageBackend</td><td>PATCH /api/v1/engines/storage/{backend_id}</td><td>FR-024</td><td>R1</td></tr>
+<tr><td>API-ENG-06</td><td>testStorageBackend</td><td>POST /api/v1/engines/storage/{backend_id}/test</td><td>FR-024</td><td>R1</td></tr>
+</table></div>
+<h5>9d Edge cases</h5>
+<ul><li>W4: The new file fails the checks, so no version is added and the current version stays as it was.</li><li>W4: The document number does not exist for the tenant, so the platform refuses the request.</li><li>W4: The application wants earlier comments carried to the new version, which is a separate action.</li><li>W5: A legal hold applies, so the platform will not purge the document until the hold is lifted.</li><li>W5: The restore is asked for after the recycle period has ended, so the document can no longer be restored.</li><li>W5: The administrator wants to remove all documents of a tenant, which is part of closing the tenant.</li><li>TADM-24: Row menu: legal hold, move to recycle bin - Confirm dialog; a document on hold is refused</li><li>TADM-24 state: Failed only</li><li>TADM-24 state: No documents yet</li><li>TADM-24 state: Panel - failed</li><li>TADM-27 state: Restore no longer possible</li><li>TADM-27 state: Recycle bin empty</li></ul>
+<h4 id='11'>Section 10 - Module / Package Name</h4>
+<ul><li>backend library <code>backend/libs/documents</code></li><li>front-end feature(s) <code>frontend/src/features/documents</code></li><li>Python library <code>ai/libs/storage</code></li></ul>
+<h4 id='12'>Section 11 - Integration Domains</h4>
+<div style='overflow-x:auto'><table><tr><th>Integration</th><th>Status</th><th>Other epic</th><th>Assumed interface</th><th>Resolution trigger</th></tr>
+<tr><td>Security Baseline epic</td><td>INTERNAL-CONFIRMED</td><td>EPIC-PLT-00</td><td>Guards, tenant filter, per-tenant key wrapping</td><td>Baseline merged in sprint 1</td></tr>
+<tr><td>Ingestion and validation</td><td>INTERNAL-CONFIRMED</td><td>EPIC-ING-01, EPIC-VAL-01 (batch 2)</td><td>createDocument (API-DOC-01)</td><td>Batch 2 epics written</td></tr>
+<tr><td>Object storage</td><td>EXTERNAL-CONFIRMED</td><td>-</td><td>S3-compatible storage behind libs/storage</td><td>Storage chosen in the deployment epic</td></tr>
+</table></div>
+<h4 id='13'>Section 12 - Acceptance Criteria</h4>
+<p>Given / When / Then, one block per screen. Each criterion names the requirement it serves. Security criteria follow each screen and carry an OWASP tag (an internal tag, not a claim of compliance).</p>
+<h5>TADM-24 - Documents</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Given / When</th><th>Then</th><th>FRD</th></tr>
+<tr><td>AC-TADM-24-01</td><td>Given Tenant administrator (Full) is on the Documents screen, when they use: Search, Status and Type filters, sort, pages</td><td>Work on the sample documents.</td><td>FR-178.1</td></tr>
+<tr><td>AC-TADM-24-02</td><td>Given Tenant administrator (Full) is on the Documents screen, when they use: Upload documents</td><td>Side panel; title is required; the new document appears first and is highlighted.</td><td>FR-178.1</td></tr>
+<tr><td>AC-TADM-24-03</td><td>Given Tenant administrator (Full) is on the Documents screen, when they use: Re-run on a failed document</td><td>Becomes Processing.</td><td>FR-178.3</td></tr>
+<tr><td>AC-TADM-24-04</td><td>Given Tenant administrator (Full) is on the Documents screen, when they use: Row menu: legal hold, move to recycle bin</td><td>Confirm dialog; a document on hold is refused.</td><td>FR-178.1</td></tr>
+<tr><td>AC-TADM-24-05</td><td>Given Tenant administrator (Full) is on the Documents screen, when they use: Open on a document</td><td>Missing screen - coming soon.</td><td>FR-178.1</td></tr>
+<tr><td>AC-TADM-24-06</td><td>Given the Documents screen is open for an allowed role</td><td>Where it is (Column): The current step, or the reason for a failure in plain words.</td><td>FR-178.2</td></tr>
+<tr><td>AC-TADM-24-07</td><td>Given the Documents screen is open for an allowed role</td><td>More actions (Menu): Move a document to the recycle bin, or put it on legal hold (FR-022.3).</td><td>FR-023.1</td></tr>
+</table></div>
+<h5>Security acceptance criteria - TADM-24</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Criterion</th><th>Tag</th><th>Serves</th></tr>
+<tr><td>AC-SEC-TADM-24-01</td><td>Given a signed-in user whose role is not in the access list of this screen (Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td><td>OWASP: A01</td><td>FR-161.1 (role-based access)</td></tr>
+<tr><td>AC-SEC-TADM-24-02</td><td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td><td>OWASP: A01</td><td>FR-155 (tenant separation)</td></tr>
+<tr><td>AC-SEC-TADM-24-03</td><td><span class="blue">Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.</span></td><td>OWASP: A03</td><td><span class="blue">Security NFR: input validation (baseline SC-A03-01, SC-A03-02)</span></td></tr>
+<tr><td>AC-SEC-TADM-24-04</td><td><span class="blue">Given a file that is uploaded or downloaded here, when it is processed, then its type and size are checked by content, it is stored outside the web path, and only a person with the right can download it.</span></td><td>OWASP: A08</td><td><span class="blue">Security NFR: file handling (baseline SC-A03-04, SC-A08-02)</span></td></tr>
+</table></div>
+<h5>TADM-27 - Retention and Recycle Bin</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Given / When</th><th>Then</th><th>FRD</th></tr>
+<tr><td>AC-TADM-27-01</td><td>Given Tenant administrator (Full) is on the Retention and Recycle Bin screen, when they use: Policy fields and Save policy</td><td>Dropdowns; shortening asks to confirm; saved to the shared retention store.</td><td>FR-022.1</td></tr>
+<tr><td>AC-TADM-27-02</td><td>Given Tenant administrator (Full) is on the Retention and Recycle Bin screen, when they use: Due to be removed</td><td>List derived from the shared docs store; Put on hold or Release hold updates the docs.</td><td>FR-022.4</td></tr>
+<tr><td>AC-TADM-27-03</td><td>Given Tenant administrator (Full) is on the Retention and Recycle Bin screen, when they use: Recycle bin Restore</td><td>Moves the document back into the shared docs store.</td><td>FR-023.1</td></tr>
+<tr><td>AC-TADM-27-04</td><td>Given Tenant administrator (Full) is on the Retention and Recycle Bin screen, when they use: Row menu &gt; Remove for good</td><td>Blocked on hold, otherwise confirm and remove.</td><td>FR-022.1</td></tr>
+<tr><td>AC-TADM-27-05</td><td>Given Tenant administrator (Full) is on the Retention and Recycle Bin screen, when they use: Open documents</td><td>Goes to Documents.</td><td>FR-022.1</td></tr>
+<tr><td>AC-TADM-27-06</td><td>Given the Retention and Recycle Bin screen is open for an allowed role</td><td>Legal hold (Column): Put a document on hold or release it.</td><td>FR-022.3</td></tr>
+<tr><td>AC-TADM-27-07</td><td>Given the Retention and Recycle Bin screen is open for an allowed role</td><td>Audit (Note): Each removal, hold and release is written to the audit record.</td><td>FR-022.5</td></tr>
+</table></div>
+<h5>Security acceptance criteria - TADM-27</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Criterion</th><th>Tag</th><th>Serves</th></tr>
+<tr><td>AC-SEC-TADM-27-01</td><td>Given a signed-in user whose role is not in the access list of this screen (Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td><td>OWASP: A01</td><td>FR-161.1 (role-based access)</td></tr>
+<tr><td>AC-SEC-TADM-27-02</td><td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td><td>OWASP: A01</td><td>FR-155 (tenant separation)</td></tr>
+<tr><td>AC-SEC-TADM-27-03</td><td><span class="blue">Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.</span></td><td>OWASP: A03</td><td><span class="blue">Security NFR: input validation (baseline SC-A03-01, SC-A03-02)</span></td></tr>
+<tr><td>AC-SEC-TADM-27-04</td><td>Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result.</td><td>OWASP: A09</td><td>FR-186 (audit trail)</td></tr>
+<tr><td>AC-SEC-TADM-27-05</td><td><span class="blue">Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result.</span></td><td>OWASP: A04</td><td><span class="blue">Security NFR: repeat safety (baseline SC-A04-02)</span></td></tr>
+</table></div>
+<h5>Behaviour of the API and of the platform (requirements without a screen element)</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Given</th><th>Then</th><th>FRD</th></tr>
+<tr><td>AC-DOC-01</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Secure document storage (REP-01)</td><td>When the caller uses it, the platform will store original files and all derived outputs, including text, images and structured data (REP-01).</td><td>FR-017.1</td></tr>
+<tr><td>AC-DOC-02</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Secure document storage (REP-01)</td><td>When the caller uses it, all stored content will be encrypted at rest (REP-01).</td><td>FR-017.2</td></tr>
+<tr><td>AC-DOC-03</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Secure document storage (REP-01)</td><td>When the caller uses it, stored content will be isolated by tenant, so that no request can reach another tenant&#x27;s content (REP-01).</td><td>FR-017.3</td></tr>
+<tr><td>AC-DOC-04</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Secure document storage (REP-01)</td><td>When the caller uses it, the platform will support keys held by the customer, subject to the answer to the query on key ownership.</td><td>FR-017.4</td></tr>
+<tr><td>AC-DOC-05</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Secure document storage (REP-01)</td><td>When the caller uses it, every read and write of stored content will be written to the audit record.</td><td>FR-017.5</td></tr>
+<tr><td>AC-DOC-06</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Document metadata catalogue (REP-02)</td><td>When the caller uses it, the platform will keep a catalogue entry for every document, with its metadata, uploader, dates, size and page count (REP-02).</td><td>FR-018.1</td></tr>
+<tr><td>AC-DOC-07</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Document metadata catalogue (REP-02)</td><td>When the caller uses it, the catalogue will be searchable (REP-02).</td><td>FR-018.2</td></tr>
+<tr><td>AC-DOC-08</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Document metadata catalogue (REP-02)</td><td>When the caller uses it, each entry will show the processing history of the document (REP-02).</td><td>FR-018.3</td></tr>
+<tr><td>AC-DOC-09</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Document metadata catalogue (REP-02)</td><td>When the caller uses it, a catalogue search will return only the documents of the caller&#x27;s tenant that the caller may see.</td><td>FR-018.4</td></tr>
+<tr><td>AC-DOC-10</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Document metadata catalogue (REP-02)</td><td>When the caller uses it, results will be returned in pages, with an agreed maximum page size.</td><td>FR-018.5</td></tr>
+<tr><td>AC-DOC-11</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Version management (REP-03)</td><td>When the caller uses it, the platform will accept a new version of an existing document under the same document number (REP-03).</td><td>FR-019.1</td></tr>
+<tr><td>AC-DOC-12</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Version management (REP-03)</td><td>When the caller uses it, the platform will keep the version number, date and uploader of every version (REP-03).</td><td>FR-019.2</td></tr>
+<tr><td>AC-DOC-13</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Version management (REP-03)</td><td>When the caller uses it, the platform will keep the previous files and keep them retrievable (REP-03).</td><td>FR-019.3</td></tr>
+<tr><td>AC-DOC-14</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Version management (REP-03)</td><td>When the caller uses it, one version of a document will always be marked as the current version, and the caller may ask for any earlier version by number.</td><td>FR-019.4</td></tr>
+<tr><td>AC-DOC-15</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Version linkage for dependent data (REP-04)</td><td>When the caller uses it, the platform will tie structures, annotations and feedback to the exact version of the document on which they were created (REP-04).</td><td>FR-020.1</td></tr>
+<tr><td>AC-DOC-16</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Version linkage for dependent data (REP-04)</td><td>When the caller uses it, the platform will preserve this dependent data when a new version of the document arrives (REP-04).</td><td>FR-020.2</td></tr>
+<tr><td>AC-DOC-17</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Version linkage for dependent data (REP-04)</td><td>When the caller uses it, a request for dependent data will name the version, and will default to the current version when none is named.</td><td>FR-020.3</td></tr>
+<tr><td>AC-DOC-18</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Version linkage for dependent data (REP-04)</td><td>When the caller uses it, the carrying over of dependent data to a new version will be a separate action that a person chooses, if the customer agrees to it.</td><td>FR-020.4</td></tr>
+<tr><td>AC-DOC-19</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Document lifecycle states (REP-05)</td><td>When the caller uses it, the platform will give every document one of the states Draft, In Review, Approved, Published, Archived or Deleted (REP-05).</td><td>FR-021.1</td></tr>
+<tr><td>AC-DOC-20</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Document lifecycle states (REP-05)</td><td>When the caller uses it, the allowed transitions between states will be configurable (REP-05).</td><td>FR-021.2</td></tr>
+<tr><td>AC-DOC-21</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Document lifecycle states (REP-05)</td><td>When the caller uses it, a transition that is not allowed will be refused with a clear reason.</td><td>FR-021.3</td></tr>
+<tr><td>AC-DOC-22</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Document lifecycle states (REP-05)</td><td>When the caller uses it, every change of state will be recorded with the person, time and, where given, a comment.</td><td>FR-021.4</td></tr>
+<tr><td>AC-DOC-23</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Document lifecycle states (REP-05)</td><td>When the caller uses it, moves between states will be limited to the roles that the tenant permits.</td><td>FR-021.5</td></tr>
+<tr><td>AC-DOC-24</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Retention &amp; legal hold (REP-06)</td><td>When the caller uses it, the platform will purge documents automatically when their retention period ends (REP-06).</td><td>FR-022.2</td></tr>
+<tr><td>AC-DOC-25</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Soft delete &amp; restore (REP-07)</td><td>When the caller uses it, the platform will allow a deleted document to be restored within a configurable window (REP-07).</td><td>FR-023.2</td></tr>
+<tr><td>AC-DOC-26</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Soft delete &amp; restore (REP-07)</td><td>When the caller uses it, a document in the recycle bin will not appear in searches or lists except in the recycle bin view.</td><td>FR-023.3</td></tr>
+<tr><td>AC-DOC-27</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Soft delete &amp; restore (REP-07)</td><td>When the caller uses it, a document on legal hold will not be moved out of the recycle bin to permanent removal.</td><td>FR-023.4</td></tr>
+<tr><td>AC-DOC-28</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Pluggable storage backends (REP-08)</td><td>When the caller uses it, the platform will offer the same storage features over local disk, NFS, S3-compatible object storage and Azure or GCP storage (REP-08).</td><td>FR-024.1</td></tr>
+<tr><td>AC-DOC-29</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Pluggable storage backends (REP-08)</td><td>When the caller uses it, the storage backend will be chosen for each deployment (REP-08).</td><td>FR-024.2</td></tr>
+<tr><td>AC-DOC-30</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Pluggable storage backends (REP-08)</td><td>When the caller uses it, a new storage backend will be addable without changes to the other modules.</td><td>FR-024.3</td></tr>
+<tr><td>AC-DOC-31</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Pluggable storage backends (REP-08)</td><td>When the caller uses it, the platform will run a connection check on the chosen storage at start-up and report a clear message if it fails.</td><td>FR-024.4</td></tr>
+</table></div>
+<h5>Security acceptance criteria - API of this epic</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Criterion</th><th>Tag</th><th>Serves</th></tr>
+<tr><td>AC-SEC-DOC-01</td><td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td><td>OWASP: A01</td><td>FR-161.1; baseline SC-A01-01</td></tr>
+<tr><td>AC-SEC-DOC-02</td><td><span class="blue">Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</span></td><td>OWASP: A03</td><td><span class="blue">Security NFR: input validation (baseline SC-A03-01)</span></td></tr>
+<tr><td>AC-SEC-DOC-03</td><td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td><td>OWASP: A04</td><td>FR-151 (rate-limit headers); baseline SC-A04-03</td></tr>
+<tr><td>AC-SEC-DOC-04</td><td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td><td>OWASP: A09</td><td>FR-186</td></tr>
+</table></div>
+<h4 id='14'>Section 13 - NFRs</h4>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Source</th><th>Status</th></tr>
+<tr><td>Access control (server-enforced, role-based)</td><td>FR-161, baseline SC-A01-01 to -05</td><td>Confirmed</td></tr>
+<tr><td>Authentication and session rules</td><td>FR-159, FR-160, baseline SC-A07</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Input validation on every field and query</span></td><td><span class="blue">Secure coding baseline SC-A03</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td>Protection of sensitive data (keys and secrets masked, per-tenant encryption)</td><td>FR-164, baseline SC-A02</td><td>Confirmed</td></tr>
+<tr><td>Audit logging of every change</td><td>FR-186, baseline SC-A09</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Secure configuration and dependency checks in the build</span></td><td><span class="blue">Baseline SC-A05, SC-A06</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td><span class="blue">Response time and throughput for this module</span></td><td>HLD section 15 gives system figures only</td><td>Requires Customer Input</td></tr>
+<tr><td><span class="blue">Availability and recovery for this module</span></td><td>HLD section 7 and 15 (system level)</td><td>Requires Customer Input</td></tr>
+</table></div>
+<h4 id='15'>Section 14 - Business Value</h4>
+<p>Secure document storage; Document metadata catalogue; Version management; Version linkage for dependent data; Document lifecycle states; Retention &amp; legal hold; Soft delete &amp; restore; Pluggable storage backends. These let KCHSL and later tenants run the platform without asking the solution provider for each change.</p>
+<h4 id='16'>Section 15 - Integration with Other EPICs</h4>
+<div style='overflow-x:auto'><table><tr><th>Other epic</th><th>Status</th><th>What this epic needs or gives</th></tr>
+<tr><td>EPIC-PLT-00</td><td>INTERNAL-CONFIRMED</td><td>Security Baseline epic - Guards, tenant filter, per-tenant key wrapping</td></tr>
+<tr><td>EPIC-ING-01, EPIC-VAL-01 (batch 2)</td><td>INTERNAL-CONFIRMED</td><td>Ingestion and validation - createDocument (API-DOC-01)</td></tr>
+</table></div>
+<h4 id='17'>Section 16 - Out of Scope</h4>
+<ul><li>No feature of this module is planned later than R2.</li><li>Screens for the end user, reviewer and auditor roles (client-side stream, built last).</li><li>Formal security testing or certification (a separate decision; see Appendix B).</li></ul>
+<h4 id='18'>Section 17 - Risks</h4>
+<div style='overflow-x:auto'><table><tr><th>Risk</th><th>Level</th><th>Mitigation</th></tr>
+<tr><td>Requirements marked in blue stay suggestions until KCHSL confirms them</td><td>Medium</td><td>Confirm in the FRD review</td></tr>
+<tr><td>The API contract for this module is a draft (fields not detailed)</td><td>Medium</td><td>Detail each operation with its story</td></tr>
+</table></div>
+<h4 id='19'>Appendix A - Traceability (RTM rows)</h4>
+<div style='overflow-x:auto'><table><tr><th>FRD ID</th><th>Source</th><th>IA workflow</th><th>Screen</th><th>EPIC</th><th>HLD ref</th><th>Acceptance criteria</th><th>OWASP</th><th>User story</th><th>LLD file</th><th>Sub-task</th><th>Test case</th><th>Sprint</th></tr>
+<tr><td>FR-017.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-01</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-017.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-02</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-017.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-03</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-017.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-04</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-017.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-05</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-018.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-06</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-018.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-07</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-018.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-08</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-018.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-09</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-018.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-10</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-019.1</td><td>FRD v1.4</td><td>W4</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-11</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-019.2</td><td>FRD v1.4</td><td>W4</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-12</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-019.3</td><td>FRD v1.4</td><td>W4</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-13</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-019.4</td><td>FRD v1.4</td><td>W4</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-14</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-020.1</td><td>FRD v1.4</td><td>W4</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-15</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-020.2</td><td>FRD v1.4</td><td>W4</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-16</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-020.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-17</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-020.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-18</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-021.1</td><td>FRD v1.4</td><td>W5</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-19</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-021.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-20</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-021.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-21</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-021.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-22</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-021.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-23</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-022.1</td><td>FRD v1.4</td><td>W5</td><td>TADM-27</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-TADM-27-01, AC-TADM-27-04, AC-TADM-27-05</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-022.2</td><td>FRD v1.4</td><td>W5</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-24</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-022.3</td><td>FRD v1.4</td><td>-</td><td>TADM-27</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-TADM-27-06</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-022.4</td><td>FRD v1.4</td><td>-</td><td>TADM-27</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-TADM-27-02</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-022.5</td><td>FRD v1.4</td><td>-</td><td>TADM-27</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-TADM-27-07</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-023.1</td><td>FRD v1.4</td><td>W5</td><td>TADM-24, TADM-27</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-TADM-24-07, AC-TADM-27-03</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-023.2</td><td>FRD v1.4</td><td>W5</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-25</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-023.3</td><td>FRD v1.4</td><td>W5</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-26</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-023.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-27</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-024.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-28</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-024.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-29</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-024.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-30</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-024.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DOC-01</td><td>§7.10, §14, §18, §19</td><td>AC-DOC-31</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+<h4 id='20'>Appendix B - Open Points</h4>
+<div style='overflow-x:auto'><table><tr><th>Where</th><th>Point</th><th>Owner (suggested)</th></tr>
+<tr><td>TADM-24 Filters</td><td>Which details must the list show and search by? (CQ-21)</td><td>Customer (KCHSL)</td></tr>
+<tr><td>TADM-24</td><td>The details the list shows are not agreed.</td><td>Product owner and KCHSL</td></tr>
+<tr><td>TADM-24</td><td>Not drawn: Opening a document</td><td>Product owner</td></tr>
+<tr><td>TADM-27 Retention policy</td><td>What retention and restore periods apply? (CQ-24)</td><td>Customer (KCHSL)</td></tr>
+<tr><td>TADM-27</td><td>The periods are not agreed.</td><td>Product owner and KCHSL</td></tr>
+<tr><td>TADM-27</td><td>Not drawn: Permanent removal from the bin</td><td>Product owner</td></tr>
+<tr><td>W4</td><td>Assumed - confirm: carrying feedback over to a new version is a separate action chosen by a person.</td><td>Customer (KCHSL)</td></tr>
+<tr><td>W5</td><td>Assumed - confirm: the length of the recycle period and retention periods are set per tenant.</td><td>Customer (KCHSL)</td></tr>
+<tr><td>W5</td><td>Assumed - confirm: who may purge permanently.</td><td>Customer (KCHSL)</td></tr>
+<tr><td>All screens</td><td>Security criteria marked blue are suggestions from the secure coding baseline. The baseline is built ahead of the decision whether formal security testing is a change request (baseline gap G-9: contract not signed).</td><td>Product owner</td></tr>
+<tr><td>API</td><td>The contract operations of this epic are drafts (fields not detailed). The sample bodies of the test data are guesses until they are detailed.</td><td>Deepmindz engineering</td></tr>
+</table></div>
+</div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script></body></html>

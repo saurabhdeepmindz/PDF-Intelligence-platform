@@ -1,0 +1,6 @@
+﻿Epic,Story,Test case,Scenario,State
+EPIC-SRC-01,US-SRC01-001,TC-SRC01-001-F01,Search answer time,Proposed
+EPIC-SRC-01,US-SRC01-001,TC-SRC01-001-F02,Write latency,Proposed
+EPIC-SRC-01,US-SRC01-004,TC-SRC01-004-F01,Read latency,Proposed
+EPIC-SRC-01,US-SRC01-004,TC-SRC01-004-F02,Write latency,Proposed
+EPIC-SRC-01,US-SRC01-005,TC-SRC01-005-F01,Write latency,Proposed

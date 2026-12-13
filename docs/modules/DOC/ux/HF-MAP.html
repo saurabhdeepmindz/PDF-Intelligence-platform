@@ -1,0 +1,412 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>HF map - module DOC</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>HF map - module DOC</h1><p>UX fidelity inventory v0.1 Draft</p><a class='btn' href='../MODULE-HOME.html'>Back</a></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-what-this-is'>1. What this is</a></li><li><a href='#2-map'>2. Map</a></li><li><a href='#3-coming-soon-register'>3. Coming soon register</a></li><li><a href='#4-open-points'>4. Open points</a></li></ul></nav><div class='wrap'><h1 id="hf-map-module-doc">HF map - module DOC</h1>
+<p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Written by step 1 (inventory) of <code>check-hf-fidelity</code>. Text in blue is suggested and needs confirmation.</p>
+<h2 id="1-what-this-is">1. What this is</h2>
+<p>Every high-fidelity (HF) page of the module, with each state it offers, the story that builds it, the wireframe it came from, the application route and the UX test case. No application screen exists yet, so every row says so. The HF page is the source of truth for look and wording; the UX test opens the HF page and the application at the same size and state and counts differing pixels (limit 0.5 percent of pixels, a colour channel difference over 24 counts). Sizes: desktop 1440 x 900 and mobile 390 x 844.</p>
+<h2 id="2-map">2. Map</h2>
+<table>
+<thead>
+<tr>
+<th>HF file</th>
+<th>State</th>
+<th>Deep link in the HF page</th>
+<th>Application route</th>
+<th>Story</th>
+<th>Wireframe</th>
+<th>UX test case</th>
+<th>Sizes</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-24-documents.html</td>
+<td>Documents</td>
+<td>#list</td>
+<td><span class="blue">/tenant/documents?state=documents</span></td>
+<td>US-DOC01-001</td>
+<td>wf-24-documents.html</td>
+<td>UX-TADM-24-documents</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-24-documents.html</td>
+<td>Failed only</td>
+<td>#failed</td>
+<td><span class="blue">/tenant/documents?state=failed-only</span></td>
+<td>US-DOC01-001</td>
+<td>wf-24-documents.html</td>
+<td>UX-TADM-24-failed-only</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-24-documents.html</td>
+<td>Move to recycle bin</td>
+<td>#delete</td>
+<td><span class="blue">/tenant/documents?state=move-to-recycle-bin</span></td>
+<td>US-DOC01-001</td>
+<td>wf-24-documents.html</td>
+<td>UX-TADM-24-move-to-recycle-bin</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-24-documents.html</td>
+<td>Upload a document</td>
+<td>#upload</td>
+<td><span class="blue">/tenant/documents?state=upload-a-document</span></td>
+<td>US-DOC01-001</td>
+<td>wf-24-documents.html</td>
+<td>UX-TADM-24-upload-a-document</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-24-documents.html</td>
+<td>No documents yet</td>
+<td>#empty</td>
+<td><span class="blue">/tenant/documents?state=no-documents-yet</span></td>
+<td>US-DOC01-001</td>
+<td>wf-24-documents.html</td>
+<td>UX-TADM-24-no-documents-yet</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-24-documents.html</td>
+<td>Loading</td>
+<td>#loading</td>
+<td><span class="blue">/tenant/documents?state=loading</span></td>
+<td>US-DOC01-001</td>
+<td>wf-24-documents.html</td>
+<td>UX-TADM-24-loading</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-24-documents.html</td>
+<td>Delete refused (legal hold)</td>
+<td>#hold-refused</td>
+<td><span class="blue">/tenant/documents?state=delete-refused-legal-hold</span></td>
+<td>US-DOC01-001</td>
+<td>wf-24-documents.html</td>
+<td>UX-TADM-24-delete-refused-legal-hold</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-24-documents.html</td>
+<td>Re-run limit reached</td>
+<td>#rerun-limit</td>
+<td><span class="blue">/tenant/documents?state=re-run-limit-reached</span></td>
+<td>US-DOC01-001</td>
+<td>wf-24-documents.html</td>
+<td>UX-TADM-24-re-run-limit-reached</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-24-documents.html</td>
+<td>Tenant suspended</td>
+<td>#suspended</td>
+<td><span class="blue">/tenant/documents?state=tenant-suspended</span></td>
+<td>US-DOC01-001</td>
+<td>wf-24-documents.html</td>
+<td>UX-TADM-24-tenant-suspended</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-24-documents.html</td>
+<td>Panel - details</td>
+<td>#doc-details</td>
+<td><span class="blue">/tenant/documents?state=panel-details</span></td>
+<td>US-DOC01-001</td>
+<td>wf-24-documents.html</td>
+<td>UX-TADM-24-panel-details</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-24-documents.html</td>
+<td>Panel - processing</td>
+<td>#doc-processing</td>
+<td><span class="blue">/tenant/documents?state=panel-processing</span></td>
+<td>US-DOC01-001</td>
+<td>wf-24-documents.html</td>
+<td>UX-TADM-24-panel-processing</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-24-documents.html</td>
+<td>Panel - failed</td>
+<td>#doc-failed</td>
+<td><span class="blue">/tenant/documents?state=panel-failed</span></td>
+<td>US-DOC01-001</td>
+<td>wf-24-documents.html</td>
+<td>UX-TADM-24-panel-failed</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-24-documents.html</td>
+<td>Panel - re-run limit reached</td>
+<td>#doc-rerun-limit</td>
+<td><span class="blue">/tenant/documents?state=panel-re-run-limit-reached</span></td>
+<td>US-DOC01-001</td>
+<td>wf-24-documents.html</td>
+<td>UX-TADM-24-panel-re-run-limit-reached</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-24-documents.html</td>
+<td>Panel - versions</td>
+<td>#doc-versions</td>
+<td><span class="blue">/tenant/documents?state=panel-versions</span></td>
+<td>US-DOC01-001</td>
+<td>wf-24-documents.html</td>
+<td>UX-TADM-24-panel-versions</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-24-documents.html</td>
+<td>Panel - on legal hold</td>
+<td>#doc-on-hold</td>
+<td><span class="blue">/tenant/documents?state=panel-on-legal-hold</span></td>
+<td>US-DOC01-001</td>
+<td>wf-24-documents.html</td>
+<td>UX-TADM-24-panel-on-legal-hold</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-24-documents.html</td>
+<td>Panel - in the recycle bin</td>
+<td>#doc-in-bin</td>
+<td><span class="blue">/tenant/documents?state=panel-in-the-recycle-bin</span></td>
+<td>US-DOC01-001</td>
+<td>wf-24-documents.html</td>
+<td>UX-TADM-24-panel-in-the-recycle-bin</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-24-documents.html</td>
+<td>Panel - not found</td>
+<td>#doc-not-found</td>
+<td><span class="blue">/tenant/documents?state=panel-not-found</span></td>
+<td>US-DOC01-001</td>
+<td>wf-24-documents.html</td>
+<td>UX-TADM-24-panel-not-found</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-24-documents.html</td>
+<td>Confirm re-run</td>
+<td>#doc-confirm-rerun</td>
+<td><span class="blue">/tenant/documents?state=confirm-re-run</span></td>
+<td>US-DOC01-001</td>
+<td>wf-24-documents.html</td>
+<td>UX-TADM-24-confirm-re-run</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-24-documents.html</td>
+<td>Confirm legal hold</td>
+<td>#doc-confirm-hold</td>
+<td><span class="blue">/tenant/documents?state=confirm-legal-hold</span></td>
+<td>US-DOC01-001</td>
+<td>wf-24-documents.html</td>
+<td>UX-TADM-24-confirm-legal-hold</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-24-documents.html</td>
+<td>Confirm move to recycle bin</td>
+<td>#doc-confirm-delete</td>
+<td><span class="blue">/tenant/documents?state=confirm-move-to-recycle-bin</span></td>
+<td>US-DOC01-001</td>
+<td>wf-24-documents.html</td>
+<td>UX-TADM-24-confirm-move-to-recycle-bin</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-27-retention-and-recycle-bin.html</td>
+<td>Policy</td>
+<td>#policy</td>
+<td><span class="blue">/tenant/retention-and-recycle-bin?state=policy</span></td>
+<td>US-DOC01-002</td>
+<td>wf-27-retention-and-recycle-bin.html</td>
+<td>UX-TADM-27-policy</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-27-retention-and-recycle-bin.html</td>
+<td>Due to be removed</td>
+<td>#due</td>
+<td><span class="blue">/tenant/retention-and-recycle-bin?state=due-to-be-removed</span></td>
+<td>US-DOC01-002</td>
+<td>wf-27-retention-and-recycle-bin.html</td>
+<td>UX-TADM-27-due-to-be-removed</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-27-retention-and-recycle-bin.html</td>
+<td>Recycle bin</td>
+<td>#bin</td>
+<td><span class="blue">/tenant/retention-and-recycle-bin?state=recycle-bin</span></td>
+<td>US-DOC01-002</td>
+<td>wf-27-retention-and-recycle-bin.html</td>
+<td>UX-TADM-27-recycle-bin</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-27-retention-and-recycle-bin.html</td>
+<td>Shorten the period</td>
+<td>#shorten-confirm</td>
+<td><span class="blue">/tenant/retention-and-recycle-bin?state=shorten-the-period</span></td>
+<td>US-DOC01-002</td>
+<td>wf-27-retention-and-recycle-bin.html</td>
+<td>UX-TADM-27-shorten-the-period</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-27-retention-and-recycle-bin.html</td>
+<td>Restore confirmation</td>
+<td>#restore-confirm</td>
+<td><span class="blue">/tenant/retention-and-recycle-bin?state=restore-confirmation</span></td>
+<td>US-DOC01-002</td>
+<td>wf-27-retention-and-recycle-bin.html</td>
+<td>UX-TADM-27-restore-confirmation</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-27-retention-and-recycle-bin.html</td>
+<td>Restore no longer possible</td>
+<td>#restore-expired</td>
+<td><span class="blue">/tenant/retention-and-recycle-bin?state=restore-no-longer-possible</span></td>
+<td>US-DOC01-002</td>
+<td>wf-27-retention-and-recycle-bin.html</td>
+<td>UX-TADM-27-restore-no-longer-possible</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-27-retention-and-recycle-bin.html</td>
+<td>Removal refused (legal hold)</td>
+<td>#hold-refused</td>
+<td><span class="blue">/tenant/retention-and-recycle-bin?state=removal-refused-legal-hold</span></td>
+<td>US-DOC01-002</td>
+<td>wf-27-retention-and-recycle-bin.html</td>
+<td>UX-TADM-27-removal-refused-legal-hold</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-27-retention-and-recycle-bin.html</td>
+<td>Remove for good</td>
+<td>#purge-confirm</td>
+<td><span class="blue">/tenant/retention-and-recycle-bin?state=remove-for-good</span></td>
+<td>US-DOC01-002</td>
+<td>wf-27-retention-and-recycle-bin.html</td>
+<td>UX-TADM-27-remove-for-good</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-27-retention-and-recycle-bin.html</td>
+<td>Nothing due to be removed</td>
+<td>#due-empty</td>
+<td><span class="blue">/tenant/retention-and-recycle-bin?state=nothing-due-to-be-removed</span></td>
+<td>US-DOC01-002</td>
+<td>wf-27-retention-and-recycle-bin.html</td>
+<td>UX-TADM-27-nothing-due-to-be-removed</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-27-retention-and-recycle-bin.html</td>
+<td>Recycle bin empty</td>
+<td>#bin-empty</td>
+<td><span class="blue">/tenant/retention-and-recycle-bin?state=recycle-bin-empty</span></td>
+<td>US-DOC01-002</td>
+<td>wf-27-retention-and-recycle-bin.html</td>
+<td>UX-TADM-27-recycle-bin-empty</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-27-retention-and-recycle-bin.html</td>
+<td>Tenant suspended</td>
+<td>#suspended</td>
+<td><span class="blue">/tenant/retention-and-recycle-bin?state=tenant-suspended</span></td>
+<td>US-DOC01-002</td>
+<td>wf-27-retention-and-recycle-bin.html</td>
+<td>UX-TADM-27-tenant-suspended</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-coming-soon-register">3. Coming soon register</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>HF page</th>
+<th>Linked from</th>
+<th>Built by</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document Details (WF-28; customer query CQ-25 open)</td>
+<td>none yet (a placeholder wireframe exists)</td>
+<td>Documents, row action Open</td>
+<td><span class="blue">A later release; the design has no HF page for it</span></td>
+<td>Open</td>
+</tr>
+</tbody>
+</table>
+<p>The application shows the Coming soon page at <code>/coming-soon?feature=document-details</code> with a button back to Documents until the real page replaces it. A journey proves that the placeholder opens and leads back.</p>
+<h2 id="4-open-points">4. Open points</h2>
+<ol>
+<li>The routes are suggestions; the application structure (Next.js app router, routes by shell) fixes them.</li>
+<li>Dynamic text (clock, reference numbers) will be fixed or masked when the screens are built; the reason is written beside each mask.</li>
+<li>The HF stylesheets are not yet ported into the front end (step 2); no front end exists.</li>
+<li>UX decisions (<code>UX-ACC-nn</code>) appear only after the first comparison.</li>
+</ol></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

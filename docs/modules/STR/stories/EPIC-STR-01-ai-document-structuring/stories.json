@@ -1,0 +1,1401 @@
+{
+ "meta": {
+  "file_stem": "STORIES-EPIC-STR-01-ai-document-structuring-v0.1",
+  "title": "User stories - EPIC-STR-01 AI document structuring",
+  "subtitle": "PDF Intelligence Platform",
+  "colour_note": "Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation.",
+  "epic_id": "EPIC-STR-01",
+  "module": "M008 AI Document Structuring"
+ },
+ "sizing": {
+  "points": {
+   "Low": 1,
+   "Medium": 2,
+   "High": 3
+  },
+  "screens": 1,
+  "fe_hours_per_screen": 0.0,
+  "be_hours_per_screen": 441.7,
+  "baseline": "Estimate workbook v2, row B3 AI understanding: front-end hours and back-end, AI, integration and hook-up hours, shared between the epics of the row by FRD requirement count (35 % for this epic); testing, UAT and go-live sit in the Testing line",
+  "reference": [
+   [
+    "Estimate workbook v2: allowance of this epic, shown as one block",
+    0.0,
+    441.7,
+    441.7
+   ]
+  ],
+  "observation": "15 points share 441.7 h, about 29.4 h per point. It is in a normal range."
+ },
+ "contract_note": "Contract draft v1.0.0-draft.1. The owner story holds the contract; the body fields follow the screens that call it and are fixed in the LLD.",
+ "screens": {},
+ "contracts": [
+  {
+   "id": "API-CNT-06",
+   "method": "GET",
+   "path": "/api/v1/documents/{document_id}/content/structure",
+   "purpose": "Get the structured hierarchy",
+   "owner": "US-STR01-006",
+   "request": [
+    [
+     "document_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "internal": true
+  },
+  {
+   "id": "API-CNT-07",
+   "method": "POST",
+   "path": "/api/v1/documents/{document_id}/content/structure/regenerate",
+   "purpose": "Build the structure again",
+   "owner": "US-STR01-009",
+   "request": [
+    [
+     "document_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+    ]
+   ],
+   "response": "202 Accepted. A job was started; follow it with the job reference. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "internal": true
+  }
+ ],
+ "stories": [
+  {
+   "key": "BFR-058",
+   "name": "Heading & hierarchy detection: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-058.1",
+    "FR-058.2",
+    "FR-058.3",
+    "FR-058.4"
+   ],
+   "workflow": "W9",
+   "wf_steps": "W9 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide heading & hierarchy detection (STR-01), so that the platform will identify main sections, subsections and nested subsections of a document (STR-01).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Heading & hierarchy detection inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must identify main sections, subsections and nested subsections of a document (STR-01).",
+    "The platform must support nesting to any depth found in the document (STR-01).",
+    "Each heading must be tied to its page and position in the source.",
+    "A document with no recognisable headings must be returned as a single section with a note, not refused."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The check finds a problem, so the platform corrects the structure once more before storing it.",
+    "Many items are flagged as uncertain, so the document is sent to review."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`structure_nodes` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must identify main sections, subsections and nested subsections of a document (STR-01).",
+    "The platform must support nesting to any depth found in the document (STR-01).",
+    "Each heading must be tied to its page and position in the source.",
+    "A document with no recognisable headings must be returned as a single section with a note, not refused."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "AI gateway (model calls and prompts) (INTERNAL-CONFIRMED; EPIC-AIG-01): Model gateway port; prompt library",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "STR01-001-A01",
+     "AC-STR-01",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Heading & hierarchy detection (STR-01); when the caller uses it, the platform will identify main sections, subsections and nested subsections of a document (STR-01)."
+    ],
+    [
+     "STR01-001-A02",
+     "AC-STR-02",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Heading & hierarchy detection (STR-01); when the caller uses it, the platform will support nesting to any depth found in the document (STR-01)."
+    ],
+    [
+     "STR01-001-A03",
+     "AC-STR-03",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Heading & hierarchy detection (STR-01); when the caller uses it, each heading will be tied to its page and position in the source."
+    ],
+    [
+     "STR01-001-A04",
+     "AC-STR-04",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Heading & hierarchy detection (STR-01); when the caller uses it, a document with no recognisable headings will be returned as a single section with a note, not refused."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/structuring/__init__.py; backend/apps/platform-api/src/controllers/content/content.controller.ts (epic section 9c; the LLD fixes the final names for Heading & hierarchy detection)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-STR01-001"
+  },
+  {
+   "key": "BFR-059",
+   "name": "Content-to-section association: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-059.1",
+    "FR-059.2",
+    "FR-059.3",
+    "FR-059.4"
+   ],
+   "workflow": "W9",
+   "wf_steps": "W9 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide content-to-section association (STR-02), so that the platform will attach each paragraph, list, table and image to the correct section (STR-02).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Content-to-section association inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must attach each paragraph, list, table and image to the correct section (STR-02).",
+    "Content must keep its original order within each section.",
+    "No piece of content must be left without a section; content before the first heading must be placed in an opening section.",
+    "Content that cannot be placed with certainty must be flagged for human review."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The check finds a problem, so the platform corrects the structure once more before storing it.",
+    "Many items are flagged as uncertain, so the document is sent to review."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`structure_nodes` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must attach each paragraph, list, table and image to the correct section (STR-02).",
+    "Content must keep its original order within each section.",
+    "No piece of content must be left without a section; content before the first heading must be placed in an opening section.",
+    "Content that cannot be placed with certainty must be flagged for human review."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "AI gateway (model calls and prompts) (INTERNAL-CONFIRMED; EPIC-AIG-01): Model gateway port; prompt library",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "STR01-002-A01",
+     "AC-STR-05",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Content-to-section association (STR-02); when the caller uses it, the platform will attach each paragraph, list, table and image to the correct section (STR-02)."
+    ],
+    [
+     "STR01-002-A02",
+     "AC-STR-06",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Content-to-section association (STR-02); when the caller uses it, content will keep its original order within each section."
+    ],
+    [
+     "STR01-002-A03",
+     "AC-STR-07",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Content-to-section association (STR-02); when the caller uses it, no piece of content will be left without a section; content before the first heading will be placed in an opening section."
+    ],
+    [
+     "STR01-002-A04",
+     "AC-STR-08",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Content-to-section association (STR-02); when the caller uses it, content that cannot be placed with certainty will be flagged for human review."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/structuring/__init__.py; backend/apps/platform-api/src/controllers/content/content.controller.ts (epic section 9c; the LLD fixes the final names for Content-to-section association)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-STR01-002"
+  },
+  {
+   "key": "BFR-060",
+   "name": "Numbering & sequence preservation: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-060.1",
+    "FR-060.2",
+    "FR-060.3",
+    "FR-060.4"
+   ],
+   "workflow": "W9",
+   "wf_steps": "W9 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide numbering & sequence preservation (STR-03), so that the platform will preserve the original section numbering exactly as it appears, including forms such as 1.1.a and Annexure A (STR-03).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Numbering & sequence preservation inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must preserve the original section numbering exactly as it appears, including forms such as 1.1.a and Annexure A (STR-03).",
+    "The platform must preserve the original order of sections and content (STR-03).",
+    "The printed number must be stored separately from any internal identifier given by the platform.",
+    "Gaps and repeats in the original numbering must be kept as found and listed as observations."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The check finds a problem, so the platform corrects the structure once more before storing it.",
+    "Many items are flagged as uncertain, so the document is sent to review."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`structure_nodes` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must preserve the original section numbering exactly as it appears, including forms such as 1.1.a and Annexure A (STR-03).",
+    "The platform must preserve the original order of sections and content (STR-03).",
+    "The printed number must be stored separately from any internal identifier given by the platform.",
+    "Gaps and repeats in the original numbering must be kept as found and listed as observations."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "AI gateway (model calls and prompts) (INTERNAL-CONFIRMED; EPIC-AIG-01): Model gateway port; prompt library",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "STR01-003-A01",
+     "AC-STR-09",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Numbering & sequence preservation (STR-03); when the caller uses it, the platform will preserve the original section numbering exactly as it appears, including forms such as 1.1.a and Annexure A (STR-03)."
+    ],
+    [
+     "STR01-003-A02",
+     "AC-STR-10",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Numbering & sequence preservation (STR-03); when the caller uses it, the platform will preserve the original order of sections and content (STR-03)."
+    ],
+    [
+     "STR01-003-A03",
+     "AC-STR-11",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Numbering & sequence preservation (STR-03); when the caller uses it, the printed number will be stored separately from any internal identifier given by the platform."
+    ],
+    [
+     "STR01-003-A04",
+     "AC-STR-12",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Numbering & sequence preservation (STR-03); when the caller uses it, gaps and repeats in the original numbering will be kept as found and listed as observations."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/structuring/__init__.py; backend/apps/platform-api/src/controllers/content/content.controller.ts (epic section 9c; the LLD fixes the final names for Numbering & sequence preservation)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-STR01-003"
+  },
+  {
+   "key": "BFR-061",
+   "name": "Hybrid rule + AI approach: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-061.1",
+    "FR-061.2",
+    "FR-061.3",
+    "FR-061.4",
+    "FR-061.5"
+   ],
+   "workflow": "W9",
+   "wf_steps": "W9 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide hybrid rule + AI approach (STR-04), so that the platform will use the file's native outline, font and layout rules first when building the structure (STR-04).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Hybrid rule + AI approach inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must use the file's native outline, font and layout rules first when building the structure (STR-04).",
+    "The platform must use AI reasoning only for the parts the rules cannot settle, to control cost (STR-04).",
+    "The result must record, for each node, whether it came from rules or from AI.",
+    "The AI service must be called through the model gateway and must be replaceable, including by a service installed offline."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The check finds a problem, so the platform corrects the structure once more before storing it.",
+    "Many items are flagged as uncertain, so the document is sent to review."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`structure_nodes` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must use the file's native outline, font and layout rules first when building the structure (STR-04).",
+    "The platform must use AI reasoning only for the parts the rules cannot settle, to control cost (STR-04).",
+    "The result must record, for each node, whether it came from rules or from AI.",
+    "The AI service must be called through the model gateway and must be replaceable, including by a service installed offline.",
+    "A tenant must be able to set a limit on AI use per document."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "AI gateway (model calls and prompts) (INTERNAL-CONFIRMED; EPIC-AIG-01): Model gateway port; prompt library",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "STR01-004-A01",
+     "AC-STR-13",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Hybrid rule + AI approach (STR-04); when the caller uses it, the platform will use the file's native outline, font and layout rules first when building the structure (STR-04)."
+    ],
+    [
+     "STR01-004-A02",
+     "AC-STR-14",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Hybrid rule + AI approach (STR-04); when the caller uses it, the platform will use AI reasoning only for the parts the rules cannot settle, to control cost (STR-04)."
+    ],
+    [
+     "STR01-004-A03",
+     "AC-STR-15",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Hybrid rule + AI approach (STR-04); when the caller uses it, the result will record, for each node, whether it came from rules or from AI."
+    ],
+    [
+     "STR01-004-A04",
+     "AC-STR-16",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Hybrid rule + AI approach (STR-04); when the caller uses it, the AI service will be called through the model gateway and will be replaceable, including by a service installed offline."
+    ],
+    [
+     "STR01-004-A05",
+     "AC-STR-17",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Hybrid rule + AI approach (STR-04); when the caller uses it, a tenant will be able to set a limit on AI use per document."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/structuring/__init__.py; backend/apps/platform-api/src/controllers/content/content.controller.ts (epic section 9c; the LLD fixes the final names for Hybrid rule + AI approach)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-STR01-004"
+  },
+  {
+   "key": "BFR-062",
+   "name": "Large document handling: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-062.1",
+    "FR-062.2",
+    "FR-062.3",
+    "FR-062.4",
+    "FR-062.5"
+   ],
+   "workflow": "W9",
+   "wf_steps": "W9 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide large document handling (STR-05), so that the platform will process very large documents by dividing them into chunks that overlap (STR-05).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Large document handling inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must process very large documents by dividing them into chunks that overlap (STR-05).",
+    "The platform must join the results of all chunks into one consistent hierarchy (STR-05).",
+    "A section that crosses a chunk boundary must appear once in the final result.",
+    "If one chunk fails, the platform must retry that chunk and report the failure without discarding the others."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The check finds a problem, so the platform corrects the structure once more before storing it.",
+    "Many items are flagged as uncertain, so the document is sent to review."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`structure_nodes` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must process very large documents by dividing them into chunks that overlap (STR-05).",
+    "The platform must join the results of all chunks into one consistent hierarchy (STR-05).",
+    "A section that crosses a chunk boundary must appear once in the final result.",
+    "If one chunk fails, the platform must retry that chunk and report the failure without discarding the others.",
+    "The chunk size and overlap must be settings that can be changed per profile."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "AI gateway (model calls and prompts) (INTERNAL-CONFIRMED; EPIC-AIG-01): Model gateway port; prompt library",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "STR01-005-A01",
+     "AC-STR-18",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Large document handling (STR-05); when the caller uses it, the platform will process very large documents by dividing them into chunks that overlap (STR-05)."
+    ],
+    [
+     "STR01-005-A02",
+     "AC-STR-19",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Large document handling (STR-05); when the caller uses it, the platform will join the results of all chunks into one consistent hierarchy (STR-05)."
+    ],
+    [
+     "STR01-005-A03",
+     "AC-STR-20",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Large document handling (STR-05); when the caller uses it, a section that crosses a chunk boundary will appear once in the final result."
+    ],
+    [
+     "STR01-005-A04",
+     "AC-STR-21",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Large document handling (STR-05); when the caller uses it, if one chunk fails, the platform will retry that chunk and report the failure without discarding the others."
+    ],
+    [
+     "STR01-005-A05",
+     "AC-STR-22",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Large document handling (STR-05); when the caller uses it, the chunk size and overlap will be settings that can be changed per profile."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/structuring/__init__.py; backend/apps/platform-api/src/controllers/content/content.controller.ts (epic section 9c; the LLD fixes the final names for Large document handling)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-STR01-005"
+  },
+  {
+   "key": "BFR-063",
+   "name": "Canonical structured output: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-063.1",
+    "FR-063.2",
+    "FR-063.3",
+    "FR-063.4",
+    "FR-063.5"
+   ],
+   "workflow": "W9",
+   "wf_steps": "W9 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-CNT-06"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As an application developer, I want the platform to provide canonical structured output (STR-06), so that the platform will produce the structure in one documented, versioned schema made of document, sections and blocks (STR-06).",
+   "actor": "Application developer",
+   "trigger": "A screen or a consuming application calls the operations of Canonical structured output.",
+   "flow": [
+    "GET /api/v1/documents/{document_id}/content/structure: Get the structured hierarchy (API-CNT-06)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The check finds a problem, so the platform corrects the structure once more before storing it.",
+    "Many items are flagged as uncertain, so the document is sent to review."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`structure_nodes` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must produce the structure in one documented, versioned schema made of document, sections and blocks (STR-06).",
+    "The platform must offer the same content as Markdown or HTML when requested (STR-06).",
+    "A caller must be able to ask for a specific schema version, and an older version must remain available for an agreed period.",
+    "The schema must be published to developers with examples.",
+    "Every block must carry its page and position, so that it can be traced to the source.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data.",
+    "Prevention: date comparisons use the shared day helper and a clock test, never the raw system clock."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "AI gateway (model calls and prompts) (INTERNAL-CONFIRMED; EPIC-AIG-01): Model gateway port; prompt library",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Read only what belongs to the caller's tenant and page the result.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "STR01-006-A01",
+     "AC-STR-23",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Canonical structured output (STR-06); when the caller uses it, the platform will produce the structure in one documented, versioned schema made of document, sections and blocks (STR-06)."
+    ],
+    [
+     "STR01-006-A02",
+     "AC-STR-24",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Canonical structured output (STR-06); when the caller uses it, the platform will offer the same content as Markdown or HTML when requested (STR-06)."
+    ],
+    [
+     "STR01-006-A03",
+     "AC-STR-25",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Canonical structured output (STR-06); when the caller uses it, a caller will be able to ask for a specific schema version, and an older version will remain available for an agreed period."
+    ],
+    [
+     "STR01-006-A04",
+     "AC-STR-26",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Canonical structured output (STR-06); when the caller uses it, the schema will be published to developers with examples."
+    ],
+    [
+     "STR01-006-A05",
+     "AC-STR-27",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Canonical structured output (STR-06); when the caller uses it, every block will carry its page and position, so that it can be traced to the source."
+    ],
+    [
+     "STR01-006-A06",
+     "AC-SEC-STR-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "STR01-006-A07",
+     "AC-SEC-STR-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "STR01-006-A08",
+     "AC-SEC-STR-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "STR01-006-A09",
+     "AC-SEC-STR-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-STR-01": [
+     "A01"
+    ],
+    "AC-SEC-STR-02": [
+     "A03"
+    ],
+    "AC-SEC-STR-03": [
+     "A04"
+    ],
+    "AC-SEC-STR-04": [
+     "A09"
+    ]
+   },
+   "cls": "ai/libs/structuring/__init__.py; backend/apps/platform-api/src/controllers/content/content.controller.ts (epic section 9c; the LLD fixes the final names for Canonical structured output)",
+   "id": "US-STR01-006"
+  },
+  {
+   "key": "BFR-064",
+   "name": "Output validation: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-064.1",
+    "FR-064.2",
+    "FR-064.3",
+    "FR-064.4",
+    "FR-064.5"
+   ],
+   "workflow": "W9",
+   "wf_steps": "W9 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide output validation (STR-07), so that the platform will validate the AI output against the published schema before saving it (STR-07).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Output validation inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must validate the AI output against the published schema before saving it (STR-07).",
+    "The platform must compare the output with the source text to detect invented or lost content before saving (STR-07).",
+    "Output that fails the check must not be saved as final and must be retried within an agreed number of attempts.",
+    "When retries are used up, the document must be marked for human review, with the reason shown."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The check finds a problem, so the platform corrects the structure once more before storing it.",
+    "Many items are flagged as uncertain, so the document is sent to review."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`structure_nodes` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must validate the AI output against the published schema before saving it (STR-07).",
+    "The platform must compare the output with the source text to detect invented or lost content before saving (STR-07).",
+    "Output that fails the check must not be saved as final and must be retried within an agreed number of attempts.",
+    "When retries are used up, the document must be marked for human review, with the reason shown.",
+    "The platform must keep a record of each check made and its result.",
+    "Prevention: date comparisons use the shared day helper and a clock test, never the raw system clock."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "AI gateway (model calls and prompts) (INTERNAL-CONFIRMED; EPIC-AIG-01): Model gateway port; prompt library",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "STR01-007-A01",
+     "AC-STR-28",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Output validation (STR-07); when the caller uses it, the platform will validate the AI output against the published schema before saving it (STR-07)."
+    ],
+    [
+     "STR01-007-A02",
+     "AC-STR-29",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Output validation (STR-07); when the caller uses it, the platform will compare the output with the source text to detect invented or lost content before saving (STR-07)."
+    ],
+    [
+     "STR01-007-A03",
+     "AC-STR-30",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Output validation (STR-07); when the caller uses it, output that fails the check will not be saved as final and will be retried within an agreed number of attempts."
+    ],
+    [
+     "STR01-007-A04",
+     "AC-STR-31",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Output validation (STR-07); when the caller uses it, when retries are used up, the document will be marked for human review, with the reason shown."
+    ],
+    [
+     "STR01-007-A05",
+     "AC-STR-32",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Output validation (STR-07); when the caller uses it, the platform will keep a record of each check made and its result."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/structuring/__init__.py; backend/apps/platform-api/src/controllers/content/content.controller.ts (epic section 9c; the LLD fixes the final names for Output validation)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-STR01-007"
+  },
+  {
+   "key": "BFR-065",
+   "name": "Confidence & ambiguity flags: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-065.1",
+    "FR-065.2",
+    "FR-065.3",
+    "FR-065.4"
+   ],
+   "workflow": "W9",
+   "wf_steps": "W9 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide confidence & ambiguity flags (STR-08), so that the platform will give every node of the structure a confidence score (STR-08).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Confidence & ambiguity flags inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must give every node of the structure a confidence score (STR-08).",
+    "The platform must flag unclear or ambiguous structure for human review (STR-08).",
+    "Each flag must state what is unclear and the page and position concerned.",
+    "The score that triggers a flag must be a setting per tenant and per profile."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The check finds a problem, so the platform corrects the structure once more before storing it.",
+    "Many items are flagged as uncertain, so the document is sent to review."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`structure_nodes` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must give every node of the structure a confidence score (STR-08).",
+    "The platform must flag unclear or ambiguous structure for human review (STR-08).",
+    "Each flag must state what is unclear and the page and position concerned.",
+    "The score that triggers a flag must be a setting per tenant and per profile."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "AI gateway (model calls and prompts) (INTERNAL-CONFIRMED; EPIC-AIG-01): Model gateway port; prompt library",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "STR01-008-A01",
+     "AC-STR-33",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Confidence & ambiguity flags (STR-08); when the caller uses it, the platform will give every node of the structure a confidence score (STR-08)."
+    ],
+    [
+     "STR01-008-A02",
+     "AC-STR-34",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Confidence & ambiguity flags (STR-08); when the caller uses it, the platform will flag unclear or ambiguous structure for human review (STR-08)."
+    ],
+    [
+     "STR01-008-A03",
+     "AC-STR-35",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Confidence & ambiguity flags (STR-08); when the caller uses it, each flag will state what is unclear and the page and position concerned."
+    ],
+    [
+     "STR01-008-A04",
+     "AC-STR-36",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Confidence & ambiguity flags (STR-08); when the caller uses it, the score that triggers a flag will be a setting per tenant and per profile."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/structuring/__init__.py; backend/apps/platform-api/src/controllers/content/content.controller.ts (epic section 9c; the LLD fixes the final names for Confidence & ambiguity flags)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-STR01-008"
+  },
+  {
+   "key": "BFR-066",
+   "name": "Re-generation: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-066.1",
+    "FR-066.2",
+    "FR-066.3",
+    "FR-066.4",
+    "FR-066.5"
+   ],
+   "workflow": "W9",
+   "wf_steps": "W9 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-CNT-07"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As an application developer, I want the platform to provide re-generation (STR-09), so that the platform will re-run structuring for a whole document, a page range or a single section (STR-09).",
+   "actor": "Application developer",
+   "trigger": "A screen or a consuming application calls the operations of Re-generation.",
+   "flow": [
+    "POST /api/v1/documents/{document_id}/content/structure/regenerate: Build the structure again (API-CNT-07)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The check finds a problem, so the platform corrects the structure once more before storing it.",
+    "Many items are flagged as uncertain, so the document is sent to review."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`structure_nodes` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must re-run structuring for a whole document, a page range or a single section (STR-09).",
+    "The caller must be able to choose a different profile or model for the re-run (STR-09).",
+    "A re-run must not change parts of the document outside the chosen range.",
+    "The earlier result must be kept as a version so that it can be compared or restored.",
+    "The platform must record who asked for the re-run, the range and the model used.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data.",
+    "Prevention: when the operation writes more than one row, all rows are written in one transaction; a failure leaves none (rollback test)."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "AI gateway (model calls and prompts) (INTERNAL-CONFIRMED; EPIC-AIG-01): Model gateway port; prompt library",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "STR01-009-A01",
+     "AC-STR-37",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Re-generation (STR-09); when the caller uses it, the platform will re-run structuring for a whole document, a page range or a single section (STR-09)."
+    ],
+    [
+     "STR01-009-A02",
+     "AC-STR-38",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Re-generation (STR-09); when the caller uses it, the caller will be able to choose a different profile or model for the re-run (STR-09)."
+    ],
+    [
+     "STR01-009-A03",
+     "AC-STR-39",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Re-generation (STR-09); when the caller uses it, a re-run will not change parts of the document outside the chosen range."
+    ],
+    [
+     "STR01-009-A04",
+     "AC-STR-40",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Re-generation (STR-09); when the caller uses it, the earlier result will be kept as a version so that it can be compared or restored."
+    ],
+    [
+     "STR01-009-A05",
+     "AC-STR-41",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Re-generation (STR-09); when the caller uses it, the platform will record who asked for the re-run, the range and the model used."
+    ],
+    [
+     "STR01-009-A06",
+     "AC-SEC-STR-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "STR01-009-A07",
+     "AC-SEC-STR-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "STR01-009-A08",
+     "AC-SEC-STR-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "STR01-009-A09",
+     "AC-SEC-STR-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-STR-01": [
+     "A01"
+    ],
+    "AC-SEC-STR-02": [
+     "A03"
+    ],
+    "AC-SEC-STR-03": [
+     "A04"
+    ],
+    "AC-SEC-STR-04": [
+     "A09"
+    ]
+   },
+   "cls": "ai/libs/structuring/__init__.py; backend/apps/platform-api/src/controllers/content/content.controller.ts (epic section 9c; the LLD fixes the final names for Re-generation)",
+   "id": "US-STR01-009"
+  },
+  {
+   "key": "BFR-067",
+   "name": "Document templates / type profiles: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-067.1",
+    "FR-067.2",
+    "FR-067.3",
+    "FR-067.4"
+   ],
+   "workflow": "W9",
+   "wf_steps": "W9 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide document templates / type profiles (STR-10), so that a tenant will be able to define profiles for known document types such as policy, contract, tender and bye-law (STR-10).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Document templates / type profiles inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "A tenant must be able to define profiles for known document types such as policy, contract, tender and bye-law (STR-10).",
+    "The platform must use the chosen profile to improve structuring accuracy for documents of that type (STR-10).",
+    "A profile must be owned by one tenant and must not be visible to another.",
+    "Profiles must be versioned, and each structured result must record the profile version used."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The check finds a problem, so the platform corrects the structure once more before storing it.",
+    "Many items are flagged as uncertain, so the document is sent to review."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`structure_nodes` (HLD data dictionary)"
+   ],
+   "rules": [
+    "A tenant must be able to define profiles for known document types such as policy, contract, tender and bye-law (STR-10).",
+    "The platform must use the chosen profile to improve structuring accuracy for documents of that type (STR-10).",
+    "A profile must be owned by one tenant and must not be visible to another.",
+    "Profiles must be versioned, and each structured result must record the profile version used."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "AI gateway (model calls and prompts) (INTERNAL-CONFIRMED; EPIC-AIG-01): Model gateway port; prompt library",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "STR01-010-A01",
+     "AC-STR-42",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Document templates / type profiles (STR-10); when the caller uses it, a tenant will be able to define profiles for known document types such as policy, contract, tender and bye-law (STR-10)."
+    ],
+    [
+     "STR01-010-A02",
+     "AC-STR-43",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Document templates / type profiles (STR-10); when the caller uses it, the platform will use the chosen profile to improve structuring accuracy for documents of that type (STR-10)."
+    ],
+    [
+     "STR01-010-A03",
+     "AC-STR-44",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Document templates / type profiles (STR-10); when the caller uses it, a profile will be owned by one tenant and will not be visible to another."
+    ],
+    [
+     "STR01-010-A04",
+     "AC-STR-45",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Document templates / type profiles (STR-10); when the caller uses it, profiles will be versioned, and each structured result will record the profile version used."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/structuring/__init__.py; backend/apps/platform-api/src/controllers/content/content.controller.ts (epic section 9c; the LLD fixes the final names for Document templates / type profiles)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-STR01-010"
+  },
+  {
+   "key": "BFR-068",
+   "name": "Learning from corrections: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-068.1",
+    "FR-068.2",
+    "FR-068.3",
+    "FR-068.4"
+   ],
+   "workflow": "W9",
+   "wf_steps": "W9 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide learning from corrections (STR-11), so that the platform will use reviewer corrections to improve future structuring for the same tenant or document type (STR-11).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Learning from corrections inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must use reviewer corrections to improve future structuring for the same tenant or document type (STR-11).",
+    "Learning from corrections must stay within the tenant that made them and must never be used for another tenant.",
+    "A tenant must be able to switch learning off and to remove what has been learned.",
+    "The platform must show which learned corrections influenced a result."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The check finds a problem, so the platform corrects the structure once more before storing it.",
+    "Many items are flagged as uncertain, so the document is sent to review."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`structure_nodes` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must use reviewer corrections to improve future structuring for the same tenant or document type (STR-11).",
+    "Learning from corrections must stay within the tenant that made them and must never be used for another tenant.",
+    "A tenant must be able to switch learning off and to remove what has been learned.",
+    "The platform must show which learned corrections influenced a result."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "AI gateway (model calls and prompts) (INTERNAL-CONFIRMED; EPIC-AIG-01): Model gateway port; prompt library",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "STR01-011-A01",
+     "AC-STR-46",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Learning from corrections (STR-11); when the caller uses it, the platform will use reviewer corrections to improve future structuring for the same tenant or document type (STR-11)."
+    ],
+    [
+     "STR01-011-A02",
+     "AC-STR-47",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Learning from corrections (STR-11); when the caller uses it, learning from corrections will stay within the tenant that made them and will never be used for another tenant."
+    ],
+    [
+     "STR01-011-A03",
+     "AC-STR-48",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Learning from corrections (STR-11); when the caller uses it, a tenant will be able to switch learning off and to remove what has been learned."
+    ],
+    [
+     "STR01-011-A04",
+     "AC-STR-49",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Learning from corrections (STR-11); when the caller uses it, the platform will show which learned corrections influenced a result."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/structuring/__init__.py; backend/apps/platform-api/src/controllers/content/content.controller.ts (epic section 9c; the LLD fixes the final names for Learning from corrections)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-STR01-011"
+  },
+  {
+   "key": "INT",
+   "name": "Check access, input limits and audit of ai document structuring end to end",
+   "type": "INT",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-058.1",
+    "FR-058.2",
+    "FR-058.3"
+   ],
+   "workflow": "W9",
+   "wf_steps": "end-to-end run of W9",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "goal": "As a QA engineer, I want one test pack that proves access control, input limits, rate limits and audit for every operation of ai document structuring, so that the epic is not released with a hole.",
+   "actor": "QA engineer",
+   "trigger": "A sprint of this epic closes, or a contract of this epic changes.",
+   "flow": [
+    "Run the security suite against every operation of the epic with a caller of each role, a caller of another tenant, and a caller with no sign-in.",
+    "Run the end-to-end flow of the epic workflows against the test data sets of the project.",
+    "Save the results in the security folder of the sprint."
+   ],
+   "alt": [
+    "A test fails: the owner of the contract is the first suspect (contract rule); the defect goes to the story that owns the contract."
+   ],
+   "states": "Pack planned → run → results saved; failed tests become defects.",
+   "fields": [],
+   "entities": [
+    "Test data sets of the project (tests/data), not production data"
+   ],
+   "rules": [
+    "Every operation is covered by at least one test per caller type.",
+    "No test uses real documents or real people; only the synthetic test data of the project."
+   ],
+   "vals": [],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "AI gateway (model calls and prompts) (INTERNAL-CONFIRMED; EPIC-AIG-01): Model gateway port; prompt library",
+    "Uses the test data seed and reset scripts (S15) and the security suite folder."
+   ],
+   "algo": [
+    "Seed the test data sets.",
+    "For each operation of the epic, call it as each caller type and check the answer against the contract.",
+    "Check that every change wrote one audit entry and every refusal wrote a security-log entry.",
+    "Reset the test data and save the results."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "STR01-012-A01",
+     "AC-SEC-STR-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "STR01-012-A02",
+     "AC-SEC-STR-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "STR01-012-A03",
+     "AC-SEC-STR-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "STR01-012-A04",
+     "AC-SEC-STR-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-STR-01": [
+     "A01"
+    ],
+    "AC-SEC-STR-02": [
+     "A03"
+    ],
+    "AC-SEC-STR-03": [
+     "A04"
+    ],
+    "AC-SEC-STR-04": [
+     "A09"
+    ]
+   },
+   "cls": "Test pack under `tests/` (the LLD names files); no production class.",
+   "id": "US-STR01-012"
+  }
+ ]
+}

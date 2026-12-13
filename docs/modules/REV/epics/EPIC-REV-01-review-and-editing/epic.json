@@ -1,0 +1,1857 @@
+{
+ "meta": {
+  "file_stem": "EPIC-REV-01-review-and-editing-v0.1",
+  "title": "EPIC-REV-01 Human review and editing (APIs)",
+  "subtitle": "PDF Intelligence Platform",
+  "colour_note": "Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation."
+ },
+ "header": [
+  [
+   "EPIC ID",
+   "EPIC-REV-01"
+  ],
+  [
+   "EPIC name",
+   "Human review and editing (APIs)"
+  ],
+  [
+   "Module",
+   "M012 Human-in-the-Loop Review & Editing"
+  ],
+  [
+   "Client",
+   "KCHSL (first tenant)"
+  ],
+  [
+   "Author",
+   "Deepmindz presales"
+  ],
+  [
+   "Version",
+   "0.1 - Draft for review (11 Dec 2026)"
+  ],
+  [
+   "Releases",
+   "R1: 6, R2: 2 (8 features, 38 requirements)"
+  ],
+  [
+   "Actors",
+   "A5 Content reviewer / publisher"
+  ],
+  [
+   "Screens",
+   "none (no screen is drawn for this epic)"
+  ],
+  [
+   "Sources",
+   "FRD v1.4, high-fidelity screens, IA workflows, HLD v1.5, API contract draft, Secure coding baseline v0.2, Project Structure v1.1"
+  ]
+ ],
+ "blocks": [
+  {
+   "t": "h3",
+   "text": "FRD Feature IDs"
+  },
+  {
+   "t": "p",
+   "text": "The FRD feature numbers are the spine of this epic. Every requirement of these features belongs to this epic and to no other."
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Feature",
+    "FR family",
+    "Name",
+    "Release",
+    "Requirements"
+   ],
+   "rows": [
+    [
+     "REV-01",
+     "FR-090",
+     "Hierarchical structure editor",
+     "R1",
+     "5"
+    ],
+    [
+     "REV-02",
+     "FR-091",
+     "Edit headings & content",
+     "R1",
+     "5"
+    ],
+    [
+     "REV-03",
+     "FR-092",
+     "Add, remove, reorder, merge, split nodes",
+     "R1",
+     "5"
+    ],
+    [
+     "REV-04",
+     "FR-093",
+     "Review queue",
+     "R1",
+     "5"
+    ],
+    [
+     "REV-05",
+     "FR-094",
+     "Approval workflow",
+     "R1",
+     "5"
+    ],
+    [
+     "REV-06",
+     "FR-095",
+     "Change history",
+     "R1",
+     "4"
+    ],
+    [
+     "REV-07",
+     "FR-096",
+     "Side-by-side source verification",
+     "R2",
+     "4"
+    ],
+    [
+     "REV-08",
+     "FR-097",
+     "Extraction correction (tables, fields)",
+     "R2",
+     "5"
+    ]
+   ],
+   "widths": [
+    12,
+    14,
+    44,
+    12,
+    18
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Count: 8 features, 38 requirements. Text in blue is a suggestion that KCHSL has not confirmed."
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Requirement",
+    "Statement",
+    "Release"
+   ],
+   "rows": [
+    [
+     "FR-090.1",
+     "The platform shall give a review screen the section tree of a document, with each section's title, number and page (REV-01).",
+     "R1"
+    ],
+    [
+     "FR-090.2",
+     "The review screen shall show the tree beside the original PDF page (REV-01).",
+     "R1"
+    ],
+    [
+     "FR-090.3",
+     "{blue}Selecting a section in the tree shall move the page view to that section.",
+     "R1"
+    ],
+    [
+     "FR-090.4",
+     "{blue}Only a person with a reviewer right shall be able to open a document in the editor.",
+     "R1"
+    ],
+    [
+     "FR-090.5",
+     "{blue}The screen shall be delivered with the client-side components, after the API and the SDK.",
+     "R1"
+    ],
+    [
+     "FR-091.1",
+     "The platform shall let a reviewer change the title, number and text of a section (REV-02).",
+     "R1"
+    ],
+    [
+     "FR-091.2",
+     "{blue}The platform shall keep the original machine output alongside the corrected value.",
+     "R1"
+    ],
+    [
+     "FR-091.3",
+     "{blue}A change shall be saved as part of a working draft until the document is approved.",
+     "R1"
+    ],
+    [
+     "FR-091.4",
+     "{blue}Two reviewers editing the same section at once shall be warned, and neither shall silently overwrite the other.",
+     "R1"
+    ],
+    [
+     "FR-091.5",
+     "{blue}The editing screen shall be delivered in the client-side stream.",
+     "R1"
+    ],
+    [
+     "FR-092.1",
+     "The platform shall let a reviewer add, remove, reorder, merge and split sections of the hierarchy (REV-03).",
+     "R1"
+    ],
+    [
+     "FR-092.2",
+     "{blue}The platform shall renumber the affected sections after each change.",
+     "R1"
+    ],
+    [
+     "FR-092.3",
+     "{blue}The platform shall keep each section's link to its source page and position after a merge or a split.",
+     "R1"
+    ],
+    [
+     "FR-092.4",
+     "The screen shall offer both drag-and-drop and plain action buttons (REV-03).",
+     "R1"
+    ],
+    [
+     "FR-092.5",
+     "{blue}A removed section shall be recoverable until the document is approved.",
+     "R1"
+    ],
+    [
+     "FR-093.1",
+     "The platform shall keep a queue of documents and sections flagged for human review (REV-04).",
+     "R1"
+    ],
+    [
+     "FR-093.2",
+     "The platform shall let a caller filter the queue by confidence and by status (REV-04).",
+     "R1"
+    ],
+    [
+     "FR-093.3",
+     "{blue}The platform shall let an item be assigned to a named reviewer and claimed so that two people do not take the same item.",
+     "R1"
+    ],
+    [
+     "FR-093.4",
+     "{blue}The platform shall show how many items are waiting, in progress and done.",
+     "R1"
+    ],
+    [
+     "FR-093.5",
+     "{blue}The confidence level below which an item is flagged shall be a setting per tenant.",
+     "R1"
+    ],
+    [
+     "FR-094.1",
+     "The platform shall support approval by one person or by several levels in turn before a document can be published (REV-05).",
+     "R1"
+    ],
+    [
+     "FR-094.2",
+     "The platform shall let each tenant set the number of levels and who approves at each level (REV-05).",
+     "R1"
+    ],
+    [
+     "FR-094.3",
+     "{blue}An approver shall be able to approve, or return the document with a reason.",
+     "R1"
+    ],
+    [
+     "FR-094.4",
+     "{blue}A document shall not be publishable until its last approval has been given.",
+     "R1"
+    ],
+    [
+     "FR-094.5",
+     "{blue}The platform shall record who approved, at which level and when.",
+     "R1"
+    ],
+    [
+     "FR-095.1",
+     "The platform shall record each change made during review with who made it, what changed and when (REV-06).",
+     "R1"
+    ],
+    [
+     "FR-095.2",
+     "The platform shall let a reviewer undo a change, and shall record the undo as a change too (REV-06).",
+     "R1"
+    ],
+    [
+     "FR-095.3",
+     "{blue}The history of a document shall be viewable by authorised reviewers and administrators.",
+     "R1"
+    ],
+    [
+     "FR-095.4",
+     "{blue}The history shall not be editable or deletable by reviewers.",
+     "R1"
+    ],
+    [
+     "FR-096.1",
+     "The platform shall give each section and value the page and position of its source region (REV-07).",
+     "R2"
+    ],
+    [
+     "FR-096.2",
+     "The review screen shall highlight that region on the original page when a section is selected (REV-07).",
+     "R2"
+    ],
+    [
+     "FR-096.3",
+     "{blue}A section with no known source region shall be shown as such, and shall not point to a wrong place.",
+     "R2"
+    ],
+    [
+     "FR-096.4",
+     "{blue}The screen shall be delivered in the client-side stream after the API and the SDK.",
+     "R2"
+    ],
+    [
+     "FR-097.1",
+     "The platform shall let a reviewer correct cells, rows and columns of an extracted table (REV-08).",
+     "R2"
+    ],
+    [
+     "FR-097.2",
+     "The platform shall let a reviewer correct the label and value of extracted form fields (REV-08).",
+     "R2"
+    ],
+    [
+     "FR-097.3",
+     "{blue}A corrected value shall be marked as human-verified and shall keep the original machine value in the history.",
+     "R2"
+    ],
+    [
+     "FR-097.4",
+     "{blue}The correction screen shall show the table or field beside its source region on the page.",
+     "R2"
+    ],
+    [
+     "FR-097.5",
+     "{blue}The screen shall be delivered with the client-side components.",
+     "R2"
+    ]
+   ],
+   "widths": [
+    14,
+    74,
+    12
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Screens in this EPIC"
+  },
+  {
+   "t": "p",
+   "text": "This epic has no screen. Its work is reached through the API."
+  },
+  {
+   "t": "h4",
+   "text": "Section 1 - EPIC Name"
+  },
+  {
+   "t": "p",
+   "text": "Human review and editing (APIs)."
+  },
+  {
+   "t": "h4",
+   "text": "Section 2 - Initiative Reference"
+  },
+  {
+   "t": "p",
+   "text": "PDF Intelligence Platform, first release for KCHSL, stream 1 (APIs and administration consoles). FRD module M012. Features: REV-01, REV-02, REV-03, REV-04, REV-05, REV-06, REV-07, REV-08."
+  },
+  {
+   "t": "h4",
+   "text": "Section 3 - Summary"
+  },
+  {
+   "t": "p",
+   "text": "Lets authorised reviewers verify, correct and approve machine-generated output before it is published or consumed."
+  },
+  {
+   "t": "p",
+   "text": "A reviewer opens a structure from the review queue, checks it against the original page and fixes headings or content. When satisfied, the reviewer submits it for approval. Every change is kept in a history. These screens belong to the later client-side stream."
+  },
+  {
+   "t": "h4",
+   "text": "Section 4 - Business Context"
+  },
+  {
+   "t": "p",
+   "text": "The source asks for a tree view of sections and subsections shown alongside the original PDF page (Features §5.12, REV-01). It is the base of the review screens."
+  },
+  {
+   "t": "p",
+   "text": "The source lets a reviewer edit section titles, numbering and content text (Features §5.12, REV-02)."
+  },
+  {
+   "t": "p",
+   "text": "In everyday words: Think of an architect's drawing laid next to the finished building. You walk through the building and tick each room against the drawing. The structure editor puts the machine-built outline of a document, with its chapters and sub-chapters, beside the real page. The reviewer looks at one and checks it against the other. It is built this way because a person can only trust an outline that they can see against the page it came from."
+  },
+  {
+   "t": "h4",
+   "text": "Section 5 - Key Actors"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Actor",
+    "Role in this epic"
+   ],
+   "rows": [
+    [
+     "A5 Content reviewer / publisher",
+     "Uses the screens or the API of this epic"
+    ]
+   ],
+   "widths": [
+    30,
+    70
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 6 - High-Level Flow"
+  },
+  {
+   "t": "p",
+   "text": "**W13 - Review and approve a structure**. Trigger: A structure is placed in the review queue after processing."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "The reviewer opens the review queue and picks a document.",
+    "The reviewer sees the structure beside the original page.",
+    "The reviewer edits headings, content or order where needed.",
+    "The platform keeps each change in the change history.",
+    "The reviewer submits the structure for approval.",
+    "An approver approves it or sends it back with a reason.",
+    "The platform marks the structure as approved."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 7 - Pre-requisites"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "A structure exists and the reviewer holds a reviewing role.",
+    "The Security Baseline epic (EPIC-PLT-00) is merged or its interfaces are agreed (section 15).",
+    "Test data sets T1 to T5 of the test data index exist for the tests of this epic."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 8 - Trigger"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "W13: A structure is placed in the review queue after processing."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 9 - Scope"
+  },
+  {
+   "t": "h5",
+   "text": "9a Module"
+  },
+  {
+   "t": "p",
+   "text": "M012 Human-in-the-Loop Review & Editing. Related contract operations: 8 of the draft API contract (list in 9c)."
+  },
+  {
+   "t": "h5",
+   "text": "9b Features"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Feature",
+    "Name",
+    "Release",
+    "In Phase 1 (R1 and R2)?"
+   ],
+   "rows": [
+    [
+     "REV-01",
+     "Hierarchical structure editor",
+     "R1",
+     "Yes"
+    ],
+    [
+     "REV-02",
+     "Edit headings & content",
+     "R1",
+     "Yes"
+    ],
+    [
+     "REV-03",
+     "Add, remove, reorder, merge, split nodes",
+     "R1",
+     "Yes"
+    ],
+    [
+     "REV-04",
+     "Review queue",
+     "R1",
+     "Yes"
+    ],
+    [
+     "REV-05",
+     "Approval workflow",
+     "R1",
+     "Yes"
+    ],
+    [
+     "REV-06",
+     "Change history",
+     "R1",
+     "Yes"
+    ],
+    [
+     "REV-07",
+     "Side-by-side source verification",
+     "R2",
+     "Yes"
+    ],
+    [
+     "REV-08",
+     "Extraction correction (tables, fields)",
+     "R2",
+     "Yes"
+    ]
+   ],
+   "widths": [
+    14,
+    52,
+    12,
+    22
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "9c Class and component inventory"
+  },
+  {
+   "t": "p",
+   "text": "Names are suggestions; the LLD fixes them. Every class traces to a sub-task later. [security] marks a class that carries a security control; it reuses the shared platform class named in the last column."
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Location",
+    "Purpose",
+    "State",
+    "Security reuse"
+   ],
+   "rows": [
+    [
+     "backend/libs/review/src/module.ts, index.ts",
+     "Library door and module",
+     "new",
+     "-"
+    ],
+    [
+     "backend/apps/platform-api/src/controllers/review/review.controller.ts",
+     "Thin controller: route, guard, one service call, for 8 operations in the contract",
+     "new",
+     "[security] access guard"
+    ],
+    [
+     "backend/libs/review/src/repositories/reviews/ (contract.ts, database.ts, index.ts)",
+     "Repository for the reviews table",
+     "new",
+     "[security] tenant-aware base repository (libs/db)"
+    ],
+    [
+     "backend/libs/review/src/repositories/approvals/ (contract.ts, database.ts, index.ts)",
+     "Repository for the approvals table",
+     "new",
+     "[security] tenant-aware base repository (libs/db)"
+    ],
+    [
+     "backend/libs/review/src/services/*.service.ts",
+     "Use cases of the features above, one service per capability",
+     "new",
+     "[security] rights service (libs/identity)"
+    ],
+    [
+     "backend/libs/review/src/errors/*.exception.ts",
+     "One exception per reason, mapped to the standard error body",
+     "new",
+     "[security] global exception filter"
+    ],
+    [
+     "frontend/src/features/review/components/<Name>Page/ (one per screen), hooks/, services/, schemas/",
+     "Screens, data hooks, API calls, form rules",
+     "new",
+     "[security] no secret kept in the browser"
+    ]
+   ],
+   "widths": [
+    44,
+    30,
+    8,
+    18
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Contract operations (draft API contract)"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Contract ID",
+    "Operation",
+    "Method and path",
+    "FRD",
+    "Release"
+   ],
+   "rows": [
+    [
+     "API-REV-01",
+     "listReviewQueue",
+     "GET /api/v1/reviews/queue",
+     "FR-093",
+     "R1"
+    ],
+    [
+     "API-REV-02",
+     "getReview",
+     "GET /api/v1/reviews/{review_id}",
+     "FR-090, FR-096",
+     "R1"
+    ],
+    [
+     "API-REV-07",
+     "approveReview",
+     "POST /api/v1/reviews/{review_id}/approve",
+     "FR-094",
+     "R1"
+    ],
+    [
+     "API-REV-05",
+     "correctExtraction",
+     "PATCH /api/v1/reviews/{review_id}/extractions/{extraction_id}",
+     "FR-097",
+     "R2"
+    ],
+    [
+     "API-REV-06",
+     "listReviewHistory",
+     "GET /api/v1/reviews/{review_id}/history",
+     "FR-095",
+     "R1"
+    ],
+    [
+     "API-REV-04",
+     "applyNodeOperation",
+     "POST /api/v1/reviews/{review_id}/node-operations",
+     "FR-092",
+     "R1"
+    ],
+    [
+     "API-REV-03",
+     "editNode",
+     "PATCH /api/v1/reviews/{review_id}/nodes/{node_id}",
+     "FR-091",
+     "R1"
+    ],
+    [
+     "API-REV-08",
+     "rejectReview",
+     "POST /api/v1/reviews/{review_id}/reject",
+     "FR-094",
+     "R1"
+    ]
+   ],
+   "widths": [
+    14,
+    22,
+    40,
+    14,
+    10
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "9d Edge cases"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "W13: The approver sends the structure back, so the reviewer corrects it and submits again.",
+    "W13: Another person is editing the same structure, so the platform warns and shows the latest version.",
+    "W13: An approved structure is ready to go to readers."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 10 - Module / Package Name"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "backend library `backend/libs/review`",
+    "front-end feature(s) `frontend/src/features/review`"
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 11 - Integration Domains"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Integration",
+    "Status",
+    "Other epic",
+    "Assumed interface",
+    "Resolution trigger"
+   ],
+   "rows": [
+    [
+     "Security Baseline epic",
+     "INTERNAL-CONFIRMED",
+     "EPIC-PLT-00",
+     "Guards, tenant filter, file validation, audit writer",
+     "Baseline merged in sprint 1"
+    ],
+    [
+     "Documents (stored files and versions)",
+     "INTERNAL-CONFIRMED",
+     "EPIC-DOC-01",
+     "Document and version references",
+     "Documents epic merged"
+    ],
+    [
+     "Structuring results to review",
+     "INTERNAL-TBD-Future",
+     "EPIC-STR-01",
+     "Structured result and confidence",
+     "Structuring epic merged"
+    ],
+    [
+     "Review screens",
+     "INTERNAL-TBD-Future",
+     "Client UI stream",
+     "API of this epic",
+     "Client UI stream starts"
+    ]
+   ],
+   "widths": [
+    26,
+    18,
+    16,
+    24,
+    16
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 12 - Acceptance Criteria"
+  },
+  {
+   "t": "p",
+   "text": "Given / When / Then, one block per screen. Each criterion names the requirement it serves. Security criteria follow each screen and carry an OWASP tag (an internal tag, not a claim of compliance)."
+  },
+  {
+   "t": "h5",
+   "text": "Behaviour of the API and of the platform (requirements without a screen element)"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Given",
+    "Then",
+    "FRD"
+   ],
+   "rows": [
+    [
+     "AC-REV-01",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Hierarchical structure editor (REV-01)",
+     "When the caller uses it, the platform will give a review screen the section tree of a document, with each section's title, number and page (REV-01).",
+     "FR-090.1"
+    ],
+    [
+     "AC-REV-02",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Hierarchical structure editor (REV-01)",
+     "When the caller uses it, the review screen will show the tree beside the original PDF page (REV-01).",
+     "FR-090.2"
+    ],
+    [
+     "AC-REV-03",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Hierarchical structure editor (REV-01)",
+     "When the caller uses it, selecting a section in the tree will move the page view to that section.",
+     "FR-090.3"
+    ],
+    [
+     "AC-REV-04",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Hierarchical structure editor (REV-01)",
+     "When the caller uses it, only a person with a reviewer right will be able to open a document in the editor.",
+     "FR-090.4"
+    ],
+    [
+     "AC-REV-05",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Hierarchical structure editor (REV-01)",
+     "When the caller uses it, the screen will be delivered with the client-side components, after the API and the SDK.",
+     "FR-090.5"
+    ],
+    [
+     "AC-REV-06",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Edit headings & content (REV-02)",
+     "When the caller uses it, the platform will let a reviewer change the title, number and text of a section (REV-02).",
+     "FR-091.1"
+    ],
+    [
+     "AC-REV-07",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Edit headings & content (REV-02)",
+     "When the caller uses it, the platform will keep the original machine output alongside the corrected value.",
+     "FR-091.2"
+    ],
+    [
+     "AC-REV-08",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Edit headings & content (REV-02)",
+     "When the caller uses it, a change will be saved as part of a working draft until the document is approved.",
+     "FR-091.3"
+    ],
+    [
+     "AC-REV-09",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Edit headings & content (REV-02)",
+     "When the caller uses it, two reviewers editing the same section at once will be warned, and neither will silently overwrite the other.",
+     "FR-091.4"
+    ],
+    [
+     "AC-REV-10",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Edit headings & content (REV-02)",
+     "When the caller uses it, the editing screen will be delivered in the client-side stream.",
+     "FR-091.5"
+    ],
+    [
+     "AC-REV-11",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Add, remove, reorder, merge, split nodes (REV-03)",
+     "When the caller uses it, the platform will let a reviewer add, remove, reorder, merge and split sections of the hierarchy (REV-03).",
+     "FR-092.1"
+    ],
+    [
+     "AC-REV-12",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Add, remove, reorder, merge, split nodes (REV-03)",
+     "When the caller uses it, the platform will renumber the affected sections after each change.",
+     "FR-092.2"
+    ],
+    [
+     "AC-REV-13",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Add, remove, reorder, merge, split nodes (REV-03)",
+     "When the caller uses it, the platform will keep each section's link to its source page and position after a merge or a split.",
+     "FR-092.3"
+    ],
+    [
+     "AC-REV-14",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Add, remove, reorder, merge, split nodes (REV-03)",
+     "When the caller uses it, the screen will offer both drag-and-drop and plain action buttons (REV-03).",
+     "FR-092.4"
+    ],
+    [
+     "AC-REV-15",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Add, remove, reorder, merge, split nodes (REV-03)",
+     "When the caller uses it, a removed section will be recoverable until the document is approved.",
+     "FR-092.5"
+    ],
+    [
+     "AC-REV-16",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Review queue (REV-04)",
+     "When the caller uses it, the platform will keep a queue of documents and sections flagged for human review (REV-04).",
+     "FR-093.1"
+    ],
+    [
+     "AC-REV-17",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Review queue (REV-04)",
+     "When the caller uses it, the platform will let a caller filter the queue by confidence and by status (REV-04).",
+     "FR-093.2"
+    ],
+    [
+     "AC-REV-18",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Review queue (REV-04)",
+     "When the caller uses it, the platform will let an item be assigned to a named reviewer and claimed so that two people do not take the same item.",
+     "FR-093.3"
+    ],
+    [
+     "AC-REV-19",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Review queue (REV-04)",
+     "When the caller uses it, the platform will show how many items are waiting, in progress and done.",
+     "FR-093.4"
+    ],
+    [
+     "AC-REV-20",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Review queue (REV-04)",
+     "When the caller uses it, the confidence level below which an item is flagged will be a setting per tenant.",
+     "FR-093.5"
+    ],
+    [
+     "AC-REV-21",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Approval workflow (REV-05)",
+     "When the caller uses it, the platform will support approval by one person or by several levels in turn before a document can be published (REV-05).",
+     "FR-094.1"
+    ],
+    [
+     "AC-REV-22",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Approval workflow (REV-05)",
+     "When the caller uses it, the platform will let each tenant set the number of levels and who approves at each level (REV-05).",
+     "FR-094.2"
+    ],
+    [
+     "AC-REV-23",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Approval workflow (REV-05)",
+     "When the caller uses it, an approver will be able to approve, or return the document with a reason.",
+     "FR-094.3"
+    ],
+    [
+     "AC-REV-24",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Approval workflow (REV-05)",
+     "When the caller uses it, a document will not be publishable until its last approval has been given.",
+     "FR-094.4"
+    ],
+    [
+     "AC-REV-25",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Approval workflow (REV-05)",
+     "When the caller uses it, the platform will record who approved, at which level and when.",
+     "FR-094.5"
+    ],
+    [
+     "AC-REV-26",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Change history (REV-06)",
+     "When the caller uses it, the platform will record each change made during review with who made it, what changed and when (REV-06).",
+     "FR-095.1"
+    ],
+    [
+     "AC-REV-27",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Change history (REV-06)",
+     "When the caller uses it, the platform will let a reviewer undo a change, and will record the undo as a change too (REV-06).",
+     "FR-095.2"
+    ],
+    [
+     "AC-REV-28",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Change history (REV-06)",
+     "When the caller uses it, the history of a document will be viewable by authorised reviewers and administrators.",
+     "FR-095.3"
+    ],
+    [
+     "AC-REV-29",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Change history (REV-06)",
+     "When the caller uses it, the history will not be editable or deletable by reviewers.",
+     "FR-095.4"
+    ],
+    [
+     "AC-REV-30",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Side-by-side source verification (REV-07)",
+     "When the caller uses it, the platform will give each section and value the page and position of its source region (REV-07).",
+     "FR-096.1"
+    ],
+    [
+     "AC-REV-31",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Side-by-side source verification (REV-07)",
+     "When the caller uses it, the review screen will highlight that region on the original page when a section is selected (REV-07).",
+     "FR-096.2"
+    ],
+    [
+     "AC-REV-32",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Side-by-side source verification (REV-07)",
+     "When the caller uses it, a section with no known source region will be shown as such, and will not point to a wrong place.",
+     "FR-096.3"
+    ],
+    [
+     "AC-REV-33",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Side-by-side source verification (REV-07)",
+     "When the caller uses it, the screen will be delivered in the client-side stream after the API and the SDK.",
+     "FR-096.4"
+    ],
+    [
+     "AC-REV-34",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Extraction correction (tables, fields) (REV-08)",
+     "When the caller uses it, the platform will let a reviewer correct cells, rows and columns of an extracted table (REV-08).",
+     "FR-097.1"
+    ],
+    [
+     "AC-REV-35",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Extraction correction (tables, fields) (REV-08)",
+     "When the caller uses it, the platform will let a reviewer correct the label and value of extracted form fields (REV-08).",
+     "FR-097.2"
+    ],
+    [
+     "AC-REV-36",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Extraction correction (tables, fields) (REV-08)",
+     "When the caller uses it, a corrected value will be marked as human-verified and will keep the original machine value in the history.",
+     "FR-097.3"
+    ],
+    [
+     "AC-REV-37",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Extraction correction (tables, fields) (REV-08)",
+     "When the caller uses it, the correction screen will show the table or field beside its source region on the page.",
+     "FR-097.4"
+    ],
+    [
+     "AC-REV-38",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Extraction correction (tables, fields) (REV-08)",
+     "When the caller uses it, the screen will be delivered with the client-side components.",
+     "FR-097.5"
+    ]
+   ],
+   "widths": [
+    14,
+    36,
+    38,
+    12
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Security acceptance criteria - API of this epic"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Criterion",
+    "Tag",
+    "Serves"
+   ],
+   "rows": [
+    [
+     "AC-SEC-REV-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.",
+     "OWASP: A01",
+     "FR-161.1; baseline SC-A01-01"
+    ],
+    [
+     "AC-SEC-REV-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.",
+     "OWASP: A03",
+     "{blue}Security NFR: input validation (baseline SC-A03-01)"
+    ],
+    [
+     "AC-SEC-REV-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.",
+     "OWASP: A04",
+     "FR-151 (rate-limit headers); baseline SC-A04-03"
+    ],
+    [
+     "AC-SEC-REV-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.",
+     "OWASP: A09",
+     "FR-186"
+    ]
+   ],
+   "widths": [
+    16,
+    52,
+    12,
+    20
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 13 - NFRs"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Requirement",
+    "Source",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Access control (server-enforced, role-based)",
+     "FR-161, baseline SC-A01-01 to -05",
+     "Confirmed"
+    ],
+    [
+     "Authentication and session rules",
+     "FR-159, FR-160, baseline SC-A07",
+     "Confirmed"
+    ],
+    [
+     "{blue}Input validation on every field and query",
+     "{blue}Secure coding baseline SC-A03",
+     "{blue}CR-baseline (suggested)"
+    ],
+    [
+     "Protection of sensitive data (keys and secrets masked, per-tenant encryption)",
+     "FR-164, baseline SC-A02",
+     "Confirmed"
+    ],
+    [
+     "Audit logging of every change",
+     "FR-186, baseline SC-A09",
+     "Confirmed"
+    ],
+    [
+     "{blue}Secure configuration and dependency checks in the build",
+     "{blue}Baseline SC-A05, SC-A06",
+     "{blue}CR-baseline (suggested)"
+    ],
+    [
+     "{blue}Response time and throughput for this module",
+     "HLD section 15 gives system figures only",
+     "Requires Customer Input"
+    ],
+    [
+     "{blue}Availability and recovery for this module",
+     "HLD section 7 and 15 (system level)",
+     "Requires Customer Input"
+    ]
+   ],
+   "widths": [
+    46,
+    36,
+    18
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 14 - Business Value"
+  },
+  {
+   "t": "p",
+   "text": "Hierarchical structure editor; Edit headings & content; Add, remove, reorder, merge, split nodes; Review queue; Approval workflow; Change history; Side-by-side source verification; Extraction correction (tables, fields). These let KCHSL and later tenants run the platform without asking the solution provider for each change."
+  },
+  {
+   "t": "h4",
+   "text": "Section 15 - Integration with Other EPICs"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Other epic",
+    "Status",
+    "What this epic needs or gives"
+   ],
+   "rows": [
+    [
+     "EPIC-PLT-00",
+     "INTERNAL-CONFIRMED",
+     "Security Baseline epic - Guards, tenant filter, file validation, audit writer"
+    ],
+    [
+     "EPIC-DOC-01",
+     "INTERNAL-CONFIRMED",
+     "Documents (stored files and versions) - Document and version references"
+    ],
+    [
+     "EPIC-STR-01",
+     "INTERNAL-TBD-Future",
+     "Structuring results to review - Structured result and confidence"
+    ],
+    [
+     "Client UI stream",
+     "INTERNAL-TBD-Future",
+     "Review screens - API of this epic"
+    ]
+   ],
+   "widths": [
+    26,
+    18,
+    56
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 16 - Out of Scope"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "No feature of this module is planned later than R2.",
+    "Screens for the end user, reviewer and auditor roles (client-side stream, built last).",
+    "Formal security testing or certification (a separate decision; see Appendix B)."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 17 - Risks"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Risk",
+    "Level",
+    "Mitigation"
+   ],
+   "rows": [
+    [
+     "Requirements marked in blue stay suggestions until KCHSL confirms them",
+     "Medium",
+     "Confirm in the FRD review"
+    ],
+    [
+     "The API contract for this module is a draft (fields not detailed)",
+     "Medium",
+     "Detail each operation with its story"
+    ]
+   ],
+   "widths": [
+    60,
+    12,
+    28
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Appendix A - Traceability (RTM rows)"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "FRD ID",
+    "Source",
+    "IA workflow",
+    "Screen",
+    "EPIC",
+    "HLD ref",
+    "Acceptance criteria",
+    "OWASP",
+    "User story",
+    "LLD file",
+    "Sub-task",
+    "Test case",
+    "Sprint"
+   ],
+   "rows": [
+    [
+     "FR-090.1",
+     "FRD v1.4",
+     "W13",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-01",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-090.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-02",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-090.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-03",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-090.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-04",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-090.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-05",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-091.1",
+     "FRD v1.4",
+     "W13",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-06",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-091.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-07",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-091.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-08",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-091.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-09",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-091.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-10",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-092.1",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-11",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-092.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-12",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-092.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-13",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-092.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-14",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-092.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-15",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-093.1",
+     "FRD v1.4",
+     "W13",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-16",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-093.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-17",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-093.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-18",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-093.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-19",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-093.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-20",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-094.1",
+     "FRD v1.4",
+     "W13",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-21",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-094.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-22",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-094.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-23",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-094.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-24",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-094.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-25",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-095.1",
+     "FRD v1.4",
+     "W13",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-26",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-095.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-27",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-095.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-28",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-095.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-29",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-096.1",
+     "FRD v1.4",
+     "W13",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-30",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-096.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-31",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-096.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-32",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-096.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-33",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-097.1",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-34",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-097.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-35",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-097.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-36",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-097.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-37",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-097.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-REV-01",
+     "§5.5, §18",
+     "AC-REV-38",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "widths": [
+    8,
+    6,
+    7,
+    8,
+    9,
+    6,
+    14,
+    6,
+    7,
+    7,
+    7,
+    8,
+    7
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Appendix B - Open Points"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Where",
+    "Point",
+    "Owner (suggested)"
+   ],
+   "rows": [
+    [
+     "W13",
+     "Assumed - confirm: whether approval needs one or two people is a setting per tenant.",
+     "Customer (KCHSL)"
+    ],
+    [
+     "W13",
+     "These screens are part of the later client-side stream.",
+     "Customer (KCHSL)"
+    ],
+    [
+     "All screens",
+     "Security criteria marked blue are suggestions from the secure coding baseline. The baseline is built ahead of the decision whether formal security testing is a change request (baseline gap G-9: contract not signed).",
+     "Product owner"
+    ],
+    [
+     "API",
+     "The contract operations of this epic are drafts (fields not detailed). The sample bodies of the test data are guesses until they are detailed.",
+     "Deepmindz engineering"
+    ]
+   ],
+   "widths": [
+    20,
+    58,
+    22
+   ]
+  }
+ ]
+}

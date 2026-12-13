@@ -1,0 +1,387 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>EPIC-DEV-01 Developer portal, API versions, limits and OAuth clients</title><style>
+:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--blue:#1F4FBF;--line:#cfdede}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}
+header.top p{margin:0;opacity:.9}.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0}
+nav.toc a{display:inline-block;margin:2px 10px 2px 0;color:var(--teal);text-decoration:none;font-size:13px}
+h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:34px}
+h3{color:var(--teal);margin-top:26px}h4{color:var(--teal);margin-top:22px}h5{margin:14px 0 4px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}
+th{background:var(--teal);color:#fff;text-align:left;padding:7px 9px}td{border:1px solid var(--line);padding:6px 9px;vertical-align:top}
+table.hdr td:first-child{background:#e6f2f2;font-weight:600;width:200px}
+.blue{color:var(--blue)}code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}
+pre{background:#fff;border:1px solid var(--line);padding:10px;overflow:auto;font-size:12.5px}
+figure{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line)}figcaption{font-size:13px;color:#445;margin-top:6px;text-align:left}
+.note{font-style:italic;color:#445;margin:6px 0}.cn{font-size:13px;color:#445}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-right:8px;margin-top:10px}
+@media print{header.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav.toc{display:none}}
+
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid #cfdede;padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid #cfdede}
+nav.side a{display:block;color:#1c2b2b;text-decoration:none;padding:3px 8px;border-radius:4px}nav.side a:hover{background:#eef6f6}
+nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.layout nav.toc{display:none}.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;box-shadow:4px 0 16px #0004}
+nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px}}
+@media print{nav.side,.menubtn{display:none}.layout{display:block}}
+</style></head><body>
+<header class='top'><div class='wrap' style='padding:0 16px'><h1>EPIC-DEV-01 Developer portal, API versions, limits and OAuth clients</h1><p>PDF Intelligence Platform</p>
+<a class='btn' href='EPIC-DEV-01-developer-experience-v0.1.docx'>Download Word file</a>
+<a class='btn' href='../index.html'>Epics of this module</a>
+</div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><ul><li><a href='#m1'>FRD Feature IDs</a></li><li><a href='#m2'>Screens in this EPIC</a></li></ul></li><li><a href='#2'>Section 1 - EPIC Name</a></li><li><a href='#3'>Section 2 - Initiative Reference</a></li><li><a href='#4'>Section 3 - Summary</a></li><li><a href='#5'>Section 4 - Business Context</a></li><li><a href='#6'>Section 5 - Key Actors</a></li><li><a href='#7'>Section 6 - High-Level Flow</a></li><li><a href='#8'>Section 7 - Pre-requisites</a></li><li><a href='#9'>Section 8 - Trigger</a></li><li><a href='#10'>Section 9 - Scope</a></li><li><a href='#11'>Section 10 - Module / Package Name</a></li><li><a href='#12'>Section 11 - Integration Domains</a></li><li><a href='#13'>Section 12 - Acceptance Criteria</a></li><li><a href='#14'>Section 13 - NFRs</a></li><li><a href='#15'>Section 14 - Business Value</a></li><li><a href='#16'>Section 15 - Integration with Other EPICs</a></li><li><a href='#17'>Section 16 - Out of Scope</a></li><li><a href='#18'>Section 17 - Risks</a></li></ul></nav><div class='wrap'>
+<p class='cn'>Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation.</p>
+<nav class='toc'><b>Contents:</b> <a href='#0'>PADM-20 - Developer Portal (WF-20)</a> <a href='#1'>PADM-21 - API Versions and Limits (WF-21)</a> <a href='#2'>Section 1 - EPIC Name</a> <a href='#3'>Section 2 - Initiative Reference</a> <a href='#4'>Section 3 - Summary</a> <a href='#5'>Section 4 - Business Context</a> <a href='#6'>Section 5 - Key Actors</a> <a href='#7'>Section 6 - High-Level Flow</a> <a href='#8'>Section 7 - Pre-requisites</a> <a href='#9'>Section 8 - Trigger</a> <a href='#10'>Section 9 - Scope</a> <a href='#11'>Section 10 - Module / Package Name</a> <a href='#12'>Section 11 - Integration Domains</a> <a href='#13'>Section 12 - Acceptance Criteria</a> <a href='#14'>Section 13 - NFRs</a> <a href='#15'>Section 14 - Business Value</a> <a href='#16'>Section 15 - Integration with Other EPICs</a> <a href='#17'>Section 16 - Out of Scope</a> <a href='#18'>Section 17 - Risks</a> <a href='#19'>Appendix A - Traceability (RTM rows)</a> <a href='#20'>Appendix B - Open Points</a></nav>
+<table class='hdr'>
+<tr><td>EPIC ID</td><td>EPIC-DEV-01</td></tr>
+<tr><td>EPIC name</td><td>Developer portal, API versions, limits and OAuth clients</td></tr>
+<tr><td>Module</td><td>M019 SDKs, APIs &amp; Developer Experience</td></tr>
+<tr><td>Client</td><td>KCHSL (first tenant)</td></tr>
+<tr><td>Author</td><td>Deepmindz presales</td></tr>
+<tr><td>Version</td><td>0.1 - Draft for review (11 Dec 2026)</td></tr>
+<tr><td>Releases</td><td>R1: 6, R2: 2, R3+: 1 (9 features, 42 requirements)</td></tr>
+<tr><td>Actors</td><td>A3 Platform administrator, A2 Developer / integrator, A1 Consuming application (system)</td></tr>
+<tr><td>Screens</td><td>PADM-20, PADM-21</td></tr>
+<tr><td>Sources</td><td>FRD v1.4, high-fidelity screens, IA workflows, HLD v1.5, API contract draft, Secure coding baseline v0.2, Project Structure v1.1</td></tr>
+</table>
+<h3 id='m1'>FRD Feature IDs</h3>
+<p>The FRD feature numbers are the spine of this epic. Every requirement of these features belongs to this epic and to no other.</p>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>FR family</th><th>Name</th><th>Release</th><th>Requirements</th></tr>
+<tr><td>DEV-01</td><td>FR-143</td><td>Language SDKs</td><td>R1</td><td>5</td></tr>
+<tr><td>DEV-02</td><td>FR-144</td><td>REST API</td><td>R1</td><td>5</td></tr>
+<tr><td>DEV-03</td><td>FR-145</td><td>Embeddable UI components</td><td>R1</td><td>4</td></tr>
+<tr><td>DEV-04</td><td>FR-146</td><td>Embedded / in-process mode</td><td>R2</td><td>4</td></tr>
+<tr><td>DEV-05</td><td>FR-147</td><td>API keys &amp; OAuth clients</td><td>R1</td><td>5</td></tr>
+<tr><td>DEV-06</td><td>FR-148</td><td>Developer portal &amp; docs</td><td>R2</td><td>5</td></tr>
+<tr><td>DEV-07</td><td>FR-149</td><td>API versioning &amp; backward compatibility</td><td>R1</td><td>5</td></tr>
+<tr><td>DEV-08</td><td>FR-150</td><td>CLI tool</td><td>R3+</td><td>4</td></tr>
+<tr><td>DEV-09</td><td>FR-151</td><td>Idempotency &amp; rate-limit headers</td><td>R1</td><td>5</td></tr>
+</table></div>
+<p>Count: 9 features, 42 requirements. Text in blue is a suggestion that KCHSL has not confirmed.</p>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Statement</th><th>Release</th></tr>
+<tr><td>FR-143.1</td><td><span class="blue">The platform shall provide client SDKs, starting with Python and JavaScript/TypeScript, which fit the platform&#x27;s own stack (DEV-01).</span></td><td>R1</td></tr>
+<tr><td>FR-143.2</td><td>The platform shall then provide SDKs for other languages, in an order agreed with the customer (DEV-01).</td><td>R1</td></tr>
+<tr><td>FR-143.3</td><td><span class="blue">Every SDK shall offer the same operations, names and behaviour as the REST operations it wraps.</span></td><td>R1</td></tr>
+<tr><td>FR-143.4</td><td><span class="blue">Every SDK shall be versioned and shall state which platform versions it works with.</span></td><td>R1</td></tr>
+<tr><td>FR-143.5</td><td><span class="blue">The SDKs shall be delivered after the REST operations and the administration console, as the third step of the first stream.</span></td><td>R1</td></tr>
+<tr><td>FR-144.1</td><td>The platform shall provide a documented, versioned REST API that covers every feature of the platform (DEV-02).</td><td>R1</td></tr>
+<tr><td>FR-144.2</td><td>The platform shall publish an OpenAPI specification that describes every request and response (DEV-02).</td><td>R1</td></tr>
+<tr><td>FR-144.3</td><td><span class="blue">Every response shall use a consistent format, including a consistent form for errors with a reason and a code.</span></td><td>R1</td></tr>
+<tr><td>FR-144.4</td><td><span class="blue">Long lists shall be returned in pages, with a clear way to ask for the next page.</span></td><td>R1</td></tr>
+<tr><td>FR-144.5</td><td><span class="blue">Every request shall be limited to the tenant it is authorised for.</span></td><td>R1</td></tr>
+<tr><td>FR-145.1</td><td>The platform shall provide an upload widget, a structure editor, a viewer and a feedback panel as embeddable web components (DEV-03).</td><td>R1</td></tr>
+<tr><td>FR-145.2</td><td><span class="blue">Each component shall work with the platform&#x27;s REST operations and the signed-in user&#x27;s permissions.</span></td><td>R1</td></tr>
+<tr><td>FR-145.3</td><td><span class="blue">The host application shall be able to adjust the colours, fonts and wording of a component to match its own look.</span></td><td>R1</td></tr>
+<tr><td>FR-145.4</td><td><span class="blue">The components shall be delivered in the client-side stream, after the REST operations, the administration console and the SDKs.</span></td><td>R1</td></tr>
+<tr><td>FR-146.1</td><td>The platform shall allow the core extraction to be used as a library inside an application, without a server, where licensing allows (DEV-04).</td><td>R2</td></tr>
+<tr><td>FR-146.2</td><td><span class="blue">The embedded mode shall give the same results for the same document as the server mode.</span></td><td>R2</td></tr>
+<tr><td>FR-146.3</td><td><span class="blue">The platform shall state which capabilities are available in the embedded mode and which need the server.</span></td><td>R2</td></tr>
+<tr><td>FR-146.4</td><td><span class="blue">The library shall work without an internet connection, in line with the offline deployment principle.</span></td><td>R2</td></tr>
+<tr><td>FR-147.1</td><td>A tenant shall be able to create and cancel credentials, as API keys and OAuth clients, for itself without help from the solution provider (DEV-05).</td><td>R1</td></tr>
+<tr><td>FR-147.2</td><td>Credentials shall be issued per tenant and per application (DEV-05).</td><td>R1</td></tr>
+<tr><td>FR-147.3</td><td><span class="blue">A secret shall be shown once when it is created and shall never be shown again.</span></td><td>R1</td></tr>
+<tr><td>FR-147.4</td><td><span class="blue">Each credential shall carry limits on what it may do and shall be cancellable at once.</span></td><td>R1</td></tr>
+<tr><td>FR-147.5</td><td><span class="blue">The last-used time of each credential shall be recorded and shown to the administrator.</span></td><td>R1</td></tr>
+<tr><td>FR-148.1</td><td>The platform shall provide a developer portal with guides, an API reference and code samples (DEV-06).</td><td>R2</td></tr>
+<tr><td>FR-148.2</td><td>The platform shall provide a sandbox tenant in which developers can try operations without touching real data (DEV-06).</td><td>R2</td></tr>
+<tr><td>FR-148.3</td><td><span class="blue">The reference shall be generated from the published specification, so that it never disagrees with the platform.</span></td><td>R2</td></tr>
+<tr><td>FR-148.4</td><td><span class="blue">The sandbox shall be separate from every real tenant and shall be reset on a schedule.</span></td><td>R2</td></tr>
+<tr><td>FR-148.5</td><td><span class="blue">The portal shall show which version of the platform each guide applies to.</span></td><td>R2</td></tr>
+<tr><td>FR-149.1</td><td>The platform shall version its interface, so that existing consumers keep working when a new version is released (DEV-07).</td><td>R1</td></tr>
+<tr><td>FR-149.2</td><td>The platform shall publish a deprecation policy that says how long an old version is supported and how consumers are warned (DEV-07).</td><td>R1</td></tr>
+<tr><td>FR-149.3</td><td><span class="blue">A change that adds only new optional items shall not require a new version.</span></td><td>R1</td></tr>
+<tr><td>FR-149.4</td><td><span class="blue">A response to an old version shall carry a notice of its coming end date.</span></td><td>R1</td></tr>
+<tr><td>FR-149.5</td><td><span class="blue">The platform shall list changes between versions in a published change log.</span></td><td>R1</td></tr>
+<tr><td>FR-150.1</td><td>The platform shall provide a command-line tool for batch jobs, testing and administration (DEV-08).</td><td>R3+</td></tr>
+<tr><td>FR-150.2</td><td><span class="blue">The tool shall use the same REST operations and credentials as every other consumer.</span></td><td>R3+</td></tr>
+<tr><td>FR-150.3</td><td><span class="blue">The tool shall print results in a form that a person can read and in a form that a program can read.</span></td><td>R3+</td></tr>
+<tr><td>FR-150.4</td><td><span class="blue">A command that fails shall end with a clear message and a code that scripts can test.</span></td><td>R3+</td></tr>
+<tr><td>FR-151.1</td><td>The platform shall accept a caller-supplied label on a request so that a repeated request is carried out only once (DEV-09).</td><td>R1</td></tr>
+<tr><td>FR-151.2</td><td>The platform shall show rate-limit information in every response, so that callers can see their limit and what remains (DEV-09).</td><td>R1</td></tr>
+<tr><td>FR-151.3</td><td><span class="blue">A request refused because of a limit shall say when the caller may try again.</span></td><td>R1</td></tr>
+<tr><td>FR-151.4</td><td><span class="blue">A repeated request shall return the original answer for a period set by the platform.</span></td><td>R1</td></tr>
+<tr><td>FR-151.5</td><td><span class="blue">Limits shall be applied per tenant and per credential, and shall follow the tenant&#x27;s plan.</span></td><td>R1</td></tr>
+</table></div>
+<h3 id='m2'>Screens in this EPIC</h3>
+<h4 id='0'>PADM-20 - Developer Portal (WF-20)</h4>
+<p>Live page (the master; the pictures are snapshots): <a href="https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-20-developer-portal.html" target="_blank" rel="noopener">https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-20-developer-portal.html</a></p>
+<p>Publish guides and the reference for developers and look after the practice tenants. Developers learn the platform here and try it in a sandbox that does not touch real data.</p>
+<figure><a href='images/padm-20-guides.png' target='_blank'><img src='images/padm-20-guides.png' alt='PADM-20: Guides'></a><figcaption>PADM-20: Guides <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-20-developer-portal.html' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<figure><a href='images/padm-20-reset-confirm.png' target='_blank'><img src='images/padm-20-reset-confirm.png' alt='PADM-20: Reset a practice tenant'></a><figcaption>PADM-20: Reset a practice tenant <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-20-developer-portal.html#reset-confirm' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<figure><a href='images/padm-20-sandbox.png' target='_blank'><img src='images/padm-20-sandbox.png' alt='PADM-20: Sandbox'></a><figcaption>PADM-20: Sandbox <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-20-developer-portal.html#sandbox' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<div style='overflow-x:auto'><table><tr><th>#</th><th>Element</th><th>Control</th><th>FRD</th><th>What it does</th></tr>
+<tr><td>1</td><td>Guides and reference</td><td>Tab</td><td>FR-148.1</td><td>Guides and the reference built from the interface description, with samples for each SDK.</td></tr>
+<tr><td>2</td><td>Applies to</td><td>Column</td><td>FR-148.2</td><td>The platform version each guide applies to.</td></tr>
+<tr><td>3</td><td>Sandbox</td><td>Tab</td><td>FR-148.3</td><td>Practice tenants that are reset every night or on request.</td></tr>
+<tr><td>4</td><td>Who may see</td><td>Switch</td><td>FR-148.4</td><td>Whether the portal is public or only for signed-in customers.</td></tr>
+</table></div>
+<p>States drawn: Guides; Sandbox; Empty guides list; Reset a practice tenant.</p>
+<h4 id='1'>PADM-21 - API Versions and Limits (WF-21)</h4>
+<p>Live page (the master; the pictures are snapshots): <a href="https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-21-api-versions-and-limits.html" target="_blank" rel="noopener">https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-21-api-versions-and-limits.html</a></p>
+<p>Control which interface versions are live and the rate limits of each plan. An old version is kept for a published period before it ends.</p>
+<figure><a href='images/padm-21-versions.png' target='_blank'><img src='images/padm-21-versions.png' alt='PADM-21: Versions'></a><figcaption>PADM-21: Versions <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-21-api-versions-and-limits.html' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<figure><a href='images/padm-21-limits.png' target='_blank'><img src='images/padm-21-limits.png' alt='PADM-21: Rate limits'></a><figcaption>PADM-21: Rate limits <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-21-api-versions-and-limits.html#limits' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<figure><a href='images/padm-21-ending-soon.png' target='_blank'><img src='images/padm-21-ending-soon.png' alt='PADM-21: Version ending soon'></a><figcaption>PADM-21: Version ending soon <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-21-api-versions-and-limits.html#ending-soon' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<div style='overflow-x:auto'><table><tr><th>#</th><th>Element</th><th>Control</th><th>FRD</th><th>What it does</th></tr>
+<tr><td>1</td><td>Versions</td><td>Tab</td><td>FR-149.1</td><td>Versions in use with their status and change log.</td></tr>
+<tr><td>2</td><td>Ends</td><td>Column</td><td>FR-149.2</td><td>The end date of a deprecated version.</td></tr>
+<tr><td>3</td><td>Rate limits</td><td>Tab</td><td>FR-151.1</td><td>Requests allowed per minute and per day for each plan.</td></tr>
+<tr><td>4</td><td>Deprecation policy</td><td>Field</td><td>FR-149.3</td><td>How long an old version is supported.</td></tr>
+<tr><td>5</td><td>Headers and repeats</td><td>Note</td><td>FR-151.2</td><td>Every response shows the limit and what is left; a repeated request is carried out once.</td></tr>
+</table></div>
+<p>States drawn: Versions; Rate limits; Version ending soon.</p>
+<h4 id='2'>Section 1 - EPIC Name</h4>
+<p>Developer portal, API versions, limits and OAuth clients.</p>
+<h4 id='3'>Section 2 - Initiative Reference</h4>
+<p>PDF Intelligence Platform, first release for KCHSL, stream 1 (APIs and administration consoles). FRD module M019. Features: DEV-01, DEV-02, DEV-03, DEV-04, DEV-05, DEV-06, DEV-07, DEV-08, DEV-09.</p>
+<h4 id='4'>Section 3 - Summary</h4>
+<p>How other projects consume the platform. The SDK is the first product form; every capability is also exposed through stable APIs.</p>
+<p>A developer reads the guides and the API reference, tries operations in a sandbox tenant, and receives a credential from the tenant administrator for the real tenant. The sandbox holds no real data.</p>
+<p>The KCHSL portal calls the platform&#x27;s REST operations with its own key to send a document, and receives the result through an event or by asking. A caller-supplied label makes sure a repeated request is carried out only once. Every response shows the rate-limit information.</p>
+<h4 id='5'>Section 4 - Business Context</h4>
+<p>The source provides client SDKs, starting with those needed by the first consumers, such as PHP and Laravel for KCHSL, then Java, .NET, Python and Node.js (Features §5.19, DEV-01). KCHSL is the first consumer.</p>
+<p>The source provides a versioned, documented REST API covering every feature, with an OpenAPI specification (Features §5.19, DEV-02). It is the base on which every other developer feature stands.</p>
+<p>Screens this epic builds: PADM-20 - Developer Portal; PADM-21 - API Versions and Limits.</p>
+<p>In everyday words: A traveller finds it easier to deal with a shopkeeper who speaks the traveller&#x27;s own language than to use a phrasebook for every sentence. A language kit does that for developers. It is a ready-made package, written in the language the developer already uses, that carries out each platform operation in a few lines instead of the developer building every request by hand. It is built first for the language the first customer uses and then for others, so that connecting to the platform is quick and mistakes are fewer.</p>
+<h4 id='6'>Section 5 - Key Actors</h4>
+<div style='overflow-x:auto'><table><tr><th>Actor</th><th>Role in this epic</th></tr>
+<tr><td>A3 Platform administrator</td><td>Uses the screens or the API of this epic</td></tr>
+<tr><td>A2 Developer / integrator</td><td>Uses the screens or the API of this epic</td></tr>
+<tr><td>A1 Consuming application (system)</td><td>Uses the screens or the API of this epic</td></tr>
+</table></div>
+<h4 id='7'>Section 6 - High-Level Flow</h4>
+<p><b>W21 - Get started as a developer</b>. Trigger: A developer is asked to connect an application to the platform.</p>
+<ol><li>The developer opens the developer portal and reads the guide for the platform version in use.</li><li>The developer reads the API reference, which is generated from the published specification.</li><li>The developer tries operations in the sandbox tenant with sample documents.</li><li>The developer asks the tenant administrator for a credential.</li><li>The tenant administrator creates the credential for the application on the key screen.</li><li>The platform shows the secret once, and the administrator passes it to the developer safely.</li><li>The developer places the credential in the application and calls the real tenant.</li></ol>
+<p><b>W33 - The KCHSL portal sends a document and receives the result</b>. Trigger: A member of the housing society uploads a document in the KCHSL portal.</p>
+<ol><li>The portal signs in to the platform with its application key.</li><li>The portal sends the document with a caller-supplied label and its own reference.</li><li>The platform checks the key, the plan and the rate limit for the tenant.</li><li>The platform accepts the document and answers with an identifier and the rate-limit information.</li><li>The platform processes the document with the chosen pipeline.</li><li>The platform tells the portal that the result is ready, by event or when asked.</li><li>The portal reads the result and stores it against its own record.</li></ol>
+<h4 id='8'>Section 7 - Pre-requisites</h4>
+<ul><li>The developer has access to the developer portal. The tenant administrator can create credentials for the tenant.</li><li>The tenant has an application key for the portal and a webhook is set up, or the portal is ready to ask for status.</li><li>The Security Baseline epic (EPIC-PLT-00) is merged or its interfaces are agreed (section 15).</li><li>Test data sets T1 to T5 of the test data index exist for the tests of this epic.</li></ul>
+<h4 id='9'>Section 8 - Trigger</h4>
+<ul><li>W21: A developer is asked to connect an application to the platform.</li><li>W33: A member of the housing society uploads a document in the KCHSL portal.</li></ul>
+<h4 id='10'>Section 9 - Scope</h4>
+<h5>9a Module</h5>
+<p>M019 SDKs, APIs &amp; Developer Experience. Related contract operations: 11 of the draft API contract (list in 9c).</p>
+<h5>9b Features</h5>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>Name</th><th>Release</th><th>In Phase 1 (R1 and R2)?</th></tr>
+<tr><td>DEV-01</td><td>Language SDKs</td><td>R1</td><td>Yes</td></tr>
+<tr><td>DEV-02</td><td>REST API</td><td>R1</td><td>Yes</td></tr>
+<tr><td>DEV-03</td><td>Embeddable UI components</td><td>R1</td><td>Yes</td></tr>
+<tr><td>DEV-04</td><td>Embedded / in-process mode</td><td>R2</td><td>Yes</td></tr>
+<tr><td>DEV-05</td><td>API keys &amp; OAuth clients</td><td>R1</td><td>Yes</td></tr>
+<tr><td>DEV-06</td><td>Developer portal &amp; docs</td><td>R2</td><td>Yes</td></tr>
+<tr><td>DEV-07</td><td>API versioning &amp; backward compatibility</td><td>R1</td><td>Yes</td></tr>
+<tr><td>DEV-08</td><td>CLI tool</td><td>R3+</td><td>No, later release</td></tr>
+<tr><td>DEV-09</td><td>Idempotency &amp; rate-limit headers</td><td>R1</td><td>Yes</td></tr>
+</table></div>
+<h5>9c Class and component inventory</h5>
+<p>Names are suggestions; the LLD fixes them. Every class traces to a sub-task later. [security] marks a class that carries a security control; it reuses the shared platform class named in the last column.</p>
+<div style='overflow-x:auto'><table><tr><th>Location</th><th>Purpose</th><th>State</th><th>Security reuse</th></tr>
+<tr><td>backend/libs/developer/src/module.ts, index.ts</td><td>Library door and module</td><td>new</td><td>-</td></tr>
+<tr><td>backend/apps/platform-api/src/controllers/developer/developer.controller.ts</td><td>Thin controller: route, guard, one service call, for 11 operations in the contract</td><td>new</td><td>[security] access guard</td></tr>
+<tr><td>backend/libs/developer/src/services/*.service.ts</td><td>Use cases of the features above, one service per capability</td><td>new</td><td>[security] rights service (libs/identity)</td></tr>
+<tr><td>backend/libs/developer/src/errors/*.exception.ts</td><td>One exception per reason, mapped to the standard error body</td><td>new</td><td>[security] global exception filter</td></tr>
+<tr><td>frontend/src/features/developer/components/&lt;Name&gt;Page/ (one per screen), hooks/, services/, schemas/</td><td>Screens, data hooks, API calls, form rules</td><td>new</td><td>[security] no secret kept in the browser</td></tr>
+</table></div>
+<h5>Contract operations (draft API contract)</h5>
+<div style='overflow-x:auto'><table><tr><th>Contract ID</th><th>Operation</th><th>Method and path</th><th>FRD</th><th>Release</th></tr>
+<tr><td>API-ACC-09</td><td>listApplicationKeys</td><td>GET /api/v1/access/keys</td><td>FR-147</td><td>R1</td></tr>
+<tr><td>API-ACC-10</td><td>createApplicationKey</td><td>POST /api/v1/access/keys</td><td>FR-147</td><td>R1</td></tr>
+<tr><td>API-ACC-12</td><td>revokeApplicationKey</td><td>DELETE /api/v1/access/keys/{key_id}</td><td>FR-147</td><td>R1</td></tr>
+<tr><td>API-ACC-11</td><td>rotateApplicationKey</td><td>POST /api/v1/access/keys/{key_id}/rotate</td><td>FR-147</td><td>R1</td></tr>
+<tr><td>API-DEV-02</td><td>getRateLimits</td><td>GET /api/v1/developer/limits</td><td>FR-151</td><td>R1</td></tr>
+<tr><td>API-DEV-05</td><td>listOauthClients</td><td>GET /api/v1/developer/oauth-clients</td><td>FR-147</td><td>R1</td></tr>
+<tr><td>API-DEV-06</td><td>createOauthClient</td><td>POST /api/v1/developer/oauth-clients</td><td>FR-147</td><td>R1</td></tr>
+<tr><td>API-DEV-07</td><td>deleteOauthClient</td><td>DELETE /api/v1/developer/oauth-clients/{client_id}</td><td>FR-147</td><td>R1</td></tr>
+<tr><td>API-DEV-03</td><td>listPortalContent</td><td>GET /api/v1/developer/portal/content</td><td>FR-148</td><td>R2</td></tr>
+<tr><td>API-DEV-04</td><td>updatePortalContent</td><td>PUT /api/v1/developer/portal/content/{page_id}</td><td>FR-148</td><td>R2</td></tr>
+<tr><td>API-DEV-01</td><td>listApiVersions</td><td>GET /api/v1/developer/versions</td><td>FR-149</td><td>R1</td></tr>
+</table></div>
+<h5>9d Edge cases</h5>
+<ul><li>W21: The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.</li><li>W21: The credential is lost or its secret was not saved. The administrator cancels it and creates a new one.</li><li>W33: The portal sends the same request again after a time-out: the platform carries it out only once and returns the first answer.</li><li>W33: The portal is over its limit: the platform refuses and says when to try again.</li><li>W33: The portal is not reachable when the event is sent: the platform retries and the portal can also ask for status.</li><li>PADM-20 state: Empty guides list</li></ul>
+<h4 id='11'>Section 10 - Module / Package Name</h4>
+<ul><li>backend library <code>backend/libs/developer</code></li><li>front-end feature(s) <code>frontend/src/features/developer</code></li></ul>
+<h4 id='12'>Section 11 - Integration Domains</h4>
+<div style='overflow-x:auto'><table><tr><th>Integration</th><th>Status</th><th>Other epic</th><th>Assumed interface</th><th>Resolution trigger</th></tr>
+<tr><td>Security Baseline epic</td><td>INTERNAL-CONFIRMED</td><td>EPIC-PLT-00</td><td>Guards, rate limiter</td><td>Baseline merged in sprint 1</td></tr>
+<tr><td>Identity (application keys and OAuth clients)</td><td>INTERNAL-CONFIRMED</td><td>EPIC-IDN-01</td><td>createApplicationKey (API-ACC-10)</td><td>Identity epic merged</td></tr>
+<tr><td>API contract and SDKs</td><td>INTERNAL-TBD-Future</td><td>SDK epics (later stream)</td><td>packages/api-contract</td><td>SDK stream starts</td></tr>
+</table></div>
+<h4 id='13'>Section 12 - Acceptance Criteria</h4>
+<p>Given / When / Then, one block per screen. Each criterion names the requirement it serves. Security criteria follow each screen and carry an OWASP tag (an internal tag, not a claim of compliance).</p>
+<h5>PADM-20 - Developer Portal</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Given / When</th><th>Then</th><th>FRD</th></tr>
+<tr><td>AC-PADM-20-01</td><td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: Tabs Guides / Sandbox</td><td>Switches tab.</td><td>FR-148.3</td></tr>
+<tr><td>AC-PADM-20-02</td><td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: New guide / Edit</td><td>Drawer with validation; saves; highlights; audit row.</td><td>FR-148.1</td></tr>
+<tr><td>AC-PADM-20-03</td><td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: Published toggle</td><td>Publish or unpublish a guide; audit row.</td><td>FR-148.1</td></tr>
+<tr><td>AC-PADM-20-04</td><td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: Row menu &gt; Delete guide</td><td>Confirm, removes.</td><td>FR-148.1</td></tr>
+<tr><td>AC-PADM-20-05</td><td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: Reset now</td><td>Confirm, records reset time, audit row.</td><td>FR-148.1</td></tr>
+<tr><td>AC-PADM-20-06</td><td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: Who may see the portal toggles</td><td>Confirm for public; audit row.</td><td>FR-148.4</td></tr>
+<tr><td>AC-PADM-20-07</td><td>Given the Developer Portal screen is open for an allowed role</td><td>Applies to (Column): The platform version each guide applies to.</td><td>FR-148.2</td></tr>
+</table></div>
+<h5>Security acceptance criteria - PADM-20</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Criterion</th><th>Tag</th><th>Serves</th></tr>
+<tr><td>AC-SEC-PADM-20-01</td><td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td><td>OWASP: A01</td><td>FR-161.1 (role-based access)</td></tr>
+<tr><td>AC-SEC-PADM-20-02</td><td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td><td>OWASP: A01</td><td>FR-155 (tenant separation)</td></tr>
+<tr><td>AC-SEC-PADM-20-03</td><td><span class="blue">Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.</span></td><td>OWASP: A03</td><td><span class="blue">Security NFR: input validation (baseline SC-A03-01, SC-A03-02)</span></td></tr>
+<tr><td>AC-SEC-PADM-20-04</td><td>Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result.</td><td>OWASP: A09</td><td>FR-186 (audit trail)</td></tr>
+<tr><td>AC-SEC-PADM-20-05</td><td><span class="blue">Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result.</span></td><td>OWASP: A04</td><td><span class="blue">Security NFR: repeat safety (baseline SC-A04-02)</span></td></tr>
+</table></div>
+<h5>PADM-21 - API Versions and Limits</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Given / When</th><th>Then</th><th>FRD</th></tr>
+<tr><td>AC-PADM-21-01</td><td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Tabs Versions / Rate limits</td><td>Switch tab.</td><td>FR-149.1</td></tr>
+<tr><td>AC-PADM-21-02</td><td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Add a version</td><td>Drawer with version name (format and duplicate checks); optionally makes it current, with a confirm that deprecates the old one; toast and highlighted row.</td><td>FR-149.1</td></tr>
+<tr><td>AC-PADM-21-03</td><td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Change log</td><td>Drawer with sample change-log entries.</td><td>FR-149.1</td></tr>
+<tr><td>AC-PADM-21-04</td><td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Row menu &gt; Deprecate this version</td><td>Confirm, then status Deprecated with end date from the support period.</td><td>FR-149.1</td></tr>
+<tr><td>AC-PADM-21-05</td><td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Minimum support period</td><td>Dropdown; saved with toast.</td><td>FR-149.1</td></tr>
+<tr><td>AC-PADM-21-06</td><td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Rate limits &gt; Edit</td><td>Drawer with per-minute and per-day validation; saved with toast.</td><td>FR-151.1</td></tr>
+<tr><td>AC-PADM-21-07</td><td>Given the API Versions and Limits screen is open for an allowed role</td><td>Ends (Column): The end date of a deprecated version.</td><td>FR-149.2</td></tr>
+<tr><td>AC-PADM-21-08</td><td>Given the API Versions and Limits screen is open for an allowed role</td><td>Deprecation policy (Field): How long an old version is supported.</td><td>FR-149.3</td></tr>
+<tr><td>AC-PADM-21-09</td><td>Given the API Versions and Limits screen is open for an allowed role</td><td>Headers and repeats (Note): Every response shows the limit and what is left; a repeated request is carried out once.</td><td>FR-151.2</td></tr>
+</table></div>
+<h5>Security acceptance criteria - PADM-21</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Criterion</th><th>Tag</th><th>Serves</th></tr>
+<tr><td>AC-SEC-PADM-21-01</td><td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td><td>OWASP: A01</td><td>FR-161.1 (role-based access)</td></tr>
+<tr><td>AC-SEC-PADM-21-02</td><td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td><td>OWASP: A01</td><td>FR-155 (tenant separation)</td></tr>
+<tr><td>AC-SEC-PADM-21-03</td><td><span class="blue">Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.</span></td><td>OWASP: A03</td><td><span class="blue">Security NFR: input validation (baseline SC-A03-01, SC-A03-02)</span></td></tr>
+<tr><td>AC-SEC-PADM-21-04</td><td>Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result.</td><td>OWASP: A09</td><td>FR-186 (audit trail)</td></tr>
+<tr><td>AC-SEC-PADM-21-05</td><td><span class="blue">Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result.</span></td><td>OWASP: A04</td><td><span class="blue">Security NFR: repeat safety (baseline SC-A04-02)</span></td></tr>
+</table></div>
+<h5>Behaviour of the API and of the platform (requirements without a screen element)</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Given</th><th>Then</th><th>FRD</th></tr>
+<tr><td>AC-DEV-01</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01)</td><td>When the caller uses it, the platform will provide client SDKs, starting with Python and JavaScript/TypeScript, which fit the platform&#x27;s own stack (DEV-01).</td><td>FR-143.1</td></tr>
+<tr><td>AC-DEV-02</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01)</td><td>When the caller uses it, the platform will then provide SDKs for other languages, in an order agreed with the customer (DEV-01).</td><td>FR-143.2</td></tr>
+<tr><td>AC-DEV-03</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01)</td><td>When the caller uses it, every SDK will offer the same operations, names and behaviour as the REST operations it wraps.</td><td>FR-143.3</td></tr>
+<tr><td>AC-DEV-04</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01)</td><td>When the caller uses it, every SDK will be versioned and will state which platform versions it works with.</td><td>FR-143.4</td></tr>
+<tr><td>AC-DEV-05</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01)</td><td>When the caller uses it, the SDKs will be delivered after the REST operations and the administration console, as the third step of the first stream.</td><td>FR-143.5</td></tr>
+<tr><td>AC-DEV-06</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02)</td><td>When the caller uses it, the platform will provide a documented, versioned REST API that covers every feature of the platform (DEV-02).</td><td>FR-144.1</td></tr>
+<tr><td>AC-DEV-07</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02)</td><td>When the caller uses it, the platform will publish an OpenAPI specification that describes every request and response (DEV-02).</td><td>FR-144.2</td></tr>
+<tr><td>AC-DEV-08</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02)</td><td>When the caller uses it, every response will use a consistent format, including a consistent form for errors with a reason and a code.</td><td>FR-144.3</td></tr>
+<tr><td>AC-DEV-09</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02)</td><td>When the caller uses it, long lists will be returned in pages, with a clear way to ask for the next page.</td><td>FR-144.4</td></tr>
+<tr><td>AC-DEV-10</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02)</td><td>When the caller uses it, every request will be limited to the tenant it is authorised for.</td><td>FR-144.5</td></tr>
+<tr><td>AC-DEV-11</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03)</td><td>When the caller uses it, the platform will provide an upload widget, a structure editor, a viewer and a feedback panel as embeddable web components (DEV-03).</td><td>FR-145.1</td></tr>
+<tr><td>AC-DEV-12</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03)</td><td>When the caller uses it, each component will work with the platform&#x27;s REST operations and the signed-in user&#x27;s permissions.</td><td>FR-145.2</td></tr>
+<tr><td>AC-DEV-13</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03)</td><td>When the caller uses it, the host application will be able to adjust the colours, fonts and wording of a component to match its own look.</td><td>FR-145.3</td></tr>
+<tr><td>AC-DEV-14</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03)</td><td>When the caller uses it, the components will be delivered in the client-side stream, after the REST operations, the administration console and the SDKs.</td><td>FR-145.4</td></tr>
+<tr><td>AC-DEV-15</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04)</td><td>When the caller uses it, the platform will allow the core extraction to be used as a library inside an application, without a server, where licensing allows (DEV-04).</td><td>FR-146.1</td></tr>
+<tr><td>AC-DEV-16</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04)</td><td>When the caller uses it, the embedded mode will give the same results for the same document as the server mode.</td><td>FR-146.2</td></tr>
+<tr><td>AC-DEV-17</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04)</td><td>When the caller uses it, the platform will state which capabilities are available in the embedded mode and which need the server.</td><td>FR-146.3</td></tr>
+<tr><td>AC-DEV-18</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04)</td><td>When the caller uses it, the library will work without an internet connection, in line with the offline deployment principle.</td><td>FR-146.4</td></tr>
+<tr><td>AC-DEV-19</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05)</td><td>When the caller uses it, a tenant will be able to create and cancel credentials, as API keys and OAuth clients, for itself without help from the solution provider (DEV-05).</td><td>FR-147.1</td></tr>
+<tr><td>AC-DEV-20</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05)</td><td>When the caller uses it, credentials will be issued per tenant and per application (DEV-05).</td><td>FR-147.2</td></tr>
+<tr><td>AC-DEV-21</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05)</td><td>When the caller uses it, a secret will be shown once when it is created and will never be shown again.</td><td>FR-147.3</td></tr>
+<tr><td>AC-DEV-22</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05)</td><td>When the caller uses it, each credential will carry limits on what it may do and will be cancellable at once.</td><td>FR-147.4</td></tr>
+<tr><td>AC-DEV-23</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05)</td><td>When the caller uses it, the last-used time of each credential will be recorded and shown to the administrator.</td><td>FR-147.5</td></tr>
+<tr><td>AC-DEV-24</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Developer portal &amp; docs (DEV-06)</td><td>When the caller uses it, the portal will show which version of the platform each guide applies to.</td><td>FR-148.5</td></tr>
+<tr><td>AC-DEV-25</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use API versioning &amp; backward compatibility (DEV-07)</td><td>When the caller uses it, a response to an old version will carry a notice of its coming end date.</td><td>FR-149.4</td></tr>
+<tr><td>AC-DEV-26</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use API versioning &amp; backward compatibility (DEV-07)</td><td>When the caller uses it, the platform will list changes between versions in a published change log.</td><td>FR-149.5</td></tr>
+<tr><td>AC-DEV-27</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08)</td><td>When the caller uses it, the platform will provide a command-line tool for batch jobs, testing and administration (DEV-08).</td><td>FR-150.1</td></tr>
+<tr><td>AC-DEV-28</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08)</td><td>When the caller uses it, the tool will use the same REST operations and credentials as every other consumer.</td><td>FR-150.2</td></tr>
+<tr><td>AC-DEV-29</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08)</td><td>When the caller uses it, the tool will print results in a form that a person can read and in a form that a program can read.</td><td>FR-150.3</td></tr>
+<tr><td>AC-DEV-30</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08)</td><td>When the caller uses it, a command that fails will end with a clear message and a code that scripts can test.</td><td>FR-150.4</td></tr>
+<tr><td>AC-DEV-31</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency &amp; rate-limit headers (DEV-09)</td><td>When the caller uses it, a request refused because of a limit will say when the caller may try again.</td><td>FR-151.3</td></tr>
+<tr><td>AC-DEV-32</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency &amp; rate-limit headers (DEV-09)</td><td>When the caller uses it, a repeated request will return the original answer for a period set by the platform.</td><td>FR-151.4</td></tr>
+<tr><td>AC-DEV-33</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency &amp; rate-limit headers (DEV-09)</td><td>When the caller uses it, limits will be applied per tenant and per credential, and will follow the tenant&#x27;s plan.</td><td>FR-151.5</td></tr>
+</table></div>
+<h5>Security acceptance criteria - API of this epic</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Criterion</th><th>Tag</th><th>Serves</th></tr>
+<tr><td>AC-SEC-DEV-01</td><td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td><td>OWASP: A01</td><td>FR-161.1; baseline SC-A01-01</td></tr>
+<tr><td>AC-SEC-DEV-02</td><td><span class="blue">Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</span></td><td>OWASP: A03</td><td><span class="blue">Security NFR: input validation (baseline SC-A03-01)</span></td></tr>
+<tr><td>AC-SEC-DEV-03</td><td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td><td>OWASP: A04</td><td>FR-151 (rate-limit headers); baseline SC-A04-03</td></tr>
+<tr><td>AC-SEC-DEV-04</td><td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td><td>OWASP: A09</td><td>FR-186</td></tr>
+</table></div>
+<h4 id='14'>Section 13 - NFRs</h4>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Source</th><th>Status</th></tr>
+<tr><td>Access control (server-enforced, role-based)</td><td>FR-161, baseline SC-A01-01 to -05</td><td>Confirmed</td></tr>
+<tr><td>Authentication and session rules</td><td>FR-159, FR-160, baseline SC-A07</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Input validation on every field and query</span></td><td><span class="blue">Secure coding baseline SC-A03</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td>Protection of sensitive data (keys and secrets masked, per-tenant encryption)</td><td>FR-164, baseline SC-A02</td><td>Confirmed</td></tr>
+<tr><td>Audit logging of every change</td><td>FR-186, baseline SC-A09</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Secure configuration and dependency checks in the build</span></td><td><span class="blue">Baseline SC-A05, SC-A06</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td><span class="blue">Response time and throughput for this module</span></td><td>HLD section 15 gives system figures only</td><td>Requires Customer Input</td></tr>
+<tr><td><span class="blue">Availability and recovery for this module</span></td><td>HLD section 7 and 15 (system level)</td><td>Requires Customer Input</td></tr>
+</table></div>
+<h4 id='15'>Section 14 - Business Value</h4>
+<p>Language SDKs; REST API; Embeddable UI components; Embedded / in-process mode; API keys &amp; OAuth clients; Developer portal &amp; docs; API versioning &amp; backward compatibility; Idempotency &amp; rate-limit headers. These let KCHSL and later tenants run the platform without asking the solution provider for each change.</p>
+<h4 id='16'>Section 15 - Integration with Other EPICs</h4>
+<div style='overflow-x:auto'><table><tr><th>Other epic</th><th>Status</th><th>What this epic needs or gives</th></tr>
+<tr><td>EPIC-PLT-00</td><td>INTERNAL-CONFIRMED</td><td>Security Baseline epic - Guards, rate limiter</td></tr>
+<tr><td>EPIC-IDN-01</td><td>INTERNAL-CONFIRMED</td><td>Identity (application keys and OAuth clients) - createApplicationKey (API-ACC-10)</td></tr>
+<tr><td>SDK epics (later stream)</td><td>INTERNAL-TBD-Future</td><td>API contract and SDKs - packages/api-contract</td></tr>
+</table></div>
+<h4 id='17'>Section 16 - Out of Scope</h4>
+<ul><li>DEV-08 CLI tool (R3+)</li><li>Screens for the end user, reviewer and auditor roles (client-side stream, built last).</li><li>Formal security testing or certification (a separate decision; see Appendix B).</li></ul>
+<h4 id='18'>Section 17 - Risks</h4>
+<div style='overflow-x:auto'><table><tr><th>Risk</th><th>Level</th><th>Mitigation</th></tr>
+<tr><td>Requirements marked in blue stay suggestions until KCHSL confirms them</td><td>Medium</td><td>Confirm in the FRD review</td></tr>
+<tr><td>The API contract for this module is a draft (fields not detailed)</td><td>Medium</td><td>Detail each operation with its story</td></tr>
+</table></div>
+<h4 id='19'>Appendix A - Traceability (RTM rows)</h4>
+<div style='overflow-x:auto'><table><tr><th>FRD ID</th><th>Source</th><th>IA workflow</th><th>Screen</th><th>EPIC</th><th>HLD ref</th><th>Acceptance criteria</th><th>OWASP</th><th>User story</th><th>LLD file</th><th>Sub-task</th><th>Test case</th><th>Sprint</th></tr>
+<tr><td>FR-143.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-01</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-143.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-02</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-143.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-03</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-143.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-04</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-143.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-05</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-144.1</td><td>FRD v1.4</td><td>W33</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-06</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-144.2</td><td>FRD v1.4</td><td>W21</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-07</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-144.3</td><td>FRD v1.4</td><td>W33</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-08</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-144.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-09</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-144.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-10</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-145.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-11</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-145.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-12</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-145.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-13</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-145.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-14</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-146.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-15</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-146.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-16</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-146.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-17</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-146.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-18</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-147.1</td><td>FRD v1.4</td><td>W21</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-19</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-147.2</td><td>FRD v1.4</td><td>W33</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-20</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-147.3</td><td>FRD v1.4</td><td>W21</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-21</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-147.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-22</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-147.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-23</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-148.1</td><td>FRD v1.4</td><td>W21</td><td>PADM-20</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-PADM-20-02, AC-PADM-20-03, AC-PADM-20-04, AC-PADM-20-05</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-148.2</td><td>FRD v1.4</td><td>W21</td><td>PADM-20</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-PADM-20-07</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-148.3</td><td>FRD v1.4</td><td>-</td><td>PADM-20</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-PADM-20-01</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-148.4</td><td>FRD v1.4</td><td>W21</td><td>PADM-20</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-PADM-20-06</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-148.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-24</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-149.1</td><td>FRD v1.4</td><td>-</td><td>PADM-21</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-PADM-21-01, AC-PADM-21-02, AC-PADM-21-03, AC-PADM-21-04, AC-PADM-21-05</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-149.2</td><td>FRD v1.4</td><td>-</td><td>PADM-21</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-PADM-21-07</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-149.3</td><td>FRD v1.4</td><td>-</td><td>PADM-21</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-PADM-21-08</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-149.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-25</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-149.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-26</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-150.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-27</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-150.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-28</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-150.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-29</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-150.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-30</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-151.1</td><td>FRD v1.4</td><td>W33</td><td>PADM-21</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-PADM-21-06</td><td>A04</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-151.2</td><td>FRD v1.4</td><td>W33</td><td>PADM-21</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-PADM-21-09</td><td>A04</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-151.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-31</td><td>A04</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-151.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-32</td><td>A04</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-151.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-DEV-01</td><td>§5.5, §9, §17</td><td>AC-DEV-33</td><td>A04</td><td></td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+<h4 id='20'>Appendix B - Open Points</h4>
+<div style='overflow-x:auto'><table><tr><th>Where</th><th>Point</th><th>Owner (suggested)</th></tr>
+<tr><td>PADM-20 Who may see</td><td>Is the developer portal public? (CQ-17)</td><td>Customer (KCHSL)</td></tr>
+<tr><td>PADM-20</td><td>Portal access is not agreed.</td><td>Product owner and KCHSL</td></tr>
+<tr><td>PADM-20</td><td>Not drawn: Sandbox limits</td><td>Product owner</td></tr>
+<tr><td>PADM-21 Deprecation policy</td><td>How long is an old version supported, and what are the limits? (CQ-18)</td><td>Customer (KCHSL)</td></tr>
+<tr><td>PADM-21</td><td>The support period is not agreed.</td><td>Product owner and KCHSL</td></tr>
+<tr><td>PADM-21</td><td>Not drawn: Warning to developers</td><td>Product owner</td></tr>
+<tr><td>W21</td><td>Assumed - confirm: the developer has no console role and works only through the portal and the credential given.</td><td>Customer (KCHSL)</td></tr>
+<tr><td>W21</td><td>Assumed - confirm: SDKs are used here once available; the first step is the REST API.</td><td>Customer (KCHSL)</td></tr>
+<tr><td>W33</td><td>Assumed - confirm: whether the portal receives results by event, by asking for status, or both is not yet decided by the customer.</td><td>Customer (KCHSL)</td></tr>
+<tr><td>W33</td><td>Assumed - confirm: how long the platform remembers a label for a repeated request is a value set by the platform.</td><td>Customer (KCHSL)</td></tr>
+<tr><td>All screens</td><td>Security criteria marked blue are suggestions from the secure coding baseline. The baseline is built ahead of the decision whether formal security testing is a change request (baseline gap G-9: contract not signed).</td><td>Product owner</td></tr>
+<tr><td>API</td><td>The contract operations of this epic are drafts (fields not detailed). The sample bodies of the test data are guesses until they are detailed.</td><td>Deepmindz engineering</td></tr>
+</table></div>
+</div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script></body></html>

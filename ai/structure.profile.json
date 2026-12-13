@@ -1,0 +1,12 @@
+{
+  "profile": "nextjs-fastapi",
+  "frontend": null,
+  "backend": ".",
+  "author": "Deepmindz presales",
+  "layerNames": [
+    "base",
+    "technical",
+    "domain",
+    "application core"
+  ]
+}

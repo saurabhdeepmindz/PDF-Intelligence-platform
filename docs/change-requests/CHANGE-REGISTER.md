@@ -1,0 +1,16 @@
+# Change register - PDF-Intelligence-platform
+
+Made from `docs/change-requests/changes.json`; do not edit by hand. Rule: a change that touches scope, cost, schedule or responsibilities is a customer change request (CR); any other change that only makes the design match what is built is internal (ICR). 0 customer, 4 internal.
+
+## Customer change requests
+
+None yet.
+
+## Internal changes
+
+| ID | Change | Baseline (what it says now) | Why | Effect (scope / cost / schedule / responsibility) | Affects | Status | Approval | Re-open |
+|---|---|---|---|---|---|---|---|---|
+| ICR-01 | Secure coding baseline v0.3 and coding standard v0.3 from the team's findings; HLD v1.5 wording; platform module reopened | Baseline v0.2 (62 catalogue controls), standard v0.2, HLD v1.5 token and security sections | Team findings of 11 Dec 2026 adopted as four new controls (SC-A07-09, SC-A07-10, SC-A04-07, SC-A05-07) and new rules; make design text match | no / no / no / no | epics: EPIC-PLT-00; stories: US-PLT00-003, US-PLT00-005, US-PLT00-006; hld: token spec, 18.8, security misconfiguration row | Implemented | Product owner, 12 Dec 2026 | - |
+| ICR-02 | Identity module reopened for session end on role change; refresh-token store named; blue marking removed from baseline SC-A07-09 | IDN stories had no criterion for session end on role change or suspension; baseline SC-A07-09 and the platform LLD left the token store open | Product owner decisions of 13 Dec 2026 (BASE-IDN, BASE-TOKEN): removing a role ends the user's sessions at once through the shared session-end function; refresh-token records are kept in the platform database. The platform design already lists role removal in AC-SEC-PLT-60, so the identity text is made to match | no / no / no / no | epics: EPIC-IDN-01, EPIC-PLT-00; stories: US-IDN01-002, US-IDN01-005, US-IDN01-009, US-PLT00-003; lld: LLD EPIC-IDN-01 6.2, 6.5, 6.9, 7a, 8; LLD EPIC-PLT-00 section 5; tests: TC-IDN01-002-J08, TC-IDN01-002-E08, TC-IDN01-005-J05, TC-IDN01-005-E05, TC-IDN01-009-S11; hld: none (data dictionary gap noted as an open decision) | Implemented | Product owner, 13 Dec 2026 | - |
+| ICR-03 | Hosting for the demo: Railway, with all functionality tested there; production on AWS later | HLD and decision register named only AWS (hosted) and on-premise; CI/CD stopped at images with no deploy stage | Product owner decision of 13 Dec 2026: the demo (POC) runs on Railway and every function is tested there, not a subset, as was done for FaceDetectionAPI; production moves to AWS afterwards. On-premise stays offered | no / no / no / no | epics: EPIC-PLT-00; hld: next version: hosting forms (Railway demo, AWS production, on-premise) | Implemented | Product owner, 13 Dec 2026 | - |
+| ICR-04 | HLD v1.6: demonstration on Railway, tool choices decided, platform-side second factor, refresh_tokens table | HLD v1.5 named only AWS and on-premise, left the tool choices open, had no table for refresh-token records, and said no demonstration environment was planned | Carries the product owner decisions of 12 and 13 Dec 2026 (DEC-85, DEC-02, 03, 04, 07, 08, 10, 65, 84) into the HLD so that the baseline matches the decision register | no / no / no / no | hld: 7.6.3, 7.7, 7.9, 9, 9.1, 11, 19, A.M2, G.1; diagram B09 | Implemented | Product owner, 13 Dec 2026 | - |

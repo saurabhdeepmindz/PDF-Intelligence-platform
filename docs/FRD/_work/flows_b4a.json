@@ -1,0 +1,231 @@
+{
+ "WF-15": [
+  {
+   "action": "Tabs Plans / Limits of a tenant",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Switches the tab"
+  },
+  {
+   "action": "Edit (plan row)",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Drawer with validation (numbers or Agreed, pages not below documents, unique name), confirm, saves, highlights row, adds audit row"
+  },
+  {
+   "action": "New plan",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Same drawer, creates a plan, audit row"
+  },
+  {
+   "action": "Plan row menu > Show its tenants",
+   "to": "WF-04",
+   "hash": "",
+   "view": "",
+   "note": "Opens Tenants"
+  },
+  {
+   "action": "Change tenant selector",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Shows that tenant's plan and limits"
+  },
+  {
+   "action": "Limit Edit",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Drawer; warn below stop, stop within plan allowance; marks row Changed"
+  },
+  {
+   "action": "Save",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Confirm, commits limits, audit row"
+  }
+ ],
+ "WF-16": [
+  {
+   "action": "Tabs Usage / Monthly statements / Licences (A3 only)",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Switches tab"
+  },
+  {
+   "action": "Records / Show records",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Drawer with sample usage records"
+  },
+  {
+   "action": "Download (statement)",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Toast: statement would be downloaded; audit row"
+  },
+  {
+   "action": "Export for billing / Export",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Confirm, toast about spreadsheet, audit row"
+  },
+  {
+   "action": "Installation selector (licences)",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Shows expiry, features, volume"
+  }
+ ],
+ "WF-17": [
+  {
+   "action": "Refresh",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Changes sample queue figures, updates time stamp"
+  },
+  {
+   "action": "Edit (threshold)",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Drawer with validation; saves; alert appears or clears; audit row"
+  },
+  {
+   "action": "Acknowledge (alert)",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Hides the alert until refresh"
+  },
+  {
+   "action": "Open audit trail",
+   "to": "WF-18",
+   "hash": "",
+   "view": "",
+   "note": "Navigates"
+  },
+  {
+   "action": "Graph / Table and Export on History",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Switch and toast (proposal)"
+  }
+ ],
+ "WF-18": [
+  {
+   "action": "Search and four filters, Clear filters",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Filters the records"
+  },
+  {
+   "action": "View",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Read-only drawer; no edit or delete exists"
+  },
+  {
+   "action": "Export",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Toast; adds an audit row for the export"
+  }
+ ],
+ "WF-19": [
+  {
+   "action": "Tabs Processing / Quality / Engagement / Monitoring export",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Switches tab"
+  },
+  {
+   "action": "Period selector",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Changes the months shown and the total"
+  },
+  {
+   "action": "Graph / Table and Export on each chart",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Switches view; export toast (proposal)"
+  },
+  {
+   "action": "Export figures / By step Export",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Toast"
+  },
+  {
+   "action": "Monitoring export Save",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Validates the address, toast"
+  }
+ ],
+ "WF-20": [
+  {
+   "action": "Tabs Guides / Sandbox",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Switches tab"
+  },
+  {
+   "action": "New guide / Edit",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Drawer with validation; saves; highlights; audit row"
+  },
+  {
+   "action": "Published toggle",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Publish or unpublish a guide; audit row"
+  },
+  {
+   "action": "Row menu > Delete guide",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Confirm, removes"
+  },
+  {
+   "action": "Reset now",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Confirm, records reset time, audit row"
+  },
+  {
+   "action": "Who may see the portal toggles",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Confirm for public; audit row"
+  }
+ ]
+}

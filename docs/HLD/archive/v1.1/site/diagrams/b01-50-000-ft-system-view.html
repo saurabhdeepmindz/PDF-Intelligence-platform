@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B01 50,000-ft system view</title><style>html,body{margin:0;background:#fff}body{padding:14px}
+.hb-card{font-family:Inter,Segoe UI,Arial,sans-serif;color:#141413;background:#fff;border:1px solid #E5E2DD;border-radius:10px;padding:14px;width:760px;box-sizing:border-box}
+.hb-card *{box-sizing:border-box}
+.hb-title{font-size:15px;font-weight:600;margin:0 0 8px}
+.hb-intro{font-size:11.5px;color:#3D3D3A;margin:0 0 10px;line-height:1.4}
+.hb-band{margin:0 0 4px}
+.hb-band.outer{border:1px solid #888780;border-radius:12px;padding:10px 12px 12px}
+.hb-band.dashed{border:1px dashed #888780;border-radius:12px;padding:10px 12px 12px}
+.hb-band.shade{background:#F8FAFC;border:1px solid #E5E2DD;border-radius:8px;padding:10px}
+.hb-band-title{font-size:12.5px;font-weight:600;margin:0 0 7px}
+.hb-band-title span{font-weight:400;color:#3D3D3A;font-size:11px}
+.hb-grid{display:grid;gap:7px}
+.hb-tile{position:relative;border:1px solid;border-radius:6px;padding:7px 9px;text-align:center}
+.hb-tile.wide{grid-column:1/-1}
+.hb-name{font-size:12.5px;font-weight:500;line-height:1.25}
+.hb-sub{font-size:10.5px;line-height:1.25;margin-top:2px}
+.hb-tile.ico{display:flex;align-items:center;gap:8px;text-align:left;background:#fff;border-color:#E5E2DD;color:#141413}
+.hb-tile.ico img{width:30px;height:30px;flex:none;border-radius:4px}
+.hb-tile.ico .hb-sub{color:#6B6963}
+.hb-badge{position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;font-size:9.5px;font-weight:600;color:#fff;display:flex;align-items:center;justify-content:center}
+.hb-chips{font-size:11px;margin:7px 0 0;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.hb-chip{border:1px solid;border-radius:999px;padding:1px 9px}
+.hb-conn{width:0;height:14px;margin:3px auto;border-left:1px dashed #888780}
+.hb-group{border:1px solid #888780;border-radius:12px;padding:10px 12px 8px;margin:0 0 4px}
+.hb-group-title{font-size:13px;font-weight:600;margin:0 0 8px}
+.hb-group-title span{font-weight:400;color:#3D3D3A;font-size:11px}
+.hb-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:#3D3D3A;border-top:1px solid #E5E2DD;margin-top:10px;padding-top:8px}
+.hb-legend i{display:inline-flex;width:16px;height:16px;border-radius:50%;color:#fff;font-style:normal;font-size:9.5px;font-weight:600;align-items:center;justify-content:center;margin-right:5px}
+.hb-caption{font-size:11px;color:#6B6963;margin:8px 0 0}
+.hb-card svg text{font-family:Inter,Segoe UI,Arial,sans-serif}
+</style></head><body><div class="hb-card"><div class="hb-title">PDF Intelligence Platform - system view</div>
+<div class="hb-band"><div class="hb-band-title">1. Access layer <span>- stream 1 console and API, stream 2 SDK, stream 3 client screens</span></div>
+<div class="hb-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">Administration console</div><div class="hb-sub">M023 · platform and tenant administrators · stream 1</div></div>
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">REST API and developer portal</div><div class="hb-sub">M019 · versioned /api/v1 · stream 1</div></div>
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">SDKs</div><div class="hb-sub">M019 · Python and JavaScript/TypeScript · stream 2</div><span class="hb-badge" style="background:#4F46B5">1</span></div>
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">Client-side screens</div><div class="hb-sub">M012 M013 M014 · review, viewer, feedback · stream 3</div><span class="hb-badge" style="background:#A6325C">3</span></div>
+</div>
+<div class="hb-chips"><span>Actors:</span><span class="hb-chip" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6">A1 Consuming application</span><span class="hb-chip" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6">A2 Developer</span><span class="hb-chip" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6">A3 Platform administrator</span><span class="hb-chip" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6">A4 Tenant administrator</span><span class="hb-chip" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6">A5 Reviewer / publisher</span><span class="hb-chip" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6">A6 End user</span><span class="hb-chip" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6">A7 Auditor</span></div>
+</div>
+<div class="hb-conn"></div>
+<div class="hb-band"><div class="hb-band-title">2. Core infrastructure</div>
+<div class="hb-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="hb-tile" style="background:#ECEBFB;border-color:#B9B0EC;color:#4F46B5"><div class="hb-name">Pipelines and jobs</div><div class="hb-sub">M018 · background processing</div></div>
+<div class="hb-tile" style="background:#ECEBFB;border-color:#B9B0EC;color:#4F46B5"><div class="hb-name">Notifications and events</div><div class="hb-sub">M015 · webhooks · e-mail · in-app</div></div>
+<div class="hb-tile" style="background:#ECEBFB;border-color:#B9B0EC;color:#4F46B5"><div class="hb-name">Tenancy and identity</div><div class="hb-sub">M020 M021 · isolation · roles · keys</div></div>
+<div class="hb-tile" style="background:#ECEBFB;border-color:#B9B0EC;color:#4F46B5"><div class="hb-name">Usage and quotas</div><div class="hb-sub">M024 · metering · plans</div></div>
+<div class="hb-tile" style="background:#ECEBFB;border-color:#B9B0EC;color:#4F46B5"><div class="hb-name">Audit and analytics</div><div class="hb-sub">M025 · immutable trail · dashboards</div></div>
+<div class="hb-tile" style="background:#ECEBFB;border-color:#B9B0EC;color:#4F46B5"><div class="hb-name">Deployment and operations</div><div class="hb-sub">M026 · cloud · on-premise · air-gapped</div></div>
+<div class="hb-tile wide" style="background:#ECEBFB;border-color:#B9B0EC;color:#4F46B5"><div class="hb-name">Role and permission model</div><div class="hb-sub">RBAC · scopes · host role mapping</div></div>
+</div>
+</div>
+<div class="hb-conn"></div>
+<div class="hb-band"><div class="hb-band-title">3. Core functional modules - Group A, document processing</div>
+<div class="hb-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">Ingestion and intake</div><div class="hb-sub">M001 · upload · batch · status</div></div>
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">Validation and scanning</div><div class="hb-sub">M002 · checks · malware · profile</div></div>
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">Repository and lifecycle</div><div class="hb-sub">M003 · versions · retention</div></div>
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">PDF operations</div><div class="hb-sub">M004 · merge · split · render</div></div>
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">Content extraction</div><div class="hb-sub">M005 · text · layout · metadata</div></div>
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">OCR</div><div class="hb-sub">M006 · scanned pages · confidence</div></div>
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">Tables, images, forms</div><div class="hb-sub">M007 · tables · fields · codes</div></div>
+</div>
+</div>
+<div class="hb-band"><div class="hb-band-title">Group B, AI and intelligence</div>
+<div class="hb-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">AI structuring</div><div class="hb-sub">M008 · sections · numbering · schema</div></div>
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">Understanding and insights</div><div class="hb-sub">M009 · classify · summarise · ask</div></div>
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">Search and knowledge base</div><div class="hb-sub">M010 · keyword · meaning · chat</div></div>
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">Comparison</div><div class="hb-sub">M011 · what changed</div></div>
+</div>
+</div>
+<div class="hb-band"><div class="hb-band-title">Group C, engagement and output</div>
+<div class="hb-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">Review and editing</div><div class="hb-sub">M012 · APIs in stream 1 · screens in stream 3</div></div>
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">Publishing and viewer</div><div class="hb-sub">M013 · APIs in stream 1 · screens in stream 3</div></div>
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">Feedback and collaboration</div><div class="hb-sub">M014 · APIs in stream 1 · screens in stream 3</div></div>
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">Generation and export</div><div class="hb-sub">M016 · convert · template PDFs</div></div>
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">Redaction and compliance</div><div class="hb-sub">M017 · detect · redact · sign</div></div>
+</div>
+</div>
+<div class="hb-conn"></div>
+<div class="hb-band"><div class="hb-band-title">4. Integration layer</div>
+<div class="hb-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="hb-tile" style="background:#FBF0DF;border-color:#E8C891;color:#8A5A14"><div class="hb-name">Consuming-application API and webhooks</div><div class="hb-sub">W33 · KCHSL portal</div></div>
+<div class="hb-tile" style="background:#FBF0DF;border-color:#E8C891;color:#8A5A14"><div class="hb-name">Document source connectors</div><div class="hb-sub">W35 · URL · bucket · folder · e-mail</div><span class="hb-badge" style="background:#B7791F">2</span></div>
+<div class="hb-tile" style="background:#FBF0DF;border-color:#E8C891;color:#8A5A14"><div class="hb-name">Provider and engine adapters</div><div class="hb-sub">W34 · AI · OCR · storage · scanner</div></div>
+<div class="hb-tile" style="background:#FBF0DF;border-color:#E8C891;color:#8A5A14"><div class="hb-name">Identity, mail and monitoring adapters</div><div class="hb-sub">single sign-on · SMTP · OTLP</div></div>
+</div>
+</div>
+<div class="hb-conn"></div>
+<div class="hb-band dashed"><div class="hb-band-title">5. External and third-party systems <span>- reached over HTTPS through the edge and the adapters</span></div>
+<div class="hb-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="hb-tile" style="background:#FBEAE6;border-color:#E5A99C;color:#A63D2F"><div class="hb-name">Consuming applications</div><div class="hb-sub">KCHSL portal and later hosts</div></div>
+<div class="hb-tile" style="background:#FBEAE6;border-color:#E5A99C;color:#A63D2F"><div class="hb-name">AI providers and local models</div><div class="hb-sub">one cloud provider and one private model</div><span class="hb-badge" style="background:#B7791F">2</span></div>
+<div class="hb-tile" style="background:#FBEAE6;border-color:#E5A99C;color:#A63D2F"><div class="hb-name">Storage and document sources</div><div class="hb-sub">S3 · MinIO · NFS · SharePoint · SFTP</div></div>
+<div class="hb-tile" style="background:#FBEAE6;border-color:#E5A99C;color:#A63D2F"><div class="hb-name">Identity, mail, monitoring, billing</div><div class="hb-sub">customer to name</div><span class="hb-badge" style="background:#B7791F">2</span></div>
+</div>
+</div>
+<div class="hb-conn"></div>
+<div class="hb-band"><div class="hb-band-title">6. AI layer - gateway, RAG, multi-model</div>
+<div class="hb-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+<div class="hb-tile" style="background:#FBE8EF;border-color:#E6A8BF;color:#A6325C"><div class="hb-name">AI model gateway</div><div class="hb-sub">M022 · routing · fallback · cache · cost</div></div>
+<div class="hb-tile" style="background:#FBE8EF;border-color:#E6A8BF;color:#A6325C"><div class="hb-name">Prompt library and guardrails</div><div class="hb-sub">versions · approval · filters</div></div>
+<div class="hb-tile" style="background:#FBE8EF;border-color:#E6A8BF;color:#A6325C"><div class="hb-name">Retrieval for answers</div><div class="hb-sub">vector and keyword index · citations</div></div>
+</div>
+</div>
+<div class="hb-legend"><span><i style="background:#4F46B5">1</i>suggested</span><span><i style="background:#B7791F">2</i>awaiting client input</span><span><i style="background:#A6325C">3</i>later stream (stream 3)</span></div>
+<div class="hb-caption">The platform is multi-tenant; the tenant is chosen by the caller&#x27;s proof of identity.</div></div></body></html>

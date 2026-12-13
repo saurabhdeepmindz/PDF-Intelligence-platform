@@ -1,0 +1,43 @@
+{
+"WF-10": [
+ {"action": "Add provider", "to": "", "hash": "", "view": "", "note": "Opens a form (provider, where it runs, credential); credential required for outside providers, duplicates refused; new provider appears highlighted."},
+ {"action": "Test / Switch off / Switch on / Remove provider", "to": "", "hash": "", "view": "", "note": "Test marks the provider healthy; switching off asks to confirm and warns about tasks using it; remove is refused while routing uses it."},
+ {"action": "Tabs Providers / Routing and fall-back", "to": "", "hash": "", "view": "", "note": "Switch the list; provider columns are sortable."},
+ {"action": "Edit (routing)", "to": "", "hash": "", "view": "", "note": "Choose first choice, backup and a tenant with no fall-back; same provider for both is refused; saved row is highlighted."}
+],
+"WF-11": [
+ {"action": "New prompt", "to": "", "hash": "", "view": "", "note": "Form (task, document type, instruction) with validation and duplicate check; saved as draft v1."},
+ {"action": "Open", "to": "", "hash": "", "view": "", "note": "Opens the version history of the prompt."},
+ {"action": "Approve for use", "to": "", "hash": "", "view": "", "note": "Approves the newest draft and puts it in use; says so when already approved."},
+ {"action": "Compare versions", "to": "", "hash": "", "view": "", "note": "Pick two versions and see their instruction text side by side."},
+ {"action": "Switch back / View text / Edit instruction", "to": "", "hash": "", "view": "", "note": "Switch back asks to confirm and puts an earlier version in use; Edit instruction saves a new draft version."},
+ {"action": "Repair attempts Save", "to": "", "hash": "", "view": "", "note": "Validates 0 to 5 and saves."}
+],
+"WF-12": [
+ {"action": "Tabs Cost / Cache / Quality / Guardrails", "to": "", "hash": "", "view": "", "note": "Switch the view."},
+ {"action": "Tenant filter, Cache tile", "to": "", "hash": "", "view": "", "note": "Filters cost rows and totals; the cache tile opens the Cache tab."},
+ {"action": "Usage and billing", "to": "WF-16", "hash": "", "view": "", "note": "Goes to Usage and Billing Export."},
+ {"action": "Price tables", "to": "", "hash": "", "view": "", "note": "Opens a read-only price list (marked as proposal)."},
+ {"action": "Cache settings Save", "to": "", "hash": "", "view": "", "note": "Retention and marking toggle with unsaved-changes marker; save toasts."},
+ {"action": "Run a set / Run", "to": "", "hash": "", "view": "", "note": "Runs a golden set; accuracy, before and result update."},
+ {"action": "Audit trail (guardrails)", "to": "WF-18", "hash": "", "view": "", "note": "Goes to the Audit Trail."},
+ {"action": "Export", "to": "", "hash": "", "view": "", "note": "Toast: the report would be downloaded as a spreadsheet."}
+],
+"WF-13": [
+ {"action": "View / Edit (ready-made)", "to": "", "hash": "", "view": "", "note": "Tenant: read-only steps; platform admin: toggle steps and save as a new platform version."},
+ {"action": "Copy", "to": "", "hash": "", "view": "", "note": "Copies a ready-made pipeline to My pipelines (unique name) and opens it."},
+ {"action": "New pipeline", "to": "", "hash": "", "view": "", "note": "Name required and unique; start blank or from a ready-made one."},
+ {"action": "Step toggle / Up / Down / Add a step / Options", "to": "", "hash": "", "view": "", "note": "Reorders, enables, adds steps with an unsaved marker; Options toasts."},
+ {"action": "Save as new version", "to": "", "hash": "", "view": "", "note": "Checks order rules; an invalid pipeline (for example Publish not last) is refused with the reason, otherwise version goes up."},
+ {"action": "Discard changes / Delete", "to": "", "hash": "", "view": "", "note": "Reverts or deletes (confirm) the pipeline."},
+ {"action": "New rule / Edit / Delete / Test", "to": "", "hash": "", "view": "", "note": "Rule form with validation and duplicates; Test takes a sample value and says whether the rule matches."}
+],
+"WF-14": [
+ {"action": "Waiting / Running / Failed tiles", "to": "", "hash": "", "view": "", "note": "Filter the job list by status."},
+ {"action": "Search and filters", "to": "", "hash": "", "view": "", "note": "Status, pipeline, tenant (platform admin only; tenant admin sees own tenant)."},
+ {"action": "Re-run", "to": "", "hash": "", "view": "", "note": "Confirm; job runs again, linked document in the shared Documents list becomes Processing; limited number of re-runs; failed documents of Documents appear as jobs."},
+ {"action": "Job id / Log, tab Processing log", "to": "", "hash": "", "view": "", "note": "Shows the step-by-step log of the chosen job."},
+ {"action": "Open in Documents", "to": "WF-24", "hash": "status=Failed", "view": "", "note": "Goes to Documents filtered by status."},
+ {"action": "Refresh", "to": "", "hash": "", "view": "", "note": "Running jobs move on."}
+]
+}

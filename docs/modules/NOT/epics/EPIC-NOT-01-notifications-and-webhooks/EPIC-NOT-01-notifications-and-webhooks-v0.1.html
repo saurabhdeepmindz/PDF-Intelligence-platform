@@ -1,0 +1,315 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>EPIC-NOT-01 Notifications, events, e-mail and webhooks</title><style>
+:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--blue:#1F4FBF;--line:#cfdede}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}
+header.top p{margin:0;opacity:.9}.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0}
+nav.toc a{display:inline-block;margin:2px 10px 2px 0;color:var(--teal);text-decoration:none;font-size:13px}
+h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:34px}
+h3{color:var(--teal);margin-top:26px}h4{color:var(--teal);margin-top:22px}h5{margin:14px 0 4px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}
+th{background:var(--teal);color:#fff;text-align:left;padding:7px 9px}td{border:1px solid var(--line);padding:6px 9px;vertical-align:top}
+table.hdr td:first-child{background:#e6f2f2;font-weight:600;width:200px}
+.blue{color:var(--blue)}code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}
+pre{background:#fff;border:1px solid var(--line);padding:10px;overflow:auto;font-size:12.5px}
+figure{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line)}figcaption{font-size:13px;color:#445;margin-top:6px;text-align:left}
+.note{font-style:italic;color:#445;margin:6px 0}.cn{font-size:13px;color:#445}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-right:8px;margin-top:10px}
+@media print{header.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav.toc{display:none}}
+
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid #cfdede;padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid #cfdede}
+nav.side a{display:block;color:#1c2b2b;text-decoration:none;padding:3px 8px;border-radius:4px}nav.side a:hover{background:#eef6f6}
+nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.layout nav.toc{display:none}.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;box-shadow:4px 0 16px #0004}
+nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px}}
+@media print{nav.side,.menubtn{display:none}.layout{display:block}}
+</style></head><body>
+<header class='top'><div class='wrap' style='padding:0 16px'><h1>EPIC-NOT-01 Notifications, events, e-mail and webhooks</h1><p>PDF Intelligence Platform</p>
+<a class='btn' href='EPIC-NOT-01-notifications-and-webhooks-v0.1.docx'>Download Word file</a>
+<a class='btn' href='../index.html'>Epics of this module</a>
+</div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><ul><li><a href='#m1'>FRD Feature IDs</a></li><li><a href='#m2'>Screens in this EPIC</a></li></ul></li><li><a href='#1'>Section 1 - EPIC Name</a></li><li><a href='#2'>Section 2 - Initiative Reference</a></li><li><a href='#3'>Section 3 - Summary</a></li><li><a href='#4'>Section 4 - Business Context</a></li><li><a href='#5'>Section 5 - Key Actors</a></li><li><a href='#6'>Section 6 - High-Level Flow</a></li><li><a href='#7'>Section 7 - Pre-requisites</a></li><li><a href='#8'>Section 8 - Trigger</a></li><li><a href='#9'>Section 9 - Scope</a></li><li><a href='#10'>Section 10 - Module / Package Name</a></li><li><a href='#11'>Section 11 - Integration Domains</a></li><li><a href='#12'>Section 12 - Acceptance Criteria</a></li><li><a href='#13'>Section 13 - NFRs</a></li><li><a href='#14'>Section 14 - Business Value</a></li><li><a href='#15'>Section 15 - Integration with Other EPICs</a></li><li><a href='#16'>Section 16 - Out of Scope</a></li><li><a href='#17'>Section 17 - Risks</a></li></ul></nav><div class='wrap'>
+<p class='cn'>Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation.</p>
+<nav class='toc'><b>Contents:</b> <a href='#0'>TADM-26 - Notifications and Webhooks (WF-26)</a> <a href='#1'>Section 1 - EPIC Name</a> <a href='#2'>Section 2 - Initiative Reference</a> <a href='#3'>Section 3 - Summary</a> <a href='#4'>Section 4 - Business Context</a> <a href='#5'>Section 5 - Key Actors</a> <a href='#6'>Section 6 - High-Level Flow</a> <a href='#7'>Section 7 - Pre-requisites</a> <a href='#8'>Section 8 - Trigger</a> <a href='#9'>Section 9 - Scope</a> <a href='#10'>Section 10 - Module / Package Name</a> <a href='#11'>Section 11 - Integration Domains</a> <a href='#12'>Section 12 - Acceptance Criteria</a> <a href='#13'>Section 13 - NFRs</a> <a href='#14'>Section 14 - Business Value</a> <a href='#15'>Section 15 - Integration with Other EPICs</a> <a href='#16'>Section 16 - Out of Scope</a> <a href='#17'>Section 17 - Risks</a> <a href='#18'>Appendix A - Traceability (RTM rows)</a> <a href='#19'>Appendix B - Open Points</a></nav>
+<table class='hdr'>
+<tr><td>EPIC ID</td><td>EPIC-NOT-01</td></tr>
+<tr><td>EPIC name</td><td>Notifications, events, e-mail and webhooks</td></tr>
+<tr><td>Module</td><td>M015 Notifications &amp; Events</td></tr>
+<tr><td>Client</td><td>KCHSL (first tenant)</td></tr>
+<tr><td>Author</td><td>Deepmindz presales</td></tr>
+<tr><td>Version</td><td>0.1 - Draft for review (11 Dec 2026)</td></tr>
+<tr><td>Releases</td><td>R1: 3, R2: 3, R3+: 1 (7 features, 31 requirements)</td></tr>
+<tr><td>Actors</td><td>A4 Tenant administrator, A1 Consuming application (system)</td></tr>
+<tr><td>Screens</td><td>TADM-26</td></tr>
+<tr><td>Sources</td><td>FRD v1.4, high-fidelity screens, IA workflows, HLD v1.5, API contract draft, Secure coding baseline v0.2, Project Structure v1.1</td></tr>
+</table>
+<h3 id='m1'>FRD Feature IDs</h3>
+<p>The FRD feature numbers are the spine of this epic. Every requirement of these features belongs to this epic and to no other.</p>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>FR family</th><th>Name</th><th>Release</th><th>Requirements</th></tr>
+<tr><td>NOT-01</td><td>FR-117</td><td>Event catalogue</td><td>R1</td><td>4</td></tr>
+<tr><td>NOT-02</td><td>FR-118</td><td>Webhooks</td><td>R1</td><td>5</td></tr>
+<tr><td>NOT-03</td><td>FR-119</td><td>Built-in channels</td><td>R2</td><td>5</td></tr>
+<tr><td>NOT-04</td><td>FR-120</td><td>Host notification hand-off</td><td>R1</td><td>4</td></tr>
+<tr><td>NOT-05</td><td>FR-121</td><td>User preferences</td><td>R2</td><td>4</td></tr>
+<tr><td>NOT-06</td><td>FR-122</td><td>Templates</td><td>R2</td><td>5</td></tr>
+<tr><td>NOT-07</td><td>FR-123</td><td>Digests</td><td>R3+</td><td>4</td></tr>
+</table></div>
+<p>Count: 7 features, 31 requirements. Text in blue is a suggestion that KCHSL has not confirmed.</p>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Statement</th><th>Release</th></tr>
+<tr><td>FR-117.1</td><td>The platform shall raise a named event for each of: document uploaded, processed, failed, needs review, published, feedback submitted, reply posted and status changed (NOT-01).</td><td>R1</td></tr>
+<tr><td>FR-117.2</td><td><span class="blue">Every event shall carry the same basic details: event name, time, tenant, and the number of the document or item concerned.</span></td><td>R1</td></tr>
+<tr><td>FR-117.3</td><td><span class="blue">The list of events shall be published and versioned, so that listeners can rely on it.</span></td><td>R1</td></tr>
+<tr><td>FR-117.4</td><td><span class="blue">An event shall be raised only for the tenant that owns the document, and shall never be visible to another tenant.</span></td><td>R1</td></tr>
+<tr><td>FR-118.1</td><td>The platform shall send each event to the web address registered by the consuming application as a webhook call (NOT-02).</td><td>R1</td></tr>
+<tr><td>FR-118.2</td><td>Each webhook call shall be signed, so that the receiver can check it came from the platform and was not changed on the way (NOT-02).</td><td>R1</td></tr>
+<tr><td>FR-118.3</td><td>The platform shall retry a call that is not accepted, following a policy for the number and spacing of retries (NOT-02).</td><td>R1</td></tr>
+<tr><td>FR-118.4</td><td><span class="blue">The platform shall record every delivery attempt with its result, and shall let the tenant see and re-send a failed delivery.</span></td><td>R1</td></tr>
+<tr><td>FR-118.5</td><td><span class="blue">A webhook address and its signing secret shall be managed by the tenant, and the secret shall never be shown after it is created.</span></td><td>R1</td></tr>
+<tr><td>FR-119.1</td><td>The platform shall deliver notifications by email and as in-app notifications (NOT-03).</td><td>R2</td></tr>
+<tr><td>FR-119.2</td><td>The platform shall support SMS, WhatsApp, Teams and Slack through adapters that can be added without changing the rest of the platform (NOT-03).</td><td>R2</td></tr>
+<tr><td>FR-119.3</td><td><span class="blue">Each channel shall be switched on or off per tenant.</span></td><td>R2</td></tr>
+<tr><td>FR-119.4</td><td><span class="blue">A message that cannot be delivered on a channel shall be recorded as failed with a reason.</span></td><td>R2</td></tr>
+<tr><td>FR-119.5</td><td><span class="blue">Credentials for a channel shall be held by the tenant and kept secret.</span></td><td>R2</td></tr>
+<tr><td>FR-120.1</td><td>The platform shall be able to raise events to the host application for it to deliver, instead of sending a message itself (NOT-04).</td><td>R1</td></tr>
+<tr><td>FR-120.2</td><td><span class="blue">A tenant shall be able to choose, per event, whether the platform sends the message or hands the event to the host.</span></td><td>R1</td></tr>
+<tr><td>FR-120.3</td><td><span class="blue">An event handed to the host shall carry enough detail for the host to write the message without asking the platform again.</span></td><td>R1</td></tr>
+<tr><td>FR-120.4</td><td><span class="blue">The platform shall record that an event was handed to the host and when.</span></td><td>R1</td></tr>
+<tr><td>FR-121.1</td><td>A user shall be able to opt in or out for each event type and each channel (NOT-05).</td><td>R2</td></tr>
+<tr><td>FR-121.2</td><td><span class="blue">The platform shall check a user&#x27;s preferences before every notification is sent.</span></td><td>R2</td></tr>
+<tr><td>FR-121.3</td><td><span class="blue">A tenant shall be able to mark certain events as always sent, and the user shall be told which ones.</span></td><td>R2</td></tr>
+<tr><td>FR-121.4</td><td><span class="blue">A new user shall start with the tenant&#x27;s default preferences.</span></td><td>R2</td></tr>
+<tr><td>FR-122.1</td><td>A tenant shall be able to edit the wording of each notification template (NOT-06).</td><td>R2</td></tr>
+<tr><td>FR-122.2</td><td>A template shall exist in several languages, and the platform shall pick the language of the recipient (NOT-06).</td><td>R2</td></tr>
+<tr><td>FR-122.3</td><td><span class="blue">A template shall be able to include details of the event, such as the document title, in the wording.</span></td><td>R2</td></tr>
+<tr><td>FR-122.4</td><td><span class="blue">The platform shall use a standard template when a tenant has not edited one, and shall use a default language when the recipient&#x27;s language is missing.</span></td><td>R2</td></tr>
+<tr><td>FR-122.5</td><td><span class="blue">Each change of a template shall be recorded with who made it and when.</span></td><td>R2</td></tr>
+<tr><td>FR-123.1</td><td>The platform shall be able to send a daily or weekly summary of events instead of individual alerts (NOT-07).</td><td>R3+</td></tr>
+<tr><td>FR-123.2</td><td><span class="blue">A user shall choose individual alerts, a daily digest or a weekly digest.</span></td><td>R3+</td></tr>
+<tr><td>FR-123.3</td><td><span class="blue">A digest shall list each event with a link to the item it concerns.</span></td><td>R3+</td></tr>
+<tr><td>FR-123.4</td><td><span class="blue">A digest shall not be sent when there is nothing to report.</span></td><td>R3+</td></tr>
+</table></div>
+<h3 id='m2'>Screens in this EPIC</h3>
+<h4 id='0'>TADM-26 - Notifications and Webhooks (WF-26)</h4>
+<p>Live page (the master; the pictures are snapshots): <a href="https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-26-notifications-and-webhooks.html" target="_blank" rel="noopener">https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-26-notifications-and-webhooks.html</a></p>
+<p>Set where events are sent and how people are told. Webhooks serve applications; channels serve people. Credentials and signing secrets stay secret.</p>
+<figure><a href='images/tadm-26-webhooks.png' target='_blank'><img src='images/tadm-26-webhooks.png' alt='TADM-26: Webhooks'></a><figcaption>TADM-26: Webhooks <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-26-notifications-and-webhooks.html' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<figure><a href='images/tadm-26-add-webhook.png' target='_blank'><img src='images/tadm-26-add-webhook.png' alt='TADM-26: Add a webhook'></a><figcaption>TADM-26: Add a webhook <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-26-notifications-and-webhooks.html#add-webhook' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<figure><a href='images/tadm-26-secret-once.png' target='_blank'><img src='images/tadm-26-secret-once.png' alt='TADM-26: Signing secret shown once'></a><figcaption>TADM-26: Signing secret shown once <a href='https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-26-notifications-and-webhooks.html#secret-once' target='_blank' rel='noopener'>Open the live page</a></figcaption></figure>
+<div style='overflow-x:auto'><table><tr><th>#</th><th>Element</th><th>Control</th><th>FRD</th><th>What it does</th></tr>
+<tr><td>1</td><td>Webhooks</td><td>Tab</td><td>FR-118.1</td><td>Web addresses that receive each event, each call signed (FR-118.2).</td></tr>
+<tr><td>2</td><td>Deliveries</td><td>Column</td><td>FR-118.4</td><td>Result of each delivery; a failed one can be seen and sent again.</td></tr>
+<tr><td>3</td><td>Channels</td><td>Tab</td><td>FR-119.3</td><td>Email, in-app, SMS, WhatsApp, Teams and Slack, each switched on or off.</td></tr>
+<tr><td>4</td><td>Send or hand over</td><td>Note</td><td>FR-120.2</td><td>Per event, the platform sends the message or hands the event to the host application.</td></tr>
+<tr><td>5</td><td>Wording</td><td>Tab</td><td>FR-122.1</td><td>Edit the wording of each message, in several languages; changes are recorded (FR-122.5).</td></tr>
+</table></div>
+<p>States drawn: Webhooks; Channels; Wording; Add a webhook; Signing secret shown once; Test event result; Deliveries; Webhook paused; Tenant suspended.</p>
+<h4 id='1'>Section 1 - EPIC Name</h4>
+<p>Notifications, events, e-mail and webhooks.</p>
+<h4 id='2'>Section 2 - Initiative Reference</h4>
+<p>PDF Intelligence Platform, first release for KCHSL, stream 1 (APIs and administration consoles). FRD module M015. Features: NOT-01, NOT-02, NOT-03, NOT-04, NOT-05, NOT-06, NOT-07.</p>
+<h4 id='3'>Section 3 - Summary</h4>
+<p>Tells people and systems when something happens on the platform, through the channels the consuming application chooses.</p>
+<p>The tenant administrator registers a web address and picks the events to send. When one of those events happens, the platform sends a signed message to the address and retries if it fails.</p>
+<h4 id='4'>Section 4 - Business Context</h4>
+<p>The source defines a standard list of events: document uploaded, processed, failed, needs review, published, feedback submitted, reply posted and status changed (Features §5.15, NOT-01). Every other notification feature builds on this list.</p>
+<p>The source sends signed webhook callbacks to consuming applications, with retries (Features §5.15, NOT-02).</p>
+<p>Screens this epic builds: TADM-26 - Notifications and Webhooks.</p>
+<p>In everyday words: A railway station has a fixed set of announcements: the train is arriving, the train is delayed, the platform has changed. Because the set is fixed, every passenger and every display board understands each one in the same way. The event catalogue is that fixed set for the platform. Each time something noteworthy happens to a document, the platform raises one named event with the same shape every time. It is built as a published list so that the applications listening can plan for each event in advance and never have to guess what a message means.</p>
+<h4 id='5'>Section 5 - Key Actors</h4>
+<div style='overflow-x:auto'><table><tr><th>Actor</th><th>Role in this epic</th></tr>
+<tr><td>A4 Tenant administrator</td><td>Uses the screens or the API of this epic</td></tr>
+<tr><td>A1 Consuming application (system)</td><td>Uses the screens or the API of this epic</td></tr>
+</table></div>
+<h4 id='6'>Section 6 - High-Level Flow</h4>
+<p><b>W16 - Set up a webhook and receive an event</b>. Trigger: The tenant administrator wants the consuming application to hear about events.</p>
+<ol><li>The tenant administrator opens the webhook list and adds a web address.</li><li>The tenant administrator picks the events to send from the event catalogue.</li><li>The platform gives a secret used to sign each message.</li><li>The tenant administrator sends a test message.</li><li>A real event happens, for example a document finishes processing.</li><li>The platform sends the signed message to the address.</li><li>The consuming application checks the signature and confirms receipt.</li></ol>
+<h4 id='7'>Section 7 - Pre-requisites</h4>
+<ul><li>The tenant has a receiving address and the administrator may manage notices.</li><li>The Security Baseline epic (EPIC-PLT-00) is merged or its interfaces are agreed (section 15).</li><li>Test data sets T1 to T5 of the test data index exist for the tests of this epic.</li></ul>
+<h4 id='8'>Section 8 - Trigger</h4>
+<ul><li>W16: The tenant administrator wants the consuming application to hear about events.</li></ul>
+<h4 id='9'>Section 9 - Scope</h4>
+<h5>9a Module</h5>
+<p>M015 Notifications &amp; Events. Related contract operations: 13 of the draft API contract (list in 9c).</p>
+<h5>9b Features</h5>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>Name</th><th>Release</th><th>In Phase 1 (R1 and R2)?</th></tr>
+<tr><td>NOT-01</td><td>Event catalogue</td><td>R1</td><td>Yes</td></tr>
+<tr><td>NOT-02</td><td>Webhooks</td><td>R1</td><td>Yes</td></tr>
+<tr><td>NOT-03</td><td>Built-in channels</td><td>R2</td><td>Yes</td></tr>
+<tr><td>NOT-04</td><td>Host notification hand-off</td><td>R1</td><td>Yes</td></tr>
+<tr><td>NOT-05</td><td>User preferences</td><td>R2</td><td>Yes</td></tr>
+<tr><td>NOT-06</td><td>Templates</td><td>R2</td><td>Yes</td></tr>
+<tr><td>NOT-07</td><td>Digests</td><td>R3+</td><td>No, later release</td></tr>
+</table></div>
+<h5>9c Class and component inventory</h5>
+<p>Names are suggestions; the LLD fixes them. Every class traces to a sub-task later. [security] marks a class that carries a security control; it reuses the shared platform class named in the last column.</p>
+<div style='overflow-x:auto'><table><tr><th>Location</th><th>Purpose</th><th>State</th><th>Security reuse</th></tr>
+<tr><td>backend/libs/messaging/src/module.ts, index.ts</td><td>Library door and module</td><td>new</td><td>-</td></tr>
+<tr><td>backend/apps/platform-api/src/controllers/messaging/events.controller.ts</td><td>Thin controller: route, guard, one service call, for 13 operations in the contract</td><td>new</td><td>[security] access guard</td></tr>
+<tr><td>backend/libs/messaging/src/repositories/webhook-endpoints/ (contract.ts, database.ts, index.ts)</td><td>Repository for the webhook_endpoints table</td><td>new</td><td>[security] tenant-aware base repository (libs/db)</td></tr>
+<tr><td>backend/libs/messaging/src/repositories/notifications/ (contract.ts, database.ts, index.ts)</td><td>Repository for the notifications table</td><td>new</td><td>[security] tenant-aware base repository (libs/db)</td></tr>
+<tr><td>backend/libs/messaging/src/repositories/webhook-deliveries/ (contract.ts, database.ts, index.ts)</td><td>Repository for the webhook_deliveries table</td><td>new</td><td>[security] tenant-aware base repository (libs/db)</td></tr>
+<tr><td>backend/libs/messaging/src/services/*.service.ts</td><td>Use cases of the features above, one service per capability</td><td>new</td><td>[security] rights service (libs/identity)</td></tr>
+<tr><td>backend/libs/messaging/src/errors/*.exception.ts</td><td>One exception per reason, mapped to the standard error body</td><td>new</td><td>[security] global exception filter</td></tr>
+<tr><td>frontend/src/features/settings/components/&lt;Name&gt;Page/ (one per screen), hooks/, services/, schemas/</td><td>Screens, data hooks, API calls, form rules</td><td>new</td><td>[security] no secret kept in the browser</td></tr>
+<tr><td>ai/libs/queues/</td><td>Python library of this module (no database access; records through platform_client)</td><td>new</td><td>-</td></tr>
+</table></div>
+<h5>Contract operations (draft API contract)</h5>
+<div style='overflow-x:auto'><table><tr><th>Contract ID</th><th>Operation</th><th>Method and path</th><th>FRD</th><th>Release</th></tr>
+<tr><td>API-WHK-01</td><td>registerWebhook</td><td>POST /api/v1/webhooks</td><td>FR-118</td><td>R1</td></tr>
+<tr><td>API-WHK-02</td><td>listWebhooks</td><td>GET /api/v1/webhooks</td><td>FR-118</td><td>R1</td></tr>
+<tr><td>API-WHK-09</td><td>listEventTypes</td><td>GET /api/v1/webhooks/events</td><td>FR-117</td><td>R1</td></tr>
+<tr><td>API-WHK-10</td><td>getNotificationPreferences</td><td>GET /api/v1/webhooks/notifications/preferences</td><td>FR-121</td><td>R2</td></tr>
+<tr><td>API-WHK-11</td><td>updateNotificationPreferences</td><td>PUT /api/v1/webhooks/notifications/preferences</td><td>FR-121</td><td>R2</td></tr>
+<tr><td>API-WHK-12</td><td>listNotificationTemplates</td><td>GET /api/v1/webhooks/notifications/templates</td><td>FR-122</td><td>R2</td></tr>
+<tr><td>API-WHK-13</td><td>updateNotificationTemplate</td><td>PUT /api/v1/webhooks/notifications/templates/{template_id}</td><td>FR-122</td><td>R2</td></tr>
+<tr><td>API-WHK-03</td><td>getWebhook</td><td>GET /api/v1/webhooks/{webhook_id}</td><td>FR-118</td><td>R1</td></tr>
+<tr><td>API-WHK-04</td><td>updateWebhook</td><td>PATCH /api/v1/webhooks/{webhook_id}</td><td>FR-118</td><td>R1</td></tr>
+<tr><td>API-WHK-05</td><td>deleteWebhook</td><td>DELETE /api/v1/webhooks/{webhook_id}</td><td>FR-118</td><td>R1</td></tr>
+<tr><td>API-WHK-07</td><td>listWebhookDeliveries</td><td>GET /api/v1/webhooks/{webhook_id}/deliveries</td><td>FR-118</td><td>R1</td></tr>
+<tr><td>API-WHK-08</td><td>resendWebhookDelivery</td><td>POST /api/v1/webhooks/{webhook_id}/deliveries/{delivery_id}/resend</td><td>FR-118</td><td>R1</td></tr>
+<tr><td>API-WHK-06</td><td>testWebhook</td><td>POST /api/v1/webhooks/{webhook_id}/test</td><td>FR-118</td><td>R1</td></tr>
+</table></div>
+<h5>9d Edge cases</h5>
+<ul><li>W16: The address does not answer, so the platform retries and then marks the delivery as failed.</li><li>W16: The signature does not match, so the consuming application ignores the message.</li><li>W16: The administrator turns the webhook off, so no more events are sent.</li></ul>
+<h4 id='10'>Section 10 - Module / Package Name</h4>
+<ul><li>backend library <code>backend/libs/messaging</code></li><li>front-end feature(s) <code>frontend/src/features/settings</code></li><li>Python library <code>ai/libs/queues</code></li></ul>
+<h4 id='11'>Section 11 - Integration Domains</h4>
+<div style='overflow-x:auto'><table><tr><th>Integration</th><th>Status</th><th>Other epic</th><th>Assumed interface</th><th>Resolution trigger</th></tr>
+<tr><td>Security Baseline epic</td><td>INTERNAL-CONFIRMED</td><td>EPIC-PLT-00</td><td>Webhook signer, outside-call client</td><td>Baseline merged in sprint 1</td></tr>
+<tr><td>Mail relay (Amazon SES or customer SMTP)</td><td>EXTERNAL-CONFIRMED</td><td>-</td><td>Port in libs/mail; channels open (CQ-23)</td><td>Customer confirms channels</td></tr>
+<tr><td>Message broker</td><td>EXTERNAL-CONFIRMED</td><td>-</td><td>Event publisher and outbox in libs/messaging</td><td>Broker chosen in the deployment epic</td></tr>
+</table></div>
+<h4 id='12'>Section 12 - Acceptance Criteria</h4>
+<p>Given / When / Then, one block per screen. Each criterion names the requirement it serves. Security criteria follow each screen and carry an OWASP tag (an internal tag, not a claim of compliance).</p>
+<h5>TADM-26 - Notifications and Webhooks</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Given / When</th><th>Then</th><th>FRD</th></tr>
+<tr><td>AC-TADM-26-01</td><td>Given Tenant administrator (Full) is on the Notifications and Webhooks screen, when they use: Add webhook</td><td>Drawer: address (https, duplicate) and events; then the signing secret is shown once.</td><td>FR-118.1</td></tr>
+<tr><td>AC-TADM-26-02</td><td>Given Tenant administrator (Full) is on the Notifications and Webhooks screen, when they use: Deliveries</td><td>Drawer listing deliveries; Re-send on failed ones.</td><td>FR-118.4</td></tr>
+<tr><td>AC-TADM-26-03</td><td>Given Tenant administrator (Full) is on the Notifications and Webhooks screen, when they use: Row menu</td><td>Send a test event, pause or resume, delete with confirm.</td><td>FR-118.1</td></tr>
+<tr><td>AC-TADM-26-04</td><td>Given Tenant administrator (Full) is on the Notifications and Webhooks screen, when they use: Channels toggles</td><td>Switch each channel on or off with toast.</td><td>FR-119.3</td></tr>
+<tr><td>AC-TADM-26-05</td><td>Given Tenant administrator (Full) is on the Notifications and Webhooks screen, when they use: Edit wording</td><td>Drawer with language, subject, message, standard wording; saved with history.</td><td>FR-122.1</td></tr>
+<tr><td>AC-TADM-26-06</td><td>Given the Notifications and Webhooks screen is open for an allowed role</td><td>Send or hand over (Note): Per event, the platform sends the message or hands the event to the host application.</td><td>FR-120.2</td></tr>
+</table></div>
+<h5>Security acceptance criteria - TADM-26</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Criterion</th><th>Tag</th><th>Serves</th></tr>
+<tr><td>AC-SEC-TADM-26-01</td><td>Given a signed-in user whose role is not in the access list of this screen (Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.</td><td>OWASP: A01</td><td>FR-161.1 (role-based access)</td></tr>
+<tr><td>AC-SEC-TADM-26-02</td><td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.</td><td>OWASP: A01</td><td>FR-155 (tenant separation)</td></tr>
+<tr><td>AC-SEC-TADM-26-03</td><td><span class="blue">Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.</span></td><td>OWASP: A03</td><td><span class="blue">Security NFR: input validation (baseline SC-A03-01, SC-A03-02)</span></td></tr>
+<tr><td>AC-SEC-TADM-26-04</td><td>Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result.</td><td>OWASP: A09</td><td>FR-186 (audit trail)</td></tr>
+<tr><td>AC-SEC-TADM-26-05</td><td><span class="blue">Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result.</span></td><td>OWASP: A04</td><td><span class="blue">Security NFR: repeat safety (baseline SC-A04-02)</span></td></tr>
+<tr><td>AC-SEC-TADM-26-06</td><td><span class="blue">Given an address, key or setting for an outside system, when the platform calls it, then the call times out, a failure is handled without showing internal detail, and an address outside the allowed list is refused.</span></td><td>OWASP: A10</td><td><span class="blue">Security NFR: outside calls (baseline SC-A10-01, SC-A10-02)</span></td></tr>
+</table></div>
+<h5>Behaviour of the API and of the platform (requirements without a screen element)</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Given</th><th>Then</th><th>FRD</th></tr>
+<tr><td>AC-NOT-01</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Event catalogue (NOT-01)</td><td>When the caller uses it, the platform will raise a named event for each of: document uploaded, processed, failed, needs review, published, feedback submitted, reply posted and status changed (NOT-01).</td><td>FR-117.1</td></tr>
+<tr><td>AC-NOT-02</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Event catalogue (NOT-01)</td><td>When the caller uses it, every event will carry the same basic details: event name, time, tenant, and the number of the document or item concerned.</td><td>FR-117.2</td></tr>
+<tr><td>AC-NOT-03</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Event catalogue (NOT-01)</td><td>When the caller uses it, the list of events will be published and versioned, so that listeners can rely on it.</td><td>FR-117.3</td></tr>
+<tr><td>AC-NOT-04</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Event catalogue (NOT-01)</td><td>When the caller uses it, an event will be raised only for the tenant that owns the document, and will never be visible to another tenant.</td><td>FR-117.4</td></tr>
+<tr><td>AC-NOT-05</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Webhooks (NOT-02)</td><td>When the caller uses it, each webhook call will be signed, so that the receiver can check it came from the platform and was not changed on the way (NOT-02).</td><td>FR-118.2</td></tr>
+<tr><td>AC-NOT-06</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Webhooks (NOT-02)</td><td>When the caller uses it, the platform will retry a call that is not accepted, following a policy for the number and spacing of retries (NOT-02).</td><td>FR-118.3</td></tr>
+<tr><td>AC-NOT-07</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Webhooks (NOT-02)</td><td>When the caller uses it, a webhook address and its signing secret will be managed by the tenant, and the secret will never be shown after it is created.</td><td>FR-118.5</td></tr>
+<tr><td>AC-NOT-08</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Built-in channels (NOT-03)</td><td>When the caller uses it, the platform will deliver notifications by email and as in-app notifications (NOT-03).</td><td>FR-119.1</td></tr>
+<tr><td>AC-NOT-09</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Built-in channels (NOT-03)</td><td>When the caller uses it, the platform will support SMS, WhatsApp, Teams and Slack through adapters that can be added without changing the rest of the platform (NOT-03).</td><td>FR-119.2</td></tr>
+<tr><td>AC-NOT-10</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Built-in channels (NOT-03)</td><td>When the caller uses it, a message that cannot be delivered on a channel will be recorded as failed with a reason.</td><td>FR-119.4</td></tr>
+<tr><td>AC-NOT-11</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Built-in channels (NOT-03)</td><td>When the caller uses it, credentials for a channel will be held by the tenant and kept secret.</td><td>FR-119.5</td></tr>
+<tr><td>AC-NOT-12</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Host notification hand-off (NOT-04)</td><td>When the caller uses it, the platform will be able to raise events to the host application for it to deliver, instead of sending a message itself (NOT-04).</td><td>FR-120.1</td></tr>
+<tr><td>AC-NOT-13</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Host notification hand-off (NOT-04)</td><td>When the caller uses it, an event handed to the host will carry enough detail for the host to write the message without asking the platform again.</td><td>FR-120.3</td></tr>
+<tr><td>AC-NOT-14</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Host notification hand-off (NOT-04)</td><td>When the caller uses it, the platform will record that an event was handed to the host and when.</td><td>FR-120.4</td></tr>
+<tr><td>AC-NOT-15</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use User preferences (NOT-05)</td><td>When the caller uses it, a user will be able to opt in or out for each event type and each channel (NOT-05).</td><td>FR-121.1</td></tr>
+<tr><td>AC-NOT-16</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use User preferences (NOT-05)</td><td>When the caller uses it, the platform will check a user&#x27;s preferences before every notification is sent.</td><td>FR-121.2</td></tr>
+<tr><td>AC-NOT-17</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use User preferences (NOT-05)</td><td>When the caller uses it, a tenant will be able to mark certain events as always sent, and the user will be told which ones.</td><td>FR-121.3</td></tr>
+<tr><td>AC-NOT-18</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use User preferences (NOT-05)</td><td>When the caller uses it, a new user will start with the tenant&#x27;s default preferences.</td><td>FR-121.4</td></tr>
+<tr><td>AC-NOT-19</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Templates (NOT-06)</td><td>When the caller uses it, a template will exist in several languages, and the platform will pick the language of the recipient (NOT-06).</td><td>FR-122.2</td></tr>
+<tr><td>AC-NOT-20</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Templates (NOT-06)</td><td>When the caller uses it, a template will be able to include details of the event, such as the document title, in the wording.</td><td>FR-122.3</td></tr>
+<tr><td>AC-NOT-21</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Templates (NOT-06)</td><td>When the caller uses it, the platform will use a standard template when a tenant has not edited one, and will use a default language when the recipient&#x27;s language is missing.</td><td>FR-122.4</td></tr>
+<tr><td>AC-NOT-22</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Templates (NOT-06)</td><td>When the caller uses it, each change of a template will be recorded with who made it and when.</td><td>FR-122.5</td></tr>
+<tr><td>AC-NOT-23</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Digests (NOT-07)</td><td>When the caller uses it, the platform will be able to send a daily or weekly summary of events instead of individual alerts (NOT-07).</td><td>FR-123.1</td></tr>
+<tr><td>AC-NOT-24</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Digests (NOT-07)</td><td>When the caller uses it, a user will choose individual alerts, a daily digest or a weekly digest.</td><td>FR-123.2</td></tr>
+<tr><td>AC-NOT-25</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Digests (NOT-07)</td><td>When the caller uses it, a digest will list each event with a link to the item it concerns.</td><td>FR-123.3</td></tr>
+<tr><td>AC-NOT-26</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Digests (NOT-07)</td><td>When the caller uses it, a digest will not be sent when there is nothing to report.</td><td>FR-123.4</td></tr>
+</table></div>
+<h5>Security acceptance criteria - API of this epic</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Criterion</th><th>Tag</th><th>Serves</th></tr>
+<tr><td>AC-SEC-NOT-01</td><td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td><td>OWASP: A01</td><td>FR-161.1; baseline SC-A01-01</td></tr>
+<tr><td>AC-SEC-NOT-02</td><td><span class="blue">Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</span></td><td>OWASP: A03</td><td><span class="blue">Security NFR: input validation (baseline SC-A03-01)</span></td></tr>
+<tr><td>AC-SEC-NOT-03</td><td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td><td>OWASP: A04</td><td>FR-151 (rate-limit headers); baseline SC-A04-03</td></tr>
+<tr><td>AC-SEC-NOT-04</td><td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td><td>OWASP: A09</td><td>FR-186</td></tr>
+</table></div>
+<h4 id='13'>Section 13 - NFRs</h4>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Source</th><th>Status</th></tr>
+<tr><td>Access control (server-enforced, role-based)</td><td>FR-161, baseline SC-A01-01 to -05</td><td>Confirmed</td></tr>
+<tr><td>Authentication and session rules</td><td>FR-159, FR-160, baseline SC-A07</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Input validation on every field and query</span></td><td><span class="blue">Secure coding baseline SC-A03</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td>Protection of sensitive data (keys and secrets masked, per-tenant encryption)</td><td>FR-164, baseline SC-A02</td><td>Confirmed</td></tr>
+<tr><td>Audit logging of every change</td><td>FR-186, baseline SC-A09</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Secure configuration and dependency checks in the build</span></td><td><span class="blue">Baseline SC-A05, SC-A06</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td><span class="blue">Response time and throughput for this module</span></td><td>HLD section 15 gives system figures only</td><td>Requires Customer Input</td></tr>
+<tr><td><span class="blue">Availability and recovery for this module</span></td><td>HLD section 7 and 15 (system level)</td><td>Requires Customer Input</td></tr>
+</table></div>
+<h4 id='14'>Section 14 - Business Value</h4>
+<p>Event catalogue; Webhooks; Built-in channels; Host notification hand-off; User preferences; Templates. These let KCHSL and later tenants run the platform without asking the solution provider for each change.</p>
+<h4 id='15'>Section 15 - Integration with Other EPICs</h4>
+<div style='overflow-x:auto'><table><tr><th>Other epic</th><th>Status</th><th>What this epic needs or gives</th></tr>
+<tr><td>EPIC-PLT-00</td><td>INTERNAL-CONFIRMED</td><td>Security Baseline epic - Webhook signer, outside-call client</td></tr>
+</table></div>
+<h4 id='16'>Section 16 - Out of Scope</h4>
+<ul><li>NOT-07 Digests (R3+)</li><li>Screens for the end user, reviewer and auditor roles (client-side stream, built last).</li><li>Formal security testing or certification (a separate decision; see Appendix B).</li></ul>
+<h4 id='17'>Section 17 - Risks</h4>
+<div style='overflow-x:auto'><table><tr><th>Risk</th><th>Level</th><th>Mitigation</th></tr>
+<tr><td>Requirements marked in blue stay suggestions until KCHSL confirms them</td><td>Medium</td><td>Confirm in the FRD review</td></tr>
+<tr><td>The API contract for this module is a draft (fields not detailed)</td><td>Medium</td><td>Detail each operation with its story</td></tr>
+</table></div>
+<h4 id='18'>Appendix A - Traceability (RTM rows)</h4>
+<div style='overflow-x:auto'><table><tr><th>FRD ID</th><th>Source</th><th>IA workflow</th><th>Screen</th><th>EPIC</th><th>HLD ref</th><th>Acceptance criteria</th><th>OWASP</th><th>User story</th><th>LLD file</th><th>Sub-task</th><th>Test case</th><th>Sprint</th></tr>
+<tr><td>FR-117.1</td><td>FRD v1.4</td><td>W16</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-01</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-117.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-02</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-117.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-03</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-117.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-04</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-118.1</td><td>FRD v1.4</td><td>W16</td><td>TADM-26</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-TADM-26-01, AC-TADM-26-03</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-118.2</td><td>FRD v1.4</td><td>W16</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-05</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-118.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-06</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-118.4</td><td>FRD v1.4</td><td>-</td><td>TADM-26</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-TADM-26-02</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-118.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-07</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-119.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-08</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-119.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-09</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-119.3</td><td>FRD v1.4</td><td>-</td><td>TADM-26</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-TADM-26-04</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-119.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-10</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-119.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-11</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-120.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-12</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-120.2</td><td>FRD v1.4</td><td>-</td><td>TADM-26</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-TADM-26-06</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-120.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-13</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-120.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-14</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-121.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-15</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-121.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-16</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-121.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-17</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-121.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-18</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-122.1</td><td>FRD v1.4</td><td>W16</td><td>TADM-26</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-TADM-26-05</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-122.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-19</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-122.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-20</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-122.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-21</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-122.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-22</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-123.1</td><td>FRD v1.4</td><td>W16</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-23</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-123.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-24</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-123.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-25</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-123.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-NOT-01</td><td>§13 (INT-07, INT-08), §18</td><td>AC-NOT-26</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+<h4 id='19'>Appendix B - Open Points</h4>
+<div style='overflow-x:auto'><table><tr><th>Where</th><th>Point</th><th>Owner (suggested)</th></tr>
+<tr><td>TADM-26 Channels</td><td>Which channels at the start, and how many retries? (CQ-23)</td><td>Customer (KCHSL)</td></tr>
+<tr><td>TADM-26</td><td>The channels to start with are not agreed.</td><td>Product owner and KCHSL</td></tr>
+<tr><td>TADM-26</td><td>Not drawn: Retry spacing</td><td>Product owner</td></tr>
+<tr><td>W16</td><td>Assumed - confirm: the number of retries and the waiting time between them.</td><td>Customer (KCHSL)</td></tr>
+<tr><td>All screens</td><td>Security criteria marked blue are suggestions from the secure coding baseline. The baseline is built ahead of the decision whether formal security testing is a change request (baseline gap G-9: contract not signed).</td><td>Product owner</td></tr>
+<tr><td>API</td><td>The contract operations of this epic are drafts (fields not detailed). The sample bodies of the test data are guesses until they are detailed.</td><td>Deepmindz engineering</td></tr>
+</table></div>
+</div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script></body></html>

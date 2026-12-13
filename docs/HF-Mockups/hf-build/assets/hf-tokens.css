@@ -1,0 +1,35 @@
+/* hf-tokens.mapped.css - DRAFT mapping of the kit's hf-tokens.css variables to the adopted design system
+   (docs/SystemDesign/tokens/brand.json). Prepared for S12; not yet copied into any build folder.
+   Values are copied from brand.json (never edited there). Lines marked GAP or NOTE record decisions approved on 10 Dec 2026 (Info from Primary, teal focus ring, guide font sizes). */
+:root {
+  /* brand: guide Primary scale (teal) */
+  --primary-50:#EDF7F8; --primary-100:#D5EFF0; --primary-300:#70CDD2; --primary-400:#22B7BF;
+  --primary-500:#04939A; --primary-600:#00646B; --primary-700:#005257; --primary-800:#003F42;
+  /* guide Secondary (gold) */
+  --secondary-300:#FDCD49; --secondary-400:#F2B705;
+  /* neutrals: guide Neutral scale */
+  --neutral-0:#ffffff; --neutral-50:#f3f3f3; --neutral-100:#dddddd; --neutral-200:#c6c6c6; --neutral-300:#b0b0b0;
+  --neutral-500:#868686; --neutral-700:#5e5e5e; --neutral-900:#393939;
+  --stroke-100:#dddddd; --stroke-200:#c6c6c6;
+  --text-default:#212121; --text-muted:#727272; --text-light:#ffffff;
+  /* signal: guide Success / Warning / Danger (success and warning darkened in the project copy) */
+  --success-50:#edf7e6; --success-default:#2f7a13;
+  --warning-50:#fef1e7; --warning-default:#8f5a16;
+  --danger-50:#ffeeea;  --danger-default:#b7131a;
+  /* GAP: the guide has no Info colour. Proposal: use the Primary scale for informational messages. */
+  --info-50:#EDF7F8; --info-default:#00646B;
+  /* type: Noto Sans; scale picked from the guide sizes (11,12,14,16,20,22,24,28,32...) */
+  --font-body:'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-heading:var(--font-body); --font-mono:'Noto Sans Mono', ui-monospace, Consolas, monospace;
+  --fs-1:11px; --fs-2:12px; --fs-3:14px; --fs-4:16px; --fs-5:20px; --fs-6:24px; --fs-7:28px; --fs-8:32px;
+  /* shape: guide radius-xs 4, radius-md 8, radius-lg 12 */
+  --radius-sm:4px; --radius-md:8px; --radius-lg:12px;
+  /* space: same names up to 5xl; NOTE kit 7xl (72px) is the guide's spacing-8xl, the guide's 7xl is 64px */
+  --spacing-xs:4px; --spacing-sm:8px; --spacing-md:12px; --spacing-lg:16px; --spacing-xl:20px; --spacing-2xl:24px;
+  --spacing-3xl:32px; --spacing-4xl:40px; --spacing-5xl:48px; --spacing-7xl:72px;
+  /* shadows: guide shadow-s and shadow-md */
+  --shadow-s:0 4px 4px #2121211f, 0 1px 3px 1px #2121211a;
+  --shadow-m:0 6px 8px -2px #21212133, 0 2px 8px -2px #2121210a;
+  /* focus: NOTE the guide's own Primary focus shadow is #613af57a (the old purple), a leftover. Teal at 48% used instead. */
+  --focus:0 0 0 4px #00646B7a;
+}

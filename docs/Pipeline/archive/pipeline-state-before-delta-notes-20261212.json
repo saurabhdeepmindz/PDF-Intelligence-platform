@@ -1,0 +1,353 @@
+{
+  "project": "PDF Intelligence Platform",
+  "skills_root": "D:\\Saurabh Verma\\NewPresales\\Skills\\Project-Skills",
+  "registry_version": "1.2",
+  "outputs_prefix": "PDFINT_Skill-Pipeline-Tracker",
+  "steps": {
+    "S39": {
+      "status": "Done",
+      "note": "Confirmed by product owner 11 Dec 2026. [S] items open: contract ID format (S40), build_rtm_blocks.py (S14), form library, Prettier numbers, OpenAPI generation, component library. Not run against code yet.",
+      "runs": 1,
+      "evidence": "check_standard.py RESULT: PASS (14 of 14 sections, stacks nestjs,mongoose,python,next); docs/standards/CODING-AND-DOCUMENTATION-STANDARD-v0.1.md and .html; skill create-coding-standard raised 0.1 to 1.0",
+      "date": "2026-12-11",
+      "executed_with": "1.0"
+    },
+    "S40": {
+      "status": "Done",
+      "note": "Confirmed by product owner 11 Dec 2026. 184 draft, 4 detailed. Open: groups for PDF ops/compare/generate/redact placed under Documents; 74 features with no operation (4 may need one); suggested names and limits [S]; error code list and webhook payloads undefined. Drift test untested (no code).",
+      "runs": 1,
+      "evidence": "check_contract.py RESULT: PASS on platform-api.v1.json (196 IDs: 188 operations + 8 webhooks) and internal-ai-gateway.json (4); offline page opened in headless Chromium, 196 operations, 0 errors; docs/openapi/",
+      "date": "2026-12-11",
+      "executed_with": "1.0"
+    },
+    "S38": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "setup_docs.py v1.2 made the standard tree (docs/ lowercase, 21 top folders incl. FRD, HLD, Estimation, HF-Mockups, ProjectStructure, runbook, Pipeline; ToDo/ at root with md and html); check_docs.py PASS; preflight PASS. Confirmed by user 2026-12-09.",
+      "date": "2026-12-09",
+      "executed_with": "1.2"
+    },
+    "S01": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "FRD v1 (status Final): 26 modules, 197 features, 41 workflows, 6 visuals, 27 wireframes, 24 customer queries, 79 client queries. render_docx, render_html, render_site built; verify.py RESULT PASS (0 problems; 29 warnings, no wireframe warnings). Confirmed by user 2026-12-09.",
+      "date": "2026-12-09",
+      "executed_with": "2.5"
+    },
+    "S02": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "27 console wireframes clickable; check_mockups 0 problems; smoke test 28 pages 0 errors; user confirmed 2026-12-10",
+      "note": "WF-28 Document Details coming soon (CQ-25)",
+      "date": "2026-12-10",
+      "executed_with": "1.4.0"
+    },
+    "S03": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "HLD v1: 20/20 sections, 21 diagrams; verify.py RESULT PASS 0 errors 0 warnings; user approved 2026-12-10",
+      "note": "Word not visually checked (no LibreOffice)",
+      "date": "2026-12-10",
+      "executed_with": "2.4"
+    },
+    "S04": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "Structure doc v1 + profile files; scratch repo: backend and frontend checks PASS 0 violations, skill tests 27 OK; PS-1..5 accepted by user 2026-12-10",
+      "note": "Python ai/ not checked (PS-6)",
+      "date": "2026-12-10",
+      "executed_with": "1.5"
+    },
+    "S05": {
+      "status": "Done",
+      "note": "Published to Vercel project pdf-intelligence-sow; awaiting user confirmation",
+      "runs": 1,
+      "evidence": "Vercel project pdf-intelligence-sow; https://pdf-intelligence-sow.vercel.app; 401 without/with wrong password, 200 with password on FRD, wireframes, HLD, ProjectStructure; user approved 2026-12-10",
+      "date": "2026-12-10"
+    },
+    "S06": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "Open questions workbook (29) and cover note prepared; user confirmed sent 2026-12-10",
+      "date": "2026-12-10"
+    },
+    "S07": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "Estimate v2 (16,539 h, 98.45 PM, 39 weeks) + budgetary v0.2; check_estimate ALL HARD CHECKS PASS (re-run), recalculated in Excel; user approved 2026-12-10",
+      "note": "Advisory: layer-share bands outside range (API-first product); Sprint 0 capacity slightly below plan; sheets not viewed rendered",
+      "date": "2026-12-10",
+      "executed_with": "2.3.2"
+    },
+    "S08": {
+      "status": "Done",
+      "note": "Sign-off note drafted, not sent; waiting for KCHSL",
+      "runs": 1,
+      "evidence": "Sign-off note drafted (docs/reports/S08_Baseline_signoff_note_KCHSL.docx); marked Done on user instruction 2026-12-10; KCHSL signature not on file",
+      "date": "2026-12-10"
+    },
+    "S09": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "hf-handover.json regenerated: 28 screens, 76 states, 25 queries, IAs V05 and V06; plan_from_handover.py reads it; user approved 2026-12-10",
+      "date": "2026-12-10",
+      "executed_with": "2.5"
+    },
+    "S37": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "Default guide adopted to docs/SystemDesign; success/warning darkened to AA; published style guide behind password; Storybook not built (no front end); user approved 2026-12-10",
+      "note": "Skill v0.5 first run; gaps: no brand-swap/contrast script",
+      "date": "2026-12-10",
+      "executed_with": "0.5"
+    },
+    "S10": {
+      "status": "Done",
+      "runs": 2,
+      "evidence": "Two gap-review documents in docs/HF-Mockups/review/: Platform (18 workflows, 24 gaps, 27 decisions) and Tenant (15 workflows, 19 gaps, 13 decisions); user confirmed 2026-12-10",
+      "note": "Awaiting team answers (S11)",
+      "date": "2026-12-10",
+      "executed_with": "1.0"
+    },
+    "S12": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "33 high-fidelity screens built in docs/HF-Mockups/HighFidelity (Login 1, Platform 20 screens/124 states, Tenant 12 screens/108 states); 0 broken links, 0 page errors, 0 overflow by script; every menu item opens a real screen; decision tags per approved decision sheet; published to the review site; FRD v1.3 and HLD v1.3 record the decisions; user approved 2026-12-10",
+      "note": "Not click-tested in a browser; 25 KCHSL-owned decisions remain assumptions until KCHSL confirms; progress note docs/reports/S12_Progress_note.md describes the first part only",
+      "date": "2026-12-10",
+      "executed_with": "1.0"
+    },
+    "S11": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "Decision sheet docs/HF-Mockups/review/Decision_sheet_for_approval.html/.md (40 decisions P-D1..P-D27, T-D1..T-D13) approved by the product owner on 2026-12-10, who is the only reviewer and answers for the team; 25 decisions belong to KCHSL and stay assumptions until KCHSL confirms",
+      "note": "Team = product owner; KCHSL-owned answers remain assumptions",
+      "date": "2026-12-10"
+    },
+    "S41": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "check_wiring PASS (negative test FAIL); docs_check PASS on 27 epics/262 sub-task docs; scripts/check.sh PASS; docs-check.sh PASS; make not installed so make targets not run",
+      "note": "Approved by product owner 12 Dec 2026. Commands untested until a story starts; skills-path absolute on this machine.",
+      "date": "2026-12-12",
+      "executed_with": "1.0"
+    },
+    "S42": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "check_cicd PASS in planning (3 lock-file warnings), build phase FAIL as intended, negative test FAIL on 4 seeded faults; scripts/check.sh PASS; files not run on a build server",
+      "note": "Approved by product owner 12 Dec 2026. Jenkins default, GitHub Actions optional, no deploy stage; repo host assumed github; G1-08 still open.",
+      "date": "2026-12-12",
+      "executed_with": "1.0"
+    },
+    "S43": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "27 epic performance docs (180 scenarios) + system sheet (7); check_perf.py PASS on 187 scenarios; user confirmed 12 Dec 2026",
+      "note": "Skill defined v1.0; 5 thresholds suggested; accuracy benchmarks not written",
+      "date": "2026-12-12",
+      "executed_with": "1.0"
+    },
+    "S13": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "check_baseline.py RESULT: PASS; 62 rows (59 catalogue + 3 project), 58 Yes, 4 N/A, all In scope; docs/foundation/SECURITY-BASELINE-v0.1.md and .html",
+      "note": "Accepted by product owner 10 Dec 2026. G-1 decided (Deepmindz arranges pen test, quoted separately); HLD s11 alignment due in next HLD version. G-2 to G-9 open: tools, upload limits, HLD gaps, CQ-01, no signed contract.",
+      "date": "2026-12-10",
+      "executed_with": "1.0"
+    },
+    "S14": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "scripts/check.sh RESULT: PASS (back end, front end, ai structure 0 violations; header check 93 files 0 findings); skill tests OK 29; docs/ProjectStructure/PDFIntelligence_ProjectStructure-v1.1.md and .html; skill create-project-structure raised 1.5 to 1.6",
+      "note": "Scaffold built; Python tree checked, no database access from Python; mail library added; user confirmed Done 11 Dec 2026",
+      "date": "2026-12-11",
+      "executed_with": "1.6"
+    },
+    "S15": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "check_test_data.py RESULT: PASS (6 sets, 40 items, 188 contract operations); seed dry run PASS; skill tests 7 of 7 OK; scripts/check.sh PASS; docs/test-data/TEST-DATA-INDEX-v0.1.md and .html; tests/data/; skill create-test-data raised 1.0 to 1.1",
+      "note": "Used-by lists empty until test cases exist; identity users need a test identity provider (CQ-01); user confirmed Done 11 Dec 2026",
+      "date": "2026-12-11",
+      "executed_with": "1.1"
+    },
+    "S16": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "27 epics (Word+HTML) in docs/modules/<CODE>/epics; 858/858 FRD requirements in exactly one epic; 33/33 screens in exactly one epic; images and Word/HTML table counts match; security criteria per screen with OWASP tags",
+      "note": "Drafts v0.1; epics not yet on Vercel site; confirmed by product owner 11 Dec 2026",
+      "date": "2026-12-11",
+      "executed_with": "1.1"
+    },
+    "S17": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "27 story sets (262 stories: 33 FE, 203 BE, 26 INT; 188/188 contracts, one owner each) in docs/modules/<CODE>/stories; check_stories --require-security PASS for all 27",
+      "note": "Drafts v0.1 HTML only; generated from sources; epics/stories not yet on Vercel; confirmed by product owner 11 Dec 2026",
+      "date": "2026-12-11",
+      "executed_with": "1.3"
+    },
+    "S18": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "27 epic LLDs (md+html) in docs/modules/<CODE>/lld/<EPIC>; 262 slices, 895 sub-task IDs reserved; check_owasp --require --stories PASS for all 27; all stories and contracts in slices; 16 TBD-Future rows each with a stand-in",
+      "note": "Pass 1 only (no pseudo-code); generated from epics, stories, contract; confirmed by product owner 11 Dec 2026",
+      "date": "2026-12-11",
+      "executed_with": "1.2"
+    },
+    "S19": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "262 sub-task documents (895 cards = all LLD-reserved IDs) in docs/modules/<CODE>/subtasks/<EPIC>; check_subtasks --require-owasp (and --require-hf for 33 FE) PASS for all 262",
+      "note": "Drafts v0.1; no test-pack ID reserved in LLDs (last card closes tests); no pseudo-code; confirmed by product owner 11 Dec 2026",
+      "date": "2026-12-11",
+      "executed_with": "1.3"
+    },
+    "S20": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "27 test-case documents (4568 cases, all Proposed) + 27 trace CSVs in docs/modules/<CODE>/testcases; check_testcases PASS for all 27; IDs in sub-task docs all present in traces; core skill updated to v1.1 (functional, workflow too)",
+      "note": "No automated tests exist yet; confirmed by product owner 11 Dec 2026",
+      "date": "2026-12-11",
+      "executed_with": "1.1"
+    },
+    "S21": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "27 functional test-case documents (3576 cases J P E N V C K) in docs/modules/<CODE>/testcases; all non-S/W IDs of the 27 traces present; 82 K cases = 82 HF dialog states",
+      "note": "Own checks (skill has no checker); N/V cases unreviewed; confirmed by product owner 11 Dec 2026",
+      "date": "2026-12-11",
+      "executed_with": "1.1"
+    },
+    "S22": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "35 workflow journeys in 25 epics plus 6 integrated chains; one per FRD workflow W1-W35; IDs unique and in core traces; 26 pages rendered; user confirmed 11 Dec 2026",
+      "note": "Own checks only; screen matches are suggestions; all cases Proposed",
+      "date": "2026-12-11",
+      "executed_with": "1.1"
+    },
+    "S23": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "27 security docs; 730 control cases = all core S cases, none missing, IDs unique; sweep and company-scope cases per epic; 27 pages rendered; user confirmed 11 Dec 2026",
+      "note": "Own checks only; payloads chosen at automation; environment controls are named skips",
+      "date": "2026-12-11",
+      "executed_with": "1.0"
+    },
+    "S24": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "58 OWASP web probes = 58 applicable baseline rows, A01-A10 all covered; 4 N/A rows with reasons; route matrix 188 operations; page rendered; user confirmed 11 Dec 2026",
+      "note": "Own checks only; none run; pen test outside price (G-1)",
+      "date": "2026-12-11",
+      "executed_with": "1.0"
+    },
+    "S25": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "25 module matrices, 340 rows = 242 FRD steps + 98 alternatives; integration matrix 91+35; 79 gaps listed in MASTER-TODO; user confirmed 11 Dec 2026",
+      "note": "Own generator; matches by wording, none marked covered (no test run); gaps unfixed",
+      "date": "2026-12-11",
+      "executed_with": "1.0"
+    },
+    "S26": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "27 per-epic RTMs (1091 rows, 1086 In progress, 5 Gap in PLT-00) plus master; every FRD requirement present; user confirmed 11 Dec 2026",
+      "note": "FR-186.x story gap left unfixed pending approval; INT-story test column limit",
+      "date": "2026-12-11",
+      "executed_with": "1.1"
+    },
+    "S27": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "Module checklist rebuilt: 27 modules, 75 dependency rows, 26 regression releases; 129 standby files; trigger_check.py reads it cleanly; user confirmed 11 Dec 2026",
+      "note": "Build order suggested; 17 hand-overs need an IT journey; Coming soon register and UX inventory not started",
+      "date": "2026-12-11",
+      "executed_with": "1.3"
+    },
+    "S47": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "check_decisions PASS on 75 rows (15 Pending, 49 Suggested, 11 Taken), negative test FAIL on 4 seeded faults; docs-check.sh PASS; site rebuilt locally, 2267 links 0 broken; not deployed",
+      "note": "Approved by product owner 12 Dec 2026. Seed classification from HLD wording to be checked by eye (DEC-CONFIRM).",
+      "date": "2026-12-12",
+      "executed_with": "1.0"
+    },
+    "S48": {
+      "status": "Done",
+      "runs": 1,
+      "evidence": "check_changes PASS; negative test FAIL on 3 seeded faults; docs-check.sh PASS; site rebuilt locally 2268 links 0 broken",
+      "note": "Approved by product owner 12 Dec 2026. RTM not edited by the skill; ICR-01 baseline delta recorded.",
+      "date": "2026-12-12",
+      "executed_with": "1.0"
+    }
+  },
+  "plan": [
+    "S13",
+    "S39",
+    "S40",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S26",
+    "S27"
+  ],
+  "plan_confirmed": true,
+  "created": "2026-12-09",
+  "latest": {
+    "setup-project-docs": "1.2",
+    "frd-from-transcript-v2": "2.5",
+    "screen-mockups": "1.4.0",
+    "create-hld": "2.5",
+    "create-project-structure": "1.6",
+    "create-coding-standard": "1.1",
+    "create-openapi-contract": "1.0",
+    "estimation": "2.3.2",
+    "create-system-design": "0.5",
+    "create-high-fidelity-mockups": "1.0",
+    "create-secure-coding-baseline": "1.0",
+    "create-project-wiring": "1.0",
+    "create-ci-cd": "1.0",
+    "create-test-data": "1.1",
+    "create-epics": "1.1",
+    "create-user-stories": "1.3",
+    "create-epic-lld": "1.2",
+    "create-subtasks": "1.3",
+    "create-test-cases-core": "1.1",
+    "create-test-cases-functional": "1.1",
+    "create-test-cases-workflow": "1.1",
+    "create-test-cases-security": "1.0",
+    "create-test-cases-owasp-web": "1.0",
+    "create-test-cases-performance": "1.0",
+    "check-workflow-coverage": "1.0",
+    "maintain-rtm": "1.1",
+    "plan-module-completion": "1.3",
+    "prd-from-lld": "1.6",
+    "dev-from-lld": "1.5",
+    "run-tests": "1.0",
+    "check-hf-fidelity": "1.1",
+    "create-sdk": "0.1",
+    "analyse-defect-trends": "1.0",
+    "merge-accepted-fixes": "1.0",
+    "create-runbook": "0.1",
+    "publish-releases-site": "1.1",
+    "prompt-architect": "",
+    "create-status-report": "0.1",
+    "maintain-decision-register": "1.0",
+    "manage-change-requests": "1.0",
+    "maintain-master-index": "0.1"
+  },
+  "updated": "2026-12-12"
+}

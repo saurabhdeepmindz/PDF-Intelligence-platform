@@ -1,0 +1,21 @@
+{
+ "code": "LGN", "label": "Login", "role": "Platform administrator",
+ "ia_kind": "signin", "reached_from": [], "variant_of": null,
+ "ia_png": "", "wireframes": "../wireframes/",
+ "pages": ["p01"],
+ "screens": {"LGN-01": {"title": "Login", "source": "Wireframe WF-01 (in neither IA picture, see P-D1)", "workflow": "", "wireframe": "wf-01-login.html"}},
+ "shell": {"nav": [], "notifications": []},
+ "index": {
+  "intro": "One login for both roles. After sign-in the platform administrator lands on Platform Dashboard (WF-02) and the tenant administrator on Tenant Home (WF-03). The role comes from the account, not from the e-mail domain. Every rule below is a suggested answer or an open decision drawn as an assumption, not a confirmed answer.",
+  "how_to_review": "Open each state from the review strip or by its #id. Demo accounts are listed on the sign-in page; start an e-mail with error, locked, strong or expired to see those states.",
+  "links": [],
+  "decisions": [
+   ["P-D1", "Login placement and landing per role", "Suggested answer (not confirmed): one login set outside both IAs; role from the account; landing WF-02 / WF-03", "Suggested - assumption"],
+   ["P-D2", "Sign-in service, first sign-in, strong sign-in", "Suggested answer (not confirmed): organisation's own sign-in; new person has no rights until given a role; strong sign-in for platform administrators", "Suggested - assumption"],
+   ["P-G2", "Session timeout and strong sign-in states", "Gap fixed in HF: states expired (30 minutes of inactivity, HLD section 11) and strong", "Suggested - assumption"],
+   ["T-G1", "A person with no role", "No access state: Ask a tenant administrator to give you a role", "Suggested - assumption"],
+   ["P-D3", "One person holding both roles", "No role switcher drawn (recommended option)", "Open - assumption"]
+  ],
+  "notes": [["Sign out in both consoles returns here.", "Words are taken from the wireframe WF-01 and the review documents."], ["No session or sign-in is real: the demo only chooses the console from the typed e-mail address."]]
+ }
+}

@@ -1,0 +1,68 @@
+{
+  "generator": "make_sample_pdfs.py",
+  "files": [
+    {
+      "file": "native-text-3p.pdf",
+      "kind": "native_text",
+      "pages": 3,
+      "bytes": 9575,
+      "text_chars": 977,
+      "expected": "accepted",
+      "note": "text can be extracted without OCR"
+    },
+    {
+      "file": "table-heavy-1p.pdf",
+      "kind": "table",
+      "pages": 1,
+      "bytes": 10459,
+      "text_chars": 149,
+      "expected": "accepted",
+      "note": "one 8 by 4 table with ruled lines"
+    },
+    {
+      "file": "form-fields-1p.pdf",
+      "kind": "form",
+      "pages": 1,
+      "bytes": 3388,
+      "text_chars": 27,
+      "expected": "accepted",
+      "note": "two text fields and one checkbox"
+    },
+    {
+      "file": "scanned-image-2p.pdf",
+      "kind": "scanned",
+      "pages": 2,
+      "bytes": 24906,
+      "text_chars": 0,
+      "expected": "accepted",
+      "note": "image only, needs OCR"
+    },
+    {
+      "file": "password-protected-1p.pdf",
+      "kind": "password",
+      "pages": 1,
+      "bytes": 4825,
+      "text_chars": 0,
+      "expected": "needs_password",
+      "note": "open password is test-open (test only)"
+    },
+    {
+      "file": "corrupt-truncated.pdf",
+      "kind": "corrupt",
+      "pages": 0,
+      "bytes": 5266,
+      "text_chars": 977,
+      "expected": "rejected_or_repaired",
+      "note": "cut off at 55 percent"
+    },
+    {
+      "file": "not-a-pdf.pdf",
+      "kind": "wrong_type",
+      "pages": 0,
+      "bytes": 42,
+      "text_chars": 0,
+      "expected": "rejected",
+      "note": "content is not a PDF"
+    }
+  ]
+}

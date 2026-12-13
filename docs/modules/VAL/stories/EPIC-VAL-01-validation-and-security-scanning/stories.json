@@ -1,0 +1,820 @@
+{
+ "meta": {
+  "file_stem": "STORIES-EPIC-VAL-01-validation-and-security-scanning-v0.1",
+  "title": "User stories - EPIC-VAL-01 Validation, preflight and security scanning",
+  "subtitle": "PDF Intelligence Platform",
+  "colour_note": "Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation.",
+  "epic_id": "EPIC-VAL-01",
+  "module": "M002 Validation, Preflight & Security Scanning"
+ },
+ "sizing": {
+  "points": {
+   "Low": 1,
+   "Medium": 2,
+   "High": 3
+  },
+  "screens": 1,
+  "fe_hours_per_screen": 9.4,
+  "be_hours_per_screen": 295.6,
+  "baseline": "Estimate workbook v2, row B1 Ingestion and repository: front-end hours and back-end, AI, integration and hook-up hours, shared between the epics of the row by FRD requirement count (28 % for this epic); testing, UAT and go-live sit in the Testing line",
+  "reference": [
+   [
+    "Estimate workbook v2: allowance of this epic, shown as one block",
+    9.4,
+    295.6,
+    305.0
+   ]
+  ],
+  "observation": "9 points share 305.0 h, about 33.9 h per point. It is in a normal range."
+ },
+ "contract_note": "Contract draft v1.0.0-draft.1. The owner story holds the contract; the body fields follow the screens that call it and are fixed in the LLD.",
+ "screens": {},
+ "contracts": [],
+ "stories": [
+  {
+   "key": "BFR-010",
+   "name": "File type & signature validation: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-010.1",
+    "FR-010.2",
+    "FR-010.3",
+    "FR-010.4"
+   ],
+   "workflow": "W3",
+   "wf_steps": "W3 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide file type & signature validation (VAL-01), so that the platform will check the content signature of every incoming file and not rely on the file extension alone (VAL-01).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of File type & signature validation inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must check the content signature of every incoming file and not rely on the file extension alone (VAL-01).",
+    "A file that is not a genuine PDF must be rejected with a clear reason (VAL-01).",
+    "The platform must record the outcome of the check, with the time and the reason, against the upload attempt.",
+    "The list of accepted file types must be a setting that can be reviewed once the customer answers the query on other file types."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The file is not a genuine PDF or exceeds a limit, so it is rejected and the reason states what was found and what is allowed.",
+    "The file is protected and no password, or a wrong one, was supplied, so it is rejected with a clear reason."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must check the content signature of every incoming file and not rely on the file extension alone (VAL-01).",
+    "A file that is not a genuine PDF must be rejected with a clear reason (VAL-01).",
+    "The platform must record the outcome of the check, with the time and the reason, against the upload attempt.",
+    "The list of accepted file types must be a setting that can be reviewed once the customer answers the query on other file types."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "Malware scanning service (INT-13) (EXTERNAL-CONFIRMED): Scanner port; product open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "VAL01-001-A01",
+     "AC-VAL-01",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use File type & signature validation (VAL-01); when the caller uses it, the platform will check the content signature of every incoming file and not rely on the file extension alone (VAL-01)."
+    ],
+    [
+     "VAL01-001-A02",
+     "AC-VAL-02",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use File type & signature validation (VAL-01); when the caller uses it, a file that is not a genuine PDF will be rejected with a clear reason (VAL-01)."
+    ],
+    [
+     "VAL01-001-A03",
+     "AC-VAL-03",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use File type & signature validation (VAL-01); when the caller uses it, the platform will record the outcome of the check, with the time and the reason, against the upload attempt."
+    ],
+    [
+     "VAL01-001-A04",
+     "AC-VAL-04",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use File type & signature validation (VAL-01); when the caller uses it, the list of accepted file types will be a setting that can be reviewed once the customer answers the query on other file types."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/validation/__init__.py; backend/apps/platform-api/src/controllers/documents/documents.controller.ts (epic section 9c; the LLD fixes the final names for File type & signature validation)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-VAL01-001"
+  },
+  {
+   "key": "BFR-011",
+   "name": "Size & page-count limits: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-011.1",
+    "FR-011.2",
+    "FR-011.3",
+    "FR-011.4"
+   ],
+   "workflow": "W3",
+   "wf_steps": "W3 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide size & page-count limits (VAL-02), so that the platform will enforce a maximum file size and a maximum page count on every incoming document (VAL-02).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Size & page-count limits inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must enforce a maximum file size and a maximum page count on every incoming document (VAL-02).",
+    "Both limits must be configurable for each tenant (VAL-02).",
+    "A rejection must state which limit was exceeded, the value found and the value allowed.",
+    "The platform must apply a default limit to a tenant that has not set its own, agreed with the customer."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The file is not a genuine PDF or exceeds a limit, so it is rejected and the reason states what was found and what is allowed.",
+    "The file is protected and no password, or a wrong one, was supplied, so it is rejected with a clear reason."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must enforce a maximum file size and a maximum page count on every incoming document (VAL-02).",
+    "Both limits must be configurable for each tenant (VAL-02).",
+    "A rejection must state which limit was exceeded, the value found and the value allowed.",
+    "The platform must apply a default limit to a tenant that has not set its own, agreed with the customer."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "Malware scanning service (INT-13) (EXTERNAL-CONFIRMED): Scanner port; product open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "VAL01-002-A01",
+     "AC-VAL-05",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Size & page-count limits (VAL-02); when the caller uses it, the platform will enforce a maximum file size and a maximum page count on every incoming document (VAL-02)."
+    ],
+    [
+     "VAL01-002-A02",
+     "AC-VAL-06",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Size & page-count limits (VAL-02); when the caller uses it, both limits will be configurable for each tenant (VAL-02)."
+    ],
+    [
+     "VAL01-002-A03",
+     "AC-VAL-07",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Size & page-count limits (VAL-02); when the caller uses it, a rejection will state which limit was exceeded, the value found and the value allowed."
+    ],
+    [
+     "VAL01-002-A04",
+     "AC-VAL-08",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Size & page-count limits (VAL-02); when the caller uses it, the platform will apply a default limit to a tenant that has not set its own, agreed with the customer."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/validation/__init__.py; backend/apps/platform-api/src/controllers/documents/documents.controller.ts (epic section 9c; the LLD fixes the final names for Size & page-count limits)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-VAL01-002"
+  },
+  {
+   "key": "BFR-012",
+   "name": "Corruption detection & repair: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-012.1",
+    "FR-012.2",
+    "FR-012.3",
+    "FR-012.4",
+    "FR-012.5"
+   ],
+   "workflow": "W3",
+   "wf_steps": "W3 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide corruption detection & repair (VAL-03), so that the platform will detect damaged or malformed PDF files during intake (VAL-03).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Corruption detection & repair inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must detect damaged or malformed PDF files during intake (VAL-03).",
+    "The platform must attempt an automatic repair where one is possible, and continue processing the repaired file (VAL-03).",
+    "A file that cannot be repaired must be rejected with a clear reason.",
+    "The platform must record that a repair was made, and what could not be recovered, in the processing history of the document."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The file is not a genuine PDF or exceeds a limit, so it is rejected and the reason states what was found and what is allowed.",
+    "The file is protected and no password, or a wrong one, was supplied, so it is rejected with a clear reason."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must detect damaged or malformed PDF files during intake (VAL-03).",
+    "The platform must attempt an automatic repair where one is possible, and continue processing the repaired file (VAL-03).",
+    "A file that cannot be repaired must be rejected with a clear reason.",
+    "The platform must record that a repair was made, and what could not be recovered, in the processing history of the document.",
+    "The original file must be kept unchanged beside any repaired copy, subject to the answer to the query."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "Malware scanning service (INT-13) (EXTERNAL-CONFIRMED): Scanner port; product open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "VAL01-003-A01",
+     "AC-VAL-09",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Corruption detection & repair (VAL-03); when the caller uses it, the platform will detect damaged or malformed PDF files during intake (VAL-03)."
+    ],
+    [
+     "VAL01-003-A02",
+     "AC-VAL-10",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Corruption detection & repair (VAL-03); when the caller uses it, the platform will attempt an automatic repair where one is possible, and continue processing the repaired file (VAL-03)."
+    ],
+    [
+     "VAL01-003-A03",
+     "AC-VAL-11",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Corruption detection & repair (VAL-03); when the caller uses it, a file that cannot be repaired will be rejected with a clear reason."
+    ],
+    [
+     "VAL01-003-A04",
+     "AC-VAL-12",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Corruption detection & repair (VAL-03); when the caller uses it, the platform will record that a repair was made, and what could not be recovered, in the processing history of the document."
+    ],
+    [
+     "VAL01-003-A05",
+     "AC-VAL-13",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Corruption detection & repair (VAL-03); when the caller uses it, the original file will be kept unchanged beside any repaired copy, subject to the answer to the query."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/validation/__init__.py; backend/apps/platform-api/src/controllers/documents/documents.controller.ts (epic section 9c; the LLD fixes the final names for Corruption detection & repair)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-VAL01-003"
+  },
+  {
+   "key": "BFR-013",
+   "name": "Encrypted / password-protected handling: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-013.1",
+    "FR-013.2",
+    "FR-013.3",
+    "FR-013.4"
+   ],
+   "workflow": "W3",
+   "wf_steps": "W3 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide encrypted / password-protected handling (VAL-04), so that the platform will detect that a PDF is encrypted or password protected (VAL-04).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Encrypted / password-protected handling inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must detect that a PDF is encrypted or password protected (VAL-04).",
+    "The platform must accept a password supplied by the caller with the request and use it to open the file (VAL-04).",
+    "The platform must reject a protected file with a clear reason when no password, or a wrong password, is supplied (VAL-04).",
+    "A password supplied by the caller must be used only for that request and must not be written to logs."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The file is not a genuine PDF or exceeds a limit, so it is rejected and the reason states what was found and what is allowed.",
+    "The file is protected and no password, or a wrong one, was supplied, so it is rejected with a clear reason."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must detect that a PDF is encrypted or password protected (VAL-04).",
+    "The platform must accept a password supplied by the caller with the request and use it to open the file (VAL-04).",
+    "The platform must reject a protected file with a clear reason when no password, or a wrong password, is supplied (VAL-04).",
+    "A password supplied by the caller must be used only for that request and must not be written to logs.",
+    "Prevention: a credential or key travels only in the request body (POST) and is never shown in the address or the log."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "Malware scanning service (INT-13) (EXTERNAL-CONFIRMED): Scanner port; product open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "VAL01-004-A01",
+     "AC-VAL-14",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Encrypted / password-protected handling (VAL-04); when the caller uses it, the platform will detect that a PDF is encrypted or password protected (VAL-04)."
+    ],
+    [
+     "VAL01-004-A02",
+     "AC-VAL-15",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Encrypted / password-protected handling (VAL-04); when the caller uses it, the platform will accept a password supplied by the caller with the request and use it to open the file (VAL-04)."
+    ],
+    [
+     "VAL01-004-A03",
+     "AC-VAL-16",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Encrypted / password-protected handling (VAL-04); when the caller uses it, the platform will reject a protected file with a clear reason when no password, or a wrong password, is supplied (VAL-04)."
+    ],
+    [
+     "VAL01-004-A04",
+     "AC-VAL-17",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Encrypted / password-protected handling (VAL-04); when the caller uses it, a password supplied by the caller will be used only for that request and will not be written to logs."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/validation/__init__.py; backend/apps/platform-api/src/controllers/documents/documents.controller.ts (epic section 9c; the LLD fixes the final names for Encrypted / password-protected handling)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-VAL01-004"
+  },
+  {
+   "key": "BFR-014",
+   "name": "Malware & active-content scan: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-014.1",
+    "FR-014.2",
+    "FR-014.3",
+    "FR-014.4",
+    "FR-014.5"
+   ],
+   "workflow": "W3",
+   "wf_steps": "W3 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide malware & active-content scan (VAL-05), so that the platform will scan incoming PDFs for malware, embedded scripts, launch actions and embedded files (VAL-05).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Malware & active-content scan inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must scan incoming PDFs for malware, embedded scripts, launch actions and embedded files (VAL-05).",
+    "A document in which any of these is found must be placed in quarantine (VAL-05).",
+    "A quarantined document must not be processed, shown or shared until it is released by an authorised person.",
+    "The scanning engine must be replaceable, so that the customer may use its own approved scanner."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The file is not a genuine PDF or exceeds a limit, so it is rejected and the reason states what was found and what is allowed.",
+    "The file is protected and no password, or a wrong one, was supplied, so it is rejected with a clear reason."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must scan incoming PDFs for malware, embedded scripts, launch actions and embedded files (VAL-05).",
+    "A document in which any of these is found must be placed in quarantine (VAL-05).",
+    "A quarantined document must not be processed, shown or shared until it is released by an authorised person.",
+    "The scanning engine must be replaceable, so that the customer may use its own approved scanner.",
+    "The platform must record each quarantine, with the reason and the time, in the audit record."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "Malware scanning service (INT-13) (EXTERNAL-CONFIRMED): Scanner port; product open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "VAL01-005-A01",
+     "AC-VAL-18",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Malware & active-content scan (VAL-05); when the caller uses it, the platform will scan incoming PDFs for malware, embedded scripts, launch actions and embedded files (VAL-05)."
+    ],
+    [
+     "VAL01-005-A02",
+     "AC-VAL-19",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Malware & active-content scan (VAL-05); when the caller uses it, a document in which any of these is found will be placed in quarantine (VAL-05)."
+    ],
+    [
+     "VAL01-005-A03",
+     "AC-VAL-20",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Malware & active-content scan (VAL-05); when the caller uses it, a quarantined document will not be processed, shown or shared until it is released by an authorised person."
+    ],
+    [
+     "VAL01-005-A04",
+     "AC-VAL-21",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Malware & active-content scan (VAL-05); when the caller uses it, the scanning engine will be replaceable, so that the customer may use its own approved scanner."
+    ],
+    [
+     "VAL01-005-A05",
+     "AC-VAL-22",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Malware & active-content scan (VAL-05); when the caller uses it, the platform will record each quarantine, with the reason and the time, in the audit record."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/validation/__init__.py; backend/apps/platform-api/src/controllers/documents/documents.controller.ts (epic section 9c; the LLD fixes the final names for Malware & active-content scan)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-VAL01-005"
+  },
+  {
+   "key": "BFR-015",
+   "name": "Document profiling: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-015.1",
+    "FR-015.2",
+    "FR-015.3",
+    "FR-015.4"
+   ],
+   "workflow": "W3",
+   "wf_steps": "W3 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide document profiling (VAL-06), so that the platform will classify each PDF as native or digital, scanned, mixed, form-based or image-only (VAL-06).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Document profiling inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must classify each PDF as native or digital, scanned, mixed, form-based or image-only (VAL-06).",
+    "The platform must use the classification to choose the extraction path for the document (VAL-06).",
+    "For a mixed document, the classification must be recorded for each page as well as for the whole file.",
+    "The platform must allow the caller to see the classification and to override it for a document."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The file is not a genuine PDF or exceeds a limit, so it is rejected and the reason states what was found and what is allowed.",
+    "The file is protected and no password, or a wrong one, was supplied, so it is rejected with a clear reason."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must classify each PDF as native or digital, scanned, mixed, form-based or image-only (VAL-06).",
+    "The platform must use the classification to choose the extraction path for the document (VAL-06).",
+    "For a mixed document, the classification must be recorded for each page as well as for the whole file.",
+    "The platform must allow the caller to see the classification and to override it for a document."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "Malware scanning service (INT-13) (EXTERNAL-CONFIRMED): Scanner port; product open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "VAL01-006-A01",
+     "AC-VAL-23",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Document profiling (VAL-06); when the caller uses it, the platform will classify each PDF as native or digital, scanned, mixed, form-based or image-only (VAL-06)."
+    ],
+    [
+     "VAL01-006-A02",
+     "AC-VAL-24",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Document profiling (VAL-06); when the caller uses it, the platform will use the classification to choose the extraction path for the document (VAL-06)."
+    ],
+    [
+     "VAL01-006-A03",
+     "AC-VAL-25",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Document profiling (VAL-06); when the caller uses it, for a mixed document, the classification will be recorded for each page as well as for the whole file."
+    ],
+    [
+     "VAL01-006-A04",
+     "AC-VAL-26",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Document profiling (VAL-06); when the caller uses it, the platform will allow the caller to see the classification and to override it for a document."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/validation/__init__.py; backend/apps/platform-api/src/controllers/documents/documents.controller.ts (epic section 9c; the LLD fixes the final names for Document profiling)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-VAL01-006"
+  },
+  {
+   "key": "BFR-016",
+   "name": "PDF standards conformance check: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-016.1",
+    "FR-016.2",
+    "FR-016.3",
+    "FR-016.4"
+   ],
+   "workflow": "W3",
+   "wf_steps": "W3 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide pDF standards conformance check (VAL-07), so that the platform will report the conformance of a document to PDF/A, PDF/UA and other standards (VAL-07).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of PDF standards conformance check inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must report the conformance of a document to PDF/A, PDF/UA and other standards (VAL-07).",
+    "The report must list each rule that is not met and the pages affected.",
+    "The standards to be checked must be a choice that can be extended later, in line with the pluggable principle.",
+    "A failed conformance check must not block a document unless the tenant has set it to do so."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The file is not a genuine PDF or exceeds a limit, so it is rejected and the reason states what was found and what is allowed.",
+    "The file is protected and no password, or a wrong one, was supplied, so it is rejected with a clear reason."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must report the conformance of a document to PDF/A, PDF/UA and other standards (VAL-07).",
+    "The report must list each rule that is not met and the pages affected.",
+    "The standards to be checked must be a choice that can be extended later, in line with the pluggable principle.",
+    "A failed conformance check must not block a document unless the tenant has set it to do so."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "Malware scanning service (INT-13) (EXTERNAL-CONFIRMED): Scanner port; product open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "VAL01-007-A01",
+     "AC-VAL-27",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use PDF standards conformance check (VAL-07); when the caller uses it, the platform will report the conformance of a document to PDF/A, PDF/UA and other standards (VAL-07)."
+    ],
+    [
+     "VAL01-007-A02",
+     "AC-VAL-28",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use PDF standards conformance check (VAL-07); when the caller uses it, the report will list each rule that is not met and the pages affected."
+    ],
+    [
+     "VAL01-007-A03",
+     "AC-VAL-29",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use PDF standards conformance check (VAL-07); when the caller uses it, the standards to be checked will be a choice that can be extended later, in line with the pluggable principle."
+    ],
+    [
+     "VAL01-007-A04",
+     "AC-VAL-30",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use PDF standards conformance check (VAL-07); when the caller uses it, a failed conformance check will not block a document unless the tenant has set it to do so."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/validation/__init__.py; backend/apps/platform-api/src/controllers/documents/documents.controller.ts (epic section 9c; the LLD fixes the final names for PDF standards conformance check)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-VAL01-007"
+  },
+  {
+   "key": "INT",
+   "name": "Check access, input limits and audit of validation, preflight and security scanning end to end",
+   "type": "INT",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-010.1",
+    "FR-010.2",
+    "FR-010.3"
+   ],
+   "workflow": "W3",
+   "wf_steps": "end-to-end run of W3",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "goal": "As a QA engineer, I want one test pack that proves access control, input limits, rate limits and audit for every operation of validation, preflight and security scanning, so that the epic is not released with a hole.",
+   "actor": "QA engineer",
+   "trigger": "A sprint of this epic closes, or a contract of this epic changes.",
+   "flow": [
+    "Run the security suite against every operation of the epic with a caller of each role, a caller of another tenant, and a caller with no sign-in.",
+    "Run the end-to-end flow of the epic workflows against the test data sets of the project.",
+    "Save the results in the security folder of the sprint."
+   ],
+   "alt": [
+    "A test fails: the owner of the contract is the first suspect (contract rule); the defect goes to the story that owns the contract."
+   ],
+   "states": "Pack planned → run → results saved; failed tests become defects.",
+   "fields": [],
+   "entities": [
+    "Test data sets of the project (tests/data), not production data"
+   ],
+   "rules": [
+    "Every operation is covered by at least one test per caller type.",
+    "No test uses real documents or real people; only the synthetic test data of the project."
+   ],
+   "vals": [],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "Malware scanning service (INT-13) (EXTERNAL-CONFIRMED): Scanner port; product open",
+    "Uses the test data seed and reset scripts (S15) and the security suite folder."
+   ],
+   "algo": [
+    "Seed the test data sets.",
+    "For each operation of the epic, call it as each caller type and check the answer against the contract.",
+    "Check that every change wrote one audit entry and every refusal wrote a security-log entry.",
+    "Reset the test data and save the results."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "VAL01-008-A01",
+     "AC-SEC-VAL-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "VAL01-008-A02",
+     "AC-SEC-VAL-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "VAL01-008-A03",
+     "AC-SEC-VAL-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "VAL01-008-A04",
+     "AC-SEC-VAL-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-VAL-01": [
+     "A01"
+    ],
+    "AC-SEC-VAL-02": [
+     "A03"
+    ],
+    "AC-SEC-VAL-03": [
+     "A04"
+    ],
+    "AC-SEC-VAL-04": [
+     "A09"
+    ]
+   },
+   "cls": "Test pack under `tests/` (the LLD names files); no production class.",
+   "id": "US-VAL01-008"
+  }
+ ]
+}

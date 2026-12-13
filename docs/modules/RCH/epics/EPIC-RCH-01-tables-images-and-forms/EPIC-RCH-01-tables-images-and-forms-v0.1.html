@@ -1,0 +1,274 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>EPIC-RCH-01 Tables, images, forms and rich element extraction</title><style>
+:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--blue:#1F4FBF;--line:#cfdede}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}
+header.top p{margin:0;opacity:.9}.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0}
+nav.toc a{display:inline-block;margin:2px 10px 2px 0;color:var(--teal);text-decoration:none;font-size:13px}
+h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:34px}
+h3{color:var(--teal);margin-top:26px}h4{color:var(--teal);margin-top:22px}h5{margin:14px 0 4px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}
+th{background:var(--teal);color:#fff;text-align:left;padding:7px 9px}td{border:1px solid var(--line);padding:6px 9px;vertical-align:top}
+table.hdr td:first-child{background:#e6f2f2;font-weight:600;width:200px}
+.blue{color:var(--blue)}code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}
+pre{background:#fff;border:1px solid var(--line);padding:10px;overflow:auto;font-size:12.5px}
+figure{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line)}figcaption{font-size:13px;color:#445;margin-top:6px;text-align:left}
+.note{font-style:italic;color:#445;margin:6px 0}.cn{font-size:13px;color:#445}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-right:8px;margin-top:10px}
+@media print{header.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav.toc{display:none}}
+
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid #cfdede;padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid #cfdede}
+nav.side a{display:block;color:#1c2b2b;text-decoration:none;padding:3px 8px;border-radius:4px}nav.side a:hover{background:#eef6f6}
+nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.layout nav.toc{display:none}.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;box-shadow:4px 0 16px #0004}
+nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px}}
+@media print{nav.side,.menubtn{display:none}.layout{display:block}}
+</style></head><body>
+<header class='top'><div class='wrap' style='padding:0 16px'><h1>EPIC-RCH-01 Tables, images, forms and rich element extraction</h1><p>PDF Intelligence Platform</p>
+<a class='btn' href='EPIC-RCH-01-tables-images-and-forms-v0.1.docx'>Download Word file</a>
+<a class='btn' href='../index.html'>Epics of this module</a>
+</div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><ul><li><a href='#m1'>FRD Feature IDs</a></li><li><a href='#m2'>Screens in this EPIC</a></li></ul></li><li><a href='#0'>Section 1 - EPIC Name</a></li><li><a href='#1'>Section 2 - Initiative Reference</a></li><li><a href='#2'>Section 3 - Summary</a></li><li><a href='#3'>Section 4 - Business Context</a></li><li><a href='#4'>Section 5 - Key Actors</a></li><li><a href='#5'>Section 6 - High-Level Flow</a></li><li><a href='#6'>Section 7 - Pre-requisites</a></li><li><a href='#7'>Section 8 - Trigger</a></li><li><a href='#8'>Section 9 - Scope</a></li><li><a href='#9'>Section 10 - Module / Package Name</a></li><li><a href='#10'>Section 11 - Integration Domains</a></li><li><a href='#11'>Section 12 - Acceptance Criteria</a></li><li><a href='#12'>Section 13 - NFRs</a></li><li><a href='#13'>Section 14 - Business Value</a></li><li><a href='#14'>Section 15 - Integration with Other EPICs</a></li><li><a href='#15'>Section 16 - Out of Scope</a></li><li><a href='#16'>Section 17 - Risks</a></li></ul></nav><div class='wrap'>
+<p class='cn'>Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation.</p>
+<nav class='toc'><b>Contents:</b> <a href='#0'>Section 1 - EPIC Name</a> <a href='#1'>Section 2 - Initiative Reference</a> <a href='#2'>Section 3 - Summary</a> <a href='#3'>Section 4 - Business Context</a> <a href='#4'>Section 5 - Key Actors</a> <a href='#5'>Section 6 - High-Level Flow</a> <a href='#6'>Section 7 - Pre-requisites</a> <a href='#7'>Section 8 - Trigger</a> <a href='#8'>Section 9 - Scope</a> <a href='#9'>Section 10 - Module / Package Name</a> <a href='#10'>Section 11 - Integration Domains</a> <a href='#11'>Section 12 - Acceptance Criteria</a> <a href='#12'>Section 13 - NFRs</a> <a href='#13'>Section 14 - Business Value</a> <a href='#14'>Section 15 - Integration with Other EPICs</a> <a href='#15'>Section 16 - Out of Scope</a> <a href='#16'>Section 17 - Risks</a> <a href='#17'>Appendix A - Traceability (RTM rows)</a> <a href='#18'>Appendix B - Open Points</a></nav>
+<table class='hdr'>
+<tr><td>EPIC ID</td><td>EPIC-RCH-01</td></tr>
+<tr><td>EPIC name</td><td>Tables, images, forms and rich element extraction</td></tr>
+<tr><td>Module</td><td>M007 Tables, Images, Forms &amp; Rich Element Extraction</td></tr>
+<tr><td>Client</td><td>KCHSL (first tenant)</td></tr>
+<tr><td>Author</td><td>Deepmindz presales</td></tr>
+<tr><td>Version</td><td>0.1 - Draft for review (11 Dec 2026)</td></tr>
+<tr><td>Releases</td><td>R2: 5, R3+: 2 (7 features, 30 requirements)</td></tr>
+<tr><td>Actors</td><td>A1 Consuming application (system)</td></tr>
+<tr><td>Screens</td><td>none (no screen is drawn for this epic)</td></tr>
+<tr><td>Sources</td><td>FRD v1.4, high-fidelity screens, IA workflows, HLD v1.5, API contract draft, Secure coding baseline v0.2, Project Structure v1.1</td></tr>
+</table>
+<h3 id='m1'>FRD Feature IDs</h3>
+<p>The FRD feature numbers are the spine of this epic. Every requirement of these features belongs to this epic and to no other.</p>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>FR family</th><th>Name</th><th>Release</th><th>Requirements</th></tr>
+<tr><td>RICH-01</td><td>FR-051</td><td>Table detection &amp; extraction</td><td>R2</td><td>5</td></tr>
+<tr><td>RICH-02</td><td>FR-052</td><td>Image &amp; figure extraction</td><td>R2</td><td>4</td></tr>
+<tr><td>RICH-03</td><td>FR-053</td><td>Form field extraction</td><td>R2</td><td>4</td></tr>
+<tr><td>RICH-04</td><td>FR-054</td><td>Key-value pair extraction</td><td>R2</td><td>4</td></tr>
+<tr><td>RICH-05</td><td>FR-055</td><td>Charts &amp; diagrams understanding</td><td>R3+</td><td>5</td></tr>
+<tr><td>RICH-06</td><td>FR-056</td><td>Barcode &amp; QR code reading</td><td>R3+</td><td>4</td></tr>
+<tr><td>RICH-07</td><td>FR-057</td><td>Annotation &amp; comment extraction</td><td>R2</td><td>4</td></tr>
+</table></div>
+<p>Count: 7 features, 30 requirements. Text in blue is a suggestion that KCHSL has not confirmed.</p>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Statement</th><th>Release</th></tr>
+<tr><td>FR-051.1</td><td>The platform shall detect tables in a document, including tables without borders and tables spread over several pages (RICH-01).</td><td>R2</td></tr>
+<tr><td>FR-051.2</td><td>The platform shall export each table as JSON, CSV or Excel, as the caller chooses (RICH-01).</td><td>R2</td></tr>
+<tr><td>FR-051.3</td><td><span class="blue">Each table shall carry the page and position where it was found, so that it can be traced back to the document.</span></td><td>R2</td></tr>
+<tr><td>FR-051.4</td><td><span class="blue">Merged cells and header rows shall be reported in the result so that the caller can rebuild the layout.</span></td><td>R2</td></tr>
+<tr><td>FR-051.5</td><td><span class="blue">A table the platform is unsure about shall be flagged for human review.</span></td><td>R2</td></tr>
+<tr><td>FR-052.1</td><td>The platform shall extract embedded images and figures from a document (RICH-02).</td><td>R2</td></tr>
+<tr><td>FR-052.2</td><td>The platform shall return the caption and the page position for each image (RICH-02).</td><td>R2</td></tr>
+<tr><td>FR-052.3</td><td><span class="blue">Each image shall be returned in its original quality, with a smaller preview alongside.</span></td><td>R2</td></tr>
+<tr><td>FR-052.4</td><td><span class="blue">Images shall be stored with the same tenant isolation as the document they came from.</span></td><td>R2</td></tr>
+<tr><td>FR-053.1</td><td>The platform shall read the fields and values of fillable PDF forms of both the AcroForm and XFA kinds (RICH-03).</td><td>R2</td></tr>
+<tr><td>FR-053.2</td><td><span class="blue">The platform shall return each field with its name, its type and its value.</span></td><td>R2</td></tr>
+<tr><td>FR-053.3</td><td><span class="blue">Fields left empty shall be listed as empty and shall not be left out.</span></td><td>R2</td></tr>
+<tr><td>FR-053.4</td><td><span class="blue">The platform shall report when a document has no form fields, instead of returning an empty answer without a reason.</span></td><td>R2</td></tr>
+<tr><td>FR-054.1</td><td>The platform shall extract label and value pairs from semi-structured documents (RICH-04).</td><td>R2</td></tr>
+<tr><td>FR-054.2</td><td><span class="blue">The platform shall return the page and position from which each value was read.</span></td><td>R2</td></tr>
+<tr><td>FR-054.3</td><td><span class="blue">Each pair shall carry a confidence score, and low-scoring pairs shall be flagged for human review.</span></td><td>R2</td></tr>
+<tr><td>FR-054.4</td><td><span class="blue">A tenant shall be able to name the labels it cares about for a given document type.</span></td><td>R2</td></tr>
+<tr><td>FR-055.1</td><td>The platform shall describe a chart or diagram in text (RICH-05).</td><td>R3+</td></tr>
+<tr><td>FR-055.2</td><td>The platform shall extract the underlying data of a chart where this is possible (RICH-05).</td><td>R3+</td></tr>
+<tr><td>FR-055.3</td><td><span class="blue">Values read from a chart shall be marked as estimates and shall carry a confidence score.</span></td><td>R3+</td></tr>
+<tr><td>FR-055.4</td><td><span class="blue">The AI service used shall be chosen through the model gateway and shall remain replaceable.</span></td><td>R3+</td></tr>
+<tr><td>FR-055.5</td><td><span class="blue">The description shall point back to the page and position of the chart.</span></td><td>R3+</td></tr>
+<tr><td>FR-056.1</td><td>The platform shall detect barcodes and QR codes on document pages (RICH-06).</td><td>R3+</td></tr>
+<tr><td>FR-056.2</td><td>The platform shall decode each code and return its content (RICH-06).</td><td>R3+</td></tr>
+<tr><td>FR-056.3</td><td><span class="blue">Each result shall state the type of code, the page and the position on the page.</span></td><td>R3+</td></tr>
+<tr><td>FR-056.4</td><td><span class="blue">A code that is found but cannot be decoded shall be listed with a reason.</span></td><td>R3+</td></tr>
+<tr><td>FR-057.1</td><td>The platform shall extract existing annotations, highlights and comments from a PDF (RICH-07).</td><td>R2</td></tr>
+<tr><td>FR-057.2</td><td><span class="blue">Each item shall be returned with its page, its position, the text it marks and its author where the file records one.</span></td><td>R2</td></tr>
+<tr><td>FR-057.3</td><td><span class="blue">Extracted items shall be kept separate from the annotations created inside the platform.</span></td><td>R2</td></tr>
+<tr><td>FR-057.4</td><td><span class="blue">The original file shall remain unchanged by the extraction.</span></td><td>R2</td></tr>
+</table></div>
+<h3 id='m2'>Screens in this EPIC</h3>
+<p>This epic has no screen. Its work is reached through the API.</p>
+<h4 id='0'>Section 1 - EPIC Name</h4>
+<p>Tables, images, forms and rich element extraction.</p>
+<h4 id='1'>Section 2 - Initiative Reference</h4>
+<p>PDF Intelligence Platform, first release for KCHSL, stream 1 (APIs and administration consoles). FRD module M007. Features: RICH-01, RICH-02, RICH-03, RICH-04, RICH-05, RICH-06, RICH-07.</p>
+<h4 id='2'>Section 3 - Summary</h4>
+<p>Extracts structured elements beyond running text so that data inside PDFs can be reused.</p>
+<p>The platform finds tables and fillable form fields in a document and returns them as data. Each table, field and value carries the page and position where it was found, and doubtful ones are flagged for a person.</p>
+<h4 id='3'>Section 4 - Business Context</h4>
+<p>The source asks the platform to detect tables, including tables without borders and tables that run over several pages, and to export them as JSON, CSV or Excel (Features §5.7, RICH-01). It is marked for the second release.</p>
+<p>The source asks the platform to extract embedded images and figures with their captions and positions on the page (Features §5.7, RICH-02). It is marked for the second release.</p>
+<p>In everyday words: Think of a clerk copying a ledger page into a fresh spreadsheet. The clerk has to see where each row starts, where each column sits, and, when the ledger carries on to the next page, to carry on in the same sheet. Table extraction does this for the platform. It finds the tables on a page, even when no lines are drawn, rebuilds the rows and columns, joins tables that continue across pages, and hands the result back in a form that a spreadsheet can open. Doing this carefully matters because figures lose their meaning once they are cut away from their column.</p>
+<h4 id='4'>Section 5 - Key Actors</h4>
+<div style='overflow-x:auto'><table><tr><th>Actor</th><th>Role in this epic</th></tr>
+<tr><td>A1 Consuming application (system)</td><td>Uses the screens or the API of this epic</td></tr>
+</table></div>
+<h4 id='5'>Section 6 - High-Level Flow</h4>
+<p><b>W8 - Extract tables and form fields</b>. Trigger: The application asks for tables or form fields of a document that has been read.</p>
+<ol><li>The application asks for the tables, the form fields, or both, and names a format for tables.</li><li>The platform detects tables, including those without borders and those over several pages.</li><li>The platform returns each table as JSON, CSV or Excel with merged cells and header rows reported.</li><li>The platform reads the fields of fillable forms with name, type and value, and lists empty fields too.</li><li>The platform reads label and value pairs from other documents with the position of each value.</li><li>The platform flags tables and pairs it is unsure about for human review.</li><li>The application receives the result with page and position for each item.</li></ol>
+<h4 id='6'>Section 7 - Pre-requisites</h4>
+<ul><li>The document has been read and its text is available.</li><li>The Security Baseline epic (EPIC-PLT-00) is merged or its interfaces are agreed (section 15).</li><li>Test data sets T1 to T5 of the test data index exist for the tests of this epic.</li></ul>
+<h4 id='7'>Section 8 - Trigger</h4>
+<ul><li>W8: The application asks for tables or form fields of a document that has been read.</li></ul>
+<h4 id='8'>Section 9 - Scope</h4>
+<h5>9a Module</h5>
+<p>M007 Tables, Images, Forms &amp; Rich Element Extraction. Related contract operations: 3 of the draft API contract (list in 9c).</p>
+<h5>9b Features</h5>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>Name</th><th>Release</th><th>In Phase 1 (R1 and R2)?</th></tr>
+<tr><td>RICH-01</td><td>Table detection &amp; extraction</td><td>R2</td><td>Yes</td></tr>
+<tr><td>RICH-02</td><td>Image &amp; figure extraction</td><td>R2</td><td>Yes</td></tr>
+<tr><td>RICH-03</td><td>Form field extraction</td><td>R2</td><td>Yes</td></tr>
+<tr><td>RICH-04</td><td>Key-value pair extraction</td><td>R2</td><td>Yes</td></tr>
+<tr><td>RICH-05</td><td>Charts &amp; diagrams understanding</td><td>R3+</td><td>No, later release</td></tr>
+<tr><td>RICH-06</td><td>Barcode &amp; QR code reading</td><td>R3+</td><td>No, later release</td></tr>
+<tr><td>RICH-07</td><td>Annotation &amp; comment extraction</td><td>R2</td><td>Yes</td></tr>
+</table></div>
+<h5>9c Class and component inventory</h5>
+<p>Names are suggestions; the LLD fixes them. Every class traces to a sub-task later. [security] marks a class that carries a security control; it reuses the shared platform class named in the last column.</p>
+<div style='overflow-x:auto'><table><tr><th>Location</th><th>Purpose</th><th>State</th><th>Security reuse</th></tr>
+<tr><td>ai/libs/elements/__init__.py</td><td>Library door and module</td><td>new</td><td>-</td></tr>
+<tr><td>backend/apps/platform-api/src/controllers/content/content.controller.ts</td><td>Thin controller: route, guard, one service call, for 3 operations in the contract</td><td>new</td><td>[security] access guard</td></tr>
+<tr><td>backend/libs/elements/src/services/*.service.ts</td><td>Use cases of the features above, one service per capability</td><td>new</td><td>[security] rights service (libs/identity)</td></tr>
+<tr><td>backend/libs/elements/src/errors/*.exception.ts</td><td>One exception per reason, mapped to the standard error body</td><td>new</td><td>[security] global exception filter</td></tr>
+<tr><td>frontend/src/features/content/components/&lt;Name&gt;Page/ (one per screen), hooks/, services/, schemas/</td><td>Screens, data hooks, API calls, form rules</td><td>new</td><td>[security] no secret kept in the browser</td></tr>
+<tr><td>ai/libs/elements/</td><td>Python library of this module (no database access; records through platform_client)</td><td>new</td><td>-</td></tr>
+<tr><td>ai/libs/extraction/</td><td>Python library of this module (no database access; records through platform_client)</td><td>new</td><td>-</td></tr>
+<tr><td>ai/libs/platform_client/</td><td>Python library of this module (no database access; records through platform_client)</td><td>new</td><td>-</td></tr>
+</table></div>
+<h5>Contract operations (draft API contract)</h5>
+<div style='overflow-x:auto'><table><tr><th>Contract ID</th><th>Operation</th><th>Method and path</th><th>FRD</th><th>Release</th></tr>
+<tr><td>API-CNT-05</td><td>getContentFields</td><td>GET /api/v1/documents/{document_id}/content/fields</td><td>FR-053, FR-054</td><td>R2</td></tr>
+<tr><td>API-CNT-04</td><td>getContentImages</td><td>GET /api/v1/documents/{document_id}/content/images</td><td>FR-052</td><td>R2</td></tr>
+<tr><td>API-CNT-03</td><td>getContentTables</td><td>GET /api/v1/documents/{document_id}/content/tables</td><td>FR-051</td><td>R2</td></tr>
+</table></div>
+<h5>9d Edge cases</h5>
+<ul><li>W8: The document has no form fields, so the platform says so instead of returning an empty list.</li><li>W8: A table is doubtful, so it is flagged and a reviewer corrects it later.</li><li>W8: The document has not been read yet, so the request waits for or triggers reading.</li></ul>
+<h4 id='9'>Section 10 - Module / Package Name</h4>
+<ul><li>Python library <code>ai/libs/elements</code></li><li>front-end feature(s) <code>frontend/src/features/content</code></li><li>Python library <code>ai/libs/elements</code></li><li>Python library <code>ai/libs/extraction</code></li></ul>
+<h4 id='10'>Section 11 - Integration Domains</h4>
+<div style='overflow-x:auto'><table><tr><th>Integration</th><th>Status</th><th>Other epic</th><th>Assumed interface</th><th>Resolution trigger</th></tr>
+<tr><td>Security Baseline epic</td><td>INTERNAL-CONFIRMED</td><td>EPIC-PLT-00</td><td>Guards, tenant filter, file validation, audit writer</td><td>Baseline merged in sprint 1</td></tr>
+<tr><td>Documents (stored files and versions)</td><td>INTERNAL-CONFIRMED</td><td>EPIC-DOC-01</td><td>Document and version references</td><td>Documents epic merged</td></tr>
+<tr><td>Pipeline runner (runs this step)</td><td>INTERNAL-CONFIRMED</td><td>EPIC-PIP-01</td><td>Step contract in the pipeline library</td><td>Pipelines epic merged</td></tr>
+<tr><td>Content extraction</td><td>INTERNAL-CONFIRMED</td><td>EPIC-EXT-01</td><td>Page and layout results</td><td>Extraction epic merged</td></tr>
+</table></div>
+<h4 id='11'>Section 12 - Acceptance Criteria</h4>
+<p>Given / When / Then, one block per screen. Each criterion names the requirement it serves. Security criteria follow each screen and carry an OWASP tag (an internal tag, not a claim of compliance).</p>
+<h5>Behaviour of the API and of the platform (requirements without a screen element)</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Given</th><th>Then</th><th>FRD</th></tr>
+<tr><td>AC-RCH-01</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Table detection &amp; extraction (RICH-01)</td><td>When the caller uses it, the platform will detect tables in a document, including tables without borders and tables spread over several pages (RICH-01).</td><td>FR-051.1</td></tr>
+<tr><td>AC-RCH-02</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Table detection &amp; extraction (RICH-01)</td><td>When the caller uses it, the platform will export each table as JSON, CSV or Excel, as the caller chooses (RICH-01).</td><td>FR-051.2</td></tr>
+<tr><td>AC-RCH-03</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Table detection &amp; extraction (RICH-01)</td><td>When the caller uses it, each table will carry the page and position where it was found, so that it can be traced back to the document.</td><td>FR-051.3</td></tr>
+<tr><td>AC-RCH-04</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Table detection &amp; extraction (RICH-01)</td><td>When the caller uses it, merged cells and header rows will be reported in the result so that the caller can rebuild the layout.</td><td>FR-051.4</td></tr>
+<tr><td>AC-RCH-05</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Table detection &amp; extraction (RICH-01)</td><td>When the caller uses it, a table the platform is unsure about will be flagged for human review.</td><td>FR-051.5</td></tr>
+<tr><td>AC-RCH-06</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Image &amp; figure extraction (RICH-02)</td><td>When the caller uses it, the platform will extract embedded images and figures from a document (RICH-02).</td><td>FR-052.1</td></tr>
+<tr><td>AC-RCH-07</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Image &amp; figure extraction (RICH-02)</td><td>When the caller uses it, the platform will return the caption and the page position for each image (RICH-02).</td><td>FR-052.2</td></tr>
+<tr><td>AC-RCH-08</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Image &amp; figure extraction (RICH-02)</td><td>When the caller uses it, each image will be returned in its original quality, with a smaller preview alongside.</td><td>FR-052.3</td></tr>
+<tr><td>AC-RCH-09</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Image &amp; figure extraction (RICH-02)</td><td>When the caller uses it, images will be stored with the same tenant isolation as the document they came from.</td><td>FR-052.4</td></tr>
+<tr><td>AC-RCH-10</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Form field extraction (RICH-03)</td><td>When the caller uses it, the platform will read the fields and values of fillable PDF forms of both the AcroForm and XFA kinds (RICH-03).</td><td>FR-053.1</td></tr>
+<tr><td>AC-RCH-11</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Form field extraction (RICH-03)</td><td>When the caller uses it, the platform will return each field with its name, its type and its value.</td><td>FR-053.2</td></tr>
+<tr><td>AC-RCH-12</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Form field extraction (RICH-03)</td><td>When the caller uses it, fields left empty will be listed as empty and will not be left out.</td><td>FR-053.3</td></tr>
+<tr><td>AC-RCH-13</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Form field extraction (RICH-03)</td><td>When the caller uses it, the platform will report when a document has no form fields, instead of returning an empty answer without a reason.</td><td>FR-053.4</td></tr>
+<tr><td>AC-RCH-14</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Key-value pair extraction (RICH-04)</td><td>When the caller uses it, the platform will extract label and value pairs from semi-structured documents (RICH-04).</td><td>FR-054.1</td></tr>
+<tr><td>AC-RCH-15</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Key-value pair extraction (RICH-04)</td><td>When the caller uses it, the platform will return the page and position from which each value was read.</td><td>FR-054.2</td></tr>
+<tr><td>AC-RCH-16</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Key-value pair extraction (RICH-04)</td><td>When the caller uses it, each pair will carry a confidence score, and low-scoring pairs will be flagged for human review.</td><td>FR-054.3</td></tr>
+<tr><td>AC-RCH-17</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Key-value pair extraction (RICH-04)</td><td>When the caller uses it, a tenant will be able to name the labels it cares about for a given document type.</td><td>FR-054.4</td></tr>
+<tr><td>AC-RCH-18</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Charts &amp; diagrams understanding (RICH-05)</td><td>When the caller uses it, the platform will describe a chart or diagram in text (RICH-05).</td><td>FR-055.1</td></tr>
+<tr><td>AC-RCH-19</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Charts &amp; diagrams understanding (RICH-05)</td><td>When the caller uses it, the platform will extract the underlying data of a chart where this is possible (RICH-05).</td><td>FR-055.2</td></tr>
+<tr><td>AC-RCH-20</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Charts &amp; diagrams understanding (RICH-05)</td><td>When the caller uses it, values read from a chart will be marked as estimates and will carry a confidence score.</td><td>FR-055.3</td></tr>
+<tr><td>AC-RCH-21</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Charts &amp; diagrams understanding (RICH-05)</td><td>When the caller uses it, the AI service used will be chosen through the model gateway and will remain replaceable.</td><td>FR-055.4</td></tr>
+<tr><td>AC-RCH-22</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Charts &amp; diagrams understanding (RICH-05)</td><td>When the caller uses it, the description will point back to the page and position of the chart.</td><td>FR-055.5</td></tr>
+<tr><td>AC-RCH-23</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Barcode &amp; QR code reading (RICH-06)</td><td>When the caller uses it, the platform will detect barcodes and QR codes on document pages (RICH-06).</td><td>FR-056.1</td></tr>
+<tr><td>AC-RCH-24</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Barcode &amp; QR code reading (RICH-06)</td><td>When the caller uses it, the platform will decode each code and return its content (RICH-06).</td><td>FR-056.2</td></tr>
+<tr><td>AC-RCH-25</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Barcode &amp; QR code reading (RICH-06)</td><td>When the caller uses it, each result will state the type of code, the page and the position on the page.</td><td>FR-056.3</td></tr>
+<tr><td>AC-RCH-26</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Barcode &amp; QR code reading (RICH-06)</td><td>When the caller uses it, a code that is found but cannot be decoded will be listed with a reason.</td><td>FR-056.4</td></tr>
+<tr><td>AC-RCH-27</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Annotation &amp; comment extraction (RICH-07)</td><td>When the caller uses it, the platform will extract existing annotations, highlights and comments from a PDF (RICH-07).</td><td>FR-057.1</td></tr>
+<tr><td>AC-RCH-28</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Annotation &amp; comment extraction (RICH-07)</td><td>When the caller uses it, each item will be returned with its page, its position, the text it marks and its author where the file records one.</td><td>FR-057.2</td></tr>
+<tr><td>AC-RCH-29</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Annotation &amp; comment extraction (RICH-07)</td><td>When the caller uses it, extracted items will be kept separate from the annotations created inside the platform.</td><td>FR-057.3</td></tr>
+<tr><td>AC-RCH-30</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Annotation &amp; comment extraction (RICH-07)</td><td>When the caller uses it, the original file will remain unchanged by the extraction.</td><td>FR-057.4</td></tr>
+</table></div>
+<h5>Security acceptance criteria - API of this epic</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Criterion</th><th>Tag</th><th>Serves</th></tr>
+<tr><td>AC-SEC-RCH-01</td><td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td><td>OWASP: A01</td><td>FR-161.1; baseline SC-A01-01</td></tr>
+<tr><td>AC-SEC-RCH-02</td><td><span class="blue">Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</span></td><td>OWASP: A03</td><td><span class="blue">Security NFR: input validation (baseline SC-A03-01)</span></td></tr>
+<tr><td>AC-SEC-RCH-03</td><td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td><td>OWASP: A04</td><td>FR-151 (rate-limit headers); baseline SC-A04-03</td></tr>
+<tr><td>AC-SEC-RCH-04</td><td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td><td>OWASP: A09</td><td>FR-186</td></tr>
+</table></div>
+<h4 id='12'>Section 13 - NFRs</h4>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Source</th><th>Status</th></tr>
+<tr><td>Access control (server-enforced, role-based)</td><td>FR-161, baseline SC-A01-01 to -05</td><td>Confirmed</td></tr>
+<tr><td>Authentication and session rules</td><td>FR-159, FR-160, baseline SC-A07</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Input validation on every field and query</span></td><td><span class="blue">Secure coding baseline SC-A03</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td>Protection of sensitive data (keys and secrets masked, per-tenant encryption)</td><td>FR-164, baseline SC-A02</td><td>Confirmed</td></tr>
+<tr><td>Audit logging of every change</td><td>FR-186, baseline SC-A09</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Secure configuration and dependency checks in the build</span></td><td><span class="blue">Baseline SC-A05, SC-A06</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td><span class="blue">Response time and throughput for this module</span></td><td>HLD section 15 gives system figures only</td><td>Requires Customer Input</td></tr>
+<tr><td><span class="blue">Availability and recovery for this module</span></td><td>HLD section 7 and 15 (system level)</td><td>Requires Customer Input</td></tr>
+</table></div>
+<h4 id='13'>Section 14 - Business Value</h4>
+<p>Table detection &amp; extraction; Image &amp; figure extraction; Form field extraction; Key-value pair extraction; Annotation &amp; comment extraction. These let KCHSL and later tenants run the platform without asking the solution provider for each change.</p>
+<h4 id='14'>Section 15 - Integration with Other EPICs</h4>
+<div style='overflow-x:auto'><table><tr><th>Other epic</th><th>Status</th><th>What this epic needs or gives</th></tr>
+<tr><td>EPIC-PLT-00</td><td>INTERNAL-CONFIRMED</td><td>Security Baseline epic - Guards, tenant filter, file validation, audit writer</td></tr>
+<tr><td>EPIC-DOC-01</td><td>INTERNAL-CONFIRMED</td><td>Documents (stored files and versions) - Document and version references</td></tr>
+<tr><td>EPIC-PIP-01</td><td>INTERNAL-CONFIRMED</td><td>Pipeline runner (runs this step) - Step contract in the pipeline library</td></tr>
+<tr><td>EPIC-EXT-01</td><td>INTERNAL-CONFIRMED</td><td>Content extraction - Page and layout results</td></tr>
+</table></div>
+<h4 id='15'>Section 16 - Out of Scope</h4>
+<ul><li>RICH-05 Charts &amp; diagrams understanding (R3+)</li><li>RICH-06 Barcode &amp; QR code reading (R3+)</li><li>Screens for the end user, reviewer and auditor roles (client-side stream, built last).</li><li>Formal security testing or certification (a separate decision; see Appendix B).</li></ul>
+<h4 id='16'>Section 17 - Risks</h4>
+<div style='overflow-x:auto'><table><tr><th>Risk</th><th>Level</th><th>Mitigation</th></tr>
+<tr><td>Requirements marked in blue stay suggestions until KCHSL confirms them</td><td>Medium</td><td>Confirm in the FRD review</td></tr>
+<tr><td>The API contract for this module is a draft (fields not detailed)</td><td>Medium</td><td>Detail each operation with its story</td></tr>
+</table></div>
+<h4 id='17'>Appendix A - Traceability (RTM rows)</h4>
+<div style='overflow-x:auto'><table><tr><th>FRD ID</th><th>Source</th><th>IA workflow</th><th>Screen</th><th>EPIC</th><th>HLD ref</th><th>Acceptance criteria</th><th>OWASP</th><th>User story</th><th>LLD file</th><th>Sub-task</th><th>Test case</th><th>Sprint</th></tr>
+<tr><td>FR-051.1</td><td>FRD v1.4</td><td>W8</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-01</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-051.2</td><td>FRD v1.4</td><td>W8</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-02</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-051.3</td><td>FRD v1.4</td><td>W8</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-03</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-051.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-04</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-051.5</td><td>FRD v1.4</td><td>W8</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-05</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-052.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-06</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-052.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-07</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-052.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-08</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-052.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-09</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-053.1</td><td>FRD v1.4</td><td>W8</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-10</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-053.2</td><td>FRD v1.4</td><td>W8</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-11</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-053.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-12</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-053.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-13</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-054.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-14</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-054.2</td><td>FRD v1.4</td><td>W8</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-15</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-054.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-16</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-054.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-17</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-055.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-18</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-055.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-19</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-055.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-20</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-055.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-21</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-055.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-22</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-056.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-23</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-056.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-24</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-056.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-25</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-056.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-26</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-057.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-27</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-057.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-28</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-057.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-29</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-057.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RCH-01</td><td>§5.3, §9.1</td><td>AC-RCH-30</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+<h4 id='18'>Appendix B - Open Points</h4>
+<div style='overflow-x:auto'><table><tr><th>Where</th><th>Point</th><th>Owner (suggested)</th></tr>
+<tr><td>W8</td><td>Assumed - confirm: which labels to look for is chosen by the tenant for each type of document.</td><td>Customer (KCHSL)</td></tr>
+<tr><td>All screens</td><td>Security criteria marked blue are suggestions from the secure coding baseline. The baseline is built ahead of the decision whether formal security testing is a change request (baseline gap G-9: contract not signed).</td><td>Product owner</td></tr>
+<tr><td>API</td><td>The contract operations of this epic are drafts (fields not detailed). The sample bodies of the test data are guesses until they are detailed.</td><td>Deepmindz engineering</td></tr>
+</table></div>
+</div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script></body></html>

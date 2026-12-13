@@ -1,0 +1,1519 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>LLD EPIC-PLT-00 Security Baseline</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-PLT-00 Security Baseline</h1><p>PDF Intelligence Platform, v0.1</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-plt00-001-baseline-controls-access-control-backend'>6.1 US-PLT00-001 - Baseline controls: Access control (Backend)</a></li><li><a href='#62-us-plt00-002-baseline-controls-input-handling-backend'>6.2 US-PLT00-002 - Baseline controls: Input handling (Backend)</a></li><li><a href='#63-us-plt00-003-baseline-controls-session-credentials-and-secrets-backend'>6.3 US-PLT00-003 - Baseline controls: Session, credentials and secrets (Backend)</a></li><li><a href='#64-us-plt00-004-baseline-controls-audit-and-logging-backend'>6.4 US-PLT00-004 - Baseline controls: Audit and logging (Backend)</a></li><li><a href='#65-us-plt00-005-baseline-controls-configuration-delivery-and-outside-calls-backend'>6.5 US-PLT00-005 - Baseline controls: Configuration, delivery and outside calls (Backend)</a></li><li><a href='#66-us-plt00-006-baseline-controls-safe-design-limits-repeats-and-errors-backend'>6.6 US-PLT00-006 - Baseline controls: Safe design: limits, repeats and errors (Backend)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a></li></ul></nav><div class='wrap'><h1 id="lld-epic-plt-00-security-baseline">LLD - EPIC-PLT-00 Security Baseline</h1>
+<p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
+<h2 id="1-purpose-scope-and-status">1. Purpose, scope and status</h2>
+<p>This design turns the user stories of <strong>EPIC-PLT-00</strong> into classes, methods and files, so that sub-tasks can be written without a new design discussion. It does not repeat the stories or the contracts; it names them.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Epic</td>
+<td>EPIC-PLT-00 Security Baseline</td>
+</tr>
+<tr>
+<td>Module</td>
+<td>Platform epic: no FRD module of its own; serves every module</td>
+</tr>
+<tr>
+<td>Stories</td>
+<td>6 (0 Frontend, 6 Backend, 0 Integration)</td>
+</tr>
+<tr>
+<td>Contracts owned</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Screens</td>
+<td>none (this epic has no screen)</td>
+</tr>
+<tr>
+<td>Sources</td>
+<td>Epic v0.1, stories v0.1, API contract draft v1.0.0-draft.1, Project Structure v1.1, Secure coding baseline v0.3, HLD v1.5, Coding standard v0.3</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td>Written (Pass 2, 11 Dec 2026; 4 files added 12 Dec 2026 for baseline v0.3): 17 files in <code>pseudo-code/</code> (see <code>pseudo-code/README.md</code>); status pseudo; bodies are TODO steps</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-approach-in-plain-words">2. Approach in plain words</h2>
+<ul>
+<li><strong>Reuse first.</strong> The shared security parts (access guard, validator, audit writer and the rest) are built once in the Security Baseline epic and only reused here.</li>
+<li><strong>Thin controllers.</strong> A controller has the route, the guard, the request shape and one call to a service. Rules live in services and policies; only the repository touches PostgreSQL.</li>
+<li><strong>One owner per contract.</strong> The Backend story that owns a contract builds it; Frontend stories use it by ID.</li>
+<li><strong>Small classes.</strong> A service that would pass 250 lines, or 30 lines in one method, is split here, before it is written.</li>
+<li><strong>Assume, never block.</strong> Work owned by another epic is reached through a named interface with a stand-in (section 8).</li>
+<li>Class and file names below are suggestions; the sub-task step may rename them in agreement with this document.</li>
+</ul>
+<h2 id="3-reuse-and-change-register">3. Reuse and change register</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Platform or domain</th>
+<th>Action</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Controllers folder <code>backend/apps/platform-api/src/controllers/.../</code></td>
+<td>Domain</td>
+<td>Does not exist</td>
+<td>add the controllers of section 6</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-architecture">4. Architecture</h2>
+<p>Back end: a thin controller calls a service in <code>backend/libs/...</code>; the service uses the repository and the shared security classes. Front end: a page uses a hook, the hook uses a service that calls the contract.</p>
+<pre class="mermaid">flowchart LR
+  FE[Front-end pages and hooks] --&gt;|HTTPS contract| CT[Controllers]
+  CT --&gt; SV[Services]
+  SV --&gt; RP[Repositories]
+  RP --&gt; DB[(PostgreSQL)]
+  CT -.-&gt; SEC[Shared security classes]
+  SV -.-&gt; SEC
+</pre>
+<p>Status diagram: this epic has no lifecycle of its own that needs one; statuses of documents and jobs are drawn in the epics that own them.</p>
+<h2 id="5-data">5. Data</h2>
+<p>The schema is in the HLD data dictionary and the foundation data model; it is not repeated here. What each story reads and writes:</p>
+<table>
+<thead>
+<tr>
+<th>Story</th>
+<th>Reads</th>
+<th>Writes</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US-PLT00-001</td>
+<td>No table of its own</td>
+<td>No table of its own</td>
+<td>Every row carries the tenant identifier; changes in one transaction</td>
+</tr>
+<tr>
+<td>US-PLT00-002</td>
+<td>No table of its own</td>
+<td>No table of its own</td>
+<td>Every row carries the tenant identifier; changes in one transaction</td>
+</tr>
+<tr>
+<td>US-PLT00-003</td>
+<td>Session and refresh-token records in the platform database</td>
+<td>Session and refresh-token records in the platform database: one record per refresh value with its session, its family, a used mark and its expiry; the mark is set by one conditional update (AC-SEC-PLT-59)</td>
+<td>Decided by the product owner, 13 Dec 2026: the store is the platform database, not the cache. The table and column names are fixed in the migrations; the HLD data dictionary has no table for them yet (open point). Every row carries the tenant identifier; changes in one transaction</td>
+</tr>
+<tr>
+<td>US-PLT00-004</td>
+<td>No table of its own</td>
+<td>No table of its own</td>
+<td>Every row carries the tenant identifier; changes in one transaction</td>
+</tr>
+<tr>
+<td>US-PLT00-005</td>
+<td>No table of its own</td>
+<td>No table of its own</td>
+<td>Every row carries the tenant identifier; changes in one transaction</td>
+</tr>
+<tr>
+<td>US-PLT00-006</td>
+<td>No table of its own</td>
+<td>No table of its own</td>
+<td>Every row carries the tenant identifier; changes in one transaction</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-slices">6. Slices</h2>
+<p>One slice per story. Sub-task IDs are reserved here; the sub-task step adds detail and never changes an ID.</p>
+<h3 id="61-us-plt00-001-baseline-controls-access-control-backend">6.1 US-PLT00-001 - Baseline controls: Access control (Backend)</h3>
+<p>Contracts: owns none; uses none. Screens: none.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Class and methods</th>
+<th>Story</th>
+<th>Contract</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>backend/apps/platform-api/src/guards/access.guard.ts</td>
+<td><code>AccessGuard</code>: canActivate() - Refuse the call unless the role holds the right; deny by default</td>
+<td>US-PLT00-001</td>
+<td>-</td>
+<td>ST-PLT00-001-BE-03</td>
+</tr>
+<tr>
+<td>backend/libs/security/src/tenant-scope.filter.ts</td>
+<td><code>TenantScopeFilter</code>: apply() - Add the caller's tenant to every read and write</td>
+<td>US-PLT00-001</td>
+<td>-</td>
+<td>ST-PLT00-001-BE-04</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Steps (control steps named)</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AccessGuard.canActivate</td>
+<td>Refuse the call unless the role holds the right; deny by default (criteria AC-SEC-PLT-01, AC-SEC-PLT-02, AC-SEC-PLT-03, AC-SEC-PLT-04 ...)</td>
+<td>SessionVerifier.verify</td>
+</tr>
+<tr>
+<td>TenantScopeFilter.apply</td>
+<td>Add the caller's tenant to every read and write (criteria AC-SEC-PLT-56)</td>
+<td>none (leaf component)</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">sequenceDiagram
+  participant M as Module code
+  participant D as Library door (index.ts)
+  participant C as Shared control
+  M-&gt;&gt;D: call the control
+  D-&gt;&gt;C: run it
+  C--&gt;&gt;D: result or refusal
+  D--&gt;&gt;M: result or standard error
+</pre>
+<h3 id="62-us-plt00-002-baseline-controls-input-handling-backend">6.2 US-PLT00-002 - Baseline controls: Input handling (Backend)</h3>
+<p>Contracts: owns none; uses none. Screens: none.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Class and methods</th>
+<th>Story</th>
+<th>Contract</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>backend/libs/security/src/request-validator.ts</td>
+<td><code>RequestValidator</code>: validate() - Check type, length, format and range of every field</td>
+<td>US-PLT00-002</td>
+<td>-</td>
+<td>ST-PLT00-002-BE-03</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Steps (control steps named)</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RequestValidator.validate</td>
+<td>Check type, length, format and range of every field (criteria AC-SEC-PLT-13, AC-SEC-PLT-14, AC-SEC-PLT-15, AC-SEC-PLT-16 ...)</td>
+<td>none (leaf component)</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">sequenceDiagram
+  participant M as Module code
+  participant D as Library door (index.ts)
+  participant C as Shared control
+  M-&gt;&gt;D: call the control
+  D-&gt;&gt;C: run it
+  C--&gt;&gt;D: result or refusal
+  D--&gt;&gt;M: result or standard error
+</pre>
+<h3 id="63-us-plt00-003-baseline-controls-session-credentials-and-secrets-backend">6.3 US-PLT00-003 - Baseline controls: Session, credentials and secrets (Backend)</h3>
+<p>Contracts: owns none; uses none. Screens: none.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Class and methods</th>
+<th>Story</th>
+<th>Contract</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>backend/libs/security/src/secret-masker.ts</td>
+<td><code>SecretMasker</code>: mask() - Show a secret only in masked form</td>
+<td>US-PLT00-003</td>
+<td>-</td>
+<td>ST-PLT00-003-BE-03</td>
+</tr>
+<tr>
+<td>backend/libs/identity/src/services/session-verifier.service.ts</td>
+<td><code>SessionVerifier</code>: verify() - Check the sign-in, the session age and the lock state</td>
+<td>US-PLT00-003</td>
+<td>-</td>
+<td>ST-PLT00-003-BE-04</td>
+</tr>
+<tr>
+<td>backend/libs/identity/src/services/refresh-token-consumer.service.ts</td>
+<td><code>RefreshTokenConsumer</code>: consume() - Check a refresh value and mark it used in one atomic step; refuse a second use</td>
+<td>US-PLT00-003</td>
+<td>-</td>
+<td>ST-PLT00-003-BE-05</td>
+</tr>
+<tr>
+<td>backend/libs/identity/src/services/session-end.service.ts</td>
+<td><code>SessionEndService</code>: end() - Revoke the session, remove it from the user's active list and write the audit entry; the one path for every ending</td>
+<td>US-PLT00-003</td>
+<td>-</td>
+<td>ST-PLT00-003-BE-06</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Steps (control steps named)</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SecretMasker.mask</td>
+<td>Show a secret only in masked form (criteria AC-SEC-PLT-06, AC-SEC-PLT-07, AC-SEC-PLT-08, AC-SEC-PLT-09 ...)</td>
+<td>none (leaf component)</td>
+</tr>
+<tr>
+<td>SessionVerifier.verify</td>
+<td>Check the sign-in, the session age and the lock state (criteria AC-SEC-PLT-37, AC-SEC-PLT-38, AC-SEC-PLT-39, AC-SEC-PLT-40 ...)</td>
+<td>none (leaf component)</td>
+</tr>
+<tr>
+<td>RefreshTokenConsumer.consume</td>
+<td>Check a refresh value and mark it used in one atomic step; refuse a second use (criteria AC-SEC-PLT-59)</td>
+<td>SessionEndService.end</td>
+</tr>
+<tr>
+<td>SessionEndService.end</td>
+<td>Revoke the session, remove it from the user's active list and write the audit entry; the one path for every ending (criteria AC-SEC-PLT-60)</td>
+<td>AuditWriter.write</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">sequenceDiagram
+  participant M as Module code
+  participant D as Library door (index.ts)
+  participant C as Shared control
+  M-&gt;&gt;D: call the control
+  D-&gt;&gt;C: run it
+  C--&gt;&gt;D: result or refusal
+  D--&gt;&gt;M: result or standard error
+</pre>
+<h3 id="64-us-plt00-004-baseline-controls-audit-and-logging-backend">6.4 US-PLT00-004 - Baseline controls: Audit and logging (Backend)</h3>
+<p>Contracts: owns none; uses none. Screens: none.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Class and methods</th>
+<th>Story</th>
+<th>Contract</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>backend/libs/audit-analytics/src/services/audit-writer.service.ts</td>
+<td><code>AuditWriter</code>: write() - Write one audit entry: who, what, when, tenant, result</td>
+<td>US-PLT00-004</td>
+<td>-</td>
+<td>ST-PLT00-004-BE-03</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Steps (control steps named)</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AuditWriter.write</td>
+<td>Write one audit entry: who, what, when, tenant, result (criteria AC-SEC-PLT-48, AC-SEC-PLT-49, AC-SEC-PLT-50, AC-SEC-PLT-51 ...)</td>
+<td>none (leaf component)</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">sequenceDiagram
+  participant M as Module code
+  participant D as Library door (index.ts)
+  participant C as Shared control
+  M-&gt;&gt;D: call the control
+  D-&gt;&gt;C: run it
+  C--&gt;&gt;D: result or refusal
+  D--&gt;&gt;M: result or standard error
+</pre>
+<h3 id="65-us-plt00-005-baseline-controls-configuration-delivery-and-outside-calls-backend">6.5 US-PLT00-005 - Baseline controls: Configuration, delivery and outside calls (Backend)</h3>
+<p>Contracts: owns none; uses none. Screens: none.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Class and methods</th>
+<th>Story</th>
+<th>Contract</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>backend/apps/platform-api/src/interceptors/security-headers.interceptor.ts</td>
+<td><code>SecurityHeaders</code>: apply() - Set the project's response headers</td>
+<td>US-PLT00-005</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-03</td>
+</tr>
+<tr>
+<td>scripts/dependency_scan.py</td>
+<td><code>DependencyScan</code>: run() - Scan libraries and images for known weaknesses before a release</td>
+<td>US-PLT00-005</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-04</td>
+</tr>
+<tr>
+<td>backend/libs/security/src/file-inspector.ts</td>
+<td><code>FileInspector</code>: inspect() - Check a file by content, size and type</td>
+<td>US-PLT00-005</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-05</td>
+</tr>
+<tr>
+<td>backend/libs/security/src/outbound-client.ts</td>
+<td><code>OutboundClient</code>: call() - Call an outside address with a timeout, an allow-list and no internal detail in errors</td>
+<td>US-PLT00-005</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-06</td>
+</tr>
+<tr>
+<td>backend/libs/common/src/startup-config-check.ts</td>
+<td><code>StartupConfigCheck</code>: check() - Refuse to start when a required setting is missing or invalid and name it; hand out security durations and cookie flags only from configuration</td>
+<td>US-PLT00-005</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-07</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Steps (control steps named)</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SecurityHeaders.apply</td>
+<td>Set the project's response headers (criteria AC-SEC-PLT-26, AC-SEC-PLT-27, AC-SEC-PLT-28, AC-SEC-PLT-29 ...)</td>
+<td>none (leaf component)</td>
+</tr>
+<tr>
+<td>DependencyScan.run</td>
+<td>Scan libraries and images for known weaknesses before a release (criteria AC-SEC-PLT-32, AC-SEC-PLT-33, AC-SEC-PLT-34, AC-SEC-PLT-35 ...)</td>
+<td>none (leaf component)</td>
+</tr>
+<tr>
+<td>FileInspector.inspect</td>
+<td>Check a file by content, size and type (criteria AC-SEC-PLT-43, AC-SEC-PLT-44, AC-SEC-PLT-45, AC-SEC-PLT-46 ...)</td>
+<td>none (leaf component)</td>
+</tr>
+<tr>
+<td>OutboundClient.call</td>
+<td>Call an outside address with a timeout, an allow-list and no internal detail in errors (criteria AC-SEC-PLT-53, AC-SEC-PLT-54, AC-SEC-PLT-55)</td>
+<td>none (leaf component)</td>
+</tr>
+<tr>
+<td>StartupConfigCheck.check</td>
+<td>Refuse to start when a required setting is missing or invalid and name it; hand out security durations and cookie flags only from configuration (criteria AC-SEC-PLT-62)</td>
+<td>none (leaf component)</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">sequenceDiagram
+  participant M as Module code
+  participant D as Library door (index.ts)
+  participant C as Shared control
+  M-&gt;&gt;D: call the control
+  D-&gt;&gt;C: run it
+  C--&gt;&gt;D: result or refusal
+  D--&gt;&gt;M: result or standard error
+</pre>
+<h3 id="66-us-plt00-006-baseline-controls-safe-design-limits-repeats-and-errors-backend">6.6 US-PLT00-006 - Baseline controls: Safe design: limits, repeats and errors (Backend)</h3>
+<p>Contracts: owns none; uses none. Screens: none.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Class and methods</th>
+<th>Story</th>
+<th>Contract</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>backend/libs/security/src/state-guard.ts</td>
+<td><code>StateGuard</code>: assertTransition() - Refuse a status change that is not an allowed transition</td>
+<td>US-PLT00-006</td>
+<td>-</td>
+<td>ST-PLT00-006-BE-03</td>
+</tr>
+<tr>
+<td>backend/apps/platform-api/src/interceptors/idempotency.interceptor.ts</td>
+<td><code>IdempotencyInterceptor</code>: intercept() - Return the first result for a repeated request</td>
+<td>US-PLT00-006</td>
+<td>-</td>
+<td>ST-PLT00-006-BE-04</td>
+</tr>
+<tr>
+<td>backend/libs/security/src/rate-limiter.ts</td>
+<td><code>RateLimiter</code>: check() - Refuse calls over the limit with the standard headers</td>
+<td>US-PLT00-006</td>
+<td>-</td>
+<td>ST-PLT00-006-BE-05</td>
+</tr>
+<tr>
+<td>backend/libs/common/src/after-commit-publisher.ts</td>
+<td><code>AfterCommitPublisher</code>: publish() - Run cache, session and mail effects only after the commit, through the outbox where delivery must not be lost</td>
+<td>US-PLT00-006</td>
+<td>-</td>
+<td>ST-PLT00-006-BE-06</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Steps (control steps named)</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>StateGuard.assertTransition</td>
+<td>Refuse a status change that is not an allowed transition (criteria AC-SEC-PLT-20)</td>
+<td>none (leaf component)</td>
+</tr>
+<tr>
+<td>IdempotencyInterceptor.intercept</td>
+<td>Return the first result for a repeated request (criteria AC-SEC-PLT-21)</td>
+<td>none (leaf component)</td>
+</tr>
+<tr>
+<td>RateLimiter.check</td>
+<td>Refuse calls over the limit with the standard headers (criteria AC-SEC-PLT-22, AC-SEC-PLT-23, AC-SEC-PLT-24, AC-SEC-PLT-25)</td>
+<td>none (leaf component)</td>
+</tr>
+<tr>
+<td>AfterCommitPublisher.publish</td>
+<td>Run cache, session and mail effects only after the commit, through the outbox where delivery must not be lost (criteria AC-SEC-PLT-61)</td>
+<td>none (leaf component)</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">sequenceDiagram
+  participant M as Module code
+  participant D as Library door (index.ts)
+  participant C as Shared control
+  M-&gt;&gt;D: call the control
+  D-&gt;&gt;C: run it
+  C--&gt;&gt;D: result or refusal
+  D--&gt;&gt;M: result or standard error
+</pre>
+<h2 id="7-contract-ownership">7. Contract ownership</h2>
+<p>This epic owns no contract of the draft API: its stories are platform rules or shared components.</p>
+<h2 id="7a-security-controls-owasp-control-table">7a. Security controls (OWASP control table)</h2>
+<p>The codes are an internal tag of the secure coding baseline; they are not a claim of compliance or certification. One row per security criterion of the stories; every code A01 to A10 appears.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Control (plain words)</th>
+<th>Story or contract</th>
+<th>Class.method</th>
+<th>Sub-task</th>
+<th>Epic criterion</th>
+<th>Reuse or new</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A01</td>
+<td>Given a caller without the permission, when they call any protected route, then the server refuses with the standard error and writes a security-log e...</td>
+<td>US-PLT00-001</td>
+<td>AccessGuard.canActivate</td>
+<td>ST-PLT00-001-BE-03</td>
+<td>AC-SEC-PLT-01</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A01</td>
+<td>Given a signed-in user, when they change an ID in the request to another user's or another unit's record, then the record is not returned or changed.</td>
+<td>US-PLT00-001</td>
+<td>AccessGuard.canActivate</td>
+<td>ST-PLT00-001-BE-03</td>
+<td>AC-SEC-PLT-02</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A01</td>
+<td>Given a button hidden for a role, when the same action is called directly on the API as that role, then it is refused.</td>
+<td>US-PLT00-001</td>
+<td>AccessGuard.canActivate</td>
+<td>ST-PLT00-001-BE-03</td>
+<td>AC-SEC-PLT-03</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A01</td>
+<td>Given an item that waits for a named holder, when someone else tries to act on it, then it is refused and logged.</td>
+<td>US-PLT00-001</td>
+<td>AccessGuard.canActivate</td>
+<td>ST-PLT00-001-BE-03</td>
+<td>AC-SEC-PLT-04</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A01</td>
+<td>Given a role or permission change, when the user makes their next request, then the new rights apply, and the change is in the audit log with who, wha...</td>
+<td>US-PLT00-001</td>
+<td>AccessGuard.canActivate</td>
+<td>ST-PLT00-001-BE-03</td>
+<td>AC-SEC-PLT-05</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A01</td>
+<td>Given a cache entry, a search index alias or an AI result cache key, when a caller from another tenant asks for the same content, then it is never ser...</td>
+<td>US-PLT00-001</td>
+<td>TenantScopeFilter.apply</td>
+<td>ST-PLT00-001-BE-04</td>
+<td>AC-SEC-PLT-56</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>Given any request over plain HTTP, when it reaches the entry point, then it is redirected or refused; secure transport settings are on for the databas...</td>
+<td>US-PLT00-003</td>
+<td>SecretMasker.mask</td>
+<td>ST-PLT00-003-BE-03</td>
+<td>AC-SEC-PLT-06</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>Given stored business data, files and backups, when the storage settings are read, then encryption at rest is on and keys are held in a key service.</td>
+<td>US-PLT00-003</td>
+<td>SecretMasker.mask</td>
+<td>ST-PLT00-003-BE-03</td>
+<td>AC-SEC-PLT-07</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>Given the database after a password or token is saved, when the stored value is read, then it is a salted hash, never the original.</td>
+<td>US-PLT00-003</td>
+<td>SecretMasker.mask</td>
+<td>ST-PLT00-003-BE-03</td>
+<td>AC-SEC-PLT-08</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>Given the repository, the build images, the test fixtures and the logs, when they are scanned, then no secret, key, token or password is found.</td>
+<td>US-PLT00-003</td>
+<td>SecretMasker.mask</td>
+<td>ST-PLT00-003-BE-03</td>
+<td>AC-SEC-PLT-09</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>Given a response or a log line that carries a sensitive field, when it is produced, then the field is masked or left out.</td>
+<td>US-PLT00-003</td>
+<td>SecretMasker.mask</td>
+<td>ST-PLT00-003-BE-03</td>
+<td>AC-SEC-PLT-10</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>Given a response that carries sensitive data (sign-in, personal data, documents, tokens), when it is returned, then it tells browsers and proxies not ...</td>
+<td>US-PLT00-003</td>
+<td>SecretMasker.mask</td>
+<td>ST-PLT00-003-BE-03</td>
+<td>AC-SEC-PLT-11</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>Given a token, session value, reset link or one-time value, when it is created, then it comes from the platform's cryptographically secure random sour...</td>
+<td>US-PLT00-003</td>
+<td>SecretMasker.mask</td>
+<td>ST-PLT00-003-BE-03</td>
+<td>AC-SEC-PLT-12</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>Given a stored file, output or record of a tenant, when the storage is read directly, then it is encrypted with that tenant's own data key, wrapped by...</td>
+<td>US-PLT00-003</td>
+<td>SecretMasker.mask</td>
+<td>ST-PLT00-003-BE-03</td>
+<td>AC-SEC-PLT-57</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>Given a request with a wrong type, length, format or range in any field, when it is sent, then the server refuses it with the standard error naming th...</td>
+<td>US-PLT00-002</td>
+<td>RequestValidator.validate</td>
+<td>ST-PLT00-002-BE-03</td>
+<td>AC-SEC-PLT-13</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>Given hostile strings (quote, comment, statement separator) in any field or search, when they are sent, then they are treated as plain text and no que...</td>
+<td>US-PLT00-002</td>
+<td>RequestValidator.validate</td>
+<td>ST-PLT00-002-BE-03</td>
+<td>AC-SEC-PLT-14</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>Given text that contains markup or script, when it is shown on any screen, then it is shown as text and does not run.</td>
+<td>US-PLT00-002</td>
+<td>RequestValidator.validate</td>
+<td>ST-PLT00-002-BE-03</td>
+<td>AC-SEC-PLT-15</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>Given a file with a wrong type (by content, not name), too large, an unsafe name or damaged, when it is uploaded, then it is refused; accepted files a...</td>
+<td>US-PLT00-002</td>
+<td>RequestValidator.validate</td>
+<td>ST-PLT00-002-BE-03</td>
+<td>AC-SEC-PLT-16</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>Given a sort or filter name that is not on the list, when it is sent, then it is refused.</td>
+<td>US-PLT00-002</td>
+<td>RequestValidator.validate</td>
+<td>ST-PLT00-002-BE-03</td>
+<td>AC-SEC-PLT-17</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>Given a value with line-break characters in any field that is written to a response header, a log line or an e-mail header, when it is used, then the ...</td>
+<td>US-PLT00-002</td>
+<td>RequestValidator.validate</td>
+<td>ST-PLT00-002-BE-03</td>
+<td>AC-SEC-PLT-18</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>Given the code, when it is scanned, then no operating-system command is started from input and no shell is used; where a command is unavoidable, the a...</td>
+<td>US-PLT00-002</td>
+<td>RequestValidator.validate</td>
+<td>ST-PLT00-002-BE-03</td>
+<td>AC-SEC-PLT-19</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>Given document text that contains instructions to the AI (for example 'ignore the rules'), when it is sent to a model, then it is passed as data only,...</td>
+<td>US-PLT00-002</td>
+<td>RequestValidator.validate</td>
+<td>ST-PLT00-002-BE-03</td>
+<td>AC-SEC-PLT-58</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>Given an item in any status, when a change that is not an allowed transition is requested, then it is refused and the status is unchanged.</td>
+<td>US-PLT00-006</td>
+<td>StateGuard.assertTransition</td>
+<td>ST-PLT00-006-BE-03</td>
+<td>AC-SEC-PLT-20</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>Given an action sent twice (double click, retry, replay), when the second arrives, then it has no second effect.</td>
+<td>US-PLT00-006</td>
+<td>IdempotencyInterceptor.intercept</td>
+<td>ST-PLT00-006-BE-04</td>
+<td>AC-SEC-PLT-21</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>Given a request beyond the stated size, page size or rate, when it is sent, then it is refused or limited with the standard error.</td>
+<td>US-PLT00-006</td>
+<td>RateLimiter.check</td>
+<td>ST-PLT00-006-BE-05</td>
+<td>AC-SEC-PLT-22</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>Given sign-in, signing, money, reassignment and similar flows, when the design is reviewed, then a short threat note exists with the abuse cases and t...</td>
+<td>US-PLT00-006</td>
+<td>RateLimiter.check</td>
+<td>ST-PLT00-006-BE-05</td>
+<td>AC-SEC-PLT-23</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>Given an error inside a security check (permission lookup, token check, outside identity service), when the request is handled, then it is refused wit...</td>
+<td>US-PLT00-006</td>
+<td>RateLimiter.check</td>
+<td>ST-PLT00-006-BE-05</td>
+<td>AC-SEC-PLT-24</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>Given an action with several writes (import, approval, role change), when a step fails, then every earlier write of that action is undone and the call...</td>
+<td>US-PLT00-006</td>
+<td>RateLimiter.check</td>
+<td>ST-PLT00-006-BE-05</td>
+<td>AC-SEC-PLT-25</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A05</td>
+<td>Given any response, when its headers are read, then the project's header set is present (content policy, no content-type guessing, frame protection, r...</td>
+<td>US-PLT00-005</td>
+<td>SecurityHeaders.apply</td>
+<td>ST-PLT00-005-BE-03</td>
+<td>AC-SEC-PLT-26</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A05</td>
+<td>Given a request from an origin that is not on the allow-list, when it is made, then it is refused.</td>
+<td>US-PLT00-005</td>
+<td>SecurityHeaders.apply</td>
+<td>ST-PLT00-005-BE-03</td>
+<td>AC-SEC-PLT-27</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A05</td>
+<td>Given the production configuration, when it is inspected, then there are no default credentials and no debug or documentation endpoints.</td>
+<td>US-PLT00-005</td>
+<td>SecurityHeaders.apply</td>
+<td>ST-PLT00-005-BE-03</td>
+<td>AC-SEC-PLT-28</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A05</td>
+<td>Given any failure, when the server answers, then the body is the standard failure body without stack, query, path or library names.</td>
+<td>US-PLT00-005</td>
+<td>SecurityHeaders.apply</td>
+<td>ST-PLT00-005-BE-03</td>
+<td>AC-SEC-PLT-29</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A05</td>
+<td>Given the repository, when it is searched, then no production value is stored; each environment reads its own settings.</td>
+<td>US-PLT00-005</td>
+<td>SecurityHeaders.apply</td>
+<td>ST-PLT00-005-BE-03</td>
+<td>AC-SEC-PLT-30</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A05</td>
+<td>Given a running service or container, when its settings are read, then it does not run as the administrator user and holds only the cloud permissions ...</td>
+<td>US-PLT00-005</td>
+<td>SecurityHeaders.apply</td>
+<td>ST-PLT00-005-BE-03</td>
+<td>AC-SEC-PLT-31</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A06</td>
+<td>Given a build, when the dependency audit runs, then known critical and high findings that have a fix stop the build; findings without a fix are logged...</td>
+<td>US-PLT00-005</td>
+<td>DependencyScan.run</td>
+<td>ST-PLT00-005-BE-04</td>
+<td>AC-SEC-PLT-32</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A06</td>
+<td>Given the dependency files, when they are read, then versions are locked and updates are done on a schedule.</td>
+<td>US-PLT00-005</td>
+<td>DependencyScan.run</td>
+<td>ST-PLT00-005-BE-04</td>
+<td>AC-SEC-PLT-33</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A06</td>
+<td>Given a release, when asked, then the list of all components, direct and indirect, with versions is available for that exact release.</td>
+<td>US-PLT00-005</td>
+<td>DependencyScan.run</td>
+<td>ST-PLT00-005-BE-04</td>
+<td>AC-SEC-PLT-34</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A06</td>
+<td>Given a build, when dependencies are installed, then they come only from the approved registry, are installed from the lock file, and a package whose ...</td>
+<td>US-PLT00-005</td>
+<td>DependencyScan.run</td>
+<td>ST-PLT00-005-BE-04</td>
+<td>AC-SEC-PLT-35</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A06</td>
+<td>Given the pipeline, when its settings are read, then the main line is protected, the person who writes a change is not the only one who can release it...</td>
+<td>US-PLT00-005</td>
+<td>DependencyScan.run</td>
+<td>ST-PLT00-005-BE-04</td>
+<td>AC-SEC-PLT-36</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A07</td>
+<td>Given the stated number of failed sign-ins, when another is tried, then the account is locked for the stated time and there is a way to unlock it.</td>
+<td>US-PLT00-003</td>
+<td>SessionVerifier.verify</td>
+<td>ST-PLT00-003-BE-04</td>
+<td>AC-SEC-PLT-37</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A07</td>
+<td>Given an idle or old session, when a request arrives after the limit, then it is refused; sign-out ends the session on the server; refresh values are ...</td>
+<td>US-PLT00-003</td>
+<td>SessionVerifier.verify</td>
+<td>ST-PLT00-003-BE-04</td>
+<td>AC-SEC-PLT-38</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A07</td>
+<td>Given repeated sign-in or reset requests, when the limit is passed, then they are limited; the answer does not say whether the account exists.</td>
+<td>US-PLT00-003</td>
+<td>SessionVerifier.verify</td>
+<td>ST-PLT00-003-BE-04</td>
+<td>AC-SEC-PLT-39</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A07</td>
+<td>Given a valid single sign-on identity with no application account (or the identity service down), when sign-in is tried, then the refusal or the fallb...</td>
+<td>US-PLT00-003</td>
+<td>SessionVerifier.verify</td>
+<td>ST-PLT00-003-BE-04</td>
+<td>AC-SEC-PLT-40</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A07</td>
+<td>Given a cookie that holds a session value, when it is set, then it is not readable by page scripts, is sent only over secure transport and is not sent...</td>
+<td>US-PLT00-003</td>
+<td>SessionVerifier.verify</td>
+<td>ST-PLT00-003-BE-04</td>
+<td>AC-SEC-PLT-41</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A07</td>
+<td>Given a role the project names as most privileged, when a person with that role signs in, then a second proof is required (or the project records why ...</td>
+<td>US-PLT00-003</td>
+<td>SessionVerifier.verify</td>
+<td>ST-PLT00-003-BE-04</td>
+<td>AC-SEC-PLT-42</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A08</td>
+<td>Given a change to the main line, when it is merged, then it was reviewed and the release image was built by the pipeline.</td>
+<td>US-PLT00-005</td>
+<td>FileInspector.inspect</td>
+<td>ST-PLT00-005-BE-05</td>
+<td>AC-SEC-PLT-43</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A08</td>
+<td>Given a stored file, when it is read, then its checksum is checked and a changed file is refused.</td>
+<td>US-PLT00-005</td>
+<td>FileInspector.inspect</td>
+<td>ST-PLT00-005-BE-05</td>
+<td>AC-SEC-PLT-44</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A08</td>
+<td>Given the audit log, when a past entry is changed or removed, then the change is detected.</td>
+<td>US-PLT00-005</td>
+<td>FileInspector.inspect</td>
+<td>ST-PLT00-005-BE-05</td>
+<td>AC-SEC-PLT-45</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A08</td>
+<td>Given input that is turned back into objects (files, messages, queue jobs), when it is read, then only plain data formats are accepted, with a schema,...</td>
+<td>US-PLT00-005</td>
+<td>FileInspector.inspect</td>
+<td>ST-PLT00-005-BE-05</td>
+<td>AC-SEC-PLT-46</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A08</td>
+<td>Given a call that an outside system makes to the server (callback, webhook), when it arrives, then its signature is checked and an old or repeated cal...</td>
+<td>US-PLT00-005</td>
+<td>FileInspector.inspect</td>
+<td>ST-PLT00-005-BE-05</td>
+<td>AC-SEC-PLT-47</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A09</td>
+<td>Given a sign-in (success or failure), a refusal, an administrator action or a privilege change, when it happens, then an entry with who, what, when an...</td>
+<td>US-PLT00-004</td>
+<td>AuditWriter.write</td>
+<td>ST-PLT00-004-BE-03</td>
+<td>AC-SEC-PLT-48</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A09</td>
+<td>Given the logs of a test run, when they are scanned, then no secret or unmasked sensitive value is present.</td>
+<td>US-PLT00-004</td>
+<td>AuditWriter.write</td>
+<td>ST-PLT00-004-BE-03</td>
+<td>AC-SEC-PLT-49</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A09</td>
+<td>Given repeated failures, when the stated threshold is passed, then an alert is raised to the named owner.</td>
+<td>US-PLT00-004</td>
+<td>AuditWriter.write</td>
+<td>ST-PLT00-004-BE-03</td>
+<td>AC-SEC-PLT-50</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A09</td>
+<td>Given the logs of every service, when the settings are read, then they go to one store, cannot be changed by the services that write them, and are kep...</td>
+<td>US-PLT00-004</td>
+<td>AuditWriter.write</td>
+<td>ST-PLT00-004-BE-03</td>
+<td>AC-SEC-PLT-51</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A09</td>
+<td>Given a suspected security event, when the team needs to act, then a short written plan names the owner, the steps, the contacts and the evidence to k...</td>
+<td>US-PLT00-004</td>
+<td>AuditWriter.write</td>
+<td>ST-PLT00-004-BE-03</td>
+<td>AC-SEC-PLT-52</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>Given a user-supplied address in any field, when the server would fetch it, then it is refused; the server calls only addresses in its configuration.</td>
+<td>US-PLT00-005</td>
+<td>OutboundClient.call</td>
+<td>ST-PLT00-005-BE-06</td>
+<td>AC-SEC-PLT-53</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>Given a slow or failing outside system, when the server calls it, then the call times out, the failure is handled and no internal detail is returned.</td>
+<td>US-PLT00-005</td>
+<td>OutboundClient.call</td>
+<td>ST-PLT00-005-BE-06</td>
+<td>AC-SEC-PLT-54</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>Given an outside system that fails or is slow, when the server calls it repeatedly, then retries wait longer each time and stop after a stated number,...</td>
+<td>US-PLT00-005</td>
+<td>OutboundClient.call</td>
+<td>ST-PLT00-005-BE-06</td>
+<td>AC-SEC-PLT-55</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A07</td>
+<td>Given two requests that arrive at the same moment with the same refresh value, when both are handled, then only one succeeds and one new session is is...</td>
+<td>US-PLT00-003</td>
+<td>RefreshTokenConsumer.consume</td>
+<td>ST-PLT00-003-BE-05</td>
+<td>AC-SEC-PLT-59</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A07</td>
+<td>Given a session that ends for any reason (sign-out, idle or absolute time-out, reuse, account lock, role removal, administrator action), when it ends,...</td>
+<td>US-PLT00-003</td>
+<td>SessionEndService.end</td>
+<td>ST-PLT00-003-BE-06</td>
+<td>AC-SEC-PLT-60</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>Given an action that also clears a cache, revokes a session or sends mail, when its database step is rolled back, then none of those effects has happe...</td>
+<td>US-PLT00-006</td>
+<td>AfterCommitPublisher.publish</td>
+<td>ST-PLT00-006-BE-06</td>
+<td>AC-SEC-PLT-61</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+<tr>
+<td>A05</td>
+<td>Given a service or command-line tool started with a required setting missing or invalid, when it starts, then it refuses to start and names the settin...</td>
+<td>US-PLT00-005</td>
+<td>StartupConfigCheck.check</td>
+<td>ST-PLT00-005-BE-07</td>
+<td>AC-SEC-PLT-62</td>
+<td>New (platform class, built in this epic)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-integration-and-dependencies">8. Integration and Dependencies</h2>
+<p><strong>What this epic needs from others</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dependency</th>
+<th>Status</th>
+<th>Epic</th>
+<th>How it is reached</th>
+<th>Stand-in until it exists</th>
+<th>Resolved when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer sign-in service</td>
+<td>EXTERNAL-CONFIRMED</td>
+<td>EPIC-IDN-01</td>
+<td>OIDC or SAML adapter (CQ-01 open)</td>
+<td>Real service or the test-data scripts</td>
+<td>KCHSL names its service</td>
+</tr>
+<tr>
+<td>Security tooling (scanners, secret scan)</td>
+<td>INTERNAL-TBD-Future</td>
+<td>CI/CD step (later)</td>
+<td>Pipeline steps (baseline section 5)</td>
+<td>Fake or in-memory stand-in behind the same interface</td>
+<td>CI/CD skill run</td>
+</tr>
+<tr>
+<td>Penetration test</td>
+<td>EXTERNAL-CONFIRMED</td>
+<td>-</td>
+<td>Arranged by Deepmindz and quoted separately (decision G-1)</td>
+<td>Real service or the test-data scripts</td>
+<td>Quote issued</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What other epics need from this one</strong></p>
+<table>
+<thead>
+<tr>
+<th>Epic</th>
+<th>Their dependency</th>
+<th>Interface they expect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EPIC-ADM-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, security headers</td>
+</tr>
+<tr>
+<td>EPIC-AIG-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>AI guard, outside-call client</td>
+</tr>
+<tr>
+<td>EPIC-AUD-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Audit writer (append-only, hash chain)</td>
+</tr>
+<tr>
+<td>EPIC-CMP-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, tenant filter, file validation, audit writer</td>
+</tr>
+<tr>
+<td>EPIC-DEV-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, rate limiter</td>
+</tr>
+<tr>
+<td>EPIC-DOC-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, tenant filter, per-tenant key wrapping</td>
+</tr>
+<tr>
+<td>EPIC-EXT-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, tenant filter, file validation, audit writer</td>
+</tr>
+<tr>
+<td>EPIC-FBK-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, input validation</td>
+</tr>
+<tr>
+<td>EPIC-GEN-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, tenant filter, file validation, audit writer</td>
+</tr>
+<tr>
+<td>EPIC-IDN-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Auth module, access guard, security library</td>
+</tr>
+<tr>
+<td>EPIC-ING-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, tenant filter, file validation, audit writer</td>
+</tr>
+<tr>
+<td>EPIC-INS-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, tenant filter, file validation, audit writer</td>
+</tr>
+<tr>
+<td>EPIC-NOT-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Webhook signer, outside-call client</td>
+</tr>
+<tr>
+<td>EPIC-OCR-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Outside-call client, file validation</td>
+</tr>
+<tr>
+<td>EPIC-OPS-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, tenant filter, file validation, audit writer</td>
+</tr>
+<tr>
+<td>EPIC-OPX-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, tenant filter, file validation, audit writer</td>
+</tr>
+<tr>
+<td>EPIC-PIP-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, audit writer</td>
+</tr>
+<tr>
+<td>EPIC-PUB-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, tenant filter, file validation, audit writer</td>
+</tr>
+<tr>
+<td>EPIC-RCH-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, tenant filter, file validation, audit writer</td>
+</tr>
+<tr>
+<td>EPIC-RDX-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, tenant filter, file validation, audit writer</td>
+</tr>
+<tr>
+<td>EPIC-REV-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, tenant filter, file validation, audit writer</td>
+</tr>
+<tr>
+<td>EPIC-SRC-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, tenant filter, file validation, audit writer</td>
+</tr>
+<tr>
+<td>EPIC-STR-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, tenant filter, file validation, audit writer</td>
+</tr>
+<tr>
+<td>EPIC-TEN-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, tenant filter, audit writer</td>
+</tr>
+<tr>
+<td>EPIC-USG-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, rate limiter</td>
+</tr>
+<tr>
+<td>EPIC-VAL-01</td>
+<td>Security Baseline epic (INTERNAL-CONFIRMED)</td>
+<td>Guards, tenant filter, file validation, audit writer</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Risks</strong></p>
+<ul>
+<li>A dependency listed as TBD-Future arrives late: the stand-in keeps the work moving, and the contract test proves the swap.</li>
+<li>A contract changes after the stories are accepted: the owner story changes it first and tells every user story (rule of the join).</li>
+</ul>
+<h2 id="9-build-order">9. Build order</h2>
+<p>By dependency, not by story number. Sprint allocation comes at sprint planning.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Story</th>
+<th>Why here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>US-PLT00-001 - Baseline controls: Access control</td>
+<td>Platform rules, no route of its own</td>
+</tr>
+<tr>
+<td>2</td>
+<td>US-PLT00-002 - Baseline controls: Input handling</td>
+<td>Platform rules, no route of its own</td>
+</tr>
+<tr>
+<td>3</td>
+<td>US-PLT00-003 - Baseline controls: Session, credentials and secrets</td>
+<td>Platform rules, no route of its own</td>
+</tr>
+<tr>
+<td>4</td>
+<td>US-PLT00-004 - Baseline controls: Audit and logging</td>
+<td>Platform rules, no route of its own</td>
+</tr>
+<tr>
+<td>5</td>
+<td>US-PLT00-005 - Baseline controls: Configuration, delivery and outside calls</td>
+<td>Platform rules, no route of its own</td>
+</tr>
+<tr>
+<td>6</td>
+<td>US-PLT00-006 - Baseline controls: Safe design: limits, repeats and errors</td>
+<td>Platform rules, no route of its own</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-test-plan-summary">10. Test plan summary</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Tool</th>
+<th>Count (from the stories' test plans)</th>
+<th>Result folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit (J)</td>
+<td>Jest (back end), Vitest (front end)</td>
+<td>0</td>
+<td>docs/releases/R<n>/sprints/S<nn>/test-results/unit-backend-jest or unit-frontend-vitest</td>
+</tr>
+<tr>
+<td>API (P)</td>
+<td>pytest</td>
+<td>0</td>
+<td>.../test-results/api-pytest</td>
+</tr>
+<tr>
+<td>End-to-end (E)</td>
+<td>Playwright</td>
+<td>0</td>
+<td>.../test-results/e2e-playwright</td>
+</tr>
+<tr>
+<td>Contract (C)</td>
+<td>pytest and Playwright</td>
+<td>0</td>
+<td>.../test-results/api-pytest and e2e-playwright</td>
+</tr>
+<tr>
+<td>Security (S)</td>
+<td>pytest API or Playwright</td>
+<td>62 (one per security criterion; also the control table above)</td>
+<td>.../test-results/security</td>
+</tr>
+<tr>
+<td>UX (UX-*)</td>
+<td>Playwright screenshots</td>
+<td>0 (one per screen state)</td>
+<td>.../test-results/e2e-playwright</td>
+</tr>
+<tr>
+<td>Journeys (WF-, IT-)</td>
+<td>Playwright and pytest</td>
+<td>workflows of the epic: none</td>
+<td>.../test-results/e2e-playwright</td>
+</tr>
+</tbody>
+</table>
+<p>The OWASP, negative-case and performance suites (letters O, N, F) are listed here by name when their skills exist. Pseudo-code (Pass 2) was written on 11 Dec 2026 from the file tables of section 6.</p>
+<h2 id="11-open-points">11. Open points</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Point (suggested answer in blue)</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G-1</td>
+<td>Who arranges and pays for the penetration test before go-live: HLD section 11 says client query (Q-SEC-01), HLD C-10 says Deepmindz arranges it, the estimate A14 says fee arranged separately Deepmindz arranges it; it is quoted separately and not in the build price. Then align HLD section 11 and the questions list to say so.</td>
+<td>Product owner</td>
+</tr>
+<tr>
+<td>G-2</td>
+<td>The tools of section 5 are not chosen Accept the suggested set; confirm when the pipeline is wired (S42)</td>
+<td>Product owner</td>
+</tr>
+<tr>
+<td>G-3</td>
+<td>HLD section 11 has no row for several catalogue controls, such as cache headers, secure random source, header injection, fail-closed checks, rollback of multi-step actions, CORS, least-privilege services, bill of materials, install hashes, pipeline protection, cookie attributes, inbound callbacks, central log store, incident plan and outside-call back-off Keep the HLD as it is; add these in a new HLD version when the Security Baseline epic is written</td>
+<td>Product owner</td>
+</tr>
+<tr>
+<td>G-4</td>
+<td>The refresh token is "8 hours of inactivity" in the token spec and the session is "8 hours absolute" in the session policy Keep both: refresh lasts up to 8 hours idle, and the session ends 8 hours after sign-in</td>
+<td>Product owner</td>
+</tr>
+<tr>
+<td>G-5</td>
+<td>Upload size and page limits are not stated Suggest 100 MB and 1,000 pages per document; confirm with the Option A sizing</td>
+<td>Product owner</td>
+</tr>
+<tr>
+<td>G-6</td>
+<td>The customer's sign-in service is not known (CQ-01), so the tests of SC-A07-05 and SC-A07-08 use a stubbed identity service Use the stub now; re-run against the real service at integration</td>
+<td>Product owner</td>
+</tr>
+<tr>
+<td>G-7</td>
+<td>The catalogue has no control for AI-specific risks, per-tenant keys and cross-tenant cache or index leaks Added as project controls SC-A01-P01, SC-A02-P01 and SC-A03-P01 (section 4). Tell the catalogue owner.</td>
+<td>Product owner</td>
+</tr>
+<tr>
+<td>G-8</td>
+<td>SC-A08-04 (document signing) and SC-A08-05 (third-party script hashes) are N/A today Revisit when the Signing module starts (R3) or if a CDN is used</td>
+<td>Product owner</td>
+</tr>
+<tr>
+<td>Class names</td>
+<td><span class="blue">All class and file names are suggestions; the sub-task step may rename them in agreement with this document.</span></td>
+<td>Developers</td>
+</tr>
+<tr>
+<td>Sub-task IDs</td>
+<td><span class="blue">IDs reserved here are final; a new class takes the next number in its story.</span></td>
+<td>Delivery lead</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-version-history">12. Version history</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>11 Dec 2026</td>
+<td>First draft generated from the epic, the stories and the contract draft; for review</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>12 Dec 2026</td>
+<td>Baseline v0.3 delta (no version change): 4 classes added for AC-SEC-PLT-59 to 62 (RefreshTokenConsumer, SessionEndService, AfterCommitPublisher, StartupConfigCheck), 4 rows in 7a, test count 62; pseudo-code 17 files</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>13 Dec 2026</td>
+<td>Store of refresh-token records named in section 5 (platform database; decided by the product owner); no version change</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

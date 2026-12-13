@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>F02 Dashboard data flow</title><style>html,body{margin:0;background:#fff}body{padding:14px}
+.hb-card{font-family:Inter,Segoe UI,Arial,sans-serif;color:#141413;background:#fff;border:1px solid #E5E2DD;border-radius:10px;padding:14px;width:760px;box-sizing:border-box}
+.hb-card *{box-sizing:border-box}
+.hb-title{font-size:15px;font-weight:600;margin:0 0 8px}
+.hb-intro{font-size:11.5px;color:#3D3D3A;margin:0 0 10px;line-height:1.4}
+.hb-band{margin:0 0 4px}
+.hb-band.outer{border:1px solid #888780;border-radius:12px;padding:10px 12px 12px}
+.hb-band.dashed{border:1px dashed #888780;border-radius:12px;padding:10px 12px 12px}
+.hb-band.shade{background:#F8FAFC;border:1px solid #E5E2DD;border-radius:8px;padding:10px}
+.hb-band-title{font-size:12.5px;font-weight:600;margin:0 0 7px}
+.hb-band-title span{font-weight:400;color:#3D3D3A;font-size:11px}
+.hb-grid{display:grid;gap:7px}
+.hb-tile{position:relative;border:1px solid;border-radius:6px;padding:7px 9px;text-align:center}
+.hb-tile.wide{grid-column:1/-1}
+.hb-name{font-size:12.5px;font-weight:500;line-height:1.25}
+.hb-sub{font-size:10.5px;line-height:1.25;margin-top:2px}
+.hb-tile.ico{display:flex;align-items:center;gap:8px;text-align:left;background:#fff;border-color:#E5E2DD;color:#141413}
+.hb-tile.ico img{width:30px;height:30px;flex:none;border-radius:4px}
+.hb-tile.ico .hb-sub{color:#6B6963}
+.hb-badge{position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;font-size:9.5px;font-weight:600;color:#fff;display:flex;align-items:center;justify-content:center}
+.hb-chips{font-size:11px;margin:7px 0 0;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.hb-chip{border:1px solid;border-radius:999px;padding:1px 9px}
+.hb-conn{width:0;height:14px;margin:3px auto;border-left:1px dashed #888780}
+.hb-group{border:1px solid #888780;border-radius:12px;padding:10px 12px 8px;margin:0 0 4px}
+.hb-group-title{font-size:13px;font-weight:600;margin:0 0 8px}
+.hb-group-title span{font-weight:400;color:#3D3D3A;font-size:11px}
+.hb-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:#3D3D3A;border-top:1px solid #E5E2DD;margin-top:10px;padding-top:8px}
+.hb-legend i{display:inline-flex;width:16px;height:16px;border-radius:50%;color:#fff;font-style:normal;font-size:9.5px;font-weight:600;align-items:center;justify-content:center;margin-right:5px}
+.hb-caption{font-size:11px;color:#6B6963;margin:8px 0 0}
+.hb-card svg text{font-family:Inter,Segoe UI,Arial,sans-serif}
+</style></head><body><div class="hb-card"><div class="hb-title">How dashboard figures are produced</div><svg xmlns="http://www.w3.org/2000/svg" width="730" height="210" viewBox="0 0 730 210">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6B7280"/></marker></defs>
+<rect x="4.0" y="0" width="138.0" height="210" rx="8" fill="#E8F1FB" opacity=".45"/>
+<rect x="12.0" y="6" width="122.0" height="24" rx="12" fill="#E8F1FB" stroke="#ABCAE9"/>
+<text x="73.0" y="22" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2F62A6">Client</text>
+<rect x="150.0" y="0" width="138.0" height="210" rx="8" fill="#ECEBFB" opacity=".45"/>
+<rect x="158.0" y="6" width="122.0" height="24" rx="12" fill="#ECEBFB" stroke="#B9B0EC"/>
+<text x="219.0" y="22" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4F46B5">Interface</text>
+<rect x="296.0" y="0" width="138.0" height="210" rx="8" fill="#E3F5EC" opacity=".45"/>
+<rect x="304.0" y="6" width="122.0" height="24" rx="12" fill="#E3F5EC" stroke="#A6DCC4"/>
+<text x="365.0" y="22" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2F8A60">Compute</text>
+<rect x="442.0" y="0" width="138.0" height="210" rx="8" fill="#FBF0DF" opacity=".45"/>
+<rect x="450.0" y="6" width="122.0" height="24" rx="12" fill="#FBF0DF" stroke="#E8C891"/>
+<text x="511.0" y="22" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8A5A14">Async and events</text>
+<rect x="588.0" y="0" width="138.0" height="210" rx="8" fill="#E0F3F4" opacity=".45"/>
+<rect x="596.0" y="6" width="122.0" height="24" rx="12" fill="#E0F3F4" stroke="#9FD3D6"/>
+<text x="657.0" y="22" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F6F74">Data store</text>
+<path d="M125.0 82.0 C146.0 82.0 146.0 82.0 167.0 82.0" fill="none" stroke="#6B7280" stroke-width="1.3" marker-end="url(#ar)"/>
+<path d="M271.0 82.0 L275.5 82.0 Q280.0 82.0 280.0 75.0 L280.0 52.0 Q280.0 45.0 287.0 45.0 L589.0 45.0 Q596.0 45.0 596.0 52.0 L596.0 75.0 Q596.0 82.0 600.5 82.0 L605.0 82.0" fill="none" stroke="#6B7280" stroke-width="1.3" marker-end="url(#ar)"/>
+<path d="M271.0 82.0 L275.5 82.0 Q280.0 82.0 280.0 89.0 L280.0 112.0 Q280.0 119.0 287.0 119.0 L589.0 119.0 Q596.0 119.0 596.0 126.0 L596.0 149.0 Q596.0 156.0 600.5 156.0 L605.0 156.0" fill="none" stroke="#6B7280" stroke-width="1.3" marker-end="url(#ar)"/>
+<path d="M563.0 156.0 C584.0 156.0 584.0 82.0 605.0 82.0" fill="none" stroke="#6B7280" stroke-width="1.3" marker-end="url(#ar)"/>
+<path d="M417.0 156.0 L421.5 156.0 Q426.0 156.0 426.0 149.0 L426.0 126.0 Q426.0 119.0 433.0 119.0 L589.0 119.0 Q596.0 119.0 596.0 126.0 L596.0 149.0 Q596.0 156.0 600.5 156.0 L605.0 156.0" fill="none" stroke="#6B7280" stroke-width="1.3" marker-end="url(#ar)"/>
+<path d="M459.0 168.0 C438.0 168.0 438.0 168.0 417.0 168.0" fill="none" stroke="#6B7280" stroke-width="1.3" marker-end="url(#ar)"/>
+<rect x="21.0" y="58.0" width="104.0" height="48" rx="7" fill="#fff" stroke="#ABCAE9" stroke-width="1.2"/>
+<image x="28.0" y="69.0" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iNiIgZmlsbD0iIzY0NzQ4QiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iOCIgeT0iMTEiIHdpZHRoPSIzMiIgaGVpZ2h0PSIyNiIgcng9IjMiLz48cGF0aCBkPSJNOCAxOGgzMiIvPjwvZz48L3N2Zz4="/>
+<text x="89.0" y="79.5" text-anchor="middle" font-size="10.5" font-weight="500" fill="#141413">Console</text>
+<text x="89.0" y="91.5" text-anchor="middle" font-size="10.5" font-weight="500" fill="#141413">dashboard</text>
+<rect x="167.0" y="58.0" width="104.0" height="48" rx="7" fill="#fff" stroke="#B9B0EC" stroke-width="1.2"/>
+<image x="174.0" y="69.0" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iNiIgZmlsbD0iIzY0NzQ4QiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMjgiIGhlaWdodD0iMTEiIHJ4PSIyIi8+PHJlY3QgeD0iMTAiIHk9IjI2IiB3aWR0aD0iMjgiIGhlaWdodD0iMTEiIHJ4PSIyIi8+PHBhdGggZD0iTTE1IDE1LjVoNE0xNSAzMS41aDQiLz48L2c+PC9zdmc+"/>
+<text x="235.0" y="85.5" text-anchor="middle" font-size="10.5" font-weight="500" fill="#141413">platform-api</text>
+<rect x="313.0" y="132.0" width="104.0" height="48" rx="7" fill="#fff" stroke="#A6DCC4" stroke-width="1.2"/>
+<image x="320.0" y="143.0" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iNiIgZmlsbD0iIzY0NzQ4QiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMjQiIGN5PSIyNCIgcj0iNiIvPjxwYXRoIGQ9Ik0yNCA4djZNMjQgMzR2Nk04IDI0aDZNMzQgMjRoNk0xMyAxM2w0IDRNMzEgMzFsNCA0TTM1IDEzbC00IDRNMTcgMzFsLTQgNCIvPjwvZz48L3N2Zz4="/>
+<text x="381.0" y="153.5" text-anchor="middle" font-size="10.5" font-weight="500" fill="#141413">Summary</text>
+<text x="381.0" y="165.5" text-anchor="middle" font-size="10.5" font-weight="500" fill="#141413">job</text>
+<rect x="459.0" y="132.0" width="104.0" height="48" rx="7" fill="#fff" stroke="#E8C891" stroke-width="1.2"/>
+<image x="466.0" y="143.0" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iNiIgZmlsbD0iIzY0NzQ4QiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iOCIgeT0iMTYiIHdpZHRoPSI4IiBoZWlnaHQ9IjE2IiByeD0iMS41Ii8+PHJlY3QgeD0iMjAiIHk9IjE2IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIvPjxyZWN0IHg9IjMyIiB5PSIxNiIgd2lkdGg9IjgiIGhlaWdodD0iMTYiIHJ4PSIxLjUiLz48L2c+PC9zdmc+"/>
+<text x="527.0" y="147.5" text-anchor="middle" font-size="10.5" font-weight="500" fill="#141413">Usage and</text>
+<text x="527.0" y="159.5" text-anchor="middle" font-size="10.5" font-weight="500" fill="#141413">event</text>
+<text x="527.0" y="171.5" text-anchor="middle" font-size="10.5" font-weight="500" fill="#141413">writer</text>
+<rect x="605.0" y="58.0" width="104.0" height="48" rx="7" fill="#fff" stroke="#9FD3D6" stroke-width="1.2"/>
+<image x="612.0" y="69.0" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iNiIgZmlsbD0iIzY0NzQ4QiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGVsbGlwc2UgY3g9IjI0IiBjeT0iMTMiIHJ4PSIxMyIgcnk9IjUiLz48cGF0aCBkPSJNMTEgMTN2MjJjMCAzIDYgNSAxMyA1czEzLTIgMTMtNVYxM00xMSAyNGMwIDMgNiA1IDEzIDVzMTMtMiAxMy01Ii8+PC9nPjwvc3ZnPg=="/>
+<text x="673.0" y="79.5" text-anchor="middle" font-size="10.5" font-weight="500" fill="#141413">Operational</text>
+<text x="673.0" y="91.5" text-anchor="middle" font-size="10.5" font-weight="500" fill="#141413">records</text>
+<rect x="605.0" y="132.0" width="104.0" height="48" rx="7" fill="#fff" stroke="#9FD3D6" stroke-width="1.2"/>
+<image x="612.0" y="143.0" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iNiIgZmlsbD0iIzY0NzQ4QiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGVsbGlwc2UgY3g9IjI0IiBjeT0iMTMiIHJ4PSIxMyIgcnk9IjUiLz48cGF0aCBkPSJNMTEgMTN2MjJjMCAzIDYgNSAxMyA1czEzLTIgMTMtNVYxM00xMSAyNGMwIDMgNiA1IDEzIDVzMTMtMiAxMy01Ii8+PC9nPjwvc3ZnPg=="/>
+<text x="673.0" y="153.5" text-anchor="middle" font-size="10.5" font-weight="500" fill="#141413">Summary</text>
+<text x="673.0" y="165.5" text-anchor="middle" font-size="10.5" font-weight="500" fill="#141413">collections</text>
+<rect x="139.3" y="67.0" width="13.4" height="14" rx="3" fill="#fff" opacity=".92"/>
+<text x="146.0" y="77.0" text-anchor="middle" font-size="10" fill="#374151">1</text>
+<rect x="431.3" y="31.0" width="13.4" height="14" rx="3" fill="#fff" opacity=".92"/>
+<text x="438.0" y="41.0" text-anchor="middle" font-size="10" fill="#374151">2</text>
+<rect x="431.3" y="105.0" width="13.4" height="14" rx="3" fill="#fff" opacity=".92"/>
+<text x="438.0" y="115.0" text-anchor="middle" font-size="10" fill="#374151">3</text>
+<rect x="577.3" y="104.0" width="13.4" height="14" rx="3" fill="#fff" opacity=".92"/>
+<text x="584.0" y="114.0" text-anchor="middle" font-size="10" fill="#374151">4</text>
+<rect x="504.3" y="105.0" width="13.4" height="14" rx="3" fill="#fff" opacity=".92"/>
+<text x="511.0" y="115.0" text-anchor="middle" font-size="10" fill="#374151">5</text>
+<rect x="431.3" y="153.0" width="13.4" height="14" rx="3" fill="#fff" opacity=".92"/>
+<text x="438.0" y="163.0" text-anchor="middle" font-size="10" fill="#374151">6</text>
+</svg><div class="hb-caption">1 dashboard request · 2 live figures from records · 3 period figures from summaries · 4 events written as they happen · 5 summaries rebuilt on schedule · 6 summary job triggered.</div></div></body></html>

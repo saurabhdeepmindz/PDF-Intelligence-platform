@@ -1,0 +1,1470 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>TESTCASES-FUNCTIONAL-EPIC-USG-01-v0.1</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>TESTCASES-FUNCTIONAL-EPIC-USG-01-v0.1</h1><p>PDF Intelligence Platform</p><a class='btn' href='../../../testcases-index.html'>Back</a></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-and-how-to-read-this'>1. Purpose and how to read this</a></li><li><a href='#2-test-data-sets-used'>2. Test data sets used</a></li><li><a href='#3-criterion-cases-j-p-e'>3. Criterion cases (J, P, E)</a><ul><li><a href='#us-usg01-001-plans-and-quotas-screen-frontend'>US-USG01-001 - Plans and Quotas screen (Frontend)</a></li><li><a href='#us-usg01-002-usage-and-billing-export-screen-frontend'>US-USG01-002 - Usage and Billing Export screen (Frontend)</a></li><li><a href='#us-usg01-003-usage-and-billing-export-screen-frontend'>US-USG01-003 - Usage and Billing Export screen (Frontend)</a></li><li><a href='#us-usg01-004-usage-metering-server-rules-backend'>US-USG01-004 - Usage metering: server rules (Backend)</a></li><li><a href='#us-usg01-005-quotas-limits-server-rules-backend'>US-USG01-005 - Quotas &amp; limits: server rules (Backend)</a></li><li><a href='#us-usg01-006-plans-entitlements-server-rules-backend'>US-USG01-006 - Plans &amp; entitlements: server rules (Backend)</a></li><li><a href='#us-usg01-007-usage-reports-export-server-rules-backend'>US-USG01-007 - Usage reports &amp; export: server rules (Backend)</a></li><li><a href='#us-usg01-008-licence-management-on-premise-server-rules-backend'>US-USG01-008 - Licence management (on-premise): server rules (Backend)</a></li></ul></li><li><a href='#4-negative-and-error-cases-n'>4. Negative and error cases (N)</a></li><li><a href='#5-validation-cases-v'>5. Validation cases (V)</a></li><li><a href='#6-contract-cases-c'>6. Contract cases (C)</a></li><li><a href='#7-dialog-keyboard-matrix-k'>7. Dialog keyboard matrix (K)</a></li><li><a href='#8-case-docblock-every-test-starts-like-this'>8. Case docblock (every test starts like this)</a></li><li><a href='#9-closing-a-gap-and-open-points'>9. Closing a gap and open points</a></li><li><a href='#10-version-history'>10. Version history</a></li></ul></nav><div class='wrap'><h1 id="functional-test-cases-epic-usg-01-usage-metering-plans-quotas-and-billing-export">Functional test cases - EPIC-USG-01 Usage metering, plans, quotas and billing export</h1>
+<p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
+<h2 id="1-purpose-and-how-to-read-this">1. Purpose and how to read this</h2>
+<p>This document says, for each functional test case of the epic, what it does, what it expects, which data it needs and which sub-task makes it pass. The case list and the trace are those of the core test-case document; nothing is renamed. A case is a plan until a test with its <code>@tc</code> tag exists.</p>
+<p>Letters: J Jest or Vitest unit, P pytest API, E Playwright browser (the same IDs as the story test plan); N negative or error, V validation, C contract, K keyboard (dialogs). Security (S) and workflow (W) cases are written in their own steps.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Epic</td>
+<td>EPIC-USG-01 Usage metering, plans, quotas and billing export</td>
+</tr>
+<tr>
+<td>Stories</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>Core test-case document v0.1, stories v0.1, sub-task documents v0.1, high-fidelity pages, test data sets T1 to T6</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td>Not yet written; the case docblock below is what each test starts from</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-test-data-sets-used">2. Test data sets used</h2>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 Accounts by actor</td>
+<td>Every case: the demo account of the role in the Given step</td>
+</tr>
+<tr>
+<td>T2 Tenants and workspaces</td>
+<td>Tenant separation and any case that names another tenant</td>
+</tr>
+<tr>
+<td>T3 States</td>
+<td>Error and edge cases: suspended, being deleted, locked and similar states</td>
+</tr>
+<tr>
+<td>T4 Platform masters</td>
+<td>Plans, the stub AI provider and the golden-set shell</td>
+</tr>
+<tr>
+<td>T5 Sample documents</td>
+<td>Upload, validation, extraction, OCR, table, form and error cases (synthetic files only)</td>
+</tr>
+<tr>
+<td>T6 Volumes</td>
+<td>List, search and paging cases; built only when asked (--sets T6) - this epic has such cases</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-criterion-cases-j-p-e">3. Criterion cases (J, P, E)</h2>
+<h3 id="us-usg01-001-plans-and-quotas-screen-frontend">US-USG01-001 - Plans and Quotas screen (Frontend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-USG01-001-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-15-01</td>
+<td>Given Platform administrator (Full) is on the Plans and Quotas screen, when they use: Tabs Plans / Limits of a tenant; then switches the tab.</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>switches the tab.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-E01</td>
+<td>Playwright browser</td>
+<td>AC-PADM-15-01</td>
+<td>Given Platform administrator (Full) is on the Plans and Quotas screen, when they use: Tabs Plans / Limits of a tenant; then switches the tab.</td>
+<td>Playwright in the browser on the HF page HF-PADM-15-plans-and-quotas.html, screenshot kept</td>
+<td>switches the tab.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-15-02</td>
+<td>Given Platform administrator (Full) is on the Plans and Quotas screen, when they use: Edit (plan row); then drawer with validation (numbers or ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>drawer with validation (numbers or Agreed, pages not below documents, unique name), confirm, saves, highlights row, adds audit ... Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-E02</td>
+<td>Playwright browser</td>
+<td>AC-PADM-15-02</td>
+<td>Given Platform administrator (Full) is on the Plans and Quotas screen, when they use: Edit (plan row); then drawer with validation (numbers or ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-15-plans-and-quotas.html, screenshot kept</td>
+<td>drawer with validation (numbers or Agreed, pages not below documents, unique name), confirm, saves, highlights row, adds audit ... Audit entry written.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-15-03</td>
+<td>Given Platform administrator (Full) is on the Plans and Quotas screen, when they use: New plan; then same drawer, creates a plan, audit row.</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>same drawer, creates a plan, audit row. Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-E03</td>
+<td>Playwright browser</td>
+<td>AC-PADM-15-03</td>
+<td>Given Platform administrator (Full) is on the Plans and Quotas screen, when they use: New plan; then same drawer, creates a plan, audit row.</td>
+<td>Playwright in the browser on the HF page HF-PADM-15-plans-and-quotas.html, screenshot kept</td>
+<td>same drawer, creates a plan, audit row. Audit entry written.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-J04</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-15-04</td>
+<td>Given Platform administrator (Full) is on the Plans and Quotas screen, when they use: Plan row menu &gt; Show its tenants; then opens Tenants.</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>opens Tenants.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-E04</td>
+<td>Playwright browser</td>
+<td>AC-PADM-15-04</td>
+<td>Given Platform administrator (Full) is on the Plans and Quotas screen, when they use: Plan row menu &gt; Show its tenants; then opens Tenants.</td>
+<td>Playwright in the browser on the HF page HF-PADM-15-plans-and-quotas.html, screenshot kept</td>
+<td>opens Tenants.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-J05</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-15-05</td>
+<td>Given Platform administrator (Full) is on the Plans and Quotas screen, when they use: Change tenant selector; then shows that tenant's plan and ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>shows that tenant's plan and limits. Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-E05</td>
+<td>Playwright browser</td>
+<td>AC-PADM-15-05</td>
+<td>Given Platform administrator (Full) is on the Plans and Quotas screen, when they use: Change tenant selector; then shows that tenant's plan and ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-15-plans-and-quotas.html, screenshot kept</td>
+<td>shows that tenant's plan and limits. Audit entry written.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-J06</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-15-06</td>
+<td>Given Platform administrator (Full) is on the Plans and Quotas screen, when they use: Limit Edit; then drawer; warn below stop, stop within plan ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>drawer; warn below stop, stop within plan allowance; marks row Changed. Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-E06</td>
+<td>Playwright browser</td>
+<td>AC-PADM-15-06</td>
+<td>Given Platform administrator (Full) is on the Plans and Quotas screen, when they use: Limit Edit; then drawer; warn below stop, stop within plan ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-15-plans-and-quotas.html, screenshot kept</td>
+<td>drawer; warn below stop, stop within plan allowance; marks row Changed. Audit entry written.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-J07</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-15-07</td>
+<td>Given Platform administrator (Full) is on the Plans and Quotas screen, when they use: Save; then confirm, commits limits, audit row.</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>confirm, commits limits, audit row. Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-E07</td>
+<td>Playwright browser</td>
+<td>AC-PADM-15-07</td>
+<td>Given Platform administrator (Full) is on the Plans and Quotas screen, when they use: Save; then confirm, commits limits, audit row.</td>
+<td>Playwright in the browser on the HF page HF-PADM-15-plans-and-quotas.html, screenshot kept</td>
+<td>confirm, commits limits, audit row. Audit entry written.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-J08</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-15-08</td>
+<td>Given the Plans and Quotas screen is open for an allowed role; then modules on (Column): Which modules each plan switches on.</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>modules on (Column): Which modules each plan switches on.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-E08</td>
+<td>Playwright browser</td>
+<td>AC-PADM-15-08</td>
+<td>Given the Plans and Quotas screen is open for an allowed role; then modules on (Column): Which modules each plan switches on.</td>
+<td>Playwright in the browser on the HF page HF-PADM-15-plans-and-quotas.html, screenshot kept</td>
+<td>modules on (Column): Which modules each plan switches on.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-J09</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-15-09</td>
+<td>Given the Plans and Quotas screen is open for an allowed role; then tenant limits (Tab): Limits of one tenant and the amount used.</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>tenant limits (Tab): Limits of one tenant and the amount used.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-E09</td>
+<td>Playwright browser</td>
+<td>AC-PADM-15-09</td>
+<td>Given the Plans and Quotas screen is open for an allowed role; then tenant limits (Tab): Limits of one tenant and the amount used.</td>
+<td>Playwright in the browser on the HF page HF-PADM-15-plans-and-quotas.html, screenshot kept</td>
+<td>tenant limits (Tab): Limits of one tenant and the amount used.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-J10</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-15-10</td>
+<td>Given the Plans and Quotas screen is open for an allowed role; then warn at (Column): The share of a limit at which the tenant is warned; new work ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>warn at (Column): The share of a limit at which the tenant is warned; new work stops at the limit.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-E10</td>
+<td>Playwright browser</td>
+<td>AC-PADM-15-10</td>
+<td>Given the Plans and Quotas screen is open for an allowed role; then warn at (Column): The share of a limit at which the tenant is warned; new work ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-15-plans-and-quotas.html, screenshot kept</td>
+<td>warn at (Column): The share of a limit at which the tenant is warned; new work stops at the limit.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-J11</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-15-11</td>
+<td>Given the Plans and Quotas screen is open for an allowed role; then plan change (Note): A change takes effect at once or at the start of the next ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>plan change (Note): A change takes effect at once or at the start of the next period, as the operator chooses; it is recorded. Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-001-E11</td>
+<td>Playwright browser</td>
+<td>AC-PADM-15-11</td>
+<td>Given the Plans and Quotas screen is open for an allowed role; then plan change (Note): A change takes effect at once or at the start of the next ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-15-plans-and-quotas.html, screenshot kept</td>
+<td>plan change (Note): A change takes effect at once or at the start of the next period, as the operator chooses; it is recorded. Audit entry written.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-usg01-002-usage-and-billing-export-screen-frontend">US-USG01-002 - Usage and Billing Export screen (Frontend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-USG01-002-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-16-01</td>
+<td>Given Platform administrator (Full), Tenant administrator (View) is on the Usage and Billing Export screen, when they use: Tabs Usage / Monthly ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>switches tab.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-002-E01</td>
+<td>Playwright browser</td>
+<td>AC-PADM-16-01</td>
+<td>Given Platform administrator (Full), Tenant administrator (View) is on the Usage and Billing Export screen, when they use: Tabs Usage / Monthly ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-16-usage-and-billing-export.html, screenshot kept</td>
+<td>switches tab.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-002-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-16-02</td>
+<td>Given Platform administrator (Full), Tenant administrator (View) is on the Usage and Billing Export screen, when they use: Records / Show records; ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>drawer with sample usage records.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-002-E02</td>
+<td>Playwright browser</td>
+<td>AC-PADM-16-02</td>
+<td>Given Platform administrator (Full), Tenant administrator (View) is on the Usage and Billing Export screen, when they use: Records / Show records; ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-16-usage-and-billing-export.html, screenshot kept</td>
+<td>drawer with sample usage records.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-002-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-16-03</td>
+<td>Given Platform administrator (Full), Tenant administrator (View) is on the Usage and Billing Export screen, when they use: Download (statement); then ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>toast: statement would be downloaded; audit row. Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-002-E03</td>
+<td>Playwright browser</td>
+<td>AC-PADM-16-03</td>
+<td>Given Platform administrator (Full), Tenant administrator (View) is on the Usage and Billing Export screen, when they use: Download (statement); then ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-16-usage-and-billing-export.html, screenshot kept</td>
+<td>toast: statement would be downloaded; audit row. Audit entry written.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-002-J04</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-16-04</td>
+<td>Given Platform administrator (Full), Tenant administrator (View) is on the Usage and Billing Export screen, when they use: Export for billing / ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>confirm, toast about spreadsheet, audit row. Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-002-E04</td>
+<td>Playwright browser</td>
+<td>AC-PADM-16-04</td>
+<td>Given Platform administrator (Full), Tenant administrator (View) is on the Usage and Billing Export screen, when they use: Export for billing / ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-16-usage-and-billing-export.html, screenshot kept</td>
+<td>confirm, toast about spreadsheet, audit row. Audit entry written.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-002-J05</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-16-05</td>
+<td>Given Platform administrator (Full), Tenant administrator (View) is on the Usage and Billing Export screen, when they use: Installation selector ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>shows expiry, features, volume.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-002-E05</td>
+<td>Playwright browser</td>
+<td>AC-PADM-16-05</td>
+<td>Given Platform administrator (Full), Tenant administrator (View) is on the Usage and Billing Export screen, when they use: Installation selector ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-16-usage-and-billing-export.html, screenshot kept</td>
+<td>shows expiry, features, volume.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-002-J06</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-16-06</td>
+<td>Given the Usage and Billing Export screen is open for an allowed role; then records behind a figure (Button): Every figure can be traced to the ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>records behind a figure (Button): Every figure can be traced to the records behind it.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-002-E06</td>
+<td>Playwright browser</td>
+<td>AC-PADM-16-06</td>
+<td>Given the Usage and Billing Export screen is open for an allowed role; then records behind a figure (Button): Every figure can be traced to the ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-16-usage-and-billing-export.html, screenshot kept</td>
+<td>records behind a figure (Button): Every figure can be traced to the records behind it.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-002-FE-01</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-usg01-003-usage-and-billing-export-screen-frontend">US-USG01-003 - Usage and Billing Export screen (Frontend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-USG01-003-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-TADM-16-01</td>
+<td>Given Platform administrator (Full), Tenant administrator (View) is on the Usage and Billing Export screen, when they use: Tabs Usage / Monthly ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>switches tab.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-003-E01</td>
+<td>Playwright browser</td>
+<td>AC-TADM-16-01</td>
+<td>Given Platform administrator (Full), Tenant administrator (View) is on the Usage and Billing Export screen, when they use: Tabs Usage / Monthly ...</td>
+<td>Playwright in the browser on the HF page HF-TADM-16-usage-and-billing-export.html, screenshot kept</td>
+<td>switches tab.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-003-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-TADM-16-02</td>
+<td>Given Platform administrator (Full), Tenant administrator (View) is on the Usage and Billing Export screen, when they use: Records / Show records; ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>drawer with sample usage records.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-003-E02</td>
+<td>Playwright browser</td>
+<td>AC-TADM-16-02</td>
+<td>Given Platform administrator (Full), Tenant administrator (View) is on the Usage and Billing Export screen, when they use: Records / Show records; ...</td>
+<td>Playwright in the browser on the HF page HF-TADM-16-usage-and-billing-export.html, screenshot kept</td>
+<td>drawer with sample usage records.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-003-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-TADM-16-03</td>
+<td>Given Platform administrator (Full), Tenant administrator (View) is on the Usage and Billing Export screen, when they use: Download (statement); then ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>toast: statement would be downloaded; audit row. Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-003-E03</td>
+<td>Playwright browser</td>
+<td>AC-TADM-16-03</td>
+<td>Given Platform administrator (Full), Tenant administrator (View) is on the Usage and Billing Export screen, when they use: Download (statement); then ...</td>
+<td>Playwright in the browser on the HF page HF-TADM-16-usage-and-billing-export.html, screenshot kept</td>
+<td>toast: statement would be downloaded; audit row. Audit entry written.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-003-J04</td>
+<td>Jest or Vitest unit</td>
+<td>AC-TADM-16-04</td>
+<td>Given Platform administrator (Full), Tenant administrator (View) is on the Usage and Billing Export screen, when they use: Export for billing / ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>confirm, toast about spreadsheet, audit row. Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-003-E04</td>
+<td>Playwright browser</td>
+<td>AC-TADM-16-04</td>
+<td>Given Platform administrator (Full), Tenant administrator (View) is on the Usage and Billing Export screen, when they use: Export for billing / ...</td>
+<td>Playwright in the browser on the HF page HF-TADM-16-usage-and-billing-export.html, screenshot kept</td>
+<td>confirm, toast about spreadsheet, audit row. Audit entry written.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-003-J05</td>
+<td>Jest or Vitest unit</td>
+<td>AC-TADM-16-05</td>
+<td>Given Platform administrator (Full), Tenant administrator (View) is on the Usage and Billing Export screen, when they use: Installation selector ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>shows expiry, features, volume.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-USG01-003-E05</td>
+<td>Playwright browser</td>
+<td>AC-TADM-16-05</td>
+<td>Given Platform administrator (Full), Tenant administrator (View) is on the Usage and Billing Export screen, when they use: Installation selector ...</td>
+<td>Playwright in the browser on the HF page HF-TADM-16-usage-and-billing-export.html, screenshot kept</td>
+<td>shows expiry, features, volume.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-USG01-003-FE-01</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-usg01-004-usage-metering-server-rules-backend">US-USG01-004 - Usage metering: server rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-USG01-004-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-USG-01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Usage metering (BIL-01); when the caller uses it, a job that is ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Usage metering (BIL-01); when the caller uses ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-004-BE-02</td>
+</tr>
+<tr>
+<td>TC-USG01-004-P01</td>
+<td>pytest API</td>
+<td>AC-USG-01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Usage metering (BIL-01); when the caller uses it, a job that is ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-USG-06</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Usage metering (BIL-01); when the caller uses ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-USG01-004-BE-02</td>
+</tr>
+<tr>
+<td>TC-USG01-004-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-USG-02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Usage metering (BIL-01); when the caller uses it, counts will be ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Usage metering (BIL-01); when the caller uses ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-004-BE-02</td>
+</tr>
+<tr>
+<td>TC-USG01-004-P02</td>
+<td>pytest API</td>
+<td>AC-USG-02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Usage metering (BIL-01); when the caller uses it, counts will be ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-USG-06</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Usage metering (BIL-01); when the caller uses ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T4 (plans, stub provider)</td>
+<td>ST-USG01-004-BE-02</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-usg01-005-quotas-limits-server-rules-backend">US-USG01-005 - Quotas &amp; limits: server rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-USG01-005-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-USG-03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Quotas &amp; limits (BIL-02); when the caller uses it, a tenant will be ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Quotas &amp; limits (BIL-02); when the caller uses ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-005-BE-02</td>
+</tr>
+<tr>
+<td>TC-USG01-005-P01</td>
+<td>pytest API</td>
+<td>AC-USG-03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Quotas &amp; limits (BIL-02); when the caller uses it, a tenant will be ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-USG-04, API-USG-05</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Quotas &amp; limits (BIL-02); when the caller uses ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T4 (plans, stub provider)</td>
+<td>ST-USG01-005-BE-02</td>
+</tr>
+<tr>
+<td>TC-USG01-005-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-USG-04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Quotas &amp; limits (BIL-02); when the caller uses it, work already ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Quotas &amp; limits (BIL-02); when the caller uses ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-005-BE-02</td>
+</tr>
+<tr>
+<td>TC-USG01-005-P02</td>
+<td>pytest API</td>
+<td>AC-USG-04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Quotas &amp; limits (BIL-02); when the caller uses it, work already ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-USG-04, API-USG-05</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Quotas &amp; limits (BIL-02); when the caller uses ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-USG01-005-BE-02</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-usg01-006-plans-entitlements-server-rules-backend">US-USG01-006 - Plans &amp; entitlements: server rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-USG01-006-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-USG-05</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Plans &amp; entitlements (BIL-03); when the caller uses it, a request ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Plans &amp; entitlements (BIL-03); when the caller ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-006-BE-02</td>
+</tr>
+<tr>
+<td>TC-USG01-006-P01</td>
+<td>pytest API</td>
+<td>AC-USG-05</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Plans &amp; entitlements (BIL-03); when the caller uses it, a request ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-USG-01, API-USG-02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Plans &amp; entitlements (BIL-03); when the caller ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T4 (plans, stub provider)</td>
+<td>ST-USG01-006-BE-02</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-usg01-007-usage-reports-export-server-rules-backend">US-USG01-007 - Usage reports &amp; export: server rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-USG01-007-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-USG-06</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Usage reports &amp; export (BIL-04); when the caller uses it, the ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Usage reports &amp; export (BIL-04); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-007-BE-02</td>
+</tr>
+<tr>
+<td>TC-USG01-007-P01</td>
+<td>pytest API</td>
+<td>AC-USG-06</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Usage reports &amp; export (BIL-04); when the caller uses it, the ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-USG-07, API-USG-08</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Usage reports &amp; export (BIL-04); when the ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-USG01-007-BE-02</td>
+</tr>
+<tr>
+<td>TC-USG01-007-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-USG-07</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Usage reports &amp; export (BIL-04); when the caller uses it, the ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Usage reports &amp; export (BIL-04); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-007-BE-02</td>
+</tr>
+<tr>
+<td>TC-USG01-007-P02</td>
+<td>pytest API</td>
+<td>AC-USG-07</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Usage reports &amp; export (BIL-04); when the caller uses it, the ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-USG-07, API-USG-08</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Usage reports &amp; export (BIL-04); when the ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-USG01-007-BE-02</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-usg01-008-licence-management-on-premise-server-rules-backend">US-USG01-008 - Licence management (on-premise): server rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-USG01-008-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-USG-08</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Licence management (on-premise) (BIL-05); when the caller uses it, ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Licence management (on-premise) (BIL-05); when ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-008-BE-02</td>
+</tr>
+<tr>
+<td>TC-USG01-008-P01</td>
+<td>pytest API</td>
+<td>AC-USG-08</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Licence management (on-premise) (BIL-05); when the caller uses it, ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-USG-09, API-USG-10</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Licence management (on-premise) (BIL-05); when ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-USG01-008-BE-02</td>
+</tr>
+<tr>
+<td>TC-USG01-008-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-USG-09</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Licence management (on-premise) (BIL-05); when the caller uses it, ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Licence management (on-premise) (BIL-05); when ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-008-BE-02</td>
+</tr>
+<tr>
+<td>TC-USG01-008-P02</td>
+<td>pytest API</td>
+<td>AC-USG-09</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Licence management (on-premise) (BIL-05); when the caller uses it, ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-USG-09, API-USG-10</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Licence management (on-premise) (BIL-05); when ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-USG01-008-BE-02</td>
+</tr>
+<tr>
+<td>TC-USG01-008-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-USG-10</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Licence management (on-premise) (BIL-05); when the caller uses it, ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Licence management (on-premise) (BIL-05); when ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-USG01-008-BE-02</td>
+</tr>
+<tr>
+<td>TC-USG01-008-P03</td>
+<td>pytest API</td>
+<td>AC-USG-10</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Licence management (on-premise) (BIL-05); when the caller uses it, ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-USG-09, API-USG-10</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Licence management (on-premise) (BIL-05); when ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-USG01-008-BE-02</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-negative-and-error-cases-n">4. Negative and error cases (N)</h2>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Story</th>
+<th>Alternative flow</th>
+<th>Expected</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-USG01-001-N01</td>
+<td>US-USG01-001</td>
+<td>The server refuses the action (permission, validation or limit): the screen shows the message of the contract and keeps the user's input.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-002-N01</td>
+<td>US-USG01-002</td>
+<td>The server refuses the action (permission, validation or limit): the screen shows the message of the contract and keeps the user's input.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-003-N01</td>
+<td>US-USG01-003</td>
+<td>The server refuses the action (permission, validation or limit): the screen shows the message of the contract and keeps the user's input.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-004-N01</td>
+<td>US-USG01-004</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-004-N02</td>
+<td>US-USG01-004</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-004-N03</td>
+<td>US-USG01-004</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-004-N04</td>
+<td>US-USG01-004</td>
+<td>The tenant asks for a feature that is not in its plan: the request is refused with a message that names the plan needed.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-004-N05</td>
+<td>US-USG01-004</td>
+<td>A hard limit is reached: new requests are refused with the limit named and how to raise it, but work already accepted finishes.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-005-N01</td>
+<td>US-USG01-005</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-005-N02</td>
+<td>US-USG01-005</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-005-N03</td>
+<td>US-USG01-005</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-005-N04</td>
+<td>US-USG01-005</td>
+<td>The tenant asks for a feature that is not in its plan: the request is refused with a message that names the plan needed.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-005-N05</td>
+<td>US-USG01-005</td>
+<td>A hard limit is reached: new requests are refused with the limit named and how to raise it, but work already accepted finishes.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-006-N01</td>
+<td>US-USG01-006</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-006-N02</td>
+<td>US-USG01-006</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-006-N03</td>
+<td>US-USG01-006</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-006-N04</td>
+<td>US-USG01-006</td>
+<td>The tenant asks for a feature that is not in its plan: the request is refused with a message that names the plan needed.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-006-N05</td>
+<td>US-USG01-006</td>
+<td>A hard limit is reached: new requests are refused with the limit named and how to raise it, but work already accepted finishes.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-007-N01</td>
+<td>US-USG01-007</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-007-N02</td>
+<td>US-USG01-007</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-007-N03</td>
+<td>US-USG01-007</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-007-N04</td>
+<td>US-USG01-007</td>
+<td>The tenant asks for a feature that is not in its plan: the request is refused with a message that names the plan needed.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-007-N05</td>
+<td>US-USG01-007</td>
+<td>A hard limit is reached: new requests are refused with the limit named and how to raise it, but work already accepted finishes.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-008-N01</td>
+<td>US-USG01-008</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-008-N02</td>
+<td>US-USG01-008</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-008-N03</td>
+<td>US-USG01-008</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-008-N04</td>
+<td>US-USG01-008</td>
+<td>The tenant asks for a feature that is not in its plan: the request is refused with a message that names the plan needed.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-008-N05</td>
+<td>US-USG01-008</td>
+<td>A hard limit is reached: new requests are refused with the limit named and how to raise it, but work already accepted finishes.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-009-N01</td>
+<td>US-USG01-009</td>
+<td>A test fails: the owner of the contract is the first suspect (contract rule); the defect goes to the story that owns the contract.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-validation-cases-v">5. Validation cases (V)</h2>
+<p>Each case runs the five boundary checks on the field rule: at the limit, one over the limit, empty, wrong type, too long. The server answers 422 and names the field; the screen shows the same message beside the field.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Story</th>
+<th>Field rule</th>
+<th>Checks</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-USG01-001-V01</td>
+<td>US-USG01-001</td>
+<td>Any field: Type, length and format as in the contract -&gt; The server answers 422 with the field name</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-002-V01</td>
+<td>US-USG01-002</td>
+<td>Any field: Type, length and format as in the contract -&gt; The server answers 422 with the field name</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-003-V01</td>
+<td>US-USG01-003</td>
+<td>Any field: Type, length and format as in the contract -&gt; The server answers 422 with the field name</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-004-V01</td>
+<td>US-USG01-004</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-005-V01</td>
+<td>US-USG01-005</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-006-V01</td>
+<td>US-USG01-006</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-007-V01</td>
+<td>US-USG01-007</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-USG01-008-V01</td>
+<td>US-USG01-008</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-contract-cases-c">6. Contract cases (C)</h2>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Operation</th>
+<th>Layer</th>
+<th>Checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-USG01-001-C09</td>
+<td>API-USG-09</td>
+<td>GET /api/v1/usage/licences</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-001-C10</td>
+<td>API-USG-10</td>
+<td>PUT /api/v1/usage/licences/{licence_id}</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-001-C01</td>
+<td>API-USG-01</td>
+<td>GET /api/v1/usage/plans</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-001-C02</td>
+<td>API-USG-02</td>
+<td>POST /api/v1/usage/plans</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-001-C03</td>
+<td>API-USG-03</td>
+<td>PATCH /api/v1/usage/plans/{plan_id}</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-001-C04</td>
+<td>API-USG-04</td>
+<td>GET /api/v1/usage/tenants/{tenant_id}/quota</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-001-C05</td>
+<td>API-USG-05</td>
+<td>PUT /api/v1/usage/tenants/{tenant_id}/quota</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-002-C07</td>
+<td>API-USG-07</td>
+<td>GET /api/v1/usage/statements</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-002-C08</td>
+<td>API-USG-08</td>
+<td>POST /api/v1/usage/statements/exports</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-002-C06</td>
+<td>API-USG-06</td>
+<td>GET /api/v1/usage/summary</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-003-C07</td>
+<td>API-USG-07</td>
+<td>GET /api/v1/usage/statements</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-003-C08</td>
+<td>API-USG-08</td>
+<td>POST /api/v1/usage/statements/exports</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-003-C06</td>
+<td>API-USG-06</td>
+<td>GET /api/v1/usage/summary</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-004-C06</td>
+<td>API-USG-06</td>
+<td>GET /api/v1/usage/summary</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-005-C04</td>
+<td>API-USG-04</td>
+<td>GET /api/v1/usage/tenants/{tenant_id}/quota</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-005-C05</td>
+<td>API-USG-05</td>
+<td>PUT /api/v1/usage/tenants/{tenant_id}/quota</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-006-C01</td>
+<td>API-USG-01</td>
+<td>GET /api/v1/usage/plans</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-006-C02</td>
+<td>API-USG-02</td>
+<td>POST /api/v1/usage/plans</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-006-C03</td>
+<td>API-USG-03</td>
+<td>PATCH /api/v1/usage/plans/{plan_id}</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-007-C07</td>
+<td>API-USG-07</td>
+<td>GET /api/v1/usage/statements</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-007-C08</td>
+<td>API-USG-08</td>
+<td>POST /api/v1/usage/statements/exports</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-008-C09</td>
+<td>API-USG-09</td>
+<td>GET /api/v1/usage/licences</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-USG01-008-C10</td>
+<td>API-USG-10</td>
+<td>PUT /api/v1/usage/licences/{licence_id}</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-dialog-keyboard-matrix-k">7. Dialog keyboard matrix (K)</h2>
+<p>Four rules for every dialog or drawer: (1) first focus inside it; (2) Tab and Shift+Tab never leave it; (3) Escape does what the screen says; (4) on closing, focus returns to the control that opened it. The shared dialog component is tested once with a parametrised unit test over its variants; one dialog of each kind is opened in a real browser. A failing case is a defect, never an edited test.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Screen</th>
+<th>Dialog (HF state)</th>
+<th>1 First focus inside</th>
+<th>2 Tab trap</th>
+<th>3 Escape</th>
+<th>4 Focus returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-USG01-001-K01</td>
+<td>PADM-15</td>
+<td>When a plan change applies</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-USG01-001-K02</td>
+<td>PADM-15</td>
+<td>Limit below current use</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-USG01-001-K03</td>
+<td>PADM-15</td>
+<td>Plan in use cannot be deleted</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-USG01-002-K01</td>
+<td>PADM-16</td>
+<td>Records behind a figure</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-USG01-002-K02</td>
+<td>PADM-16</td>
+<td>Issue a statement</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-USG01-002-K03</td>
+<td>PADM-16</td>
+<td>Adjustment to an issued statement</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-USG01-002-K04</td>
+<td>PADM-16</td>
+<td>Export for billing</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-USG01-003-K01</td>
+<td>TADM-16</td>
+<td>Records behind a figure</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-USG01-003-K02</td>
+<td>TADM-16</td>
+<td>Export my usage</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-case-docblock-every-test-starts-like-this">8. Case docblock (every test starts like this)</h2>
+<pre><code>@tc TC-&lt;ID&gt; @story &lt;STORY&gt; @ac &lt;AC ID&gt; @subtask &lt;ST id&gt;
+In plain words: &lt;one sentence&gt;
+Data: &lt;test-data set name&gt;
+</code></pre>
+<p>Steps are Given / When / Then. The expected result names the visible outcome and, when the story writes data, the audit record.</p>
+<h2 id="9-closing-a-gap-and-open-points">9. Closing a gap and open points</h2>
+<p>A criterion that has only a Proposed case becomes a task in the next sprint with the case written first; the trace is then rebuilt and the state turns Automated.</p>
+<table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Suggested answer</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cases from the story text (N, V) have not been reviewed</td>
+<td><span class="blue">A tester removes a case that an automated case already covers and records why</span></td>
+<td>Tester</td>
+</tr>
+<tr>
+<td>Expected values use the wording of the criterion</td>
+<td><span class="blue">Exact messages and status codes are taken from the contract and the HF page when the test is written</span></td>
+<td>Developer</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-version-history">10. Version history</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>11 Dec 2026</td>
+<td>First draft generated from the core test cases, the stories, the sub-task cards and the HF pages; for review</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

@@ -1,0 +1,654 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Decisions taken</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Decisions taken</h1><p>PDF-Intelligence-platform</p></div></header><div class='layout nomenu'><div class='wrap'><h1 id="decisions-taken-pdf-intelligence-platform">Decisions taken - PDF-Intelligence-platform</h1>
+<p>Made from <code>ToDo/decisions.json</code>. Do not edit by hand: use <code>decisions.py</code>. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 62 rows.</p>
+<h2 id="taken">Taken</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Detail</th>
+<th>By</th>
+<th>Date</th>
+<th>Source</th>
+<th>Status</th>
+<th>Re-check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEC-02</td>
+<td>How PostgreSQL runs on AWS</td>
+<td>Amazon RDS; Aurora PostgreSQL; self-managed on EC2 / Closed: Amazon RDS for PostgreSQL in the production form on AWS; on Railway the demo uses its own PostgreSQL with pgvector (DEC-85)</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G1-02</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-03</td>
+<td>Message broker</td>
+<td>RabbitMQ on both options; SQS on AWS and RabbitMQ on-premise / Closed: RabbitMQ on both options; on Railway as an image service</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G1-03</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-04</td>
+<td>Search and vector engine</td>
+<td>OpenSearch on both options; pgvector in PostgreSQL for small vector sets / Closed: OpenSearch on both options; pgvector only for small vector sets; on Railway as an image service</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G1-04</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-07</td>
+<td>Stronger sign-in for platform administrators</td>
+<td>Rely on the sign-in service; add platform-side second factor / Closed: Platform-side second factor, enforced for platform administrators (authenticator app), in addition to any sign-in service</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G1-07</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-08</td>
+<td>Final CI/CD tool</td>
+<td>Jenkins (standard); GitHub Actions (alternative) / Closed: Jenkins as the standard, GitHub Actions optional; a Railway deploy path added for the demo</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G1-08</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-09</td>
+<td>Isolation tier KCHSL starts on</td>
+<td>Shared; dedicated database; dedicated deployment / Closed: Settled with DEC-25 and DEC-60 (shared tier); KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G1-09</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-10</td>
+<td>Container platform for the hosted form</td>
+<td>Kubernetes on EKS; ECS Fargate for the first stream / Closed: Kubernetes on EKS chosen; settled with DEC-65 / Closed: Production form on AWS: Kubernetes on EKS. Demo form: Railway services (DEC-85)</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G1-10</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-16</td>
+<td>Role switcher and tenant picker in the consoles (review P-D3, P-D4; OI-008)</td>
+<td>Decided by the product owner, 10 Dec 2026: no role switcher (one role per account); one tenant picker on Users and Roles, Sign-in and Application Keys and My pipelines. Not chosen: header switcher or header picker</td>
+<td>Product owner</td>
+<td>10 Dec 2026</td>
+<td>G1-16</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-17</td>
+<td>Who sets retention and branding (P-D7, T-D10; OI-009; CQ-04, CQ-24)</td>
+<td>[S] Decided by the product owner, 10 Dec 2026, KCHSL to confirm: the tenant sets retention and branding within plan limits, with a platform minimum and maximum for retention. Not chosen: platform keeps retention / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G1-17</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-18</td>
+<td>Tenant life cycle: suspended tenant, deletion wait, when a tenant becomes Active (P-D8, P-D9, P-D10; OI-010)</td>
+<td>Decided by the product owner, 10 Dec 2026: the tenant administrator may sign in while suspended, read-only for new work; Active after the first administrator signs in. [S] 30 days before removal, per tenant: our proposal, KCHSL to confirm / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G1-18</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-19</td>
+<td>Workspaces screens (P-D11; OI-011; FR-155)</td>
+<td>Decided by the product owner, 10 Dec 2026: not a Phase 1 screen; a count on Tenants and a scope in roles, managed through the API. Not chosen: a workspaces tree in both consoles</td>
+<td>Product owner</td>
+<td>10 Dec 2026</td>
+<td>G1-19</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-20</td>
+<td>Tenant export of usage and audit records (P-D22; OI-012)</td>
+<td>Decided by the product owner, 10 Dec 2026: the tenant exports its own records only, each export audited. Not chosen: view only</td>
+<td>Product owner</td>
+<td>10 Dec 2026</td>
+<td>G1-20</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-21</td>
+<td>Document Details, access view and lifecycle moves for the tenant (T-D3, T-D4, T-D5; OI-013; CQ-25)</td>
+<td>[S] Decided by the product owner, 10 Dec 2026, KCHSL to confirm: a side panel on Documents; lifecycle state read-only; access view not in Phase 1. Not chosen: a full page with an Access tab and state moves / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G1-21</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-22</td>
+<td>Analytics for the tenant administrator (T-D11; OI-014; CQ-16)</td>
+<td>[S] Decided by the product owner, 10 Dec 2026, KCHSL to confirm: own analytics through the API now, console screen in release 2. Not chosen: an Analytics screen in the tenant menu now / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G1-22</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-23</td>
+<td>Versions named in §9 are the current long-term-support lines and are re-confirmed at build start</td>
+<td>If wrong: Minor re-work of images and libraries / Closed: Confirmed by the product owner as the working basis</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G2-01</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-24</td>
+<td>A handful of tenants and a few thousand documents a month in the first year</td>
+<td>If wrong: Larger profile, more nodes, higher hosting cost / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G2-02</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-25</td>
+<td>KCHSL starts on the shared tier</td>
+<td>If wrong: Dedicated tier adds database and deployment effort / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G2-03</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-26</td>
+<td>One production installation in Mumbai serves the first tenants</td>
+<td>If wrong: Other regions need further installations / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G2-04</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-27</td>
+<td>Console users sign in through OIDC or SAML of the customer's service</td>
+<td>If wrong: Different method needs an adapter / Closed: Confirmed by the product owner as the working basis</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G2-05</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-28</td>
+<td>A host application can call the platform over the internet with HTTPS</td>
+<td>If wrong: VPN or private link adds set-up effort / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G2-06</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-30</td>
+<td>No data is migrated from any existing system</td>
+<td>If wrong: A migration tool and mapping would be added / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G2-08</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-31</td>
+<td>Production data is never copied to test environments</td>
+<td>If wrong: Masking tool and process would be needed / Closed: Confirmed by the product owner as the working basis</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G2-09</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-32</td>
+<td>Open-source libraries cover PDF, OCR, tables and scanning with licences that allow commercial redistribution</td>
+<td>If wrong: Some components replaced or licensed / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G2-10</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-34</td>
+<td>The console accessibility target is the same as the viewer's (WCAG 2.1 AA)</td>
+<td>If wrong: Console accessibility work is smaller or larger / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G2-12</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-35</td>
+<td>DPDP Act and GDPR work is deferred; hooks that the architecture needs are kept</td>
+<td>If wrong: Added scope if a regulator or customer requires conformance early / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G2-13</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-36</td>
+<td>Stream 1 delivers the APIs of all modules but screens only for A3 and A4</td>
+<td>If wrong: Reviewer and viewer screens in stream 1 add effort / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G2-14</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-37</td>
+<td>The monorepo is new; no existing repository is reused</td>
+<td>If wrong: Reuse would reduce effort and change the structure / Closed: Confirmed by the product owner as the working basis</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>G2-15</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-38</td>
+<td>First SDK languages: SDKs in Python and JavaScript/TypeScript; the REST API stays usable from PHP</td>
+<td>Team work says: Source document: PHP (Laravel) first for the KCHSL portal / FRD says: Python and JavaScript/TypeScript; no PHP anywhere (Q-002)</td>
+<td>Product owner</td>
+<td>9 Dec 2026</td>
+<td>DF-01</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-39</td>
+<td>Delivery order: Three streams in this order (§3, §7.4)</td>
+<td>Team work says: Source document: SDK first, screens later / FRD says: APIs and administration consoles first, then the SDK, then client-side screens (Q-011)</td>
+<td>Product owner</td>
+<td>9 Dec 2026</td>
+<td>DF-02</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-40</td>
+<td>Compliance: Deferred in §11; hooks kept; assumption G2-13</td>
+<td>Team work says: Source suggestion: build for DPDP Act and GDPR from the start / FRD says: Deferred unless the architecture would change; data location per tenant (Q-007)</td>
+<td>Product owner</td>
+<td>9 Dec 2026</td>
+<td>DF-03</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-41</td>
+<td>Languages: English only; resource files ready for more</td>
+<td>Team work says: Source suggestion: Hindi in the first release if needed / FRD says: English only for the first release (Q-006)</td>
+<td>Product owner</td>
+<td>9 Dec 2026</td>
+<td>DF-04</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-42</td>
+<td>Technology: Stack in §9; FRD to be updated to cite the stack</td>
+<td>Team work says: The FRD leaves technology to solutioning / FRD says: React, Node.js (NestJS) and PostgreSQL for the console and API layer, Python for AI and processing (answer to Q-002); first written as "MERN", which wrongly implied MongoDB</td>
+<td>Product owner</td>
+<td>9 Dec 2026</td>
+<td>DF-05</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-43</td>
+<td>Console framework and folders: Console on Next.js built as static files (CDN serving unchanged); folders as in §17; HLD v1.1</td>
+<td>Team work says: HLD v1.0 drew the console as React with Vite and <code>apps/console-web</code> at the root / FRD says: The structure checker profile is built for a Next.js front end with <code>frontend/</code> and <code>backend/</code> folders (Project Structure v1, PS-1 to PS-5)</td>
+<td>Product owner</td>
+<td>10 Dec 2026</td>
+<td>DF-06</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-44</td>
+<td>Tenant statuses: Onboarding added to the tenant life cycle in §18.2 and to the status values in Appendix A; Active when the first tenant administrator signs in</td>
+<td>Team work says: HLD §14 life cycle: Active, Suspended, Deleting, Removed / FRD says: FRD WF-04 and W22 show Onboarding, Active and Suspended</td>
+<td>Product owner</td>
+<td>10 Dec 2026</td>
+<td>DF-07</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-45</td>
+<td>Tenant analytics: [S] Tenant figures through the API now, console screen in release 2; §20.1 row stays as the end state</td>
+<td>Team work says: HLD §20.1 lists Analytics as "A3 (tenant sees its own)" / FRD says: The tenant administrator's information architecture has no Analytics screen (WF-19 is platform only)</td>
+<td>Product owner</td>
+<td>10 Dec 2026</td>
+<td>DF-08</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-46</td>
+<td>Hosting option for the first release: Option A, hosted by Deepmindz on AWS; Option B on-premise offered</td>
+<td>Effect if different: Option B adds installation, sizing and support effort / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>C-01</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-47</td>
+<td>Region: Mumbai first; each tenant decides</td>
+<td>Effect if different: Another region is another installation / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>C-02</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-48</td>
+<td>Who owns and pays for hosting and who operates it: Deepmindz for the hosted form; the customer for on-premise</td>
+<td>Effect if different: Staffing and cost model change / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>C-03</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-52</td>
+<td>Volumes: A few thousand documents a month; up to 1,000+ pages; a handful of tenants</td>
+<td>Effect if different: Sizing profile and cost / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>C-07</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-53</td>
+<td>Users and concurrency: Tens of console users per tenant; tens of concurrent API callers</td>
+<td>Effect if different: Sizing of API and workers / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>C-08</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-56</td>
+<td>Licences: Open-source components only; no commercial software licence passed on</td>
+<td>Effect if different: Licence cost / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>C-11</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-60</td>
+<td>Isolation tier of KCHSL: Shared</td>
+<td>Effect if different: Hosting cost, effort / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>C-15</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-63</td>
+<td>Connectivity: Public HTTPS; VPN or private link only on request</td>
+<td>Effect if different: Network set-up effort / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>C-18</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-64</td>
+<td>Compliance: DPDP Act and GDPR deferred</td>
+<td>Effect if different: Added scope / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>C-19</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-65</td>
+<td>Container platform: Kubernetes (EKS) for the hosted form</td>
+<td>Effect if different: Operations skills and cost / Closed: Confirmed as the working basis; settled with DEC-10; KCHSL to confirm at sign-off / Closed: Production form on AWS: Kubernetes (EKS); demo on Railway (DEC-85)</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>C-20</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-67</td>
+<td>Data migration: None</td>
+<td>Effect if different: Migration effort / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>C-22</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-68</td>
+<td>Browsers and devices: Latest two versions of Chrome, Edge, Firefox and Safari on desktop; tablets not targeted</td>
+<td>Effect if different: Test effort / Closed: Confirmed by the product owner as the working basis</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>C-23</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-69</td>
+<td>Release R1 scope in stream 1: R1 features (87) of all modules as APIs, plus the consoles; R2 and R3 later</td>
+<td>Effect if different: Estimate size / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>C-24</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-70</td>
+<td>Console accessibility: WCAG 2.1 AA for the console as well as the viewer</td>
+<td>Effect if different: Design and test effort / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>C-25</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-71</td>
+<td>Who sets retention: [S] Tenant sets retention and branding within plan limits; platform minimum and maximum for retention</td>
+<td>Effect if different: WF-05 and WF-27 rules, purge design / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>C-26</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-72</td>
+<td>Waiting period before a deleted tenant's data is removed: [S] 30 days, per tenant</td>
+<td>Effect if different: Storage held longer or shorter; notices / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>C-27</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-73</td>
+<td>Suspended tenant: Tenant administrator can sign in while suspended; no new documents or jobs; viewing, restore, removal and audit stay</td>
+<td>Effect if different: IBW6 steps move to the platform administrator if sign-in is refused / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>C-28</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-74</td>
+<td>Tenant analytics: [S] Through the API now; console screen in release 2</td>
+<td>Effect if different: One new screen and a re-estimate / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>C-29</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-75</td>
+<td>Document Details: [S] Side panel on Documents; lifecycle state read-only; access view later</td>
+<td>Effect if different: A full page adds about ten states of work / Closed: Confirmed by the product owner as the working basis; KCHSL to confirm at sign-off</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>C-30</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-76</td>
+<td>13 workflow-step-to-story mappings confirmed as proposed (W10-5, W12-7, W15-5, W16-5, W17-4, W17-6, W19-5, W20-4, W20-5, W20-7, W24-5, W32-7, W33-5)</td>
+<td>Includes the cross-module rows W20 (DEV to PIP), W32-7 (OPX to ADM), W33-5 (DEV to PIP); W20-7 audit entry stays with US-PIP01-008</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>REVIEW-13</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-79</td>
+<td>Extra performance test data approved: a 1,000-page file, a 5,000-document search set and a fake AI provider, built when coding starts; a real KCHSL 1,000-page sample replaces the generated file if provided</td>
+<td></td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>PERF-DATA</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-81</td>
+<td>Refresh-token records are kept in the platform database (not Redis)</td>
+<td>Confirmed by the product owner; removes the 'to confirm' marking in baseline SC-A07-09 and AC-SEC-PLT-59. The Security Baseline LLD gets a line naming the table</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>BASE-TOKEN</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-82</td>
+<td>Removing a role ends the user's sessions at once, through the shared session-end function</td>
+<td>Applies to identity stories US-IDN01-004 (lock-out) and US-IDN01-005 (role change); needs the IDN module reopened</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>BASE-IDN</td>
+<td>Taken</td>
+<td>Reopen IDN steps S16-S20, S23, S26 for module IDN</td>
+</tr>
+<tr>
+<td>DEC-83</td>
+<td>RTM Workflow test and Performance test columns are fed from tagged test files with the first sprint, not before</td>
+<td></td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>BASE-RTM</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-84</td>
+<td>HLD data dictionary has no table for sessions and refresh-token records; add one in the next HLD version</td>
+<td>Found while naming the refresh-token store (BASE-TOKEN). The platform LLD section 5 describes the records without table names / Closed: Sessions and refresh-token records will be added to the data dictionary in the HLD version after v1.5</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>BASE-TOKEN</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-85</td>
+<td>Demo environment on Railway with all functionality tested there (POC means the full set, not a subset); production on AWS later; on-premise offered. Same approach as FaceDetectionAPI</td>
+<td>Railway services: postgres (pgvector), redis, rabbitmq, opensearch, platform-api, event-worker, ai services, console-web. Production form on AWS (EKS, RDS) unchanged</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>ICR-03</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-86</td>
+<td>Railway plan and size for the full demo: OpenSearch and the five AI services need memory; confirm the plan and the monthly cost before the first deploy</td>
+<td>Railway Hobby also blocks outgoing mail ports; use an HTTPS mail service key if mail is needed in the demo / Closed: Full service list accepted; Pro plan; data services first, then back end and console, AI services and OpenSearch as their code arrives. Plan and size confirmed at the first deploy; monthly cost stays open until then. Railway project not yet created</td>
+<td>Product owner</td>
+<td>13 Dec 2026</td>
+<td>ICR-03</td>
+<td>Taken</td>
+<td></td>
+</tr>
+</tbody>
+</table></div></div><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

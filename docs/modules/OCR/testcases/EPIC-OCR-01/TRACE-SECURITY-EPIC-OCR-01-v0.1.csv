@@ -1,0 +1,19 @@
+﻿Epic,Story,Criterion,Test case,State,OWASP code,Where
+EPIC-OCR-01,US-OCR01-001,shared control: AC-SEC-PADM-02-01,TC-OCR01-001-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-OCR-01,US-OCR01-001,shared control: AC-SEC-PADM-02-02,TC-OCR01-001-S02,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-OCR-01,US-OCR01-002,AC-SEC-OCR-01,TC-OCR01-002-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-OCR-01,US-OCR01-002,AC-SEC-OCR-02,TC-OCR01-002-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-OCR-01,US-OCR01-002,AC-SEC-OCR-03,TC-OCR01-002-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-OCR-01,US-OCR01-002,AC-SEC-OCR-04,TC-OCR01-002-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-OCR-01,US-OCR01-008,AC-SEC-PADM-22-01,TC-OCR01-008-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-OCR-01,US-OCR01-008,AC-SEC-PADM-22-02,TC-OCR01-008-S02,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-OCR-01,US-OCR01-008,AC-SEC-PADM-22-03,TC-OCR01-008-S03,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-OCR-01,US-OCR01-008,AC-SEC-PADM-22-04,TC-OCR01-008-S04,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-OCR-01,US-OCR01-008,AC-SEC-PADM-22-05,TC-OCR01-008-S05,Proposed,A08,API test (pytest or Jest) against the contract
+EPIC-OCR-01,US-OCR01-008,AC-SEC-PADM-22-06,TC-OCR01-008-S06,Proposed,A10,API test (pytest or Jest) against the contract
+EPIC-OCR-01,US-OCR01-010,shared control: AC-SEC-ADM-01,TC-OCR01-010-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-OCR-01,US-OCR01-010,shared control: AC-SEC-ADM-02,TC-OCR01-010-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-OCR-01,US-OCR01-010,shared control: AC-SEC-ADM-03,TC-OCR01-010-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-OCR-01,US-OCR01-010,shared control: AC-SEC-ADM-04,TC-OCR01-010-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-OCR-01,,,TC-SEC01-OCR01-S90,Proposed,A03,API sweep
+EPIC-OCR-01,,,TC-SEC01-OCR01-S91,Proposed,A01,API

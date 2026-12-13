@@ -1,0 +1,2395 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Functional test cases - EPIC-IDN-01</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Functional test cases - EPIC-IDN-01</h1><p>PDF Intelligence Platform, v0.1</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-and-how-to-read-this'>1. Purpose and how to read this</a></li><li><a href='#2-test-data-sets-used'>2. Test data sets used</a></li><li><a href='#3-criterion-cases-j-p-e'>3. Criterion cases (J, P, E)</a><ul><li><a href='#us-idn01-002-users-and-roles-screen-frontend'>US-IDN01-002 - Users and Roles screen (Frontend)</a></li><li><a href='#us-idn01-003-sign-in-and-application-keys-screen-frontend'>US-IDN01-003 - Sign-in and Application Keys screen (Frontend)</a></li><li><a href='#us-idn01-004-security-settings-screen-frontend'>US-IDN01-004 - Security Settings screen (Frontend)</a></li><li><a href='#us-idn01-005-users-and-roles-screen-frontend'>US-IDN01-005 - Users and Roles screen (Frontend)</a></li><li><a href='#us-idn01-006-sign-in-and-application-keys-screen-frontend'>US-IDN01-006 - Sign-in and Application Keys screen (Frontend)</a></li><li><a href='#us-idn01-007-application-authentication-server-rules-backend'>US-IDN01-007 - Application authentication: server rules (Backend)</a></li><li><a href='#us-idn01-008-user-identity-federation-server-rules-backend'>US-IDN01-008 - User identity federation: server rules (Backend)</a></li><li><a href='#us-idn01-009-role-based-access-control-server-rules-backend'>US-IDN01-009 - Role-based access control: server rules (Backend)</a></li><li><a href='#us-idn01-010-fine-grained-permissions-server-rules-backend'>US-IDN01-010 - Fine-grained permissions: server rules (Backend)</a></li><li><a href='#us-idn01-011-map-host-roles-server-rules-backend'>US-IDN01-011 - Map host roles: server rules (Backend)</a></li><li><a href='#us-idn01-012-encryption-platform-rules-backend'>US-IDN01-012 - Encryption: platform rules (Backend)</a></li><li><a href='#us-idn01-013-secure-links-server-rules-backend'>US-IDN01-013 - Secure links: server rules (Backend)</a></li><li><a href='#us-idn01-014-ip-allow-listing-network-controls-platform-rules-backend'>US-IDN01-014 - IP allow-listing &amp; network controls: platform rules (Backend)</a></li></ul></li><li><a href='#4-negative-and-error-cases-n'>4. Negative and error cases (N)</a></li><li><a href='#5-validation-cases-v'>5. Validation cases (V)</a></li><li><a href='#6-contract-cases-c'>6. Contract cases (C)</a></li><li><a href='#7-dialog-keyboard-matrix-k'>7. Dialog keyboard matrix (K)</a></li><li><a href='#8-case-docblock-every-test-starts-like-this'>8. Case docblock (every test starts like this)</a></li><li><a href='#9-closing-a-gap-and-open-points'>9. Closing a gap and open points</a></li><li><a href='#10-version-history'>10. Version history</a></li></ul></nav><div class='wrap'><h1 id="functional-test-cases-epic-idn-01-sign-in-users-roles-keys-and-security-settings">Functional test cases - EPIC-IDN-01 Sign-in, users, roles, keys and security settings</h1>
+<p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
+<h2 id="1-purpose-and-how-to-read-this">1. Purpose and how to read this</h2>
+<p>This document says, for each functional test case of the epic, what it does, what it expects, which data it needs and which sub-task makes it pass. The case list and the trace are those of the core test-case document; nothing is renamed. A case is a plan until a test with its <code>@tc</code> tag exists.</p>
+<p>Letters: J Jest or Vitest unit, P pytest API, E Playwright browser (the same IDs as the story test plan); N negative or error, V validation, C contract, K keyboard (dialogs). Security (S) and workflow (W) cases are written in their own steps.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Epic</td>
+<td>EPIC-IDN-01 Sign-in, users, roles, keys and security settings</td>
+</tr>
+<tr>
+<td>Stories</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>Core test-case document v0.1, stories v0.1, sub-task documents v0.1, high-fidelity pages, test data sets T1 to T6</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td>Not yet written; the case docblock below is what each test starts from</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-test-data-sets-used">2. Test data sets used</h2>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 Accounts by actor</td>
+<td>Every case: the demo account of the role in the Given step</td>
+</tr>
+<tr>
+<td>T2 Tenants and workspaces</td>
+<td>Tenant separation and any case that names another tenant</td>
+</tr>
+<tr>
+<td>T3 States</td>
+<td>Error and edge cases: suspended, being deleted, locked and similar states</td>
+</tr>
+<tr>
+<td>T4 Platform masters</td>
+<td>Plans, the stub AI provider and the golden-set shell</td>
+</tr>
+<tr>
+<td>T5 Sample documents</td>
+<td>Upload, validation, extraction, OCR, table, form and error cases (synthetic files only)</td>
+</tr>
+<tr>
+<td>T6 Volumes</td>
+<td>List, search and paging cases; built only when asked (--sets T6)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-criterion-cases-j-p-e">3. Criterion cases (J, P, E)</h2>
+<h3 id="us-idn01-002-users-and-roles-screen-frontend">US-IDN01-002 - Users and Roles screen (Frontend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-002-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-07-01</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Add user; then side panel with ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>side panel with checks for the name, a valid e-mail and a duplicate e-mail.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-E01</td>
+<td>Playwright browser</td>
+<td>AC-PADM-07-01</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Add user; then side panel with ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-07-users-and-roles.html, screenshot kept</td>
+<td>side panel with checks for the name, a valid e-mail and a duplicate e-mail.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-07-02</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Change role / Suspend access / Send ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>updates the user and says it is recorded. Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-E02</td>
+<td>Playwright browser</td>
+<td>AC-PADM-07-02</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Change role / Suspend access / Send ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-07-users-and-roles.html, screenshot kept</td>
+<td>updates the user and says it is recorded. Audit entry written.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-07-03</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Roles tab: New custom role; then ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>side panel; name required; rights ticked; the role appears in the list.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-E03</td>
+<td>Playwright browser</td>
+<td>AC-PADM-07-03</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Roles tab: New custom role; then ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-07-users-and-roles.html, screenshot kept</td>
+<td>side panel; name required; rights ticked; the role appears in the list.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-J04</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-07-04</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Search, Role and Status filters, ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>work on the sample users.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-E04</td>
+<td>Playwright browser</td>
+<td>AC-PADM-07-04</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Search, Role and Status filters, ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-07-users-and-roles.html, screenshot kept</td>
+<td>work on the sample users.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-J05</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-07-05</td>
+<td>Given the Users and Roles screen is open for an allowed role; then host role mapping (Tab): Maps each role of the consuming application to platform ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>host role mapping (Tab): Maps each role of the consuming application to platform roles.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-E05</td>
+<td>Playwright browser</td>
+<td>AC-PADM-07-05</td>
+<td>Given the Users and Roles screen is open for an allowed role; then host role mapping (Tab): Maps each role of the consuming application to platform ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-07-users-and-roles.html, screenshot kept</td>
+<td>host role mapping (Tab): Maps each role of the consuming application to platform roles.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-J06</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-07-06</td>
+<td>Given the Users and Roles screen is open for an allowed role; then tenant picker (Selector): Platform administrator only: chooses which tenant's ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>tenant picker (Selector): Platform administrator only: chooses which tenant's users are shown.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-E06</td>
+<td>Playwright browser</td>
+<td>AC-PADM-07-06</td>
+<td>Given the Users and Roles screen is open for an allowed role; then tenant picker (Selector): Platform administrator only: chooses which tenant's ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-07-users-and-roles.html, screenshot kept</td>
+<td>tenant picker (Selector): Platform administrator only: chooses which tenant's users are shown.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-J07</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-07-07</td>
+<td>Given the Users and Roles screen is open for an allowed role; then unmapped roles (Note): An unmapped host role gets only the minimum rights; a ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>unmapped roles (Note): An unmapped host role gets only the minimum rights; a changed mapping applies at the next sign-in. Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-E07</td>
+<td>Playwright browser</td>
+<td>AC-PADM-07-07</td>
+<td>Given the Users and Roles screen is open for an allowed role; then unmapped roles (Note): An unmapped host role gets only the minimum rights; a ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-07-users-and-roles.html, screenshot kept</td>
+<td>unmapped roles (Note): An unmapped host role gets only the minimum rights; a changed mapping applies at the next sign-in. Audit entry written.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-J08</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-07-08</td>
+<td>Given the Users and Roles screen is open for an allowed role; then session notice (Note): The confirm dialog for Change role and Suspend acc ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>the confirm dialog of Change role and Suspend access says that the user's open sessions end immediately.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-002-FE-05</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-E08</td>
+<td>Playwright browser</td>
+<td>AC-PADM-07-08</td>
+<td>Given the Users and Roles screen is open for an allowed role; then session notice (Note): The confirm dialog for Change role and Suspend acc ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-07-users-and-roles.html, screenshot kept</td>
+<td>the confirm dialog of Change role and Suspend access says that the user's open sessions end immediately.</td>
+<td>T1 accounts</td>
+<td>ST-IDN01-002-FE-05</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-idn01-003-sign-in-and-application-keys-screen-frontend">US-IDN01-003 - Sign-in and Application Keys screen (Frontend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-003-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-08-01</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: Tabs Application keys ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>switch tab.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-E01</td>
+<td>Playwright browser</td>
+<td>AC-PADM-08-01</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: Tabs Application keys ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-08-sign-in-and-application-keys.html, screenshot kept</td>
+<td>switch tab.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-08-02</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: New key; then drawer ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>a drawer shows the secret once; afterwards only a masked value is shown.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-E02</td>
+<td>Playwright browser</td>
+<td>AC-PADM-08-02</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: New key; then drawer ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-08-sign-in-and-application-keys.html, screenshot kept</td>
+<td>a drawer shows the secret once; afterwards only a masked value is shown.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-08-03</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: Cancel key; then ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>danger confirm, status becomes Cancelled.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-E03</td>
+<td>Playwright browser</td>
+<td>AC-PADM-08-03</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: Cancel key; then ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-08-sign-in-and-application-keys.html, screenshot kept</td>
+<td>danger confirm, status becomes Cancelled.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-J04</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-08-04</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: Single sign-in Save / ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>validates issuer, certificate and attributes, saves, toast; test shows a toast.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-E04</td>
+<td>Playwright browser</td>
+<td>AC-PADM-08-04</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: Single sign-in Save / ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-08-sign-in-and-application-keys.html, screenshot kept</td>
+<td>validates issuer, certificate and attributes, saves, toast; test shows a toast.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-J05</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-08-05</td>
+<td>Given the Sign-in and Application Keys screen is open for an allowed role; then last used (Column): Shows when each key was last used.</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>last used (Column): Shows when each key was last used.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-E05</td>
+<td>Playwright browser</td>
+<td>AC-PADM-08-05</td>
+<td>Given the Sign-in and Application Keys screen is open for an allowed role; then last used (Column): Shows when each key was last used.</td>
+<td>Playwright in the browser on the HF page HF-PADM-08-sign-in-and-application-keys.html, screenshot kept</td>
+<td>last used (Column): Shows when each key was last used.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-J06</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-08-06</td>
+<td>Given the Sign-in and Application Keys screen is open for an allowed role; then application name (Field): Keys are issued per tenant and per ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>application name (Field): Keys are issued per tenant and per application.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-E06</td>
+<td>Playwright browser</td>
+<td>AC-PADM-08-06</td>
+<td>Given the Sign-in and Application Keys screen is open for an allowed role; then application name (Field): Keys are issued per tenant and per ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-08-sign-in-and-application-keys.html, screenshot kept</td>
+<td>application name (Field): Keys are issued per tenant and per application.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-J07</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-08-07</td>
+<td>Given the Sign-in and Application Keys screen is open for an allowed role; then method (Choice): Access key, client credential or signed request.</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>method (Choice): Access key, client credential or signed request.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-E07</td>
+<td>Playwright browser</td>
+<td>AC-PADM-08-07</td>
+<td>Given the Sign-in and Application Keys screen is open for an allowed role; then method (Choice): Access key, client credential or signed request.</td>
+<td>Playwright in the browser on the HF page HF-PADM-08-sign-in-and-application-keys.html, screenshot kept</td>
+<td>method (Choice): Access key, client credential or signed request.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-J08</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-08-08</td>
+<td>Given the Sign-in and Application Keys screen is open for an allowed role; then allowed operations and expiry (Fields): Optional list of operations ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>allowed operations and expiry (Fields): Optional list of operations and optional expiry date.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-003-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-E08</td>
+<td>Playwright browser</td>
+<td>AC-PADM-08-08</td>
+<td>Given the Sign-in and Application Keys screen is open for an allowed role; then allowed operations and expiry (Fields): Optional list of operations ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-08-sign-in-and-application-keys.html, screenshot kept</td>
+<td>allowed operations and expiry (Fields): Optional list of operations and optional expiry date.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-003-FE-01</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-idn01-004-security-settings-screen-frontend">US-IDN01-004 - Security Settings screen (Frontend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-004-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-09-01</td>
+<td>Given Platform administrator (Full) is on the Security Settings screen, when they use: Encryption and secure-link lists; then editable; Save checks ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>editable; Save checks default lifetime is not longer than the longest.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-004-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-E01</td>
+<td>Playwright browser</td>
+<td>AC-PADM-09-01</td>
+<td>Given Platform administrator (Full) is on the Security Settings screen, when they use: Encryption and secure-link lists; then editable; Save checks ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-09-security-settings.html, screenshot kept</td>
+<td>editable; Save checks default lifetime is not longer than the longest.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-004-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-09-02</td>
+<td>Given Platform administrator (Full) is on the Security Settings screen, when they use: Add address / Remove; then drawer with address or range ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>drawer with address or range validation and duplicate check; Remove asks to confirm.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-004-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-E02</td>
+<td>Playwright browser</td>
+<td>AC-PADM-09-02</td>
+<td>Given Platform administrator (Full) is on the Security Settings screen, when they use: Add address / Remove; then drawer with address or range ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-09-security-settings.html, screenshot kept</td>
+<td>drawer with address or range validation and duplicate check; Remove asks to confirm.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-004-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-09-03</td>
+<td>Given Platform administrator (Full) is on the Security Settings screen, when they use: Save; then if the list would not include the admin's own ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>if the list would not include the admin's own address a warning dialog offers Back or Save anyway.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-004-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-E03</td>
+<td>Playwright browser</td>
+<td>AC-PADM-09-03</td>
+<td>Given Platform administrator (Full) is on the Security Settings screen, when they use: Save; then if the list would not include the admin's own ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-09-security-settings.html, screenshot kept</td>
+<td>if the list would not include the admin's own address a warning dialog offers Back or Save anyway.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-004-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-J04</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-09-04</td>
+<td>Given Platform administrator (Full) is on the Security Settings screen, when they use: Discard changes; then restores the saved settings.</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>restores the saved settings. Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-004-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-E04</td>
+<td>Playwright browser</td>
+<td>AC-PADM-09-04</td>
+<td>Given Platform administrator (Full) is on the Security Settings screen, when they use: Discard changes; then restores the saved settings.</td>
+<td>Playwright in the browser on the HF page HF-PADM-09-security-settings.html, screenshot kept</td>
+<td>restores the saved settings. Audit entry written.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-004-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-J05</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-09-05</td>
+<td>Given the Security Settings screen is open for an allowed role; then link lifetimes (Fields): Default and longest lifetime of signed download and ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>link lifetimes (Fields): Default and longest lifetime of signed download and preview links.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-004-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-E05</td>
+<td>Playwright browser</td>
+<td>AC-PADM-09-05</td>
+<td>Given the Security Settings screen is open for an allowed role; then link lifetimes (Fields): Default and longest lifetime of signed download and ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-09-security-settings.html, screenshot kept</td>
+<td>link lifetimes (Fields): Default and longest lifetime of signed download and preview links.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-004-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-J06</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-09-06</td>
+<td>Given the Security Settings screen is open for an allowed role; then link rules (Note): One item per link; expired or changed links refused; links ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>link rules (Note): One item per link; expired or changed links refused; links can be cancelled and every use recorded. Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-004-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-E06</td>
+<td>Playwright browser</td>
+<td>AC-PADM-09-06</td>
+<td>Given the Security Settings screen is open for an allowed role; then link rules (Note): One item per link; expired or changed links refused; links ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-09-security-settings.html, screenshot kept</td>
+<td>link rules (Note): One item per link; expired or changed links refused; links can be cancelled and every use recorded. Audit entry written.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-004-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-J07</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-09-07</td>
+<td>Given the Security Settings screen is open for an allowed role; then network allow-list (Table): Addresses or ranges that may reach the console or ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>network allow-list (Table): Addresses or ranges that may reach the console or the interface.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-004-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-E07</td>
+<td>Playwright browser</td>
+<td>AC-PADM-09-07</td>
+<td>Given the Security Settings screen is open for an allowed role; then network allow-list (Table): Addresses or ranges that may reach the console or ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-09-security-settings.html, screenshot kept</td>
+<td>network allow-list (Table): Addresses or ranges that may reach the console or the interface.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-004-FE-01</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-idn01-005-users-and-roles-screen-frontend">US-IDN01-005 - Users and Roles screen (Frontend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-005-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-TADM-07-01</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Add user; then side panel with ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>side panel with checks for the name, a valid e-mail and a duplicate e-mail.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-005-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-E01</td>
+<td>Playwright browser</td>
+<td>AC-TADM-07-01</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Add user; then side panel with ...</td>
+<td>Playwright in the browser on the HF page HF-TADM-07-users-and-roles.html, screenshot kept</td>
+<td>side panel with checks for the name, a valid e-mail and a duplicate e-mail.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-005-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-TADM-07-02</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Change role / Suspend access / Send ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>updates the user and says it is recorded. Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-005-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-E02</td>
+<td>Playwright browser</td>
+<td>AC-TADM-07-02</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Change role / Suspend access / Send ...</td>
+<td>Playwright in the browser on the HF page HF-TADM-07-users-and-roles.html, screenshot kept</td>
+<td>updates the user and says it is recorded. Audit entry written.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-005-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-TADM-07-03</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Roles tab: New custom role; then ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>side panel; name required; rights ticked; the role appears in the list.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-005-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-E03</td>
+<td>Playwright browser</td>
+<td>AC-TADM-07-03</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Roles tab: New custom role; then ...</td>
+<td>Playwright in the browser on the HF page HF-TADM-07-users-and-roles.html, screenshot kept</td>
+<td>side panel; name required; rights ticked; the role appears in the list.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-005-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-J04</td>
+<td>Jest or Vitest unit</td>
+<td>AC-TADM-07-04</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Search, Role and Status filters, ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>work on the sample users.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-005-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-E04</td>
+<td>Playwright browser</td>
+<td>AC-TADM-07-04</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Users and Roles screen, when they use: Search, Role and Status filters, ...</td>
+<td>Playwright in the browser on the HF page HF-TADM-07-users-and-roles.html, screenshot kept</td>
+<td>work on the sample users.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-005-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-J05</td>
+<td>Jest or Vitest unit</td>
+<td>AC-TADM-07-05</td>
+<td>Given the Users and Roles screen is open for an allowed role; then session notice (Note): The confirm dialog for Change role and Suspend acc ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>the confirm dialog of Change role and Suspend access says that the user's open sessions end immediately.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-005-FE-05</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-E05</td>
+<td>Playwright browser</td>
+<td>AC-TADM-07-05</td>
+<td>Given the Users and Roles screen is open for an allowed role; then session notice (Note): The confirm dialog for Change role and Suspend acc ...</td>
+<td>Playwright in the browser on the HF page HF-TADM-07-users-and-roles.html, screenshot kept</td>
+<td>the confirm dialog of Change role and Suspend access says that the user's open sessions end immediately.</td>
+<td>T1 accounts</td>
+<td>ST-IDN01-005-FE-05</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-idn01-006-sign-in-and-application-keys-screen-frontend">US-IDN01-006 - Sign-in and Application Keys screen (Frontend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-006-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-TADM-08-01</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: Tabs Application keys ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>switch tab.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-006-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-E01</td>
+<td>Playwright browser</td>
+<td>AC-TADM-08-01</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: Tabs Application keys ...</td>
+<td>Playwright in the browser on the HF page HF-TADM-08-sign-in-and-application-keys.html, screenshot kept</td>
+<td>switch tab.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-006-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-TADM-08-02</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: New key; then drawer ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>a drawer shows the secret once; afterwards only a masked value is shown.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-006-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-E02</td>
+<td>Playwright browser</td>
+<td>AC-TADM-08-02</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: New key; then drawer ...</td>
+<td>Playwright in the browser on the HF page HF-TADM-08-sign-in-and-application-keys.html, screenshot kept</td>
+<td>a drawer shows the secret once; afterwards only a masked value is shown.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-006-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-TADM-08-03</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: Cancel key; then ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>danger confirm, status becomes Cancelled.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-006-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-E03</td>
+<td>Playwright browser</td>
+<td>AC-TADM-08-03</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: Cancel key; then ...</td>
+<td>Playwright in the browser on the HF page HF-TADM-08-sign-in-and-application-keys.html, screenshot kept</td>
+<td>danger confirm, status becomes Cancelled.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-006-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-J04</td>
+<td>Jest or Vitest unit</td>
+<td>AC-TADM-08-04</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: Single sign-in Save / ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>validates issuer, certificate and attributes, saves, toast; test shows a toast.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-006-FE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-E04</td>
+<td>Playwright browser</td>
+<td>AC-TADM-08-04</td>
+<td>Given Platform administrator (Full), Tenant administrator (Full) is on the Sign-in and Application Keys screen, when they use: Single sign-in Save / ...</td>
+<td>Playwright in the browser on the HF page HF-TADM-08-sign-in-and-application-keys.html, screenshot kept</td>
+<td>validates issuer, certificate and attributes, saves, toast; test shows a toast.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+<td>ST-IDN01-006-FE-01</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-idn01-007-application-authentication-server-rules-backend">US-IDN01-007 - Application authentication: server rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-007-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Application authentication (SEC-01); when the caller uses it, the ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Application authentication (SEC-01); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-007-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-007-P01</td>
+<td>pytest API</td>
+<td>AC-IDN-01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Application authentication (SEC-01); when the caller uses it, the ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-ACC-17</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Application authentication (SEC-01); when the ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-007-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-007-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Application authentication (SEC-01); when the caller uses it, a key ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Application authentication (SEC-01); when the ... Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-007-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-007-P02</td>
+<td>pytest API</td>
+<td>AC-IDN-02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Application authentication (SEC-01); when the caller uses it, a key ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-ACC-17</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Application authentication (SEC-01); when the ... Audit entry written.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-007-BE-02</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-idn01-008-user-identity-federation-server-rules-backend">US-IDN01-008 - User identity federation: server rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-008-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use User identity federation (SEC-02); when the caller uses it, the ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use User identity federation (SEC-02); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-008-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-P01</td>
+<td>pytest API</td>
+<td>AC-IDN-03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use User identity federation (SEC-02); when the caller uses it, the ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-ACC-18, API-ACC-15</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use User identity federation (SEC-02); when the ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-008-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use User identity federation (SEC-02); when the caller uses it, the ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use User identity federation (SEC-02); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-008-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-P02</td>
+<td>pytest API</td>
+<td>AC-IDN-04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use User identity federation (SEC-02); when the caller uses it, the ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-ACC-18, API-ACC-15</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use User identity federation (SEC-02); when the ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-008-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-05</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use User identity federation (SEC-02); when the caller uses it, each ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use User identity federation (SEC-02); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-008-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-P03</td>
+<td>pytest API</td>
+<td>AC-IDN-05</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use User identity federation (SEC-02); when the caller uses it, each ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-ACC-18, API-ACC-15</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use User identity federation (SEC-02); when the ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-008-BE-02</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-idn01-009-role-based-access-control-server-rules-backend">US-IDN01-009 - Role-based access control: server rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-009-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-06</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Role-based access control (SEC-03); when the caller uses it, the ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Role-based access control (SEC-03); when the ... Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-009-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-P01</td>
+<td>pytest API</td>
+<td>AC-IDN-06</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Role-based access control (SEC-03); when the caller uses it, the ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-ACC-04, API-ACC-05</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Role-based access control (SEC-03); when the ... Audit entry written.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-009-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-07</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Role-based access control (SEC-03); when the caller uses it, a ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Role-based access control (SEC-03); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-009-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-P02</td>
+<td>pytest API</td>
+<td>AC-IDN-07</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Role-based access control (SEC-03); when the caller uses it, a ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-ACC-04, API-ACC-05</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Role-based access control (SEC-03); when the ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-009-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-08</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Role-based access control (SEC-03); when the caller uses it, ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Role-based access control (SEC-03); when the ... Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-009-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-P03</td>
+<td>pytest API</td>
+<td>AC-IDN-08</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Role-based access control (SEC-03); when the caller uses it, ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-ACC-04, API-ACC-05</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Role-based access control (SEC-03); when the ... Audit entry written.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-009-BE-02</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-idn01-010-fine-grained-permissions-server-rules-backend">US-IDN01-010 - Fine-grained permissions: server rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-010-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-09</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Fine-grained permissions (SEC-04); when the caller uses it, the ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Fine-grained permissions (SEC-04); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-010-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-010-P01</td>
+<td>pytest API</td>
+<td>AC-IDN-09</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Fine-grained permissions (SEC-04); when the caller uses it, the ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-ACC-08</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Fine-grained permissions (SEC-04); when the ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-010-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-010-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-10</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Fine-grained permissions (SEC-04); when the caller uses it, a ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Fine-grained permissions (SEC-04); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-010-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-010-P02</td>
+<td>pytest API</td>
+<td>AC-IDN-10</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Fine-grained permissions (SEC-04); when the caller uses it, a ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-ACC-08</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Fine-grained permissions (SEC-04); when the ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-010-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-010-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-11</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Fine-grained permissions (SEC-04); when the caller uses it, search, ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Fine-grained permissions (SEC-04); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-010-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-010-P03</td>
+<td>pytest API</td>
+<td>AC-IDN-11</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Fine-grained permissions (SEC-04); when the caller uses it, search, ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-ACC-08</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Fine-grained permissions (SEC-04); when the ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-010-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-010-J04</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-12</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Fine-grained permissions (SEC-04); when the caller uses it, the ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Fine-grained permissions (SEC-04); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-010-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-010-P04</td>
+<td>pytest API</td>
+<td>AC-IDN-12</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Fine-grained permissions (SEC-04); when the caller uses it, the ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-ACC-08</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Fine-grained permissions (SEC-04); when the ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-010-BE-02</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-idn01-011-map-host-roles-server-rules-backend">US-IDN01-011 - Map host roles: server rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-011-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-13</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Map host roles (SEC-05); when the caller uses it, the platform will ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Map host roles (SEC-05); when the caller uses ... Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-011-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-011-P01</td>
+<td>pytest API</td>
+<td>AC-IDN-13</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Map host roles (SEC-05); when the caller uses it, the platform will ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-ACC-13, API-ACC-14</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Map host roles (SEC-05); when the caller uses ... Audit entry written.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-011-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-011-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-14</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Map host roles (SEC-05); when the caller uses it, the mapping will ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Map host roles (SEC-05); when the caller uses ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-011-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-011-P02</td>
+<td>pytest API</td>
+<td>AC-IDN-14</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Map host roles (SEC-05); when the caller uses it, the mapping will ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-ACC-13, API-ACC-14</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Map host roles (SEC-05); when the caller uses ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-011-BE-02</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-idn01-012-encryption-platform-rules-backend">US-IDN01-012 - Encryption: platform rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-012-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-15</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Encryption (SEC-06); when the caller uses it, the platform will ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Encryption (SEC-06); when the caller uses it, ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-012-BE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-012-P01</td>
+<td>pytest API</td>
+<td>AC-IDN-15</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Encryption (SEC-06); when the caller uses it, the platform will ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Encryption (SEC-06); when the caller uses it, ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-012-BE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-012-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-16</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Encryption (SEC-06); when the caller uses it, the platform will ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Encryption (SEC-06); when the caller uses it, ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-012-BE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-012-P02</td>
+<td>pytest API</td>
+<td>AC-IDN-16</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Encryption (SEC-06); when the caller uses it, the platform will ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Encryption (SEC-06); when the caller uses it, ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-012-BE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-012-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-17</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Encryption (SEC-06); when the caller uses it, keys will never ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Encryption (SEC-06); when the caller uses it, ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-012-BE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-012-P03</td>
+<td>pytest API</td>
+<td>AC-IDN-17</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Encryption (SEC-06); when the caller uses it, keys will never ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Encryption (SEC-06); when the caller uses it, ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-012-BE-01</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-idn01-013-secure-links-server-rules-backend">US-IDN01-013 - Secure links: server rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-013-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-18</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Secure links (SEC-07); when the caller uses it, the platform will ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Secure links (SEC-07); when the caller uses it, ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-013-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-013-P01</td>
+<td>pytest API</td>
+<td>AC-IDN-18</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Secure links (SEC-07); when the caller uses it, the platform will ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-DOC-34, API-DOC-35</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Secure links (SEC-07); when the caller uses it, ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-013-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-013-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-19</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Secure links (SEC-07); when the caller uses it, the platform will ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Secure links (SEC-07); when the caller uses it, ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-013-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-013-P02</td>
+<td>pytest API</td>
+<td>AC-IDN-19</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Secure links (SEC-07); when the caller uses it, the platform will ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-DOC-34, API-DOC-35</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Secure links (SEC-07); when the caller uses it, ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-013-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-013-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-20</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Secure links (SEC-07); when the caller uses it, each use of a link ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Secure links (SEC-07); when the caller uses it, ... Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-013-BE-02</td>
+</tr>
+<tr>
+<td>TC-IDN01-013-P03</td>
+<td>pytest API</td>
+<td>AC-IDN-20</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Secure links (SEC-07); when the caller uses it, each use of a link ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-DOC-34, API-DOC-35</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Secure links (SEC-07); when the caller uses it, ... Audit entry written.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-013-BE-02</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-idn01-014-ip-allow-listing-network-controls-platform-rules-backend">US-IDN01-014 - IP allow-listing &amp; network controls: platform rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-014-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-21</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use IP allow-listing &amp; network controls (SEC-08); when the caller uses ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use IP allow-listing &amp; network controls (SEC-08); ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-014-BE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-014-P01</td>
+<td>pytest API</td>
+<td>AC-IDN-21</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use IP allow-listing &amp; network controls (SEC-08); when the caller uses ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use IP allow-listing &amp; network controls (SEC-08); ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-014-BE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-014-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-22</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use IP allow-listing &amp; network controls (SEC-08); when the caller uses ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use IP allow-listing &amp; network controls (SEC-08); ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-014-BE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-014-P02</td>
+<td>pytest API</td>
+<td>AC-IDN-22</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use IP allow-listing &amp; network controls (SEC-08); when the caller uses ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use IP allow-listing &amp; network controls (SEC-08); ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-014-BE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-014-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-IDN-23</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use IP allow-listing &amp; network controls (SEC-08); when the caller uses ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use IP allow-listing &amp; network controls (SEC-08); ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-IDN01-014-BE-01</td>
+</tr>
+<tr>
+<td>TC-IDN01-014-P03</td>
+<td>pytest API</td>
+<td>AC-IDN-23</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use IP allow-listing &amp; network controls (SEC-08); when the caller uses ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use IP allow-listing &amp; network controls (SEC-08); ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants)</td>
+<td>ST-IDN01-014-BE-01</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-negative-and-error-cases-n">4. Negative and error cases (N)</h2>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Story</th>
+<th>Alternative flow</th>
+<th>Expected</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-001-N01</td>
+<td>US-IDN01-001</td>
+<td>State drawn: Sign-in failed</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-N01</td>
+<td>US-IDN01-002</td>
+<td>The server refuses the action (permission, validation or limit): the screen shows the message of the contract and keeps the user's input.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-N01</td>
+<td>US-IDN01-003</td>
+<td>State drawn: Expired key</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-N02</td>
+<td>US-IDN01-003</td>
+<td>State drawn: Sign-in test failed</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-N01</td>
+<td>US-IDN01-004</td>
+<td>State drawn: Blocked attempts</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-N01</td>
+<td>US-IDN01-005</td>
+<td>The server refuses the action (permission, validation or limit): the screen shows the message of the contract and keeps the user's input.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-N01</td>
+<td>US-IDN01-006</td>
+<td>State drawn: Expired key</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-N02</td>
+<td>US-IDN01-006</td>
+<td>State drawn: Sign-in test failed</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-007-N01</td>
+<td>US-IDN01-007</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-007-N02</td>
+<td>US-IDN01-007</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-007-N03</td>
+<td>US-IDN01-007</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-007-N04</td>
+<td>US-IDN01-007</td>
+<td>The administrator tries to give a right they do not hold. The platform refuses and says so.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-007-N05</td>
+<td>US-IDN01-007</td>
+<td>The person should only reach one collection. The administrator narrows access to that collection.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-N01</td>
+<td>US-IDN01-008</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-N02</td>
+<td>US-IDN01-008</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-N03</td>
+<td>US-IDN01-008</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-N04</td>
+<td>US-IDN01-008</td>
+<td>The administrator tries to give a right they do not hold. The platform refuses and says so.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-N05</td>
+<td>US-IDN01-008</td>
+<td>The person should only reach one collection. The administrator narrows access to that collection.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-N01</td>
+<td>US-IDN01-009</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-N02</td>
+<td>US-IDN01-009</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-N03</td>
+<td>US-IDN01-009</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-N04</td>
+<td>US-IDN01-009</td>
+<td>The administrator tries to give a right they do not hold. The platform refuses and says so.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-N05</td>
+<td>US-IDN01-009</td>
+<td>The person should only reach one collection. The administrator narrows access to that collection.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-010-N01</td>
+<td>US-IDN01-010</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-010-N02</td>
+<td>US-IDN01-010</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-010-N03</td>
+<td>US-IDN01-010</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-010-N04</td>
+<td>US-IDN01-010</td>
+<td>The administrator tries to give a right they do not hold. The platform refuses and says so.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-010-N05</td>
+<td>US-IDN01-010</td>
+<td>The person should only reach one collection. The administrator narrows access to that collection.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-011-N01</td>
+<td>US-IDN01-011</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-011-N02</td>
+<td>US-IDN01-011</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-011-N03</td>
+<td>US-IDN01-011</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-011-N04</td>
+<td>US-IDN01-011</td>
+<td>The administrator tries to give a right they do not hold. The platform refuses and says so.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-011-N05</td>
+<td>US-IDN01-011</td>
+<td>The person should only reach one collection. The administrator narrows access to that collection.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-012-N01</td>
+<td>US-IDN01-012</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-012-N02</td>
+<td>US-IDN01-012</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-012-N03</td>
+<td>US-IDN01-012</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-012-N04</td>
+<td>US-IDN01-012</td>
+<td>The administrator tries to give a right they do not hold. The platform refuses and says so.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-012-N05</td>
+<td>US-IDN01-012</td>
+<td>The person should only reach one collection. The administrator narrows access to that collection.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-013-N01</td>
+<td>US-IDN01-013</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-013-N02</td>
+<td>US-IDN01-013</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-013-N03</td>
+<td>US-IDN01-013</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-013-N04</td>
+<td>US-IDN01-013</td>
+<td>The administrator tries to give a right they do not hold. The platform refuses and says so.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-013-N05</td>
+<td>US-IDN01-013</td>
+<td>The person should only reach one collection. The administrator narrows access to that collection.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-014-N01</td>
+<td>US-IDN01-014</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-014-N02</td>
+<td>US-IDN01-014</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-014-N03</td>
+<td>US-IDN01-014</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-014-N04</td>
+<td>US-IDN01-014</td>
+<td>The administrator tries to give a right they do not hold. The platform refuses and says so.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-014-N05</td>
+<td>US-IDN01-014</td>
+<td>The person should only reach one collection. The administrator narrows access to that collection.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-015-N01</td>
+<td>US-IDN01-015</td>
+<td>A test fails: the owner of the contract is the first suspect (contract rule); the defect goes to the story that owns the contract.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-validation-cases-v">5. Validation cases (V)</h2>
+<p>Each case runs the five boundary checks on the field rule: at the limit, one over the limit, empty, wrong type, too long. The server answers 422 and names the field; the screen shows the same message beside the field.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Story</th>
+<th>Field rule</th>
+<th>Checks</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-001-V01</td>
+<td>US-IDN01-001</td>
+<td>Any field: Type, length and format as in the contract -&gt; The server answers 422 with the field name</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-V01</td>
+<td>US-IDN01-002</td>
+<td>Any field: Type, length and format as in the contract -&gt; The server answers 422 with the field name</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-V01</td>
+<td>US-IDN01-003</td>
+<td>Application name: Keys are issued per tenant and per application. -&gt; Shown beside the field; the server re-checks and answers 422 with the field name</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-V02</td>
+<td>US-IDN01-003</td>
+<td>Allowed operations and expiry: Optional list of operations and optional expiry date. -&gt; Shown beside the field; the server re-checks and answers 422 with the field name</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-V01</td>
+<td>US-IDN01-004</td>
+<td>Encryption: Key rotation period and source; keys never appear in screens, logs or exports (FR-164.4). -&gt; Shown beside the field; the server re-checks and answers 422 ...</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-V02</td>
+<td>US-IDN01-004</td>
+<td>Link lifetimes: Default and longest lifetime of signed download and preview links. -&gt; Shown beside the field; the server re-checks and answers 422 with the field name</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-V01</td>
+<td>US-IDN01-005</td>
+<td>Any field: Type, length and format as in the contract -&gt; The server answers 422 with the field name</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-V01</td>
+<td>US-IDN01-006</td>
+<td>Application name: Keys are issued per tenant and per application. -&gt; Shown beside the field; the server re-checks and answers 422 with the field name</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-V02</td>
+<td>US-IDN01-006</td>
+<td>Allowed operations and expiry: Optional list of operations and optional expiry date. -&gt; Shown beside the field; the server re-checks and answers 422 with the field name</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-007-V01</td>
+<td>US-IDN01-007</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-V01</td>
+<td>US-IDN01-008</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-V01</td>
+<td>US-IDN01-009</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-010-V01</td>
+<td>US-IDN01-010</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-011-V01</td>
+<td>US-IDN01-011</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-012-V01</td>
+<td>US-IDN01-012</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-013-V01</td>
+<td>US-IDN01-013</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+<tr>
+<td>TC-IDN01-014-V01</td>
+<td>US-IDN01-014</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T3 (unusual states)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-contract-cases-c">6. Contract cases (C)</h2>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Operation</th>
+<th>Layer</th>
+<th>Checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-002-C13</td>
+<td>API-ACC-13</td>
+<td>GET /api/v1/access/host-role-map</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-C14</td>
+<td>API-ACC-14</td>
+<td>PUT /api/v1/access/host-role-map</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-C01</td>
+<td>API-ACC-01</td>
+<td>GET /api/v1/access/users</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-C02</td>
+<td>API-ACC-02</td>
+<td>GET /api/v1/access/users/{user_id}</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-C03</td>
+<td>API-ACC-03</td>
+<td>PUT /api/v1/access/users/{user_id}/roles</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-C08</td>
+<td>API-ACC-08</td>
+<td>GET /api/v1/access/permissions</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-C04</td>
+<td>API-ACC-04</td>
+<td>GET /api/v1/access/roles</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-C05</td>
+<td>API-ACC-05</td>
+<td>POST /api/v1/access/roles</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-C06</td>
+<td>API-ACC-06</td>
+<td>PUT /api/v1/access/roles/{role_id}</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-C07</td>
+<td>API-ACC-07</td>
+<td>DELETE /api/v1/access/roles/{role_id}</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-C15</td>
+<td>API-ACC-15</td>
+<td>GET /api/v1/access/security-settings</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-C16</td>
+<td>API-ACC-16</td>
+<td>PUT /api/v1/access/security-settings</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-C13</td>
+<td>API-ACC-13</td>
+<td>GET /api/v1/access/host-role-map</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-C14</td>
+<td>API-ACC-14</td>
+<td>PUT /api/v1/access/host-role-map</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-C01</td>
+<td>API-ACC-01</td>
+<td>GET /api/v1/access/users</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-C02</td>
+<td>API-ACC-02</td>
+<td>GET /api/v1/access/users/{user_id}</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-C03</td>
+<td>API-ACC-03</td>
+<td>PUT /api/v1/access/users/{user_id}/roles</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-C08</td>
+<td>API-ACC-08</td>
+<td>GET /api/v1/access/permissions</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-C04</td>
+<td>API-ACC-04</td>
+<td>GET /api/v1/access/roles</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-C05</td>
+<td>API-ACC-05</td>
+<td>POST /api/v1/access/roles</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-C06</td>
+<td>API-ACC-06</td>
+<td>PUT /api/v1/access/roles/{role_id}</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-C07</td>
+<td>API-ACC-07</td>
+<td>DELETE /api/v1/access/roles/{role_id}</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-007-C17</td>
+<td>API-ACC-17</td>
+<td>POST /api/v1/access/token</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: VALIDATION_FAILED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-C18</td>
+<td>API-ACC-18</td>
+<td>GET /api/v1/access/me</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-C15</td>
+<td>API-ACC-15</td>
+<td>GET /api/v1/access/security-settings</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-008-C16</td>
+<td>API-ACC-16</td>
+<td>PUT /api/v1/access/security-settings</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-C04</td>
+<td>API-ACC-04</td>
+<td>GET /api/v1/access/roles</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-C05</td>
+<td>API-ACC-05</td>
+<td>POST /api/v1/access/roles</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-C06</td>
+<td>API-ACC-06</td>
+<td>PUT /api/v1/access/roles/{role_id}</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-C07</td>
+<td>API-ACC-07</td>
+<td>DELETE /api/v1/access/roles/{role_id}</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-C01</td>
+<td>API-ACC-01</td>
+<td>GET /api/v1/access/users</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-C02</td>
+<td>API-ACC-02</td>
+<td>GET /api/v1/access/users/{user_id}</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-009-C03</td>
+<td>API-ACC-03</td>
+<td>PUT /api/v1/access/users/{user_id}/roles</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-010-C08</td>
+<td>API-ACC-08</td>
+<td>GET /api/v1/access/permissions</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-011-C13</td>
+<td>API-ACC-13</td>
+<td>GET /api/v1/access/host-role-map</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-011-C14</td>
+<td>API-ACC-14</td>
+<td>PUT /api/v1/access/host-role-map</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-013-C34</td>
+<td>API-DOC-34</td>
+<td>POST /api/v1/documents/{document_id}/links</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-IDN01-013-C35</td>
+<td>API-DOC-35</td>
+<td>GET /api/v1/links/{link_token}</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: NOT_FOUND, INTERNAL</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-dialog-keyboard-matrix-k">7. Dialog keyboard matrix (K)</h2>
+<p>Four rules for every dialog or drawer: (1) first focus inside it; (2) Tab and Shift+Tab never leave it; (3) Escape does what the screen says; (4) on closing, focus returns to the control that opened it. The shared dialog component is tested once with a parametrised unit test over its variants; one dialog of each kind is opened in a real browser. A failing case is a defect, never an edited test.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Screen</th>
+<th>Dialog (HF state)</th>
+<th>1 First focus inside</th>
+<th>2 Tab trap</th>
+<th>3 Escape</th>
+<th>4 Focus returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-IDN01-002-K01</td>
+<td>PADM-07</td>
+<td>Edit a custom role</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-K02</td>
+<td>PADM-07</td>
+<td>Add a user</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-K03</td>
+<td>PADM-07</td>
+<td>Change a role</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-K04</td>
+<td>PADM-07</td>
+<td>Remove a user</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-IDN01-002-K05</td>
+<td>PADM-07</td>
+<td>Right refused</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-K01</td>
+<td>PADM-08</td>
+<td>New key</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-K02</td>
+<td>PADM-08</td>
+<td>Key created</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-IDN01-003-K03</td>
+<td>PADM-08</td>
+<td>Cancel a key</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-IDN01-004-K01</td>
+<td>PADM-09</td>
+<td>Lock-out warning</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-K01</td>
+<td>TADM-07</td>
+<td>Edit a custom role</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-K02</td>
+<td>TADM-07</td>
+<td>Add a user</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-K03</td>
+<td>TADM-07</td>
+<td>Change a role</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-K04</td>
+<td>TADM-07</td>
+<td>Remove a user</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-IDN01-005-K05</td>
+<td>TADM-07</td>
+<td>Right refused</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-K01</td>
+<td>TADM-08</td>
+<td>New key</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-K02</td>
+<td>TADM-08</td>
+<td>Key created</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>TC-IDN01-006-K03</td>
+<td>TADM-08</td>
+<td>Cancel a key</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-case-docblock-every-test-starts-like-this">8. Case docblock (every test starts like this)</h2>
+<pre><code>@tc TC-&lt;ID&gt; @story &lt;STORY&gt; @ac &lt;AC ID&gt; @subtask &lt;ST id&gt;
+In plain words: &lt;one sentence&gt;
+Data: &lt;test-data set name&gt;
+</code></pre>
+<p>Steps are Given / When / Then. The expected result names the visible outcome and, when the story writes data, the audit record.</p>
+<h2 id="9-closing-a-gap-and-open-points">9. Closing a gap and open points</h2>
+<p>A criterion that has only a Proposed case becomes a task in the next sprint with the case written first; the trace is then rebuilt and the state turns Automated.</p>
+<table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Suggested answer</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cases from the story text (N, V) have not been reviewed</td>
+<td><span class="blue">A tester removes a case that an automated case already covers and records why</span></td>
+<td>Tester</td>
+</tr>
+<tr>
+<td>Expected values use the wording of the criterion</td>
+<td><span class="blue">Exact messages and status codes are taken from the contract and the HF page when the test is written</span></td>
+<td>Developer</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-version-history">10. Version history</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>11 Dec 2026</td>
+<td>First draft generated from the core test cases, the stories, the sub-task cards and the HF pages; for review</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

@@ -1,0 +1,245 @@
+{
+ "WF-21": [
+  {
+   "action": "Tabs Versions / Rate limits",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Switch tab"
+  },
+  {
+   "action": "Add a version",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Drawer with version name (format and duplicate checks); optionally makes it current, with a confirm that deprecates the old one; toast and highlighted row"
+  },
+  {
+   "action": "Change log",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Drawer with sample change-log entries"
+  },
+  {
+   "action": "Row menu > Deprecate this version",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Confirm, then status Deprecated with end date from the support period"
+  },
+  {
+   "action": "Minimum support period",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Dropdown; saved with toast"
+  },
+  {
+   "action": "Rate limits > Edit",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Drawer with per-minute and per-day validation; saved with toast"
+  }
+ ],
+ "WF-22": [
+  {
+   "action": "Tabs engines / storage",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Switch tab"
+  },
+  {
+   "action": "Edit (engine)",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Drawer: allowance, tenants that allow it, make default; validation that the default is allowed"
+  },
+  {
+   "action": "Row menu > Make the default",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Sets default engine or warns"
+  },
+  {
+   "action": "Add an engine / Add a back end",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Drawer with name (duplicate check), kind; toast"
+  },
+  {
+   "action": "Test connection",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Short wait then a success or failure toast and status change"
+  }
+ ],
+ "WF-23": [
+  {
+   "action": "Branding fields",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Product name, logo, colour with live preview and validation"
+  },
+  {
+   "action": "Limits",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Editable only up to the plan maximum; error above it"
+  },
+  {
+   "action": "Feedback types",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Add, rename, retire (confirm), bring back"
+  },
+  {
+   "action": "Feedback statuses",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Add and edit in a drawer"
+  },
+  {
+   "action": "Save changes",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Validates everything, saves, toast"
+  }
+ ],
+ "WF-25": [
+  {
+   "action": "Stat tiles",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Set the filter to everything, pending or past due"
+  },
+  {
+   "action": "Filters and search",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Status, type, person, date, search"
+  },
+  {
+   "action": "Open (section)",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Shows items of that section through the route view/<section>"
+  },
+  {
+   "action": "All sections",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Back to the section list"
+  },
+  {
+   "action": "Reply",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Drawer with required reply and status after the reply; toast"
+  },
+  {
+   "action": "Row menu",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Mark as another status; Assign an owner (drawer with owner and due date, validated)"
+  },
+  {
+   "action": "Export",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Toast saying the filtered list would be downloaded"
+  }
+ ],
+ "WF-26": [
+  {
+   "action": "Add webhook",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Drawer: address (https, duplicate) and events; then the signing secret is shown once"
+  },
+  {
+   "action": "Deliveries",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Drawer listing deliveries; Re-send on failed ones"
+  },
+  {
+   "action": "Row menu",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Send a test event, pause or resume, delete with confirm"
+  },
+  {
+   "action": "Channels toggles",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Switch each channel on or off with toast"
+  },
+  {
+   "action": "Edit wording",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Drawer with language, subject, message, standard wording; saved with history"
+  }
+ ],
+ "WF-27": [
+  {
+   "action": "Policy fields and Save policy",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Dropdowns; shortening asks to confirm; saved to the shared retention store"
+  },
+  {
+   "action": "Due to be removed",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "List derived from the shared docs store; Put on hold or Release hold updates the docs"
+  },
+  {
+   "action": "Recycle bin Restore",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Moves the document back into the shared docs store"
+  },
+  {
+   "action": "Row menu > Remove for good",
+   "to": "",
+   "hash": "",
+   "view": "",
+   "note": "Blocked on hold, otherwise confirm and remove"
+  },
+  {
+   "action": "Open documents",
+   "to": "WF-24",
+   "hash": "",
+   "view": "",
+   "note": "Goes to Documents"
+  }
+ ]
+}

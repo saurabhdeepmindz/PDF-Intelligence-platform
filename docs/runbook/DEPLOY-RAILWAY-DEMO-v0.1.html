@@ -1,0 +1,86 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Deploy the demo on Railway</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Deploy the demo on Railway</h1><p>PDF Intelligence Platform</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#what-demo-means'>What &quot;demo&quot; means</a></li><li><a href='#services'>Services</a></li><li><a href='#deploy-or-update'>Deploy or update</a></li><li><a href='#secrets-and-settings'>Secrets and settings</a></li><li><a href='#profile-and-limits'>Profile and limits</a></li></ul></nav><div class='wrap'><h1 id="deploy-the-demo-on-railway">Deploy the demo on Railway</h1>
+<p>Version 0.1 - 13 December 2026. For: the person who runs the Railway project. Written for the demo form; production later runs on AWS (EKS, RDS). Nothing here has been run: there is no code yet. Decisions: DEC-85, DEC-86; change: ICR-03.</p>
+<h2 id="what-demo-means">What "demo" means</h2>
+<p>The demo is a full test environment: <strong>all functionality is tested on Railway, not a subset</strong>, as was done for FaceDetectionAPI (its runbook <code>Docs/runbook/DEPLOY-RAILWAY.md</code>). A function is not accepted until it has run on Railway.</p>
+<h2 id="services">Services</h2>
+<table>
+<thead>
+<tr>
+<th>Railway service</th>
+<th>What it is</th>
+<th>How it is made</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>postgres</code></td>
+<td>PostgreSQL 16 with pgvector, volume <code>postgres-volume</code></td>
+<td><code>deploy/railway/postgres/Dockerfile</code></td>
+</tr>
+<tr>
+<td><code>redis</code></td>
+<td>Railway's Redis template</td>
+<td>template</td>
+</tr>
+<tr>
+<td><code>rabbitmq</code></td>
+<td>Message broker (DEC-03)</td>
+<td>Docker image service (version to confirm)</td>
+</tr>
+<tr>
+<td><code>opensearch</code></td>
+<td>Search engine (DEC-04); needs memory, see DEC-86</td>
+<td>Docker image service (version and size to confirm)</td>
+</tr>
+<tr>
+<td><code>platform-api</code>, <code>event-worker</code></td>
+<td>back end</td>
+<td><code>docker/&lt;service&gt;/Dockerfile</code>, context <code>backend</code></td>
+</tr>
+<tr>
+<td><code>ai-gateway</code>, <code>ai-worker</code>, <code>doc-worker</code>, <code>pipeline-orchestrator</code>, <code>search-service</code></td>
+<td>Python services</td>
+<td><code>docker/&lt;service&gt;/Dockerfile</code>, context <code>ai</code></td>
+</tr>
+<tr>
+<td><code>console-web</code></td>
+<td>The console; the only public address</td>
+<td><code>docker/console-web/Dockerfile</code>, context <code>frontend</code></td>
+</tr>
+</tbody>
+</table>
+<p>The list with contexts is in <code>deploy/railway/railway.services.json</code>. Services other than <code>console-web</code> have no public address; they reach each other over Railway's private network (<code>&lt;service&gt;.railway.internal</code>).</p>
+<h2 id="deploy-or-update">Deploy or update</h2>
+<pre><code>bash deploy/railway/deploy.sh &lt;service&gt;          # dry run: shows the command
+bash deploy/railway/deploy.sh &lt;service&gt; --go     # deploys (Railway CLI signed in and linked)
+</code></pre>
+<p>Then watch <code>railway deployment list --service &lt;name&gt;</code> until SUCCESS. Deploy <code>postgres</code>, <code>redis</code>, <code>rabbitmq</code> and <code>opensearch</code> first. On Git Bash set <code>MSYS_NO_PATHCONV=1</code> before commands with a leading <code>/</code>.</p>
+<h2 id="secrets-and-settings">Secrets and settings</h2>
+<p>Railway service variables only, never in the repository. Local values are in the git-ignored <code>.env</code> (section "Demo deployment on Railway"; names only in <code>.env.example</code>). Generated secrets are new for this project. Set a value with <code>railway variable set NAME=value --service &lt;service&gt;</code>.</p>
+<h2 id="profile-and-limits">Profile and limits</h2>
+<ul>
+<li>Development profile (<code>ENVIRONMENT=development</code>): the private link between services has no TLS; the public side is HTTPS at Railway's edge. The production profile (TLS, trusted proxies) is for AWS.</li>
+<li>Mail: the Railway Hobby plan blocks outgoing mail ports; use an HTTPS mail service key if the demo must send mail.</li>
+<li>It costs money on the owner's Railway account; plan and size to confirm (DEC-86).</li>
+<li>Health path <code>/health/live</code> is the working default, to confirm when the services have code.</li>
+</ul></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

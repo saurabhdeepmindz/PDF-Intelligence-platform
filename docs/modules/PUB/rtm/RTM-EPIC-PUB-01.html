@@ -1,0 +1,1061 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>RTM EPIC-PUB-01</title><style>:root{--teal:#0B5F5F;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>RTM EPIC-PUB-01</h1><p>Requirements Traceability Matrix</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#summary'>Summary</a></li><li><a href='#how-to-read'>How to read</a></li><li><a href='#matrix'>Matrix</a></li><li><a href='#gaps'>Gaps</a></li><li><a href='#cr-baseline-items'>CR-baseline items</a></li></ul></nav><div class='wrap'><h1 id="rtm-epic-pub-01">RTM - EPIC-PUB-01</h1>
+<p>Built 2026-12-11 by <code>build_rtm.py</code> v1.1 (skill maintain-rtm). Do not edit by hand: fix the source and run again.</p>
+<h2 id="summary">Summary</h2>
+<p><strong>38 rows: 38 In progress.</strong> LLD used: <code>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</code>.</p>
+<h2 id="how-to-read">How to read</h2>
+<p>One row per FRD requirement and story. Status: Done, Done - no workflow test, In progress, Not started, Blocked by defect (an open S1 or S2 defect of the story), Gap. OWASP is an internal tag of the secure coding baseline; '-' means the story gives a reason for having no security criterion. Open defects come from <code>docs/defects/DEFECT-REGISTER.csv</code>.</p>
+<h2 id="matrix">Matrix</h2>
+<table>
+<thead>
+<tr>
+<th>FRD ID</th>
+<th>Requirement</th>
+<th>Black/Blue</th>
+<th>Epic</th>
+<th>IA workflow</th>
+<th>Screen</th>
+<th>Story</th>
+<th>Type</th>
+<th>Acceptance criteria</th>
+<th>OWASP</th>
+<th>LLD file</th>
+<th>LLD version</th>
+<th>Sub-task</th>
+<th>Test case</th>
+<th>Security test</th>
+<th>Workflow test</th>
+<th>Performance test</th>
+<th>Release</th>
+<th>Sprint</th>
+<th>Test result</th>
+<th>Open defects</th>
+<th>CR-baseline</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-098.1</td>
+<td>The platform shall publish an approved version of a document, making it visible to end use</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-001</td>
+<td>BE</td>
+<td>PUB01-001-A01, PUB01-001-A02, PUB01-001-A03, PUB01-001-A04, PUB01-001-A05, PUB01-001-A06, PUB01-001-A07, PUB01-001-A08, PUB01-001-A09</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-006-BE-05, ST-PUB01-001-BE-01, ST-PUB01-001-BE-02, ST-PUB01-001-BE-03, ST-PUB01-001-BE-04</td>
+<td>TC-PUB01-001-C09, TC-PUB01-001-C10, TC-PUB01-001-P01, TC-PUB01-001-P02, TC-PUB01-001-P03, TC-PUB01-001-P04, TC-PUB01-001-P05</td>
+<td>TC-PUB01-001-S01, TC-PUB01-001-S02, TC-PUB01-001-S03, TC-PUB01-001-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-098.1</td>
+<td>The platform shall publish an approved version of a document, making it visible to end use</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-009</td>
+<td>INT</td>
+<td>PUB01-009-A01, PUB01-009-A02, PUB01-009-A03, PUB01-009-A04</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PUB01-001-BE-01, ST-PUB01-001-BE-02, ST-PUB01-009-IN-01</td>
+<td></td>
+<td>TC-PUB01-009-S01, TC-PUB01-009-S02, TC-PUB01-009-S03, TC-PUB01-009-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-098.2</td>
+<td>The platform shall hide an unpublished document from end users (VIEW-01).</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-001</td>
+<td>BE</td>
+<td>PUB01-001-A01, PUB01-001-A02, PUB01-001-A03, PUB01-001-A04, PUB01-001-A05, PUB01-001-A06, PUB01-001-A07, PUB01-001-A08, PUB01-001-A09</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-006-BE-05, ST-PUB01-001-BE-01, ST-PUB01-001-BE-02, ST-PUB01-001-BE-03, ST-PUB01-001-BE-04</td>
+<td>TC-PUB01-001-C09, TC-PUB01-001-C10, TC-PUB01-001-P01, TC-PUB01-001-P02, TC-PUB01-001-P03, TC-PUB01-001-P04, TC-PUB01-001-P05</td>
+<td>TC-PUB01-001-S01, TC-PUB01-001-S02, TC-PUB01-001-S03, TC-PUB01-001-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-098.2</td>
+<td>The platform shall hide an unpublished document from end users (VIEW-01).</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-009</td>
+<td>INT</td>
+<td>PUB01-009-A01, PUB01-009-A02, PUB01-009-A03, PUB01-009-A04</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PUB01-001-BE-01, ST-PUB01-001-BE-02, ST-PUB01-009-IN-01</td>
+<td></td>
+<td>TC-PUB01-009-S01, TC-PUB01-009-S02, TC-PUB01-009-S03, TC-PUB01-009-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-098.3</td>
+<td>A version that has not completed its approvals shall not be publishable.</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-001</td>
+<td>BE</td>
+<td>PUB01-001-A01, PUB01-001-A02, PUB01-001-A03, PUB01-001-A04, PUB01-001-A05, PUB01-001-A06, PUB01-001-A07, PUB01-001-A08, PUB01-001-A09</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-006-BE-05, ST-PUB01-001-BE-01, ST-PUB01-001-BE-02, ST-PUB01-001-BE-03, ST-PUB01-001-BE-04</td>
+<td>TC-PUB01-001-C09, TC-PUB01-001-C10, TC-PUB01-001-P01, TC-PUB01-001-P02, TC-PUB01-001-P03, TC-PUB01-001-P04, TC-PUB01-001-P05</td>
+<td>TC-PUB01-001-S01, TC-PUB01-001-S02, TC-PUB01-001-S03, TC-PUB01-001-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-098.3</td>
+<td>A version that has not completed its approvals shall not be publishable.</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-009</td>
+<td>INT</td>
+<td>PUB01-009-A01, PUB01-009-A02, PUB01-009-A03, PUB01-009-A04</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PUB01-001-BE-01, ST-PUB01-001-BE-02, ST-PUB01-009-IN-01</td>
+<td></td>
+<td>TC-PUB01-009-S01, TC-PUB01-009-S02, TC-PUB01-009-S03, TC-PUB01-009-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-098.4</td>
+<td>The platform shall record who published or unpublished a document, and when.</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-001</td>
+<td>BE</td>
+<td>PUB01-001-A01, PUB01-001-A02, PUB01-001-A03, PUB01-001-A04, PUB01-001-A05, PUB01-001-A06, PUB01-001-A07, PUB01-001-A08, PUB01-001-A09</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-006-BE-05, ST-PUB01-001-BE-01, ST-PUB01-001-BE-02, ST-PUB01-001-BE-03, ST-PUB01-001-BE-04</td>
+<td>TC-PUB01-001-C09, TC-PUB01-001-C10, TC-PUB01-001-P01, TC-PUB01-001-P02, TC-PUB01-001-P03, TC-PUB01-001-P04, TC-PUB01-001-P05</td>
+<td>TC-PUB01-001-S01, TC-PUB01-001-S02, TC-PUB01-001-S03, TC-PUB01-001-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-098.5</td>
+<td>Only one version of a document shall be the published version at any time.</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-001</td>
+<td>BE</td>
+<td>PUB01-001-A01, PUB01-001-A02, PUB01-001-A03, PUB01-001-A04, PUB01-001-A05, PUB01-001-A06, PUB01-001-A07, PUB01-001-A08, PUB01-001-A09</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-006-BE-05, ST-PUB01-001-BE-01, ST-PUB01-001-BE-02, ST-PUB01-001-BE-03, ST-PUB01-001-BE-04</td>
+<td>TC-PUB01-001-C09, TC-PUB01-001-C10, TC-PUB01-001-P01, TC-PUB01-001-P02, TC-PUB01-001-P03, TC-PUB01-001-P04, TC-PUB01-001-P05</td>
+<td>TC-PUB01-001-S01, TC-PUB01-001-S02, TC-PUB01-001-S03, TC-PUB01-001-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-099.1</td>
+<td>The platform shall let a document be published to all users, or to chosen roles or groups</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-002</td>
+<td>BE</td>
+<td>PUB01-002-A01, PUB01-002-A02, PUB01-002-A03, PUB01-002-A04, PUB01-002-A05, PUB01-002-A06, PUB01-002-A07, PUB01-002-A08</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-001-BE-01, ST-PUB01-001-BE-02, ST-PUB01-002-BE-01, ST-PUB01-002-BE-02, ST-PUB01-002-BE-03, ST-PUB01-002-BE-04</td>
+<td>TC-PUB01-002-C11, TC-PUB01-002-C12, TC-PUB01-002-P01, TC-PUB01-002-P02, TC-PUB01-002-P03, TC-PUB01-002-P04</td>
+<td>TC-PUB01-002-S01, TC-PUB01-002-S02, TC-PUB01-002-S03, TC-PUB01-002-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-099.2</td>
+<td>Roles and groups shall be the names supplied by the consuming application (VIEW-02).</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-002</td>
+<td>BE</td>
+<td>PUB01-002-A01, PUB01-002-A02, PUB01-002-A03, PUB01-002-A04, PUB01-002-A05, PUB01-002-A06, PUB01-002-A07, PUB01-002-A08</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-001-BE-01, ST-PUB01-001-BE-02, ST-PUB01-002-BE-01, ST-PUB01-002-BE-02, ST-PUB01-002-BE-03, ST-PUB01-002-BE-04</td>
+<td>TC-PUB01-002-C11, TC-PUB01-002-C12, TC-PUB01-002-P01, TC-PUB01-002-P02, TC-PUB01-002-P03, TC-PUB01-002-P04</td>
+<td>TC-PUB01-002-S01, TC-PUB01-002-S02, TC-PUB01-002-S03, TC-PUB01-002-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-099.3</td>
+<td>The platform shall check the audience every time a document is opened, not only when it is</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-002</td>
+<td>BE</td>
+<td>PUB01-002-A01, PUB01-002-A02, PUB01-002-A03, PUB01-002-A04, PUB01-002-A05, PUB01-002-A06, PUB01-002-A07, PUB01-002-A08</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-001-BE-01, ST-PUB01-001-BE-02, ST-PUB01-002-BE-01, ST-PUB01-002-BE-02, ST-PUB01-002-BE-03, ST-PUB01-002-BE-04</td>
+<td>TC-PUB01-002-C11, TC-PUB01-002-C12, TC-PUB01-002-P01, TC-PUB01-002-P02, TC-PUB01-002-P03, TC-PUB01-002-P04</td>
+<td>TC-PUB01-002-S01, TC-PUB01-002-S02, TC-PUB01-002-S03, TC-PUB01-002-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-099.4</td>
+<td>A change of audience shall take effect for new requests at once.</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-002</td>
+<td>BE</td>
+<td>PUB01-002-A01, PUB01-002-A02, PUB01-002-A03, PUB01-002-A04, PUB01-002-A05, PUB01-002-A06, PUB01-002-A07, PUB01-002-A08</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-001-BE-01, ST-PUB01-001-BE-02, ST-PUB01-002-BE-01, ST-PUB01-002-BE-02, ST-PUB01-002-BE-03, ST-PUB01-002-BE-04</td>
+<td>TC-PUB01-002-C11, TC-PUB01-002-C12, TC-PUB01-002-P01, TC-PUB01-002-P02, TC-PUB01-002-P03, TC-PUB01-002-P04</td>
+<td>TC-PUB01-002-S01, TC-PUB01-002-S02, TC-PUB01-002-S03, TC-PUB01-002-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-100.1</td>
+<td>The platform shall provide an embeddable viewer that shows a published document's hierarch</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-003</td>
+<td>BE</td>
+<td>PUB01-003-A01, PUB01-003-A02, PUB01-003-A03, PUB01-003-A04, PUB01-003-A05</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-003-BE-01, ST-PUB01-003-BE-02</td>
+<td>TC-PUB01-003-P01, TC-PUB01-003-P02, TC-PUB01-003-P03, TC-PUB01-003-P04, TC-PUB01-003-P05</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-100.2</td>
+<td>The viewer shall show the content of the selected section (VIEW-03).</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-003</td>
+<td>BE</td>
+<td>PUB01-003-A01, PUB01-003-A02, PUB01-003-A03, PUB01-003-A04, PUB01-003-A05</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-003-BE-01, ST-PUB01-003-BE-02</td>
+<td>TC-PUB01-003-P01, TC-PUB01-003-P02, TC-PUB01-003-P03, TC-PUB01-003-P04, TC-PUB01-003-P05</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-100.3</td>
+<td>The viewer shall show only published versions, and only to people in the audience.</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-003</td>
+<td>BE</td>
+<td>PUB01-003-A01, PUB01-003-A02, PUB01-003-A03, PUB01-003-A04, PUB01-003-A05</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-003-BE-01, ST-PUB01-003-BE-02</td>
+<td>TC-PUB01-003-P01, TC-PUB01-003-P02, TC-PUB01-003-P03, TC-PUB01-003-P04, TC-PUB01-003-P05</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-100.4</td>
+<td>The viewer shall be embeddable in a host application with a small amount of setup and no s</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-003</td>
+<td>BE</td>
+<td>PUB01-003-A01, PUB01-003-A02, PUB01-003-A03, PUB01-003-A04, PUB01-003-A05</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-003-BE-01, ST-PUB01-003-BE-02</td>
+<td>TC-PUB01-003-P01, TC-PUB01-003-P02, TC-PUB01-003-P03, TC-PUB01-003-P04, TC-PUB01-003-P05</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-100.5</td>
+<td>The viewer shall be delivered in the client-side stream after the API and the SDK.</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-003</td>
+<td>BE</td>
+<td>PUB01-003-A01, PUB01-003-A02, PUB01-003-A03, PUB01-003-A04, PUB01-003-A05</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-003-BE-01, ST-PUB01-003-BE-02</td>
+<td>TC-PUB01-003-P01, TC-PUB01-003-P02, TC-PUB01-003-P03, TC-PUB01-003-P04, TC-PUB01-003-P05</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-101.1</td>
+<td>The platform shall provide an embeddable viewer for the original PDF with zoom, search and</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-004</td>
+<td>BE</td>
+<td>PUB01-004-A01, PUB01-004-A02, PUB01-004-A03, PUB01-004-A04</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-004-BE-01, ST-PUB01-004-BE-02</td>
+<td>TC-PUB01-004-P01, TC-PUB01-004-P02, TC-PUB01-004-P03, TC-PUB01-004-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-101.2</td>
+<td>The viewer shall let a reader jump from a section to its page and back (VIEW-04).</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-004</td>
+<td>BE</td>
+<td>PUB01-004-A01, PUB01-004-A02, PUB01-004-A03, PUB01-004-A04</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-004-BE-01, ST-PUB01-004-BE-02</td>
+<td>TC-PUB01-004-P01, TC-PUB01-004-P02, TC-PUB01-004-P03, TC-PUB01-004-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-101.3</td>
+<td>The viewer shall respect the download, print and copy controls set for the document.</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-004</td>
+<td>BE</td>
+<td>PUB01-004-A01, PUB01-004-A02, PUB01-004-A03, PUB01-004-A04</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-004-BE-01, ST-PUB01-004-BE-02</td>
+<td>TC-PUB01-004-P01, TC-PUB01-004-P02, TC-PUB01-004-P03, TC-PUB01-004-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-101.4</td>
+<td>The viewer shall be delivered with the client-side components.</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-004</td>
+<td>BE</td>
+<td>PUB01-004-A01, PUB01-004-A02, PUB01-004-A03, PUB01-004-A04</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-004-BE-01, ST-PUB01-004-BE-02</td>
+<td>TC-PUB01-004-P01, TC-PUB01-004-P02, TC-PUB01-004-P03, TC-PUB01-004-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-102.1</td>
+<td>The platform shall let a tenant set colours, fonts and logo of the viewer to match the hos</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-005</td>
+<td>BE</td>
+<td>PUB01-005-A01, PUB01-005-A02, PUB01-005-A03, PUB01-005-A04</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-005-BE-01, ST-PUB01-005-BE-02</td>
+<td>TC-PUB01-005-P01, TC-PUB01-005-P02, TC-PUB01-005-P03, TC-PUB01-005-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-102.2</td>
+<td>The viewer shall adapt to phone, tablet and desktop screen sizes (VIEW-05).</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-005</td>
+<td>BE</td>
+<td>PUB01-005-A01, PUB01-005-A02, PUB01-005-A03, PUB01-005-A04</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-005-BE-01, ST-PUB01-005-BE-02</td>
+<td>TC-PUB01-005-P01, TC-PUB01-005-P02, TC-PUB01-005-P03, TC-PUB01-005-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-102.3</td>
+<td>Theme settings shall be stored per tenant and may be overridden by the host application on</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-005</td>
+<td>BE</td>
+<td>PUB01-005-A01, PUB01-005-A02, PUB01-005-A03, PUB01-005-A04</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-005-BE-01, ST-PUB01-005-BE-02</td>
+<td>TC-PUB01-005-P01, TC-PUB01-005-P02, TC-PUB01-005-P03, TC-PUB01-005-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-102.4</td>
+<td>A theme shall be checked so that text stays readable against its background.</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-005</td>
+<td>BE</td>
+<td>PUB01-005-A01, PUB01-005-A02, PUB01-005-A03, PUB01-005-A04</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-005-BE-01, ST-PUB01-005-BE-02</td>
+<td>TC-PUB01-005-P01, TC-PUB01-005-P02, TC-PUB01-005-P03, TC-PUB01-005-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-103.1</td>
+<td>The platform shall let download, print and copy be allowed or blocked for each document (V</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-006</td>
+<td>BE</td>
+<td>PUB01-006-A01, PUB01-006-A02, PUB01-006-A03, PUB01-006-A04</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-006-BE-01, ST-PUB01-006-BE-02</td>
+<td>TC-PUB01-006-P01, TC-PUB01-006-P02, TC-PUB01-006-P03, TC-PUB01-006-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-103.2</td>
+<td>The platform shall refuse a download request for a document where download is blocked, eve</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-006</td>
+<td>BE</td>
+<td>PUB01-006-A01, PUB01-006-A02, PUB01-006-A03, PUB01-006-A04</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-006-BE-01, ST-PUB01-006-BE-02</td>
+<td>TC-PUB01-006-P01, TC-PUB01-006-P02, TC-PUB01-006-P03, TC-PUB01-006-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-103.3</td>
+<td>The viewer shall hide or disable the blocked actions (VIEW-06).</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-006</td>
+<td>BE</td>
+<td>PUB01-006-A01, PUB01-006-A02, PUB01-006-A03, PUB01-006-A04</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-006-BE-01, ST-PUB01-006-BE-02</td>
+<td>TC-PUB01-006-P01, TC-PUB01-006-P02, TC-PUB01-006-P03, TC-PUB01-006-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-103.4</td>
+<td>Each download shall be recorded with who, what and when.</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-006</td>
+<td>BE</td>
+<td>PUB01-006-A01, PUB01-006-A02, PUB01-006-A03, PUB01-006-A04</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-006-BE-01, ST-PUB01-006-BE-02</td>
+<td>TC-PUB01-006-P01, TC-PUB01-006-P02, TC-PUB01-006-P03, TC-PUB01-006-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-104.1</td>
+<td>The viewer shall meet the WCAG accessibility guidelines at an agreed level (VIEW-07).</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-007</td>
+<td>BE</td>
+<td>PUB01-007-A01, PUB01-007-A02, PUB01-007-A03, PUB01-007-A04</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-007-BE-01, ST-PUB01-007-BE-02</td>
+<td>TC-PUB01-007-P01, TC-PUB01-007-P02, TC-PUB01-007-P03, TC-PUB01-007-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-104.2</td>
+<td>The viewer's structure shall be readable by screen readers, with sections as headings and</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-007</td>
+<td>BE</td>
+<td>PUB01-007-A01, PUB01-007-A02, PUB01-007-A03, PUB01-007-A04</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-007-BE-01, ST-PUB01-007-BE-02</td>
+<td>TC-PUB01-007-P01, TC-PUB01-007-P02, TC-PUB01-007-P03, TC-PUB01-007-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-104.3</td>
+<td>Every action in the viewer shall be reachable with the keyboard alone.</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-007</td>
+<td>BE</td>
+<td>PUB01-007-A01, PUB01-007-A02, PUB01-007-A03, PUB01-007-A04</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-007-BE-01, ST-PUB01-007-BE-02</td>
+<td>TC-PUB01-007-P01, TC-PUB01-007-P02, TC-PUB01-007-P03, TC-PUB01-007-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-104.4</td>
+<td>Accessibility shall be checked with automatic tests and with a manual test before each rel</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-007</td>
+<td>BE</td>
+<td>PUB01-007-A01, PUB01-007-A02, PUB01-007-A03, PUB01-007-A04</td>
+<td>-</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-007-BE-01, ST-PUB01-007-BE-02</td>
+<td>TC-PUB01-007-P01, TC-PUB01-007-P02, TC-PUB01-007-P03, TC-PUB01-007-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-105.1</td>
+<td>The platform shall publish an approved document at a future date and time chosen by the us</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-008</td>
+<td>BE</td>
+<td>PUB01-008-A01, PUB01-008-A02, PUB01-008-A03, PUB01-008-A04, PUB01-008-A05, PUB01-008-A06, PUB01-008-A07, PUB01-008-A08, PUB01-008-A09</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-001-BE-01, ST-PUB01-001-BE-02, ST-PUB01-008-BE-01, ST-PUB01-008-BE-02, ST-PUB01-008-BE-03, ST-PUB01-008-BE-04</td>
+<td>TC-PUB01-008-C13, TC-PUB01-008-P01, TC-PUB01-008-P02, TC-PUB01-008-P03, TC-PUB01-008-P04, TC-PUB01-008-P05</td>
+<td>TC-PUB01-008-S01, TC-PUB01-008-S02, TC-PUB01-008-S03, TC-PUB01-008-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-105.2</td>
+<td>The platform shall make a document unavailable automatically after an expiry date (VIEW-08</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-008</td>
+<td>BE</td>
+<td>PUB01-008-A01, PUB01-008-A02, PUB01-008-A03, PUB01-008-A04, PUB01-008-A05, PUB01-008-A06, PUB01-008-A07, PUB01-008-A08, PUB01-008-A09</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-001-BE-01, ST-PUB01-001-BE-02, ST-PUB01-008-BE-01, ST-PUB01-008-BE-02, ST-PUB01-008-BE-03, ST-PUB01-008-BE-04</td>
+<td>TC-PUB01-008-C13, TC-PUB01-008-P01, TC-PUB01-008-P02, TC-PUB01-008-P03, TC-PUB01-008-P04, TC-PUB01-008-P05</td>
+<td>TC-PUB01-008-S01, TC-PUB01-008-S02, TC-PUB01-008-S03, TC-PUB01-008-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-105.3</td>
+<td>A scheduled change shall use the time zone set for the tenant.</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-008</td>
+<td>BE</td>
+<td>PUB01-008-A01, PUB01-008-A02, PUB01-008-A03, PUB01-008-A04, PUB01-008-A05, PUB01-008-A06, PUB01-008-A07, PUB01-008-A08, PUB01-008-A09</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-001-BE-01, ST-PUB01-001-BE-02, ST-PUB01-008-BE-01, ST-PUB01-008-BE-02, ST-PUB01-008-BE-03, ST-PUB01-008-BE-04</td>
+<td>TC-PUB01-008-C13, TC-PUB01-008-P01, TC-PUB01-008-P02, TC-PUB01-008-P03, TC-PUB01-008-P04, TC-PUB01-008-P05</td>
+<td>TC-PUB01-008-S01, TC-PUB01-008-S02, TC-PUB01-008-S03, TC-PUB01-008-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-105.4</td>
+<td>An expired document shall stay stored and be available to administrators, not deleted.</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-008</td>
+<td>BE</td>
+<td>PUB01-008-A01, PUB01-008-A02, PUB01-008-A03, PUB01-008-A04, PUB01-008-A05, PUB01-008-A06, PUB01-008-A07, PUB01-008-A08, PUB01-008-A09</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-001-BE-01, ST-PUB01-001-BE-02, ST-PUB01-008-BE-01, ST-PUB01-008-BE-02, ST-PUB01-008-BE-03, ST-PUB01-008-BE-04</td>
+<td>TC-PUB01-008-C13, TC-PUB01-008-P01, TC-PUB01-008-P02, TC-PUB01-008-P03, TC-PUB01-008-P04, TC-PUB01-008-P05</td>
+<td>TC-PUB01-008-S01, TC-PUB01-008-S02, TC-PUB01-008-S03, TC-PUB01-008-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-105.5</td>
+<td>The platform shall let a schedule be changed or cancelled before it runs.</td>
+<td>Black</td>
+<td>EPIC-PUB-01</td>
+<td>W14</td>
+<td></td>
+<td>US-PUB01-008</td>
+<td>BE</td>
+<td>PUB01-008-A01, PUB01-008-A02, PUB01-008-A03, PUB01-008-A04, PUB01-008-A05, PUB01-008-A06, PUB01-008-A07, PUB01-008-A08, PUB01-008-A09</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-001-BE-01, ST-PUB01-001-BE-02, ST-PUB01-008-BE-01, ST-PUB01-008-BE-02, ST-PUB01-008-BE-03, ST-PUB01-008-BE-04</td>
+<td>TC-PUB01-008-C13, TC-PUB01-008-P01, TC-PUB01-008-P02, TC-PUB01-008-P03, TC-PUB01-008-P04, TC-PUB01-008-P05</td>
+<td>TC-PUB01-008-S01, TC-PUB01-008-S02, TC-PUB01-008-S03, TC-PUB01-008-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+</tbody>
+</table>
+<h2 id="gaps">Gaps</h2>
+<ul>
+<li>FR-098.1 / US-PUB01-001: no sprint, result</li>
+<li>FR-098.2 / US-PUB01-001: no sprint, result</li>
+<li>FR-098.3 / US-PUB01-001: no sprint, result</li>
+<li>FR-098.4 / US-PUB01-001: no sprint, result</li>
+<li>FR-098.5 / US-PUB01-001: no sprint, result</li>
+<li>US-PUB01-001: no workflow test (WF-/IT- tag) for workflow W14</li>
+<li>FR-099.1 / US-PUB01-002: no sprint, result</li>
+<li>FR-099.2 / US-PUB01-002: no sprint, result</li>
+<li>FR-099.3 / US-PUB01-002: no sprint, result</li>
+<li>FR-099.4 / US-PUB01-002: no sprint, result</li>
+<li>US-PUB01-002: no workflow test (WF-/IT- tag) for workflow W14</li>
+<li>FR-100.1 / US-PUB01-003: no sprint, result</li>
+<li>FR-100.2 / US-PUB01-003: no sprint, result</li>
+<li>FR-100.3 / US-PUB01-003: no sprint, result</li>
+<li>FR-100.4 / US-PUB01-003: no sprint, result</li>
+<li>FR-100.5 / US-PUB01-003: no sprint, result</li>
+<li>US-PUB01-003: no workflow test (WF-/IT- tag) for workflow W14</li>
+<li>FR-101.1 / US-PUB01-004: no sprint, result</li>
+<li>FR-101.2 / US-PUB01-004: no sprint, result</li>
+<li>FR-101.3 / US-PUB01-004: no sprint, result</li>
+<li>FR-101.4 / US-PUB01-004: no sprint, result</li>
+<li>US-PUB01-004: no workflow test (WF-/IT- tag) for workflow W14</li>
+<li>FR-102.1 / US-PUB01-005: no sprint, result</li>
+<li>FR-102.2 / US-PUB01-005: no sprint, result</li>
+<li>FR-102.3 / US-PUB01-005: no sprint, result</li>
+<li>FR-102.4 / US-PUB01-005: no sprint, result</li>
+<li>US-PUB01-005: no workflow test (WF-/IT- tag) for workflow W14</li>
+<li>FR-103.1 / US-PUB01-006: no sprint, result</li>
+<li>FR-103.2 / US-PUB01-006: no sprint, result</li>
+<li>FR-103.3 / US-PUB01-006: no sprint, result</li>
+<li>FR-103.4 / US-PUB01-006: no sprint, result</li>
+<li>US-PUB01-006: no workflow test (WF-/IT- tag) for workflow W14</li>
+<li>FR-104.1 / US-PUB01-007: no sprint, result</li>
+<li>FR-104.2 / US-PUB01-007: no sprint, result</li>
+<li>FR-104.3 / US-PUB01-007: no sprint, result</li>
+<li>FR-104.4 / US-PUB01-007: no sprint, result</li>
+<li>US-PUB01-007: no workflow test (WF-/IT- tag) for workflow W14</li>
+<li>FR-105.1 / US-PUB01-008: no sprint, result</li>
+<li>FR-105.2 / US-PUB01-008: no sprint, result</li>
+<li>FR-105.3 / US-PUB01-008: no sprint, result</li>
+<li>FR-105.4 / US-PUB01-008: no sprint, result</li>
+<li>FR-105.5 / US-PUB01-008: no sprint, result</li>
+<li>US-PUB01-008: no workflow test (WF-/IT- tag) for workflow W14</li>
+<li>FR-098.1 / US-PUB01-009: no sprint, result</li>
+<li>FR-098.2 / US-PUB01-009: no sprint, result</li>
+<li>FR-098.3 / US-PUB01-009: no sprint, result</li>
+<li>US-PUB01-009: no workflow test (WF-/IT- tag) for workflow W14</li>
+</ul>
+<h2 id="cr-baseline-items">CR-baseline items</h2>
+<p>Work built ahead of a change request (secure coding baseline). Use this list to support the invoice once the change request is approved.</p>
+<p>None.</p></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

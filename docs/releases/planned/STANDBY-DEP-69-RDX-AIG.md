@@ -1,0 +1,34 @@
+# STANDBY DEP-69: RDX with AIG
+
+## Trigger
+
+Both modules RDX and AIG have state Built in the module checklist. Resolution trigger named in the epic: AI gateway epic merged.
+
+## Scope
+
+Modules: RDX (needs) and AIG (gives).
+
+Hand-overs: AI gateway (model calls and prompts) (Model gateway port; prompt library).
+
+IT journeys: IT-RDX-AIG (TC-IT-RDX-AIG-001).
+
+Stand-ins to remove: the assumed interface of each hand-over above, wherever the story of RDX uses a stand-in for AIG (see the integration matrix, `docs/coverage/INTEGRATION-MATRIX-v0.1.md`).
+
+Stories touched: the stories of RDX that call the contracts of AIG.
+
+## Work
+
+1. Task 0: baseline - run the existing suites and record the result.
+2. Tests first: write the journeys and cases listed in the scope.
+3. Build: switch off the stand-ins named in the scope.
+4. Closing regression: all earlier suites.
+5. RTM: run `maintain-rtm --require-security` and `check-workflow-coverage`.
+6. Release gate.
+
+## Exit
+
+Every IT journey of the scope passes; each stand-in is off; the checklist row is set to done.
+
+## Status
+
+Standby (written 11 Dec 2026). No release or sprint number yet; `/prd` gives them when it turns this file into a sprint.

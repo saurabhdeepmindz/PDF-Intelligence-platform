@@ -1,0 +1,9 @@
+﻿Epic,Story,Test case,Scenario,State
+EPIC-AUD-01,US-AUD01-001,TC-AUD01-001-F01,Console load,Proposed
+EPIC-AUD-01,US-AUD01-002,TC-AUD01-002-F01,Console load,Proposed
+EPIC-AUD-01,US-AUD01-003,TC-AUD01-003-F01,Console load,Proposed
+EPIC-AUD-01,US-AUD01-004,TC-AUD01-004-F01,Read latency,Proposed
+EPIC-AUD-01,US-AUD01-004,TC-AUD01-004-F02,Write latency,Proposed
+EPIC-AUD-01,US-AUD01-005,TC-AUD01-005-F01,Read latency,Proposed
+EPIC-AUD-01,US-AUD01-006,TC-AUD01-006-F01,Read latency,Proposed
+EPIC-AUD-01,US-AUD01-007,TC-AUD01-007-F01,Read latency,Proposed

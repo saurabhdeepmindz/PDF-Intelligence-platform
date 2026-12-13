@@ -1,0 +1,112 @@
+[
+ {
+  "id": "H01",
+  "title": "System view - arrows",
+  "base": "h01-system-view-arrows",
+  "nodes": 12,
+  "edges": 11,
+  "dir": "TB",
+  "scale": 1.0,
+  "dpi": 170
+ },
+ {
+  "id": "H02",
+  "title": "Layered technical view - arrows",
+  "base": "h02-layered-technical-view-arrows",
+  "nodes": 19,
+  "edges": 19,
+  "dir": "TB",
+  "scale": 0.69,
+  "dpi": 170
+ },
+ {
+  "id": "H03",
+  "title": "Components and services - arrows",
+  "base": "h03-components-and-services-arrows",
+  "nodes": 15,
+  "edges": 17,
+  "dir": "TB",
+  "scale": 0.93,
+  "dpi": 170
+ },
+ {
+  "id": "H04",
+  "title": "Upload and processing flow",
+  "base": "h04-upload-and-processing-flow",
+  "nodes": 10,
+  "edges": 11,
+  "dir": "TB",
+  "scale": 1.0,
+  "dpi": 170
+ },
+ {
+  "id": "H05",
+  "title": "Architecture style - arrows",
+  "base": "h05-architecture-style-arrows",
+  "nodes": 14,
+  "edges": 12,
+  "dir": "TB",
+  "scale": 0.9,
+  "dpi": 170
+ },
+ {
+  "id": "H06",
+  "title": "Deployment view - arrows",
+  "base": "h06-deployment-view-arrows",
+  "nodes": 13,
+  "edges": 11,
+  "dir": "TB",
+  "scale": 0.9,
+  "dpi": 170
+ },
+ {
+  "id": "H07",
+  "title": "Option A network layout",
+  "base": "h07-option-a-network-layout",
+  "nodes": 10,
+  "edges": 9,
+  "dir": "LR",
+  "scale": 1.0,
+  "dpi": 170
+ },
+ {
+  "id": "H08",
+  "title": "Option B network layout",
+  "base": "h08-option-b-network-layout",
+  "nodes": 11,
+  "edges": 10,
+  "dir": "LR",
+  "scale": 0.97,
+  "dpi": 170
+ },
+ {
+  "id": "H09",
+  "title": "AI provider call with fall-back",
+  "base": "h09-ai-provider-call-with-fall-back",
+  "nodes": 6,
+  "edges": 6,
+  "dir": "LR",
+  "scale": 1.0,
+  "dpi": 170
+ },
+ {
+  "id": "H10",
+  "title": "Workflow engine parts",
+  "base": "h10-workflow-engine-parts",
+  "nodes": 9,
+  "edges": 8,
+  "dir": "TB",
+  "scale": 1.0,
+  "dpi": 170
+ },
+ {
+  "id": "H11",
+  "title": "Logical data model",
+  "base": "h11-logical-data-model",
+  "nodes": 9,
+  "edges": 12,
+  "dir": "TB",
+  "scale": 1.0,
+  "dpi": 170
+ }
+]

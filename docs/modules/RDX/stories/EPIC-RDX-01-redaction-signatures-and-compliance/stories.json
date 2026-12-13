@@ -1,0 +1,1012 @@
+{
+ "meta": {
+  "file_stem": "STORIES-EPIC-RDX-01-redaction-signatures-and-compliance-v0.1",
+  "title": "User stories - EPIC-RDX-01 Redaction, signatures and compliance",
+  "subtitle": "PDF Intelligence Platform",
+  "colour_note": "Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation.",
+  "epic_id": "EPIC-RDX-01",
+  "module": "M017 Redaction, Signatures & Compliance"
+ },
+ "sizing": {
+  "points": {
+   "Low": 1,
+   "Medium": 2,
+   "High": 3
+  },
+  "screens": 1,
+  "fe_hours_per_screen": 0.0,
+  "be_hours_per_screen": 145.6,
+  "baseline": "Estimate workbook v2, row B5 Output and compliance: front-end hours and back-end, AI, integration and hook-up hours, shared between the epics of the row by FRD requirement count (56 % for this epic); testing, UAT and go-live sit in the Testing line",
+  "reference": [
+   [
+    "Estimate workbook v2: allowance of this epic, shown as one block",
+    0.0,
+    145.6,
+    145.6
+   ]
+  ],
+  "observation": "11 points share 145.6 h, about 13.2 h per point. It is in a normal range."
+ },
+ "contract_note": "Contract draft v1.0.0-draft.1. The owner story holds the contract; the body fields follow the screens that call it and are fixed in the LLD.",
+ "screens": {},
+ "contracts": [
+  {
+   "id": "API-DOC-29",
+   "method": "POST",
+   "path": "/api/v1/documents/{document_id}/redactions",
+   "purpose": "Redact sensitive data",
+   "owner": "US-RDX01-001",
+   "request": [
+    [
+     "document_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+    ]
+   ],
+   "response": "202 Accepted. A job was started; follow it with the job reference. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R2. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "internal": true
+  },
+  {
+   "id": "API-DOC-31",
+   "method": "POST",
+   "path": "/api/v1/documents/{document_id}/signatures",
+   "purpose": "Sign a document",
+   "owner": "US-RDX01-004",
+   "request": [
+    [
+     "document_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+    ]
+   ],
+   "response": "202 Accepted. A job was started; follow it with the job reference. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R3+. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "internal": true
+  },
+  {
+   "id": "API-DOC-30",
+   "method": "POST",
+   "path": "/api/v1/documents/{document_id}/signatures/verify",
+   "purpose": "Verify digital signatures",
+   "owner": "US-RDX01-003",
+   "request": [
+    [
+     "document_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+    ]
+   ],
+   "response": "202 Accepted. A job was started; follow it with the job reference. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R3+. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "internal": true
+  }
+ ],
+ "stories": [
+  {
+   "key": "BFR-129",
+   "name": "PII / sensitive data detection: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-129.1",
+    "FR-129.2",
+    "FR-129.3",
+    "FR-129.4",
+    "FR-129.5"
+   ],
+   "workflow": "W18",
+   "wf_steps": "W18 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-DOC-29"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As an application developer, I want the platform to provide pII / sensitive data detection (CMPL-01), so that the platform will detect personal and sensitive data, including Aadhaar numbers, PAN numbers, phone numbers, email addresses and bank details (CMPL-01).",
+   "actor": "Application developer",
+   "trigger": "A screen or a consuming application calls the operations of PII / sensitive data detection.",
+   "flow": [
+    "POST /api/v1/documents/{document_id}/redactions: Redact sensitive data (API-DOC-29)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The tenant does not require a review, so the platform removes the proposed items directly.",
+    "The reviewer rejects an item, so it stays in the copy."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must detect personal and sensitive data, including Aadhaar numbers, PAN numbers, phone numbers, email addresses and bank details (CMPL-01).",
+    "Each detection must carry its type, its page and its position in the document.",
+    "The platform must give a confidence level with each detection, so that a person can review doubtful ones.",
+    "A tenant must be able to add data types of its own to the detection list.",
+    "Detections must be visible only to the tenant that owns the document.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data.",
+    "Prevention: when the operation writes more than one row, all rows are written in one transaction; a failure leaves none (rollback test)."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "AI gateway (model calls and prompts) (INTERNAL-CONFIRMED; EPIC-AIG-01): Model gateway port; prompt library",
+    "E-signature provider (INT-11) (EXTERNAL-CONFIRMED): Provider port; provider open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "RDX01-001-A01",
+     "AC-RDX-01",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use PII / sensitive data detection (CMPL-01); when the caller uses it, the platform will detect personal and sensitive data, including Aadhaar numbers, PAN numbers, phone numbers, email addresses and bank details (CMPL-01)."
+    ],
+    [
+     "RDX01-001-A02",
+     "AC-RDX-02",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use PII / sensitive data detection (CMPL-01); when the caller uses it, each detection will carry its type, its page and its position in the document."
+    ],
+    [
+     "RDX01-001-A03",
+     "AC-RDX-03",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use PII / sensitive data detection (CMPL-01); when the caller uses it, the platform will give a confidence level with each detection, so that a person can review doubtful ones."
+    ],
+    [
+     "RDX01-001-A04",
+     "AC-RDX-04",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use PII / sensitive data detection (CMPL-01); when the caller uses it, a tenant will be able to add data types of its own to the detection list."
+    ],
+    [
+     "RDX01-001-A05",
+     "AC-RDX-05",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use PII / sensitive data detection (CMPL-01); when the caller uses it, detections will be visible only to the tenant that owns the document."
+    ],
+    [
+     "RDX01-001-A06",
+     "AC-SEC-RDX-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "RDX01-001-A07",
+     "AC-SEC-RDX-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "RDX01-001-A08",
+     "AC-SEC-RDX-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "RDX01-001-A09",
+     "AC-SEC-RDX-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-RDX-01": [
+     "A01"
+    ],
+    "AC-SEC-RDX-02": [
+     "A03"
+    ],
+    "AC-SEC-RDX-03": [
+     "A04"
+    ],
+    "AC-SEC-RDX-04": [
+     "A09"
+    ]
+   },
+   "cls": "ai/libs/redaction/__init__.py; backend/apps/platform-api/src/controllers/documents/documents.controller.ts (epic section 9c; the LLD fixes the final names for PII / sensitive data detection)",
+   "id": "US-RDX01-001"
+  },
+  {
+   "key": "BFR-130",
+   "name": "Redaction: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-130.1",
+    "FR-130.2",
+    "FR-130.3",
+    "FR-130.4",
+    "FR-130.5"
+   ],
+   "workflow": "W18",
+   "wf_steps": "W18 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide redaction (CMPL-02), so that the platform will remove the selected content from the document itself, so that it cannot be copied or recovered (CMPL-02).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Redaction inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must remove the selected content from the document itself, so that it cannot be copied or recovered (CMPL-02).",
+    "The platform must support redaction chosen by a person and redaction suggested by AI (CMPL-02).",
+    "Suggested redactions must be applied only after a person approves them.",
+    "A redacted document must be saved as a new version, and the original must be kept under the tenant's retention rules."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The tenant does not require a review, so the platform removes the proposed items directly.",
+    "The reviewer rejects an item, so it stays in the copy."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must remove the selected content from the document itself, so that it cannot be copied or recovered (CMPL-02).",
+    "The platform must support redaction chosen by a person and redaction suggested by AI (CMPL-02).",
+    "Suggested redactions must be applied only after a person approves them.",
+    "A redacted document must be saved as a new version, and the original must be kept under the tenant's retention rules.",
+    "Each redaction must be recorded with who requested it and when.",
+    "Prevention: date comparisons use the shared day helper and a clock test, never the raw system clock."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "AI gateway (model calls and prompts) (INTERNAL-CONFIRMED; EPIC-AIG-01): Model gateway port; prompt library",
+    "E-signature provider (INT-11) (EXTERNAL-CONFIRMED): Provider port; provider open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "RDX01-002-A01",
+     "AC-RDX-06",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Redaction (CMPL-02); when the caller uses it, the platform will remove the selected content from the document itself, so that it cannot be copied or recovered (CMPL-02)."
+    ],
+    [
+     "RDX01-002-A02",
+     "AC-RDX-07",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Redaction (CMPL-02); when the caller uses it, the platform will support redaction chosen by a person and redaction suggested by AI (CMPL-02)."
+    ],
+    [
+     "RDX01-002-A03",
+     "AC-RDX-08",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Redaction (CMPL-02); when the caller uses it, suggested redactions will be applied only after a person approves them."
+    ],
+    [
+     "RDX01-002-A04",
+     "AC-RDX-09",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Redaction (CMPL-02); when the caller uses it, a redacted document will be saved as a new version, and the original will be kept under the tenant's retention rules."
+    ],
+    [
+     "RDX01-002-A05",
+     "AC-RDX-10",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Redaction (CMPL-02); when the caller uses it, each redaction will be recorded with who requested it and when."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/redaction/__init__.py; backend/apps/platform-api/src/controllers/documents/documents.controller.ts (epic section 9c; the LLD fixes the final names for Redaction)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-RDX01-002"
+  },
+  {
+   "key": "BFR-131",
+   "name": "Digital signature verification: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-131.1",
+    "FR-131.2",
+    "FR-131.3",
+    "FR-131.4"
+   ],
+   "workflow": "W18",
+   "wf_steps": "W18 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-DOC-30"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As an application developer, I want the platform to provide digital signature verification (CMPL-03), so that the platform will validate the digital signatures present in a PDF and their certificates (CMPL-03).",
+   "actor": "Application developer",
+   "trigger": "A screen or a consuming application calls the operations of Digital signature verification.",
+   "flow": [
+    "POST /api/v1/documents/{document_id}/signatures/verify: Verify digital signatures (API-DOC-30)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The tenant does not require a review, so the platform removes the proposed items directly.",
+    "The reviewer rejects an item, so it stays in the copy."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must validate the digital signatures present in a PDF and their certificates (CMPL-03).",
+    "The result must say, for each signature, who signed, when, and whether the document has changed since.",
+    "The platform must report an expired or untrusted certificate as a distinct reason.",
+    "The list of trusted certificate authorities must be a setting of the tenant.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data.",
+    "Prevention: when the operation writes more than one row, all rows are written in one transaction; a failure leaves none (rollback test).",
+    "Prevention: date comparisons use the shared day helper and a clock test, never the raw system clock."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "AI gateway (model calls and prompts) (INTERNAL-CONFIRMED; EPIC-AIG-01): Model gateway port; prompt library",
+    "E-signature provider (INT-11) (EXTERNAL-CONFIRMED): Provider port; provider open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "RDX01-003-A01",
+     "AC-RDX-11",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Digital signature verification (CMPL-03); when the caller uses it, the platform will validate the digital signatures present in a PDF and their certificates (CMPL-03)."
+    ],
+    [
+     "RDX01-003-A02",
+     "AC-RDX-12",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Digital signature verification (CMPL-03); when the caller uses it, the result will say, for each signature, who signed, when, and whether the document has changed since."
+    ],
+    [
+     "RDX01-003-A03",
+     "AC-RDX-13",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Digital signature verification (CMPL-03); when the caller uses it, the platform will report an expired or untrusted certificate as a distinct reason."
+    ],
+    [
+     "RDX01-003-A04",
+     "AC-RDX-14",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Digital signature verification (CMPL-03); when the caller uses it, the list of trusted certificate authorities will be a setting of the tenant."
+    ],
+    [
+     "RDX01-003-A05",
+     "AC-SEC-RDX-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "RDX01-003-A06",
+     "AC-SEC-RDX-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "RDX01-003-A07",
+     "AC-SEC-RDX-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "RDX01-003-A08",
+     "AC-SEC-RDX-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-RDX-01": [
+     "A01"
+    ],
+    "AC-SEC-RDX-02": [
+     "A03"
+    ],
+    "AC-SEC-RDX-03": [
+     "A04"
+    ],
+    "AC-SEC-RDX-04": [
+     "A09"
+    ]
+   },
+   "cls": "ai/libs/redaction/__init__.py; backend/apps/platform-api/src/controllers/documents/documents.controller.ts (epic section 9c; the LLD fixes the final names for Digital signature verification)",
+   "id": "US-RDX01-003"
+  },
+  {
+   "key": "BFR-132",
+   "name": "Digital / e-signing: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-132.1",
+    "FR-132.2",
+    "FR-132.3",
+    "FR-132.4",
+    "FR-132.5"
+   ],
+   "workflow": "W18",
+   "wf_steps": "W18 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-DOC-31"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As an application developer, I want the platform to provide digital / e-signing (CMPL-04), so that the platform will be able to apply a digital signature to a document (CMPL-04).",
+   "actor": "Application developer",
+   "trigger": "A screen or a consuming application calls the operations of Digital / e-signing.",
+   "flow": [
+    "POST /api/v1/documents/{document_id}/signatures: Sign a document (API-DOC-31)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The tenant does not require a review, so the platform removes the proposed items directly.",
+    "The reviewer rejects an item, so it stays in the copy."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must be able to apply a digital signature to a document (CMPL-04).",
+    "The platform must integrate with outside e-sign providers, so that a document can be sent for signature and the signed result returned (CMPL-04).",
+    "The provider must be a separate, replaceable piece, chosen per tenant.",
+    "The signed document must be stored as a new version, with the signers and times recorded.",
+    "Signing keys and provider credentials must be held by the tenant and kept secret.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data.",
+    "Prevention: a credential or key travels only in the request body (POST) and is never shown in the address or the log.",
+    "Prevention: when the operation writes more than one row, all rows are written in one transaction; a failure leaves none (rollback test)."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "AI gateway (model calls and prompts) (INTERNAL-CONFIRMED; EPIC-AIG-01): Model gateway port; prompt library",
+    "E-signature provider (INT-11) (EXTERNAL-CONFIRMED): Provider port; provider open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "RDX01-004-A01",
+     "AC-RDX-15",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Digital / e-signing (CMPL-04); when the caller uses it, the platform will be able to apply a digital signature to a document (CMPL-04)."
+    ],
+    [
+     "RDX01-004-A02",
+     "AC-RDX-16",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Digital / e-signing (CMPL-04); when the caller uses it, the platform will integrate with outside e-sign providers, so that a document can be sent for signature and the signed result returned (CMPL-04)."
+    ],
+    [
+     "RDX01-004-A03",
+     "AC-RDX-17",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Digital / e-signing (CMPL-04); when the caller uses it, the provider will be a separate, replaceable piece, chosen per tenant."
+    ],
+    [
+     "RDX01-004-A04",
+     "AC-RDX-18",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Digital / e-signing (CMPL-04); when the caller uses it, the signed document will be stored as a new version, with the signers and times recorded."
+    ],
+    [
+     "RDX01-004-A05",
+     "AC-RDX-19",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Digital / e-signing (CMPL-04); when the caller uses it, signing keys and provider credentials will be held by the tenant and kept secret."
+    ],
+    [
+     "RDX01-004-A06",
+     "AC-SEC-RDX-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "RDX01-004-A07",
+     "AC-SEC-RDX-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "RDX01-004-A08",
+     "AC-SEC-RDX-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "RDX01-004-A09",
+     "AC-SEC-RDX-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-RDX-01": [
+     "A01"
+    ],
+    "AC-SEC-RDX-02": [
+     "A03"
+    ],
+    "AC-SEC-RDX-03": [
+     "A04"
+    ],
+    "AC-SEC-RDX-04": [
+     "A09"
+    ]
+   },
+   "cls": "ai/libs/redaction/__init__.py; backend/apps/platform-api/src/controllers/documents/documents.controller.ts (epic section 9c; the LLD fixes the final names for Digital / e-signing)",
+   "id": "US-RDX01-004"
+  },
+  {
+   "key": "BFR-133",
+   "name": "Data masking for AI: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-133.1",
+    "FR-133.2",
+    "FR-133.3",
+    "FR-133.4"
+   ],
+   "workflow": "W18",
+   "wf_steps": "W18 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide data masking for AI (CMPL-05), so that the platform will mask sensitive data in any text before it is sent to an external AI model (CMPL-05).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Data masking for AI inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must mask sensitive data in any text before it is sent to an external AI model (CMPL-05).",
+    "The platform must restore the masked values in the answer received, for the tenant's own view.",
+    "The platform must use the detection capability to decide what to mask, and tenants must be able to extend the list.",
+    "The platform must record that masking was applied for each AI request, without storing the real values in the record."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The tenant does not require a review, so the platform removes the proposed items directly.",
+    "The reviewer rejects an item, so it stays in the copy."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must mask sensitive data in any text before it is sent to an external AI model (CMPL-05).",
+    "The platform must restore the masked values in the answer received, for the tenant's own view.",
+    "The platform must use the detection capability to decide what to mask, and tenants must be able to extend the list.",
+    "The platform must record that masking was applied for each AI request, without storing the real values in the record."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "AI gateway (model calls and prompts) (INTERNAL-CONFIRMED; EPIC-AIG-01): Model gateway port; prompt library",
+    "E-signature provider (INT-11) (EXTERNAL-CONFIRMED): Provider port; provider open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "RDX01-005-A01",
+     "AC-RDX-20",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Data masking for AI (CMPL-05); when the caller uses it, the platform will mask sensitive data in any text before it is sent to an external AI model (CMPL-05)."
+    ],
+    [
+     "RDX01-005-A02",
+     "AC-RDX-21",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Data masking for AI (CMPL-05); when the caller uses it, the platform will restore the masked values in the answer received, for the tenant's own view."
+    ],
+    [
+     "RDX01-005-A03",
+     "AC-RDX-22",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Data masking for AI (CMPL-05); when the caller uses it, the platform will use the detection capability to decide what to mask, and tenants will be able to extend the list."
+    ],
+    [
+     "RDX01-005-A04",
+     "AC-RDX-23",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Data masking for AI (CMPL-05); when the caller uses it, the platform will record that masking was applied for each AI request, without storing the real values in the record."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/redaction/__init__.py; backend/apps/platform-api/src/controllers/documents/documents.controller.ts (epic section 9c; the LLD fixes the final names for Data masking for AI)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-RDX01-005"
+  },
+  {
+   "key": "BFR-134",
+   "name": "Consent & data-protection controls: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-134.1",
+    "FR-134.2",
+    "FR-134.3",
+    "FR-134.4",
+    "FR-134.5"
+   ],
+   "workflow": "W18",
+   "wf_steps": "W18 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide consent & data-protection controls (CMPL-06), so that the platform will support data-subject requests, such as access, correction and erasure (CMPL-06).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Consent & data-protection controls inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must support data-subject requests, such as access, correction and erasure (CMPL-06).",
+    "The platform must support purpose limitation, by recording the purpose for which data was collected (CMPL-06).",
+    "The platform must support data-residency choices, by keeping a tenant's data in the region the tenant has chosen (CMPL-06).",
+    "Each data-subject request must be recorded with its status and its dates."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The tenant does not require a review, so the platform removes the proposed items directly.",
+    "The reviewer rejects an item, so it stays in the copy."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "No table of its own; reads the records of the modules it works on"
+   ],
+   "rules": [
+    "The platform must support data-subject requests, such as access, correction and erasure (CMPL-06).",
+    "The platform must support purpose limitation, by recording the purpose for which data was collected (CMPL-06).",
+    "The platform must support data-residency choices, by keeping a tenant's data in the region the tenant has chosen (CMPL-06).",
+    "Each data-subject request must be recorded with its status and its dates.",
+    "An erasure must remove the data from all copies and results held by the platform, and must be recorded.",
+    "Prevention: date comparisons use the shared day helper and a clock test, never the raw system clock."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "AI gateway (model calls and prompts) (INTERNAL-CONFIRMED; EPIC-AIG-01): Model gateway port; prompt library",
+    "E-signature provider (INT-11) (EXTERNAL-CONFIRMED): Provider port; provider open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "RDX01-006-A01",
+     "AC-RDX-24",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Consent & data-protection controls (CMPL-06); when the caller uses it, the platform will support data-subject requests, such as access, correction and erasure (CMPL-06)."
+    ],
+    [
+     "RDX01-006-A02",
+     "AC-RDX-25",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Consent & data-protection controls (CMPL-06); when the caller uses it, the platform will support purpose limitation, by recording the purpose for which data was collected (CMPL-06)."
+    ],
+    [
+     "RDX01-006-A03",
+     "AC-RDX-26",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Consent & data-protection controls (CMPL-06); when the caller uses it, the platform will support data-residency choices, by keeping a tenant's data in the region the tenant has chosen (CMPL-06)."
+    ],
+    [
+     "RDX01-006-A04",
+     "AC-RDX-27",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Consent & data-protection controls (CMPL-06); when the caller uses it, each data-subject request will be recorded with its status and its dates."
+    ],
+    [
+     "RDX01-006-A05",
+     "AC-RDX-28",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Consent & data-protection controls (CMPL-06); when the caller uses it, an erasure will remove the data from all copies and results held by the platform, and will be recorded."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/redaction/__init__.py; backend/apps/platform-api/src/controllers/documents/documents.controller.ts (epic section 9c; the LLD fixes the final names for Consent & data-protection controls)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-RDX01-006"
+  },
+  {
+   "key": "INT",
+   "name": "Check access, input limits and audit of redaction, signatures and compliance end to end",
+   "type": "INT",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-129.1",
+    "FR-129.2",
+    "FR-129.3"
+   ],
+   "workflow": "W18",
+   "wf_steps": "end-to-end run of W18",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "goal": "As a QA engineer, I want one test pack that proves access control, input limits, rate limits and audit for every operation of redaction, signatures and compliance, so that the epic is not released with a hole.",
+   "actor": "QA engineer",
+   "trigger": "A sprint of this epic closes, or a contract of this epic changes.",
+   "flow": [
+    "Run the security suite against every operation of the epic with a caller of each role, a caller of another tenant, and a caller with no sign-in.",
+    "Run the end-to-end flow of the epic workflows against the test data sets of the project.",
+    "Save the results in the security folder of the sprint."
+   ],
+   "alt": [
+    "A test fails: the owner of the contract is the first suspect (contract rule); the defect goes to the story that owns the contract."
+   ],
+   "states": "Pack planned → run → results saved; failed tests become defects.",
+   "fields": [],
+   "entities": [
+    "Test data sets of the project (tests/data), not production data"
+   ],
+   "rules": [
+    "Every operation is covered by at least one test per caller type.",
+    "No test uses real documents or real people; only the synthetic test data of the project."
+   ],
+   "vals": [],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "AI gateway (model calls and prompts) (INTERNAL-CONFIRMED; EPIC-AIG-01): Model gateway port; prompt library",
+    "E-signature provider (INT-11) (EXTERNAL-CONFIRMED): Provider port; provider open",
+    "Uses the test data seed and reset scripts (S15) and the security suite folder."
+   ],
+   "algo": [
+    "Seed the test data sets.",
+    "For each operation of the epic, call it as each caller type and check the answer against the contract.",
+    "Check that every change wrote one audit entry and every refusal wrote a security-log entry.",
+    "Reset the test data and save the results."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "RDX01-007-A01",
+     "AC-SEC-RDX-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "RDX01-007-A02",
+     "AC-SEC-RDX-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "RDX01-007-A03",
+     "AC-SEC-RDX-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "RDX01-007-A04",
+     "AC-SEC-RDX-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-RDX-01": [
+     "A01"
+    ],
+    "AC-SEC-RDX-02": [
+     "A03"
+    ],
+    "AC-SEC-RDX-03": [
+     "A04"
+    ],
+    "AC-SEC-RDX-04": [
+     "A09"
+    ]
+   },
+   "cls": "Test pack under `tests/` (the LLD names files); no production class.",
+   "id": "US-RDX01-007"
+  }
+ ]
+}

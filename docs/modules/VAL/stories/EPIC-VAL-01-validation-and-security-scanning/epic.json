@@ -1,0 +1,1555 @@
+{
+ "meta": {
+  "file_stem": "EPIC-VAL-01-validation-and-security-scanning-v0.1",
+  "title": "EPIC-VAL-01 Validation, preflight and security scanning",
+  "subtitle": "PDF Intelligence Platform",
+  "colour_note": "Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation."
+ },
+ "header": [
+  [
+   "EPIC ID",
+   "EPIC-VAL-01"
+  ],
+  [
+   "EPIC name",
+   "Validation, preflight and security scanning"
+  ],
+  [
+   "Module",
+   "M002 Validation, Preflight & Security Scanning"
+  ],
+  [
+   "Client",
+   "KCHSL (first tenant)"
+  ],
+  [
+   "Author",
+   "Deepmindz presales"
+  ],
+  [
+   "Version",
+   "0.1 - Draft for review (11 Dec 2026)"
+  ],
+  [
+   "Releases",
+   "R1: 5, R2: 1, R3+: 1 (7 features, 30 requirements)"
+  ],
+  [
+   "Actors",
+   "A1 Consuming application (system)"
+  ],
+  [
+   "Screens",
+   "none (no screen is drawn for this epic)"
+  ],
+  [
+   "Sources",
+   "FRD v1.4, high-fidelity screens, IA workflows, HLD v1.5, API contract draft, Secure coding baseline v0.2, Project Structure v1.1"
+  ]
+ ],
+ "blocks": [
+  {
+   "t": "h3",
+   "text": "FRD Feature IDs"
+  },
+  {
+   "t": "p",
+   "text": "The FRD feature numbers are the spine of this epic. Every requirement of these features belongs to this epic and to no other."
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Feature",
+    "FR family",
+    "Name",
+    "Release",
+    "Requirements"
+   ],
+   "rows": [
+    [
+     "VAL-01",
+     "FR-010",
+     "File type & signature validation",
+     "R1",
+     "4"
+    ],
+    [
+     "VAL-02",
+     "FR-011",
+     "Size & page-count limits",
+     "R1",
+     "4"
+    ],
+    [
+     "VAL-03",
+     "FR-012",
+     "Corruption detection & repair",
+     "R1",
+     "5"
+    ],
+    [
+     "VAL-04",
+     "FR-013",
+     "Encrypted / password-protected handling",
+     "R1",
+     "4"
+    ],
+    [
+     "VAL-05",
+     "FR-014",
+     "Malware & active-content scan",
+     "R2",
+     "5"
+    ],
+    [
+     "VAL-06",
+     "FR-015",
+     "Document profiling",
+     "R1",
+     "4"
+    ],
+    [
+     "VAL-07",
+     "FR-016",
+     "PDF standards conformance check",
+     "R3+",
+     "4"
+    ]
+   ],
+   "widths": [
+    12,
+    14,
+    44,
+    12,
+    18
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Count: 7 features, 30 requirements. Text in blue is a suggestion that KCHSL has not confirmed."
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Requirement",
+    "Statement",
+    "Release"
+   ],
+   "rows": [
+    [
+     "FR-010.1",
+     "The platform shall check the content signature of every incoming file and not rely on the file extension alone (VAL-01).",
+     "R1"
+    ],
+    [
+     "FR-010.2",
+     "A file that is not a genuine PDF shall be rejected with a clear reason (VAL-01).",
+     "R1"
+    ],
+    [
+     "FR-010.3",
+     "{blue}The platform shall record the outcome of the check, with the time and the reason, against the upload attempt.",
+     "R1"
+    ],
+    [
+     "FR-010.4",
+     "{blue}The list of accepted file types shall be a setting that can be reviewed once the customer answers the query on other file types.",
+     "R1"
+    ],
+    [
+     "FR-011.1",
+     "The platform shall enforce a maximum file size and a maximum page count on every incoming document (VAL-02).",
+     "R1"
+    ],
+    [
+     "FR-011.2",
+     "Both limits shall be configurable for each tenant (VAL-02).",
+     "R1"
+    ],
+    [
+     "FR-011.3",
+     "{blue}A rejection shall state which limit was exceeded, the value found and the value allowed.",
+     "R1"
+    ],
+    [
+     "FR-011.4",
+     "{blue}The platform shall apply a default limit to a tenant that has not set its own, agreed with the customer.",
+     "R1"
+    ],
+    [
+     "FR-012.1",
+     "The platform shall detect damaged or malformed PDF files during intake (VAL-03).",
+     "R1"
+    ],
+    [
+     "FR-012.2",
+     "The platform shall attempt an automatic repair where one is possible, and continue processing the repaired file (VAL-03).",
+     "R1"
+    ],
+    [
+     "FR-012.3",
+     "{blue}A file that cannot be repaired shall be rejected with a clear reason.",
+     "R1"
+    ],
+    [
+     "FR-012.4",
+     "{blue}The platform shall record that a repair was made, and what could not be recovered, in the processing history of the document.",
+     "R1"
+    ],
+    [
+     "FR-012.5",
+     "{blue}The original file shall be kept unchanged beside any repaired copy, subject to the answer to the query.",
+     "R1"
+    ],
+    [
+     "FR-013.1",
+     "The platform shall detect that a PDF is encrypted or password protected (VAL-04).",
+     "R1"
+    ],
+    [
+     "FR-013.2",
+     "The platform shall accept a password supplied by the caller with the request and use it to open the file (VAL-04).",
+     "R1"
+    ],
+    [
+     "FR-013.3",
+     "The platform shall reject a protected file with a clear reason when no password, or a wrong password, is supplied (VAL-04).",
+     "R1"
+    ],
+    [
+     "FR-013.4",
+     "{blue}A password supplied by the caller shall be used only for that request and shall not be written to logs.",
+     "R1"
+    ],
+    [
+     "FR-014.1",
+     "The platform shall scan incoming PDFs for malware, embedded scripts, launch actions and embedded files (VAL-05).",
+     "R2"
+    ],
+    [
+     "FR-014.2",
+     "A document in which any of these is found shall be placed in quarantine (VAL-05).",
+     "R2"
+    ],
+    [
+     "FR-014.3",
+     "{blue}A quarantined document shall not be processed, shown or shared until it is released by an authorised person.",
+     "R2"
+    ],
+    [
+     "FR-014.4",
+     "{blue}The scanning engine shall be replaceable, so that the customer may use its own approved scanner.",
+     "R2"
+    ],
+    [
+     "FR-014.5",
+     "{blue}The platform shall record each quarantine, with the reason and the time, in the audit record.",
+     "R2"
+    ],
+    [
+     "FR-015.1",
+     "The platform shall classify each PDF as native or digital, scanned, mixed, form-based or image-only (VAL-06).",
+     "R1"
+    ],
+    [
+     "FR-015.2",
+     "The platform shall use the classification to choose the extraction path for the document (VAL-06).",
+     "R1"
+    ],
+    [
+     "FR-015.3",
+     "{blue}For a mixed document, the classification shall be recorded for each page as well as for the whole file.",
+     "R1"
+    ],
+    [
+     "FR-015.4",
+     "{blue}The platform shall allow the caller to see the classification and to override it for a document.",
+     "R1"
+    ],
+    [
+     "FR-016.1",
+     "The platform shall report the conformance of a document to PDF/A, PDF/UA and other standards (VAL-07).",
+     "R3+"
+    ],
+    [
+     "FR-016.2",
+     "{blue}The report shall list each rule that is not met and the pages affected.",
+     "R3+"
+    ],
+    [
+     "FR-016.3",
+     "{blue}The standards to be checked shall be a choice that can be extended later, in line with the pluggable principle.",
+     "R3+"
+    ],
+    [
+     "FR-016.4",
+     "{blue}A failed conformance check shall not block a document unless the tenant has set it to do so.",
+     "R3+"
+    ]
+   ],
+   "widths": [
+    14,
+    74,
+    12
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Screens in this EPIC"
+  },
+  {
+   "t": "p",
+   "text": "This epic has no screen. Its work is reached through the API."
+  },
+  {
+   "t": "h4",
+   "text": "Section 1 - EPIC Name"
+  },
+  {
+   "t": "p",
+   "text": "Validation, preflight and security scanning."
+  },
+  {
+   "t": "h4",
+   "text": "Section 2 - Initiative Reference"
+  },
+  {
+   "t": "p",
+   "text": "PDF Intelligence Platform, first release for KCHSL, stream 1 (APIs and administration consoles). FRD module M002. Features: VAL-01, VAL-02, VAL-03, VAL-04, VAL-05, VAL-06, VAL-07."
+  },
+  {
+   "t": "h4",
+   "text": "Section 3 - Summary"
+  },
+  {
+   "t": "p",
+   "text": "Checks every incoming document before processing so that invalid, unsafe or unsupported files are rejected or quarantined early with a clear reason."
+  },
+  {
+   "t": "p",
+   "text": "Before any processing, the platform checks every incoming file: its real type, its size and page count, damage, protection and unsafe content. A file that fails a check is stopped with a reason, or quarantined if it is unsafe."
+  },
+  {
+   "t": "h4",
+   "text": "Section 4 - Business Context"
+  },
+  {
+   "t": "p",
+   "text": "The source says the platform must verify that a file is a genuine PDF by its content signature and not only by its file extension (Features §5.2, VAL-01). It is the first check in the module."
+  },
+  {
+   "t": "p",
+   "text": "The source says the platform enforces limits on file size and on the number of pages, and that the limits are configurable for each tenant (Features §5.2, VAL-02). The KCHSL relevance line mentions size restrictions in Phase 2."
+  },
+  {
+   "t": "p",
+   "text": "In everyday words: A security guard at a building entrance does not trust the name on a visiting card; he looks at the photo on the identity badge. File checking works the same way. A file called 'report.pdf' may really be something else, so the platform looks at the first bytes inside the file, which every genuine PDF carries as its own badge. If the badge is missing, the file is turned away at once with a plain reason. This is done early so that nothing unsuitable ever reaches the costly steps that follow."
+  },
+  {
+   "t": "h4",
+   "text": "Section 5 - Key Actors"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Actor",
+    "Role in this epic"
+   ],
+   "rows": [
+    [
+     "A1 Consuming application (system)",
+     "Uses the screens or the API of this epic"
+    ]
+   ],
+   "widths": [
+    30,
+    70
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 6 - High-Level Flow"
+  },
+  {
+   "t": "p",
+   "text": "**W3 - Check a file before it is processed**. Trigger: A file has been received from an application and is waiting to be processed."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "The platform reads the content signature of the file instead of trusting its name.",
+    "The platform compares the size and page count with the limits of the tenant.",
+    "The platform looks for damage and repairs the file where it can.",
+    "The platform detects a password-protected file and uses the password sent with the request, if one was sent.",
+    "The platform scans for malware, scripts and launch actions.",
+    "The platform records the outcome of each check with the time and the reason.",
+    "The platform passes the file on to processing, or rejects it, or places it in quarantine."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 7 - Pre-requisites"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The file is stored for the tenant and the tenant's limits are known.",
+    "The Security Baseline epic (EPIC-PLT-00) is merged or its interfaces are agreed (section 15).",
+    "Test data sets T1 to T5 of the test data index exist for the tests of this epic."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 8 - Trigger"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "W3: A file has been received from an application and is waiting to be processed."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 9 - Scope"
+  },
+  {
+   "t": "h5",
+   "text": "9a Module"
+  },
+  {
+   "t": "p",
+   "text": "M002 Validation, Preflight & Security Scanning. Related contract operations: 0 of the draft API contract (list in 9c)."
+  },
+  {
+   "t": "h5",
+   "text": "9b Features"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Feature",
+    "Name",
+    "Release",
+    "In Phase 1 (R1 and R2)?"
+   ],
+   "rows": [
+    [
+     "VAL-01",
+     "File type & signature validation",
+     "R1",
+     "Yes"
+    ],
+    [
+     "VAL-02",
+     "Size & page-count limits",
+     "R1",
+     "Yes"
+    ],
+    [
+     "VAL-03",
+     "Corruption detection & repair",
+     "R1",
+     "Yes"
+    ],
+    [
+     "VAL-04",
+     "Encrypted / password-protected handling",
+     "R1",
+     "Yes"
+    ],
+    [
+     "VAL-05",
+     "Malware & active-content scan",
+     "R2",
+     "Yes"
+    ],
+    [
+     "VAL-06",
+     "Document profiling",
+     "R1",
+     "Yes"
+    ],
+    [
+     "VAL-07",
+     "PDF standards conformance check",
+     "R3+",
+     "No, later release"
+    ]
+   ],
+   "widths": [
+    14,
+    52,
+    12,
+    22
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "9c Class and component inventory"
+  },
+  {
+   "t": "p",
+   "text": "Names are suggestions; the LLD fixes them. Every class traces to a sub-task later. [security] marks a class that carries a security control; it reuses the shared platform class named in the last column."
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Location",
+    "Purpose",
+    "State",
+    "Security reuse"
+   ],
+   "rows": [
+    [
+     "ai/libs/validation/__init__.py",
+     "Library door and module",
+     "new",
+     "-"
+    ],
+    [
+     "backend/apps/platform-api/src/controllers/documents/documents.controller.ts",
+     "Thin controller: route, guard, one service call, for 0 operations in the contract",
+     "new",
+     "[security] access guard"
+    ],
+    [
+     "backend/libs/validation/src/services/*.service.ts",
+     "Use cases of the features above, one service per capability",
+     "new",
+     "[security] rights service (libs/identity)"
+    ],
+    [
+     "backend/libs/validation/src/errors/*.exception.ts",
+     "One exception per reason, mapped to the standard error body",
+     "new",
+     "[security] global exception filter"
+    ],
+    [
+     "frontend/src/features/documents/components/<Name>Page/ (one per screen), hooks/, services/, schemas/",
+     "Screens, data hooks, API calls, form rules",
+     "new",
+     "[security] no secret kept in the browser"
+    ],
+    [
+     "ai/libs/validation/",
+     "Python library of this module (no database access; records through platform_client)",
+     "new",
+     "-"
+    ],
+    [
+     "ai/libs/pdf_operations/",
+     "Python library of this module (no database access; records through platform_client)",
+     "new",
+     "-"
+    ],
+    [
+     "ai/libs/queues/",
+     "Python library of this module (no database access; records through platform_client)",
+     "new",
+     "-"
+    ],
+    [
+     "ai/libs/platform_client/",
+     "Python library of this module (no database access; records through platform_client)",
+     "new",
+     "-"
+    ]
+   ],
+   "widths": [
+    44,
+    30,
+    8,
+    18
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "9d Edge cases"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "W3: The file is not a genuine PDF or exceeds a limit, so it is rejected and the reason states what was found and what is allowed.",
+    "W3: The file is protected and no password, or a wrong one, was supplied, so it is rejected with a clear reason.",
+    "W3: Unsafe content is found, so the document is quarantined and is not processed or shown until an authorised person releases it."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 10 - Module / Package Name"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Python library `ai/libs/validation`",
+    "front-end feature(s) `frontend/src/features/documents`",
+    "Python library `ai/libs/validation`",
+    "Python library `ai/libs/pdf_operations`",
+    "Python library `ai/libs/queues`"
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 11 - Integration Domains"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Integration",
+    "Status",
+    "Other epic",
+    "Assumed interface",
+    "Resolution trigger"
+   ],
+   "rows": [
+    [
+     "Security Baseline epic",
+     "INTERNAL-CONFIRMED",
+     "EPIC-PLT-00",
+     "Guards, tenant filter, file validation, audit writer",
+     "Baseline merged in sprint 1"
+    ],
+    [
+     "Pipeline runner (runs this step)",
+     "INTERNAL-CONFIRMED",
+     "EPIC-PIP-01",
+     "Step contract in the pipeline library",
+     "Pipelines epic merged"
+    ],
+    [
+     "Malware scanning service (INT-13)",
+     "EXTERNAL-CONFIRMED",
+     "-",
+     "Scanner port; product open",
+     "Customer names the scanner"
+    ]
+   ],
+   "widths": [
+    26,
+    18,
+    16,
+    24,
+    16
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 12 - Acceptance Criteria"
+  },
+  {
+   "t": "p",
+   "text": "Given / When / Then, one block per screen. Each criterion names the requirement it serves. Security criteria follow each screen and carry an OWASP tag (an internal tag, not a claim of compliance)."
+  },
+  {
+   "t": "h5",
+   "text": "Behaviour of the API and of the platform (requirements without a screen element)"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Given",
+    "Then",
+    "FRD"
+   ],
+   "rows": [
+    [
+     "AC-VAL-01",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use File type & signature validation (VAL-01)",
+     "When the caller uses it, the platform will check the content signature of every incoming file and not rely on the file extension alone (VAL-01).",
+     "FR-010.1"
+    ],
+    [
+     "AC-VAL-02",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use File type & signature validation (VAL-01)",
+     "When the caller uses it, a file that is not a genuine PDF will be rejected with a clear reason (VAL-01).",
+     "FR-010.2"
+    ],
+    [
+     "AC-VAL-03",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use File type & signature validation (VAL-01)",
+     "When the caller uses it, the platform will record the outcome of the check, with the time and the reason, against the upload attempt.",
+     "FR-010.3"
+    ],
+    [
+     "AC-VAL-04",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use File type & signature validation (VAL-01)",
+     "When the caller uses it, the list of accepted file types will be a setting that can be reviewed once the customer answers the query on other file types.",
+     "FR-010.4"
+    ],
+    [
+     "AC-VAL-05",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Size & page-count limits (VAL-02)",
+     "When the caller uses it, the platform will enforce a maximum file size and a maximum page count on every incoming document (VAL-02).",
+     "FR-011.1"
+    ],
+    [
+     "AC-VAL-06",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Size & page-count limits (VAL-02)",
+     "When the caller uses it, both limits will be configurable for each tenant (VAL-02).",
+     "FR-011.2"
+    ],
+    [
+     "AC-VAL-07",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Size & page-count limits (VAL-02)",
+     "When the caller uses it, a rejection will state which limit was exceeded, the value found and the value allowed.",
+     "FR-011.3"
+    ],
+    [
+     "AC-VAL-08",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Size & page-count limits (VAL-02)",
+     "When the caller uses it, the platform will apply a default limit to a tenant that has not set its own, agreed with the customer.",
+     "FR-011.4"
+    ],
+    [
+     "AC-VAL-09",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Corruption detection & repair (VAL-03)",
+     "When the caller uses it, the platform will detect damaged or malformed PDF files during intake (VAL-03).",
+     "FR-012.1"
+    ],
+    [
+     "AC-VAL-10",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Corruption detection & repair (VAL-03)",
+     "When the caller uses it, the platform will attempt an automatic repair where one is possible, and continue processing the repaired file (VAL-03).",
+     "FR-012.2"
+    ],
+    [
+     "AC-VAL-11",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Corruption detection & repair (VAL-03)",
+     "When the caller uses it, a file that cannot be repaired will be rejected with a clear reason.",
+     "FR-012.3"
+    ],
+    [
+     "AC-VAL-12",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Corruption detection & repair (VAL-03)",
+     "When the caller uses it, the platform will record that a repair was made, and what could not be recovered, in the processing history of the document.",
+     "FR-012.4"
+    ],
+    [
+     "AC-VAL-13",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Corruption detection & repair (VAL-03)",
+     "When the caller uses it, the original file will be kept unchanged beside any repaired copy, subject to the answer to the query.",
+     "FR-012.5"
+    ],
+    [
+     "AC-VAL-14",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Encrypted / password-protected handling (VAL-04)",
+     "When the caller uses it, the platform will detect that a PDF is encrypted or password protected (VAL-04).",
+     "FR-013.1"
+    ],
+    [
+     "AC-VAL-15",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Encrypted / password-protected handling (VAL-04)",
+     "When the caller uses it, the platform will accept a password supplied by the caller with the request and use it to open the file (VAL-04).",
+     "FR-013.2"
+    ],
+    [
+     "AC-VAL-16",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Encrypted / password-protected handling (VAL-04)",
+     "When the caller uses it, the platform will reject a protected file with a clear reason when no password, or a wrong password, is supplied (VAL-04).",
+     "FR-013.3"
+    ],
+    [
+     "AC-VAL-17",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Encrypted / password-protected handling (VAL-04)",
+     "When the caller uses it, a password supplied by the caller will be used only for that request and will not be written to logs.",
+     "FR-013.4"
+    ],
+    [
+     "AC-VAL-18",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Malware & active-content scan (VAL-05)",
+     "When the caller uses it, the platform will scan incoming PDFs for malware, embedded scripts, launch actions and embedded files (VAL-05).",
+     "FR-014.1"
+    ],
+    [
+     "AC-VAL-19",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Malware & active-content scan (VAL-05)",
+     "When the caller uses it, a document in which any of these is found will be placed in quarantine (VAL-05).",
+     "FR-014.2"
+    ],
+    [
+     "AC-VAL-20",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Malware & active-content scan (VAL-05)",
+     "When the caller uses it, a quarantined document will not be processed, shown or shared until it is released by an authorised person.",
+     "FR-014.3"
+    ],
+    [
+     "AC-VAL-21",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Malware & active-content scan (VAL-05)",
+     "When the caller uses it, the scanning engine will be replaceable, so that the customer may use its own approved scanner.",
+     "FR-014.4"
+    ],
+    [
+     "AC-VAL-22",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Malware & active-content scan (VAL-05)",
+     "When the caller uses it, the platform will record each quarantine, with the reason and the time, in the audit record.",
+     "FR-014.5"
+    ],
+    [
+     "AC-VAL-23",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Document profiling (VAL-06)",
+     "When the caller uses it, the platform will classify each PDF as native or digital, scanned, mixed, form-based or image-only (VAL-06).",
+     "FR-015.1"
+    ],
+    [
+     "AC-VAL-24",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Document profiling (VAL-06)",
+     "When the caller uses it, the platform will use the classification to choose the extraction path for the document (VAL-06).",
+     "FR-015.2"
+    ],
+    [
+     "AC-VAL-25",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Document profiling (VAL-06)",
+     "When the caller uses it, for a mixed document, the classification will be recorded for each page as well as for the whole file.",
+     "FR-015.3"
+    ],
+    [
+     "AC-VAL-26",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Document profiling (VAL-06)",
+     "When the caller uses it, the platform will allow the caller to see the classification and to override it for a document.",
+     "FR-015.4"
+    ],
+    [
+     "AC-VAL-27",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use PDF standards conformance check (VAL-07)",
+     "When the caller uses it, the platform will report the conformance of a document to PDF/A, PDF/UA and other standards (VAL-07).",
+     "FR-016.1"
+    ],
+    [
+     "AC-VAL-28",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use PDF standards conformance check (VAL-07)",
+     "When the caller uses it, the report will list each rule that is not met and the pages affected.",
+     "FR-016.2"
+    ],
+    [
+     "AC-VAL-29",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use PDF standards conformance check (VAL-07)",
+     "When the caller uses it, the standards to be checked will be a choice that can be extended later, in line with the pluggable principle.",
+     "FR-016.3"
+    ],
+    [
+     "AC-VAL-30",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use PDF standards conformance check (VAL-07)",
+     "When the caller uses it, a failed conformance check will not block a document unless the tenant has set it to do so.",
+     "FR-016.4"
+    ]
+   ],
+   "widths": [
+    14,
+    36,
+    38,
+    12
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Security acceptance criteria - API of this epic"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Criterion",
+    "Tag",
+    "Serves"
+   ],
+   "rows": [
+    [
+     "AC-SEC-VAL-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.",
+     "OWASP: A01",
+     "FR-161.1; baseline SC-A01-01"
+    ],
+    [
+     "AC-SEC-VAL-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.",
+     "OWASP: A03",
+     "{blue}Security NFR: input validation (baseline SC-A03-01)"
+    ],
+    [
+     "AC-SEC-VAL-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.",
+     "OWASP: A04",
+     "FR-151 (rate-limit headers); baseline SC-A04-03"
+    ],
+    [
+     "AC-SEC-VAL-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.",
+     "OWASP: A09",
+     "FR-186"
+    ]
+   ],
+   "widths": [
+    16,
+    52,
+    12,
+    20
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 13 - NFRs"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Requirement",
+    "Source",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Access control (server-enforced, role-based)",
+     "FR-161, baseline SC-A01-01 to -05",
+     "Confirmed"
+    ],
+    [
+     "Authentication and session rules",
+     "FR-159, FR-160, baseline SC-A07",
+     "Confirmed"
+    ],
+    [
+     "{blue}Input validation on every field and query",
+     "{blue}Secure coding baseline SC-A03",
+     "{blue}CR-baseline (suggested)"
+    ],
+    [
+     "Protection of sensitive data (keys and secrets masked, per-tenant encryption)",
+     "FR-164, baseline SC-A02",
+     "Confirmed"
+    ],
+    [
+     "Audit logging of every change",
+     "FR-186, baseline SC-A09",
+     "Confirmed"
+    ],
+    [
+     "{blue}Secure configuration and dependency checks in the build",
+     "{blue}Baseline SC-A05, SC-A06",
+     "{blue}CR-baseline (suggested)"
+    ],
+    [
+     "{blue}Response time and throughput for this module",
+     "HLD section 15 gives system figures only",
+     "Requires Customer Input"
+    ],
+    [
+     "{blue}Availability and recovery for this module",
+     "HLD section 7 and 15 (system level)",
+     "Requires Customer Input"
+    ]
+   ],
+   "widths": [
+    46,
+    36,
+    18
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 14 - Business Value"
+  },
+  {
+   "t": "p",
+   "text": "File type & signature validation; Size & page-count limits; Corruption detection & repair; Encrypted / password-protected handling; Malware & active-content scan; Document profiling. These let KCHSL and later tenants run the platform without asking the solution provider for each change."
+  },
+  {
+   "t": "h4",
+   "text": "Section 15 - Integration with Other EPICs"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Other epic",
+    "Status",
+    "What this epic needs or gives"
+   ],
+   "rows": [
+    [
+     "EPIC-PLT-00",
+     "INTERNAL-CONFIRMED",
+     "Security Baseline epic - Guards, tenant filter, file validation, audit writer"
+    ],
+    [
+     "EPIC-PIP-01",
+     "INTERNAL-CONFIRMED",
+     "Pipeline runner (runs this step) - Step contract in the pipeline library"
+    ]
+   ],
+   "widths": [
+    26,
+    18,
+    56
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 16 - Out of Scope"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "VAL-07 PDF standards conformance check (R3+)",
+    "Screens for the end user, reviewer and auditor roles (client-side stream, built last).",
+    "Formal security testing or certification (a separate decision; see Appendix B)."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 17 - Risks"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Risk",
+    "Level",
+    "Mitigation"
+   ],
+   "rows": [
+    [
+     "Requirements marked in blue stay suggestions until KCHSL confirms them",
+     "Medium",
+     "Confirm in the FRD review"
+    ],
+    [
+     "The API contract for this module is a draft (fields not detailed)",
+     "Medium",
+     "Detail each operation with its story"
+    ]
+   ],
+   "widths": [
+    60,
+    12,
+    28
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Appendix A - Traceability (RTM rows)"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "FRD ID",
+    "Source",
+    "IA workflow",
+    "Screen",
+    "EPIC",
+    "HLD ref",
+    "Acceptance criteria",
+    "OWASP",
+    "User story",
+    "LLD file",
+    "Sub-task",
+    "Test case",
+    "Sprint"
+   ],
+   "rows": [
+    [
+     "FR-010.1",
+     "FRD v1.4",
+     "W3",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-01",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-010.2",
+     "FRD v1.4",
+     "W3",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-02",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-010.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-03",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-010.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-04",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-011.1",
+     "FRD v1.4",
+     "W3",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-05",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-011.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-06",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-011.3",
+     "FRD v1.4",
+     "W3",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-07",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-011.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-08",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-012.1",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-09",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-012.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-10",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-012.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-11",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-012.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-12",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-012.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-13",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-013.1",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-14",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-013.2",
+     "FRD v1.4",
+     "W3",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-15",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-013.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-16",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-013.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-17",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-014.1",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-18",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-014.2",
+     "FRD v1.4",
+     "W3",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-19",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-014.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-20",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-014.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-21",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-014.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-22",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-015.1",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-23",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-015.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-24",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-015.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-25",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-015.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-26",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-016.1",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-27",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-016.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-28",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-016.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-29",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-016.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-VAL-01",
+     "§5.3, §11, §18",
+     "AC-VAL-30",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "widths": [
+    8,
+    6,
+    7,
+    8,
+    9,
+    6,
+    14,
+    6,
+    7,
+    7,
+    7,
+    8,
+    7
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Appendix B - Open Points"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Where",
+    "Point",
+    "Owner (suggested)"
+   ],
+   "rows": [
+    [
+     "W3",
+     "Assumed - confirm: default size and page limits are agreed with the customer before go-live.",
+     "Customer (KCHSL)"
+    ],
+    [
+     "W3",
+     "Assumed - confirm: who may release a quarantined document.",
+     "Customer (KCHSL)"
+    ],
+    [
+     "All screens",
+     "Security criteria marked blue are suggestions from the secure coding baseline. The baseline is built ahead of the decision whether formal security testing is a change request (baseline gap G-9: contract not signed).",
+     "Product owner"
+    ],
+    [
+     "API",
+     "The contract operations of this epic are drafts (fields not detailed). The sample bodies of the test data are guesses until they are detailed.",
+     "Deepmindz engineering"
+    ]
+   ],
+   "widths": [
+    20,
+    58,
+    22
+   ]
+  }
+ ]
+}

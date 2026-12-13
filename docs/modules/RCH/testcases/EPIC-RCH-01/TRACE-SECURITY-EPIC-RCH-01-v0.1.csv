@@ -1,0 +1,19 @@
+﻿Epic,Story,Criterion,Test case,State,OWASP code,Where
+EPIC-RCH-01,US-RCH01-001,AC-SEC-RCH-01,TC-RCH01-001-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-RCH-01,US-RCH01-001,AC-SEC-RCH-02,TC-RCH01-001-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-RCH-01,US-RCH01-001,AC-SEC-RCH-03,TC-RCH01-001-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-RCH-01,US-RCH01-001,AC-SEC-RCH-04,TC-RCH01-001-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-RCH-01,US-RCH01-002,shared control: AC-SEC-ADM-01,TC-RCH01-002-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-RCH-01,US-RCH01-002,shared control: AC-SEC-ADM-02,TC-RCH01-002-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-RCH-01,US-RCH01-002,shared control: AC-SEC-ADM-03,TC-RCH01-002-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-RCH-01,US-RCH01-002,shared control: AC-SEC-ADM-04,TC-RCH01-002-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-RCH-01,US-RCH01-003,shared control: AC-SEC-ADM-01,TC-RCH01-003-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-RCH-01,US-RCH01-003,shared control: AC-SEC-ADM-02,TC-RCH01-003-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-RCH-01,US-RCH01-003,shared control: AC-SEC-ADM-03,TC-RCH01-003-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-RCH-01,US-RCH01-003,shared control: AC-SEC-ADM-04,TC-RCH01-003-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-RCH-01,US-RCH01-008,shared control: AC-SEC-ADM-01,TC-RCH01-008-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-RCH-01,US-RCH01-008,shared control: AC-SEC-ADM-02,TC-RCH01-008-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-RCH-01,US-RCH01-008,shared control: AC-SEC-ADM-03,TC-RCH01-008-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-RCH-01,US-RCH01-008,shared control: AC-SEC-ADM-04,TC-RCH01-008-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-RCH-01,,,TC-SEC01-RCH01-S90,Proposed,A03,API sweep
+EPIC-RCH-01,,,TC-SEC01-RCH01-S91,Proposed,A01,API

@@ -1,0 +1,2702 @@
+{
+ "meta": {
+  "file_stem": "EPIC-PIP-01-pipelines-and-jobs-v0.1",
+  "title": "EPIC-PIP-01 Pipelines, profiles, jobs and processing logs",
+  "subtitle": "PDF Intelligence Platform",
+  "colour_note": "Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation."
+ },
+ "header": [
+  [
+   "EPIC ID",
+   "EPIC-PIP-01"
+  ],
+  [
+   "EPIC name",
+   "Pipelines, profiles, jobs and processing logs"
+  ],
+  [
+   "Module",
+   "M018 Workflow & Pipeline Orchestration"
+  ],
+  [
+   "Client",
+   "KCHSL (first tenant)"
+  ],
+  [
+   "Author",
+   "Deepmindz presales"
+  ],
+  [
+   "Version",
+   "0.1 - Draft for review (11 Dec 2026)"
+  ],
+  [
+   "Releases",
+   "R1: 4, R2: 3, R3+: 1 (8 features, 36 requirements)"
+  ],
+  [
+   "Actors",
+   "A3 Platform administrator, A4 Tenant administrator"
+  ],
+  [
+   "Screens",
+   "PADM-13, PADM-14, TADM-13, TADM-14"
+  ],
+  [
+   "Sources",
+   "FRD v1.4, high-fidelity screens, IA workflows, HLD v1.5, API contract draft, Secure coding baseline v0.2, Project Structure v1.1"
+  ]
+ ],
+ "blocks": [
+  {
+   "t": "h3",
+   "text": "FRD Feature IDs"
+  },
+  {
+   "t": "p",
+   "text": "The FRD feature numbers are the spine of this epic. Every requirement of these features belongs to this epic and to no other."
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Feature",
+    "FR family",
+    "Name",
+    "Release",
+    "Requirements"
+   ],
+   "rows": [
+    [
+     "WF-01",
+     "FR-135",
+     "Predefined pipelines",
+     "R1",
+     "4"
+    ],
+    [
+     "WF-02",
+     "FR-136",
+     "Configurable pipelines",
+     "R2",
+     "5"
+    ],
+    [
+     "WF-03",
+     "FR-137",
+     "Asynchronous job processing",
+     "R1",
+     "5"
+    ],
+    [
+     "WF-04",
+     "FR-138",
+     "Error handling & retry",
+     "R1",
+     "5"
+    ],
+    [
+     "WF-05",
+     "FR-139",
+     "Priority & scheduling",
+     "R2",
+     "4"
+    ],
+    [
+     "WF-06",
+     "FR-140",
+     "Custom steps / plug-ins",
+     "R3+",
+     "5"
+    ],
+    [
+     "WF-07",
+     "FR-141",
+     "Conditional routing",
+     "R2",
+     "4"
+    ],
+    [
+     "WF-08",
+     "FR-142",
+     "Processing logs",
+     "R1",
+     "4"
+    ]
+   ],
+   "widths": [
+    12,
+    14,
+    44,
+    12,
+    18
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Count: 8 features, 36 requirements. Text in blue is a suggestion that KCHSL has not confirmed."
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Requirement",
+    "Statement",
+    "Release"
+   ],
+   "rows": [
+    [
+     "FR-135.1",
+     "The platform shall offer ready-made pipelines that chain steps such as validate, extract, text recognition, structure, review and publish (WF-01).",
+     "R1"
+    ],
+    [
+     "FR-135.2",
+     "{blue}The caller shall be able to name a ready-made pipeline when sending a document.",
+     "R1"
+    ],
+    [
+     "FR-135.3",
+     "{blue}Each ready-made pipeline shall be described in the platform's documentation, with its steps and their order.",
+     "R1"
+    ],
+    [
+     "FR-135.4",
+     "{blue}Ready-made pipelines shall be available to every tenant and shall not be changeable by a tenant; changes are made on a copy.",
+     "R1"
+    ],
+    [
+     "FR-136.1",
+     "A tenant shall be able to enable, disable, reorder and set options for the steps of a pipeline without writing code (WF-02).",
+     "R2"
+    ],
+    [
+     "FR-136.2",
+     "{blue}A configured pipeline shall be saved under a name and be reusable.",
+     "R2"
+    ],
+    [
+     "FR-136.3",
+     "{blue}The platform shall refuse a pipeline whose steps cannot work together, for example a publish step before extraction, and shall say why.",
+     "R2"
+    ],
+    [
+     "FR-136.4",
+     "{blue}Each change to a pipeline shall be saved as a new version, and documents shall record which version processed them.",
+     "R2"
+    ],
+    [
+     "FR-136.5",
+     "{blue}A pipeline shall be visible and usable only by the tenant that made it.",
+     "R2"
+    ],
+    [
+     "FR-137.1",
+     "The platform shall run every heavy processing step as a background job, and shall answer the request at once with a job reference (WF-03).",
+     "R1"
+    ],
+    [
+     "FR-137.2",
+     "The platform shall show the progress of a job while it runs (WF-03).",
+     "R1"
+    ],
+    [
+     "FR-137.3",
+     "The platform shall retry a job step that fails and shall stop a step that runs beyond its time limit (WF-03).",
+     "R1"
+    ],
+    [
+     "FR-137.4",
+     "{blue}Time limits for steps shall be settings that can differ per step and per tenant.",
+     "R1"
+    ],
+    [
+     "FR-137.5",
+     "{blue}A job shall survive a restart of the platform and continue from its last finished step.",
+     "R1"
+    ],
+    [
+     "FR-138.1",
+     "The platform shall retry a failed step automatically, waiting longer after each attempt (WF-04).",
+     "R1"
+    ],
+    [
+     "FR-138.2",
+     "A job that cannot be completed shall be visible as failed together with its reason (WF-04).",
+     "R1"
+    ],
+    [
+     "FR-138.3",
+     "A person shall be able to re-run a failed job manually (WF-04).",
+     "R1"
+    ],
+    [
+     "FR-138.4",
+     "{blue}The platform shall raise a 'failed' event when a job is finally declared failed.",
+     "R1"
+    ],
+    [
+     "FR-138.5",
+     "{blue}The number of retries shall be a setting per step and per tenant.",
+     "R1"
+    ],
+    [
+     "FR-139.1",
+     "The platform shall support priority lanes per tenant or plan (WF-05).",
+     "R2"
+    ],
+    [
+     "FR-139.2",
+     "The platform shall let a caller schedule batch runs for a chosen time or for off-peak hours (WF-05).",
+     "R2"
+    ],
+    [
+     "FR-139.3",
+     "{blue}A lower-priority job shall not be starved forever by higher-priority work.",
+     "R2"
+    ],
+    [
+     "FR-139.4",
+     "{blue}The definition of off-peak hours shall be a setting of the platform and of the tenant.",
+     "R2"
+    ],
+    [
+     "FR-140.1",
+     "The platform shall let consuming projects add their own processing steps through a published plug-in contract (WF-06).",
+     "R3+"
+    ],
+    [
+     "FR-140.2",
+     "{blue}A custom step shall be placeable in a pipeline like any other step.",
+     "R3+"
+    ],
+    [
+     "FR-140.3",
+     "{blue}A custom step shall run with the same limits, retries and logs as the platform's own steps.",
+     "R3+"
+    ],
+    [
+     "FR-140.4",
+     "{blue}A custom step shall see only the data of its own tenant.",
+     "R3+"
+    ],
+    [
+     "FR-140.5",
+     "{blue}A failing custom step shall not stop other tenants' jobs.",
+     "R3+"
+    ],
+    [
+     "FR-141.1",
+     "The platform shall route a document along different paths depending on its type, its confidence or rules set by the tenant (WF-07).",
+     "R2"
+    ],
+    [
+     "FR-141.2",
+     "A document with low confidence shall be sent to review (WF-07).",
+     "R2"
+    ],
+    [
+     "FR-141.3",
+     "{blue}A rule shall be written as a simple condition and an action, and shall be testable before use.",
+     "R2"
+    ],
+    [
+     "FR-141.4",
+     "{blue}The platform shall record which route a document took and why.",
+     "R2"
+    ],
+    [
+     "FR-142.1",
+     "The platform shall keep a step-by-step processing log for each document (WF-08).",
+     "R1"
+    ],
+    [
+     "FR-142.2",
+     "{blue}Each log entry shall carry the step, its start and end time, its result and any error.",
+     "R1"
+    ],
+    [
+     "FR-142.3",
+     "{blue}The log shall be available to the tenant's administrators and to support staff of the platform.",
+     "R1"
+    ],
+    [
+     "FR-142.4",
+     "{blue}Processing logs shall be kept for a period set per tenant and shall be read only.",
+     "R1"
+    ]
+   ],
+   "widths": [
+    14,
+    74,
+    12
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Screens in this EPIC"
+  },
+  {
+   "t": "h4",
+   "text": "PADM-13 - Pipelines and Profiles (WF-13)"
+  },
+  {
+   "t": "p",
+   "text": "Live page (the master; the pictures are snapshots): https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-13-pipelines-and-profiles.html"
+  },
+  {
+   "t": "p",
+   "text": "Choose ready-made pipelines, copy and edit them, and set the rules that route documents. Ready-made pipelines cannot be changed by a tenant; a tenant works on a copy. Each change becomes a new version."
+  },
+  {
+   "t": "img",
+   "file": "images/padm-13-ready.png",
+   "caption": "PADM-13: Ready-made",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-13-pipelines-and-profiles.html"
+  },
+  {
+   "t": "img",
+   "file": "images/padm-13-step-options.png",
+   "caption": "PADM-13: Step options",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-13-pipelines-and-profiles.html#step-options"
+  },
+  {
+   "t": "img",
+   "file": "images/padm-13-versions.png",
+   "caption": "PADM-13: Version history",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-13-pipelines-and-profiles.html#versions"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "#",
+    "Element",
+    "Control",
+    "FRD",
+    "What it does"
+   ],
+   "rows": [
+    [
+     "1",
+     "Ready-made pipelines",
+     "Table",
+     "FR-135.1",
+     "Platform pipelines with their steps; the platform administrator edits them, tenants copy them (FR-135.4)."
+    ],
+    [
+     "2",
+     "My pipelines",
+     "Tab",
+     "FR-136.1",
+     "Enable, disable, reorder and set options of steps; saved as a new version (FR-136.4)."
+    ],
+    [
+     "3",
+     "Add a step",
+     "Button",
+     "FR-140.2",
+     "Adds a platform step or a custom step through the published contract."
+    ],
+    [
+     "4",
+     "Invalid pipeline",
+     "Message",
+     "FR-136.3",
+     "Refuses a pipeline whose steps cannot work together and says why."
+    ],
+    [
+     "5",
+     "Routing rules",
+     "Tab",
+     "FR-141.1",
+     "A condition and an action, testable before use; low confidence goes to review (FR-141.2)."
+    ]
+   ],
+   "widths": [
+    5,
+    22,
+    15,
+    12,
+    46
+   ]
+  },
+  {
+   "t": "p",
+   "text": "States drawn: Ready-made; Edit a ready-made pipeline; My pipeline (tenant, read only); Invalid pipeline; Routing rules; Step options; Version history; No pipelines yet."
+  },
+  {
+   "t": "h4",
+   "text": "PADM-14 - Jobs and Logs (WF-14)"
+  },
+  {
+   "t": "p",
+   "text": "Live page (the master; the pictures are snapshots): https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-14-jobs-and-logs.html"
+  },
+  {
+   "t": "p",
+   "text": "Follow background jobs, retry failed ones and read the processing log. Both administrators see their own jobs; the platform administrator sees every tenant's."
+  },
+  {
+   "t": "img",
+   "file": "images/padm-14-jobs.png",
+   "caption": "PADM-14: Jobs",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-14-jobs-and-logs.html"
+  },
+  {
+   "t": "img",
+   "file": "images/padm-14-rerun-limit.png",
+   "caption": "PADM-14: Re-run limit reached",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-14-jobs-and-logs.html#rerun-limit"
+  },
+  {
+   "t": "img",
+   "file": "images/padm-14-failed.png",
+   "caption": "PADM-14: Failed jobs",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-14-jobs-and-logs.html#failed"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "#",
+    "Element",
+    "Control",
+    "FRD",
+    "What it does"
+   ],
+   "rows": [
+    [
+     "1",
+     "Queue figures",
+     "Tiles",
+     "FR-137.1",
+     "Jobs waiting, running and failed."
+    ],
+    [
+     "2",
+     "Job list",
+     "Table",
+     "FR-137.2",
+     "Each job with its current step and progress."
+    ],
+    [
+     "3",
+     "Re-run",
+     "Button",
+     "FR-138.3",
+     "Runs a failed job again; repeated re-runs are limited and recorded (FR-178.4)."
+    ],
+    [
+     "4",
+     "Processing log",
+     "Tab",
+     "FR-142.1",
+     "Step, start and end time, result and error; read only (FR-142.4)."
+    ],
+    [
+     "5",
+     "Retry and failure rule",
+     "Note",
+     "FR-138.1",
+     "Automatic retries with growing waits, then failed with a reason; who is told is open."
+    ]
+   ],
+   "widths": [
+    5,
+    22,
+    15,
+    12,
+    46
+   ]
+  },
+  {
+   "t": "p",
+   "text": "States drawn: Jobs; Failed jobs; Processing log of a job; Re-run limit reached; Scheduled and off-peak jobs."
+  },
+  {
+   "t": "h4",
+   "text": "TADM-13 - Pipelines and Profiles (WF-13)"
+  },
+  {
+   "t": "p",
+   "text": "Live page (the master; the pictures are snapshots): https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-13-pipelines-and-profiles.html"
+  },
+  {
+   "t": "p",
+   "text": "Choose ready-made pipelines, copy and edit them, and set the rules that route documents. Ready-made pipelines cannot be changed by a tenant; a tenant works on a copy. Each change becomes a new version."
+  },
+  {
+   "t": "img",
+   "file": "images/tadm-13-ready.png",
+   "caption": "TADM-13: Ready-made",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-13-pipelines-and-profiles.html"
+  },
+  {
+   "t": "img",
+   "file": "images/tadm-13-copy.png",
+   "caption": "TADM-13: Copy a ready-made pipeline",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-13-pipelines-and-profiles.html#copy"
+  },
+  {
+   "t": "img",
+   "file": "images/tadm-13-rule-test.png",
+   "caption": "TADM-13: Test a routing rule",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-13-pipelines-and-profiles.html#rule-test"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "#",
+    "Element",
+    "Control",
+    "FRD",
+    "What it does"
+   ],
+   "rows": [
+    [
+     "1",
+     "Ready-made pipelines",
+     "Table",
+     "FR-135.1",
+     "Platform pipelines with their steps; the platform administrator edits them, tenants copy them (FR-135.4)."
+    ],
+    [
+     "2",
+     "My pipelines",
+     "Tab",
+     "FR-136.1",
+     "Enable, disable, reorder and set options of steps; saved as a new version (FR-136.4)."
+    ],
+    [
+     "3",
+     "Add a step",
+     "Button",
+     "FR-140.2",
+     "Adds a platform step or a custom step through the published contract."
+    ],
+    [
+     "4",
+     "Invalid pipeline",
+     "Message",
+     "FR-136.3",
+     "Refuses a pipeline whose steps cannot work together and says why."
+    ],
+    [
+     "5",
+     "Routing rules",
+     "Tab",
+     "FR-141.1",
+     "A condition and an action, testable before use; low confidence goes to review (FR-141.2)."
+    ]
+   ],
+   "widths": [
+    5,
+    22,
+    15,
+    12,
+    46
+   ]
+  },
+  {
+   "t": "p",
+   "text": "States drawn: Ready-made; View a ready-made pipeline; Copy a ready-made pipeline; My pipeline; Invalid pipeline; Routing rules; Test a routing rule; Step options; Version history; No pipelines yet; Tenant suspended."
+  },
+  {
+   "t": "h4",
+   "text": "TADM-14 - Jobs and Logs (WF-14)"
+  },
+  {
+   "t": "p",
+   "text": "Live page (the master; the pictures are snapshots): https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-14-jobs-and-logs.html"
+  },
+  {
+   "t": "p",
+   "text": "Follow background jobs, retry failed ones and read the processing log. Both administrators see their own jobs; the platform administrator sees every tenant's."
+  },
+  {
+   "t": "img",
+   "file": "images/tadm-14-jobs.png",
+   "caption": "TADM-14: Jobs",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-14-jobs-and-logs.html"
+  },
+  {
+   "t": "img",
+   "file": "images/tadm-14-failed.png",
+   "caption": "TADM-14: Failed jobs",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-14-jobs-and-logs.html#failed"
+  },
+  {
+   "t": "img",
+   "file": "images/tadm-14-detail.png",
+   "caption": "TADM-14: Processing log of a job",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-14-jobs-and-logs.html#detail"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "#",
+    "Element",
+    "Control",
+    "FRD",
+    "What it does"
+   ],
+   "rows": [
+    [
+     "1",
+     "Queue figures",
+     "Tiles",
+     "FR-137.1",
+     "Jobs waiting, running and failed."
+    ],
+    [
+     "2",
+     "Job list",
+     "Table",
+     "FR-137.2",
+     "Each job with its current step and progress."
+    ],
+    [
+     "3",
+     "Re-run",
+     "Button",
+     "FR-138.3",
+     "Runs a failed job again; repeated re-runs are limited and recorded (FR-178.4)."
+    ],
+    [
+     "4",
+     "Processing log",
+     "Tab",
+     "FR-142.1",
+     "Step, start and end time, result and error; read only (FR-142.4)."
+    ],
+    [
+     "5",
+     "Retry and failure rule",
+     "Note",
+     "FR-138.1",
+     "Automatic retries with growing waits, then failed with a reason; who is told is open."
+    ]
+   ],
+   "widths": [
+    5,
+    22,
+    15,
+    12,
+    46
+   ]
+  },
+  {
+   "t": "p",
+   "text": "States drawn: Jobs; Failed jobs; Processing log of a job; Re-run limit reached; Scheduled and off-peak jobs."
+  },
+  {
+   "t": "h4",
+   "text": "Section 1 - EPIC Name"
+  },
+  {
+   "t": "p",
+   "text": "Pipelines, profiles, jobs and processing logs."
+  },
+  {
+   "t": "h4",
+   "text": "Section 2 - Initiative Reference"
+  },
+  {
+   "t": "p",
+   "text": "PDF Intelligence Platform, first release for KCHSL, stream 1 (APIs and administration consoles). FRD module M018. Features: WF-01, WF-02, WF-03, WF-04, WF-05, WF-06, WF-07, WF-08."
+  },
+  {
+   "t": "h4",
+   "text": "Section 3 - Summary"
+  },
+  {
+   "t": "p",
+   "text": "Lets tenants assemble processing steps into reusable pipelines and runs them reliably as background jobs."
+  },
+  {
+   "t": "p",
+   "text": "A tenant administrator picks a ready-made pipeline or copies one and adjusts its steps. The platform checks that the steps fit together and saves the result as a named, versioned pipeline that only this tenant can use."
+  },
+  {
+   "t": "p",
+   "text": "A tenant administrator sees a document whose processing has failed, reads the reason in plain words and the step-by-step log, and runs the job again. The platform limits repeated re-runs and records each one."
+  },
+  {
+   "t": "h4",
+   "text": "Section 4 - Business Context"
+  },
+  {
+   "t": "p",
+   "text": "The source provides ready-made pipelines, for example Validate, Extract, OCR, Structure, Review, Publish (Features §5.18, WF-01)."
+  },
+  {
+   "t": "p",
+   "text": "The source lets tenants enable, disable, reorder and parameterise steps without code (Features §5.18, WF-02). It is marked for the second release."
+  },
+  {
+   "t": "p",
+   "text": "Screens this epic builds: PADM-13 - Pipelines and Profiles; PADM-14 - Jobs and Logs; TADM-13 - Pipelines and Profiles; TADM-14 - Jobs and Logs."
+  },
+  {
+   "t": "p",
+   "text": "In everyday words: A restaurant offers set meals as well as a la carte dishes, so a hungry guest does not have to choose eight things in order. A predefined pipeline is such a set meal for documents: a ready-made chain of steps, from checking the file to reading it, structuring it, review and publishing. The caller names the pipeline and the platform runs every step in the right order. It is built so that a new consumer can start getting value on the first day, with proven settings, and customise later once the needs are clear."
+  },
+  {
+   "t": "h4",
+   "text": "Section 5 - Key Actors"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Actor",
+    "Role in this epic"
+   ],
+   "rows": [
+    [
+     "A3 Platform administrator",
+     "Uses the screens or the API of this epic"
+    ],
+    [
+     "A4 Tenant administrator",
+     "Uses the screens or the API of this epic"
+    ]
+   ],
+   "widths": [
+    30,
+    70
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 6 - High-Level Flow"
+  },
+  {
+   "t": "p",
+   "text": "**W19 - Choose or copy a pipeline**. Trigger: The tenant administrator wants documents to be processed in a way the ready-made pipelines do not offer."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "The tenant administrator opens the list of ready-made pipelines and reads the steps of each.",
+    "The administrator chooses one and copies it under a new name, because ready-made pipelines cannot be changed.",
+    "The administrator switches steps on or off, changes their order and sets the options of each step.",
+    "The platform checks that the steps can work together and explains any problem.",
+    "The administrator corrects the steps until the check passes.",
+    "The platform saves the pipeline as a new version, visible only to this tenant."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**W20 - Follow and retry a failed job**. Trigger: A job is shown as failed, or the platform has raised a failed event for it."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "The tenant administrator opens the list of jobs and finds the failed one.",
+    "The administrator reads the reason for the failure and the current step.",
+    "The administrator opens the processing log to see each step, its times and its result.",
+    "The administrator decides whether the cause is fixed and asks for a re-run.",
+    "The platform checks that the job has not been re-run too often.",
+    "The platform runs the job again from the failed step and shows progress.",
+    "The re-run is recorded in the audit trail."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 7 - Pre-requisites"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The tenant administrator is signed in to the console. The tenant has the modules it needs enabled.",
+    "The platform has already retried the failing step automatically. The administrator may re-run jobs of the tenant.",
+    "The Security Baseline epic (EPIC-PLT-00) is merged or its interfaces are agreed (section 15).",
+    "Test data sets T1 to T5 of the test data index exist for the tests of this epic."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 8 - Trigger"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "W19: The tenant administrator wants documents to be processed in a way the ready-made pipelines do not offer.",
+    "W20: A job is shown as failed, or the platform has raised a failed event for it."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 9 - Scope"
+  },
+  {
+   "t": "h5",
+   "text": "9a Module"
+  },
+  {
+   "t": "p",
+   "text": "M018 Workflow & Pipeline Orchestration. Related contract operations: 12 of the draft API contract (list in 9c)."
+  },
+  {
+   "t": "h5",
+   "text": "9b Features"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Feature",
+    "Name",
+    "Release",
+    "In Phase 1 (R1 and R2)?"
+   ],
+   "rows": [
+    [
+     "WF-01",
+     "Predefined pipelines",
+     "R1",
+     "Yes"
+    ],
+    [
+     "WF-02",
+     "Configurable pipelines",
+     "R2",
+     "Yes"
+    ],
+    [
+     "WF-03",
+     "Asynchronous job processing",
+     "R1",
+     "Yes"
+    ],
+    [
+     "WF-04",
+     "Error handling & retry",
+     "R1",
+     "Yes"
+    ],
+    [
+     "WF-05",
+     "Priority & scheduling",
+     "R2",
+     "Yes"
+    ],
+    [
+     "WF-06",
+     "Custom steps / plug-ins",
+     "R3+",
+     "No, later release"
+    ],
+    [
+     "WF-07",
+     "Conditional routing",
+     "R2",
+     "Yes"
+    ],
+    [
+     "WF-08",
+     "Processing logs",
+     "R1",
+     "Yes"
+    ]
+   ],
+   "widths": [
+    14,
+    52,
+    12,
+    22
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "9c Class and component inventory"
+  },
+  {
+   "t": "p",
+   "text": "Names are suggestions; the LLD fixes them. Every class traces to a sub-task later. [security] marks a class that carries a security control; it reuses the shared platform class named in the last column."
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Location",
+    "Purpose",
+    "State",
+    "Security reuse"
+   ],
+   "rows": [
+    [
+     "ai/libs/pipelines-api/__init__.py",
+     "Library door and module",
+     "new",
+     "-"
+    ],
+    [
+     "backend/apps/platform-api/src/controllers/pipelines/pipelines.controller.ts",
+     "Thin controller: route, guard, one service call, for 12 operations in the contract",
+     "new",
+     "[security] access guard"
+    ],
+    [
+     "backend/apps/platform-api/src/controllers/jobs/jobs.controller.ts",
+     "Thin controller",
+     "new",
+     "[security] access guard"
+    ],
+    [
+     "backend/libs/pipelines-api/src/repositories/pipelines/ (contract.ts, database.ts, index.ts)",
+     "Repository for the pipelines table",
+     "new",
+     "[security] tenant-aware base repository (libs/db)"
+    ],
+    [
+     "backend/libs/pipelines-api/src/repositories/profiles/ (contract.ts, database.ts, index.ts)",
+     "Repository for the profiles table",
+     "new",
+     "[security] tenant-aware base repository (libs/db)"
+    ],
+    [
+     "backend/libs/pipelines-api/src/repositories/jobs/ (contract.ts, database.ts, index.ts)",
+     "Repository for the jobs table",
+     "new",
+     "[security] tenant-aware base repository (libs/db)"
+    ],
+    [
+     "backend/libs/pipelines-api/src/repositories/job-steps/ (contract.ts, database.ts, index.ts)",
+     "Repository for the job_steps table",
+     "new",
+     "[security] tenant-aware base repository (libs/db)"
+    ],
+    [
+     "backend/libs/pipelines-api/src/repositories/job-logs/ (contract.ts, database.ts, index.ts)",
+     "Repository for the job_logs table",
+     "new",
+     "[security] tenant-aware base repository (libs/db)"
+    ],
+    [
+     "backend/libs/pipelines-api/src/services/*.service.ts",
+     "Use cases of the features above, one service per capability",
+     "new",
+     "[security] rights service (libs/identity)"
+    ],
+    [
+     "backend/libs/pipelines-api/src/errors/*.exception.ts",
+     "One exception per reason, mapped to the standard error body",
+     "new",
+     "[security] global exception filter"
+    ],
+    [
+     "frontend/src/features/pipelines/components/<Name>Page/ (one per screen), hooks/, services/, schemas/",
+     "Screens, data hooks, API calls, form rules",
+     "new",
+     "[security] no secret kept in the browser"
+    ],
+    [
+     "ai/libs/pipeline/",
+     "Python library of this module (no database access; records through platform_client)",
+     "new",
+     "-"
+    ],
+    [
+     "ai/libs/queues/",
+     "Python library of this module (no database access; records through platform_client)",
+     "new",
+     "-"
+    ],
+    [
+     "ai/libs/platform_client/",
+     "Python library of this module (no database access; records through platform_client)",
+     "new",
+     "-"
+    ]
+   ],
+   "widths": [
+    44,
+    30,
+    8,
+    18
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Contract operations (draft API contract)"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Contract ID",
+    "Operation",
+    "Method and path",
+    "FRD",
+    "Release"
+   ],
+   "rows": [
+    [
+     "API-JOB-01",
+     "listJobs",
+     "GET /api/v1/jobs",
+     "FR-137, FR-142",
+     "R1"
+    ],
+    [
+     "API-JOB-02",
+     "getJob",
+     "GET /api/v1/jobs/{job_id}",
+     "FR-137",
+     "R1"
+    ],
+    [
+     "API-JOB-05",
+     "cancelJob",
+     "POST /api/v1/jobs/{job_id}/cancel",
+     "FR-139",
+     "R2"
+    ],
+    [
+     "API-JOB-04",
+     "listJobLogs",
+     "GET /api/v1/jobs/{job_id}/logs",
+     "FR-142",
+     "R1"
+    ],
+    [
+     "API-JOB-03",
+     "rerunJob",
+     "POST /api/v1/jobs/{job_id}/rerun",
+     "FR-138",
+     "R1"
+    ],
+    [
+     "API-PIP-01",
+     "listPipelines",
+     "GET /api/v1/pipelines",
+     "FR-135",
+     "R1"
+    ],
+    [
+     "API-PIP-02",
+     "getPipeline",
+     "GET /api/v1/pipelines/{pipeline_id}",
+     "FR-135",
+     "R1"
+    ],
+    [
+     "API-PIP-04",
+     "configurePipeline",
+     "PUT /api/v1/pipelines/{pipeline_id}",
+     "FR-136, FR-141",
+     "R2"
+    ],
+    [
+     "API-PIP-03",
+     "copyPipeline",
+     "POST /api/v1/pipelines/{pipeline_id}/copy",
+     "FR-136",
+     "R2"
+    ],
+    [
+     "API-PIP-07",
+     "getRoutingRules",
+     "GET /api/v1/pipelines/{pipeline_id}/routing-rules",
+     "FR-141",
+     "R2"
+    ],
+    [
+     "API-PIP-08",
+     "setRoutingRules",
+     "PUT /api/v1/pipelines/{pipeline_id}/routing-rules",
+     "FR-141",
+     "R2"
+    ],
+    [
+     "API-PIP-05",
+     "runPipeline",
+     "POST /api/v1/pipelines/{pipeline_id}/runs",
+     "FR-135",
+     "R1"
+    ]
+   ],
+   "widths": [
+    14,
+    22,
+    40,
+    14,
+    10
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "9d Edge cases"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "W19: The steps cannot work together, for example a publish step comes before extraction. The platform refuses to save and says why.",
+    "W19: A running job was started on an earlier version of the pipeline. It finishes on that version and records it.",
+    "W20: The job was re-run too many times. The platform refuses another re-run and the administrator seeks support.",
+    "W20: The cause is a document problem such as a damaged file. The sender is asked to send a corrected file.",
+    "W20: The re-run fails again and the job stays failed with its reason.",
+    "PADM-13: Save as new version - Checks order rules; an invalid pipeline (for example Publish not last) is refused with the reason, otherwise version goes up.",
+    "PADM-13 state: No pipelines yet",
+    "PADM-14: Waiting / Running / Failed tiles - Filter the job list by status.",
+    "PADM-14 state: Failed jobs",
+    "TADM-13: Save as new version - Checks order rules; an invalid pipeline (for example Publish not last) is refused with the reason, otherwise version goes up.",
+    "TADM-13 state: No pipelines yet",
+    "TADM-14: Waiting / Running / Failed tiles - Filter the job list by status.",
+    "TADM-14 state: Failed jobs"
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 10 - Module / Package Name"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Python library `ai/libs/pipelines-api`",
+    "front-end feature(s) `frontend/src/features/pipelines`",
+    "Python library `ai/libs/pipeline`",
+    "Python library `ai/libs/queues`"
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 11 - Integration Domains"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Integration",
+    "Status",
+    "Other epic",
+    "Assumed interface",
+    "Resolution trigger"
+   ],
+   "rows": [
+    [
+     "Security Baseline epic",
+     "INTERNAL-CONFIRMED",
+     "EPIC-PLT-00",
+     "Guards, audit writer",
+     "Baseline merged in sprint 1"
+    ],
+    [
+     "Processing modules (steps a pipeline runs)",
+     "INTERNAL-CONFIRMED",
+     "EPIC-ING-01 to EPIC-RDX-01 (batch 2)",
+     "Step contract in the pipeline library",
+     "Batch 2 epics written"
+    ],
+    [
+     "Message broker",
+     "EXTERNAL-CONFIRMED",
+     "-",
+     "Queue contracts in libs/queues",
+     "Broker chosen in the deployment epic"
+    ]
+   ],
+   "widths": [
+    26,
+    18,
+    16,
+    24,
+    16
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 12 - Acceptance Criteria"
+  },
+  {
+   "t": "p",
+   "text": "Given / When / Then, one block per screen. Each criterion names the requirement it serves. Security criteria follow each screen and carry an OWASP tag (an internal tag, not a claim of compliance)."
+  },
+  {
+   "t": "h5",
+   "text": "PADM-13 - Pipelines and Profiles"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Given / When",
+    "Then",
+    "FRD"
+   ],
+   "rows": [
+    [
+     "AC-PADM-13-01",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: View / Edit (ready-made)",
+     "Tenant: read-only steps; platform admin: toggle steps and save as a new platform version.",
+     "FR-135.1"
+    ],
+    [
+     "AC-PADM-13-02",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: Copy",
+     "Copies a ready-made pipeline to My pipelines (unique name) and opens it.",
+     "FR-135.1"
+    ],
+    [
+     "AC-PADM-13-03",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: New pipeline",
+     "Name required and unique; start blank or from a ready-made one.",
+     "FR-135.1"
+    ],
+    [
+     "AC-PADM-13-04",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: Step toggle / Up / Down / Add a step / Options",
+     "Reorders, enables, adds steps with an unsaved marker; Options toasts.",
+     "FR-140.2"
+    ],
+    [
+     "AC-PADM-13-05",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: Save as new version",
+     "Checks order rules; an invalid pipeline (for example Publish not last) is refused with the reason, otherwise version goes up.",
+     "FR-135.1"
+    ],
+    [
+     "AC-PADM-13-06",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: Discard changes / Delete",
+     "Reverts or deletes (confirm) the pipeline.",
+     "FR-135.1"
+    ],
+    [
+     "AC-PADM-13-07",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: New rule / Edit / Delete / Test",
+     "Rule form with validation and duplicates; Test takes a sample value and says whether the rule matches.",
+     "FR-135.1"
+    ],
+    [
+     "AC-PADM-13-08",
+     "Given the Pipelines and Profiles screen is open for an allowed role",
+     "My pipelines (Tab): Enable, disable, reorder and set options of steps; saved as a new version (FR-136.4).",
+     "FR-136.1"
+    ],
+    [
+     "AC-PADM-13-09",
+     "Given the Pipelines and Profiles screen is open for an allowed role",
+     "Invalid pipeline (Message): Refuses a pipeline whose steps cannot work together and says why.",
+     "FR-136.3"
+    ],
+    [
+     "AC-PADM-13-10",
+     "Given the Pipelines and Profiles screen is open for an allowed role",
+     "Routing rules (Tab): A condition and an action, testable before use; low confidence goes to review (FR-141.2).",
+     "FR-141.1"
+    ]
+   ],
+   "widths": [
+    14,
+    36,
+    38,
+    12
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Security acceptance criteria - PADM-13"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Criterion",
+    "Tag",
+    "Serves"
+   ],
+   "rows": [
+    [
+     "AC-SEC-PADM-13-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.",
+     "OWASP: A01",
+     "FR-161.1 (role-based access)"
+    ],
+    [
+     "AC-SEC-PADM-13-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.",
+     "OWASP: A01",
+     "FR-155 (tenant separation)"
+    ],
+    [
+     "AC-SEC-PADM-13-03",
+     "{blue}Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.",
+     "OWASP: A03",
+     "{blue}Security NFR: input validation (baseline SC-A03-01, SC-A03-02)"
+    ],
+    [
+     "AC-SEC-PADM-13-04",
+     "Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result.",
+     "OWASP: A09",
+     "FR-186 (audit trail)"
+    ],
+    [
+     "AC-SEC-PADM-13-05",
+     "{blue}Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result.",
+     "OWASP: A04",
+     "{blue}Security NFR: repeat safety (baseline SC-A04-02)"
+    ]
+   ],
+   "widths": [
+    16,
+    52,
+    12,
+    20
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "PADM-14 - Jobs and Logs"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Given / When",
+    "Then",
+    "FRD"
+   ],
+   "rows": [
+    [
+     "AC-PADM-14-01",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Waiting / Running / Failed tiles",
+     "Filter the job list by status.",
+     "FR-137.1"
+    ],
+    [
+     "AC-PADM-14-02",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Search and filters",
+     "Status, pipeline, tenant (platform admin only; tenant admin sees own tenant).",
+     "FR-137.1"
+    ],
+    [
+     "AC-PADM-14-03",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Re-run",
+     "Confirm; job runs again, linked document in the shared Documents list becomes Processing; limited number of re-runs; failed documents of Documents appear as jobs.",
+     "FR-138.3"
+    ],
+    [
+     "AC-PADM-14-04",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Job id / Log, tab Processing log",
+     "Shows the step-by-step log of the chosen job.",
+     "FR-142.1"
+    ],
+    [
+     "AC-PADM-14-05",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Open in Documents",
+     "Goes to Documents filtered by status.",
+     "FR-137.1"
+    ],
+    [
+     "AC-PADM-14-06",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Refresh",
+     "Running jobs move on.",
+     "FR-137.1"
+    ],
+    [
+     "AC-PADM-14-07",
+     "Given the Jobs and Logs screen is open for an allowed role",
+     "Job list (Table): Each job with its current step and progress.",
+     "FR-137.2"
+    ],
+    [
+     "AC-PADM-14-08",
+     "Given the Jobs and Logs screen is open for an allowed role",
+     "Retry and failure rule (Note): Automatic retries with growing waits, then failed with a reason; who is told is open.",
+     "FR-138.1"
+    ]
+   ],
+   "widths": [
+    14,
+    36,
+    38,
+    12
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Security acceptance criteria - PADM-14"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Criterion",
+    "Tag",
+    "Serves"
+   ],
+   "rows": [
+    [
+     "AC-SEC-PADM-14-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.",
+     "OWASP: A01",
+     "FR-161.1 (role-based access)"
+    ],
+    [
+     "AC-SEC-PADM-14-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.",
+     "OWASP: A01",
+     "FR-155 (tenant separation)"
+    ],
+    [
+     "AC-SEC-PADM-14-03",
+     "{blue}Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.",
+     "OWASP: A03",
+     "{blue}Security NFR: input validation (baseline SC-A03-01, SC-A03-02)"
+    ]
+   ],
+   "widths": [
+    16,
+    52,
+    12,
+    20
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "TADM-13 - Pipelines and Profiles"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Given / When",
+    "Then",
+    "FRD"
+   ],
+   "rows": [
+    [
+     "AC-TADM-13-01",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: View / Edit (ready-made)",
+     "Tenant: read-only steps; platform admin: toggle steps and save as a new platform version.",
+     "FR-135.1"
+    ],
+    [
+     "AC-TADM-13-02",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: Copy",
+     "Copies a ready-made pipeline to My pipelines (unique name) and opens it.",
+     "FR-135.1"
+    ],
+    [
+     "AC-TADM-13-03",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: New pipeline",
+     "Name required and unique; start blank or from a ready-made one.",
+     "FR-135.1"
+    ],
+    [
+     "AC-TADM-13-04",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: Step toggle / Up / Down / Add a step / Options",
+     "Reorders, enables, adds steps with an unsaved marker; Options toasts.",
+     "FR-140.2"
+    ],
+    [
+     "AC-TADM-13-05",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: Save as new version",
+     "Checks order rules; an invalid pipeline (for example Publish not last) is refused with the reason, otherwise version goes up.",
+     "FR-135.1"
+    ],
+    [
+     "AC-TADM-13-06",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: Discard changes / Delete",
+     "Reverts or deletes (confirm) the pipeline.",
+     "FR-135.1"
+    ],
+    [
+     "AC-TADM-13-07",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Pipelines and Profiles screen, when they use: New rule / Edit / Delete / Test",
+     "Rule form with validation and duplicates; Test takes a sample value and says whether the rule matches.",
+     "FR-135.1"
+    ]
+   ],
+   "widths": [
+    14,
+    36,
+    38,
+    12
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Security acceptance criteria - TADM-13"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Criterion",
+    "Tag",
+    "Serves"
+   ],
+   "rows": [
+    [
+     "AC-SEC-TADM-13-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.",
+     "OWASP: A01",
+     "FR-161.1 (role-based access)"
+    ],
+    [
+     "AC-SEC-TADM-13-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.",
+     "OWASP: A01",
+     "FR-155 (tenant separation)"
+    ],
+    [
+     "AC-SEC-TADM-13-03",
+     "{blue}Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.",
+     "OWASP: A03",
+     "{blue}Security NFR: input validation (baseline SC-A03-01, SC-A03-02)"
+    ],
+    [
+     "AC-SEC-TADM-13-04",
+     "Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result.",
+     "OWASP: A09",
+     "FR-186 (audit trail)"
+    ],
+    [
+     "AC-SEC-TADM-13-05",
+     "{blue}Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result.",
+     "OWASP: A04",
+     "{blue}Security NFR: repeat safety (baseline SC-A04-02)"
+    ]
+   ],
+   "widths": [
+    16,
+    52,
+    12,
+    20
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "TADM-14 - Jobs and Logs"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Given / When",
+    "Then",
+    "FRD"
+   ],
+   "rows": [
+    [
+     "AC-TADM-14-01",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Waiting / Running / Failed tiles",
+     "Filter the job list by status.",
+     "FR-137.1"
+    ],
+    [
+     "AC-TADM-14-02",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Search and filters",
+     "Status, pipeline, tenant (platform admin only; tenant admin sees own tenant).",
+     "FR-137.1"
+    ],
+    [
+     "AC-TADM-14-03",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Re-run",
+     "Confirm; job runs again, linked document in the shared Documents list becomes Processing; limited number of re-runs; failed documents of Documents appear as jobs.",
+     "FR-138.3"
+    ],
+    [
+     "AC-TADM-14-04",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Job id / Log, tab Processing log",
+     "Shows the step-by-step log of the chosen job.",
+     "FR-142.1"
+    ],
+    [
+     "AC-TADM-14-05",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Open in Documents",
+     "Goes to Documents filtered by status.",
+     "FR-137.1"
+    ],
+    [
+     "AC-TADM-14-06",
+     "Given Platform administrator (Full), Tenant administrator (Full) is on the Jobs and Logs screen, when they use: Refresh",
+     "Running jobs move on.",
+     "FR-137.1"
+    ]
+   ],
+   "widths": [
+    14,
+    36,
+    38,
+    12
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Security acceptance criteria - TADM-14"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Criterion",
+    "Tag",
+    "Serves"
+   ],
+   "rows": [
+    [
+     "AC-SEC-TADM-14-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.",
+     "OWASP: A01",
+     "FR-161.1 (role-based access)"
+    ],
+    [
+     "AC-SEC-TADM-14-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.",
+     "OWASP: A01",
+     "FR-155 (tenant separation)"
+    ],
+    [
+     "AC-SEC-TADM-14-03",
+     "{blue}Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.",
+     "OWASP: A03",
+     "{blue}Security NFR: input validation (baseline SC-A03-01, SC-A03-02)"
+    ]
+   ],
+   "widths": [
+    16,
+    52,
+    12,
+    20
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Behaviour of the API and of the platform (requirements without a screen element)"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Given",
+    "Then",
+    "FRD"
+   ],
+   "rows": [
+    [
+     "AC-PIP-01",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Predefined pipelines (WF-01)",
+     "When the caller uses it, the caller will be able to name a ready-made pipeline when sending a document.",
+     "FR-135.2"
+    ],
+    [
+     "AC-PIP-02",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Predefined pipelines (WF-01)",
+     "When the caller uses it, each ready-made pipeline will be described in the platform's documentation, with its steps and their order.",
+     "FR-135.3"
+    ],
+    [
+     "AC-PIP-03",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Predefined pipelines (WF-01)",
+     "When the caller uses it, ready-made pipelines will be available to every tenant and will not be changeable by a tenant; changes are made on a copy.",
+     "FR-135.4"
+    ],
+    [
+     "AC-PIP-04",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Configurable pipelines (WF-02)",
+     "When the caller uses it, a configured pipeline will be saved under a name and be reusable.",
+     "FR-136.2"
+    ],
+    [
+     "AC-PIP-05",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Configurable pipelines (WF-02)",
+     "When the caller uses it, each change to a pipeline will be saved as a new version, and documents will record which version processed them.",
+     "FR-136.4"
+    ],
+    [
+     "AC-PIP-06",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Configurable pipelines (WF-02)",
+     "When the caller uses it, a pipeline will be visible and usable only by the tenant that made it.",
+     "FR-136.5"
+    ],
+    [
+     "AC-PIP-07",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Asynchronous job processing (WF-03)",
+     "When the caller uses it, the platform will retry a job step that fails and will stop a step that runs beyond its time limit (WF-03).",
+     "FR-137.3"
+    ],
+    [
+     "AC-PIP-08",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Asynchronous job processing (WF-03)",
+     "When the caller uses it, time limits for steps will be settings that can differ per step and per tenant.",
+     "FR-137.4"
+    ],
+    [
+     "AC-PIP-09",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Asynchronous job processing (WF-03)",
+     "When the caller uses it, a job will survive a restart of the platform and continue from its last finished step.",
+     "FR-137.5"
+    ],
+    [
+     "AC-PIP-10",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Error handling & retry (WF-04)",
+     "When the caller uses it, a job that cannot be completed will be visible as failed together with its reason (WF-04).",
+     "FR-138.2"
+    ],
+    [
+     "AC-PIP-11",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Error handling & retry (WF-04)",
+     "When the caller uses it, the platform will raise a 'failed' event when a job is finally declared failed.",
+     "FR-138.4"
+    ],
+    [
+     "AC-PIP-12",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Error handling & retry (WF-04)",
+     "When the caller uses it, the number of retries will be a setting per step and per tenant.",
+     "FR-138.5"
+    ],
+    [
+     "AC-PIP-13",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Priority & scheduling (WF-05)",
+     "When the caller uses it, the platform will support priority lanes per tenant or plan (WF-05).",
+     "FR-139.1"
+    ],
+    [
+     "AC-PIP-14",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Priority & scheduling (WF-05)",
+     "When the caller uses it, the platform will let a caller schedule batch runs for a chosen time or for off-peak hours (WF-05).",
+     "FR-139.2"
+    ],
+    [
+     "AC-PIP-15",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Priority & scheduling (WF-05)",
+     "When the caller uses it, a lower-priority job will not be starved forever by higher-priority work.",
+     "FR-139.3"
+    ],
+    [
+     "AC-PIP-16",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Priority & scheduling (WF-05)",
+     "When the caller uses it, the definition of off-peak hours will be a setting of the platform and of the tenant.",
+     "FR-139.4"
+    ],
+    [
+     "AC-PIP-17",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Custom steps / plug-ins (WF-06)",
+     "When the caller uses it, the platform will let consuming projects add their own processing steps through a published plug-in contract (WF-06).",
+     "FR-140.1"
+    ],
+    [
+     "AC-PIP-18",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Custom steps / plug-ins (WF-06)",
+     "When the caller uses it, a custom step will run with the same limits, retries and logs as the platform's own steps.",
+     "FR-140.3"
+    ],
+    [
+     "AC-PIP-19",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Custom steps / plug-ins (WF-06)",
+     "When the caller uses it, a custom step will see only the data of its own tenant.",
+     "FR-140.4"
+    ],
+    [
+     "AC-PIP-20",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Custom steps / plug-ins (WF-06)",
+     "When the caller uses it, a failing custom step will not stop other tenants' jobs.",
+     "FR-140.5"
+    ],
+    [
+     "AC-PIP-21",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Conditional routing (WF-07)",
+     "When the caller uses it, a document with low confidence will be sent to review (WF-07).",
+     "FR-141.2"
+    ],
+    [
+     "AC-PIP-22",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Conditional routing (WF-07)",
+     "When the caller uses it, a rule will be written as a simple condition and an action, and will be testable before use.",
+     "FR-141.3"
+    ],
+    [
+     "AC-PIP-23",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Conditional routing (WF-07)",
+     "When the caller uses it, the platform will record which route a document took and why.",
+     "FR-141.4"
+    ],
+    [
+     "AC-PIP-24",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Processing logs (WF-08)",
+     "When the caller uses it, each log entry will carry the step, its start and end time, its result and any error.",
+     "FR-142.2"
+    ],
+    [
+     "AC-PIP-25",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Processing logs (WF-08)",
+     "When the caller uses it, the log will be available to the tenant's administrators and to support staff of the platform.",
+     "FR-142.3"
+    ],
+    [
+     "AC-PIP-26",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Processing logs (WF-08)",
+     "When the caller uses it, processing logs will be kept for a period set per tenant and will be read only.",
+     "FR-142.4"
+    ]
+   ],
+   "widths": [
+    14,
+    36,
+    38,
+    12
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Security acceptance criteria - API of this epic"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Criterion",
+    "Tag",
+    "Serves"
+   ],
+   "rows": [
+    [
+     "AC-SEC-PIP-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.",
+     "OWASP: A01",
+     "FR-161.1; baseline SC-A01-01"
+    ],
+    [
+     "AC-SEC-PIP-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.",
+     "OWASP: A03",
+     "{blue}Security NFR: input validation (baseline SC-A03-01)"
+    ],
+    [
+     "AC-SEC-PIP-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.",
+     "OWASP: A04",
+     "FR-151 (rate-limit headers); baseline SC-A04-03"
+    ],
+    [
+     "AC-SEC-PIP-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.",
+     "OWASP: A09",
+     "FR-186"
+    ]
+   ],
+   "widths": [
+    16,
+    52,
+    12,
+    20
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 13 - NFRs"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Requirement",
+    "Source",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Access control (server-enforced, role-based)",
+     "FR-161, baseline SC-A01-01 to -05",
+     "Confirmed"
+    ],
+    [
+     "Authentication and session rules",
+     "FR-159, FR-160, baseline SC-A07",
+     "Confirmed"
+    ],
+    [
+     "{blue}Input validation on every field and query",
+     "{blue}Secure coding baseline SC-A03",
+     "{blue}CR-baseline (suggested)"
+    ],
+    [
+     "Protection of sensitive data (keys and secrets masked, per-tenant encryption)",
+     "FR-164, baseline SC-A02",
+     "Confirmed"
+    ],
+    [
+     "Audit logging of every change",
+     "FR-186, baseline SC-A09",
+     "Confirmed"
+    ],
+    [
+     "{blue}Secure configuration and dependency checks in the build",
+     "{blue}Baseline SC-A05, SC-A06",
+     "{blue}CR-baseline (suggested)"
+    ],
+    [
+     "{blue}Response time and throughput for this module",
+     "HLD section 15 gives system figures only",
+     "Requires Customer Input"
+    ],
+    [
+     "{blue}Availability and recovery for this module",
+     "HLD section 7 and 15 (system level)",
+     "Requires Customer Input"
+    ]
+   ],
+   "widths": [
+    46,
+    36,
+    18
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 14 - Business Value"
+  },
+  {
+   "t": "p",
+   "text": "Predefined pipelines; Configurable pipelines; Asynchronous job processing; Error handling & retry; Priority & scheduling; Conditional routing; Processing logs. These let KCHSL and later tenants run the platform without asking the solution provider for each change."
+  },
+  {
+   "t": "h4",
+   "text": "Section 15 - Integration with Other EPICs"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Other epic",
+    "Status",
+    "What this epic needs or gives"
+   ],
+   "rows": [
+    [
+     "EPIC-PLT-00",
+     "INTERNAL-CONFIRMED",
+     "Security Baseline epic - Guards, audit writer"
+    ],
+    [
+     "EPIC-ING-01 to EPIC-RDX-01 (batch 2)",
+     "INTERNAL-CONFIRMED",
+     "Processing modules (steps a pipeline runs) - Step contract in the pipeline library"
+    ]
+   ],
+   "widths": [
+    26,
+    18,
+    56
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 16 - Out of Scope"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "WF-06 Custom steps / plug-ins (R3+)",
+    "Screens for the end user, reviewer and auditor roles (client-side stream, built last).",
+    "Formal security testing or certification (a separate decision; see Appendix B)."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 17 - Risks"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Risk",
+    "Level",
+    "Mitigation"
+   ],
+   "rows": [
+    [
+     "Requirements marked in blue stay suggestions until KCHSL confirms them",
+     "Medium",
+     "Confirm in the FRD review"
+    ],
+    [
+     "The API contract for this module is a draft (fields not detailed)",
+     "Medium",
+     "Detail each operation with its story"
+    ]
+   ],
+   "widths": [
+    60,
+    12,
+    28
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Appendix A - Traceability (RTM rows)"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "FRD ID",
+    "Source",
+    "IA workflow",
+    "Screen",
+    "EPIC",
+    "HLD ref",
+    "Acceptance criteria",
+    "OWASP",
+    "User story",
+    "LLD file",
+    "Sub-task",
+    "Test case",
+    "Sprint"
+   ],
+   "rows": [
+    [
+     "FR-135.1",
+     "FRD v1.4",
+     "W19",
+     "PADM-13, TADM-13",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PADM-13-01, AC-PADM-13-02, AC-PADM-13-03, AC-PADM-13-05, AC-PADM-13-06, AC-PADM-13-07, AC-TADM-13-01, AC-TADM-13-02, AC-TADM-13-03, AC-TADM-13-05, AC-TADM-13-06, AC-TADM-13-07",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-135.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-01",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-135.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-02",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-135.4",
+     "FRD v1.4",
+     "W19",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-03",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-136.1",
+     "FRD v1.4",
+     "W19",
+     "PADM-13",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PADM-13-08",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-136.2",
+     "FRD v1.4",
+     "W19",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-04",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-136.3",
+     "FRD v1.4",
+     "W19",
+     "PADM-13",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PADM-13-09",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-136.4",
+     "FRD v1.4",
+     "W19",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-05",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-136.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-06",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-137.1",
+     "FRD v1.4",
+     "W20",
+     "PADM-14, TADM-14",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PADM-14-01, AC-PADM-14-02, AC-PADM-14-05, AC-PADM-14-06, AC-TADM-14-01, AC-TADM-14-02, AC-TADM-14-05, AC-TADM-14-06",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-137.2",
+     "FRD v1.4",
+     "W20",
+     "PADM-14",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PADM-14-07",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-137.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-07",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-137.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-08",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-137.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-09",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-138.1",
+     "FRD v1.4",
+     "W20",
+     "PADM-14",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PADM-14-08",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-138.2",
+     "FRD v1.4",
+     "W20",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-10",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-138.3",
+     "FRD v1.4",
+     "W20",
+     "PADM-14, TADM-14",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PADM-14-03, AC-TADM-14-03",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-138.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-11",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-138.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-12",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-139.1",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-13",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-139.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-14",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-139.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-15",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-139.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-16",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-140.1",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-17",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-140.2",
+     "FRD v1.4",
+     "-",
+     "PADM-13, TADM-13",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PADM-13-04, AC-TADM-13-04",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-140.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-18",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-140.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-19",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-140.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-20",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-141.1",
+     "FRD v1.4",
+     "-",
+     "PADM-13",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PADM-13-10",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-141.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-21",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-141.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-22",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-141.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-23",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-142.1",
+     "FRD v1.4",
+     "W20",
+     "PADM-14, TADM-14",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PADM-14-04, AC-TADM-14-04",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-142.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-24",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-142.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-25",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-142.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-PIP-01",
+     "§5.3, §18",
+     "AC-PIP-26",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "widths": [
+    8,
+    6,
+    7,
+    8,
+    9,
+    6,
+    14,
+    6,
+    7,
+    7,
+    7,
+    8,
+    7
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Appendix B - Open Points"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Where",
+    "Point",
+    "Owner (suggested)"
+   ],
+   "rows": [
+    [
+     "PADM-13 Ready-made pipelines",
+     "Which ready-made pipelines are needed? (CQ-08)",
+     "Customer (KCHSL)"
+    ],
+    [
+     "PADM-13",
+     "The list of ready-made pipelines is not agreed.",
+     "Product owner and KCHSL"
+    ],
+    [
+     "PADM-13",
+     "Not drawn: Custom step registration",
+     "Product owner"
+    ],
+    [
+     "PADM-14 Retry and failure rule",
+     "After how many retries is a job failed, and who is told? (CQ-09)",
+     "Customer (KCHSL)"
+    ],
+    [
+     "PADM-14",
+     "The retry count and who is told are not agreed.",
+     "Product owner and KCHSL"
+    ],
+    [
+     "PADM-14",
+     "Not drawn: Time limits per step",
+     "Product owner"
+    ],
+    [
+     "TADM-13 Ready-made pipelines",
+     "Which ready-made pipelines are needed? (CQ-08)",
+     "Customer (KCHSL)"
+    ],
+    [
+     "TADM-13",
+     "The list of ready-made pipelines is not agreed.",
+     "Product owner and KCHSL"
+    ],
+    [
+     "TADM-13",
+     "Not drawn: Custom step registration",
+     "Product owner"
+    ],
+    [
+     "TADM-14 Retry and failure rule",
+     "After how many retries is a job failed, and who is told? (CQ-09)",
+     "Customer (KCHSL)"
+    ],
+    [
+     "TADM-14",
+     "The retry count and who is told are not agreed.",
+     "Product owner and KCHSL"
+    ],
+    [
+     "TADM-14",
+     "Not drawn: Time limits per step",
+     "Product owner"
+    ],
+    [
+     "W19",
+     "Assumed - confirm: a platform administrator may also open the same screen when helping a tenant.",
+     "Customer (KCHSL)"
+    ],
+    [
+     "W19",
+     "Assumed - confirm: the list of options shown for each step is agreed per step during design.",
+     "Customer (KCHSL)"
+    ],
+    [
+     "W20",
+     "Assumed - confirm: the number of re-runs allowed is a setting, not a fixed figure.",
+     "Customer (KCHSL)"
+    ],
+    [
+     "All screens",
+     "Security criteria marked blue are suggestions from the secure coding baseline. The baseline is built ahead of the decision whether formal security testing is a change request (baseline gap G-9: contract not signed).",
+     "Product owner"
+    ],
+    [
+     "API",
+     "The contract operations of this epic are drafts (fields not detailed). The sample bodies of the test data are guesses until they are detailed.",
+     "Deepmindz engineering"
+    ]
+   ],
+   "widths": [
+    20,
+    58,
+    22
+   ]
+  }
+ ]
+}

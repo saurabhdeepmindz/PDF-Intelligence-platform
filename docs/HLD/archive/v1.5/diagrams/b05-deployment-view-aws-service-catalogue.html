@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B05 Deployment view - AWS service catalogue</title><style>html,body{margin:0;background:#fff}body{padding:14px}
+.hb-card{font-family:Inter,Segoe UI,Arial,sans-serif;color:#141413;background:#fff;border:1px solid #E5E2DD;border-radius:10px;padding:14px;width:760px;box-sizing:border-box}
+.hb-card *{box-sizing:border-box}
+.hb-title{font-size:15px;font-weight:600;margin:0 0 8px}
+.hb-intro{font-size:11.5px;color:#3D3D3A;margin:0 0 10px;line-height:1.4}
+.hb-band{margin:0 0 4px}
+.hb-band.outer{border:1px solid #888780;border-radius:12px;padding:10px 12px 12px}
+.hb-band.dashed{border:1px dashed #888780;border-radius:12px;padding:10px 12px 12px}
+.hb-band.shade{background:#F8FAFC;border:1px solid #E5E2DD;border-radius:8px;padding:10px}
+.hb-band-title{font-size:12.5px;font-weight:600;margin:0 0 7px}
+.hb-band-title span{font-weight:400;color:#3D3D3A;font-size:11px}
+.hb-grid{display:grid;gap:7px}
+.hb-tile{position:relative;border:1px solid;border-radius:6px;padding:7px 9px;text-align:center}
+.hb-tile.wide{grid-column:1/-1}
+.hb-name{font-size:12.5px;font-weight:500;line-height:1.25}
+.hb-sub{font-size:10.5px;line-height:1.25;margin-top:2px}
+.hb-tile.ico{display:flex;align-items:center;gap:8px;text-align:left;background:#fff;border-color:#E5E2DD;color:#141413}
+.hb-tile.ico img{width:30px;height:30px;flex:none;border-radius:4px}
+.hb-tile.ico .hb-sub{color:#6B6963}
+.hb-badge{position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;font-size:9.5px;font-weight:600;color:#fff;display:flex;align-items:center;justify-content:center}
+.hb-chips{font-size:11px;margin:7px 0 0;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.hb-chip{border:1px solid;border-radius:999px;padding:1px 9px}
+.hb-conn{width:0;height:14px;margin:3px auto;border-left:1px dashed #888780}
+.hb-group{border:1px solid #888780;border-radius:12px;padding:10px 12px 8px;margin:0 0 4px}
+.hb-group-title{font-size:13px;font-weight:600;margin:0 0 8px}
+.hb-group-title span{font-weight:400;color:#3D3D3A;font-size:11px}
+.hb-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:#3D3D3A;border-top:1px solid #E5E2DD;margin-top:10px;padding-top:8px}
+.hb-legend i{display:inline-flex;width:16px;height:16px;border-radius:50%;color:#fff;font-style:normal;font-size:9.5px;font-weight:600;align-items:center;justify-content:center;margin-right:5px}
+.hb-caption{font-size:11px;color:#6B6963;margin:8px 0 0}
+.hb-card svg text{font-family:Inter,Segoe UI,Arial,sans-serif}
+</style></head><body><div class="hb-card"><div class="hb-title">Deployment view - Option A, AWS hosted solution</div>
+<div class="hb-band"><div class="hb-band-title">1. Users, edge, API</div>
+<div class="hb-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="hb-tile" style="background:#F3F2EF;border-color:#CFCBC4;color:#55524C"><div class="hb-name">Route 53</div><div class="hb-sub">DNS · per-tenant sub-domains</div></div>
+<div class="hb-tile" style="background:#F3F2EF;border-color:#CFCBC4;color:#55524C"><div class="hb-name">CloudFront</div><div class="hb-sub">console static files · S3 origin</div></div>
+<div class="hb-tile" style="background:#F3F2EF;border-color:#CFCBC4;color:#55524C"><div class="hb-name">AWS WAF and Shield</div><div class="hb-sub">OWASP rules · DDoS</div></div>
+<div class="hb-tile" style="background:#F3F2EF;border-color:#CFCBC4;color:#55524C"><div class="hb-name">Application Load Balancer</div><div class="hb-sub">TLS · routes to ingress</div></div>
+</div>
+</div>
+<div class="hb-band"><div class="hb-band-title">2. Compute <span>- Containers on Amazon EKS, no serverless for long-running services</span></div>
+<div class="hb-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">EKS node group general</div><div class="hb-sub">platform-api · console · gateway · search</div></div>
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">EKS node group workers</div><div class="hb-sub">doc-worker · ai-worker · orchestrator · event-worker</div></div>
+<div class="hb-tile" style="background:#E3F5EC;border-color:#A6DCC4;color:#2F8A60"><div class="hb-name">EKS node group GPU</div><div class="hb-sub">local models · OCR at scale</div><span class="hb-badge" style="background:#B7791F">2</span></div>
+</div>
+</div>
+<div class="hb-band"><div class="hb-band-title">3. Async messaging, events, scheduling</div>
+<div class="hb-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+<div class="hb-tile" style="background:#FBF0DF;border-color:#E8C891;color:#8A5A14"><div class="hb-name">Amazon MQ for RabbitMQ</div><div class="hb-sub">job and event queues</div></div>
+<div class="hb-tile" style="background:#FBF0DF;border-color:#E8C891;color:#8A5A14"><div class="hb-name">Celery beat in EKS</div><div class="hb-sub">schedules</div></div>
+<div class="hb-tile" style="background:#FBF0DF;border-color:#E8C891;color:#8A5A14"><div class="hb-name">Amazon SES</div><div class="hb-sub">e-mail notices</div></div>
+</div>
+</div>
+<div class="hb-band"><div class="hb-band-title">4. Data layer <span>- Encryption at rest with AWS KMS</span></div>
+<div class="hb-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">Amazon RDS for PostgreSQL</div><div class="hb-sub">Multi-AZ · private subnet</div></div>
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">Amazon OpenSearch Service</div><div class="hb-sub">text and vector index</div></div>
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">Amazon S3</div><div class="hb-sub">files · versioning · SSE-KMS</div></div>
+<div class="hb-tile" style="background:#E8F1FB;border-color:#ABCAE9;color:#2F62A6"><div class="hb-name">Amazon ElastiCache for Redis</div><div class="hb-sub">cache · locks</div></div>
+</div>
+</div>
+<div class="hb-band"><div class="hb-band-title">5. Observability, security, platform</div>
+<div class="hb-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="hb-tile" style="background:#F3F2EF;border-color:#CFCBC4;color:#55524C"><div class="hb-name">CloudWatch and OpenTelemetry</div><div class="hb-sub">logs · metrics · traces</div></div>
+<div class="hb-tile" style="background:#F3F2EF;border-color:#CFCBC4;color:#55524C"><div class="hb-name">Secrets Manager and KMS</div><div class="hb-sub">secrets · tenant keys</div></div>
+<div class="hb-tile" style="background:#F3F2EF;border-color:#CFCBC4;color:#55524C"><div class="hb-name">ECR and Terraform</div><div class="hb-sub">images · infrastructure</div></div>
+<div class="hb-tile" style="background:#F3F2EF;border-color:#CFCBC4;color:#55524C"><div class="hb-name">Jenkins in the build account</div><div class="hb-sub">pipeline</div><span class="hb-badge" style="background:#4F46B5">1</span></div>
+</div>
+</div>
+<div class="hb-legend"><span><i style="background:#4F46B5">1</i>suggested</span><span><i style="background:#B7791F">2</i>awaiting client input</span></div>
+<div class="hb-caption">Service names follow the AWS naming; only plain built-in icons are used in this picture.</div></div></body></html>

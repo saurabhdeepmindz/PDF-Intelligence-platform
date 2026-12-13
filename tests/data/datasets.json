@@ -1,0 +1,99 @@
+{
+  "version": "0.1",
+  "project": "PDF Intelligence Platform",
+  "environmentGuard": { "variable": "APP_ENV", "allowed": ["test", "staging"] },
+  "api": {
+    "contract": "../../docs/openapi/platform-api.v1.json",
+    "baseUrlVariable": "TEST_API_BASE_URL",
+    "tokenVariable": "TEST_PLATFORM_ADMIN_TOKEN",
+    "tokenHeader": "Authorization",
+    "tokenPrefix": "Bearer "
+  },
+  "testPasswordPrefix": "TEST-",
+  "unitKinds": ["tenant"],
+  "runOrder": ["T4", "T2", "T3", "T1", "T5", "T6"],
+  "sets": [
+    {
+      "id": "T4", "name": "Platform masters", "owner": "Deepmindz presales",
+      "purpose": "Plans, one stub AI provider and the golden-set shell that every tenant data set needs. Platform-wide, no tenant.",
+      "usedBy": [], "build": "seed",
+      "entities": [
+        { "kind": "plan", "key": "plan-standard", "operation": "API-USG-02", "body": { "name": "Test Standard", "limits": { "documents": 1000, "pages": 50000 }, "rate_limits": { "per_minute": 600 } }, "find": { "operation": "API-USG-01", "match": "name" } },
+        { "kind": "plan", "key": "plan-enterprise", "operation": "API-USG-02", "body": { "name": "Test Enterprise", "limits": { "documents": 100000, "pages": 5000000 }, "rate_limits": { "per_minute": 6000 } }, "find": { "operation": "API-USG-01", "match": "name" } },
+        { "kind": "plan", "key": "plan-tiny", "operation": "API-USG-02", "body": { "name": "Test Tiny", "limits": { "documents": 3, "pages": 10 }, "rate_limits": { "per_minute": 5 } }, "find": { "operation": "API-USG-01", "match": "name" } },
+        { "kind": "ai-provider", "key": "provider-stub", "operation": "API-AIG-02", "body": { "name": "Test stub provider", "kind": "stub" }, "find": { "operation": "API-AIG-01", "match": "name" } },
+        { "kind": "note", "key": "ready-made-content", "note": "Ready-made pipelines, profiles, prompts, price tables, the event catalogue and default roles are loaded by the platform's own seed scripts (HLD 19.6), not by this file." }
+      ]
+    },
+    {
+      "id": "T2", "name": "Tenants and workspaces", "owner": "Deepmindz presales",
+      "purpose": "Two tenants so that tenant separation can be tested: alpha on the shared tier, beta on a dedicated database, each with a small workspace tree.",
+      "usedBy": [], "build": "seed",
+      "entities": [
+        { "kind": "tenant", "key": "tenant-alpha", "operation": "API-TEN-01", "body": { "name": "Test Tenant Alpha", "short_code": "ALP", "isolation_tier": "shared", "region": "ap-south-1", "plan_id": "ref:plan-standard" }, "find": { "operation": "API-TEN-02", "match": "name" }, "remove": { "operation": "API-TEN-07", "idParam": "tenant_id" } },
+        { "kind": "tenant", "key": "tenant-beta", "operation": "API-TEN-01", "body": { "name": "Test Tenant Beta", "short_code": "BET", "isolation_tier": "dedicated_db", "region": "ap-south-1", "plan_id": "ref:plan-enterprise" }, "find": { "operation": "API-TEN-02", "match": "name" }, "remove": { "operation": "API-TEN-07", "idParam": "tenant_id" } },
+        { "kind": "workspace", "key": "ws-alpha-org", "as": "TEST_TOKEN_ALPHA_ADMIN", "operation": "API-TEN-15", "body": { "name": "Alpha Organisation", "kind": "organisation" }, "find": { "operation": "API-TEN-14", "match": "name" }, "remove": { "operation": "API-TEN-17", "idParam": "workspace_id" } },
+        { "kind": "workspace", "key": "ws-alpha-finance", "as": "TEST_TOKEN_ALPHA_ADMIN", "operation": "API-TEN-15", "body": { "name": "Alpha Finance", "kind": "department", "parent_id": "ref:ws-alpha-org" }, "find": { "operation": "API-TEN-14", "match": "name" }, "remove": { "operation": "API-TEN-17", "idParam": "workspace_id" } },
+        { "kind": "workspace", "key": "ws-beta-org", "as": "TEST_TOKEN_BETA_ADMIN", "operation": "API-TEN-15", "body": { "name": "Beta Organisation", "kind": "organisation" }, "find": { "operation": "API-TEN-14", "match": "name" }, "remove": { "operation": "API-TEN-17", "idParam": "workspace_id" } }
+      ]
+    },
+    {
+      "id": "T3", "name": "States", "owner": "Deepmindz presales",
+      "purpose": "The unusual states the console and the API must handle: tenant onboarding, suspended, being deleted, quota exhausted; user states that the sign-in service and the test identity file set.",
+      "usedBy": [], "build": "seed",
+      "entities": [
+        { "kind": "tenant", "key": "tenant-onboarding", "operation": "API-TEN-01", "body": { "name": "Test Tenant Onboarding", "short_code": "ONB", "isolation_tier": "shared", "region": "ap-south-1", "plan_id": "ref:plan-standard" }, "find": { "operation": "API-TEN-02", "match": "name" }, "remove": { "operation": "API-TEN-07", "idParam": "tenant_id" } },
+        { "kind": "tenant", "key": "tenant-suspended", "operation": "API-TEN-01", "body": { "name": "Test Tenant Suspended", "short_code": "SUS", "isolation_tier": "shared", "region": "ap-south-1", "plan_id": "ref:plan-standard" }, "find": { "operation": "API-TEN-02", "match": "name" }, "after": [ { "operation": "API-TEN-05", "pathParams": { "tenant_id": "ref:tenant-suspended" } } ], "remove": { "operation": "API-TEN-07", "idParam": "tenant_id" } },
+        { "kind": "tenant", "key": "tenant-deleting", "operation": "API-TEN-01", "body": { "name": "Test Tenant Deleting", "short_code": "DEL", "isolation_tier": "shared", "region": "ap-south-1", "plan_id": "ref:plan-standard" }, "find": { "operation": "API-TEN-02", "match": "name" }, "after": [ { "operation": "API-TEN-07", "pathParams": { "tenant_id": "ref:tenant-deleting" } } ] },
+        { "kind": "tenant", "key": "tenant-quota-full", "operation": "API-TEN-01", "body": { "name": "Test Tenant Quota Full", "short_code": "QTA", "isolation_tier": "shared", "region": "ap-south-1", "plan_id": "ref:plan-tiny" }, "find": { "operation": "API-TEN-02", "match": "name" }, "remove": { "operation": "API-TEN-07", "idParam": "tenant_id" } },
+        { "kind": "identity-state", "key": "user-locked", "note": "Locked after repeated wrong sign-ins. Set in the test identity file." },
+        { "kind": "identity-state", "key": "user-deactivated", "note": "Deactivated user of tenant alpha." },
+        { "kind": "identity-state", "key": "user-two-tenants", "note": "One person in tenant alpha and tenant beta, to test the tenant choice at sign-in." },
+        { "kind": "identity-state", "key": "user-no-workspace", "note": "Signed in, but placed in no workspace yet." },
+        { "kind": "identity-state", "key": "user-future-role", "note": "Role that starts in the future." },
+        { "kind": "access-key-state", "key": "key-expired", "note": "Application key whose expiry has passed; made by changing the expiry in the test database, because the API refuses a past date." }
+      ]
+    },
+    {
+      "id": "T1", "name": "Accounts by actor", "owner": "Deepmindz presales",
+      "purpose": "One demo account for each kind of user in the FRD (A1 to A7), with fixed names and test-only passwords. Console users are created on first sign-in through the test identity provider; the application key is made through the API.",
+      "usedBy": [], "build": "seed",
+      "entities": [
+        { "kind": "account", "key": "acct-a3-platform-admin", "actor": "A3", "tenant": "none", "email": "platform.admin@example.test", "password": "TEST-Platform-A3", "roles": ["Platform administrator"], "note": "Signs in through the test identity provider." },
+        { "kind": "account", "key": "acct-a4-alpha-admin", "actor": "A4", "tenant": "tenant-alpha", "email": "alpha.admin@example.test", "password": "TEST-Alpha-A4", "roles": ["Tenant administrator"] },
+        { "kind": "account", "key": "acct-a4-beta-admin", "actor": "A4", "tenant": "tenant-beta", "email": "beta.admin@example.test", "password": "TEST-Beta-A4", "roles": ["Tenant administrator"] },
+        { "kind": "account", "key": "acct-a2-developer", "actor": "A2", "tenant": "tenant-alpha", "email": "alpha.developer@example.test", "password": "TEST-Alpha-A2", "roles": ["Developer"] },
+        { "kind": "account", "key": "acct-a5-reviewer", "actor": "A5", "tenant": "tenant-alpha", "email": "alpha.reviewer@example.test", "password": "TEST-Alpha-A5", "roles": ["Reviewer"] },
+        { "kind": "account", "key": "acct-a6-member", "actor": "A6", "tenant": "tenant-alpha", "email": "alpha.member@example.test", "password": "TEST-Alpha-A6", "roles": ["End user"] },
+        { "kind": "account", "key": "acct-a7-auditor", "actor": "A7", "tenant": "tenant-alpha", "email": "alpha.auditor@example.test", "password": "TEST-Alpha-A7", "roles": ["Auditor"] },
+        { "kind": "application-key", "key": "key-alpha-app", "actor": "A1", "as": "TEST_TOKEN_ALPHA_ADMIN", "operation": "API-ACC-10", "body": { "name": "Test application alpha", "scopes": ["documents:read", "documents:write"] }, "find": { "operation": "API-ACC-09", "match": "name" }, "remove": { "operation": "API-ACC-12", "idParam": "key_id" } },
+        { "kind": "application-key", "key": "key-beta-app", "actor": "A1", "as": "TEST_TOKEN_BETA_ADMIN", "operation": "API-ACC-10", "body": { "name": "Test application beta", "scopes": ["documents:read", "documents:write"] }, "find": { "operation": "API-ACC-09", "match": "name" }, "remove": { "operation": "API-ACC-12", "idParam": "key_id" } }
+      ]
+    },
+    {
+      "id": "T5", "name": "Sample documents", "owner": "Deepmindz presales",
+      "purpose": "Synthetic PDF files for upload, validation, extraction, OCR, table, form and error cases. Made by make_sample_pdfs.py; no real or customer data.",
+      "usedBy": [], "build": "generate",
+      "entities": [
+        { "kind": "sample-file", "key": "native-text-3p", "note": "Text PDF, 3 pages; text can be extracted without OCR." },
+        { "kind": "sample-file", "key": "table-heavy-1p", "note": "One ruled 8 by 4 table." },
+        { "kind": "sample-file", "key": "form-fields-1p", "note": "Two text fields and one checkbox." },
+        { "kind": "sample-file", "key": "scanned-image-2p", "note": "Image-only pages; needs OCR." },
+        { "kind": "sample-file", "key": "password-protected-1p", "note": "Open password test-open (test only)." },
+        { "kind": "sample-file", "key": "corrupt-truncated", "note": "Cut off at 55 percent." },
+        { "kind": "sample-file", "key": "not-a-pdf", "note": "Plain text with a PDF name." },
+        { "kind": "sample-file", "key": "large-1000p", "note": "Built on demand with --large-pages 1000; limit CQ-assumed 1,000 pages; never committed." },
+        { "kind": "sample-file", "key": "eicar-test", "note": "Standard anti-virus test string; built only with --with-eicar; the scanner should quarantine it." }
+      ]
+    },
+    {
+      "id": "T6", "name": "Volumes", "owner": "Deepmindz presales",
+      "purpose": "Larger sets for list, search, paging and load cases. Built only when asked (--sets T6).",
+      "usedBy": [], "build": "seed", "onRequestOnly": true,
+      "entities": [
+        { "kind": "bulk", "key": "users-200", "note": "200 test users in tenant alpha (test identity file)." },
+        { "kind": "bulk", "key": "documents-5000", "note": "5,000 small documents in tenant alpha, uploaded from the sample files." }
+      ]
+    }
+  ]
+}

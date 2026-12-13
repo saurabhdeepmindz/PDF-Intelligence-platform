@@ -1,0 +1,26 @@
+# Master index - PDF Intelligence Platform
+
+Every document and skill output of the project is listed here with its path, the step that made it and its status.
+
+| Document | Path | Made by | Status |
+|---|---|---|---|
+| Secure coding baseline v0.1 | docs/foundation/SECURITY-BASELINE-v0.1.md and .html | S13 create-secure-coding-baseline | Accepted by product owner 10 Dec 2026 (gaps G-2 to G-9 open) |
+| Coding and documentation standard v0.1 (draft) | docs/standards/CODING-AND-DOCUMENTATION-STANDARD-v0.1.md and .html | S39 create-coding-standard | Draft, product owner to confirm |
+| API contract draft v1.0.0-draft.1 (platform-api.v1.json, internal-ai-gateway.json, register, rules) | docs/openapi/ | S40 create-openapi-contract | Draft, product owner to confirm |
+| Test data index v0.1 (6 sets, scripts, sample files) | docs/test-data/TEST-DATA-INDEX-v0.1.md and .html; tests/data/ | S15 create-test-data | Draft, product owner to confirm |
+| Epics (all 27): security baseline epic, 12 console-led, 13 API-only and the deployment epic (Word and HTML); module checklist docs/module-checklist/MODULE-CHECKLIST.md | docs/modules/<CODE>/epics/ and docs/modules/EPICS-INDEX.html | S16 create-epics | Draft v0.1, product owner to review (checks passed; awaiting confirmation) |
+| User stories, all 27 epics (262 stories, 188 contracts, HTML) | docs/modules/<CODE>/stories/ and docs/modules/STORIES-INDEX.html | S17 create-user-stories | Draft v0.1, product owner to review |
+| Epic LLDs, all 27 epics, Pass 1 (262 slices, 902 sub-task IDs; no pseudo-code yet) | docs/modules/<CODE>/lld/<EPIC>/ and docs/modules/lld-index.html | S18 create-epic-lld | Draft v0.1, product owner to review |
+| Sub-task documents, all 27 epics (262 stories, 902 cards; no pseudo-code yet) | docs/modules/<CODE>/subtasks/<EPIC>/ and docs/modules/subtasks-index.html | S19 create-subtasks | Draft v0.1, product owner to review |
+| Pseudo-code (LLD Pass 2): 1,077 files for 27 epics, one per class of the LLD file tables, status pseudo | docs/modules/<CODE>/lld/<EPIC>/pseudo-code/ (README.md lists the files) | S18 create-epic-lld (v1.2), Pass 2 | Draft; check_pseudo and check_owasp --pseudo PASS for all 27 |
+| Test cases, core: all 27 epics (4568 cases, all Proposed; trace CSV per epic) | docs/modules/<CODE>/testcases/<EPIC>/ and docs/modules/testcases-index.html | S20 create-test-cases-core (v1.1) | Draft v0.1, product owner to review |
+| Functional test cases, all 27 epics (3,576 specified cases J P E N V C K; data sets and keyboard matrix) | docs/modules/<CODE>/testcases/<EPIC>/TESTCASES-FUNCTIONAL-*.md and .html | S21 create-test-cases-functional (v1.1) | Draft v0.1, product owner to review |
+| Workflow test cases (35 journeys, one per workflow, in 25 epics) and 6 integrated chains | docs/modules/<CODE>/testcases/<EPIC>/TESTCASES-WORKFLOW-*.md and .html; docs/test-cases/TESTCASES-INTEGRATED-WORKFLOWS-v0.1.md | S22 create-test-cases-workflow (v1.1) | Draft v0.1, product owner to review |
+| Security test cases, all 27 epics (735 control cases from the LLD control tables plus sweep and company-scope cases) | docs/modules/<CODE>/testcases/<EPIC>/TESTCASES-SECURITY-*.md and .html, TRACE-SECURITY-*.csv | S23 create-test-cases-security (v1.0) | Draft v0.1, product owner to review |
+| OWASP web test cases (probes of the running application, one per applicable baseline row) and route matrix (188 operations) | docs/test-cases/TESTCASES-OWASP-WEB-v0.1.md and .html, TRACE-OWASP-WEB-v0.1.csv, OWASP-WEB-ROUTE-MATRIX-v0.1.csv | S24 create-test-cases-owasp-web (v1.0) | Draft v0.1, product owner to review |
+| Integration test cases (68 module-pair journeys plus the foundation journey) | docs/test-cases/TESTCASES-INTEGRATION-v0.1.md and .html | S25 follow-up (check-workflow-coverage v1.0, gap list) | Draft v0.1, product owner to review |
+| Performance test cases (27 epic documents, 180 scenarios, and the whole-system sheet) | docs/modules/<CODE>/testcases/<EPIC>/TESTCASES-PERFORMANCE-*.md and .html, TRACE-PERFORMANCE-*.csv; docs/test-cases/TESTCASES-PERFORMANCE-SYSTEM-v0.1.md | S43 create-test-cases-performance (v1.0) | Draft v0.1; staging only; none run |
+| UX fidelity inventory: 33 HF pages, 237 states, 237 UX test cases; HF map per module (12 modules) with Coming soon register | docs/ux/UX-INVENTORY-v0.1.md and .html; docs/modules/<CODE>/ux/HF-MAP.md and .html | check-hf-fidelity (v1.1) step 1 | Draft v0.1; steps 2 to 7 wait for the front end |
+| Workflow coverage matrices (25 modules, 340 rows), integration matrix and gap list (79 gaps) | docs/modules/<CODE>/coverage/WORKFLOW-COVERAGE-*.md and .html; docs/coverage/INTEGRATION-MATRIX-v0.1.md and .html; ToDo/MASTER-TODO.md | S25 check-workflow-coverage (v1.0) | Draft v0.1, product owner to review |
+| RTM: 27 per-epic matrices (1091 rows) and the master | docs/modules/<CODE>/rtm/RTM-<EPIC>.md/.csv/.html; docs/rtm/RTM-MASTER-v0.1.md/.csv/.html | S26 maintain-rtm (v1.1) | Draft v0.1; no gap rows |
+| Module completion plan: module checklist (27 modules, 75 dependency rows, 26 regression releases) and 129 standby sprint files | docs/module-checklist/MODULE-CHECKLIST.md and .html; docs/releases/planned/STANDBY-*.md | S27 plan-module-completion (v1.3) | Draft v0.2; build order suggested |

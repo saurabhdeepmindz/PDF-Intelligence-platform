@@ -1,0 +1,4 @@
+﻿Epic,Story,Test case,Scenario,State
+EPIC-EXT-01,US-EXT01-001,TC-EXT01-001-F01,Extraction time of a native PDF,Proposed
+EPIC-EXT-01,US-EXT01-001,TC-EXT01-001-F02,Read latency,Proposed
+EPIC-EXT-01,US-EXT01-002,TC-EXT01-002-F01,Read latency,Proposed

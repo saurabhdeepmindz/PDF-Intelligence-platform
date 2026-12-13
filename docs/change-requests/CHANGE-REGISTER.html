@@ -1,0 +1,81 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Change register</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Change register</h1><p>PDF-Intelligence-platform</p></div></header><div class='layout nomenu'><div class='wrap'><h1 id="change-register-pdf-intelligence-platform">Change register - PDF-Intelligence-platform</h1>
+<p>Made from <code>docs/change-requests/changes.json</code>; do not edit by hand. Rule: a change that touches scope, cost, schedule or responsibilities is a customer change request (CR); any other change that only makes the design match what is built is internal (ICR). 0 customer, 4 internal.</p>
+<h2 id="customer-change-requests">Customer change requests</h2>
+<p>None yet.</p>
+<h2 id="internal-changes">Internal changes</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Change</th>
+<th>Baseline (what it says now)</th>
+<th>Why</th>
+<th>Effect (scope / cost / schedule / responsibility)</th>
+<th>Affects</th>
+<th>Status</th>
+<th>Approval</th>
+<th>Re-open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ICR-01</td>
+<td>Secure coding baseline v0.3 and coding standard v0.3 from the team's findings; HLD v1.5 wording; platform module reopened</td>
+<td>Baseline v0.2 (62 catalogue controls), standard v0.2, HLD v1.5 token and security sections</td>
+<td>Team findings of 11 Dec 2026 adopted as four new controls (SC-A07-09, SC-A07-10, SC-A04-07, SC-A05-07) and new rules; make design text match</td>
+<td>no / no / no / no</td>
+<td>epics: EPIC-PLT-00; stories: US-PLT00-003, US-PLT00-005, US-PLT00-006; hld: token spec, 18.8, security misconfiguration row</td>
+<td>Implemented</td>
+<td>Product owner, 12 Dec 2026</td>
+<td>-</td>
+</tr>
+<tr>
+<td>ICR-02</td>
+<td>Identity module reopened for session end on role change; refresh-token store named; blue marking removed from baseline SC-A07-09</td>
+<td>IDN stories had no criterion for session end on role change or suspension; baseline SC-A07-09 and the platform LLD left the token store open</td>
+<td>Product owner decisions of 13 Dec 2026 (BASE-IDN, BASE-TOKEN): removing a role ends the user's sessions at once through the shared session-end function; refresh-token records are kept in the platform database. The platform design already lists role removal in AC-SEC-PLT-60, so the identity text is made to match</td>
+<td>no / no / no / no</td>
+<td>epics: EPIC-IDN-01, EPIC-PLT-00; stories: US-IDN01-002, US-IDN01-005, US-IDN01-009, US-PLT00-003; lld: LLD EPIC-IDN-01 6.2, 6.5, 6.9, 7a, 8; LLD EPIC-PLT-00 section 5; tests: TC-IDN01-002-J08, TC-IDN01-002-E08, TC-IDN01-005-J05, TC-IDN01-005-E05, TC-IDN01-009-S11; hld: none (data dictionary gap noted as an open decision)</td>
+<td>Implemented</td>
+<td>Product owner, 13 Dec 2026</td>
+<td>-</td>
+</tr>
+<tr>
+<td>ICR-03</td>
+<td>Hosting for the demo: Railway, with all functionality tested there; production on AWS later</td>
+<td>HLD and decision register named only AWS (hosted) and on-premise; CI/CD stopped at images with no deploy stage</td>
+<td>Product owner decision of 13 Dec 2026: the demo (POC) runs on Railway and every function is tested there, not a subset, as was done for FaceDetectionAPI; production moves to AWS afterwards. On-premise stays offered</td>
+<td>no / no / no / no</td>
+<td>epics: EPIC-PLT-00; hld: next version: hosting forms (Railway demo, AWS production, on-premise)</td>
+<td>Implemented</td>
+<td>Product owner, 13 Dec 2026</td>
+<td>-</td>
+</tr>
+<tr>
+<td>ICR-04</td>
+<td>HLD v1.6: demonstration on Railway, tool choices decided, platform-side second factor, refresh_tokens table</td>
+<td>HLD v1.5 named only AWS and on-premise, left the tool choices open, had no table for refresh-token records, and said no demonstration environment was planned</td>
+<td>Carries the product owner decisions of 12 and 13 Dec 2026 (DEC-85, DEC-02, 03, 04, 07, 08, 10, 65, 84) into the HLD so that the baseline matches the decision register</td>
+<td>no / no / no / no</td>
+<td>hld: 7.6.3, 7.7, 7.9, 9, 9.1, 11, 19, A.M2, G.1; diagram B09</td>
+<td>Implemented</td>
+<td>Product owner, 13 Dec 2026</td>
+<td>-</td>
+</tr>
+</tbody>
+</table></div></div><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

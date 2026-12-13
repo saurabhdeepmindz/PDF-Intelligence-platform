@@ -1,0 +1,66 @@
+# filled in at the end of the build (review-page text)
+UNBUILT_P = [('WF-04', 'Tenants', ['P-D8', 'P-D9', 'P-D10', 'P-D11']), ('WF-05', 'Tenant Configuration', ['P-D7']), ('WF-07', 'Users and Roles', ['P-D4']),
+             ('WF-08', 'Sign-in and Application Keys', ['P-D4']), ('WF-13', 'Pipelines and Profiles', ['P-D4']), ('WF-16', 'Usage and Billing Export', ['P-D4', 'P-D22']),
+             ('WF-18', 'Audit Trail', ['P-D4', 'P-D22'])]
+UNBUILT_T = [('WF-24', 'Documents', ['T-D3', 'T-D4', 'P-D8']), ('WF-27', 'Retention and Recycle Bin', ['P-D7', 'T-D10']), ('WF-28', 'Document Details (opened from Documents)', ['T-D3', 'T-D4', 'T-D5']),
+             ('WF-07', 'Users and Roles', ['P-D4']), ('WF-08', 'Sign-in and Application Keys', ['P-D4']), ('WF-13', 'Pipelines and Profiles', ['P-D4']),
+             ('WF-16', 'Usage and Billing Export', ['P-D4', 'P-D22']), ('WF-18', 'Audit Trail', ['P-D4', 'P-D22'])]
+LABEL = {'P-D4': 'working inside one tenant on the shared screens (tenant picker)', 'P-D7': 'who may change which tenant settings, including retention', 'P-D8': 'what the tenant administrator can do while the tenant is suspended',
+         'P-D9': 'waiting period before a deleted tenant is removed', 'P-D10': 'when a tenant changes from Onboarding to Active', 'P-D11': 'workspaces in the console', 'P-D22': 'does the tenant administrator export its own usage and audit records',
+         'T-D3': 'Document Details: page or side panel', 'T-D4': 'moving a document between lifecycle states', 'T-D5': 'where "who can reach this item" is shown', 'T-D10': 'retention period and restore time'}
+OPEN = 'Open - assumption (decision held open; recommended option drawn)'
+SUG = 'Suggested - assumption (pre-filled Deepmindz answer, not a client answer)'
+BUILT = 'No decision needed - built from the wireframe and the gap list'
+DEC_P = [
+ ['P-D1', 'Login placement and landing per role', 'One login set; role from the account; landing WF-02 for the platform administrator (this IA). See the Login set.', SUG],
+ ['P-D2', 'Strong sign-in for platform administrators', 'Login state "Stronger sign-in needed" (Login set).', SUG],
+ ['P-D3', 'One person holding both roles', 'No role switcher: the header shows a fixed Role box, the bell and Sign out. Recommended option, not confirmed.', OPEN],
+ ['P-D4', 'Working inside one tenant on shared screens', 'Not drawn (WF-07, 08, 13 wait). WF-14 stays all-tenant with a Tenant filter and column, as recommended.', OPEN],
+ ['P-D8', 'Suspended tenant', 'Dashboard shows Hillview Co-operative as Suspended. The tenant-side banner is drawn in the Tenant Administrator set only.', OPEN],
+ ['P-D10', 'Onboarding to Active', 'Dashboard counts "1 onboarding" (Riverside Societies Federation); the rule itself belongs to WF-04, not built.', OPEN],
+ ['T-D11', 'Analytics for the tenant administrator', 'No tenant Analytics screen. WF-19 is drawn for the platform administrator only; the review page and the screen say so.', OPEN],
+ ['P-D12', 'Regions and backups', 'India (Mumbai) and India (Hyderabad) offered; backups stay in the region (WF-06).', SUG],
+ ['P-D13', 'Plans, starting plan, plan limits', 'Trial, Standard and Enterprise; new tenant on Standard (WF-15). Limits are illustrative.', SUG],
+ ['P-D15', 'Secure link lifetimes', 'Default 15 minutes, longest 24 hours (WF-09).', SUG],
+ ['P-D17', 'Retries, who is told, re-run beyond the limit', 'Three attempts, tenant administrator told, platform administrator may re-run beyond the limit and it is recorded (WF-14).', SUG],
+ ['P-D18', 'AI providers and models first', 'One cloud provider and one private model; Provider B is a sample of a further one (WF-10).', SUG],
+ ['P-D19', 'Who approves a new prompt version', 'The platform administrator approves; tenants cannot change shared prompts (WF-11).', SUG],
+ ['P-D20', 'Price tables and the quality bar', 'Prices entered by the platform administrator; budget figure on the warning state is illustrative (WF-12).', SUG],
+ ['P-D24', 'Developer portal public or signed-in only', 'Signed-in customers only (WF-20).', SUG],
+ ['P-D25', 'API version support period', 'Twelve months; rate limits as on Plans and Quotas (WF-21).', SUG],
+ ['P-D26', 'Clouds, storage and engines', 'Offline engine for all; one cloud engine where the tenant allows it; hosted storage (WF-22).', SUG],
+ ['P-D27', 'What the bell shows the platform administrator', 'Open health alerts (opens Health and Status) and a failed retention purge (opens the audit trail, not built yet).', SUG],
+ ['CQ-16', 'Which analytics a tenant may see', 'Open customer query, shown on the Engagement tab of WF-19.', OPEN],
+ ['Gaps', 'Gap states added without a decision (P-G2, G3, G5, G9, G12 to G15, G17, G18, G20, G22, G23)', 'Login expired and strong; shell; dashboard empty, loading, denied; key add and test failed, tier move, region change; rotating, blocked attempts; provider test failed, provider down, routing edit; compare, test result, draft kept, switch back; budget warning, cache cleared; re-run limit, scheduled; change timing, conflict, limit reached, plan in use; service down, loading; no data; empty guides, sandbox reset; version ending soon; connection failed; read-only marks.', BUILT],
+]
+DEC_T = [
+ ['P-D1', 'Login placement and landing per role', 'Landing WF-03 for the tenant administrator (see the Login set).', SUG],
+ ['P-D3', 'One person holding both roles', 'No role switcher: fixed Role box, bell, Sign out. Recommended option, not confirmed.', OPEN],
+ ['P-D4', 'Working inside one tenant on shared screens', 'The tenant administrator has no picker. WF-14 shows this tenant\'s jobs only, with no Tenant filter or column (the all-tenant view is the platform administrator\'s). WF-07, 08, 13, 16 and 18 wait for the answer.', OPEN],
+ ['P-D7', 'Who may change which tenant settings', 'Tenant changes limits within the plan and branding; the plan maximum shows read only (WF-23). Recommended option, not confirmed.', OPEN],
+ ['P-D8', 'Suspended tenant', 'Banner "Suspended - no new documents or jobs" in a state of WF-03, 23, 25 and 26; Re-run is off. Recommended option, not confirmed.', OPEN],
+ ['T-D3', 'Document Details page or panel', 'Not drawn: WF-24 and WF-28 wait.', OPEN],
+ ['T-D4', 'Moving a document between lifecycle states', 'Not drawn: WF-24 and WF-28 wait.', OPEN],
+ ['T-D5', 'Where "who can reach this item" is shown', 'Not drawn: WF-28 waits.', OPEN],
+ ['T-D10', 'Retention period and restore time', 'Not drawn: WF-27 waits.', OPEN],
+ ['T-D11', 'Analytics for the tenant administrator', 'No tenant Analytics screen and no menu item (IA V06 has none).', OPEN],
+ ['P-D17', 'Retries, who is told, re-run beyond the limit', 'Three attempts, then the tenant administrator is told; the tenant administrator can re-run by hand a limited number of times, then asks the platform administrator (WF-14, states Failed jobs and Re-run limit reached).', SUG],
+ ['CQ-09', 'After how many retries is a job failed, and who is told', 'Open customer query, shown as a note on WF-14 (Failed jobs).', OPEN],
+ ['T-D1', 'Which parts of the look a tenant may change', 'Product name, logo and one main colour with a preview; own web address later (WF-23).', SUG],
+ ['T-D7', 'Time to answer feedback', 'Five working days, then the tenant administrator is told (WF-25).', SUG],
+ ['T-D8', 'Notification channels and webhook retries', 'Email and in-app first; four channels show as Later; five retries with growing waits (WF-26).', SUG],
+ ['T-D9', 'Digests and preferences', 'Shown as later, read-only note (WF-26).', SUG],
+ ['T-D12', 'How a tenant asks for a higher limit', 'No in-app request; the message says to contact the platform administrator (WF-23).', SUG],
+ ['T-D13', 'What the bell shows the tenant administrator', 'Failed job after the last retry; feedback past its due date; webhook delivery failed after retries.', SUG],
+ ['Gaps', 'Gap states added without a decision (T-G1, G2, G5 to G10, G17 to G19)', 'Tenant Home loading, denied, suspended; Jobs and Logs re-run limit, scheduled; limit above plan, file too large, unsaved; feedback reply, assign, empty, closed window; webhook add, secret once, test result, delivery failed, paused; read-only marks; no-workflow marks.', BUILT],
+]
+NOTES_P = {
+ 'intro': 'Thirteen of the 20 platform screens, built before the team answers (S11) on the screens that no open decision changes. Menu items of the other seven open one shared placeholder page. Everything marked "assumption" is a suggestion or an open decision drawn on the recommended option, never a client answer. Illustrative data; the demo date is 10 Dec 2026.',
+ 'how': 'Open each screen, then each state from the review strip or by its #id. Sign in from the Login set as Anil Kapoor (platform administrator) or open any page directly; the first tenant is KCHSL, the other tenants are fictional. The bell lists the P-D27 suggestion.',
+ 'notes': [['No workflow covers WF-09, WF-19, WF-21 and WF-22 (states come from wireframe notes and the gap list).', 'Menu follows IA picture V05; the dashboard is the landing page.', 'Screens not built: WF-04, 05, 07, 08, 13, 16, 18 (open decisions).'],
+           ['Components added to the kit in this project: sub-tabs, pagination, charts (bars, lines), empty state, progress, radio cards, switch, chips, date range, decision tags, read-only mark, banner.', 'Words: solution provider; English only; no real data.']]}
+NOTES_T = {
+ 'intro': 'Five of the 12 tenant screens, built before the team answers (S11) on the screens that no open decision changes. Menu items of the others open one shared placeholder page. Everything marked "assumption" is a suggestion or an open decision drawn on the recommended option, never a client answer. Illustrative data; the demo date is 10 Dec 2026; the tenant is KCHSL.',
+ 'how': 'Open each screen, then each state from the review strip or by its #id. Sign in from the Login set as Meera Shah (tenant administrator). The bell lists the T-D13 suggestion.',
+ 'notes': [['Workflow W20 covers WF-14; no workflow covers WF-03 and WF-23 (states come from wireframe notes and the gap list).', 'Jobs and Logs (WF-14, tenant view) was added later with the product owner\'s approval: this tenant\'s jobs only. The wireframe link Open in Documents is left out because Documents is not built.', 'Document Details (WF-28) is not a menu item; Open on Documents will lead to it once T-D3 is answered.'],
+           ['The suspended-tenant banner is one pattern (P-D8, open) shown as a state on WF-03, 23, 25 and 26.', 'Words: solution provider; English only; no real data.']]}

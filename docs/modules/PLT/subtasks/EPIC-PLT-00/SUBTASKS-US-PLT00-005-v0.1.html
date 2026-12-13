@@ -1,0 +1,729 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Sub-tasks - US-PLT00-005</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Sub-tasks - US-PLT00-005</h1><p>PDF Intelligence Platform, v0.1</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-and-status'>1. Purpose and status</a></li><li><a href='#2-acceptance-criteria-and-tests'>2. Acceptance criteria and tests</a></li><li><a href='#3-what-must-exist-first'>3. What must exist first</a></li><li><a href='#4-work-order-test-first'>4. Work order (test first)</a></li><li><a href='#5-the-sub-tasks'>5. The sub-tasks</a><ul><li><a href='#st-plt00-005-be-03-securityheaders-platform'>ST-PLT00-005-BE-03 - SecurityHeaders (platform)</a></li><li><a href='#st-plt00-005-be-04-dependencyscan-platform'>ST-PLT00-005-BE-04 - DependencyScan (platform)</a></li><li><a href='#st-plt00-005-be-05-fileinspector-platform'>ST-PLT00-005-BE-05 - FileInspector (platform)</a></li><li><a href='#st-plt00-005-be-06-outboundclient-platform'>ST-PLT00-005-BE-06 - OutboundClient (platform)</a></li><li><a href='#st-plt00-005-be-07-startupconfigcheck-platform'>ST-PLT00-005-BE-07 - StartupConfigCheck (platform)</a></li></ul></li><li><a href='#6-trace-of-the-storys-sub-tasks'>6. Trace of the story&#x27;s sub-tasks</a></li><li><a href='#7-rules-for-the-developer'>7. Rules for the developer</a></li><li><a href='#8-open-points'>8. Open points</a></li><li><a href='#9-version-history'>9. Version history</a></li></ul></nav><div class='wrap'><h1 id="sub-tasks-us-plt00-005-baseline-controls-configuration-delivery-and-outside-calls">Sub-tasks - US-PLT00-005 Baseline controls: Configuration, delivery and outside calls</h1>
+<p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
+<h2 id="1-purpose-and-status">1. Purpose and status</h2>
+<p>Each card below is one piece of work a developer can pick up: it names the file, class and method, what to do, what it needs, the test written first and when it is done. The IDs were reserved by the LLD and are not changed here.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Story</td>
+<td>US-PLT00-005 - Baseline controls: Configuration, delivery and outside calls (Backend)</td>
+</tr>
+<tr>
+<td>Epic</td>
+<td>EPIC-PLT-00 Security Baseline</td>
+</tr>
+<tr>
+<td>Built from</td>
+<td>Story set v0.1, LLD EPIC-PLT-00 v0.1 section 6.5, API contract draft v1.0.0-draft.1</td>
+</tr>
+<tr>
+<td>Sub-task cards</td>
+<td>5 (ST-PLT00-005-BE-03, ST-PLT00-005-BE-04, ST-PLT00-005-BE-05, ST-PLT00-005-BE-06, ST-PLT00-005-BE-07)</td>
+</tr>
+<tr>
+<td>Contracts</td>
+<td>owns none; uses none</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td>Written in LLD Pass 2 (11 Dec 2026): <code>lld/EPIC-PLT-00/pseudo-code/</code>; each card names its file.</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>0.1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-acceptance-criteria-and-tests">2. Acceptance criteria and tests</h2>
+<p>Security criteria have one security test (S) each; the other criteria have the pair for the story type. Test IDs follow the story page.</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Meaning</th>
+<th>Jest case</th>
+<th>pytest case</th>
+<th>Made to pass by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PLT00-005-A01</td>
+<td>AC-SEC-PLT-26: Given any response, when its headers are read, then the project's header set is present (content policy, no content-type guessing, frame protection, ...</td>
+<td>TC-PLT00-005-S01 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-03</td>
+</tr>
+<tr>
+<td>PLT00-005-A02</td>
+<td>AC-SEC-PLT-27: Given a request from an origin that is not on the allow-list, when it is made, then it is refused.</td>
+<td>TC-PLT00-005-S02 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-03</td>
+</tr>
+<tr>
+<td>PLT00-005-A03</td>
+<td>AC-SEC-PLT-28: Given the production configuration, when it is inspected, then there are no default credentials and no debug or documentation endpoints.</td>
+<td>TC-PLT00-005-S03 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-03</td>
+</tr>
+<tr>
+<td>PLT00-005-A04</td>
+<td>AC-SEC-PLT-29: Given any failure, when the server answers, then the body is the standard failure body without stack, query, path or library names.</td>
+<td>TC-PLT00-005-S04 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-03</td>
+</tr>
+<tr>
+<td>PLT00-005-A05</td>
+<td>AC-SEC-PLT-30: Given the repository, when it is searched, then no production value is stored; each environment reads its own settings.</td>
+<td>TC-PLT00-005-S05 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-03</td>
+</tr>
+<tr>
+<td>PLT00-005-A06</td>
+<td>AC-SEC-PLT-31: Given a running service or container, when its settings are read, then it does not run as the administrator user and holds only the cloud permissions ...</td>
+<td>TC-PLT00-005-S06 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-03</td>
+</tr>
+<tr>
+<td>PLT00-005-A07</td>
+<td>AC-SEC-PLT-32: Given a build, when the dependency audit runs, then known critical and high findings that have a fix stop the build; findings without a fix are ...</td>
+<td>TC-PLT00-005-S07 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-04</td>
+</tr>
+<tr>
+<td>PLT00-005-A08</td>
+<td>AC-SEC-PLT-33: Given the dependency files, when they are read, then versions are locked and updates are done on a schedule.</td>
+<td>TC-PLT00-005-S08 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-04</td>
+</tr>
+<tr>
+<td>PLT00-005-A09</td>
+<td>AC-SEC-PLT-34: Given a release, when asked, then the list of all components, direct and indirect, with versions is available for that exact release.</td>
+<td>TC-PLT00-005-S09 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-04</td>
+</tr>
+<tr>
+<td>PLT00-005-A10</td>
+<td>AC-SEC-PLT-35: Given a build, when dependencies are installed, then they come only from the approved registry, are installed from the lock file, and a package whose ...</td>
+<td>TC-PLT00-005-S10 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-04</td>
+</tr>
+<tr>
+<td>PLT00-005-A11</td>
+<td>AC-SEC-PLT-36: Given the pipeline, when its settings are read, then the main line is protected, the person who writes a change is not the only one who can release ...</td>
+<td>TC-PLT00-005-S11 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-04</td>
+</tr>
+<tr>
+<td>PLT00-005-A12</td>
+<td>AC-SEC-PLT-43: Given a change to the main line, when it is merged, then it was reviewed and the release image was built by the pipeline.</td>
+<td>TC-PLT00-005-S12 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-05</td>
+</tr>
+<tr>
+<td>PLT00-005-A13</td>
+<td>AC-SEC-PLT-44: Given a stored file, when it is read, then its checksum is checked and a changed file is refused.</td>
+<td>TC-PLT00-005-S13 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-05</td>
+</tr>
+<tr>
+<td>PLT00-005-A14</td>
+<td>AC-SEC-PLT-45: Given the audit log, when a past entry is changed or removed, then the change is detected.</td>
+<td>TC-PLT00-005-S14 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-05</td>
+</tr>
+<tr>
+<td>PLT00-005-A15</td>
+<td>AC-SEC-PLT-46: Given input that is turned back into objects (files, messages, queue jobs), when it is read, then only plain data formats are accepted, with a ...</td>
+<td>TC-PLT00-005-S15 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-05</td>
+</tr>
+<tr>
+<td>PLT00-005-A16</td>
+<td>AC-SEC-PLT-47: Given a call that an outside system makes to the server (callback, webhook), when it arrives, then its signature is checked and an old or repeated ...</td>
+<td>TC-PLT00-005-S16 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-05</td>
+</tr>
+<tr>
+<td>PLT00-005-A17</td>
+<td>AC-SEC-PLT-53: Given a user-supplied address in any field, when the server would fetch it, then it is refused; the server calls only addresses in its configuration.</td>
+<td>TC-PLT00-005-S17 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-06</td>
+</tr>
+<tr>
+<td>PLT00-005-A18</td>
+<td>AC-SEC-PLT-54: Given a slow or failing outside system, when the server calls it, then the call times out, the failure is handled and no internal detail is returned.</td>
+<td>TC-PLT00-005-S18 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-06</td>
+</tr>
+<tr>
+<td>PLT00-005-A19</td>
+<td>AC-SEC-PLT-55: Given an outside system that fails or is slow, when the server calls it repeatedly, then retries wait longer each time and stop after a stated ...</td>
+<td>TC-PLT00-005-S19 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-06</td>
+</tr>
+<tr>
+<td>PLT00-005-A20</td>
+<td>AC-SEC-PLT-62: Given a service or command-line tool started with a required setting missing or invalid, when it starts, then it refuses to start and names the setting; and given a security duration, threshold or cookie flag, when code needs it, then it reads it from typed central configuration, never from a number or flag written in the code.</td>
+<td>TC-PLT00-005-S20 (security suite)</td>
+<td>-</td>
+<td>ST-PLT00-005-BE-07</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-what-must-exist-first">3. What must exist first</h2>
+<p>Nothing: this epic is the foundation. Its cards build the shared security classes that every other epic reuses.</p>
+<h2 id="4-work-order-test-first">4. Work order (test first)</h2>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Sub-task</th>
+<th>Tests to write first</th>
+<th>Then write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ST-PLT00-005-BE-07</td>
+<td>TC-PLT00-005-S20</td>
+<td><code>StartupConfigCheck</code>: check() - Refuse to start when a required setting is missing or invalid and name it; hand out security durations and cookie flags only from configuration</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ST-PLT00-005-BE-03</td>
+<td>TC-PLT00-005-S01, TC-PLT00-005-S02, TC-PLT00-005-S03, TC-PLT00-005-S04</td>
+<td><code>SecurityHeaders</code>: apply() - Set the project's response headers</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ST-PLT00-005-BE-04</td>
+<td>TC-PLT00-005-S07, TC-PLT00-005-S08, TC-PLT00-005-S09, TC-PLT00-005-S10</td>
+<td><code>DependencyScan</code>: run() - Scan libraries and images for known weaknesses before a release</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ST-PLT00-005-BE-05</td>
+<td>TC-PLT00-005-S12, TC-PLT00-005-S13, TC-PLT00-005-S14, TC-PLT00-005-S15</td>
+<td><code>FileInspector</code>: inspect() - Check a file by content, size and type</td>
+</tr>
+<tr>
+<td>5</td>
+<td>ST-PLT00-005-BE-06</td>
+<td>TC-PLT00-005-S17, TC-PLT00-005-S18, TC-PLT00-005-S19</td>
+<td><code>OutboundClient</code>: call() - Call an outside address with a timeout, an allow-list and no ...</td>
+</tr>
+</tbody>
+</table>
+<p>The last card, ST-PLT00-005-BE-06, also closes the story's tests: it holds the story's test files and the final run of all cases in section 2. The LLD reserves no separate test-pack ID; see section 8.</p>
+<h2 id="5-the-sub-tasks">5. The sub-tasks</h2>
+<h3 id="st-plt00-005-be-03-securityheaders-platform">ST-PLT00-005-BE-03 - SecurityHeaders (platform)</h3>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relative size</td>
+<td>Small</td>
+</tr>
+<tr>
+<td>Files</td>
+<td>backend/apps/platform-api/src/interceptors/security-headers.interceptor.ts</td>
+</tr>
+<tr>
+<td>Classes and methods</td>
+<td><code>SecurityHeaders</code>: apply() - Set the project's response headers</td>
+</tr>
+<tr>
+<td>What to do</td>
+<td>Build the shared class as described in the LLD slice; reach it only through the library door.</td>
+</tr>
+<tr>
+<td>OWASP</td>
+<td>A05 · AC-SEC-PLT-26 · Given any response, when its headers are read, then the project's header set is present (content policy, no ...; A05 · AC-SEC-PLT-27 · Given a request from an origin that is not on the allow-list, when it is made, then it is refused.; A05 · AC-SEC-PLT-28 · Given the production configuration, when it is inspected, then there are no default credentials and no debug ...; A05 · AC-SEC-PLT-29 · Given any failure, when the server answers, then the body is the standard failure body without stack, query, ...; A05 · AC-SEC-PLT-30 · Given the repository, when it is searched, then no production value is stored; each environment reads its own ...; A05 · AC-SEC-PLT-31 · Given a running service or container, when its settings are read, then it does not run as the administrator ...</td>
+</tr>
+<tr>
+<td>Depends on</td>
+<td>none inside this story</td>
+</tr>
+<tr>
+<td>Test first</td>
+<td>TC-PLT00-005-S01, TC-PLT00-005-S02, TC-PLT00-005-S03, TC-PLT00-005-S04, TC-PLT00-005-S05, TC-PLT00-005-S06 (written from the criterion before the code; supporting tests carry the same story ID)</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td><code>lld/EPIC-PLT-00/pseudo-code/backend/apps/platform-api/src/interceptors/security-headers.interceptor.ts</code> (status pseudo, written in LLD Pass 2). Copy it first and keep the <code>@status</code> and <code>@lld</code> tags.</td>
+</tr>
+<tr>
+<td>Prevention checks</td>
+<td>Identifiers in the path: not applicable (not a route); Rollback test: not applicable (no write); Date rule: any date comparison uses the shared day helper; test with the clock at 23:00 local time; Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story)</td>
+</tr>
+<tr>
+<td>Done when</td>
+<td>TC-PLT00-005-S01, TC-PLT00-005-S02, TC-PLT00-005-S03, TC-PLT00-005-S04, TC-PLT00-005-S05, TC-PLT00-005-S06 pass; the class is under its size limits; the trace tags name story US-PLT00-005 and the contracts; the security test TC-PLT00-005-S01 of AC-SEC-PLT-26 passes and <code>@owasp A05 AC-SEC-PLT-26</code> is in the class block of the pseudo-code; the security test TC-PLT00-005-S02 of AC-SEC-PLT-27 passes and <code>@owasp A05 AC-SEC-PLT-27</code> is in the class block of the pseudo-code; the security test TC-PLT00-005-S03 of AC-SEC-PLT-28 passes and <code>@owasp A05 AC-SEC-PLT-28</code> is in the class block of the pseudo-code; the security test TC-PLT00-005-S04 of AC-SEC-PLT-29 passes and <code>@owasp A05 AC-SEC-PLT-29</code> is in the class block of the pseudo-code; the security test TC-PLT00-005-S05 of AC-SEC-PLT-30 passes and <code>@owasp A05 AC-SEC-PLT-30</code> is in the class block of the pseudo-code; the security test TC-PLT00-005-S06 of AC-SEC-PLT-31 passes and <code>@owasp A05 AC-SEC-PLT-31</code> is in the class block of the pseudo-code</td>
+</tr>
+</tbody>
+</table>
+<h3 id="st-plt00-005-be-04-dependencyscan-platform">ST-PLT00-005-BE-04 - DependencyScan (platform)</h3>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relative size</td>
+<td>Small</td>
+</tr>
+<tr>
+<td>Files</td>
+<td>scripts/dependency_scan.py</td>
+</tr>
+<tr>
+<td>Classes and methods</td>
+<td><code>DependencyScan</code>: run() - Scan libraries and images for known weaknesses before a release</td>
+</tr>
+<tr>
+<td>What to do</td>
+<td>Build the shared class as described in the LLD slice; reach it only through the library door.</td>
+</tr>
+<tr>
+<td>OWASP</td>
+<td>A06 · AC-SEC-PLT-32 · Given a build, when the dependency audit runs, then known critical and high findings that have a fix stop the ...; A06 · AC-SEC-PLT-33 · Given the dependency files, when they are read, then versions are locked and updates are done on a schedule.; A06 · AC-SEC-PLT-34 · Given a release, when asked, then the list of all components, direct and indirect, with versions is available ...; A06 · AC-SEC-PLT-35 · Given a build, when dependencies are installed, then they come only from the approved registry, are installed ...; A06 · AC-SEC-PLT-36 · Given the pipeline, when its settings are read, then the main line is protected, the person who writes a ...</td>
+</tr>
+<tr>
+<td>Depends on</td>
+<td>none inside this story</td>
+</tr>
+<tr>
+<td>Test first</td>
+<td>TC-PLT00-005-S07, TC-PLT00-005-S08, TC-PLT00-005-S09, TC-PLT00-005-S10, TC-PLT00-005-S11 (written from the criterion before the code; supporting tests carry the same story ID)</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td><code>lld/EPIC-PLT-00/pseudo-code/scripts/dependency_scan.py</code> (status pseudo, written in LLD Pass 2). Copy it first and keep the <code>@status</code> and <code>@lld</code> tags.</td>
+</tr>
+<tr>
+<td>Prevention checks</td>
+<td>Identifiers in the path: not applicable (not a route); Rollback test: not applicable (no write); Date rule: any date comparison uses the shared day helper; test with the clock at 23:00 local time; Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story)</td>
+</tr>
+<tr>
+<td>Done when</td>
+<td>TC-PLT00-005-S07, TC-PLT00-005-S08, TC-PLT00-005-S09, TC-PLT00-005-S10, TC-PLT00-005-S11 pass; the class is under its size limits; the trace tags name story US-PLT00-005 and the contracts; the security test TC-PLT00-005-S07 of AC-SEC-PLT-32 passes and <code>@owasp A06 AC-SEC-PLT-32</code> is in the class block of the pseudo-code; the security test TC-PLT00-005-S08 of AC-SEC-PLT-33 passes and <code>@owasp A06 AC-SEC-PLT-33</code> is in the class block of the pseudo-code; the security test TC-PLT00-005-S09 of AC-SEC-PLT-34 passes and <code>@owasp A06 AC-SEC-PLT-34</code> is in the class block of the pseudo-code; the security test TC-PLT00-005-S10 of AC-SEC-PLT-35 passes and <code>@owasp A06 AC-SEC-PLT-35</code> is in the class block of the pseudo-code; the security test TC-PLT00-005-S11 of AC-SEC-PLT-36 passes and <code>@owasp A06 AC-SEC-PLT-36</code> is in the class block of the pseudo-code</td>
+</tr>
+</tbody>
+</table>
+<h3 id="st-plt00-005-be-05-fileinspector-platform">ST-PLT00-005-BE-05 - FileInspector (platform)</h3>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relative size</td>
+<td>Small</td>
+</tr>
+<tr>
+<td>Files</td>
+<td>backend/libs/security/src/file-inspector.ts</td>
+</tr>
+<tr>
+<td>Classes and methods</td>
+<td><code>FileInspector</code>: inspect() - Check a file by content, size and type</td>
+</tr>
+<tr>
+<td>What to do</td>
+<td>Build the shared class as described in the LLD slice; reach it only through the library door.</td>
+</tr>
+<tr>
+<td>OWASP</td>
+<td>A08 · AC-SEC-PLT-43 · Given a change to the main line, when it is merged, then it was reviewed and the release image was built by ...; A08 · AC-SEC-PLT-44 · Given a stored file, when it is read, then its checksum is checked and a changed file is refused.; A08 · AC-SEC-PLT-45 · Given the audit log, when a past entry is changed or removed, then the change is detected.; A08 · AC-SEC-PLT-46 · Given input that is turned back into objects (files, messages, queue jobs), when it is read, then only plain ...; A08 · AC-SEC-PLT-47 · Given a call that an outside system makes to the server (callback, webhook), when it arrives, then its ...</td>
+</tr>
+<tr>
+<td>Depends on</td>
+<td>none inside this story</td>
+</tr>
+<tr>
+<td>Test first</td>
+<td>TC-PLT00-005-S12, TC-PLT00-005-S13, TC-PLT00-005-S14, TC-PLT00-005-S15, TC-PLT00-005-S16 (written from the criterion before the code; supporting tests carry the same story ID)</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td><code>lld/EPIC-PLT-00/pseudo-code/backend/libs/security/src/file-inspector.ts</code> (status pseudo, written in LLD Pass 2). Copy it first and keep the <code>@status</code> and <code>@lld</code> tags.</td>
+</tr>
+<tr>
+<td>Prevention checks</td>
+<td>Identifiers in the path: not applicable (not a route); Rollback test: not applicable (no write); Date rule: any date comparison uses the shared day helper; test with the clock at 23:00 local time; Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story)</td>
+</tr>
+<tr>
+<td>Done when</td>
+<td>TC-PLT00-005-S12, TC-PLT00-005-S13, TC-PLT00-005-S14, TC-PLT00-005-S15, TC-PLT00-005-S16 pass; the class is under its size limits; the trace tags name story US-PLT00-005 and the contracts; the security test TC-PLT00-005-S12 of AC-SEC-PLT-43 passes and <code>@owasp A08 AC-SEC-PLT-43</code> is in the class block of the pseudo-code; the security test TC-PLT00-005-S13 of AC-SEC-PLT-44 passes and <code>@owasp A08 AC-SEC-PLT-44</code> is in the class block of the pseudo-code; the security test TC-PLT00-005-S14 of AC-SEC-PLT-45 passes and <code>@owasp A08 AC-SEC-PLT-45</code> is in the class block of the pseudo-code; the security test TC-PLT00-005-S15 of AC-SEC-PLT-46 passes and <code>@owasp A08 AC-SEC-PLT-46</code> is in the class block of the pseudo-code; the security test TC-PLT00-005-S16 of AC-SEC-PLT-47 passes and <code>@owasp A08 AC-SEC-PLT-47</code> is in the class block of the pseudo-code</td>
+</tr>
+</tbody>
+</table>
+<h3 id="st-plt00-005-be-06-outboundclient-platform">ST-PLT00-005-BE-06 - OutboundClient (platform)</h3>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relative size</td>
+<td>Small</td>
+</tr>
+<tr>
+<td>Files</td>
+<td>backend/libs/security/src/outbound-client.ts</td>
+</tr>
+<tr>
+<td>Classes and methods</td>
+<td><code>OutboundClient</code>: call() - Call an outside address with a timeout, an allow-list and no internal detail in errors</td>
+</tr>
+<tr>
+<td>What to do</td>
+<td>Build the shared class as described in the LLD slice; reach it only through the library door.</td>
+</tr>
+<tr>
+<td>OWASP</td>
+<td>A10 · AC-SEC-PLT-53 · Given a user-supplied address in any field, when the server would fetch it, then it is refused; the server ...; A10 · AC-SEC-PLT-54 · Given a slow or failing outside system, when the server calls it, then the call times out, the failure is ...; A10 · AC-SEC-PLT-55 · Given an outside system that fails or is slow, when the server calls it repeatedly, then retries wait longer ...</td>
+</tr>
+<tr>
+<td>Depends on</td>
+<td>none inside this story</td>
+</tr>
+<tr>
+<td>Test first</td>
+<td>TC-PLT00-005-S17, TC-PLT00-005-S18, TC-PLT00-005-S19 (written from the criterion before the code; supporting tests carry the same story ID)</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td><code>lld/EPIC-PLT-00/pseudo-code/backend/libs/security/src/outbound-client.ts</code> (status pseudo, written in LLD Pass 2). Copy it first and keep the <code>@status</code> and <code>@lld</code> tags.</td>
+</tr>
+<tr>
+<td>Prevention checks</td>
+<td>Identifiers in the path: not applicable (not a route); Rollback test: not applicable (no write); Date rule: any date comparison uses the shared day helper; test with the clock at 23:00 local time; Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story)</td>
+</tr>
+<tr>
+<td>Done when</td>
+<td>TC-PLT00-005-S17, TC-PLT00-005-S18, TC-PLT00-005-S19 pass; the class is under its size limits; the trace tags name story US-PLT00-005 and the contracts; the security test TC-PLT00-005-S17 of AC-SEC-PLT-53 passes and <code>@owasp A10 AC-SEC-PLT-53</code> is in the class block of the pseudo-code; the security test TC-PLT00-005-S18 of AC-SEC-PLT-54 passes and <code>@owasp A10 AC-SEC-PLT-54</code> is in the class block of the pseudo-code; the security test TC-PLT00-005-S19 of AC-SEC-PLT-55 passes and <code>@owasp A10 AC-SEC-PLT-55</code> is in the class block of the pseudo-code</td>
+</tr>
+</tbody>
+</table>
+<h3 id="st-plt00-005-be-07-startupconfigcheck-platform">ST-PLT00-005-BE-07 - StartupConfigCheck (platform)</h3>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relative size</td>
+<td>Small</td>
+</tr>
+<tr>
+<td>Files</td>
+<td>backend/libs/common/src/startup-config-check.ts</td>
+</tr>
+<tr>
+<td>Classes and methods</td>
+<td><code>StartupConfigCheck</code>: check() - Refuse to start when a required setting is missing or invalid and name it; hand out security durations and cookie flags only from configuration</td>
+</tr>
+<tr>
+<td>What to do</td>
+<td>Write the use cases: check: Refuse to start when a required setting is missing or invalid and name it; hand out security durations and cookie flags only from configuration (criteria AC-SEC-PLT-62). Keep each method under 30 lines and the class under 250.</td>
+</tr>
+<tr>
+<td>OWASP</td>
+<td>A05 · AC-SEC-PLT-62 · Given a service or command-line tool started with a required setting missing or invalid, when it sta...</td>
+</tr>
+<tr>
+<td>Depends on</td>
+<td>none (leaf component)</td>
+</tr>
+<tr>
+<td>Test first</td>
+<td>TC-PLT00-005-S20 (written from the criterion before the code; supporting tests carry the same story ID)</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td><code>lld/EPIC-PLT-00/pseudo-code/backend/libs/common/src/startup-config-check.ts</code> (status pseudo, written in LLD Pass 2, added 12 Dec 2026). Copy it first and keep the <code>@status</code> and <code>@lld</code> tags.</td>
+</tr>
+<tr>
+<td>Prevention checks</td>
+<td>Identifiers in the path: not applicable (not a route); Rollback test: not applicable (no write); Late call: not applicable (runs at start); Date rule: not applicable (no date comparison in the story rules); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen)</td>
+</tr>
+<tr>
+<td>Done when</td>
+<td>TC-PLT00-005-S20 pass; the class is under its size limits; the trace tags name story US-PLT00-005 and the contracts; the security test TC-PLT00-005-S20 of AC-SEC-PLT-62 passes and <code>@owasp A05 AC-SEC-PLT-62</code> is in the class block of the pseudo-code</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-trace-of-the-storys-sub-tasks">6. Trace of the story's sub-tasks</h2>
+<table>
+<thead>
+<tr>
+<th>Epic criterion</th>
+<th>Test cases</th>
+<th>Sub-task</th>
+<th>File</th>
+<th>LLD section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AC-SEC-PLT-26</td>
+<td>TC-PLT00-005-S01</td>
+<td>ST-PLT00-005-BE-03</td>
+<td>backend/apps/platform-api/src/interceptors/security-headers.interceptor.ts</td>
+<td>LLD EPIC-PLT-00 section 6.5</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-27</td>
+<td>TC-PLT00-005-S02</td>
+<td>ST-PLT00-005-BE-03</td>
+<td>backend/apps/platform-api/src/interceptors/security-headers.interceptor.ts</td>
+<td>LLD EPIC-PLT-00 section 6.5</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-28</td>
+<td>TC-PLT00-005-S03</td>
+<td>ST-PLT00-005-BE-03</td>
+<td>backend/apps/platform-api/src/interceptors/security-headers.interceptor.ts</td>
+<td>LLD EPIC-PLT-00 section 6.5</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-29</td>
+<td>TC-PLT00-005-S04</td>
+<td>ST-PLT00-005-BE-03</td>
+<td>backend/apps/platform-api/src/interceptors/security-headers.interceptor.ts</td>
+<td>LLD EPIC-PLT-00 section 6.5</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-30</td>
+<td>TC-PLT00-005-S05</td>
+<td>ST-PLT00-005-BE-03</td>
+<td>backend/apps/platform-api/src/interceptors/security-headers.interceptor.ts</td>
+<td>LLD EPIC-PLT-00 section 6.5</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-31</td>
+<td>TC-PLT00-005-S06</td>
+<td>ST-PLT00-005-BE-03</td>
+<td>backend/apps/platform-api/src/interceptors/security-headers.interceptor.ts</td>
+<td>LLD EPIC-PLT-00 section 6.5</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-32</td>
+<td>TC-PLT00-005-S07</td>
+<td>ST-PLT00-005-BE-04</td>
+<td>scripts/dependency_scan.py</td>
+<td>LLD EPIC-PLT-00 section 6.5</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-33</td>
+<td>TC-PLT00-005-S08</td>
+<td>ST-PLT00-005-BE-04</td>
+<td>scripts/dependency_scan.py</td>
+<td>LLD EPIC-PLT-00 section 6.5</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-34</td>
+<td>TC-PLT00-005-S09</td>
+<td>ST-PLT00-005-BE-04</td>
+<td>scripts/dependency_scan.py</td>
+<td>LLD EPIC-PLT-00 section 6.5</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-35</td>
+<td>TC-PLT00-005-S10</td>
+<td>ST-PLT00-005-BE-04</td>
+<td>scripts/dependency_scan.py</td>
+<td>LLD EPIC-PLT-00 section 6.5</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-36</td>
+<td>TC-PLT00-005-S11</td>
+<td>ST-PLT00-005-BE-04</td>
+<td>scripts/dependency_scan.py</td>
+<td>LLD EPIC-PLT-00 section 6.5</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-43</td>
+<td>TC-PLT00-005-S12</td>
+<td>ST-PLT00-005-BE-05</td>
+<td>backend/libs/security/src/file-inspector.ts</td>
+<td>LLD EPIC-PLT-00 section 6.5</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-44</td>
+<td>TC-PLT00-005-S13</td>
+<td>ST-PLT00-005-BE-05</td>
+<td>backend/libs/security/src/file-inspector.ts</td>
+<td>LLD EPIC-PLT-00 section 6.5</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-45</td>
+<td>TC-PLT00-005-S14</td>
+<td>ST-PLT00-005-BE-05</td>
+<td>backend/libs/security/src/file-inspector.ts</td>
+<td>LLD EPIC-PLT-00 section 6.5</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-46</td>
+<td>TC-PLT00-005-S15</td>
+<td>ST-PLT00-005-BE-05</td>
+<td>backend/libs/security/src/file-inspector.ts</td>
+<td>LLD EPIC-PLT-00 section 6.5</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-47</td>
+<td>TC-PLT00-005-S16</td>
+<td>ST-PLT00-005-BE-05</td>
+<td>backend/libs/security/src/file-inspector.ts</td>
+<td>LLD EPIC-PLT-00 section 6.5</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-53</td>
+<td>TC-PLT00-005-S17</td>
+<td>ST-PLT00-005-BE-06</td>
+<td>backend/libs/security/src/outbound-client.ts</td>
+<td>LLD EPIC-PLT-00 section 6.5</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-54</td>
+<td>TC-PLT00-005-S18</td>
+<td>ST-PLT00-005-BE-06</td>
+<td>backend/libs/security/src/outbound-client.ts</td>
+<td>LLD EPIC-PLT-00 section 6.5</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-55</td>
+<td>TC-PLT00-005-S19</td>
+<td>ST-PLT00-005-BE-06</td>
+<td>backend/libs/security/src/outbound-client.ts</td>
+<td>LLD EPIC-PLT-00 section 6.5</td>
+</tr>
+<tr>
+<td>AC-SEC-PLT-62</td>
+<td>TC-PLT00-005-S20</td>
+<td>ST-PLT00-005-BE-07</td>
+<td>backend/libs/common/src/startup-config-check.ts</td>
+<td>LLD EPIC-PLT-00 section 6.5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-rules-for-the-developer">7. Rules for the developer</h2>
+<ol>
+<li>Start from the copied pseudo-code when it exists; until then start from the LLD file table.</li>
+<li>Write the test first, from the criterion; watch it fail; then write the code.</li>
+<li>When the code differs from the LLD, update the LLD in the same piece of work and raise its version.</li>
+<li>Status values of a class: <code>pseudo</code>, <code>elaborated</code>, <code>built</code>. A class that carries a security control is not <code>built</code> until its security test passes.</li>
+<li>No secrets, keys, passwords or personal data in logs, tests or screenshots; use the synthetic test data of the project.</li>
+<li>Keep to the class limits (250 lines a class, 30 lines a method) and call shared classes through their library door.</li>
+</ol>
+<h2 id="8-open-points">8. Open points</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Point</th>
+<th>Suggested answer</th>
+<th>Decision made</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test-pack card</td>
+<td>The LLD reserves no separate test-pack sub-task for this story. Suggested: the last card above closes the tests; add a <code>-TS</code> card in LLD v0.2 if the team prefers a separate one.</td>
+<td><span class="blue">Last card closes the tests</span></td>
+<td>Open</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td>Resolved 11 Dec 2026: the pseudo-code is written (LLD Pass 2); cards name their files.</td>
+<td>Bodies are TODO steps; <code>/prd</code> elaborates them</td>
+<td>Closed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-version-history">9. Version history</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>11 Dec 2026</td>
+<td>First draft generated from the story, the LLD slice and the control table; for review</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>12 Dec 2026</td>
+<td>Baseline v0.3 delta (no version change): ST-PLT00-005-BE-07 added for AC-SEC-PLT-62</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

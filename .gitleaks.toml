@@ -1,0 +1,10 @@
+# Secret scan rules: the default rule set plus the project allow list (test fixtures only).
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake values in tests and examples"
+paths = [
+  '''(^|/)\.env\.example$''',
+  '''(^|/)tests/data/''',
+]

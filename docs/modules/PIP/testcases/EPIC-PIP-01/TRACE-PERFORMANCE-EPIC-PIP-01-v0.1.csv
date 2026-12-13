@@ -1,0 +1,15 @@
+﻿Epic,Story,Test case,Scenario,State
+EPIC-PIP-01,US-PIP01-001,TC-PIP01-001-F01,Console load,Proposed
+EPIC-PIP-01,US-PIP01-002,TC-PIP01-002-F01,Console load,Proposed
+EPIC-PIP-01,US-PIP01-003,TC-PIP01-003-F01,Console load,Proposed
+EPIC-PIP-01,US-PIP01-004,TC-PIP01-004-F01,Console load,Proposed
+EPIC-PIP-01,US-PIP01-005,TC-PIP01-005-F01,Read latency,Proposed
+EPIC-PIP-01,US-PIP01-005,TC-PIP01-005-F02,Write latency,Proposed
+EPIC-PIP-01,US-PIP01-006,TC-PIP01-006-F01,Write latency,Proposed
+EPIC-PIP-01,US-PIP01-007,TC-PIP01-007-F01,Large document split into parts and run in parallel,Proposed
+EPIC-PIP-01,US-PIP01-007,TC-PIP01-007-F02,Read latency,Proposed
+EPIC-PIP-01,US-PIP01-008,TC-PIP01-008-F01,Write latency,Proposed
+EPIC-PIP-01,US-PIP01-009,TC-PIP01-009-F01,Write latency,Proposed
+EPIC-PIP-01,US-PIP01-011,TC-PIP01-011-F01,Read latency,Proposed
+EPIC-PIP-01,US-PIP01-011,TC-PIP01-011-F02,Write latency,Proposed
+EPIC-PIP-01,US-PIP01-012,TC-PIP01-012-F01,Read latency,Proposed

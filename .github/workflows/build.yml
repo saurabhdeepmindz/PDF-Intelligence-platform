@@ -1,0 +1,24 @@
+# Same stages as the Jenkinsfile (alternative tool). Written by create-ci-cd; not yet run.
+name: build
+on: {pull_request: {}, push: {branches: [main]}}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm ci && npm run lint --if-present && npm run typecheck --if-present && npm test --if-present && npm run build --if-present && npm audit --audit-level=high
+        working-directory: backend
+      - run: npm ci && npm run lint --if-present && npm run typecheck --if-present && npm test --if-present && npm run build --if-present && npm audit --audit-level=high
+        working-directory: frontend
+      - uses: gitleaks/gitleaks-action@v2
+      - run: pip install semgrep && semgrep scan --config auto --severity ERROR --error --metrics=off .
+      - run: docker build -f docker/event-worker/Dockerfile -t REGISTRY_HOST/pdf-intelligence/event-worker:${{ github.sha }} backend
+      - run: docker build -f docker/platform-api/Dockerfile -t REGISTRY_HOST/pdf-intelligence/platform-api:${{ github.sha }} backend
+      - run: docker build -f docker/ai-gateway/Dockerfile -t REGISTRY_HOST/pdf-intelligence/ai-gateway:${{ github.sha }} ai
+      - run: docker build -f docker/ai-worker/Dockerfile -t REGISTRY_HOST/pdf-intelligence/ai-worker:${{ github.sha }} ai
+      - run: docker build -f docker/doc-worker/Dockerfile -t REGISTRY_HOST/pdf-intelligence/doc-worker:${{ github.sha }} ai
+      - run: docker build -f docker/pipeline-orchestrator/Dockerfile -t REGISTRY_HOST/pdf-intelligence/pipeline-orchestrator:${{ github.sha }} ai
+      - run: docker build -f docker/search-service/Dockerfile -t REGISTRY_HOST/pdf-intelligence/search-service:${{ github.sha }} ai
+      - run: docker build -f docker/console-web/Dockerfile -t REGISTRY_HOST/pdf-intelligence/console-web:${{ github.sha }} frontend

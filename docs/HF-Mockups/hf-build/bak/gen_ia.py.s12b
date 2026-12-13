@@ -1,0 +1,80 @@
+"""gen_ia.py - writes hf-ia.json of the two IA folders (menu from the IA pictures, bell, review-page text).
+Project helper: run `python gen_ia.py` then build. Edit the data here, not the generated json."""
+import json, os
+from decisions import DEC_P, DEC_T, NOTES_P, NOTES_T, UNBUILT_P, UNBUILT_T
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SLUG = {'WF-02': 'platform-dashboard', 'WF-06': 'isolation-keys-and-region', 'WF-09': 'security-settings', 'WF-10': 'ai-providers-and-routing', 'WF-11': 'prompt-library',
+        'WF-12': 'ai-cost-cache-and-quality', 'WF-14': 'jobs-and-logs', 'WF-15': 'plans-and-quotas', 'WF-17': 'health-and-status', 'WF-19': 'analytics', 'WF-20': 'developer-portal',
+        'WF-21': 'api-versions-and-limits', 'WF-22': 'engines-and-storage', 'WF-03': 'tenant-home', 'WF-23': 'tenant-settings-and-branding', 'WF-25': 'feedback-console',
+        'WF-26': 'notifications-and-webhooks'}
+ICON = {'WF-02': 'dashboard', 'WF-03': 'dashboard', 'WF-04': 'building', 'WF-05': 'settings', 'WF-06': 'lock', 'WF-07': 'users', 'WF-08': 'key', 'WF-09': 'shield', 'WF-10': 'layers',
+        'WF-11': 'file', 'WF-12': 'chart', 'WF-13': 'swap', 'WF-14': 'activity', 'WF-15': 'flag', 'WF-16': 'chart', 'WF-17': 'activity', 'WF-18': 'audit', 'WF-19': 'chart',
+        'WF-20': 'help', 'WF-21': 'clip', 'WF-22': 'settings', 'WF-23': 'edit', 'WF-24': 'file', 'WF-25': 'inbox', 'WF-26': 'bell', 'WF-27': 'refresh'}
+MENU_P = [('', [('WF-02', 'Platform Dashboard')]), ('Tenants', [('WF-04', 'Tenants'), ('WF-05', 'Tenant Configuration'), ('WF-06', 'Isolation, Keys and Region')]),
+          ('Access and Security', [('WF-07', 'Users and Roles'), ('WF-08', 'Sign-in and Application Keys'), ('WF-09', 'Security Settings')]),
+          ('AI Models', [('WF-10', 'AI Providers and Routing'), ('WF-11', 'Prompt Library'), ('WF-12', 'AI Cost, Cache and Quality')]),
+          ('Processing', [('WF-13', 'Pipelines and Profiles'), ('WF-14', 'Jobs and Logs')]), ('Plans and Usage', [('WF-15', 'Plans and Quotas'), ('WF-16', 'Usage and Billing Export')]),
+          ('Engines', [('WF-22', 'Engines and Storage')]), ('Developer Services', [('WF-21', 'API Versions and Limits'), ('WF-20', 'Developer Portal')]),
+          ('Monitoring', [('WF-17', 'Health and Status')]), ('Audit and Analytics', [('WF-18', 'Audit Trail'), ('WF-19', 'Analytics')])]
+MENU_T = [('Home', [('WF-03', 'Tenant Home'), ('WF-23', 'Tenant Settings and Branding')]), ('Documents', [('WF-24', 'Documents'), ('WF-27', 'Retention and Recycle Bin')]),
+          ('People and Access', [('WF-07', 'Users and Roles'), ('WF-08', 'Sign-in and Application Keys')]), ('Processing', [('WF-13', 'Pipelines and Profiles'), ('WF-14', 'Jobs and Logs')]),
+          ('Feedback', [('WF-25', 'Feedback Console')]), ('Notices', [('WF-26', 'Notifications and Webhooks')]), ('Usage and Audit', [('WF-16', 'Usage and Billing Export'), ('WF-18', 'Audit Trail')])]
+
+
+def nav(code, menu, built):
+    out = []
+    for g, items in menu:
+        for wf, label in items:
+            f = f'HF-{code}-{wf[3:]}-{SLUG[wf]}.html' if wf in built else f'HF-{code}-00-not-built.html#{wf.lower()}'
+            out.append({'id': wf.lower(), 'label': label, 'icon': ICON[wf], 'href': f, **({'group': g} if g else {})})
+    return out
+
+
+def write(folder, code, label, role, menu, notifs, intro, how, decisions, notes, bell_note, built, unbuilt, user):
+    pages = [f'p{wf[3:]}' for wf in built] + ['p00']
+    screens = {f'{code}-{wf[3:]}': {'title': t, 'source': f'Wireframe {wf}', 'workflow': w, 'wireframe': f'wf-{wf[3:]}-{SLUG[wf]}.html'} for wf, t, w in built_meta(code, built)}
+    screens[f'{code}-00'] = {'title': 'Not built yet (shared placeholder)', 'source': 'Menu items waiting for a decision', 'workflow': '', 'wireframe': ''}
+    ia = {'code': code, 'label': label, 'role': role, 'ia_kind': 'signin', 'reached_from': [], 'variant_of': None,
+          'ia_png': 'IA-05-Platform-Administrator.png' if code == 'PADM' else 'IA-06-Tenant-Administrator.png', 'wireframes': '../wireframes/', 'pages': pages, 'screens': screens,
+          'shell': {'nav': nav(code, menu, built), 'notifications': notifs, 'defaultUser': user, 'bellNote': bell_note},
+          'index': {'intro': intro, 'how_to_review': how, 'links': [['IA diagram', 'IA-05-Platform-Administrator.png' if code == 'PADM' else 'IA-06-Tenant-Administrator.png'], ['Login set', '../01-Login/index.html']],
+                    'decisions': decisions, 'decisions_intro': 'Every row is an assumption drawn on the screens, not a team answer. Open = decision held open (drawn on the recommended option); Suggested = pre-filled Deepmindz answer, not yet confirmed.',
+                    'notes': notes, 'mapping_note': 'Menu items for screens that wait for a decision open one shared placeholder page: ' + ', '.join(w for w, _, _ in unbuilt) + '.'}}
+    json.dump(ia, open(os.path.join(HERE, folder, 'hf-ia.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+
+
+WORKFLOWS = {'WF-02': 'none (landing)', 'WF-06': 'W22', 'WF-09': 'none', 'WF-10': 'W26', 'WF-11': 'W27', 'WF-12': 'W27', 'WF-14': 'W20', 'WF-15': 'W29', 'WF-17': 'W32', 'WF-19': 'none',
+             'WF-20': 'W21', 'WF-21': 'none', 'WF-22': 'none', 'WF-03': 'none (landing)', 'WF-23': 'none', 'WF-25': 'W15', 'WF-26': 'W16'}
+TITLES = {'WF-02': 'Platform Dashboard', 'WF-06': 'Isolation, Keys and Region', 'WF-09': 'Security Settings', 'WF-10': 'AI Providers and Routing', 'WF-11': 'Prompt Library',
+          'WF-12': 'AI Cost, Cache and Quality', 'WF-14': 'Jobs and Logs', 'WF-15': 'Plans and Quotas', 'WF-17': 'Health and Status', 'WF-19': 'Analytics', 'WF-20': 'Developer Portal',
+          'WF-21': 'API Versions and Limits', 'WF-22': 'Engines and Storage', 'WF-03': 'Tenant Home', 'WF-23': 'Tenant Settings and Branding', 'WF-25': 'Feedback Console',
+          'WF-26': 'Notifications and Webhooks'}
+
+
+def built_meta(code, built):
+    return [(wf, TITLES[wf], WORKFLOWS[wf]) for wf in built]
+
+
+BUILT_P = ['WF-02', 'WF-06', 'WF-09', 'WF-10', 'WF-11', 'WF-12', 'WF-14', 'WF-15', 'WF-17', 'WF-19', 'WF-20', 'WF-21', 'WF-22']
+BUILT_T = ['WF-03', 'WF-14', 'WF-23', 'WF-25', 'WF-26']
+
+NOTIF_P = [
+    {'id': 'n1', 'role': 'Platform administrator', 'ic': 'alertC', 'tone': 'err', 't': '2026-12-10T09:42', 'title': 'Text recognition queue over its limit',
+     'body': 'Depth 412, limit 300. Open health alert (FR-180.2).', 'href': 'HF-PADM-17-health-and-status.html#alert', 'unread': 1},
+    {'id': 'n2', 'role': 'Platform administrator', 'ic': 'alert', 'tone': 'warn', 't': '2026-12-10T06:10', 'title': 'Retention purge failed',
+     'body': 'A scheduled purge did not finish (HLD 5.3). Opens the audit trail.', 'href': 'HF-PADM-00-not-built.html#wf-18', 'unread': 1}]
+NOTIF_T = [
+    {'id': 'n1', 'role': 'Tenant administrator', 'ic': 'alertC', 'tone': 'err', 't': '2026-12-10T08:55', 'title': 'Webhook delivery failed after its retries',
+     'body': 'erp.society.example did not accept the Failed event (CQ-23).', 'href': 'HF-TADM-26-notifications-and-webhooks.html#delivery-failed', 'unread': 1},
+    {'id': 'n2', 'role': 'Tenant administrator', 'ic': 'inbox', 'tone': 'warn', 't': '2026-12-10T08:00', 'title': 'Feedback past its due date',
+     'body': 'F-204 and F-207 are past due (CQ-22, HLD 5.3).', 'href': 'HF-TADM-25-feedback-console.html#items', 'unread': 1},
+    {'id': 'n3', 'role': 'Tenant administrator', 'ic': 'activity', 'tone': 'err', 't': '2026-12-09T17:20', 'title': 'A job failed after its last retry',
+     'body': 'J-20927, Scan 441.pdf (CQ-09). Opens its processing log.', 'href': 'HF-TADM-14-jobs-and-logs.html#detail', 'unread': 0}]
+
+if __name__ == '__main__':
+    write('02-Platform-Administrator', 'PADM', 'Platform Administrator', 'Platform administrator', MENU_P, NOTIF_P,
+          NOTES_P['intro'], NOTES_P['how'], DEC_P, NOTES_P['notes'], 'List per P-D27 (suggestion, open - assumption)', BUILT_P, UNBUILT_P, 'pa')
+    write('03-Tenant-Administrator', 'TADM', 'Tenant Administrator', 'Tenant administrator', MENU_T, NOTIF_T,
+          NOTES_T['intro'], NOTES_T['how'], DEC_T, NOTES_T['notes'], 'List per T-D13 (suggestion, open - assumption)', BUILT_T, UNBUILT_T, 'ta')
+    print('ia written')

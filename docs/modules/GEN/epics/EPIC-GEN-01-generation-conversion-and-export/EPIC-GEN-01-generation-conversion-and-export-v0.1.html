@@ -1,0 +1,245 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>EPIC-GEN-01 Generation, conversion and export</title><style>
+:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--blue:#1F4FBF;--line:#cfdede}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}
+header.top p{margin:0;opacity:.9}.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0}
+nav.toc a{display:inline-block;margin:2px 10px 2px 0;color:var(--teal);text-decoration:none;font-size:13px}
+h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:34px}
+h3{color:var(--teal);margin-top:26px}h4{color:var(--teal);margin-top:22px}h5{margin:14px 0 4px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}
+th{background:var(--teal);color:#fff;text-align:left;padding:7px 9px}td{border:1px solid var(--line);padding:6px 9px;vertical-align:top}
+table.hdr td:first-child{background:#e6f2f2;font-weight:600;width:200px}
+.blue{color:var(--blue)}code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}
+pre{background:#fff;border:1px solid var(--line);padding:10px;overflow:auto;font-size:12.5px}
+figure{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line)}figcaption{font-size:13px;color:#445;margin-top:6px;text-align:left}
+.note{font-style:italic;color:#445;margin:6px 0}.cn{font-size:13px;color:#445}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-right:8px;margin-top:10px}
+@media print{header.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav.toc{display:none}}
+
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid #cfdede;padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid #cfdede}
+nav.side a{display:block;color:#1c2b2b;text-decoration:none;padding:3px 8px;border-radius:4px}nav.side a:hover{background:#eef6f6}
+nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.layout nav.toc{display:none}.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;box-shadow:4px 0 16px #0004}
+nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px}}
+@media print{nav.side,.menubtn{display:none}.layout{display:block}}
+</style></head><body>
+<header class='top'><div class='wrap' style='padding:0 16px'><h1>EPIC-GEN-01 Generation, conversion and export</h1><p>PDF Intelligence Platform</p>
+<a class='btn' href='EPIC-GEN-01-generation-conversion-and-export-v0.1.docx'>Download Word file</a>
+<a class='btn' href='../index.html'>Epics of this module</a>
+</div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><ul><li><a href='#m1'>FRD Feature IDs</a></li><li><a href='#m2'>Screens in this EPIC</a></li></ul></li><li><a href='#0'>Section 1 - EPIC Name</a></li><li><a href='#1'>Section 2 - Initiative Reference</a></li><li><a href='#2'>Section 3 - Summary</a></li><li><a href='#3'>Section 4 - Business Context</a></li><li><a href='#4'>Section 5 - Key Actors</a></li><li><a href='#5'>Section 6 - High-Level Flow</a></li><li><a href='#6'>Section 7 - Pre-requisites</a></li><li><a href='#7'>Section 8 - Trigger</a></li><li><a href='#8'>Section 9 - Scope</a></li><li><a href='#9'>Section 10 - Module / Package Name</a></li><li><a href='#10'>Section 11 - Integration Domains</a></li><li><a href='#11'>Section 12 - Acceptance Criteria</a></li><li><a href='#12'>Section 13 - NFRs</a></li><li><a href='#13'>Section 14 - Business Value</a></li><li><a href='#14'>Section 15 - Integration with Other EPICs</a></li><li><a href='#15'>Section 16 - Out of Scope</a></li><li><a href='#16'>Section 17 - Risks</a></li></ul></nav><div class='wrap'>
+<p class='cn'>Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation.</p>
+<nav class='toc'><b>Contents:</b> <a href='#0'>Section 1 - EPIC Name</a> <a href='#1'>Section 2 - Initiative Reference</a> <a href='#2'>Section 3 - Summary</a> <a href='#3'>Section 4 - Business Context</a> <a href='#4'>Section 5 - Key Actors</a> <a href='#5'>Section 6 - High-Level Flow</a> <a href='#6'>Section 7 - Pre-requisites</a> <a href='#7'>Section 8 - Trigger</a> <a href='#8'>Section 9 - Scope</a> <a href='#9'>Section 10 - Module / Package Name</a> <a href='#10'>Section 11 - Integration Domains</a> <a href='#11'>Section 12 - Acceptance Criteria</a> <a href='#12'>Section 13 - NFRs</a> <a href='#13'>Section 14 - Business Value</a> <a href='#14'>Section 15 - Integration with Other EPICs</a> <a href='#15'>Section 16 - Out of Scope</a> <a href='#16'>Section 17 - Risks</a> <a href='#17'>Appendix A - Traceability (RTM rows)</a> <a href='#18'>Appendix B - Open Points</a></nav>
+<table class='hdr'>
+<tr><td>EPIC ID</td><td>EPIC-GEN-01</td></tr>
+<tr><td>EPIC name</td><td>Generation, conversion and export</td></tr>
+<tr><td>Module</td><td>M016 Generation, Conversion &amp; Export</td></tr>
+<tr><td>Client</td><td>KCHSL (first tenant)</td></tr>
+<tr><td>Author</td><td>Deepmindz presales</td></tr>
+<tr><td>Version</td><td>0.1 - Draft for review (11 Dec 2026)</td></tr>
+<tr><td>Releases</td><td>R1: 1, R2: 3, R3+: 1 (5 features, 22 requirements)</td></tr>
+<tr><td>Actors</td><td>A1 Consuming application (system)</td></tr>
+<tr><td>Screens</td><td>none (no screen is drawn for this epic)</td></tr>
+<tr><td>Sources</td><td>FRD v1.4, high-fidelity screens, IA workflows, HLD v1.5, API contract draft, Secure coding baseline v0.2, Project Structure v1.1</td></tr>
+</table>
+<h3 id='m1'>FRD Feature IDs</h3>
+<p>The FRD feature numbers are the spine of this epic. Every requirement of these features belongs to this epic and to no other.</p>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>FR family</th><th>Name</th><th>Release</th><th>Requirements</th></tr>
+<tr><td>GEN-01</td><td>FR-124</td><td>Export structured output</td><td>R1</td><td>5</td></tr>
+<tr><td>GEN-02</td><td>FR-125</td><td>PDF to Office formats</td><td>R2</td><td>4</td></tr>
+<tr><td>GEN-03</td><td>FR-126</td><td>Office/HTML/images to PDF</td><td>R2</td><td>4</td></tr>
+<tr><td>GEN-04</td><td>FR-127</td><td>Template-based PDF generation</td><td>R3+</td><td>5</td></tr>
+<tr><td>GEN-05</td><td>FR-128</td><td>Re-assemble edited document</td><td>R2</td><td>4</td></tr>
+</table></div>
+<p>Count: 5 features, 22 requirements. Text in blue is a suggestion that KCHSL has not confirmed.</p>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Statement</th><th>Release</th></tr>
+<tr><td>FR-124.1</td><td>The platform shall export the structured content of a document as JSON, Markdown, HTML, DOCX and plain text (GEN-01).</td><td>R1</td></tr>
+<tr><td>FR-124.2</td><td><span class="blue">The caller shall choose the format at the time of the request.</span></td><td>R1</td></tr>
+<tr><td>FR-124.3</td><td><span class="blue">An export shall carry the document number and the version of the content it was made from.</span></td><td>R1</td></tr>
+<tr><td>FR-124.4</td><td><span class="blue">Every export shall keep the link back to the page and position the content came from, where the format allows it.</span></td><td>R1</td></tr>
+<tr><td>FR-124.5</td><td><span class="blue">A request for a document that is not yet complete shall be refused with a reason.</span></td><td>R1</td></tr>
+<tr><td>FR-125.1</td><td>The platform shall convert a PDF into an editable Word, Excel or PowerPoint file (GEN-02).</td><td>R2</td></tr>
+<tr><td>FR-125.2</td><td><span class="blue">Tables shall become tables in the converted file, with the cell contents kept.</span></td><td>R2</td></tr>
+<tr><td>FR-125.3</td><td><span class="blue">The platform shall tell the caller which parts could not be converted faithfully.</span></td><td>R2</td></tr>
+<tr><td>FR-125.4</td><td><span class="blue">A conversion shall run as a background job, with the same status tracking as other jobs.</span></td><td>R2</td></tr>
+<tr><td>FR-126.1</td><td>The platform shall convert DOCX, XLSX, PPTX, HTML and image files into PDF (GEN-03).</td><td>R2</td></tr>
+<tr><td>FR-126.2</td><td><span class="blue">The converted PDF shall be offered for the usual checking and processing steps.</span></td><td>R2</td></tr>
+<tr><td>FR-126.3</td><td><span class="blue">A file in an unsupported format shall be refused with a reason that names the format.</span></td><td>R2</td></tr>
+<tr><td>FR-126.4</td><td><span class="blue">The platform shall keep the original file&#x27;s name and the date of conversion with the result.</span></td><td>R2</td></tr>
+<tr><td>FR-127.1</td><td>The platform shall generate a PDF from a template and a set of data supplied by the caller (GEN-04).</td><td>R3+</td></tr>
+<tr><td>FR-127.2</td><td>The platform shall support letters, certificates and reports as template types (GEN-04).</td><td>R3+</td></tr>
+<tr><td>FR-127.3</td><td><span class="blue">A template shall belong to a tenant and be visible only to that tenant.</span></td><td>R3+</td></tr>
+<tr><td>FR-127.4</td><td><span class="blue">The platform shall be able to generate many PDFs from a list of data rows in one request.</span></td><td>R3+</td></tr>
+<tr><td>FR-127.5</td><td><span class="blue">A request with data missing for a blank in the template shall be refused, naming the missing item.</span></td><td>R3+</td></tr>
+<tr><td>FR-128.1</td><td>The platform shall produce a clean PDF or DOCX from the reviewed and edited structure of a document (GEN-05).</td><td>R2</td></tr>
+<tr><td>FR-128.2</td><td><span class="blue">The result shall use the approved version of the content, and shall say which version it came from.</span></td><td>R2</td></tr>
+<tr><td>FR-128.3</td><td><span class="blue">The produced file shall be stored as a new version and shall not replace the original.</span></td><td>R2</td></tr>
+<tr><td>FR-128.4</td><td><span class="blue">A document whose review is not complete shall be refused unless the tenant allows drafts.</span></td><td>R2</td></tr>
+</table></div>
+<h3 id='m2'>Screens in this EPIC</h3>
+<p>This epic has no screen. Its work is reached through the API.</p>
+<h4 id='0'>Section 1 - EPIC Name</h4>
+<p>Generation, conversion and export.</p>
+<h4 id='1'>Section 2 - Initiative Reference</h4>
+<p>PDF Intelligence Platform, first release for KCHSL, stream 1 (APIs and administration consoles). FRD module M016. Features: GEN-01, GEN-02, GEN-03, GEN-04, GEN-05.</p>
+<h4 id='2'>Section 3 - Summary</h4>
+<p>Converts processed content into other formats and creates new PDFs from data and templates.</p>
+<p>The consuming application asks for a result in another form, such as the structure as JSON or Markdown, or the document as an Office file. The platform prepares the file and returns it through a time-limited link.</p>
+<h4 id='3'>Section 4 - Business Context</h4>
+<p>The source exports processed content to JSON, Markdown, HTML, DOCX and plain text (Features §5.16, GEN-01). KCHSL relevance is stated: this supports the structured format requirement.</p>
+<p>The source converts a PDF into editable Word, Excel and PowerPoint files (Features §5.16, GEN-02). It is marked for the second release.</p>
+<p>In everyday words: A translator who has read a book can hand it back to you as a printed copy, a spoken summary or a short list of headings, depending on who is going to use it. Exporting structured output works like that. Once the platform has read a document and understood its chapters, tables and clauses, it can write the result out in the form the receiver prefers: a web page, a word-processor file, a lightweight text format or plain text. It is built this way so that one reading serves many uses, and the other system does not have to understand the original page layout.</p>
+<h4 id='4'>Section 5 - Key Actors</h4>
+<div style='overflow-x:auto'><table><tr><th>Actor</th><th>Role in this epic</th></tr>
+<tr><td>A1 Consuming application (system)</td><td>Uses the screens or the API of this epic</td></tr>
+</table></div>
+<h4 id='5'>Section 6 - High-Level Flow</h4>
+<p><b>W17 - Export a result</b>. Trigger: The consuming application requests an export of a result.</p>
+<ol><li>The consuming application names the result and the format wanted.</li><li>The platform checks the caller&#x27;s access and the export controls.</li><li>The platform converts the result to the chosen format.</li><li>The platform checks that the file was made without errors.</li><li>The platform stores the file and creates a time-limited link.</li><li>The consuming application downloads the file.</li></ol>
+<h4 id='6'>Section 7 - Pre-requisites</h4>
+<ul><li>The result exists and the caller may read it.</li><li>The Security Baseline epic (EPIC-PLT-00) is merged or its interfaces are agreed (section 15).</li><li>Test data sets T1 to T5 of the test data index exist for the tests of this epic.</li></ul>
+<h4 id='7'>Section 8 - Trigger</h4>
+<ul><li>W17: The consuming application requests an export of a result.</li></ul>
+<h4 id='8'>Section 9 - Scope</h4>
+<h5>9a Module</h5>
+<p>M016 Generation, Conversion &amp; Export. Related contract operations: 3 of the draft API contract (list in 9c).</p>
+<h5>9b Features</h5>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>Name</th><th>Release</th><th>In Phase 1 (R1 and R2)?</th></tr>
+<tr><td>GEN-01</td><td>Export structured output</td><td>R1</td><td>Yes</td></tr>
+<tr><td>GEN-02</td><td>PDF to Office formats</td><td>R2</td><td>Yes</td></tr>
+<tr><td>GEN-03</td><td>Office/HTML/images to PDF</td><td>R2</td><td>Yes</td></tr>
+<tr><td>GEN-04</td><td>Template-based PDF generation</td><td>R3+</td><td>No, later release</td></tr>
+<tr><td>GEN-05</td><td>Re-assemble edited document</td><td>R2</td><td>Yes</td></tr>
+</table></div>
+<h5>9c Class and component inventory</h5>
+<p>Names are suggestions; the LLD fixes them. Every class traces to a sub-task later. [security] marks a class that carries a security control; it reuses the shared platform class named in the last column.</p>
+<div style='overflow-x:auto'><table><tr><th>Location</th><th>Purpose</th><th>State</th><th>Security reuse</th></tr>
+<tr><td>ai/libs/generation/__init__.py</td><td>Library door and module</td><td>new</td><td>-</td></tr>
+<tr><td>backend/apps/platform-api/src/controllers/documents/documents.controller.ts</td><td>Thin controller: route, guard, one service call, for 3 operations in the contract</td><td>new</td><td>[security] access guard</td></tr>
+<tr><td>backend/libs/generation/src/repositories/templates/ (contract.ts, database.ts, index.ts)</td><td>Repository for the templates table</td><td>new</td><td>[security] tenant-aware base repository (libs/db)</td></tr>
+<tr><td>backend/libs/generation/src/services/*.service.ts</td><td>Use cases of the features above, one service per capability</td><td>new</td><td>[security] rights service (libs/identity)</td></tr>
+<tr><td>backend/libs/generation/src/errors/*.exception.ts</td><td>One exception per reason, mapped to the standard error body</td><td>new</td><td>[security] global exception filter</td></tr>
+<tr><td>frontend/src/features/documents/components/&lt;Name&gt;Page/ (one per screen), hooks/, services/, schemas/</td><td>Screens, data hooks, API calls, form rules</td><td>new</td><td>[security] no secret kept in the browser</td></tr>
+<tr><td>ai/libs/generation/</td><td>Python library of this module (no database access; records through platform_client)</td><td>new</td><td>-</td></tr>
+<tr><td>ai/libs/storage/</td><td>Python library of this module (no database access; records through platform_client)</td><td>new</td><td>-</td></tr>
+<tr><td>ai/libs/platform_client/</td><td>Python library of this module (no database access; records through platform_client)</td><td>new</td><td>-</td></tr>
+</table></div>
+<h5>Contract operations (draft API contract)</h5>
+<div style='overflow-x:auto'><table><tr><th>Contract ID</th><th>Operation</th><th>Method and path</th><th>FRD</th><th>Release</th></tr>
+<tr><td>API-DOC-27</td><td>convertToPdf</td><td>POST /api/v1/documents/convert</td><td>FR-126</td><td>R2</td></tr>
+<tr><td>API-DOC-28</td><td>generateDocument</td><td>POST /api/v1/documents/generate</td><td>FR-127</td><td>R3+</td></tr>
+<tr><td>API-DOC-26</td><td>createDocumentExport</td><td>POST /api/v1/documents/{document_id}/exports</td><td>FR-124, FR-125</td><td>R1</td></tr>
+</table></div>
+<h5>9d Edge cases</h5>
+<ul><li>W17: The format is not supported, so the platform lists the formats that are.</li><li>W17: Export is switched off for the document, so the request is refused.</li><li>W17: The conversion fails, so the platform reports the reason and can retry.</li></ul>
+<h4 id='9'>Section 10 - Module / Package Name</h4>
+<ul><li>Python library <code>ai/libs/generation</code></li><li>front-end feature(s) <code>frontend/src/features/documents</code></li><li>Python library <code>ai/libs/generation</code></li><li>Python library <code>ai/libs/storage</code></li></ul>
+<h4 id='10'>Section 11 - Integration Domains</h4>
+<div style='overflow-x:auto'><table><tr><th>Integration</th><th>Status</th><th>Other epic</th><th>Assumed interface</th><th>Resolution trigger</th></tr>
+<tr><td>Security Baseline epic</td><td>INTERNAL-CONFIRMED</td><td>EPIC-PLT-00</td><td>Guards, tenant filter, file validation, audit writer</td><td>Baseline merged in sprint 1</td></tr>
+<tr><td>Documents (stored files and versions)</td><td>INTERNAL-CONFIRMED</td><td>EPIC-DOC-01</td><td>Document and version references</td><td>Documents epic merged</td></tr>
+<tr><td>Pipeline runner (runs this step)</td><td>INTERNAL-CONFIRMED</td><td>EPIC-PIP-01</td><td>Step contract in the pipeline library</td><td>Pipelines epic merged</td></tr>
+</table></div>
+<h4 id='11'>Section 12 - Acceptance Criteria</h4>
+<p>Given / When / Then, one block per screen. Each criterion names the requirement it serves. Security criteria follow each screen and carry an OWASP tag (an internal tag, not a claim of compliance).</p>
+<h5>Behaviour of the API and of the platform (requirements without a screen element)</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Given</th><th>Then</th><th>FRD</th></tr>
+<tr><td>AC-GEN-01</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Export structured output (GEN-01)</td><td>When the caller uses it, the platform will export the structured content of a document as JSON, Markdown, HTML, DOCX and plain text (GEN-01).</td><td>FR-124.1</td></tr>
+<tr><td>AC-GEN-02</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Export structured output (GEN-01)</td><td>When the caller uses it, the caller will choose the format at the time of the request.</td><td>FR-124.2</td></tr>
+<tr><td>AC-GEN-03</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Export structured output (GEN-01)</td><td>When the caller uses it, an export will carry the document number and the version of the content it was made from.</td><td>FR-124.3</td></tr>
+<tr><td>AC-GEN-04</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Export structured output (GEN-01)</td><td>When the caller uses it, every export will keep the link back to the page and position the content came from, where the format allows it.</td><td>FR-124.4</td></tr>
+<tr><td>AC-GEN-05</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Export structured output (GEN-01)</td><td>When the caller uses it, a request for a document that is not yet complete will be refused with a reason.</td><td>FR-124.5</td></tr>
+<tr><td>AC-GEN-06</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use PDF to Office formats (GEN-02)</td><td>When the caller uses it, the platform will convert a PDF into an editable Word, Excel or PowerPoint file (GEN-02).</td><td>FR-125.1</td></tr>
+<tr><td>AC-GEN-07</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use PDF to Office formats (GEN-02)</td><td>When the caller uses it, tables will become tables in the converted file, with the cell contents kept.</td><td>FR-125.2</td></tr>
+<tr><td>AC-GEN-08</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use PDF to Office formats (GEN-02)</td><td>When the caller uses it, the platform will tell the caller which parts could not be converted faithfully.</td><td>FR-125.3</td></tr>
+<tr><td>AC-GEN-09</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use PDF to Office formats (GEN-02)</td><td>When the caller uses it, a conversion will run as a background job, with the same status tracking as other jobs.</td><td>FR-125.4</td></tr>
+<tr><td>AC-GEN-10</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Office/HTML/images to PDF (GEN-03)</td><td>When the caller uses it, the platform will convert DOCX, XLSX, PPTX, HTML and image files into PDF (GEN-03).</td><td>FR-126.1</td></tr>
+<tr><td>AC-GEN-11</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Office/HTML/images to PDF (GEN-03)</td><td>When the caller uses it, the converted PDF will be offered for the usual checking and processing steps.</td><td>FR-126.2</td></tr>
+<tr><td>AC-GEN-12</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Office/HTML/images to PDF (GEN-03)</td><td>When the caller uses it, a file in an unsupported format will be refused with a reason that names the format.</td><td>FR-126.3</td></tr>
+<tr><td>AC-GEN-13</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Office/HTML/images to PDF (GEN-03)</td><td>When the caller uses it, the platform will keep the original file&#x27;s name and the date of conversion with the result.</td><td>FR-126.4</td></tr>
+<tr><td>AC-GEN-14</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Template-based PDF generation (GEN-04)</td><td>When the caller uses it, the platform will generate a PDF from a template and a set of data supplied by the caller (GEN-04).</td><td>FR-127.1</td></tr>
+<tr><td>AC-GEN-15</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Template-based PDF generation (GEN-04)</td><td>When the caller uses it, the platform will support letters, certificates and reports as template types (GEN-04).</td><td>FR-127.2</td></tr>
+<tr><td>AC-GEN-16</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Template-based PDF generation (GEN-04)</td><td>When the caller uses it, a template will belong to a tenant and be visible only to that tenant.</td><td>FR-127.3</td></tr>
+<tr><td>AC-GEN-17</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Template-based PDF generation (GEN-04)</td><td>When the caller uses it, the platform will be able to generate many PDFs from a list of data rows in one request.</td><td>FR-127.4</td></tr>
+<tr><td>AC-GEN-18</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Template-based PDF generation (GEN-04)</td><td>When the caller uses it, a request with data missing for a blank in the template will be refused, naming the missing item.</td><td>FR-127.5</td></tr>
+<tr><td>AC-GEN-19</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Re-assemble edited document (GEN-05)</td><td>When the caller uses it, the platform will produce a clean PDF or DOCX from the reviewed and edited structure of a document (GEN-05).</td><td>FR-128.1</td></tr>
+<tr><td>AC-GEN-20</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Re-assemble edited document (GEN-05)</td><td>When the caller uses it, the result will use the approved version of the content, and will say which version it came from.</td><td>FR-128.2</td></tr>
+<tr><td>AC-GEN-21</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Re-assemble edited document (GEN-05)</td><td>When the caller uses it, the produced file will be stored as a new version and will not replace the original.</td><td>FR-128.3</td></tr>
+<tr><td>AC-GEN-22</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Re-assemble edited document (GEN-05)</td><td>When the caller uses it, a document whose review is not complete will be refused unless the tenant allows drafts.</td><td>FR-128.4</td></tr>
+</table></div>
+<h5>Security acceptance criteria - API of this epic</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Criterion</th><th>Tag</th><th>Serves</th></tr>
+<tr><td>AC-SEC-GEN-01</td><td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td><td>OWASP: A01</td><td>FR-161.1; baseline SC-A01-01</td></tr>
+<tr><td>AC-SEC-GEN-02</td><td><span class="blue">Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</span></td><td>OWASP: A03</td><td><span class="blue">Security NFR: input validation (baseline SC-A03-01)</span></td></tr>
+<tr><td>AC-SEC-GEN-03</td><td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td><td>OWASP: A04</td><td>FR-151 (rate-limit headers); baseline SC-A04-03</td></tr>
+<tr><td>AC-SEC-GEN-04</td><td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td><td>OWASP: A09</td><td>FR-186</td></tr>
+</table></div>
+<h4 id='12'>Section 13 - NFRs</h4>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Source</th><th>Status</th></tr>
+<tr><td>Access control (server-enforced, role-based)</td><td>FR-161, baseline SC-A01-01 to -05</td><td>Confirmed</td></tr>
+<tr><td>Authentication and session rules</td><td>FR-159, FR-160, baseline SC-A07</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Input validation on every field and query</span></td><td><span class="blue">Secure coding baseline SC-A03</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td>Protection of sensitive data (keys and secrets masked, per-tenant encryption)</td><td>FR-164, baseline SC-A02</td><td>Confirmed</td></tr>
+<tr><td>Audit logging of every change</td><td>FR-186, baseline SC-A09</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Secure configuration and dependency checks in the build</span></td><td><span class="blue">Baseline SC-A05, SC-A06</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td><span class="blue">Response time and throughput for this module</span></td><td>HLD section 15 gives system figures only</td><td>Requires Customer Input</td></tr>
+<tr><td><span class="blue">Availability and recovery for this module</span></td><td>HLD section 7 and 15 (system level)</td><td>Requires Customer Input</td></tr>
+</table></div>
+<h4 id='13'>Section 14 - Business Value</h4>
+<p>Export structured output; PDF to Office formats; Office/HTML/images to PDF; Re-assemble edited document. These let KCHSL and later tenants run the platform without asking the solution provider for each change.</p>
+<h4 id='14'>Section 15 - Integration with Other EPICs</h4>
+<div style='overflow-x:auto'><table><tr><th>Other epic</th><th>Status</th><th>What this epic needs or gives</th></tr>
+<tr><td>EPIC-PLT-00</td><td>INTERNAL-CONFIRMED</td><td>Security Baseline epic - Guards, tenant filter, file validation, audit writer</td></tr>
+<tr><td>EPIC-DOC-01</td><td>INTERNAL-CONFIRMED</td><td>Documents (stored files and versions) - Document and version references</td></tr>
+<tr><td>EPIC-PIP-01</td><td>INTERNAL-CONFIRMED</td><td>Pipeline runner (runs this step) - Step contract in the pipeline library</td></tr>
+</table></div>
+<h4 id='15'>Section 16 - Out of Scope</h4>
+<ul><li>GEN-04 Template-based PDF generation (R3+)</li><li>Screens for the end user, reviewer and auditor roles (client-side stream, built last).</li><li>Formal security testing or certification (a separate decision; see Appendix B).</li></ul>
+<h4 id='16'>Section 17 - Risks</h4>
+<div style='overflow-x:auto'><table><tr><th>Risk</th><th>Level</th><th>Mitigation</th></tr>
+<tr><td>Requirements marked in blue stay suggestions until KCHSL confirms them</td><td>Medium</td><td>Confirm in the FRD review</td></tr>
+<tr><td>The API contract for this module is a draft (fields not detailed)</td><td>Medium</td><td>Detail each operation with its story</td></tr>
+</table></div>
+<h4 id='17'>Appendix A - Traceability (RTM rows)</h4>
+<div style='overflow-x:auto'><table><tr><th>FRD ID</th><th>Source</th><th>IA workflow</th><th>Screen</th><th>EPIC</th><th>HLD ref</th><th>Acceptance criteria</th><th>OWASP</th><th>User story</th><th>LLD file</th><th>Sub-task</th><th>Test case</th><th>Sprint</th></tr>
+<tr><td>FR-124.1</td><td>FRD v1.4</td><td>W17</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-01</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-124.2</td><td>FRD v1.4</td><td>W17</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-02</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-124.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-03</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-124.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-04</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-124.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-05</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-125.1</td><td>FRD v1.4</td><td>W17</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-06</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-125.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-07</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-125.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-08</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-125.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-09</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-126.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-10</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-126.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-11</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-126.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-12</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-126.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-13</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-127.1</td><td>FRD v1.4</td><td>W17</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-14</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-127.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-15</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-127.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-16</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-127.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-17</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-127.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-18</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-128.1</td><td>FRD v1.4</td><td>W17</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-19</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-128.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-20</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-128.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-21</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-128.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-GEN-01</td><td>§9.1, §5.3</td><td>AC-GEN-22</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+<h4 id='18'>Appendix B - Open Points</h4>
+<div style='overflow-x:auto'><table><tr><th>Where</th><th>Point</th><th>Owner (suggested)</th></tr>
+<tr><td>W17</td><td>Assumed - confirm: how long an export link stays valid is set per tenant.</td><td>Customer (KCHSL)</td></tr>
+<tr><td>All screens</td><td>Security criteria marked blue are suggestions from the secure coding baseline. The baseline is built ahead of the decision whether formal security testing is a change request (baseline gap G-9: contract not signed).</td><td>Product owner</td></tr>
+<tr><td>API</td><td>The contract operations of this epic are drafts (fields not detailed). The sample bodies of the test data are guesses until they are detailed.</td><td>Deepmindz engineering</td></tr>
+</table></div>
+</div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script></body></html>

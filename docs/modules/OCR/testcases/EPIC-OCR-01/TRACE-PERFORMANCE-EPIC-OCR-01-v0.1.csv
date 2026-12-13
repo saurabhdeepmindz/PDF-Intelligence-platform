@@ -1,0 +1,6 @@
+﻿Epic,Story,Test case,Scenario,State
+EPIC-OCR-01,US-OCR01-001,TC-OCR01-001-F01,Console load,Proposed
+EPIC-OCR-01,US-OCR01-002,TC-OCR01-002-F01,Reading time of a scanned page,Proposed
+EPIC-OCR-01,US-OCR01-002,TC-OCR01-002-F02,Read latency,Proposed
+EPIC-OCR-01,US-OCR01-008,TC-OCR01-008-F01,Read latency,Proposed
+EPIC-OCR-01,US-OCR01-008,TC-OCR01-008-F02,Write latency,Proposed

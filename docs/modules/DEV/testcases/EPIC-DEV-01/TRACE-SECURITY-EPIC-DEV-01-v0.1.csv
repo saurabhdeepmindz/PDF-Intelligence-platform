@@ -1,0 +1,29 @@
+﻿Epic,Story,Criterion,Test case,State,OWASP code,Where
+EPIC-DEV-01,US-DEV01-001,shared control: AC-SEC-PADM-02-01,TC-DEV01-001-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-001,shared control: AC-SEC-PADM-02-02,TC-DEV01-001-S02,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-002,shared control: AC-SEC-PADM-02-01,TC-DEV01-002-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-002,shared control: AC-SEC-PADM-02-02,TC-DEV01-002-S02,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-007,AC-SEC-DEV-01,TC-DEV01-007-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-007,AC-SEC-DEV-02,TC-DEV01-007-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-007,AC-SEC-DEV-03,TC-DEV01-007-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-007,AC-SEC-DEV-04,TC-DEV01-007-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-008,AC-SEC-PADM-20-01,TC-DEV01-008-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-008,AC-SEC-PADM-20-02,TC-DEV01-008-S02,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-008,AC-SEC-PADM-20-03,TC-DEV01-008-S03,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-008,AC-SEC-PADM-20-04,TC-DEV01-008-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-008,AC-SEC-PADM-20-05,TC-DEV01-008-S05,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-009,AC-SEC-PADM-21-01,TC-DEV01-009-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-009,AC-SEC-PADM-21-02,TC-DEV01-009-S02,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-009,AC-SEC-PADM-21-03,TC-DEV01-009-S03,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-009,AC-SEC-PADM-21-04,TC-DEV01-009-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-009,AC-SEC-PADM-21-05,TC-DEV01-009-S05,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-011,shared control: AC-SEC-ADM-01,TC-DEV01-011-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-011,shared control: AC-SEC-ADM-02,TC-DEV01-011-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-011,shared control: AC-SEC-ADM-03,TC-DEV01-011-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-011,shared control: AC-SEC-ADM-04,TC-DEV01-011-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-012,shared control: AC-SEC-ADM-01,TC-DEV01-012-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-012,shared control: AC-SEC-ADM-02,TC-DEV01-012-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-012,shared control: AC-SEC-ADM-03,TC-DEV01-012-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-DEV-01,US-DEV01-012,shared control: AC-SEC-ADM-04,TC-DEV01-012-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-DEV-01,,,TC-SEC01-DEV01-S90,Proposed,A03,API sweep
+EPIC-DEV-01,,,TC-SEC01-DEV01-S91,Proposed,A01,API

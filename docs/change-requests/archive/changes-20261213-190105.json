@@ -1,0 +1,44 @@
+{
+ "project": "PDF-Intelligence-platform",
+ "changes": [
+  {
+   "id": "ICR-01",
+   "type": "internal",
+   "title": "Secure coding baseline v0.3 and coding standard v0.3 from the team's findings; HLD v1.5 wording; platform module reopened",
+   "why": "Team findings of 11 Dec 2026 adopted as four new controls (SC-A07-09, SC-A07-10, SC-A04-07, SC-A05-07) and new rules; make design text match",
+   "baseline": "Baseline v0.2 (62 catalogue controls), standard v0.2, HLD v1.5 token and security sections",
+   "requested_by": "Product owner",
+   "date": "12 Dec 2026",
+   "status": "Implemented",
+   "effect": {
+    "scope": "no",
+    "cost": "no",
+    "schedule": "no",
+    "responsibility": "no"
+   },
+   "affects": {
+    "epics": [
+     "EPIC-PLT-00"
+    ],
+    "stories": [
+     "US-PLT00-003",
+     "US-PLT00-005",
+     "US-PLT00-006"
+    ],
+    "lld": [],
+    "tests": [],
+    "hld": [
+     "token spec",
+     "18.8",
+     "security misconfiguration row"
+    ]
+   },
+   "estimate_effect": "None",
+   "cr_baseline": [],
+   "reopen": [],
+   "note": "PLT done; IDN module still to reopen (BASE-IDN)",
+   "approved_by": "Product owner",
+   "approved_date": "12 Dec 2026"
+  }
+ ]
+}

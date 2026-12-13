@@ -1,0 +1,5 @@
+﻿Epic,Story,Test case,Scenario,State
+EPIC-INS-01,US-INS01-001,TC-INS01-001-F01,Read latency,Proposed
+EPIC-INS-01,US-INS01-001,TC-INS01-001-F02,Write latency,Proposed
+EPIC-INS-01,US-INS01-004,TC-INS01-004-F01,Write latency,Proposed
+EPIC-INS-01,US-INS01-005,TC-INS01-005-F01,Write latency,Proposed

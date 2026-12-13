@@ -1,0 +1,304 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>HF map - module USG</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>HF map - module USG</h1><p>UX fidelity inventory v0.1 Draft</p><a class='btn' href='../MODULE-HOME.html'>Back</a></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-what-this-is'>1. What this is</a></li><li><a href='#2-map'>2. Map</a></li><li><a href='#3-coming-soon-register'>3. Coming soon register</a></li><li><a href='#4-open-points'>4. Open points</a></li></ul></nav><div class='wrap'><h1 id="hf-map-module-usg">HF map - module USG</h1>
+<p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Written by step 1 (inventory) of <code>check-hf-fidelity</code>. Text in blue is suggested and needs confirmation.</p>
+<h2 id="1-what-this-is">1. What this is</h2>
+<p>Every high-fidelity (HF) page of the module, with each state it offers, the story that builds it, the wireframe it came from, the application route and the UX test case. No application screen exists yet, so every row says so. The HF page is the source of truth for look and wording; the UX test opens the HF page and the application at the same size and state and counts differing pixels (limit 0.5 percent of pixels, a colour channel difference over 24 counts). Sizes: desktop 1440 x 900 and mobile 390 x 844.</p>
+<h2 id="2-map">2. Map</h2>
+<table>
+<thead>
+<tr>
+<th>HF file</th>
+<th>State</th>
+<th>Deep link in the HF page</th>
+<th>Application route</th>
+<th>Story</th>
+<th>Wireframe</th>
+<th>UX test case</th>
+<th>Sizes</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-15-plans-and-quotas.html</td>
+<td>Plans</td>
+<td>#plans</td>
+<td><span class="blue">/platform/plans-and-quotas?state=plans</span></td>
+<td>US-USG01-001</td>
+<td>wf-15-plans-and-quotas.html</td>
+<td>UX-PADM-15-plans</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-15-plans-and-quotas.html</td>
+<td>Limits of a tenant</td>
+<td>#tenant</td>
+<td><span class="blue">/platform/plans-and-quotas?state=limits-of-a-tenant</span></td>
+<td>US-USG01-001</td>
+<td>wf-15-plans-and-quotas.html</td>
+<td>UX-PADM-15-limits-of-a-tenant</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-15-plans-and-quotas.html</td>
+<td>When a plan change applies</td>
+<td>#change-timing</td>
+<td><span class="blue">/platform/plans-and-quotas?state=when-a-plan-change-applies</span></td>
+<td>US-USG01-001</td>
+<td>wf-15-plans-and-quotas.html</td>
+<td>UX-PADM-15-when-a-plan-change-applies</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-15-plans-and-quotas.html</td>
+<td>Limit below current use</td>
+<td>#conflict</td>
+<td><span class="blue">/platform/plans-and-quotas?state=limit-below-current-use</span></td>
+<td>US-USG01-001</td>
+<td>wf-15-plans-and-quotas.html</td>
+<td>UX-PADM-15-limit-below-current-use</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-15-plans-and-quotas.html</td>
+<td>Limit reached</td>
+<td>#limit-reached</td>
+<td><span class="blue">/platform/plans-and-quotas?state=limit-reached</span></td>
+<td>US-USG01-001</td>
+<td>wf-15-plans-and-quotas.html</td>
+<td>UX-PADM-15-limit-reached</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-15-plans-and-quotas.html</td>
+<td>Plan in use cannot be deleted</td>
+<td>#plan-in-use</td>
+<td><span class="blue">/platform/plans-and-quotas?state=plan-in-use-cannot-be-deleted</span></td>
+<td>US-USG01-001</td>
+<td>wf-15-plans-and-quotas.html</td>
+<td>UX-PADM-15-plan-in-use-cannot-be-deleted</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-16-usage-and-billing-export.html</td>
+<td>Usage</td>
+<td>#usage</td>
+<td><span class="blue">/platform/usage-and-billing-export?state=usage</span></td>
+<td>US-USG01-002</td>
+<td>wf-16-usage-and-billing-export.html</td>
+<td>UX-PADM-16-usage</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-16-usage-and-billing-export.html</td>
+<td>Running figure (not final)</td>
+<td>#running-figure</td>
+<td><span class="blue">/platform/usage-and-billing-export?state=running-figure-not-final</span></td>
+<td>US-USG01-002</td>
+<td>wf-16-usage-and-billing-export.html</td>
+<td>UX-PADM-16-running-figure-not-final</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-16-usage-and-billing-export.html</td>
+<td>Records behind a figure</td>
+<td>#records</td>
+<td><span class="blue">/platform/usage-and-billing-export?state=records-behind-a-figure</span></td>
+<td>US-USG01-002</td>
+<td>wf-16-usage-and-billing-export.html</td>
+<td>UX-PADM-16-records-behind-a-figure</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-16-usage-and-billing-export.html</td>
+<td>Monthly statements</td>
+<td>#statement</td>
+<td><span class="blue">/platform/usage-and-billing-export?state=monthly-statements</span></td>
+<td>US-USG01-002</td>
+<td>wf-16-usage-and-billing-export.html</td>
+<td>UX-PADM-16-monthly-statements</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-16-usage-and-billing-export.html</td>
+<td>Issue a statement</td>
+<td>#issue-confirm</td>
+<td><span class="blue">/platform/usage-and-billing-export?state=issue-a-statement</span></td>
+<td>US-USG01-002</td>
+<td>wf-16-usage-and-billing-export.html</td>
+<td>UX-PADM-16-issue-a-statement</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-16-usage-and-billing-export.html</td>
+<td>Adjustment to an issued statement</td>
+<td>#adjustment</td>
+<td><span class="blue">/platform/usage-and-billing-export?state=adjustment-to-an-issued-statement</span></td>
+<td>US-USG01-002</td>
+<td>wf-16-usage-and-billing-export.html</td>
+<td>UX-PADM-16-adjustment-to-an-issued-statement</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-16-usage-and-billing-export.html</td>
+<td>Statement being prepared</td>
+<td>#statement-preparing</td>
+<td><span class="blue">/platform/usage-and-billing-export?state=statement-being-prepared</span></td>
+<td>US-USG01-002</td>
+<td>wf-16-usage-and-billing-export.html</td>
+<td>UX-PADM-16-statement-being-prepared</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-16-usage-and-billing-export.html</td>
+<td>Licences</td>
+<td>#licence</td>
+<td><span class="blue">/platform/usage-and-billing-export?state=licences</span></td>
+<td>US-USG01-002</td>
+<td>wf-16-usage-and-billing-export.html</td>
+<td>UX-PADM-16-licences</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-16-usage-and-billing-export.html</td>
+<td>Export for billing</td>
+<td>#export-confirm</td>
+<td><span class="blue">/platform/usage-and-billing-export?state=export-for-billing</span></td>
+<td>US-USG01-002</td>
+<td>wf-16-usage-and-billing-export.html</td>
+<td>UX-PADM-16-export-for-billing</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>02-Platform-Administrator/HF-PADM-16-usage-and-billing-export.html</td>
+<td>Export recorded</td>
+<td>#export-done</td>
+<td><span class="blue">/platform/usage-and-billing-export?state=export-recorded</span></td>
+<td>US-USG01-002</td>
+<td>wf-16-usage-and-billing-export.html</td>
+<td>UX-PADM-16-export-recorded</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-16-usage-and-billing-export.html</td>
+<td>Usage</td>
+<td>#usage</td>
+<td><span class="blue">/tenant/usage-and-billing-export?state=usage</span></td>
+<td>US-USG01-003</td>
+<td>wf-16-usage-and-billing-export.html</td>
+<td>UX-TADM-16-usage</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-16-usage-and-billing-export.html</td>
+<td>Running figure (not final)</td>
+<td>#running-figure</td>
+<td><span class="blue">/tenant/usage-and-billing-export?state=running-figure-not-final</span></td>
+<td>US-USG01-003</td>
+<td>wf-16-usage-and-billing-export.html</td>
+<td>UX-TADM-16-running-figure-not-final</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-16-usage-and-billing-export.html</td>
+<td>Records behind a figure</td>
+<td>#records</td>
+<td><span class="blue">/tenant/usage-and-billing-export?state=records-behind-a-figure</span></td>
+<td>US-USG01-003</td>
+<td>wf-16-usage-and-billing-export.html</td>
+<td>UX-TADM-16-records-behind-a-figure</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-16-usage-and-billing-export.html</td>
+<td>Monthly statements</td>
+<td>#statement</td>
+<td><span class="blue">/tenant/usage-and-billing-export?state=monthly-statements</span></td>
+<td>US-USG01-003</td>
+<td>wf-16-usage-and-billing-export.html</td>
+<td>UX-TADM-16-monthly-statements</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-16-usage-and-billing-export.html</td>
+<td>Export my usage</td>
+<td>#export-confirm</td>
+<td><span class="blue">/tenant/usage-and-billing-export?state=export-my-usage</span></td>
+<td>US-USG01-003</td>
+<td>wf-16-usage-and-billing-export.html</td>
+<td>UX-TADM-16-export-my-usage</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-16-usage-and-billing-export.html</td>
+<td>Export recorded</td>
+<td>#export-done</td>
+<td><span class="blue">/tenant/usage-and-billing-export?state=export-recorded</span></td>
+<td>US-USG01-003</td>
+<td>wf-16-usage-and-billing-export.html</td>
+<td>UX-TADM-16-export-recorded</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+<tr>
+<td>03-Tenant-Administrator/HF-TADM-16-usage-and-billing-export.html</td>
+<td>Tenant suspended</td>
+<td>#suspended</td>
+<td><span class="blue">/tenant/usage-and-billing-export?state=tenant-suspended</span></td>
+<td>US-USG01-003</td>
+<td>wf-16-usage-and-billing-export.html</td>
+<td>UX-TADM-16-tenant-suspended</td>
+<td>1440x900, 390x844</td>
+<td>No application screen yet</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-coming-soon-register">3. Coming soon register</h2>
+<p>No line. Every menu item of the information architecture opens a built screen, and this module's design shows no screen, menu item, button or bell that a later release builds.</p>
+<h2 id="4-open-points">4. Open points</h2>
+<ol>
+<li>The routes are suggestions; the application structure (Next.js app router, routes by shell) fixes them.</li>
+<li>Dynamic text (clock, reference numbers) will be fixed or masked when the screens are built; the reason is written beside each mask.</li>
+<li>The HF stylesheets are not yet ported into the front end (step 2); no front end exists.</li>
+<li>UX decisions (<code>UX-ACC-nn</code>) appear only after the first comparison.</li>
+</ol></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

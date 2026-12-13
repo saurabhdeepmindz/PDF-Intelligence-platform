@@ -1,0 +1,1678 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Module checklist</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Module checklist</h1><p>Module completion plan v0.2 Draft</p><a class='btn' href='../MASTER-INDEX.md'>Back</a></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-modules'>1. Modules</a></li><li><a href='#2-dependencies'>2. Dependencies</a></li><li><a href='#3-regression-releases'>3. Regression releases</a></li><li><a href='#4-module-completion-testing-files'>4. Module completion testing files</a></li><li><a href='#5-final-release'>5. Final release</a></li><li><a href='#6-open-points'>6. Open points</a></li><li><a href='#7-version-history'>7. Version history</a></li></ul></nav><div class='wrap'><h1 id="module-checklist">Module checklist</h1>
+<p><strong>Updated 11 Dec 2026 (S27).</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. The master list of modules, the hand-overs between them and the regression releases. A module is complete only when the modules it hands work to or takes work from are built and the hand-overs are tested. Read by <code>trigger_check.py</code>. The earlier version with the pipeline columns is in <code>archive/</code>.</p>
+<p>The order of the modules was confirmed by the product owner on 11 Dec 2026: platform foundation, then the identity, tenant and administration consoles and the APIs, then document processing, then the review, publish and notification modules, then operations (the agreed order is interfaces and administration first, the SDK next, client screens last). Sprint and release numbers are given at sprint planning, not here.</p>
+<h2 id="1-modules">1. Modules</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Module</th>
+<th>Epic</th>
+<th>State</th>
+<th>Built</th>
+<th>Completion tested</th>
+<th>Complete</th>
+<th>Open re-tests</th>
+<th>Open S1/S2</th>
+<th>UX (screens, states; passing)</th>
+<th>Order</th>
+<th>Stories</th>
+<th>Sub-tasks</th>
+<th>Tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PLT</td>
+<td>Platform epic: no FRD module of its own; serves every module</td>
+<td>EPIC-PLT-00-security-baseline</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>27</td>
+<td>0</td>
+<td>no screen</td>
+<td>1</td>
+<td>Draft v0.1 (6 stories)</td>
+<td>Draft v0.1 (13 cards)</td>
+<td>Cases proposed (76), none automated</td>
+</tr>
+<tr>
+<td>TEN</td>
+<td>M020 Multi-Tenancy &amp; Tenant Management</td>
+<td>EPIC-TEN-01-tenant-management</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>6</td>
+<td>0</td>
+<td>3, 23; 0 passing (not built)</td>
+<td>2</td>
+<td>Draft v0.1 (11 stories)</td>
+<td>Draft v0.1 (39 cards)</td>
+<td>Cases proposed (228), none automated</td>
+</tr>
+<tr>
+<td>IDN</td>
+<td>M021 Identity, Access &amp; Security</td>
+<td>EPIC-IDN-01-identity-access-and-security</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>5</td>
+<td>0</td>
+<td>6, 47; 0 passing (not built)</td>
+<td>3</td>
+<td>Draft v0.1 (15 stories)</td>
+<td>Draft v0.1 (53 cards)</td>
+<td>Cases proposed (291), none automated</td>
+</tr>
+<tr>
+<td>AIG</td>
+<td>M022 AI Model Gateway &amp; Prompt Management</td>
+<td>EPIC-AIG-01-ai-gateway-and-prompts</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>6</td>
+<td>0</td>
+<td>3, 19; 0 passing (not built)</td>
+<td>4</td>
+<td>Draft v0.1 (13 stories)</td>
+<td>Draft v0.1 (52 cards)</td>
+<td>Cases proposed (241), none automated</td>
+</tr>
+<tr>
+<td>PIP</td>
+<td>M018 Workflow &amp; Pipeline Orchestration</td>
+<td>EPIC-PIP-01-pipelines-and-jobs</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>10</td>
+<td>0</td>
+<td>4, 29; 0 passing (not built)</td>
+<td>5</td>
+<td>Draft v0.1 (13 stories)</td>
+<td>Draft v0.1 (55 cards)</td>
+<td>Cases proposed (268), none automated</td>
+</tr>
+<tr>
+<td>ADM</td>
+<td>M023 Administration Console</td>
+<td>EPIC-ADM-01-administration-consoles</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>6</td>
+<td>0</td>
+<td>4, 23; 0 passing (not built)</td>
+<td>6</td>
+<td>Draft v0.1 (10 stories)</td>
+<td>Draft v0.1 (29 cards)</td>
+<td>Cases proposed (158), none automated</td>
+</tr>
+<tr>
+<td>USG</td>
+<td>M024 Usage Metering, Quotas &amp; Billing</td>
+<td>EPIC-USG-01-usage-quotas-and-billing</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>5</td>
+<td>0</td>
+<td>3, 23; 0 passing (not built)</td>
+<td>7</td>
+<td>Draft v0.1 (9 stories)</td>
+<td>Draft v0.1 (33 cards)</td>
+<td>Cases proposed (173), none automated</td>
+</tr>
+<tr>
+<td>AUD</td>
+<td>M025 Audit, Observability &amp; Analytics</td>
+<td>EPIC-AUD-01-audit-and-analytics</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>2</td>
+<td>0</td>
+<td>3, 16; 0 passing (not built)</td>
+<td>8</td>
+<td>Draft v0.1 (9 stories)</td>
+<td>Draft v0.1 (31 cards)</td>
+<td>Cases proposed (143), none automated</td>
+</tr>
+<tr>
+<td>DEV</td>
+<td>M019 SDKs, APIs &amp; Developer Experience</td>
+<td>EPIC-DEV-01-developer-experience</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>2</td>
+<td>0</td>
+<td>2, 7; 0 passing (not built)</td>
+<td>9</td>
+<td>Draft v0.1 (12 stories)</td>
+<td>Draft v0.1 (35 cards)</td>
+<td>Cases proposed (213), none automated</td>
+</tr>
+<tr>
+<td>ING</td>
+<td>M001 Document Ingestion &amp; Intake</td>
+<td>EPIC-ING-01-document-ingestion-and-intake</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>4</td>
+<td>0</td>
+<td>no screen</td>
+<td>10</td>
+<td>Draft v0.1 (10 stories)</td>
+<td>Draft v0.1 (42 cards)</td>
+<td>Cases proposed (192), none automated</td>
+</tr>
+<tr>
+<td>VAL</td>
+<td>M002 Validation, Preflight &amp; Security Scanning</td>
+<td>EPIC-VAL-01-validation-and-security-scanning</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>5</td>
+<td>0</td>
+<td>no screen</td>
+<td>11</td>
+<td>Draft v0.1 (8 stories)</td>
+<td>Draft v0.1 (22 cards)</td>
+<td>Cases proposed (115), none automated</td>
+</tr>
+<tr>
+<td>OPS</td>
+<td>M004 PDF Core Operations (Manipulation Toolkit)</td>
+<td>EPIC-OPS-01-pdf-core-operations</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>3</td>
+<td>0</td>
+<td>no screen</td>
+<td>12</td>
+<td>Draft v0.1 (10 stories)</td>
+<td>Draft v0.1 (44 cards)</td>
+<td>Cases proposed (182), none automated</td>
+</tr>
+<tr>
+<td>DOC</td>
+<td>M003 Document Repository, Versioning &amp; Lifecycle</td>
+<td>EPIC-DOC-01-documents-versions-and-retention</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>15</td>
+<td>0</td>
+<td>2, 31; 0 passing (not built)</td>
+<td>13</td>
+<td>Draft v0.1 (11 stories)</td>
+<td>Draft v0.1 (45 cards)</td>
+<td>Cases proposed (208), none automated</td>
+</tr>
+<tr>
+<td>EXT</td>
+<td>M005 Content &amp; Layout Extraction (Native PDFs)</td>
+<td>EPIC-EXT-01-content-and-layout-extraction</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>7</td>
+<td>0</td>
+<td>no screen</td>
+<td>14</td>
+<td>Draft v0.1 (10 stories)</td>
+<td>Draft v0.1 (32 cards)</td>
+<td>Cases proposed (153), none automated</td>
+</tr>
+<tr>
+<td>OCR</td>
+<td>M006 OCR &amp; Scanned Document Processing</td>
+<td>EPIC-OCR-01-ocr-and-engines</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>4</td>
+<td>0</td>
+<td>1, 3; 0 passing (not built)</td>
+<td>15</td>
+<td>Draft v0.1 (10 stories)</td>
+<td>Draft v0.1 (33 cards)</td>
+<td>Cases proposed (155), none automated</td>
+</tr>
+<tr>
+<td>STR</td>
+<td>M008 AI Document Structuring</td>
+<td>EPIC-STR-01-ai-document-structuring</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>7</td>
+<td>0</td>
+<td>no screen</td>
+<td>16</td>
+<td>Draft v0.1 (12 stories)</td>
+<td>Draft v0.1 (38 cards)</td>
+<td>Cases proposed (191), none automated</td>
+</tr>
+<tr>
+<td>RCH</td>
+<td>M007 Tables, Images, Forms &amp; Rich Element Extraction</td>
+<td>EPIC-RCH-01-tables-images-and-forms</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>4</td>
+<td>0</td>
+<td>no screen</td>
+<td>17</td>
+<td>Draft v0.1 (8 stories)</td>
+<td>Draft v0.1 (28 cards)</td>
+<td>Cases proposed (130), none automated</td>
+</tr>
+<tr>
+<td>INS</td>
+<td>M009 AI Document Understanding &amp; Insights</td>
+<td>EPIC-INS-01-ai-understanding-and-insights</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>4</td>
+<td>0</td>
+<td>no screen</td>
+<td>18</td>
+<td>Draft v0.1 (11 stories)</td>
+<td>Draft v0.1 (37 cards)</td>
+<td>Cases proposed (180), none automated</td>
+</tr>
+<tr>
+<td>SRC</td>
+<td>M010 Semantic Search &amp; Knowledge Base</td>
+<td>EPIC-SRC-01-semantic-search-and-knowledge-base</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>4</td>
+<td>0</td>
+<td>no screen</td>
+<td>19</td>
+<td>Draft v0.1 (7 stories)</td>
+<td>Draft v0.1 (25 cards)</td>
+<td>Cases proposed (125), none automated</td>
+</tr>
+<tr>
+<td>CMP</td>
+<td>M011 Document Comparison &amp; Change Detection</td>
+<td>EPIC-CMP-01-document-comparison</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>3</td>
+<td>0</td>
+<td>no screen</td>
+<td>20</td>
+<td>Draft v0.1 (6 stories)</td>
+<td>Draft v0.1 (18 cards)</td>
+<td>Cases proposed (89), none automated</td>
+</tr>
+<tr>
+<td>REV</td>
+<td>M012 Human-in-the-Loop Review &amp; Editing</td>
+<td>EPIC-REV-01-review-and-editing</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>4</td>
+<td>0</td>
+<td>no screen</td>
+<td>21</td>
+<td>Draft v0.1 (9 stories)</td>
+<td>Draft v0.1 (31 cards)</td>
+<td>Cases proposed (174), none automated</td>
+</tr>
+<tr>
+<td>PUB</td>
+<td>M013 Publishing &amp; Document Viewer</td>
+<td>EPIC-PUB-01-publishing-and-viewer</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>3</td>
+<td>0</td>
+<td>no screen</td>
+<td>22</td>
+<td>Draft v0.1 (9 stories)</td>
+<td>Draft v0.1 (23 cards)</td>
+<td>Cases proposed (149), none automated</td>
+</tr>
+<tr>
+<td>GEN</td>
+<td>M016 Generation, Conversion &amp; Export</td>
+<td>EPIC-GEN-01-generation-conversion-and-export</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>3</td>
+<td>0</td>
+<td>no screen</td>
+<td>23</td>
+<td>Draft v0.1 (6 stories)</td>
+<td>Draft v0.1 (22 cards)</td>
+<td>Cases proposed (100), none automated</td>
+</tr>
+<tr>
+<td>RDX</td>
+<td>M017 Redaction, Signatures &amp; Compliance</td>
+<td>EPIC-RDX-01-redaction-signatures-and-compliance</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>4</td>
+<td>0</td>
+<td>no screen</td>
+<td>24</td>
+<td>Draft v0.1 (7 stories)</td>
+<td>Draft v0.1 (25 cards)</td>
+<td>Cases proposed (119), none automated</td>
+</tr>
+<tr>
+<td>FBK</td>
+<td>M014 Annotation, Feedback &amp; Collaboration</td>
+<td>EPIC-FBK-01-feedback-and-collaboration</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>3</td>
+<td>0</td>
+<td>1, 7; 0 passing (not built)</td>
+<td>25</td>
+<td>Draft v0.1 (13 stories)</td>
+<td>Draft v0.1 (39 cards)</td>
+<td>Cases proposed (234), none automated</td>
+</tr>
+<tr>
+<td>NOT</td>
+<td>M015 Notifications &amp; Events</td>
+<td>EPIC-NOT-01-notifications-and-webhooks</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>2</td>
+<td>0</td>
+<td>1, 9; 0 passing (not built)</td>
+<td>26</td>
+<td>Draft v0.1 (9 stories)</td>
+<td>Draft v0.1 (34 cards)</td>
+<td>Cases proposed (164), none automated</td>
+</tr>
+<tr>
+<td>OPX</td>
+<td>M026 Deployment, Scalability &amp; Operations</td>
+<td>EPIC-OPX-01-deployment-scalability-and-operations</td>
+<td>Mapped</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>2</td>
+<td>0</td>
+<td>no screen</td>
+<td>27</td>
+<td>Draft v0.1 (8 stories)</td>
+<td>Draft v0.1 (17 cards)</td>
+<td>Cases proposed (117), none automated</td>
+</tr>
+</tbody>
+</table>
+<p>State is Mapped for all 27: the epics are written and approved as drafts, nothing is built. Order is the suggested build order. "Open re-tests" counts the dependency rows the module takes part in.</p>
+<h2 id="2-dependencies">2. Dependencies</h2>
+<p>One row per pair of modules with a hand-over (from the integration matrix, S25). Needs is the module that depends on Gives. Status is waiting until both are built. Hand-overs named in the epics as external (object storage, mail and similar) are not module pairs and are not listed here.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Needs</th>
+<th>Gives</th>
+<th>Hand-overs</th>
+<th>IT journeys</th>
+<th>Standby sprint</th>
+<th>Status</th>
+<th>Epic status of the hand-over</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEP-01</td>
+<td>PLT</td>
+<td>IDN</td>
+<td>Customer sign-in service: OIDC or SAML adapter (CQ-01 open)</td>
+<td>IT-PLT-IDN (TC-IT-PLT-IDN-001)</td>
+<td>STANDBY-DEP-01-PLT-IDN.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-02</td>
+<td>TEN</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, tenant filter, audit writer</td>
+<td>security cases of TEN (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-02-TEN-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-03</td>
+<td>TEN</td>
+<td>USG</td>
+<td>Plans and quotas (plan chosen at creation): listPlans (API-USG-01)</td>
+<td>IT-TEN-USG (TC-IT-TEN-USG-001)</td>
+<td>STANDBY-DEP-03-TEN-USG.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-04</td>
+<td>TEN</td>
+<td>IDN</td>
+<td>Customer sign-in service (first administrator invited by e-mail): Identity adapter; CQ-01 open</td>
+<td>IT-TEN-IDN (TC-IT-TEN-IDN-001; chain IBW1)</td>
+<td>STANDBY-DEP-04-TEN-IDN.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-05</td>
+<td>IDN</td>
+<td>PLT</td>
+<td>Security Baseline epic: Auth module, access guard, security library</td>
+<td>security cases of IDN (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-05-IDN-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-06</td>
+<td>IDN</td>
+<td>TEN</td>
+<td>Tenant management: getCurrentTenant (API-TEN-09)</td>
+<td>IT-IDN-TEN (TC-IT-IDN-TEN-001; chain IBW1)</td>
+<td>STANDBY-DEP-06-IDN-TEN.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-07</td>
+<td>AIG</td>
+<td>PLT</td>
+<td>Security Baseline epic: AI guard, outside-call client</td>
+<td>security cases of AIG (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-07-AIG-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-08</td>
+<td>AIG</td>
+<td>USG</td>
+<td>Usage metering (AI cost per tenant): Usage record per AI call</td>
+<td>IT-AIG-USG (TC-IT-AIG-USG-001)</td>
+<td>STANDBY-DEP-08-AIG-USG.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-09</td>
+<td>PIP</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, audit writer</td>
+<td>security cases of PIP (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-09-PIP-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-10</td>
+<td>PIP</td>
+<td>ING</td>
+<td>Processing modules (steps a pipeline runs): Step contract in the pipeline library</td>
+<td>IT-PIP-ING (TC-IT-PIP-ING-001; chain IBW1)</td>
+<td>STANDBY-DEP-10-PIP-ING.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-11</td>
+<td>PIP</td>
+<td>RDX</td>
+<td>Processing modules (steps a pipeline runs): Step contract in the pipeline library</td>
+<td>IT-PIP-RDX (TC-IT-PIP-RDX-001)</td>
+<td>STANDBY-DEP-11-PIP-RDX.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-12</td>
+<td>ADM</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, security headers</td>
+<td>security cases of ADM (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-12-ADM-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-13</td>
+<td>ADM</td>
+<td>TEN</td>
+<td>Tenant management: getCurrentTenant, updateCurrentTenant</td>
+<td>IT-ADM-TEN (TC-IT-ADM-TEN-001)</td>
+<td>STANDBY-DEP-13-ADM-TEN.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-14</td>
+<td>ADM</td>
+<td>PIP</td>
+<td>Jobs, usage and audit figures on the dashboards: Summary reads</td>
+<td>IT-ADM-PIP (TC-IT-ADM-PIP-001)</td>
+<td>STANDBY-DEP-14-ADM-PIP.md</td>
+<td>waiting</td>
+<td>INTERNAL-TBD-Future</td>
+</tr>
+<tr>
+<td>DEP-15</td>
+<td>ADM</td>
+<td>USG</td>
+<td>Jobs, usage and audit figures on the dashboards: Summary reads</td>
+<td>IT-ADM-USG (TC-IT-ADM-USG-001; chain IBW5)</td>
+<td>STANDBY-DEP-15-ADM-USG.md</td>
+<td>waiting</td>
+<td>INTERNAL-TBD-Future</td>
+</tr>
+<tr>
+<td>DEP-16</td>
+<td>ADM</td>
+<td>AUD</td>
+<td>Jobs, usage and audit figures on the dashboards: Summary reads</td>
+<td>IT-ADM-AUD (TC-IT-ADM-AUD-001; chain IBW5)</td>
+<td>STANDBY-DEP-16-ADM-AUD.md</td>
+<td>waiting</td>
+<td>INTERNAL-TBD-Future</td>
+</tr>
+<tr>
+<td>DEP-17</td>
+<td>USG</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, rate limiter</td>
+<td>security cases of USG (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-17-USG-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-18</td>
+<td>USG</td>
+<td>TEN</td>
+<td>Tenant management: Plan on the tenant</td>
+<td>IT-USG-TEN (TC-IT-USG-TEN-001)</td>
+<td>STANDBY-DEP-18-USG-TEN.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-19</td>
+<td>AUD</td>
+<td>PLT</td>
+<td>Security Baseline epic: Audit writer (append-only, hash chain)</td>
+<td>security cases of AUD (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-19-AUD-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-20</td>
+<td>DEV</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, rate limiter</td>
+<td>security cases of DEV (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-20-DEV-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-21</td>
+<td>DEV</td>
+<td>IDN</td>
+<td>Identity (application keys and OAuth clients): createApplicationKey (API-ACC-10)</td>
+<td>IT-DEV-IDN (TC-IT-DEV-IDN-001)</td>
+<td>STANDBY-DEP-21-DEV-IDN.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-22</td>
+<td>ING</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, tenant filter, file validation, audit writer</td>
+<td>security cases of ING (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-22-ING-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-23</td>
+<td>ING</td>
+<td>VAL</td>
+<td>Validation and scanning: Check step before processing</td>
+<td>IT-ING-VAL (TC-IT-ING-VAL-001; chain IBW1)</td>
+<td>STANDBY-DEP-23-ING-VAL.md</td>
+<td>waiting</td>
+<td>INTERNAL-TBD-Future</td>
+</tr>
+<tr>
+<td>DEP-24</td>
+<td>VAL</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, tenant filter, file validation, audit writer</td>
+<td>security cases of VAL (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-24-VAL-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-25</td>
+<td>VAL</td>
+<td>PIP</td>
+<td>Pipeline runner (runs this step): Step contract in the pipeline library</td>
+<td>IT-VAL-PIP (TC-IT-VAL-PIP-001; chain IBW1)</td>
+<td>STANDBY-DEP-25-VAL-PIP.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-26</td>
+<td>OPS</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, tenant filter, file validation, audit writer</td>
+<td>security cases of OPS (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-26-OPS-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-27</td>
+<td>OPS</td>
+<td>DOC</td>
+<td>Documents (stored files and versions): Document and version references</td>
+<td>IT-OPS-DOC (TC-IT-OPS-DOC-001)</td>
+<td>STANDBY-DEP-27-OPS-DOC.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-28</td>
+<td>OPS</td>
+<td>PIP</td>
+<td>Pipeline runner (runs this step): Step contract in the pipeline library</td>
+<td>IT-OPS-PIP (TC-IT-OPS-PIP-001)</td>
+<td>STANDBY-DEP-28-OPS-PIP.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-29</td>
+<td>DOC</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, tenant filter, per-tenant key wrapping</td>
+<td>security cases of DOC (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-29-DOC-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-30</td>
+<td>DOC</td>
+<td>ING</td>
+<td>Ingestion and validation: createDocument (API-DOC-01)</td>
+<td>IT-DOC-ING (TC-IT-DOC-ING-001)</td>
+<td>STANDBY-DEP-30-DOC-ING.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-31</td>
+<td>DOC</td>
+<td>VAL</td>
+<td>Ingestion and validation: createDocument (API-DOC-01)</td>
+<td>IT-DOC-VAL (TC-IT-DOC-VAL-001)</td>
+<td>STANDBY-DEP-31-DOC-VAL.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-32</td>
+<td>EXT</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, tenant filter, file validation, audit writer</td>
+<td>security cases of EXT (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-32-EXT-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-33</td>
+<td>EXT</td>
+<td>DOC</td>
+<td>Documents (stored files and versions): Document and version references</td>
+<td>IT-EXT-DOC (TC-IT-EXT-DOC-001)</td>
+<td>STANDBY-DEP-33-EXT-DOC.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-34</td>
+<td>EXT</td>
+<td>PIP</td>
+<td>Pipeline runner (runs this step): Step contract in the pipeline library</td>
+<td>IT-EXT-PIP (TC-IT-EXT-PIP-001)</td>
+<td>STANDBY-DEP-34-EXT-PIP.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-35</td>
+<td>EXT</td>
+<td>OCR</td>
+<td>OCR and engines: Engine port for scanned pages</td>
+<td>IT-EXT-OCR (TC-IT-EXT-OCR-001)</td>
+<td>STANDBY-DEP-35-EXT-OCR.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-36</td>
+<td>OCR</td>
+<td>PLT</td>
+<td>Security Baseline epic: Outside-call client, file validation</td>
+<td>security cases of OCR (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-36-OCR-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-37</td>
+<td>OCR</td>
+<td>VAL</td>
+<td>Validation and extraction: Step contract in the pipeline library</td>
+<td>IT-OCR-VAL (TC-IT-OCR-VAL-001)</td>
+<td>STANDBY-DEP-37-OCR-VAL.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-38</td>
+<td>OCR</td>
+<td>EXT</td>
+<td>Validation and extraction: Step contract in the pipeline library</td>
+<td>IT-OCR-EXT (TC-IT-OCR-EXT-001)</td>
+<td>STANDBY-DEP-38-OCR-EXT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-39</td>
+<td>STR</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, tenant filter, file validation, audit writer</td>
+<td>security cases of STR (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-39-STR-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-40</td>
+<td>STR</td>
+<td>DOC</td>
+<td>Documents (stored files and versions): Document and version references</td>
+<td>IT-STR-DOC (TC-IT-STR-DOC-001; chain IBW4)</td>
+<td>STANDBY-DEP-40-STR-DOC.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-41</td>
+<td>STR</td>
+<td>PIP</td>
+<td>Pipeline runner (runs this step): Step contract in the pipeline library</td>
+<td>IT-STR-PIP (TC-IT-STR-PIP-001; chain IBW1)</td>
+<td>STANDBY-DEP-41-STR-PIP.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-42</td>
+<td>STR</td>
+<td>AIG</td>
+<td>AI gateway (model calls and prompts): Model gateway port; prompt library</td>
+<td>IT-STR-AIG (TC-IT-STR-AIG-001)</td>
+<td>STANDBY-DEP-42-STR-AIG.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-43</td>
+<td>STR</td>
+<td>EXT</td>
+<td>Content extraction: Layout signals</td>
+<td>IT-STR-EXT (TC-IT-STR-EXT-001; chain IBW2)</td>
+<td>STANDBY-DEP-43-STR-EXT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-44</td>
+<td>RCH</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, tenant filter, file validation, audit writer</td>
+<td>security cases of RCH (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-44-RCH-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-45</td>
+<td>RCH</td>
+<td>DOC</td>
+<td>Documents (stored files and versions): Document and version references</td>
+<td>IT-RCH-DOC (TC-IT-RCH-DOC-001)</td>
+<td>STANDBY-DEP-45-RCH-DOC.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-46</td>
+<td>RCH</td>
+<td>PIP</td>
+<td>Pipeline runner (runs this step): Step contract in the pipeline library</td>
+<td>IT-RCH-PIP (TC-IT-RCH-PIP-001)</td>
+<td>STANDBY-DEP-46-RCH-PIP.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-47</td>
+<td>RCH</td>
+<td>EXT</td>
+<td>Content extraction: Page and layout results</td>
+<td>IT-RCH-EXT (TC-IT-RCH-EXT-001)</td>
+<td>STANDBY-DEP-47-RCH-EXT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-48</td>
+<td>INS</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, tenant filter, file validation, audit writer</td>
+<td>security cases of INS (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-48-INS-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-49</td>
+<td>INS</td>
+<td>DOC</td>
+<td>Documents (stored files and versions): Document and version references</td>
+<td>IT-INS-DOC (TC-IT-INS-DOC-001)</td>
+<td>STANDBY-DEP-49-INS-DOC.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-50</td>
+<td>INS</td>
+<td>AIG</td>
+<td>AI gateway (model calls and prompts): Model gateway port; prompt library</td>
+<td>IT-INS-AIG (TC-IT-INS-AIG-001)</td>
+<td>STANDBY-DEP-50-INS-AIG.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-51</td>
+<td>INS</td>
+<td>SRC</td>
+<td>Search and retrieval: Retrieval port for grounding</td>
+<td>IT-INS-SRC (TC-IT-INS-SRC-001)</td>
+<td>STANDBY-DEP-51-INS-SRC.md</td>
+<td>waiting</td>
+<td>INTERNAL-TBD-Future</td>
+</tr>
+<tr>
+<td>DEP-52</td>
+<td>SRC</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, tenant filter, file validation, audit writer</td>
+<td>security cases of SRC (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-52-SRC-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-53</td>
+<td>SRC</td>
+<td>DOC</td>
+<td>Documents (stored files and versions): Document and version references</td>
+<td>IT-SRC-DOC (TC-IT-SRC-DOC-001)</td>
+<td>STANDBY-DEP-53-SRC-DOC.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-54</td>
+<td>SRC</td>
+<td>AIG</td>
+<td>AI gateway (model calls and prompts): Model gateway port; prompt library</td>
+<td>IT-SRC-AIG (TC-IT-SRC-AIG-001)</td>
+<td>STANDBY-DEP-54-SRC-AIG.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-55</td>
+<td>CMP</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, tenant filter, file validation, audit writer</td>
+<td>security cases of CMP (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-55-CMP-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-56</td>
+<td>CMP</td>
+<td>DOC</td>
+<td>Documents (stored files and versions): Document and version references</td>
+<td>IT-CMP-DOC (TC-IT-CMP-DOC-001; chain IBW4)</td>
+<td>STANDBY-DEP-56-CMP-DOC.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-57</td>
+<td>CMP</td>
+<td>STR</td>
+<td>Structuring (structure-aware matching): Structured result of each version</td>
+<td>IT-CMP-STR (TC-IT-CMP-STR-001; chain IBW4)</td>
+<td>STANDBY-DEP-57-CMP-STR.md</td>
+<td>waiting</td>
+<td>INTERNAL-TBD-Future</td>
+</tr>
+<tr>
+<td>DEP-58</td>
+<td>REV</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, tenant filter, file validation, audit writer</td>
+<td>security cases of REV (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-58-REV-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-59</td>
+<td>REV</td>
+<td>DOC</td>
+<td>Documents (stored files and versions): Document and version references</td>
+<td>IT-REV-DOC (TC-IT-REV-DOC-001)</td>
+<td>STANDBY-DEP-59-REV-DOC.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-60</td>
+<td>REV</td>
+<td>STR</td>
+<td>Structuring results to review: Structured result and confidence</td>
+<td>IT-REV-STR (TC-IT-REV-STR-001; chain IBW2)</td>
+<td>STANDBY-DEP-60-REV-STR.md</td>
+<td>waiting</td>
+<td>INTERNAL-TBD-Future</td>
+</tr>
+<tr>
+<td>DEP-61</td>
+<td>PUB</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, tenant filter, file validation, audit writer</td>
+<td>security cases of PUB (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-61-PUB-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-62</td>
+<td>PUB</td>
+<td>DOC</td>
+<td>Documents (stored files and versions): Document and version references</td>
+<td>IT-PUB-DOC (TC-IT-PUB-DOC-001)</td>
+<td>STANDBY-DEP-62-PUB-DOC.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-63</td>
+<td>PUB</td>
+<td>REV</td>
+<td>Review and approval: Approved state of a document</td>
+<td>IT-PUB-REV (TC-IT-PUB-REV-001; chain IBW3)</td>
+<td>STANDBY-DEP-63-PUB-REV.md</td>
+<td>waiting</td>
+<td>INTERNAL-TBD-Future</td>
+</tr>
+<tr>
+<td>DEP-64</td>
+<td>GEN</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, tenant filter, file validation, audit writer</td>
+<td>security cases of GEN (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-64-GEN-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-65</td>
+<td>GEN</td>
+<td>DOC</td>
+<td>Documents (stored files and versions): Document and version references</td>
+<td>IT-GEN-DOC (TC-IT-GEN-DOC-001)</td>
+<td>STANDBY-DEP-65-GEN-DOC.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-66</td>
+<td>GEN</td>
+<td>PIP</td>
+<td>Pipeline runner (runs this step): Step contract in the pipeline library</td>
+<td>IT-GEN-PIP (TC-IT-GEN-PIP-001)</td>
+<td>STANDBY-DEP-66-GEN-PIP.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-67</td>
+<td>RDX</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, tenant filter, file validation, audit writer</td>
+<td>security cases of RDX (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-67-RDX-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-68</td>
+<td>RDX</td>
+<td>DOC</td>
+<td>Documents (stored files and versions): Document and version references</td>
+<td>IT-RDX-DOC (TC-IT-RDX-DOC-001)</td>
+<td>STANDBY-DEP-68-RDX-DOC.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-69</td>
+<td>RDX</td>
+<td>AIG</td>
+<td>AI gateway (model calls and prompts): Model gateway port; prompt library</td>
+<td>IT-RDX-AIG (TC-IT-RDX-AIG-001)</td>
+<td>STANDBY-DEP-69-RDX-AIG.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-70</td>
+<td>FBK</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, input validation</td>
+<td>security cases of FBK (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-70-FBK-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-71</td>
+<td>FBK</td>
+<td>DOC</td>
+<td>Documents: Document and version references</td>
+<td>IT-FBK-DOC (TC-IT-FBK-DOC-001; chain IBW4)</td>
+<td>STANDBY-DEP-71-FBK-DOC.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-72</td>
+<td>FBK</td>
+<td>NOT</td>
+<td>Notifications: Event on new feedback</td>
+<td>IT-FBK-NOT (TC-IT-FBK-NOT-001; chain IBW3)</td>
+<td>STANDBY-DEP-72-FBK-NOT.md</td>
+<td>waiting</td>
+<td>INTERNAL-TBD-Future</td>
+</tr>
+<tr>
+<td>DEP-73</td>
+<td>NOT</td>
+<td>PLT</td>
+<td>Security Baseline epic: Webhook signer, outside-call client</td>
+<td>security cases of NOT (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-73-NOT-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-74</td>
+<td>OPX</td>
+<td>PLT</td>
+<td>Security Baseline epic: Guards, tenant filter, file validation, audit writer</td>
+<td>security cases of OPX (S23); TC-IT-ALL-PLT-001</td>
+<td>STANDBY-DEP-74-OPX-PLT.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+<tr>
+<td>DEP-75</td>
+<td>OPX</td>
+<td>ADM</td>
+<td>Platform services that are installed: Health and status reads</td>
+<td>IT-OPX-ADM (TC-IT-OPX-ADM-001)</td>
+<td>STANDBY-DEP-75-OPX-ADM.md</td>
+<td>waiting</td>
+<td>INTERNAL-CONFIRMED</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-regression-releases">3. Regression releases</h2>
+<p>One release after every module from the second. Each runs the whole suites of all earlier modules; no new feature. A failure blocks the client acceptance of the new module.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>After module</th>
+<th>Scope</th>
+<th>Standby file</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>REG-01</td>
+<td>TEN</td>
+<td>All suites of the 1 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-01.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-02</td>
+<td>IDN</td>
+<td>All suites of the 2 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-02.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-03</td>
+<td>AIG</td>
+<td>All suites of the 3 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-03.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-04</td>
+<td>PIP</td>
+<td>All suites of the 4 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-04.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-05</td>
+<td>ADM</td>
+<td>All suites of the 5 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-05.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-06</td>
+<td>USG</td>
+<td>All suites of the 6 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-06.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-07</td>
+<td>AUD</td>
+<td>All suites of the 7 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-07.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-08</td>
+<td>DEV</td>
+<td>All suites of the 8 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-08.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-09</td>
+<td>ING</td>
+<td>All suites of the 9 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-09.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-10</td>
+<td>VAL</td>
+<td>All suites of the 10 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-10.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-11</td>
+<td>OPS</td>
+<td>All suites of the 11 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-11.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-12</td>
+<td>DOC</td>
+<td>All suites of the 12 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-12.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-13</td>
+<td>EXT</td>
+<td>All suites of the 13 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-13.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-14</td>
+<td>OCR</td>
+<td>All suites of the 14 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-14.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-15</td>
+<td>STR</td>
+<td>All suites of the 15 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-15.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-16</td>
+<td>RCH</td>
+<td>All suites of the 16 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-16.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-17</td>
+<td>INS</td>
+<td>All suites of the 17 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-17.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-18</td>
+<td>SRC</td>
+<td>All suites of the 18 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-18.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-19</td>
+<td>CMP</td>
+<td>All suites of the 19 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-19.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-20</td>
+<td>REV</td>
+<td>All suites of the 20 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-20.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-21</td>
+<td>PUB</td>
+<td>All suites of the 21 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-21.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-22</td>
+<td>GEN</td>
+<td>All suites of the 22 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-22.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-23</td>
+<td>RDX</td>
+<td>All suites of the 23 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-23.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-24</td>
+<td>FBK</td>
+<td>All suites of the 24 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-24.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-25</td>
+<td>NOT</td>
+<td>All suites of the 25 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-25.md</td>
+<td>standby</td>
+</tr>
+<tr>
+<td>REG-26</td>
+<td>OPX</td>
+<td>All suites of the 26 earlier module(s) in the order list: unit, API, access, security (S), journeys, WF- and IT-, UX</td>
+<td>STANDBY-REG-26.md</td>
+<td>standby</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-module-completion-testing-files">4. Module completion testing files</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Standby file</th>
+<th>Workflow journeys</th>
+<th>Security cases (S)</th>
+<th>Screens (UX suite)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PLT</td>
+<td>STANDBY-MCT-PLT.md</td>
+<td>0</td>
+<td>58</td>
+<td>0</td>
+</tr>
+<tr>
+<td>TEN</td>
+<td>STANDBY-MCT-TEN.md</td>
+<td>2</td>
+<td>43</td>
+<td>3</td>
+</tr>
+<tr>
+<td>IDN</td>
+<td>STANDBY-MCT-IDN.md</td>
+<td>2</td>
+<td>66</td>
+<td>6</td>
+</tr>
+<tr>
+<td>AIG</td>
+<td>STANDBY-MCT-AIG.md</td>
+<td>3</td>
+<td>40</td>
+<td>3</td>
+</tr>
+<tr>
+<td>PIP</td>
+<td>STANDBY-MCT-PIP.md</td>
+<td>2</td>
+<td>48</td>
+<td>4</td>
+</tr>
+<tr>
+<td>ADM</td>
+<td>STANDBY-MCT-ADM.md</td>
+<td>1</td>
+<td>28</td>
+<td>4</td>
+</tr>
+<tr>
+<td>USG</td>
+<td>STANDBY-MCT-USG.md</td>
+<td>2</td>
+<td>40</td>
+<td>3</td>
+</tr>
+<tr>
+<td>AUD</td>
+<td>STANDBY-MCT-AUD.md</td>
+<td>1</td>
+<td>36</td>
+<td>3</td>
+</tr>
+<tr>
+<td>DEV</td>
+<td>STANDBY-MCT-DEV.md</td>
+<td>2</td>
+<td>26</td>
+<td>2</td>
+</tr>
+<tr>
+<td>ING</td>
+<td>STANDBY-MCT-ING.md</td>
+<td>3</td>
+<td>32</td>
+<td>0</td>
+</tr>
+<tr>
+<td>VAL</td>
+<td>STANDBY-MCT-VAL.md</td>
+<td>1</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr>
+<td>OPS</td>
+<td>STANDBY-MCT-OPS.md</td>
+<td>1</td>
+<td>36</td>
+<td>0</td>
+</tr>
+<tr>
+<td>DOC</td>
+<td>STANDBY-MCT-DOC.md</td>
+<td>2</td>
+<td>33</td>
+<td>2</td>
+</tr>
+<tr>
+<td>EXT</td>
+<td>STANDBY-MCT-EXT.md</td>
+<td>1</td>
+<td>12</td>
+<td>0</td>
+</tr>
+<tr>
+<td>OCR</td>
+<td>STANDBY-MCT-OCR.md</td>
+<td>0</td>
+<td>16</td>
+<td>1</td>
+</tr>
+<tr>
+<td>STR</td>
+<td>STANDBY-MCT-STR.md</td>
+<td>1</td>
+<td>12</td>
+<td>0</td>
+</tr>
+<tr>
+<td>RCH</td>
+<td>STANDBY-MCT-RCH.md</td>
+<td>1</td>
+<td>16</td>
+<td>0</td>
+</tr>
+<tr>
+<td>INS</td>
+<td>STANDBY-MCT-INS.md</td>
+<td>1</td>
+<td>16</td>
+<td>0</td>
+</tr>
+<tr>
+<td>SRC</td>
+<td>STANDBY-MCT-SRC.md</td>
+<td>1</td>
+<td>16</td>
+<td>0</td>
+</tr>
+<tr>
+<td>CMP</td>
+<td>STANDBY-MCT-CMP.md</td>
+<td>1</td>
+<td>8</td>
+<td>0</td>
+</tr>
+<tr>
+<td>REV</td>
+<td>STANDBY-MCT-REV.md</td>
+<td>1</td>
+<td>32</td>
+<td>0</td>
+</tr>
+<tr>
+<td>PUB</td>
+<td>STANDBY-MCT-PUB.md</td>
+<td>1</td>
+<td>16</td>
+<td>0</td>
+</tr>
+<tr>
+<td>GEN</td>
+<td>STANDBY-MCT-GEN.md</td>
+<td>1</td>
+<td>16</td>
+<td>0</td>
+</tr>
+<tr>
+<td>RDX</td>
+<td>STANDBY-MCT-RDX.md</td>
+<td>1</td>
+<td>16</td>
+<td>0</td>
+</tr>
+<tr>
+<td>FBK</td>
+<td>STANDBY-MCT-FBK.md</td>
+<td>1</td>
+<td>32</td>
+<td>1</td>
+</tr>
+<tr>
+<td>NOT</td>
+<td>STANDBY-MCT-NOT.md</td>
+<td>1</td>
+<td>24</td>
+<td>1</td>
+</tr>
+<tr>
+<td>OPX</td>
+<td>STANDBY-MCT-OPX.md</td>
+<td>1</td>
+<td>8</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-final-release">5. Final release</h2>
+<p>A last release <code>STANDBY-FINAL.md</code> holds every WF- and IT- journey of all modules, the whole security and OWASP web suites, the full performance run in staging and the go-live defect gate (0 open S1 and S2; every open S3 listed and accepted by the owner). The CR-baseline list of the RTM goes with the release notes.</p>
+<h2 id="6-open-points">6. Open points</h2>
+<ol>
+<li>The build order is confirmed (11 Dec 2026); sprint planning may still move a module for capacity.</li>
+<li>The Coming soon register of each module has not been started; its open-line count will be added when the first module is built.</li>
+<li>The UX suite needs the fidelity inventory (check-hf-fidelity), which has not been run.</li>
+<li>Standby files use relative sizes only; no dates and no release numbers.</li>
+</ol>
+<h2 id="7-version-history">7. Version history</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.2</td>
+<td>11 Dec 2026</td>
+<td>Rebuilt as the three tables of the plan-module-completion skill; standby files written.</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>11 Dec 2026</td>
+<td>Pipeline status columns per module (archived).</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

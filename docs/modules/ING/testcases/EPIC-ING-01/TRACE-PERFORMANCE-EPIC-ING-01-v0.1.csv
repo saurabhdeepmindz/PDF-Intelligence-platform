@@ -1,0 +1,9 @@
+﻿Epic,Story,Test case,Scenario,State
+EPIC-ING-01,US-ING01-001,TC-ING01-001-F01,Job reference after a single upload,Proposed
+EPIC-ING-01,US-ING01-002,TC-ING01-002-F01,Batch upload,Proposed
+EPIC-ING-01,US-ING01-002,TC-ING01-002-F02,Read latency,Proposed
+EPIC-ING-01,US-ING01-003,TC-ING01-003-F01,Large file and resumable upload,Proposed
+EPIC-ING-01,US-ING01-004,TC-ING01-004-F01,Write latency,Proposed
+EPIC-ING-01,US-ING01-006,TC-ING01-006-F01,Write latency,Proposed
+EPIC-ING-01,US-ING01-007,TC-ING01-007-F01,Read latency,Proposed
+EPIC-ING-01,US-ING01-009,TC-ING01-009-F01,Read latency,Proposed

@@ -1,0 +1,263 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PDF Intelligence Platform: internal AI gateway interface",
+    "version": "1.0.0-draft.1",
+    "description": "Internal interface between platform services and the AI gateway. Not published on the review page and not used by the SDK. {blue}Service-to-service security is suggested.{/blue}"
+  },
+  "tags": [
+    {
+      "name": "AI gateway"
+    }
+  ],
+  "security": [
+    {
+      "ServiceToken": []
+    }
+  ],
+  "paths": {
+    "/internal/v1/tasks/{task}/run": {
+      "post": {
+        "operationId": "runAiTask",
+        "tags": [
+          "AI gateway"
+        ],
+        "summary": "Run a named AI task with a prompt and a result schema",
+        "description": "In plain words: run a named AI task with a prompt and a result schema. Internal: called by platform services only, never by outside callers. {blue}Detail follows with the AI gateway story.{/blue}",
+        "x-contract-id": "API-INT-01",
+        "x-frd": [
+          "FR-167",
+          "FR-171"
+        ],
+        "x-status": "draft",
+        "x-async": false,
+        "security": [
+          {
+            "ServiceToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "task",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/internal/v1/embeddings": {
+      "post": {
+        "operationId": "createEmbeddings",
+        "tags": [
+          "AI gateway"
+        ],
+        "summary": "Make embeddings for text",
+        "description": "In plain words: make embeddings for text. Internal: called by platform services only, never by outside callers. {blue}Detail follows with the AI gateway story.{/blue}",
+        "x-contract-id": "API-INT-02",
+        "x-frd": [
+          "FR-167"
+        ],
+        "x-status": "draft",
+        "x-async": false,
+        "security": [
+          {
+            "ServiceToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/internal/v1/guard/check": {
+      "post": {
+        "operationId": "checkGuardrails",
+        "tags": [
+          "AI gateway"
+        ],
+        "summary": "Check input or output against the guardrails",
+        "description": "In plain words: check input or output against the guardrails. Internal: called by platform services only, never by outside callers. {blue}Detail follows with the AI gateway story.{/blue}",
+        "x-contract-id": "API-INT-03",
+        "x-frd": [
+          "FR-175"
+        ],
+        "x-status": "draft",
+        "x-async": false,
+        "security": [
+          {
+            "ServiceToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/internal/v1/providers/health": {
+      "get": {
+        "operationId": "getProviderHealth",
+        "tags": [
+          "AI gateway"
+        ],
+        "summary": "Read the health of the AI providers",
+        "description": "In plain words: read the health of the AI providers. Internal: called by platform services only, never by outside callers. {blue}Detail follows with the AI gateway story.{/blue}",
+        "x-contract-id": "API-INT-04",
+        "x-frd": [
+          "FR-167",
+          "FR-169"
+        ],
+        "x-status": "draft",
+        "x-async": false,
+        "security": [
+          {
+            "ServiceToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "parameters": []
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ServiceToken": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "{blue}Service token between platform services; suggested.{/blue}"
+      }
+    },
+    "responses": {
+      "Unauthorized": {
+        "description": "error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "ServerError": {
+        "description": "error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "request_id": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

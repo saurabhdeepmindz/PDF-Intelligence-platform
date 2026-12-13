@@ -1,0 +1,240 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>EPIC-CMP-01 Document comparison and change detection</title><style>
+:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--blue:#1F4FBF;--line:#cfdede}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}
+header.top p{margin:0;opacity:.9}.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0}
+nav.toc a{display:inline-block;margin:2px 10px 2px 0;color:var(--teal);text-decoration:none;font-size:13px}
+h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:34px}
+h3{color:var(--teal);margin-top:26px}h4{color:var(--teal);margin-top:22px}h5{margin:14px 0 4px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}
+th{background:var(--teal);color:#fff;text-align:left;padding:7px 9px}td{border:1px solid var(--line);padding:6px 9px;vertical-align:top}
+table.hdr td:first-child{background:#e6f2f2;font-weight:600;width:200px}
+.blue{color:var(--blue)}code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}
+pre{background:#fff;border:1px solid var(--line);padding:10px;overflow:auto;font-size:12.5px}
+figure{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line)}figcaption{font-size:13px;color:#445;margin-top:6px;text-align:left}
+.note{font-style:italic;color:#445;margin:6px 0}.cn{font-size:13px;color:#445}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-right:8px;margin-top:10px}
+@media print{header.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav.toc{display:none}}
+
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid #cfdede;padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid #cfdede}
+nav.side a{display:block;color:#1c2b2b;text-decoration:none;padding:3px 8px;border-radius:4px}nav.side a:hover{background:#eef6f6}
+nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.layout nav.toc{display:none}.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;box-shadow:4px 0 16px #0004}
+nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px}}
+@media print{nav.side,.menubtn{display:none}.layout{display:block}}
+</style></head><body>
+<header class='top'><div class='wrap' style='padding:0 16px'><h1>EPIC-CMP-01 Document comparison and change detection</h1><p>PDF Intelligence Platform</p>
+<a class='btn' href='EPIC-CMP-01-document-comparison-v0.1.docx'>Download Word file</a>
+<a class='btn' href='../index.html'>Epics of this module</a>
+</div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><ul><li><a href='#m1'>FRD Feature IDs</a></li><li><a href='#m2'>Screens in this EPIC</a></li></ul></li><li><a href='#0'>Section 1 - EPIC Name</a></li><li><a href='#1'>Section 2 - Initiative Reference</a></li><li><a href='#2'>Section 3 - Summary</a></li><li><a href='#3'>Section 4 - Business Context</a></li><li><a href='#4'>Section 5 - Key Actors</a></li><li><a href='#5'>Section 6 - High-Level Flow</a></li><li><a href='#6'>Section 7 - Pre-requisites</a></li><li><a href='#7'>Section 8 - Trigger</a></li><li><a href='#8'>Section 9 - Scope</a></li><li><a href='#9'>Section 10 - Module / Package Name</a></li><li><a href='#10'>Section 11 - Integration Domains</a></li><li><a href='#11'>Section 12 - Acceptance Criteria</a></li><li><a href='#12'>Section 13 - NFRs</a></li><li><a href='#13'>Section 14 - Business Value</a></li><li><a href='#14'>Section 15 - Integration with Other EPICs</a></li><li><a href='#15'>Section 16 - Out of Scope</a></li><li><a href='#16'>Section 17 - Risks</a></li></ul></nav><div class='wrap'>
+<p class='cn'>Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation.</p>
+<nav class='toc'><b>Contents:</b> <a href='#0'>Section 1 - EPIC Name</a> <a href='#1'>Section 2 - Initiative Reference</a> <a href='#2'>Section 3 - Summary</a> <a href='#3'>Section 4 - Business Context</a> <a href='#4'>Section 5 - Key Actors</a> <a href='#5'>Section 6 - High-Level Flow</a> <a href='#6'>Section 7 - Pre-requisites</a> <a href='#7'>Section 8 - Trigger</a> <a href='#8'>Section 9 - Scope</a> <a href='#9'>Section 10 - Module / Package Name</a> <a href='#10'>Section 11 - Integration Domains</a> <a href='#11'>Section 12 - Acceptance Criteria</a> <a href='#12'>Section 13 - NFRs</a> <a href='#13'>Section 14 - Business Value</a> <a href='#14'>Section 15 - Integration with Other EPICs</a> <a href='#15'>Section 16 - Out of Scope</a> <a href='#16'>Section 17 - Risks</a> <a href='#17'>Appendix A - Traceability (RTM rows)</a> <a href='#18'>Appendix B - Open Points</a></nav>
+<table class='hdr'>
+<tr><td>EPIC ID</td><td>EPIC-CMP-01</td></tr>
+<tr><td>EPIC name</td><td>Document comparison and change detection</td></tr>
+<tr><td>Module</td><td>M011 Document Comparison &amp; Change Detection</td></tr>
+<tr><td>Client</td><td>KCHSL (first tenant)</td></tr>
+<tr><td>Author</td><td>Deepmindz presales</td></tr>
+<tr><td>Version</td><td>0.1 - Draft for review (11 Dec 2026)</td></tr>
+<tr><td>Releases</td><td>R2: 2, R3+: 3 (5 features, 21 requirements)</td></tr>
+<tr><td>Actors</td><td>A1 Consuming application (system)</td></tr>
+<tr><td>Screens</td><td>none (no screen is drawn for this epic)</td></tr>
+<tr><td>Sources</td><td>FRD v1.4, high-fidelity screens, IA workflows, HLD v1.5, API contract draft, Secure coding baseline v0.2, Project Structure v1.1</td></tr>
+</table>
+<h3 id='m1'>FRD Feature IDs</h3>
+<p>The FRD feature numbers are the spine of this epic. Every requirement of these features belongs to this epic and to no other.</p>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>FR family</th><th>Name</th><th>Release</th><th>Requirements</th></tr>
+<tr><td>CMP-01</td><td>FR-085</td><td>Version-to-version text diff</td><td>R2</td><td>5</td></tr>
+<tr><td>CMP-02</td><td>FR-086</td><td>Structure-aware comparison</td><td>R2</td><td>4</td></tr>
+<tr><td>CMP-03</td><td>FR-087</td><td>AI change summary</td><td>R3+</td><td>4</td></tr>
+<tr><td>CMP-04</td><td>FR-088</td><td>Feedback carry-forward</td><td>R3+</td><td>4</td></tr>
+<tr><td>CMP-05</td><td>FR-089</td><td>Visual comparison</td><td>R3+</td><td>4</td></tr>
+</table></div>
+<p>Count: 5 features, 21 requirements. Text in blue is a suggestion that KCHSL has not confirmed.</p>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Statement</th><th>Release</th></tr>
+<tr><td>FR-085.1</td><td>The platform shall compare two versions of a document and list the text that was added, deleted or changed (CMP-01).</td><td>R2</td></tr>
+<tr><td>FR-085.2</td><td><span class="blue">Each difference shall point to its page and, where known, its section in both versions.</span></td><td>R2</td></tr>
+<tr><td>FR-085.3</td><td>The platform shall present differences in a form that a viewer can display with highlighting.</td><td>R2</td></tr>
+<tr><td>FR-085.4</td><td><span class="blue">A comparison shall be limited to documents of the same tenant.</span></td><td>R2</td></tr>
+<tr><td>FR-085.5</td><td><span class="blue">The largest pair of documents that can be compared at once shall be a limit set per tenant.</span></td><td>R2</td></tr>
+<tr><td>FR-086.1</td><td>The platform shall compare two versions section by section and identify sections that are added, removed, moved or renumbered (CMP-02).</td><td>R2</td></tr>
+<tr><td>FR-086.2</td><td><span class="blue">The platform shall match sections by their content as well as their position.</span></td><td>R2</td></tr>
+<tr><td>FR-086.3</td><td><span class="blue">For each matched pair, the platform shall also give the text changes inside the section.</span></td><td>R2</td></tr>
+<tr><td>FR-086.4</td><td><span class="blue">The platform shall report a match score for each pair, so that a doubtful match can be reviewed by a person.</span></td><td>R2</td></tr>
+<tr><td>FR-087.1</td><td>The platform shall produce a short plain-language summary of the material changes between two versions (CMP-03).</td><td>R3+</td></tr>
+<tr><td>FR-087.2</td><td><span class="blue">Each statement in the summary shall link to the differences it is based on.</span></td><td>R3+</td></tr>
+<tr><td>FR-087.3</td><td><span class="blue">The summary shall be marked as machine-written until a person approves it.</span></td><td>R3+</td></tr>
+<tr><td>FR-087.4</td><td><span class="blue">The AI service that writes the summary shall be selected through the model gateway.</span></td><td>R3+</td></tr>
+<tr><td>FR-088.1</td><td>The platform shall map feedback from the sections of an old version to the matching sections of the new version (CMP-04).</td><td>R3+</td></tr>
+<tr><td>FR-088.2</td><td><span class="blue">Feedback whose section cannot be matched shall be flagged for a person to decide, and shall not be dropped.</span></td><td>R3+</td></tr>
+<tr><td>FR-088.3</td><td><span class="blue">Carried feedback shall show that it came from an earlier version.</span></td><td>R3+</td></tr>
+<tr><td>FR-088.4</td><td><span class="blue">The mapping shall use the section matching of structure-aware comparison.</span></td><td>R3+</td></tr>
+<tr><td>FR-089.1</td><td>The platform shall provide page images of two versions together with the regions that differ (CMP-05).</td><td>R3+</td></tr>
+<tr><td>FR-089.2</td><td>The platform shall offer a side-by-side view and an overlay view of the two pages.</td><td>R3+</td></tr>
+<tr><td>FR-089.3</td><td><span class="blue">Each highlighted region shall give its page and position so that a viewer can draw it.</span></td><td>R3+</td></tr>
+<tr><td>FR-089.4</td><td><span class="blue">The side-by-side screen shall be built with the client-side components, after the API and SDK.</span></td><td>R3+</td></tr>
+</table></div>
+<h3 id='m2'>Screens in this EPIC</h3>
+<p>This epic has no screen. Its work is reached through the API.</p>
+<h4 id='0'>Section 1 - EPIC Name</h4>
+<p>Document comparison and change detection.</p>
+<h4 id='1'>Section 2 - Initiative Reference</h4>
+<p>PDF Intelligence Platform, first release for KCHSL, stream 1 (APIs and administration consoles). FRD module M011. Features: CMP-01, CMP-02, CMP-03, CMP-04, CMP-05.</p>
+<h4 id='2'>Section 3 - Summary</h4>
+<p>Shows what changed between two documents or two versions of the same document.</p>
+<p>The consuming application asks the platform to compare two versions of the same document. The platform lists what changed in the text and in the structure and can write a short summary of the changes. Earlier feedback is carried to the new version where it still applies.</p>
+<h4 id='3'>Section 4 - Business Context</h4>
+<p>The source asks the platform to highlight additions, deletions and modifications between versions (Features §5.11, CMP-01). It is marked for the second release.</p>
+<p>The source asks for section-by-section comparison that detects moved, renumbered, added and removed sections (Features §5.11, CMP-02). It is marked for the second release.</p>
+<p>In everyday words: Think of two photocopies of the same letter, one from March and one from June. A careful proofreader lays them side by side and marks in green what was added, in red what was removed, and in yellow what was reworded. A text diff does that job automatically for any two versions of a document. It is built this way so that a reviewer reads only what changed, not every page again, and so that nothing slips through unnoticed.</p>
+<h4 id='4'>Section 5 - Key Actors</h4>
+<div style='overflow-x:auto'><table><tr><th>Actor</th><th>Role in this epic</th></tr>
+<tr><td>A1 Consuming application (system)</td><td>Uses the screens or the API of this epic</td></tr>
+</table></div>
+<h4 id='5'>Section 6 - High-Level Flow</h4>
+<p><b>W12 - Compare two versions of a document</b>. Trigger: The consuming application asks for a comparison of two versions.</p>
+<ol><li>The consuming application names the two versions to compare.</li><li>The platform checks that both belong to the same document and tenant.</li><li>The platform compares the text and lists additions, removals and changes.</li><li>The platform compares the structure and lists moved or renumbered sections.</li><li>The platform can ask an AI model for a short summary of the changes.</li><li>The platform matches earlier feedback to the new version.</li><li>The comparison is stored and returned.</li></ol>
+<h4 id='6'>Section 7 - Pre-requisites</h4>
+<ul><li>Both versions are stored and processed; the structure of both is available.</li><li>The Security Baseline epic (EPIC-PLT-00) is merged or its interfaces are agreed (section 15).</li><li>Test data sets T1 to T5 of the test data index exist for the tests of this epic.</li></ul>
+<h4 id='7'>Section 8 - Trigger</h4>
+<ul><li>W12: The consuming application asks for a comparison of two versions.</li></ul>
+<h4 id='8'>Section 9 - Scope</h4>
+<h5>9a Module</h5>
+<p>M011 Document Comparison &amp; Change Detection. Related contract operations: 2 of the draft API contract (list in 9c).</p>
+<h5>9b Features</h5>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>Name</th><th>Release</th><th>In Phase 1 (R1 and R2)?</th></tr>
+<tr><td>CMP-01</td><td>Version-to-version text diff</td><td>R2</td><td>Yes</td></tr>
+<tr><td>CMP-02</td><td>Structure-aware comparison</td><td>R2</td><td>Yes</td></tr>
+<tr><td>CMP-03</td><td>AI change summary</td><td>R3+</td><td>No, later release</td></tr>
+<tr><td>CMP-04</td><td>Feedback carry-forward</td><td>R3+</td><td>No, later release</td></tr>
+<tr><td>CMP-05</td><td>Visual comparison</td><td>R3+</td><td>No, later release</td></tr>
+</table></div>
+<h5>9c Class and component inventory</h5>
+<p>Names are suggestions; the LLD fixes them. Every class traces to a sub-task later. [security] marks a class that carries a security control; it reuses the shared platform class named in the last column.</p>
+<div style='overflow-x:auto'><table><tr><th>Location</th><th>Purpose</th><th>State</th><th>Security reuse</th></tr>
+<tr><td>ai/libs/comparison/__init__.py</td><td>Library door and module</td><td>new</td><td>-</td></tr>
+<tr><td>backend/apps/platform-api/src/controllers/documents/documents.controller.ts</td><td>Thin controller: route, guard, one service call, for 2 operations in the contract</td><td>new</td><td>[security] access guard</td></tr>
+<tr><td>backend/libs/comparison/src/services/*.service.ts</td><td>Use cases of the features above, one service per capability</td><td>new</td><td>[security] rights service (libs/identity)</td></tr>
+<tr><td>backend/libs/comparison/src/errors/*.exception.ts</td><td>One exception per reason, mapped to the standard error body</td><td>new</td><td>[security] global exception filter</td></tr>
+<tr><td>frontend/src/features/documents/components/&lt;Name&gt;Page/ (one per screen), hooks/, services/, schemas/</td><td>Screens, data hooks, API calls, form rules</td><td>new</td><td>[security] no secret kept in the browser</td></tr>
+<tr><td>ai/libs/comparison/</td><td>Python library of this module (no database access; records through platform_client)</td><td>new</td><td>-</td></tr>
+<tr><td>ai/libs/model_gateway/</td><td>Python library of this module (no database access; records through platform_client)</td><td>new</td><td>-</td></tr>
+<tr><td>ai/libs/platform_client/</td><td>Python library of this module (no database access; records through platform_client)</td><td>new</td><td>-</td></tr>
+</table></div>
+<h5>Contract operations (draft API contract)</h5>
+<div style='overflow-x:auto'><table><tr><th>Contract ID</th><th>Operation</th><th>Method and path</th><th>FRD</th><th>Release</th></tr>
+<tr><td>API-DOC-32</td><td>compareDocumentVersions</td><td>POST /api/v1/documents/{document_id}/comparisons</td><td>FR-085, FR-086</td><td>R2</td></tr>
+<tr><td>API-DOC-33</td><td>getComparison</td><td>GET /api/v1/documents/{document_id}/comparisons/{comparison_id}</td><td>FR-085, FR-086</td><td>R2</td></tr>
+</table></div>
+<h5>9d Edge cases</h5>
+<ul><li>W12: A version has no structure yet, so only the text is compared.</li><li>W12: The two versions are the same, so the platform reports no changes.</li><li>W12: Feedback cannot be matched to a section, so it is marked for a person to check.</li></ul>
+<h4 id='9'>Section 10 - Module / Package Name</h4>
+<ul><li>Python library <code>ai/libs/comparison</code></li><li>front-end feature(s) <code>frontend/src/features/documents</code></li><li>Python library <code>ai/libs/comparison</code></li><li>Python library <code>ai/libs/model_gateway</code></li></ul>
+<h4 id='10'>Section 11 - Integration Domains</h4>
+<div style='overflow-x:auto'><table><tr><th>Integration</th><th>Status</th><th>Other epic</th><th>Assumed interface</th><th>Resolution trigger</th></tr>
+<tr><td>Security Baseline epic</td><td>INTERNAL-CONFIRMED</td><td>EPIC-PLT-00</td><td>Guards, tenant filter, file validation, audit writer</td><td>Baseline merged in sprint 1</td></tr>
+<tr><td>Documents (stored files and versions)</td><td>INTERNAL-CONFIRMED</td><td>EPIC-DOC-01</td><td>Document and version references</td><td>Documents epic merged</td></tr>
+<tr><td>Structuring (structure-aware matching)</td><td>INTERNAL-TBD-Future</td><td>EPIC-STR-01</td><td>Structured result of each version</td><td>Structuring epic merged</td></tr>
+</table></div>
+<h4 id='11'>Section 12 - Acceptance Criteria</h4>
+<p>Given / When / Then, one block per screen. Each criterion names the requirement it serves. Security criteria follow each screen and carry an OWASP tag (an internal tag, not a claim of compliance).</p>
+<h5>Behaviour of the API and of the platform (requirements without a screen element)</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Given</th><th>Then</th><th>FRD</th></tr>
+<tr><td>AC-CMP-01</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Version-to-version text diff (CMP-01)</td><td>When the caller uses it, the platform will compare two versions of a document and list the text that was added, deleted or changed (CMP-01).</td><td>FR-085.1</td></tr>
+<tr><td>AC-CMP-02</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Version-to-version text diff (CMP-01)</td><td>When the caller uses it, each difference will point to its page and, where known, its section in both versions.</td><td>FR-085.2</td></tr>
+<tr><td>AC-CMP-03</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Version-to-version text diff (CMP-01)</td><td>When the caller uses it, the platform will present differences in a form that a viewer can display with highlighting.</td><td>FR-085.3</td></tr>
+<tr><td>AC-CMP-04</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Version-to-version text diff (CMP-01)</td><td>When the caller uses it, a comparison will be limited to documents of the same tenant.</td><td>FR-085.4</td></tr>
+<tr><td>AC-CMP-05</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Version-to-version text diff (CMP-01)</td><td>When the caller uses it, the largest pair of documents that can be compared at once will be a limit set per tenant.</td><td>FR-085.5</td></tr>
+<tr><td>AC-CMP-06</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Structure-aware comparison (CMP-02)</td><td>When the caller uses it, the platform will compare two versions section by section and identify sections that are added, removed, moved or renumbered (CMP-02).</td><td>FR-086.1</td></tr>
+<tr><td>AC-CMP-07</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Structure-aware comparison (CMP-02)</td><td>When the caller uses it, the platform will match sections by their content as well as their position.</td><td>FR-086.2</td></tr>
+<tr><td>AC-CMP-08</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Structure-aware comparison (CMP-02)</td><td>When the caller uses it, for each matched pair, the platform will also give the text changes inside the section.</td><td>FR-086.3</td></tr>
+<tr><td>AC-CMP-09</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Structure-aware comparison (CMP-02)</td><td>When the caller uses it, the platform will report a match score for each pair, so that a doubtful match can be reviewed by a person.</td><td>FR-086.4</td></tr>
+<tr><td>AC-CMP-10</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use AI change summary (CMP-03)</td><td>When the caller uses it, the platform will produce a short plain-language summary of the material changes between two versions (CMP-03).</td><td>FR-087.1</td></tr>
+<tr><td>AC-CMP-11</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use AI change summary (CMP-03)</td><td>When the caller uses it, each statement in the summary will link to the differences it is based on.</td><td>FR-087.2</td></tr>
+<tr><td>AC-CMP-12</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use AI change summary (CMP-03)</td><td>When the caller uses it, the summary will be marked as machine-written until a person approves it.</td><td>FR-087.3</td></tr>
+<tr><td>AC-CMP-13</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use AI change summary (CMP-03)</td><td>When the caller uses it, the AI service that writes the summary will be selected through the model gateway.</td><td>FR-087.4</td></tr>
+<tr><td>AC-CMP-14</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Feedback carry-forward (CMP-04)</td><td>When the caller uses it, the platform will map feedback from the sections of an old version to the matching sections of the new version (CMP-04).</td><td>FR-088.1</td></tr>
+<tr><td>AC-CMP-15</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Feedback carry-forward (CMP-04)</td><td>When the caller uses it, feedback whose section cannot be matched will be flagged for a person to decide, and will not be dropped.</td><td>FR-088.2</td></tr>
+<tr><td>AC-CMP-16</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Feedback carry-forward (CMP-04)</td><td>When the caller uses it, carried feedback will show that it came from an earlier version.</td><td>FR-088.3</td></tr>
+<tr><td>AC-CMP-17</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Feedback carry-forward (CMP-04)</td><td>When the caller uses it, the mapping will use the section matching of structure-aware comparison.</td><td>FR-088.4</td></tr>
+<tr><td>AC-CMP-18</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Visual comparison (CMP-05)</td><td>When the caller uses it, the platform will provide page images of two versions together with the regions that differ (CMP-05).</td><td>FR-089.1</td></tr>
+<tr><td>AC-CMP-19</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Visual comparison (CMP-05)</td><td>When the caller uses it, the platform will offer a side-by-side view and an overlay view of the two pages.</td><td>FR-089.2</td></tr>
+<tr><td>AC-CMP-20</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Visual comparison (CMP-05)</td><td>When the caller uses it, each highlighted region will give its page and position so that a viewer can draw it.</td><td>FR-089.3</td></tr>
+<tr><td>AC-CMP-21</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Visual comparison (CMP-05)</td><td>When the caller uses it, the side-by-side screen will be built with the client-side components, after the API and SDK.</td><td>FR-089.4</td></tr>
+</table></div>
+<h5>Security acceptance criteria - API of this epic</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Criterion</th><th>Tag</th><th>Serves</th></tr>
+<tr><td>AC-SEC-CMP-01</td><td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td><td>OWASP: A01</td><td>FR-161.1; baseline SC-A01-01</td></tr>
+<tr><td>AC-SEC-CMP-02</td><td><span class="blue">Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</span></td><td>OWASP: A03</td><td><span class="blue">Security NFR: input validation (baseline SC-A03-01)</span></td></tr>
+<tr><td>AC-SEC-CMP-03</td><td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td><td>OWASP: A04</td><td>FR-151 (rate-limit headers); baseline SC-A04-03</td></tr>
+<tr><td>AC-SEC-CMP-04</td><td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td><td>OWASP: A09</td><td>FR-186</td></tr>
+</table></div>
+<h4 id='12'>Section 13 - NFRs</h4>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Source</th><th>Status</th></tr>
+<tr><td>Access control (server-enforced, role-based)</td><td>FR-161, baseline SC-A01-01 to -05</td><td>Confirmed</td></tr>
+<tr><td>Authentication and session rules</td><td>FR-159, FR-160, baseline SC-A07</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Input validation on every field and query</span></td><td><span class="blue">Secure coding baseline SC-A03</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td>Protection of sensitive data (keys and secrets masked, per-tenant encryption)</td><td>FR-164, baseline SC-A02</td><td>Confirmed</td></tr>
+<tr><td>Audit logging of every change</td><td>FR-186, baseline SC-A09</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Secure configuration and dependency checks in the build</span></td><td><span class="blue">Baseline SC-A05, SC-A06</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td><span class="blue">Response time and throughput for this module</span></td><td>HLD section 15 gives system figures only</td><td>Requires Customer Input</td></tr>
+<tr><td><span class="blue">Availability and recovery for this module</span></td><td>HLD section 7 and 15 (system level)</td><td>Requires Customer Input</td></tr>
+</table></div>
+<h4 id='13'>Section 14 - Business Value</h4>
+<p>Version-to-version text diff; Structure-aware comparison. These let KCHSL and later tenants run the platform without asking the solution provider for each change.</p>
+<h4 id='14'>Section 15 - Integration with Other EPICs</h4>
+<div style='overflow-x:auto'><table><tr><th>Other epic</th><th>Status</th><th>What this epic needs or gives</th></tr>
+<tr><td>EPIC-PLT-00</td><td>INTERNAL-CONFIRMED</td><td>Security Baseline epic - Guards, tenant filter, file validation, audit writer</td></tr>
+<tr><td>EPIC-DOC-01</td><td>INTERNAL-CONFIRMED</td><td>Documents (stored files and versions) - Document and version references</td></tr>
+<tr><td>EPIC-STR-01</td><td>INTERNAL-TBD-Future</td><td>Structuring (structure-aware matching) - Structured result of each version</td></tr>
+</table></div>
+<h4 id='15'>Section 16 - Out of Scope</h4>
+<ul><li>CMP-03 AI change summary (R3+)</li><li>CMP-04 Feedback carry-forward (R3+)</li><li>CMP-05 Visual comparison (R3+)</li><li>Screens for the end user, reviewer and auditor roles (client-side stream, built last).</li><li>Formal security testing or certification (a separate decision; see Appendix B).</li></ul>
+<h4 id='16'>Section 17 - Risks</h4>
+<div style='overflow-x:auto'><table><tr><th>Risk</th><th>Level</th><th>Mitigation</th></tr>
+<tr><td>Requirements marked in blue stay suggestions until KCHSL confirms them</td><td>Medium</td><td>Confirm in the FRD review</td></tr>
+<tr><td>The API contract for this module is a draft (fields not detailed)</td><td>Medium</td><td>Detail each operation with its story</td></tr>
+</table></div>
+<h4 id='17'>Appendix A - Traceability (RTM rows)</h4>
+<div style='overflow-x:auto'><table><tr><th>FRD ID</th><th>Source</th><th>IA workflow</th><th>Screen</th><th>EPIC</th><th>HLD ref</th><th>Acceptance criteria</th><th>OWASP</th><th>User story</th><th>LLD file</th><th>Sub-task</th><th>Test case</th><th>Sprint</th></tr>
+<tr><td>FR-085.1</td><td>FRD v1.4</td><td>W12</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-01</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-085.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-02</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-085.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-03</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-085.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-04</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-085.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-05</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-086.1</td><td>FRD v1.4</td><td>W12</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-06</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-086.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-07</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-086.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-08</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-086.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-09</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-087.1</td><td>FRD v1.4</td><td>W12</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-10</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-087.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-11</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-087.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-12</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-087.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-13</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-088.1</td><td>FRD v1.4</td><td>W12</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-14</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-088.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-15</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-088.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-16</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-088.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-17</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-089.1</td><td>FRD v1.4</td><td>W12</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-18</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-089.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-19</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-089.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-20</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-089.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-CMP-01</td><td>§12</td><td>AC-CMP-21</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+<h4 id='18'>Appendix B - Open Points</h4>
+<div style='overflow-x:auto'><table><tr><th>Where</th><th>Point</th><th>Owner (suggested)</th></tr>
+<tr><td>W12</td><td>Assumed - confirm: visual comparison of pages is optional and may come after the text comparison.</td><td>Customer (KCHSL)</td></tr>
+<tr><td>All screens</td><td>Security criteria marked blue are suggestions from the secure coding baseline. The baseline is built ahead of the decision whether formal security testing is a change request (baseline gap G-9: contract not signed).</td><td>Product owner</td></tr>
+<tr><td>API</td><td>The contract operations of this epic are drafts (fields not detailed). The sample bodies of the test data are guesses until they are detailed.</td><td>Deepmindz engineering</td></tr>
+</table></div>
+</div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script></body></html>

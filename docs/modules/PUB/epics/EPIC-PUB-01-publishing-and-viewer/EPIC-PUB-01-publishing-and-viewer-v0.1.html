@@ -1,0 +1,294 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>EPIC-PUB-01 Publishing and document viewer (APIs)</title><style>
+:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--blue:#1F4FBF;--line:#cfdede}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}
+header.top p{margin:0;opacity:.9}.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0}
+nav.toc a{display:inline-block;margin:2px 10px 2px 0;color:var(--teal);text-decoration:none;font-size:13px}
+h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:34px}
+h3{color:var(--teal);margin-top:26px}h4{color:var(--teal);margin-top:22px}h5{margin:14px 0 4px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}
+th{background:var(--teal);color:#fff;text-align:left;padding:7px 9px}td{border:1px solid var(--line);padding:6px 9px;vertical-align:top}
+table.hdr td:first-child{background:#e6f2f2;font-weight:600;width:200px}
+.blue{color:var(--blue)}code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}
+pre{background:#fff;border:1px solid var(--line);padding:10px;overflow:auto;font-size:12.5px}
+figure{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line)}figcaption{font-size:13px;color:#445;margin-top:6px;text-align:left}
+.note{font-style:italic;color:#445;margin:6px 0}.cn{font-size:13px;color:#445}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-right:8px;margin-top:10px}
+@media print{header.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav.toc{display:none}}
+
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid #cfdede;padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid #cfdede}
+nav.side a{display:block;color:#1c2b2b;text-decoration:none;padding:3px 8px;border-radius:4px}nav.side a:hover{background:#eef6f6}
+nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.layout nav.toc{display:none}.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;box-shadow:4px 0 16px #0004}
+nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px}}
+@media print{nav.side,.menubtn{display:none}.layout{display:block}}
+</style></head><body>
+<header class='top'><div class='wrap' style='padding:0 16px'><h1>EPIC-PUB-01 Publishing and document viewer (APIs)</h1><p>PDF Intelligence Platform</p>
+<a class='btn' href='EPIC-PUB-01-publishing-and-viewer-v0.1.docx'>Download Word file</a>
+<a class='btn' href='../index.html'>Epics of this module</a>
+</div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><ul><li><a href='#m1'>FRD Feature IDs</a></li><li><a href='#m2'>Screens in this EPIC</a></li></ul></li><li><a href='#0'>Section 1 - EPIC Name</a></li><li><a href='#1'>Section 2 - Initiative Reference</a></li><li><a href='#2'>Section 3 - Summary</a></li><li><a href='#3'>Section 4 - Business Context</a></li><li><a href='#4'>Section 5 - Key Actors</a></li><li><a href='#5'>Section 6 - High-Level Flow</a></li><li><a href='#6'>Section 7 - Pre-requisites</a></li><li><a href='#7'>Section 8 - Trigger</a></li><li><a href='#8'>Section 9 - Scope</a></li><li><a href='#9'>Section 10 - Module / Package Name</a></li><li><a href='#10'>Section 11 - Integration Domains</a></li><li><a href='#11'>Section 12 - Acceptance Criteria</a></li><li><a href='#12'>Section 13 - NFRs</a></li><li><a href='#13'>Section 14 - Business Value</a></li><li><a href='#14'>Section 15 - Integration with Other EPICs</a></li><li><a href='#15'>Section 16 - Out of Scope</a></li><li><a href='#16'>Section 17 - Risks</a></li></ul></nav><div class='wrap'>
+<p class='cn'>Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation.</p>
+<nav class='toc'><b>Contents:</b> <a href='#0'>Section 1 - EPIC Name</a> <a href='#1'>Section 2 - Initiative Reference</a> <a href='#2'>Section 3 - Summary</a> <a href='#3'>Section 4 - Business Context</a> <a href='#4'>Section 5 - Key Actors</a> <a href='#5'>Section 6 - High-Level Flow</a> <a href='#6'>Section 7 - Pre-requisites</a> <a href='#7'>Section 8 - Trigger</a> <a href='#8'>Section 9 - Scope</a> <a href='#9'>Section 10 - Module / Package Name</a> <a href='#10'>Section 11 - Integration Domains</a> <a href='#11'>Section 12 - Acceptance Criteria</a> <a href='#12'>Section 13 - NFRs</a> <a href='#13'>Section 14 - Business Value</a> <a href='#14'>Section 15 - Integration with Other EPICs</a> <a href='#15'>Section 16 - Out of Scope</a> <a href='#16'>Section 17 - Risks</a> <a href='#17'>Appendix A - Traceability (RTM rows)</a> <a href='#18'>Appendix B - Open Points</a></nav>
+<table class='hdr'>
+<tr><td>EPIC ID</td><td>EPIC-PUB-01</td></tr>
+<tr><td>EPIC name</td><td>Publishing and document viewer (APIs)</td></tr>
+<tr><td>Module</td><td>M013 Publishing &amp; Document Viewer</td></tr>
+<tr><td>Client</td><td>KCHSL (first tenant)</td></tr>
+<tr><td>Author</td><td>Deepmindz presales</td></tr>
+<tr><td>Version</td><td>0.1 - Draft for review (11 Dec 2026)</td></tr>
+<tr><td>Releases</td><td>R1: 4, R2: 3, R3+: 1 (8 features, 35 requirements)</td></tr>
+<tr><td>Actors</td><td>A5 Content reviewer / publisher, A6 End user / member</td></tr>
+<tr><td>Screens</td><td>none (no screen is drawn for this epic)</td></tr>
+<tr><td>Sources</td><td>FRD v1.4, high-fidelity screens, IA workflows, HLD v1.5, API contract draft, Secure coding baseline v0.2, Project Structure v1.1</td></tr>
+</table>
+<h3 id='m1'>FRD Feature IDs</h3>
+<p>The FRD feature numbers are the spine of this epic. Every requirement of these features belongs to this epic and to no other.</p>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>FR family</th><th>Name</th><th>Release</th><th>Requirements</th></tr>
+<tr><td>VIEW-01</td><td>FR-098</td><td>Publish / unpublish</td><td>R1</td><td>5</td></tr>
+<tr><td>VIEW-02</td><td>FR-099</td><td>Audience &amp; access rules</td><td>R1</td><td>4</td></tr>
+<tr><td>VIEW-03</td><td>FR-100</td><td>Structured document viewer component</td><td>R1</td><td>5</td></tr>
+<tr><td>VIEW-04</td><td>FR-101</td><td>Original PDF viewer component</td><td>R2</td><td>4</td></tr>
+<tr><td>VIEW-05</td><td>FR-102</td><td>Theming &amp; white-labelling</td><td>R1</td><td>4</td></tr>
+<tr><td>VIEW-06</td><td>FR-103</td><td>Download &amp; export controls</td><td>R2</td><td>4</td></tr>
+<tr><td>VIEW-07</td><td>FR-104</td><td>Accessibility</td><td>R2</td><td>4</td></tr>
+<tr><td>VIEW-08</td><td>FR-105</td><td>Scheduled publishing &amp; expiry</td><td>R3+</td><td>5</td></tr>
+</table></div>
+<p>Count: 8 features, 35 requirements. Text in blue is a suggestion that KCHSL has not confirmed.</p>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Statement</th><th>Release</th></tr>
+<tr><td>FR-098.1</td><td>The platform shall publish an approved version of a document, making it visible to end users (VIEW-01).</td><td>R1</td></tr>
+<tr><td>FR-098.2</td><td>The platform shall hide an unpublished document from end users (VIEW-01).</td><td>R1</td></tr>
+<tr><td>FR-098.3</td><td><span class="blue">A version that has not completed its approvals shall not be publishable.</span></td><td>R1</td></tr>
+<tr><td>FR-098.4</td><td><span class="blue">The platform shall record who published or unpublished a document, and when.</span></td><td>R1</td></tr>
+<tr><td>FR-098.5</td><td><span class="blue">Only one version of a document shall be the published version at any time.</span></td><td>R1</td></tr>
+<tr><td>FR-099.1</td><td>The platform shall let a document be published to all users, or to chosen roles or groups (VIEW-02).</td><td>R1</td></tr>
+<tr><td>FR-099.2</td><td>Roles and groups shall be the names supplied by the consuming application (VIEW-02).</td><td>R1</td></tr>
+<tr><td>FR-099.3</td><td><span class="blue">The platform shall check the audience every time a document is opened, not only when it is listed.</span></td><td>R1</td></tr>
+<tr><td>FR-099.4</td><td><span class="blue">A change of audience shall take effect for new requests at once.</span></td><td>R1</td></tr>
+<tr><td>FR-100.1</td><td>The platform shall provide an embeddable viewer that shows a published document&#x27;s hierarchy with expand and collapse (VIEW-03).</td><td>R1</td></tr>
+<tr><td>FR-100.2</td><td>The viewer shall show the content of the selected section (VIEW-03).</td><td>R1</td></tr>
+<tr><td>FR-100.3</td><td><span class="blue">The viewer shall show only published versions, and only to people in the audience.</span></td><td>R1</td></tr>
+<tr><td>FR-100.4</td><td><span class="blue">The viewer shall be embeddable in a host application with a small amount of setup and no separate sign-in.</span></td><td>R1</td></tr>
+<tr><td>FR-100.5</td><td><span class="blue">The viewer shall be delivered in the client-side stream after the API and the SDK.</span></td><td>R1</td></tr>
+<tr><td>FR-101.1</td><td>The platform shall provide an embeddable viewer for the original PDF with zoom, search and page navigation (VIEW-04).</td><td>R2</td></tr>
+<tr><td>FR-101.2</td><td>The viewer shall let a reader jump from a section to its page and back (VIEW-04).</td><td>R2</td></tr>
+<tr><td>FR-101.3</td><td><span class="blue">The viewer shall respect the download, print and copy controls set for the document.</span></td><td>R2</td></tr>
+<tr><td>FR-101.4</td><td><span class="blue">The viewer shall be delivered with the client-side components.</span></td><td>R2</td></tr>
+<tr><td>FR-102.1</td><td>The platform shall let a tenant set colours, fonts and logo of the viewer to match the host application (VIEW-05).</td><td>R1</td></tr>
+<tr><td>FR-102.2</td><td>The viewer shall adapt to phone, tablet and desktop screen sizes (VIEW-05).</td><td>R1</td></tr>
+<tr><td>FR-102.3</td><td><span class="blue">Theme settings shall be stored per tenant and may be overridden by the host application on each use.</span></td><td>R1</td></tr>
+<tr><td>FR-102.4</td><td><span class="blue">A theme shall be checked so that text stays readable against its background.</span></td><td>R1</td></tr>
+<tr><td>FR-103.1</td><td>The platform shall let download, print and copy be allowed or blocked for each document (VIEW-06).</td><td>R2</td></tr>
+<tr><td>FR-103.2</td><td><span class="blue">The platform shall refuse a download request for a document where download is blocked, even if the button is hidden.</span></td><td>R2</td></tr>
+<tr><td>FR-103.3</td><td>The viewer shall hide or disable the blocked actions (VIEW-06).</td><td>R2</td></tr>
+<tr><td>FR-103.4</td><td><span class="blue">Each download shall be recorded with who, what and when.</span></td><td>R2</td></tr>
+<tr><td>FR-104.1</td><td>The viewer shall meet the WCAG accessibility guidelines at an agreed level (VIEW-07).</td><td>R2</td></tr>
+<tr><td>FR-104.2</td><td>The viewer&#x27;s structure shall be readable by screen readers, with sections as headings and levels (VIEW-07).</td><td>R2</td></tr>
+<tr><td>FR-104.3</td><td><span class="blue">Every action in the viewer shall be reachable with the keyboard alone.</span></td><td>R2</td></tr>
+<tr><td>FR-104.4</td><td><span class="blue">Accessibility shall be checked with automatic tests and with a manual test before each release.</span></td><td>R2</td></tr>
+<tr><td>FR-105.1</td><td>The platform shall publish an approved document at a future date and time chosen by the user (VIEW-08).</td><td>R3+</td></tr>
+<tr><td>FR-105.2</td><td>The platform shall make a document unavailable automatically after an expiry date (VIEW-08).</td><td>R3+</td></tr>
+<tr><td>FR-105.3</td><td><span class="blue">A scheduled change shall use the time zone set for the tenant.</span></td><td>R3+</td></tr>
+<tr><td>FR-105.4</td><td><span class="blue">An expired document shall stay stored and be available to administrators, not deleted.</span></td><td>R3+</td></tr>
+<tr><td>FR-105.5</td><td><span class="blue">The platform shall let a schedule be changed or cancelled before it runs.</span></td><td>R3+</td></tr>
+</table></div>
+<h3 id='m2'>Screens in this EPIC</h3>
+<p>This epic has no screen. Its work is reached through the API.</p>
+<h4 id='0'>Section 1 - EPIC Name</h4>
+<p>Publishing and document viewer (APIs).</p>
+<h4 id='1'>Section 2 - Initiative Reference</h4>
+<p>PDF Intelligence Platform, first release for KCHSL, stream 1 (APIs and administration consoles). FRD module M013. Features: VIEW-01, VIEW-02, VIEW-03, VIEW-04, VIEW-05, VIEW-06, VIEW-07, VIEW-08.</p>
+<h4 id='2'>Section 3 - Summary</h4>
+<p>Controls who can see processed documents and provides embeddable viewing components that consuming applications can drop into their own UI.</p>
+<p>A publisher releases an approved structure to an audience, with access rules and download controls. Readers then open it in the document viewer. The publisher can also unpublish it later. These screens belong to the later client-side stream.</p>
+<h4 id='3'>Section 4 - Business Context</h4>
+<p>The source lets an approved version be published, and hides unpublished documents from end users (Features §5.13, VIEW-01).</p>
+<p>The source lets a document be published to all users, or to specific roles or groups defined by the consuming application (Features §5.13, VIEW-02).</p>
+<p>In everyday words: Think of a notice board outside the society office. Papers in the drawer are drafts that nobody reads; once pinned to the board, everyone can. Publishing is the pinning, and unpublishing is taking it down again. It is built as a clear switch so that nothing reaches readers by accident and so that a wrong document can be pulled back at once. Only approved versions can be published.</p>
+<h4 id='4'>Section 5 - Key Actors</h4>
+<div style='overflow-x:auto'><table><tr><th>Actor</th><th>Role in this epic</th></tr>
+<tr><td>A5 Content reviewer / publisher</td><td>Uses the screens or the API of this epic</td></tr>
+<tr><td>A6 End user / member</td><td>Uses the screens or the API of this epic</td></tr>
+</table></div>
+<h4 id='5'>Section 6 - High-Level Flow</h4>
+<p><b>W14 - Publish a document to readers</b>. Trigger: A publisher decides to release an approved document.</p>
+<ol><li>The publisher chooses an approved document to publish.</li><li>The publisher sets the audience and access rules.</li><li>The publisher sets download and export controls.</li><li>The publisher publishes now or sets a date for later.</li><li>The platform makes the document visible only to the audience.</li><li>A reader opens the document in the viewer.</li><li>The publisher can unpublish it when needed.</li></ol>
+<h4 id='6'>Section 7 - Pre-requisites</h4>
+<ul><li>The structure is approved and the publisher may publish.</li><li>The Security Baseline epic (EPIC-PLT-00) is merged or its interfaces are agreed (section 15).</li><li>Test data sets T1 to T5 of the test data index exist for the tests of this epic.</li></ul>
+<h4 id='7'>Section 8 - Trigger</h4>
+<ul><li>W14: A publisher decides to release an approved document.</li></ul>
+<h4 id='8'>Section 9 - Scope</h4>
+<h5>9a Module</h5>
+<p>M013 Publishing &amp; Document Viewer. Related contract operations: 7 of the draft API contract (list in 9c).</p>
+<h5>9b Features</h5>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>Name</th><th>Release</th><th>In Phase 1 (R1 and R2)?</th></tr>
+<tr><td>VIEW-01</td><td>Publish / unpublish</td><td>R1</td><td>Yes</td></tr>
+<tr><td>VIEW-02</td><td>Audience &amp; access rules</td><td>R1</td><td>Yes</td></tr>
+<tr><td>VIEW-03</td><td>Structured document viewer component</td><td>R1</td><td>Yes</td></tr>
+<tr><td>VIEW-04</td><td>Original PDF viewer component</td><td>R2</td><td>Yes</td></tr>
+<tr><td>VIEW-05</td><td>Theming &amp; white-labelling</td><td>R1</td><td>Yes</td></tr>
+<tr><td>VIEW-06</td><td>Download &amp; export controls</td><td>R2</td><td>Yes</td></tr>
+<tr><td>VIEW-07</td><td>Accessibility</td><td>R2</td><td>Yes</td></tr>
+<tr><td>VIEW-08</td><td>Scheduled publishing &amp; expiry</td><td>R3+</td><td>No, later release</td></tr>
+</table></div>
+<h5>9c Class and component inventory</h5>
+<p>Names are suggestions; the LLD fixes them. Every class traces to a sub-task later. [security] marks a class that carries a security control; it reuses the shared platform class named in the last column.</p>
+<div style='overflow-x:auto'><table><tr><th>Location</th><th>Purpose</th><th>State</th><th>Security reuse</th></tr>
+<tr><td>backend/libs/publishing/src/module.ts, index.ts</td><td>Library door and module</td><td>new</td><td>-</td></tr>
+<tr><td>backend/apps/platform-api/src/controllers/publishing/review.controller.ts</td><td>Thin controller: route, guard, one service call, for 7 operations in the contract</td><td>new</td><td>[security] access guard</td></tr>
+<tr><td>backend/apps/platform-api/src/controllers/publishing/documents.controller.ts</td><td>Thin controller</td><td>new</td><td>[security] access guard</td></tr>
+<tr><td>backend/libs/publishing/src/services/*.service.ts</td><td>Use cases of the features above, one service per capability</td><td>new</td><td>[security] rights service (libs/identity)</td></tr>
+<tr><td>backend/libs/publishing/src/errors/*.exception.ts</td><td>One exception per reason, mapped to the standard error body</td><td>new</td><td>[security] global exception filter</td></tr>
+<tr><td>frontend/src/features/review/components/&lt;Name&gt;Page/ (one per screen), hooks/, services/, schemas/</td><td>Screens, data hooks, API calls, form rules</td><td>new</td><td>[security] no secret kept in the browser</td></tr>
+</table></div>
+<h5>Contract operations (draft API contract)</h5>
+<div style='overflow-x:auto'><table><tr><th>Contract ID</th><th>Operation</th><th>Method and path</th><th>FRD</th><th>Release</th></tr>
+<tr><td>API-DOC-34</td><td>createSignedLink</td><td>POST /api/v1/documents/{document_id}/links</td><td>FR-165, FR-103</td><td>R1</td></tr>
+<tr><td>API-DOC-35</td><td>downloadByLink</td><td>GET /api/v1/links/{link_token}</td><td>FR-165, FR-103</td><td>R1</td></tr>
+<tr><td>API-REV-11</td><td>getAudience</td><td>GET /api/v1/reviews/{review_id}/audience</td><td>FR-099</td><td>R1</td></tr>
+<tr><td>API-REV-12</td><td>setAudience</td><td>PUT /api/v1/reviews/{review_id}/audience</td><td>FR-099</td><td>R1</td></tr>
+<tr><td>API-REV-09</td><td>publishDocument</td><td>POST /api/v1/reviews/{review_id}/publish</td><td>FR-098</td><td>R1</td></tr>
+<tr><td>API-REV-13</td><td>setPublishSchedule</td><td>PUT /api/v1/reviews/{review_id}/schedule</td><td>FR-105</td><td>R3+</td></tr>
+<tr><td>API-REV-10</td><td>unpublishDocument</td><td>POST /api/v1/reviews/{review_id}/unpublish</td><td>FR-098</td><td>R1</td></tr>
+</table></div>
+<h5>9d Edge cases</h5>
+<ul><li>W14: The structure is not approved, so publishing is refused.</li><li>W14: A reader outside the audience tries to open it and is refused.</li><li>W14: A publishing date is set, so the document appears at that time.</li></ul>
+<h4 id='9'>Section 10 - Module / Package Name</h4>
+<ul><li>backend library <code>backend/libs/publishing</code></li><li>front-end feature(s) <code>frontend/src/features/review</code></li></ul>
+<h4 id='10'>Section 11 - Integration Domains</h4>
+<div style='overflow-x:auto'><table><tr><th>Integration</th><th>Status</th><th>Other epic</th><th>Assumed interface</th><th>Resolution trigger</th></tr>
+<tr><td>Security Baseline epic</td><td>INTERNAL-CONFIRMED</td><td>EPIC-PLT-00</td><td>Guards, tenant filter, file validation, audit writer</td><td>Baseline merged in sprint 1</td></tr>
+<tr><td>Documents (stored files and versions)</td><td>INTERNAL-CONFIRMED</td><td>EPIC-DOC-01</td><td>Document and version references</td><td>Documents epic merged</td></tr>
+<tr><td>Review and approval</td><td>INTERNAL-TBD-Future</td><td>EPIC-REV-01</td><td>Approved state of a document</td><td>Review epic merged</td></tr>
+<tr><td>Viewer components</td><td>INTERNAL-TBD-Future</td><td>Client UI stream</td><td>Share and view APIs</td><td>Client UI stream starts</td></tr>
+</table></div>
+<h4 id='11'>Section 12 - Acceptance Criteria</h4>
+<p>Given / When / Then, one block per screen. Each criterion names the requirement it serves. Security criteria follow each screen and carry an OWASP tag (an internal tag, not a claim of compliance).</p>
+<h5>Behaviour of the API and of the platform (requirements without a screen element)</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Given</th><th>Then</th><th>FRD</th></tr>
+<tr><td>AC-PUB-01</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Publish / unpublish (VIEW-01)</td><td>When the caller uses it, the platform will publish an approved version of a document, making it visible to end users (VIEW-01).</td><td>FR-098.1</td></tr>
+<tr><td>AC-PUB-02</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Publish / unpublish (VIEW-01)</td><td>When the caller uses it, the platform will hide an unpublished document from end users (VIEW-01).</td><td>FR-098.2</td></tr>
+<tr><td>AC-PUB-03</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Publish / unpublish (VIEW-01)</td><td>When the caller uses it, a version that has not completed its approvals will not be publishable.</td><td>FR-098.3</td></tr>
+<tr><td>AC-PUB-04</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Publish / unpublish (VIEW-01)</td><td>When the caller uses it, the platform will record who published or unpublished a document, and when.</td><td>FR-098.4</td></tr>
+<tr><td>AC-PUB-05</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Publish / unpublish (VIEW-01)</td><td>When the caller uses it, only one version of a document will be the published version at any time.</td><td>FR-098.5</td></tr>
+<tr><td>AC-PUB-06</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Audience &amp; access rules (VIEW-02)</td><td>When the caller uses it, the platform will let a document be published to all users, or to chosen roles or groups (VIEW-02).</td><td>FR-099.1</td></tr>
+<tr><td>AC-PUB-07</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Audience &amp; access rules (VIEW-02)</td><td>When the caller uses it, roles and groups will be the names supplied by the consuming application (VIEW-02).</td><td>FR-099.2</td></tr>
+<tr><td>AC-PUB-08</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Audience &amp; access rules (VIEW-02)</td><td>When the caller uses it, the platform will check the audience every time a document is opened, not only when it is listed.</td><td>FR-099.3</td></tr>
+<tr><td>AC-PUB-09</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Audience &amp; access rules (VIEW-02)</td><td>When the caller uses it, a change of audience will take effect for new requests at once.</td><td>FR-099.4</td></tr>
+<tr><td>AC-PUB-10</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Structured document viewer component (VIEW-03)</td><td>When the caller uses it, the platform will provide an embeddable viewer that shows a published document&#x27;s hierarchy with expand and collapse (VIEW-03).</td><td>FR-100.1</td></tr>
+<tr><td>AC-PUB-11</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Structured document viewer component (VIEW-03)</td><td>When the caller uses it, the viewer will show the content of the selected section (VIEW-03).</td><td>FR-100.2</td></tr>
+<tr><td>AC-PUB-12</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Structured document viewer component (VIEW-03)</td><td>When the caller uses it, the viewer will show only published versions, and only to people in the audience.</td><td>FR-100.3</td></tr>
+<tr><td>AC-PUB-13</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Structured document viewer component (VIEW-03)</td><td>When the caller uses it, the viewer will be embeddable in a host application with a small amount of setup and no separate sign-in.</td><td>FR-100.4</td></tr>
+<tr><td>AC-PUB-14</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Structured document viewer component (VIEW-03)</td><td>When the caller uses it, the viewer will be delivered in the client-side stream after the API and the SDK.</td><td>FR-100.5</td></tr>
+<tr><td>AC-PUB-15</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Original PDF viewer component (VIEW-04)</td><td>When the caller uses it, the platform will provide an embeddable viewer for the original PDF with zoom, search and page navigation (VIEW-04).</td><td>FR-101.1</td></tr>
+<tr><td>AC-PUB-16</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Original PDF viewer component (VIEW-04)</td><td>When the caller uses it, the viewer will let a reader jump from a section to its page and back (VIEW-04).</td><td>FR-101.2</td></tr>
+<tr><td>AC-PUB-17</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Original PDF viewer component (VIEW-04)</td><td>When the caller uses it, the viewer will respect the download, print and copy controls set for the document.</td><td>FR-101.3</td></tr>
+<tr><td>AC-PUB-18</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Original PDF viewer component (VIEW-04)</td><td>When the caller uses it, the viewer will be delivered with the client-side components.</td><td>FR-101.4</td></tr>
+<tr><td>AC-PUB-19</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Theming &amp; white-labelling (VIEW-05)</td><td>When the caller uses it, the platform will let a tenant set colours, fonts and logo of the viewer to match the host application (VIEW-05).</td><td>FR-102.1</td></tr>
+<tr><td>AC-PUB-20</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Theming &amp; white-labelling (VIEW-05)</td><td>When the caller uses it, the viewer will adapt to phone, tablet and desktop screen sizes (VIEW-05).</td><td>FR-102.2</td></tr>
+<tr><td>AC-PUB-21</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Theming &amp; white-labelling (VIEW-05)</td><td>When the caller uses it, theme settings will be stored per tenant and may be overridden by the host application on each use.</td><td>FR-102.3</td></tr>
+<tr><td>AC-PUB-22</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Theming &amp; white-labelling (VIEW-05)</td><td>When the caller uses it, a theme will be checked so that text stays readable against its background.</td><td>FR-102.4</td></tr>
+<tr><td>AC-PUB-23</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Download &amp; export controls (VIEW-06)</td><td>When the caller uses it, the platform will let download, print and copy be allowed or blocked for each document (VIEW-06).</td><td>FR-103.1</td></tr>
+<tr><td>AC-PUB-24</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Download &amp; export controls (VIEW-06)</td><td>When the caller uses it, the platform will refuse a download request for a document where download is blocked, even if the button is hidden.</td><td>FR-103.2</td></tr>
+<tr><td>AC-PUB-25</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Download &amp; export controls (VIEW-06)</td><td>When the caller uses it, the viewer will hide or disable the blocked actions (VIEW-06).</td><td>FR-103.3</td></tr>
+<tr><td>AC-PUB-26</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Download &amp; export controls (VIEW-06)</td><td>When the caller uses it, each download will be recorded with who, what and when.</td><td>FR-103.4</td></tr>
+<tr><td>AC-PUB-27</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Accessibility (VIEW-07)</td><td>When the caller uses it, the viewer will meet the WCAG accessibility guidelines at an agreed level (VIEW-07).</td><td>FR-104.1</td></tr>
+<tr><td>AC-PUB-28</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Accessibility (VIEW-07)</td><td>When the caller uses it, the viewer&#x27;s structure will be readable by screen readers, with sections as headings and levels (VIEW-07).</td><td>FR-104.2</td></tr>
+<tr><td>AC-PUB-29</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Accessibility (VIEW-07)</td><td>When the caller uses it, every action in the viewer will be reachable with the keyboard alone.</td><td>FR-104.3</td></tr>
+<tr><td>AC-PUB-30</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Accessibility (VIEW-07)</td><td>When the caller uses it, accessibility will be checked with automatic tests and with a manual test before each release.</td><td>FR-104.4</td></tr>
+<tr><td>AC-PUB-31</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Scheduled publishing &amp; expiry (VIEW-08)</td><td>When the caller uses it, the platform will publish an approved document at a future date and time chosen by the user (VIEW-08).</td><td>FR-105.1</td></tr>
+<tr><td>AC-PUB-32</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Scheduled publishing &amp; expiry (VIEW-08)</td><td>When the caller uses it, the platform will make a document unavailable automatically after an expiry date (VIEW-08).</td><td>FR-105.2</td></tr>
+<tr><td>AC-PUB-33</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Scheduled publishing &amp; expiry (VIEW-08)</td><td>When the caller uses it, a scheduled change will use the time zone set for the tenant.</td><td>FR-105.3</td></tr>
+<tr><td>AC-PUB-34</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Scheduled publishing &amp; expiry (VIEW-08)</td><td>When the caller uses it, an expired document will stay stored and be available to administrators, not deleted.</td><td>FR-105.4</td></tr>
+<tr><td>AC-PUB-35</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Scheduled publishing &amp; expiry (VIEW-08)</td><td>When the caller uses it, the platform will let a schedule be changed or cancelled before it runs.</td><td>FR-105.5</td></tr>
+</table></div>
+<h5>Security acceptance criteria - API of this epic</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Criterion</th><th>Tag</th><th>Serves</th></tr>
+<tr><td>AC-SEC-PUB-01</td><td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td><td>OWASP: A01</td><td>FR-161.1; baseline SC-A01-01</td></tr>
+<tr><td>AC-SEC-PUB-02</td><td><span class="blue">Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</span></td><td>OWASP: A03</td><td><span class="blue">Security NFR: input validation (baseline SC-A03-01)</span></td></tr>
+<tr><td>AC-SEC-PUB-03</td><td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td><td>OWASP: A04</td><td>FR-151 (rate-limit headers); baseline SC-A04-03</td></tr>
+<tr><td>AC-SEC-PUB-04</td><td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td><td>OWASP: A09</td><td>FR-186</td></tr>
+</table></div>
+<h4 id='12'>Section 13 - NFRs</h4>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Source</th><th>Status</th></tr>
+<tr><td>Access control (server-enforced, role-based)</td><td>FR-161, baseline SC-A01-01 to -05</td><td>Confirmed</td></tr>
+<tr><td>Authentication and session rules</td><td>FR-159, FR-160, baseline SC-A07</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Input validation on every field and query</span></td><td><span class="blue">Secure coding baseline SC-A03</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td>Protection of sensitive data (keys and secrets masked, per-tenant encryption)</td><td>FR-164, baseline SC-A02</td><td>Confirmed</td></tr>
+<tr><td>Audit logging of every change</td><td>FR-186, baseline SC-A09</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Secure configuration and dependency checks in the build</span></td><td><span class="blue">Baseline SC-A05, SC-A06</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td><span class="blue">Response time and throughput for this module</span></td><td>HLD section 15 gives system figures only</td><td>Requires Customer Input</td></tr>
+<tr><td><span class="blue">Availability and recovery for this module</span></td><td>HLD section 7 and 15 (system level)</td><td>Requires Customer Input</td></tr>
+</table></div>
+<h4 id='13'>Section 14 - Business Value</h4>
+<p>Publish / unpublish; Audience &amp; access rules; Structured document viewer component; Original PDF viewer component; Theming &amp; white-labelling; Download &amp; export controls; Accessibility. These let KCHSL and later tenants run the platform without asking the solution provider for each change.</p>
+<h4 id='14'>Section 15 - Integration with Other EPICs</h4>
+<div style='overflow-x:auto'><table><tr><th>Other epic</th><th>Status</th><th>What this epic needs or gives</th></tr>
+<tr><td>EPIC-PLT-00</td><td>INTERNAL-CONFIRMED</td><td>Security Baseline epic - Guards, tenant filter, file validation, audit writer</td></tr>
+<tr><td>EPIC-DOC-01</td><td>INTERNAL-CONFIRMED</td><td>Documents (stored files and versions) - Document and version references</td></tr>
+<tr><td>EPIC-REV-01</td><td>INTERNAL-TBD-Future</td><td>Review and approval - Approved state of a document</td></tr>
+<tr><td>Client UI stream</td><td>INTERNAL-TBD-Future</td><td>Viewer components - Share and view APIs</td></tr>
+</table></div>
+<h4 id='15'>Section 16 - Out of Scope</h4>
+<ul><li>VIEW-08 Scheduled publishing &amp; expiry (R3+)</li><li>Screens for the end user, reviewer and auditor roles (client-side stream, built last).</li><li>Formal security testing or certification (a separate decision; see Appendix B).</li></ul>
+<h4 id='16'>Section 17 - Risks</h4>
+<div style='overflow-x:auto'><table><tr><th>Risk</th><th>Level</th><th>Mitigation</th></tr>
+<tr><td>Requirements marked in blue stay suggestions until KCHSL confirms them</td><td>Medium</td><td>Confirm in the FRD review</td></tr>
+<tr><td>The API contract for this module is a draft (fields not detailed)</td><td>Medium</td><td>Detail each operation with its story</td></tr>
+</table></div>
+<h4 id='17'>Appendix A - Traceability (RTM rows)</h4>
+<div style='overflow-x:auto'><table><tr><th>FRD ID</th><th>Source</th><th>IA workflow</th><th>Screen</th><th>EPIC</th><th>HLD ref</th><th>Acceptance criteria</th><th>OWASP</th><th>User story</th><th>LLD file</th><th>Sub-task</th><th>Test case</th><th>Sprint</th></tr>
+<tr><td>FR-098.1</td><td>FRD v1.4</td><td>W14</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-01</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-098.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-02</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-098.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-03</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-098.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-04</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-098.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-05</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-099.1</td><td>FRD v1.4</td><td>W14</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-06</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-099.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-07</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-099.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-08</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-099.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-09</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-100.1</td><td>FRD v1.4</td><td>W14</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-10</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-100.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-11</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-100.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-12</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-100.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-13</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-100.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-14</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-101.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-15</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-101.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-16</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-101.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-17</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-101.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-18</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-102.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-19</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-102.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-20</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-102.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-21</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-102.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-22</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-103.1</td><td>FRD v1.4</td><td>W14</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-23</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-103.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-24</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-103.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-25</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-103.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-26</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-104.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-27</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-104.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-28</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-104.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-29</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-104.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-30</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-105.1</td><td>FRD v1.4</td><td>W14</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-31</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-105.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-32</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-105.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-33</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-105.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-34</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-105.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-PUB-01</td><td>§5.5, §18, §11</td><td>AC-PUB-35</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+<h4 id='18'>Appendix B - Open Points</h4>
+<div style='overflow-x:auto'><table><tr><th>Where</th><th>Point</th><th>Owner (suggested)</th></tr>
+<tr><td>W14</td><td>Assumed - confirm: whether expiry dates are used for all document types.</td><td>Customer (KCHSL)</td></tr>
+<tr><td>All screens</td><td>Security criteria marked blue are suggestions from the secure coding baseline. The baseline is built ahead of the decision whether formal security testing is a change request (baseline gap G-9: contract not signed).</td><td>Product owner</td></tr>
+<tr><td>API</td><td>The contract operations of this epic are drafts (fields not detailed). The sample bodies of the test data are guesses until they are detailed.</td><td>Deepmindz engineering</td></tr>
+</table></div>
+</div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script></body></html>

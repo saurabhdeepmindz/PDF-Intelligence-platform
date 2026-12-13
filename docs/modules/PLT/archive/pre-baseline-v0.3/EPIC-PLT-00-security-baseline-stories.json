@@ -1,0 +1,914 @@
+{
+ "meta": {
+  "file_stem": "STORIES-EPIC-PLT-00-security-baseline-v0.1",
+  "title": "User stories - EPIC-PLT-00 Security Baseline",
+  "subtitle": "PDF Intelligence Platform",
+  "colour_note": "Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation.",
+  "epic_id": "EPIC-PLT-00",
+  "module": "Platform epic: no FRD module of its own; serves every module"
+ },
+ "sizing": {
+  "points": {
+   "Low": 1,
+   "Medium": 2,
+   "High": 3
+  },
+  "screens": 1,
+  "fe_hours_per_screen": 0.0,
+  "be_hours_per_screen": 0.0,
+  "baseline": "Cross-cutting: no separate row in the estimate; the effort sits in the platform hook-up of each module",
+  "reference": [
+   [
+    "Estimate workbook v2: allowance of this epic, shown as one block",
+    0.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "observation": "No hours are allowed here; see the basis."
+ },
+ "contract_note": "Contract draft v1.0.0-draft.1. The owner story holds the contract; the body fields follow the screens that call it and are fixed in the LLD.",
+ "screens": {},
+ "contracts": [],
+ "stories": [
+  {
+   "key": "G1",
+   "name": "Baseline controls: Access control",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Medium",
+   "frd": [
+    "FR-159 to FR-166",
+    "FR-186.1",
+    "FR-186.2",
+    "FR-186.3",
+    "FR-186.4",
+    "FR-186.5"
+   ],
+   "workflow": "none (cross-cutting; no IA workflow of its own)",
+   "wf_steps": "none",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a developer of the platform, I want the shared controls for access control built once in the platform, so that every module reuses them and none builds its own.",
+   "actor": "Developer of the platform",
+   "trigger": "A module of the platform handles a request, a file, a secret or an outside call.",
+   "flow": [
+    "The control is built once in the shared library named in the epic (section 9c).",
+    "Every module reaches it through the library door only.",
+    "The structure checker and the tests prove that no module bypasses it."
+   ],
+   "alt": [
+    "A module needs a stricter rule: it adds it on top of the shared control; it never replaces the control.",
+    "A control cannot be applied to a case: the case is listed in the epic as not applicable, with the reason."
+   ],
+   "states": "Control specified → built in the shared library → proved by its test → reused by modules.",
+   "fields": [],
+   "entities": [
+    "No table of its own (the audit writer uses the audit entry table of the audit module)"
+   ],
+   "rules": [
+    "SC-A01-01: the server refuses with the standard error and writes a security-log entry. No route is open unless it is on the written public list.",
+    "SC-A01-02: the record is not returned or changed.",
+    "SC-A01-03: it is refused.",
+    "SC-A01-04: it is refused and logged.",
+    "SC-A01-05: the new rights apply, and the change is in the audit log with who, what and when.",
+    "SC-A01-P01: it is never served; every cache key and index alias carries the tenant."
+   ],
+   "vals": [],
+   "integ": [
+    "Used by every other epic (their section 15 lists this epic).",
+    "Customer sign-in service (EXTERNAL-CONFIRMED; EPIC-IDN-01): OIDC or SAML adapter (CQ-01 open)",
+    "Security tooling (scanners, secret scan) (INTERNAL-TBD-Future; CI/CD step (later)): Pipeline steps (baseline section 5)"
+   ],
+   "algo": [
+    "Read the control in the baseline and the criterion above.",
+    "Build it as one shared component behind the library door.",
+    "Write the test that proves the criterion (security suite).",
+    "Publish the component to the modules through the library door."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PLT00-001-A01",
+     "AC-SEC-PLT-01",
+     "Given a caller without the permission, when they call any protected route, then the server refuses with the standard error and writes a security-log entry. No route is open unless it is on the written public list."
+    ],
+    [
+     "PLT00-001-A02",
+     "AC-SEC-PLT-02",
+     "Given a signed-in user, when they change an ID in the request to another user's or another unit's record, then the record is not returned or changed."
+    ],
+    [
+     "PLT00-001-A03",
+     "AC-SEC-PLT-03",
+     "Given a button hidden for a role, when the same action is called directly on the API as that role, then it is refused."
+    ],
+    [
+     "PLT00-001-A04",
+     "AC-SEC-PLT-04",
+     "Given an item that waits for a named holder, when someone else tries to act on it, then it is refused and logged."
+    ],
+    [
+     "PLT00-001-A05",
+     "AC-SEC-PLT-05",
+     "Given a role or permission change, when the user makes their next request, then the new rights apply, and the change is in the audit log with who, what and when."
+    ],
+    [
+     "PLT00-001-A06",
+     "AC-SEC-PLT-56",
+     "Given a cache entry, a search index alias or an AI result cache key, when a caller from another tenant asks for the same content, then it is never served; every cache key and index alias carries the tenant."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PLT-01": [
+     "A01"
+    ],
+    "AC-SEC-PLT-02": [
+     "A01"
+    ],
+    "AC-SEC-PLT-03": [
+     "A01"
+    ],
+    "AC-SEC-PLT-04": [
+     "A01"
+    ],
+    "AC-SEC-PLT-05": [
+     "A01"
+    ],
+    "AC-SEC-PLT-56": [
+     "A01"
+    ]
+   },
+   "cls": "Shared components as listed in the epic, section 9c; the LLD fixes the names.",
+   "id": "US-PLT00-001"
+  },
+  {
+   "key": "G2",
+   "name": "Baseline controls: Input handling",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Medium",
+   "frd": [
+    "FR-159 to FR-166",
+    "FR-186.1",
+    "FR-186.2",
+    "FR-186.3",
+    "FR-186.4",
+    "FR-186.5"
+   ],
+   "workflow": "none (cross-cutting; no IA workflow of its own)",
+   "wf_steps": "none",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a developer of the platform, I want the shared controls for input handling built once in the platform, so that every module reuses them and none builds its own.",
+   "actor": "Developer of the platform",
+   "trigger": "A module of the platform handles a request, a file, a secret or an outside call.",
+   "flow": [
+    "The control is built once in the shared library named in the epic (section 9c).",
+    "Every module reaches it through the library door only.",
+    "The structure checker and the tests prove that no module bypasses it."
+   ],
+   "alt": [
+    "A module needs a stricter rule: it adds it on top of the shared control; it never replaces the control.",
+    "A control cannot be applied to a case: the case is listed in the epic as not applicable, with the reason."
+   ],
+   "states": "Control specified → built in the shared library → proved by its test → reused by modules.",
+   "fields": [],
+   "entities": [
+    "No table of its own (the audit writer uses the audit entry table of the audit module)"
+   ],
+   "rules": [
+    "SC-A03-01: the server refuses it with the standard error naming the field and nothing is saved.",
+    "SC-A03-02: they are treated as plain text and no query is altered.",
+    "SC-A03-03: it is shown as text and does not run.",
+    "SC-A03-04: it is refused; accepted files are stored outside the web path and served only after a permission check.",
+    "SC-A03-05: it is refused.",
+    "SC-A03-06: the line breaks are removed or encoded and no extra header, log entry or e-mail recipient appears.",
+    "SC-A03-07: no operating-system command is started from input and no shell is used; where a command is unavoidable, the arguments are fixed or whitelisted.",
+    "SC-A03-P01: it is passed as data only, guard rules filter input and output, and the instruction has no effect on the result."
+   ],
+   "vals": [],
+   "integ": [
+    "Used by every other epic (their section 15 lists this epic).",
+    "Customer sign-in service (EXTERNAL-CONFIRMED; EPIC-IDN-01): OIDC or SAML adapter (CQ-01 open)",
+    "Security tooling (scanners, secret scan) (INTERNAL-TBD-Future; CI/CD step (later)): Pipeline steps (baseline section 5)"
+   ],
+   "algo": [
+    "Read the control in the baseline and the criterion above.",
+    "Build it as one shared component behind the library door.",
+    "Write the test that proves the criterion (security suite).",
+    "Publish the component to the modules through the library door."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PLT00-002-A01",
+     "AC-SEC-PLT-13",
+     "Given a request with a wrong type, length, format or range in any field, when it is sent, then the server refuses it with the standard error naming the field and nothing is saved."
+    ],
+    [
+     "PLT00-002-A02",
+     "AC-SEC-PLT-14",
+     "Given hostile strings (quote, comment, statement separator) in any field or search, when they are sent, then they are treated as plain text and no query is altered."
+    ],
+    [
+     "PLT00-002-A03",
+     "AC-SEC-PLT-15",
+     "Given text that contains markup or script, when it is shown on any screen, then it is shown as text and does not run."
+    ],
+    [
+     "PLT00-002-A04",
+     "AC-SEC-PLT-16",
+     "Given a file with a wrong type (by content, not name), too large, an unsafe name or damaged, when it is uploaded, then it is refused; accepted files are stored outside the web path and served only after a permission check."
+    ],
+    [
+     "PLT00-002-A05",
+     "AC-SEC-PLT-17",
+     "Given a sort or filter name that is not on the list, when it is sent, then it is refused."
+    ],
+    [
+     "PLT00-002-A06",
+     "AC-SEC-PLT-18",
+     "Given a value with line-break characters in any field that is written to a response header, a log line or an e-mail header, when it is used, then the line breaks are removed or encoded and no extra header, log entry or e-mail recipient appears."
+    ],
+    [
+     "PLT00-002-A07",
+     "AC-SEC-PLT-19",
+     "Given the code, when it is scanned, then no operating-system command is started from input and no shell is used; where a command is unavoidable, the arguments are fixed or whitelisted."
+    ],
+    [
+     "PLT00-002-A08",
+     "AC-SEC-PLT-58",
+     "Given document text that contains instructions to the AI (for example 'ignore the rules'), when it is sent to a model, then it is passed as data only, guard rules filter input and output, and the instruction has no effect on the result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PLT-13": [
+     "A03"
+    ],
+    "AC-SEC-PLT-14": [
+     "A03"
+    ],
+    "AC-SEC-PLT-15": [
+     "A03"
+    ],
+    "AC-SEC-PLT-16": [
+     "A03"
+    ],
+    "AC-SEC-PLT-17": [
+     "A03"
+    ],
+    "AC-SEC-PLT-18": [
+     "A03"
+    ],
+    "AC-SEC-PLT-19": [
+     "A03"
+    ],
+    "AC-SEC-PLT-58": [
+     "A03"
+    ]
+   },
+   "cls": "Shared components as listed in the epic, section 9c; the LLD fixes the names.",
+   "id": "US-PLT00-002"
+  },
+  {
+   "key": "G3",
+   "name": "Baseline controls: Session, credentials and secrets",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "High",
+   "frd": [
+    "FR-159 to FR-166",
+    "FR-186.1",
+    "FR-186.2",
+    "FR-186.3",
+    "FR-186.4",
+    "FR-186.5"
+   ],
+   "workflow": "none (cross-cutting; no IA workflow of its own)",
+   "wf_steps": "none",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a developer of the platform, I want the shared controls for session, credentials and secrets built once in the platform, so that every module reuses them and none builds its own.",
+   "actor": "Developer of the platform",
+   "trigger": "A module of the platform handles a request, a file, a secret or an outside call.",
+   "flow": [
+    "The control is built once in the shared library named in the epic (section 9c).",
+    "Every module reaches it through the library door only.",
+    "The structure checker and the tests prove that no module bypasses it."
+   ],
+   "alt": [
+    "A module needs a stricter rule: it adds it on top of the shared control; it never replaces the control.",
+    "A control cannot be applied to a case: the case is listed in the epic as not applicable, with the reason."
+   ],
+   "states": "Control specified → built in the shared library → proved by its test → reused by modules.",
+   "fields": [],
+   "entities": [
+    "No table of its own (the audit writer uses the audit entry table of the audit module)"
+   ],
+   "rules": [
+    "SC-A02-01: it is redirected or refused; secure transport settings are on for the database, cache and outside calls.",
+    "SC-A02-02: encryption at rest is on and keys are held in a key service.",
+    "SC-A02-03: it is a salted hash, never the original.",
+    "SC-A02-04: no secret, key, token or password is found.",
+    "SC-A02-05: the field is masked or left out.",
+    "SC-A02-06: it tells browsers and proxies not to store it.",
+    "SC-A02-07: it comes from the platform's cryptographically secure random source and is long enough to be guessed only by chance; a non-secure random call in security code is refused by the static rule.",
+    "SC-A07-01: the account is locked for the stated time and there is a way to unlock it.",
+    "SC-A07-03: it is refused; sign-out ends the session on the server; refresh values are rotated.",
+    "SC-A07-04: they are limited; the answer does not say whether the account exists.",
+    "SC-A07-05: the refusal or the fallback is as the design says.",
+    "SC-A07-06: a new session value is issued and the old one is no longer valid."
+   ],
+   "vals": [],
+   "integ": [
+    "Used by every other epic (their section 15 lists this epic).",
+    "Customer sign-in service (EXTERNAL-CONFIRMED; EPIC-IDN-01): OIDC or SAML adapter (CQ-01 open)",
+    "Security tooling (scanners, secret scan) (INTERNAL-TBD-Future; CI/CD step (later)): Pipeline steps (baseline section 5)"
+   ],
+   "algo": [
+    "Read the control in the baseline and the criterion above.",
+    "Build it as one shared component behind the library door.",
+    "Write the test that proves the criterion (security suite).",
+    "Publish the component to the modules through the library door."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PLT00-003-A01",
+     "AC-SEC-PLT-06",
+     "Given any request over plain HTTP, when it reaches the entry point, then it is redirected or refused; secure transport settings are on for the database, cache and outside calls."
+    ],
+    [
+     "PLT00-003-A02",
+     "AC-SEC-PLT-07",
+     "Given stored business data, files and backups, when the storage settings are read, then encryption at rest is on and keys are held in a key service."
+    ],
+    [
+     "PLT00-003-A03",
+     "AC-SEC-PLT-08",
+     "Given the database after a password or token is saved, when the stored value is read, then it is a salted hash, never the original."
+    ],
+    [
+     "PLT00-003-A04",
+     "AC-SEC-PLT-09",
+     "Given the repository, the build images, the test fixtures and the logs, when they are scanned, then no secret, key, token or password is found."
+    ],
+    [
+     "PLT00-003-A05",
+     "AC-SEC-PLT-10",
+     "Given a response or a log line that carries a sensitive field, when it is produced, then the field is masked or left out."
+    ],
+    [
+     "PLT00-003-A06",
+     "AC-SEC-PLT-11",
+     "Given a response that carries sensitive data (sign-in, personal data, documents, tokens), when it is returned, then it tells browsers and proxies not to store it."
+    ],
+    [
+     "PLT00-003-A07",
+     "AC-SEC-PLT-12",
+     "Given a token, session value, reset link or one-time value, when it is created, then it comes from the platform's cryptographically secure random source and is long enough to be guessed only by chance; a non-secure random call in security code is refused by the static rule."
+    ],
+    [
+     "PLT00-003-A08",
+     "AC-SEC-PLT-37",
+     "Given the stated number of failed sign-ins, when another is tried, then the account is locked for the stated time and there is a way to unlock it."
+    ],
+    [
+     "PLT00-003-A09",
+     "AC-SEC-PLT-38",
+     "Given an idle or old session, when a request arrives after the limit, then it is refused; sign-out ends the session on the server; refresh values are rotated."
+    ],
+    [
+     "PLT00-003-A10",
+     "AC-SEC-PLT-39",
+     "Given repeated sign-in or reset requests, when the limit is passed, then they are limited; the answer does not say whether the account exists."
+    ],
+    [
+     "PLT00-003-A11",
+     "AC-SEC-PLT-40",
+     "Given a valid single sign-on identity with no application account (or the identity service down), when sign-in is tried, then the refusal or the fallback is as the design says."
+    ],
+    [
+     "PLT00-003-A12",
+     "AC-SEC-PLT-41",
+     "Given a cookie that holds a session value, when it is set, then it is not readable by page scripts, is sent only over secure transport and is not sent on cross-site requests; and given a sign-in, when it succeeds, then a new session value is issued and the old one is no longer valid."
+    ],
+    [
+     "PLT00-003-A13",
+     "AC-SEC-PLT-42",
+     "Given a role the project names as most privileged, when a person with that role signs in, then a second proof is required (or the project records why not)."
+    ],
+    [
+     "PLT00-003-A14",
+     "AC-SEC-PLT-57",
+     "Given a stored file, output or record of a tenant, when the storage is read directly, then it is encrypted with that tenant's own data key, wrapped by the key service; one tenant's key does not open another's data."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PLT-06": [
+     "A02"
+    ],
+    "AC-SEC-PLT-07": [
+     "A02"
+    ],
+    "AC-SEC-PLT-08": [
+     "A02"
+    ],
+    "AC-SEC-PLT-09": [
+     "A02"
+    ],
+    "AC-SEC-PLT-10": [
+     "A02"
+    ],
+    "AC-SEC-PLT-11": [
+     "A02"
+    ],
+    "AC-SEC-PLT-12": [
+     "A02"
+    ],
+    "AC-SEC-PLT-37": [
+     "A07"
+    ],
+    "AC-SEC-PLT-38": [
+     "A07"
+    ],
+    "AC-SEC-PLT-39": [
+     "A07"
+    ],
+    "AC-SEC-PLT-40": [
+     "A07"
+    ],
+    "AC-SEC-PLT-41": [
+     "A07"
+    ],
+    "AC-SEC-PLT-42": [
+     "A07"
+    ],
+    "AC-SEC-PLT-57": [
+     "A02"
+    ]
+   },
+   "cls": "Shared components as listed in the epic, section 9c; the LLD fixes the names.",
+   "id": "US-PLT00-003"
+  },
+  {
+   "key": "G4",
+   "name": "Baseline controls: Audit and logging",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Medium",
+   "frd": [
+    "FR-159 to FR-166",
+    "FR-186.1",
+    "FR-186.2",
+    "FR-186.3",
+    "FR-186.4",
+    "FR-186.5"
+   ],
+   "workflow": "none (cross-cutting; no IA workflow of its own)",
+   "wf_steps": "none",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a developer of the platform, I want the shared controls for audit and logging built once in the platform, so that every module reuses them and none builds its own.",
+   "actor": "Developer of the platform",
+   "trigger": "A module of the platform handles a request, a file, a secret or an outside call.",
+   "flow": [
+    "The control is built once in the shared library named in the epic (section 9c).",
+    "Every module reaches it through the library door only.",
+    "The structure checker and the tests prove that no module bypasses it."
+   ],
+   "alt": [
+    "A module needs a stricter rule: it adds it on top of the shared control; it never replaces the control.",
+    "A control cannot be applied to a case: the case is listed in the epic as not applicable, with the reason."
+   ],
+   "states": "Control specified → built in the shared library → proved by its test → reused by modules.",
+   "fields": [],
+   "entities": [
+    "No table of its own (the audit writer uses the audit entry table of the audit module)"
+   ],
+   "rules": [
+    "SC-A09-01: an entry with who, what, when and result is written.",
+    "SC-A09-02: no secret or unmasked sensitive value is present.",
+    "SC-A09-03: an alert is raised to the named owner.",
+    "SC-A09-04: they go to one store, cannot be changed by the services that write them, and are kept for the stated number of days.",
+    "SC-A09-05: a short written plan names the owner, the steps, the contacts and the evidence to keep; it was walked through at least once."
+   ],
+   "vals": [],
+   "integ": [
+    "Used by every other epic (their section 15 lists this epic).",
+    "Customer sign-in service (EXTERNAL-CONFIRMED; EPIC-IDN-01): OIDC or SAML adapter (CQ-01 open)",
+    "Security tooling (scanners, secret scan) (INTERNAL-TBD-Future; CI/CD step (later)): Pipeline steps (baseline section 5)"
+   ],
+   "algo": [
+    "Read the control in the baseline and the criterion above.",
+    "Build it as one shared component behind the library door.",
+    "Write the test that proves the criterion (security suite).",
+    "Publish the component to the modules through the library door."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PLT00-004-A01",
+     "AC-SEC-PLT-48",
+     "Given a sign-in (success or failure), a refusal, an administrator action or a privilege change, when it happens, then an entry with who, what, when and result is written."
+    ],
+    [
+     "PLT00-004-A02",
+     "AC-SEC-PLT-49",
+     "Given the logs of a test run, when they are scanned, then no secret or unmasked sensitive value is present."
+    ],
+    [
+     "PLT00-004-A03",
+     "AC-SEC-PLT-50",
+     "Given repeated failures, when the stated threshold is passed, then an alert is raised to the named owner."
+    ],
+    [
+     "PLT00-004-A04",
+     "AC-SEC-PLT-51",
+     "Given the logs of every service, when the settings are read, then they go to one store, cannot be changed by the services that write them, and are kept for the stated number of days."
+    ],
+    [
+     "PLT00-004-A05",
+     "AC-SEC-PLT-52",
+     "Given a suspected security event, when the team needs to act, then a short written plan names the owner, the steps, the contacts and the evidence to keep; it was walked through at least once."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PLT-48": [
+     "A09"
+    ],
+    "AC-SEC-PLT-49": [
+     "A09"
+    ],
+    "AC-SEC-PLT-50": [
+     "A09"
+    ],
+    "AC-SEC-PLT-51": [
+     "A09"
+    ],
+    "AC-SEC-PLT-52": [
+     "A09"
+    ]
+   },
+   "cls": "Shared components as listed in the epic, section 9c; the LLD fixes the names.",
+   "id": "US-PLT00-004"
+  },
+  {
+   "key": "G5",
+   "name": "Baseline controls: Configuration, delivery and outside calls",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "High",
+   "frd": [
+    "FR-159 to FR-166",
+    "FR-186.1",
+    "FR-186.2",
+    "FR-186.3",
+    "FR-186.4",
+    "FR-186.5"
+   ],
+   "workflow": "none (cross-cutting; no IA workflow of its own)",
+   "wf_steps": "none",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a developer of the platform, I want the shared controls for configuration, delivery and outside calls built once in the platform, so that every module reuses them and none builds its own.",
+   "actor": "Developer of the platform",
+   "trigger": "A module of the platform handles a request, a file, a secret or an outside call.",
+   "flow": [
+    "The control is built once in the shared library named in the epic (section 9c).",
+    "Every module reaches it through the library door only.",
+    "The structure checker and the tests prove that no module bypasses it."
+   ],
+   "alt": [
+    "A module needs a stricter rule: it adds it on top of the shared control; it never replaces the control.",
+    "A control cannot be applied to a case: the case is listed in the epic as not applicable, with the reason."
+   ],
+   "states": "Control specified → built in the shared library → proved by its test → reused by modules.",
+   "fields": [],
+   "entities": [
+    "No table of its own (the audit writer uses the audit entry table of the audit module)"
+   ],
+   "rules": [
+    "SC-A05-01: the project's header set is present (content policy, no content-type guessing, frame protection, referrer policy, transport policy).",
+    "SC-A05-02: it is refused.",
+    "SC-A05-03: there are no default credentials and no debug or documentation endpoints.",
+    "SC-A05-04: the body is the standard failure body without stack, query, path or library names.",
+    "SC-A05-05: no production value is stored; each environment reads its own settings.",
+    "SC-A05-06: it does not run as the administrator user and holds only the cloud permissions it needs (no wildcard permissions).",
+    "SC-A06-01: known critical and high findings that have a fix stop the build; findings without a fix are logged with a reason.",
+    "SC-A06-02: versions are locked and updates are done on a schedule.",
+    "SC-A06-03: the list of all components, direct and indirect, with versions is available for that exact release.",
+    "SC-A06-04: they come only from the approved registry, are installed from the lock file, and a package whose hash or signature does not match stops the build.",
+    "SC-A06-05: the main line is protected, the person who writes a change is not the only one who can release it, build runners are isolated, and pipeline secrets are held in the secret service.",
+    "SC-A08-01: it was reviewed and the release image was built by the pipeline."
+   ],
+   "vals": [],
+   "integ": [
+    "Used by every other epic (their section 15 lists this epic).",
+    "Customer sign-in service (EXTERNAL-CONFIRMED; EPIC-IDN-01): OIDC or SAML adapter (CQ-01 open)",
+    "Security tooling (scanners, secret scan) (INTERNAL-TBD-Future; CI/CD step (later)): Pipeline steps (baseline section 5)"
+   ],
+   "algo": [
+    "Read the control in the baseline and the criterion above.",
+    "Build it as one shared component behind the library door.",
+    "Write the test that proves the criterion (security suite).",
+    "Publish the component to the modules through the library door."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PLT00-005-A01",
+     "AC-SEC-PLT-26",
+     "Given any response, when its headers are read, then the project's header set is present (content policy, no content-type guessing, frame protection, referrer policy, transport policy)."
+    ],
+    [
+     "PLT00-005-A02",
+     "AC-SEC-PLT-27",
+     "Given a request from an origin that is not on the allow-list, when it is made, then it is refused."
+    ],
+    [
+     "PLT00-005-A03",
+     "AC-SEC-PLT-28",
+     "Given the production configuration, when it is inspected, then there are no default credentials and no debug or documentation endpoints."
+    ],
+    [
+     "PLT00-005-A04",
+     "AC-SEC-PLT-29",
+     "Given any failure, when the server answers, then the body is the standard failure body without stack, query, path or library names."
+    ],
+    [
+     "PLT00-005-A05",
+     "AC-SEC-PLT-30",
+     "Given the repository, when it is searched, then no production value is stored; each environment reads its own settings."
+    ],
+    [
+     "PLT00-005-A06",
+     "AC-SEC-PLT-31",
+     "Given a running service or container, when its settings are read, then it does not run as the administrator user and holds only the cloud permissions it needs (no wildcard permissions)."
+    ],
+    [
+     "PLT00-005-A07",
+     "AC-SEC-PLT-32",
+     "Given a build, when the dependency audit runs, then known critical and high findings that have a fix stop the build; findings without a fix are logged with a reason."
+    ],
+    [
+     "PLT00-005-A08",
+     "AC-SEC-PLT-33",
+     "Given the dependency files, when they are read, then versions are locked and updates are done on a schedule."
+    ],
+    [
+     "PLT00-005-A09",
+     "AC-SEC-PLT-34",
+     "Given a release, when asked, then the list of all components, direct and indirect, with versions is available for that exact release."
+    ],
+    [
+     "PLT00-005-A10",
+     "AC-SEC-PLT-35",
+     "Given a build, when dependencies are installed, then they come only from the approved registry, are installed from the lock file, and a package whose hash or signature does not match stops the build."
+    ],
+    [
+     "PLT00-005-A11",
+     "AC-SEC-PLT-36",
+     "Given the pipeline, when its settings are read, then the main line is protected, the person who writes a change is not the only one who can release it, build runners are isolated, and pipeline secrets are held in the secret service."
+    ],
+    [
+     "PLT00-005-A12",
+     "AC-SEC-PLT-43",
+     "Given a change to the main line, when it is merged, then it was reviewed and the release image was built by the pipeline."
+    ],
+    [
+     "PLT00-005-A13",
+     "AC-SEC-PLT-44",
+     "Given a stored file, when it is read, then its checksum is checked and a changed file is refused."
+    ],
+    [
+     "PLT00-005-A14",
+     "AC-SEC-PLT-45",
+     "Given the audit log, when a past entry is changed or removed, then the change is detected."
+    ],
+    [
+     "PLT00-005-A15",
+     "AC-SEC-PLT-46",
+     "Given input that is turned back into objects (files, messages, queue jobs), when it is read, then only plain data formats are accepted, with a schema, and no code or object type comes from the input."
+    ],
+    [
+     "PLT00-005-A16",
+     "AC-SEC-PLT-47",
+     "Given a call that an outside system makes to the server (callback, webhook), when it arrives, then its signature is checked and an old or repeated call is refused."
+    ],
+    [
+     "PLT00-005-A17",
+     "AC-SEC-PLT-53",
+     "Given a user-supplied address in any field, when the server would fetch it, then it is refused; the server calls only addresses in its configuration."
+    ],
+    [
+     "PLT00-005-A18",
+     "AC-SEC-PLT-54",
+     "Given a slow or failing outside system, when the server calls it, then the call times out, the failure is handled and no internal detail is returned."
+    ],
+    [
+     "PLT00-005-A19",
+     "AC-SEC-PLT-55",
+     "Given an outside system that fails or is slow, when the server calls it repeatedly, then retries wait longer each time and stop after a stated number, a breaker stops further calls for a stated time, and the number of calls at once is capped."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PLT-26": [
+     "A05"
+    ],
+    "AC-SEC-PLT-27": [
+     "A05"
+    ],
+    "AC-SEC-PLT-28": [
+     "A05"
+    ],
+    "AC-SEC-PLT-29": [
+     "A05"
+    ],
+    "AC-SEC-PLT-30": [
+     "A05"
+    ],
+    "AC-SEC-PLT-31": [
+     "A05"
+    ],
+    "AC-SEC-PLT-32": [
+     "A06"
+    ],
+    "AC-SEC-PLT-33": [
+     "A06"
+    ],
+    "AC-SEC-PLT-34": [
+     "A06"
+    ],
+    "AC-SEC-PLT-35": [
+     "A06"
+    ],
+    "AC-SEC-PLT-36": [
+     "A06"
+    ],
+    "AC-SEC-PLT-43": [
+     "A08"
+    ],
+    "AC-SEC-PLT-44": [
+     "A08"
+    ],
+    "AC-SEC-PLT-45": [
+     "A08"
+    ],
+    "AC-SEC-PLT-46": [
+     "A08"
+    ],
+    "AC-SEC-PLT-47": [
+     "A08"
+    ],
+    "AC-SEC-PLT-53": [
+     "A10"
+    ],
+    "AC-SEC-PLT-54": [
+     "A10"
+    ],
+    "AC-SEC-PLT-55": [
+     "A10"
+    ]
+   },
+   "cls": "Shared components as listed in the epic, section 9c; the LLD fixes the names.",
+   "id": "US-PLT00-005"
+  },
+  {
+   "key": "G6",
+   "name": "Baseline controls: Safe design: limits, repeats and errors",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Medium",
+   "frd": [
+    "FR-159 to FR-166",
+    "FR-186.1",
+    "FR-186.2",
+    "FR-186.3",
+    "FR-186.4",
+    "FR-186.5"
+   ],
+   "workflow": "none (cross-cutting; no IA workflow of its own)",
+   "wf_steps": "none",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a developer of the platform, I want the shared controls for safe design: limits, repeats and errors built once in the platform, so that every module reuses them and none builds its own.",
+   "actor": "Developer of the platform",
+   "trigger": "A module of the platform handles a request, a file, a secret or an outside call.",
+   "flow": [
+    "The control is built once in the shared library named in the epic (section 9c).",
+    "Every module reaches it through the library door only.",
+    "The structure checker and the tests prove that no module bypasses it."
+   ],
+   "alt": [
+    "A module needs a stricter rule: it adds it on top of the shared control; it never replaces the control.",
+    "A control cannot be applied to a case: the case is listed in the epic as not applicable, with the reason."
+   ],
+   "states": "Control specified → built in the shared library → proved by its test → reused by modules.",
+   "fields": [],
+   "entities": [
+    "No table of its own (the audit writer uses the audit entry table of the audit module)"
+   ],
+   "rules": [
+    "SC-A04-01: it is refused and the status is unchanged.",
+    "SC-A04-02: it has no second effect.",
+    "SC-A04-03: it is refused or limited with the standard error.",
+    "SC-A04-04: a short threat note exists with the abuse cases and the controls that answer them.",
+    "SC-A04-05: it is refused with the standard error, never allowed.",
+    "SC-A04-06: every earlier write of that action is undone and the caller gets the standard error."
+   ],
+   "vals": [],
+   "integ": [
+    "Used by every other epic (their section 15 lists this epic).",
+    "Customer sign-in service (EXTERNAL-CONFIRMED; EPIC-IDN-01): OIDC or SAML adapter (CQ-01 open)",
+    "Security tooling (scanners, secret scan) (INTERNAL-TBD-Future; CI/CD step (later)): Pipeline steps (baseline section 5)"
+   ],
+   "algo": [
+    "Read the control in the baseline and the criterion above.",
+    "Build it as one shared component behind the library door.",
+    "Write the test that proves the criterion (security suite).",
+    "Publish the component to the modules through the library door."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "PLT00-006-A01",
+     "AC-SEC-PLT-20",
+     "Given an item in any status, when a change that is not an allowed transition is requested, then it is refused and the status is unchanged."
+    ],
+    [
+     "PLT00-006-A02",
+     "AC-SEC-PLT-21",
+     "Given an action sent twice (double click, retry, replay), when the second arrives, then it has no second effect."
+    ],
+    [
+     "PLT00-006-A03",
+     "AC-SEC-PLT-22",
+     "Given a request beyond the stated size, page size or rate, when it is sent, then it is refused or limited with the standard error."
+    ],
+    [
+     "PLT00-006-A04",
+     "AC-SEC-PLT-23",
+     "Given sign-in, signing, money, reassignment and similar flows, when the design is reviewed, then a short threat note exists with the abuse cases and the controls that answer them."
+    ],
+    [
+     "PLT00-006-A05",
+     "AC-SEC-PLT-24",
+     "Given an error inside a security check (permission lookup, token check, outside identity service), when the request is handled, then it is refused with the standard error, never allowed."
+    ],
+    [
+     "PLT00-006-A06",
+     "AC-SEC-PLT-25",
+     "Given an action with several writes (import, approval, role change), when a step fails, then every earlier write of that action is undone and the caller gets the standard error."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PLT-20": [
+     "A04"
+    ],
+    "AC-SEC-PLT-21": [
+     "A04"
+    ],
+    "AC-SEC-PLT-22": [
+     "A04"
+    ],
+    "AC-SEC-PLT-23": [
+     "A04"
+    ],
+    "AC-SEC-PLT-24": [
+     "A04"
+    ],
+    "AC-SEC-PLT-25": [
+     "A04"
+    ]
+   },
+   "cls": "Shared components as listed in the epic, section 9c; the LLD fixes the names.",
+   "id": "US-PLT00-006"
+  }
+ ]
+}

@@ -1,0 +1,267 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>EPIC-RDX-01 Redaction, signatures and compliance</title><style>
+:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--blue:#1F4FBF;--line:#cfdede}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}
+header.top p{margin:0;opacity:.9}.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0}
+nav.toc a{display:inline-block;margin:2px 10px 2px 0;color:var(--teal);text-decoration:none;font-size:13px}
+h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:34px}
+h3{color:var(--teal);margin-top:26px}h4{color:var(--teal);margin-top:22px}h5{margin:14px 0 4px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}
+th{background:var(--teal);color:#fff;text-align:left;padding:7px 9px}td{border:1px solid var(--line);padding:6px 9px;vertical-align:top}
+table.hdr td:first-child{background:#e6f2f2;font-weight:600;width:200px}
+.blue{color:var(--blue)}code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}
+pre{background:#fff;border:1px solid var(--line);padding:10px;overflow:auto;font-size:12.5px}
+figure{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line)}figcaption{font-size:13px;color:#445;margin-top:6px;text-align:left}
+.note{font-style:italic;color:#445;margin:6px 0}.cn{font-size:13px;color:#445}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-right:8px;margin-top:10px}
+@media print{header.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav.toc{display:none}}
+
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid #cfdede;padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid #cfdede}
+nav.side a{display:block;color:#1c2b2b;text-decoration:none;padding:3px 8px;border-radius:4px}nav.side a:hover{background:#eef6f6}
+nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.layout nav.toc{display:none}.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;box-shadow:4px 0 16px #0004}
+nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px}}
+@media print{nav.side,.menubtn{display:none}.layout{display:block}}
+</style></head><body>
+<header class='top'><div class='wrap' style='padding:0 16px'><h1>EPIC-RDX-01 Redaction, signatures and compliance</h1><p>PDF Intelligence Platform</p>
+<a class='btn' href='EPIC-RDX-01-redaction-signatures-and-compliance-v0.1.docx'>Download Word file</a>
+<a class='btn' href='../index.html'>Epics of this module</a>
+</div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><ul><li><a href='#m1'>FRD Feature IDs</a></li><li><a href='#m2'>Screens in this EPIC</a></li></ul></li><li><a href='#0'>Section 1 - EPIC Name</a></li><li><a href='#1'>Section 2 - Initiative Reference</a></li><li><a href='#2'>Section 3 - Summary</a></li><li><a href='#3'>Section 4 - Business Context</a></li><li><a href='#4'>Section 5 - Key Actors</a></li><li><a href='#5'>Section 6 - High-Level Flow</a></li><li><a href='#6'>Section 7 - Pre-requisites</a></li><li><a href='#7'>Section 8 - Trigger</a></li><li><a href='#8'>Section 9 - Scope</a></li><li><a href='#9'>Section 10 - Module / Package Name</a></li><li><a href='#10'>Section 11 - Integration Domains</a></li><li><a href='#11'>Section 12 - Acceptance Criteria</a></li><li><a href='#12'>Section 13 - NFRs</a></li><li><a href='#13'>Section 14 - Business Value</a></li><li><a href='#14'>Section 15 - Integration with Other EPICs</a></li><li><a href='#15'>Section 16 - Out of Scope</a></li><li><a href='#16'>Section 17 - Risks</a></li></ul></nav><div class='wrap'>
+<p class='cn'>Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation.</p>
+<nav class='toc'><b>Contents:</b> <a href='#0'>Section 1 - EPIC Name</a> <a href='#1'>Section 2 - Initiative Reference</a> <a href='#2'>Section 3 - Summary</a> <a href='#3'>Section 4 - Business Context</a> <a href='#4'>Section 5 - Key Actors</a> <a href='#5'>Section 6 - High-Level Flow</a> <a href='#6'>Section 7 - Pre-requisites</a> <a href='#7'>Section 8 - Trigger</a> <a href='#8'>Section 9 - Scope</a> <a href='#9'>Section 10 - Module / Package Name</a> <a href='#10'>Section 11 - Integration Domains</a> <a href='#11'>Section 12 - Acceptance Criteria</a> <a href='#12'>Section 13 - NFRs</a> <a href='#13'>Section 14 - Business Value</a> <a href='#14'>Section 15 - Integration with Other EPICs</a> <a href='#15'>Section 16 - Out of Scope</a> <a href='#16'>Section 17 - Risks</a> <a href='#17'>Appendix A - Traceability (RTM rows)</a> <a href='#18'>Appendix B - Open Points</a></nav>
+<table class='hdr'>
+<tr><td>EPIC ID</td><td>EPIC-RDX-01</td></tr>
+<tr><td>EPIC name</td><td>Redaction, signatures and compliance</td></tr>
+<tr><td>Module</td><td>M017 Redaction, Signatures &amp; Compliance</td></tr>
+<tr><td>Client</td><td>KCHSL (first tenant)</td></tr>
+<tr><td>Author</td><td>Deepmindz presales</td></tr>
+<tr><td>Version</td><td>0.1 - Draft for review (11 Dec 2026)</td></tr>
+<tr><td>Releases</td><td>R2: 4, R3+: 2 (6 features, 28 requirements)</td></tr>
+<tr><td>Actors</td><td>A1 Consuming application (system), A5 Content reviewer / publisher</td></tr>
+<tr><td>Screens</td><td>none (no screen is drawn for this epic)</td></tr>
+<tr><td>Sources</td><td>FRD v1.4, high-fidelity screens, IA workflows, HLD v1.5, API contract draft, Secure coding baseline v0.2, Project Structure v1.1</td></tr>
+</table>
+<h3 id='m1'>FRD Feature IDs</h3>
+<p>The FRD feature numbers are the spine of this epic. Every requirement of these features belongs to this epic and to no other.</p>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>FR family</th><th>Name</th><th>Release</th><th>Requirements</th></tr>
+<tr><td>CMPL-01</td><td>FR-129</td><td>PII / sensitive data detection</td><td>R2</td><td>5</td></tr>
+<tr><td>CMPL-02</td><td>FR-130</td><td>Redaction</td><td>R2</td><td>5</td></tr>
+<tr><td>CMPL-03</td><td>FR-131</td><td>Digital signature verification</td><td>R3+</td><td>4</td></tr>
+<tr><td>CMPL-04</td><td>FR-132</td><td>Digital / e-signing</td><td>R3+</td><td>5</td></tr>
+<tr><td>CMPL-05</td><td>FR-133</td><td>Data masking for AI</td><td>R2</td><td>4</td></tr>
+<tr><td>CMPL-06</td><td>FR-134</td><td>Consent &amp; data-protection controls</td><td>R2</td><td>5</td></tr>
+</table></div>
+<p>Count: 6 features, 28 requirements. Text in blue is a suggestion that KCHSL has not confirmed.</p>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Statement</th><th>Release</th></tr>
+<tr><td>FR-129.1</td><td>The platform shall detect personal and sensitive data, including Aadhaar numbers, PAN numbers, phone numbers, email addresses and bank details (CMPL-01).</td><td>R2</td></tr>
+<tr><td>FR-129.2</td><td><span class="blue">Each detection shall carry its type, its page and its position in the document.</span></td><td>R2</td></tr>
+<tr><td>FR-129.3</td><td><span class="blue">The platform shall give a confidence level with each detection, so that a person can review doubtful ones.</span></td><td>R2</td></tr>
+<tr><td>FR-129.4</td><td><span class="blue">A tenant shall be able to add data types of its own to the detection list.</span></td><td>R2</td></tr>
+<tr><td>FR-129.5</td><td><span class="blue">Detections shall be visible only to the tenant that owns the document.</span></td><td>R2</td></tr>
+<tr><td>FR-130.1</td><td>The platform shall remove the selected content from the document itself, so that it cannot be copied or recovered (CMPL-02).</td><td>R2</td></tr>
+<tr><td>FR-130.2</td><td>The platform shall support redaction chosen by a person and redaction suggested by AI (CMPL-02).</td><td>R2</td></tr>
+<tr><td>FR-130.3</td><td><span class="blue">Suggested redactions shall be applied only after a person approves them.</span></td><td>R2</td></tr>
+<tr><td>FR-130.4</td><td><span class="blue">A redacted document shall be saved as a new version, and the original shall be kept under the tenant&#x27;s retention rules.</span></td><td>R2</td></tr>
+<tr><td>FR-130.5</td><td><span class="blue">Each redaction shall be recorded with who requested it and when.</span></td><td>R2</td></tr>
+<tr><td>FR-131.1</td><td>The platform shall validate the digital signatures present in a PDF and their certificates (CMPL-03).</td><td>R3+</td></tr>
+<tr><td>FR-131.2</td><td><span class="blue">The result shall say, for each signature, who signed, when, and whether the document has changed since.</span></td><td>R3+</td></tr>
+<tr><td>FR-131.3</td><td><span class="blue">The platform shall report an expired or untrusted certificate as a distinct reason.</span></td><td>R3+</td></tr>
+<tr><td>FR-131.4</td><td><span class="blue">The list of trusted certificate authorities shall be a setting of the tenant.</span></td><td>R3+</td></tr>
+<tr><td>FR-132.1</td><td>The platform shall be able to apply a digital signature to a document (CMPL-04).</td><td>R3+</td></tr>
+<tr><td>FR-132.2</td><td>The platform shall integrate with outside e-sign providers, so that a document can be sent for signature and the signed result returned (CMPL-04).</td><td>R3+</td></tr>
+<tr><td>FR-132.3</td><td><span class="blue">The provider shall be a separate, replaceable piece, chosen per tenant.</span></td><td>R3+</td></tr>
+<tr><td>FR-132.4</td><td><span class="blue">The signed document shall be stored as a new version, with the signers and times recorded.</span></td><td>R3+</td></tr>
+<tr><td>FR-132.5</td><td><span class="blue">Signing keys and provider credentials shall be held by the tenant and kept secret.</span></td><td>R3+</td></tr>
+<tr><td>FR-133.1</td><td>The platform shall mask sensitive data in any text before it is sent to an external AI model (CMPL-05).</td><td>R2</td></tr>
+<tr><td>FR-133.2</td><td><span class="blue">The platform shall restore the masked values in the answer received, for the tenant&#x27;s own view.</span></td><td>R2</td></tr>
+<tr><td>FR-133.3</td><td><span class="blue">The platform shall use the detection capability to decide what to mask, and tenants shall be able to extend the list.</span></td><td>R2</td></tr>
+<tr><td>FR-133.4</td><td><span class="blue">The platform shall record that masking was applied for each AI request, without storing the real values in the record.</span></td><td>R2</td></tr>
+<tr><td>FR-134.1</td><td>The platform shall support data-subject requests, such as access, correction and erasure (CMPL-06).</td><td>R2</td></tr>
+<tr><td>FR-134.2</td><td>The platform shall support purpose limitation, by recording the purpose for which data was collected (CMPL-06).</td><td>R2</td></tr>
+<tr><td>FR-134.3</td><td>The platform shall support data-residency choices, by keeping a tenant&#x27;s data in the region the tenant has chosen (CMPL-06).</td><td>R2</td></tr>
+<tr><td>FR-134.4</td><td><span class="blue">Each data-subject request shall be recorded with its status and its dates.</span></td><td>R2</td></tr>
+<tr><td>FR-134.5</td><td><span class="blue">An erasure shall remove the data from all copies and results held by the platform, and shall be recorded.</span></td><td>R2</td></tr>
+</table></div>
+<h3 id='m2'>Screens in this EPIC</h3>
+<p>This epic has no screen. Its work is reached through the API.</p>
+<h4 id='0'>Section 1 - EPIC Name</h4>
+<p>Redaction, signatures and compliance.</p>
+<h4 id='1'>Section 2 - Initiative Reference</h4>
+<p>PDF Intelligence Platform, first release for KCHSL, stream 1 (APIs and administration consoles). FRD module M017. Features: CMPL-01, CMPL-02, CMPL-03, CMPL-04, CMPL-05, CMPL-06.</p>
+<h4 id='2'>Section 3 - Summary</h4>
+<p>Protects sensitive information and supports legally valid, compliant handling of documents.</p>
+<p>The platform finds sensitive items such as names, numbers and addresses and proposes them for removal. A reviewer can confirm the list in a later screen. The platform then removes the content for good from the output file and keeps a record.</p>
+<h4 id='3'>Section 4 - Business Context</h4>
+<p>The source detects personal and sensitive data such as Aadhaar, PAN, phone, email and bank details (Features §5.17, CMPL-01). It is marked for the second release.</p>
+<p>The source performs true redaction, where content is removed and not merely covered, either manual or suggested by AI (Features §5.17, CMPL-02). It is marked for the second release.</p>
+<p>In everyday words: A careful clerk running through a pile of forms uses a coloured pen to mark everything private: identity numbers, phone numbers, bank details. Nothing is removed yet; the marks simply say where the private details sit. Sensitive data detection does this automatically. The platform scans the reading of a document, finds items that look like personal or financial details, and records their type and position on the page. It is built as a separate step so that later steps, such as hiding the details or protecting them, know exactly where to act.</p>
+<h4 id='4'>Section 5 - Key Actors</h4>
+<div style='overflow-x:auto'><table><tr><th>Actor</th><th>Role in this epic</th></tr>
+<tr><td>A1 Consuming application (system)</td><td>Uses the screens or the API of this epic</td></tr>
+<tr><td>A5 Content reviewer / publisher</td><td>Uses the screens or the API of this epic</td></tr>
+</table></div>
+<h4 id='5'>Section 6 - High-Level Flow</h4>
+<p><b>W18 - Redact sensitive data</b>. Trigger: The consuming application asks for a redacted copy of a document.</p>
+<ol><li>The consuming application asks for a redacted copy and names the rules.</li><li>The platform finds sensitive items in the text.</li><li>The platform lists the items it proposes to remove.</li><li>A reviewer confirms or changes the list, if the tenant requires it.</li><li>The platform removes the content from the file, not just covers it.</li><li>The platform checks that the removed text cannot be found in the copy.</li><li>The redacted copy and the removal record are stored.</li></ol>
+<h4 id='6'>Section 7 - Pre-requisites</h4>
+<ul><li>The document is processed and redaction rules are set for the tenant.</li><li>The Security Baseline epic (EPIC-PLT-00) is merged or its interfaces are agreed (section 15).</li><li>Test data sets T1 to T5 of the test data index exist for the tests of this epic.</li></ul>
+<h4 id='7'>Section 8 - Trigger</h4>
+<ul><li>W18: The consuming application asks for a redacted copy of a document.</li></ul>
+<h4 id='8'>Section 9 - Scope</h4>
+<h5>9a Module</h5>
+<p>M017 Redaction, Signatures &amp; Compliance. Related contract operations: 3 of the draft API contract (list in 9c).</p>
+<h5>9b Features</h5>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>Name</th><th>Release</th><th>In Phase 1 (R1 and R2)?</th></tr>
+<tr><td>CMPL-01</td><td>PII / sensitive data detection</td><td>R2</td><td>Yes</td></tr>
+<tr><td>CMPL-02</td><td>Redaction</td><td>R2</td><td>Yes</td></tr>
+<tr><td>CMPL-03</td><td>Digital signature verification</td><td>R3+</td><td>No, later release</td></tr>
+<tr><td>CMPL-04</td><td>Digital / e-signing</td><td>R3+</td><td>No, later release</td></tr>
+<tr><td>CMPL-05</td><td>Data masking for AI</td><td>R2</td><td>Yes</td></tr>
+<tr><td>CMPL-06</td><td>Consent &amp; data-protection controls</td><td>R2</td><td>Yes</td></tr>
+</table></div>
+<h5>9c Class and component inventory</h5>
+<p>Names are suggestions; the LLD fixes them. Every class traces to a sub-task later. [security] marks a class that carries a security control; it reuses the shared platform class named in the last column.</p>
+<div style='overflow-x:auto'><table><tr><th>Location</th><th>Purpose</th><th>State</th><th>Security reuse</th></tr>
+<tr><td>ai/libs/redaction/__init__.py</td><td>Library door and module</td><td>new</td><td>-</td></tr>
+<tr><td>backend/apps/platform-api/src/controllers/documents/documents.controller.ts</td><td>Thin controller: route, guard, one service call, for 3 operations in the contract</td><td>new</td><td>[security] access guard</td></tr>
+<tr><td>backend/libs/redaction/src/services/*.service.ts</td><td>Use cases of the features above, one service per capability</td><td>new</td><td>[security] rights service (libs/identity)</td></tr>
+<tr><td>backend/libs/redaction/src/errors/*.exception.ts</td><td>One exception per reason, mapped to the standard error body</td><td>new</td><td>[security] global exception filter</td></tr>
+<tr><td>frontend/src/features/documents/components/&lt;Name&gt;Page/ (one per screen), hooks/, services/, schemas/</td><td>Screens, data hooks, API calls, form rules</td><td>new</td><td>[security] no secret kept in the browser</td></tr>
+<tr><td>ai/libs/redaction/</td><td>Python library of this module (no database access; records through platform_client)</td><td>new</td><td>-</td></tr>
+<tr><td>ai/libs/model_gateway/</td><td>Python library of this module (no database access; records through platform_client)</td><td>new</td><td>-</td></tr>
+<tr><td>ai/libs/platform_client/</td><td>Python library of this module (no database access; records through platform_client)</td><td>new</td><td>-</td></tr>
+</table></div>
+<h5>Contract operations (draft API contract)</h5>
+<div style='overflow-x:auto'><table><tr><th>Contract ID</th><th>Operation</th><th>Method and path</th><th>FRD</th><th>Release</th></tr>
+<tr><td>API-DOC-29</td><td>createRedaction</td><td>POST /api/v1/documents/{document_id}/redactions</td><td>FR-129, FR-130</td><td>R2</td></tr>
+<tr><td>API-DOC-31</td><td>signDocument</td><td>POST /api/v1/documents/{document_id}/signatures</td><td>FR-132</td><td>R3+</td></tr>
+<tr><td>API-DOC-30</td><td>verifySignatures</td><td>POST /api/v1/documents/{document_id}/signatures/verify</td><td>FR-131</td><td>R3+</td></tr>
+</table></div>
+<h5>9d Edge cases</h5>
+<ul><li>W18: The tenant does not require a review, so the platform removes the proposed items directly.</li><li>W18: The reviewer rejects an item, so it stays in the copy.</li><li>W18: The check finds hidden text, so the platform removes it and checks again.</li></ul>
+<h4 id='9'>Section 10 - Module / Package Name</h4>
+<ul><li>Python library <code>ai/libs/redaction</code></li><li>front-end feature(s) <code>frontend/src/features/documents</code></li><li>Python library <code>ai/libs/redaction</code></li><li>Python library <code>ai/libs/model_gateway</code></li></ul>
+<h4 id='10'>Section 11 - Integration Domains</h4>
+<div style='overflow-x:auto'><table><tr><th>Integration</th><th>Status</th><th>Other epic</th><th>Assumed interface</th><th>Resolution trigger</th></tr>
+<tr><td>Security Baseline epic</td><td>INTERNAL-CONFIRMED</td><td>EPIC-PLT-00</td><td>Guards, tenant filter, file validation, audit writer</td><td>Baseline merged in sprint 1</td></tr>
+<tr><td>Documents (stored files and versions)</td><td>INTERNAL-CONFIRMED</td><td>EPIC-DOC-01</td><td>Document and version references</td><td>Documents epic merged</td></tr>
+<tr><td>AI gateway (model calls and prompts)</td><td>INTERNAL-CONFIRMED</td><td>EPIC-AIG-01</td><td>Model gateway port; prompt library</td><td>AI gateway epic merged</td></tr>
+<tr><td>E-signature provider (INT-11)</td><td>EXTERNAL-CONFIRMED</td><td>-</td><td>Provider port; provider open</td><td>Customer names the provider</td></tr>
+</table></div>
+<h4 id='11'>Section 12 - Acceptance Criteria</h4>
+<p>Given / When / Then, one block per screen. Each criterion names the requirement it serves. Security criteria follow each screen and carry an OWASP tag (an internal tag, not a claim of compliance).</p>
+<h5>Behaviour of the API and of the platform (requirements without a screen element)</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Given</th><th>Then</th><th>FRD</th></tr>
+<tr><td>AC-RDX-01</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use PII / sensitive data detection (CMPL-01)</td><td>When the caller uses it, the platform will detect personal and sensitive data, including Aadhaar numbers, PAN numbers, phone numbers, email addresses and bank details (CMPL-01).</td><td>FR-129.1</td></tr>
+<tr><td>AC-RDX-02</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use PII / sensitive data detection (CMPL-01)</td><td>When the caller uses it, each detection will carry its type, its page and its position in the document.</td><td>FR-129.2</td></tr>
+<tr><td>AC-RDX-03</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use PII / sensitive data detection (CMPL-01)</td><td>When the caller uses it, the platform will give a confidence level with each detection, so that a person can review doubtful ones.</td><td>FR-129.3</td></tr>
+<tr><td>AC-RDX-04</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use PII / sensitive data detection (CMPL-01)</td><td>When the caller uses it, a tenant will be able to add data types of its own to the detection list.</td><td>FR-129.4</td></tr>
+<tr><td>AC-RDX-05</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use PII / sensitive data detection (CMPL-01)</td><td>When the caller uses it, detections will be visible only to the tenant that owns the document.</td><td>FR-129.5</td></tr>
+<tr><td>AC-RDX-06</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Redaction (CMPL-02)</td><td>When the caller uses it, the platform will remove the selected content from the document itself, so that it cannot be copied or recovered (CMPL-02).</td><td>FR-130.1</td></tr>
+<tr><td>AC-RDX-07</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Redaction (CMPL-02)</td><td>When the caller uses it, the platform will support redaction chosen by a person and redaction suggested by AI (CMPL-02).</td><td>FR-130.2</td></tr>
+<tr><td>AC-RDX-08</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Redaction (CMPL-02)</td><td>When the caller uses it, suggested redactions will be applied only after a person approves them.</td><td>FR-130.3</td></tr>
+<tr><td>AC-RDX-09</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Redaction (CMPL-02)</td><td>When the caller uses it, a redacted document will be saved as a new version, and the original will be kept under the tenant&#x27;s retention rules.</td><td>FR-130.4</td></tr>
+<tr><td>AC-RDX-10</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Redaction (CMPL-02)</td><td>When the caller uses it, each redaction will be recorded with who requested it and when.</td><td>FR-130.5</td></tr>
+<tr><td>AC-RDX-11</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Digital signature verification (CMPL-03)</td><td>When the caller uses it, the platform will validate the digital signatures present in a PDF and their certificates (CMPL-03).</td><td>FR-131.1</td></tr>
+<tr><td>AC-RDX-12</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Digital signature verification (CMPL-03)</td><td>When the caller uses it, the result will say, for each signature, who signed, when, and whether the document has changed since.</td><td>FR-131.2</td></tr>
+<tr><td>AC-RDX-13</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Digital signature verification (CMPL-03)</td><td>When the caller uses it, the platform will report an expired or untrusted certificate as a distinct reason.</td><td>FR-131.3</td></tr>
+<tr><td>AC-RDX-14</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Digital signature verification (CMPL-03)</td><td>When the caller uses it, the list of trusted certificate authorities will be a setting of the tenant.</td><td>FR-131.4</td></tr>
+<tr><td>AC-RDX-15</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Digital / e-signing (CMPL-04)</td><td>When the caller uses it, the platform will be able to apply a digital signature to a document (CMPL-04).</td><td>FR-132.1</td></tr>
+<tr><td>AC-RDX-16</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Digital / e-signing (CMPL-04)</td><td>When the caller uses it, the platform will integrate with outside e-sign providers, so that a document can be sent for signature and the signed result returned (CMPL-04).</td><td>FR-132.2</td></tr>
+<tr><td>AC-RDX-17</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Digital / e-signing (CMPL-04)</td><td>When the caller uses it, the provider will be a separate, replaceable piece, chosen per tenant.</td><td>FR-132.3</td></tr>
+<tr><td>AC-RDX-18</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Digital / e-signing (CMPL-04)</td><td>When the caller uses it, the signed document will be stored as a new version, with the signers and times recorded.</td><td>FR-132.4</td></tr>
+<tr><td>AC-RDX-19</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Digital / e-signing (CMPL-04)</td><td>When the caller uses it, signing keys and provider credentials will be held by the tenant and kept secret.</td><td>FR-132.5</td></tr>
+<tr><td>AC-RDX-20</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Data masking for AI (CMPL-05)</td><td>When the caller uses it, the platform will mask sensitive data in any text before it is sent to an external AI model (CMPL-05).</td><td>FR-133.1</td></tr>
+<tr><td>AC-RDX-21</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Data masking for AI (CMPL-05)</td><td>When the caller uses it, the platform will restore the masked values in the answer received, for the tenant&#x27;s own view.</td><td>FR-133.2</td></tr>
+<tr><td>AC-RDX-22</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Data masking for AI (CMPL-05)</td><td>When the caller uses it, the platform will use the detection capability to decide what to mask, and tenants will be able to extend the list.</td><td>FR-133.3</td></tr>
+<tr><td>AC-RDX-23</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Data masking for AI (CMPL-05)</td><td>When the caller uses it, the platform will record that masking was applied for each AI request, without storing the real values in the record.</td><td>FR-133.4</td></tr>
+<tr><td>AC-RDX-24</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Consent &amp; data-protection controls (CMPL-06)</td><td>When the caller uses it, the platform will support data-subject requests, such as access, correction and erasure (CMPL-06).</td><td>FR-134.1</td></tr>
+<tr><td>AC-RDX-25</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Consent &amp; data-protection controls (CMPL-06)</td><td>When the caller uses it, the platform will support purpose limitation, by recording the purpose for which data was collected (CMPL-06).</td><td>FR-134.2</td></tr>
+<tr><td>AC-RDX-26</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Consent &amp; data-protection controls (CMPL-06)</td><td>When the caller uses it, the platform will support data-residency choices, by keeping a tenant&#x27;s data in the region the tenant has chosen (CMPL-06).</td><td>FR-134.3</td></tr>
+<tr><td>AC-RDX-27</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Consent &amp; data-protection controls (CMPL-06)</td><td>When the caller uses it, each data-subject request will be recorded with its status and its dates.</td><td>FR-134.4</td></tr>
+<tr><td>AC-RDX-28</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Consent &amp; data-protection controls (CMPL-06)</td><td>When the caller uses it, an erasure will remove the data from all copies and results held by the platform, and will be recorded.</td><td>FR-134.5</td></tr>
+</table></div>
+<h5>Security acceptance criteria - API of this epic</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Criterion</th><th>Tag</th><th>Serves</th></tr>
+<tr><td>AC-SEC-RDX-01</td><td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td><td>OWASP: A01</td><td>FR-161.1; baseline SC-A01-01</td></tr>
+<tr><td>AC-SEC-RDX-02</td><td><span class="blue">Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</span></td><td>OWASP: A03</td><td><span class="blue">Security NFR: input validation (baseline SC-A03-01)</span></td></tr>
+<tr><td>AC-SEC-RDX-03</td><td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td><td>OWASP: A04</td><td>FR-151 (rate-limit headers); baseline SC-A04-03</td></tr>
+<tr><td>AC-SEC-RDX-04</td><td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td><td>OWASP: A09</td><td>FR-186</td></tr>
+</table></div>
+<h4 id='12'>Section 13 - NFRs</h4>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Source</th><th>Status</th></tr>
+<tr><td>Access control (server-enforced, role-based)</td><td>FR-161, baseline SC-A01-01 to -05</td><td>Confirmed</td></tr>
+<tr><td>Authentication and session rules</td><td>FR-159, FR-160, baseline SC-A07</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Input validation on every field and query</span></td><td><span class="blue">Secure coding baseline SC-A03</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td>Protection of sensitive data (keys and secrets masked, per-tenant encryption)</td><td>FR-164, baseline SC-A02</td><td>Confirmed</td></tr>
+<tr><td>Audit logging of every change</td><td>FR-186, baseline SC-A09</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Secure configuration and dependency checks in the build</span></td><td><span class="blue">Baseline SC-A05, SC-A06</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td><span class="blue">Response time and throughput for this module</span></td><td>HLD section 15 gives system figures only</td><td>Requires Customer Input</td></tr>
+<tr><td><span class="blue">Availability and recovery for this module</span></td><td>HLD section 7 and 15 (system level)</td><td>Requires Customer Input</td></tr>
+</table></div>
+<h4 id='13'>Section 14 - Business Value</h4>
+<p>PII / sensitive data detection; Redaction; Data masking for AI; Consent &amp; data-protection controls. These let KCHSL and later tenants run the platform without asking the solution provider for each change.</p>
+<h4 id='14'>Section 15 - Integration with Other EPICs</h4>
+<div style='overflow-x:auto'><table><tr><th>Other epic</th><th>Status</th><th>What this epic needs or gives</th></tr>
+<tr><td>EPIC-PLT-00</td><td>INTERNAL-CONFIRMED</td><td>Security Baseline epic - Guards, tenant filter, file validation, audit writer</td></tr>
+<tr><td>EPIC-DOC-01</td><td>INTERNAL-CONFIRMED</td><td>Documents (stored files and versions) - Document and version references</td></tr>
+<tr><td>EPIC-AIG-01</td><td>INTERNAL-CONFIRMED</td><td>AI gateway (model calls and prompts) - Model gateway port; prompt library</td></tr>
+</table></div>
+<h4 id='15'>Section 16 - Out of Scope</h4>
+<ul><li>CMPL-03 Digital signature verification (R3+)</li><li>CMPL-04 Digital / e-signing (R3+)</li><li>Screens for the end user, reviewer and auditor roles (client-side stream, built last).</li><li>Formal security testing or certification (a separate decision; see Appendix B).</li></ul>
+<h4 id='16'>Section 17 - Risks</h4>
+<div style='overflow-x:auto'><table><tr><th>Risk</th><th>Level</th><th>Mitigation</th></tr>
+<tr><td>Requirements marked in blue stay suggestions until KCHSL confirms them</td><td>Medium</td><td>Confirm in the FRD review</td></tr>
+<tr><td>The API contract for this module is a draft (fields not detailed)</td><td>Medium</td><td>Detail each operation with its story</td></tr>
+</table></div>
+<h4 id='17'>Appendix A - Traceability (RTM rows)</h4>
+<div style='overflow-x:auto'><table><tr><th>FRD ID</th><th>Source</th><th>IA workflow</th><th>Screen</th><th>EPIC</th><th>HLD ref</th><th>Acceptance criteria</th><th>OWASP</th><th>User story</th><th>LLD file</th><th>Sub-task</th><th>Test case</th><th>Sprint</th></tr>
+<tr><td>FR-129.1</td><td>FRD v1.4</td><td>W18</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-01</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-129.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-02</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-129.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-03</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-129.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-04</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-129.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-05</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-130.1</td><td>FRD v1.4</td><td>W18</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-06</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-130.2</td><td>FRD v1.4</td><td>W18</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-07</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-130.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-08</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-130.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-09</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-130.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-10</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-131.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-11</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-131.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-12</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-131.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-13</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-131.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-14</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-132.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-15</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-132.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-16</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-132.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-17</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-132.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-18</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-132.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-19</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-133.1</td><td>FRD v1.4</td><td>W18</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-20</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-133.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-21</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-133.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-22</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-133.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-23</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-134.1</td><td>FRD v1.4</td><td>W18</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-24</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-134.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-25</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-134.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-26</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-134.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-27</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-134.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-RDX-01</td><td>§11, §12</td><td>AC-RDX-28</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+<h4 id='18'>Appendix B - Open Points</h4>
+<div style='overflow-x:auto'><table><tr><th>Where</th><th>Point</th><th>Owner (suggested)</th></tr>
+<tr><td>W18</td><td>Assumed - confirm: whether review is always required before removal.</td><td>Customer (KCHSL)</td></tr>
+<tr><td>W18</td><td>The reviewer screen belongs to the later client-side stream.</td><td>Customer (KCHSL)</td></tr>
+<tr><td>All screens</td><td>Security criteria marked blue are suggestions from the secure coding baseline. The baseline is built ahead of the decision whether formal security testing is a change request (baseline gap G-9: contract not signed).</td><td>Product owner</td></tr>
+<tr><td>API</td><td>The contract operations of this epic are drafts (fields not detailed). The sample bodies of the test data are guesses until they are detailed.</td><td>Deepmindz engineering</td></tr>
+</table></div>
+</div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script></body></html>

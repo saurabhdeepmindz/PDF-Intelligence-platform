@@ -1,0 +1,74 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Master to-do</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Master to-do</h1><p>PDF Intelligence Platform</p></div></header><div class='layout nomenu'><div class='wrap'><h1 id="master-to-do-pdf-intelligence-platform">Master to-do - PDF Intelligence Platform</h1>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Owner</th>
+<th>Since</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="workflow-coverage-gaps-s25-updated-11-dec-2026">Workflow coverage gaps (S25, updated 11 Dec 2026)</h2>
+<p>One item per open gap in <code>docs/coverage/INTEGRATION-MATRIX-v0.1.md</code>. Nothing is fixed until the owner says go ahead.</p>
+<ul>
+<li>[ ] GAP-001 (g) other module's epic: INT-014 EPIC-DEV-01 with SDK epics (later stream): API contract and SDKs; the other epic does not exist yet, so no integration test can be written (owner: Product owner). Suggested: write the integration journey when that epic or stream starts.</li>
+<li>[ ] GAP-002 (g) other module's epic: INT-056 EPIC-PLT-00 with CI/CD step (later): Security tooling (scanners, secret scan); the other epic does not exist yet, so no integration test can be written (owner: Product owner). Suggested: write the integration journey when that epic or stream starts.</li>
+</ul>
+<h2 id="waiting-on-the-product-owner-added-12-dec-2026">Waiting on the product owner (added 12 Dec 2026)</h2>
+<ul>
+<li>[ ] PERF-ACC Accuracy benchmarks are not written: they need an accuracy target and a golden set (FRD Q-010, risk R1).</li>
+</ul>
+<h2 id="later-steps-and-placeholders-added-12-dec-2026">Later steps and placeholders (added 12 Dec 2026)</h2>
+<ul>
+<li>[ ] UX-TAB Tablet size is not in the UX fidelity comparison (desktop 1440x900 and mobile 390x844 only). Add it only if KCHSL asks.</li>
+<li>[ ] DEC-CONFIRM 24 rows still open in <code>ToDo/DECISIONS-PENDING.html</code> (9 pending, 15 suggested). 11 service-level rows (group C) wait for KCHSL; DEC-01, 06, 29, 77, 78, 80 wait for KCHSL; DEC-05 waits for legal (list ready); DEC-11 to 15 are deferred to their streams.</li>
+<li>[ ] CODE-START When code starts: elaborate the pseudo-code and build the first sprint (<code>prd-from-lld</code>, <code>dev-from-lld</code>), CI/CD, SDK.</li>
+</ul>
+<p>Closed on 12 Dec 2026 (kept for the record):</p>
+<ul>
+<li>[x] Baseline v0.3 delta for the platform module: AC-SEC-PLT-59 to 62 added to the epic, stories, LLD (4 classes, 4 pseudo-code files), sub-tasks (4 cards), test cases (4 security cases) and RTM. Other modules inherit the controls through the platform components.</li>
+</ul>
+<p>Closed on 11 Dec 2026 (kept for the record):</p>
+<ul>
+<li>[x] 13 workflow steps with no story: mapped to a story by review (suggested; the owner confirms). Confirmed 13 Dec 2026 (see below).</li>
+<li>[x] 5 epic statuses TBD-Future whose trigger was "epic written" (AIG, TEN, DOC, OCR, PIP) changed to INTERNAL-CONFIRMED in the epics, stories and LLDs. The 7 whose trigger is "epic merged" stay TBD-Future until the code is merged.</li>
+<li>[x] 54 hand-overs without an integration test: 68 integration journeys written in <code>docs/test-cases/TESTCASES-INTEGRATION-v0.1.md</code>.</li>
+<li>S47 maintain-decision-register and S42 create-ci-cd and S41 create-project-wiring defined and Done (12 Dec 2026). S48 manage-change-requests defined v1.0 (Done).</li>
+<li>[x] REV-13 The 13 workflow-step-to-story mappings were confirmed by the product owner (13 Dec 2026). Module and integration matrices updated to <code>confirmed mapping</code>; archived copies in each <code>coverage/archive/</code>. W20 step 7 (audit entry) stays with US-PIP01-008; the AUD test cases cover the entry.</li>
+<li>[x] PERF-THR, PERF-WRK, PERF-DATA accepted by the product owner (13 Dec 2026): thresholds and launch workload stay blue until KCHSL confirms; extra test data is built when coding starts. PERF-ACC stays open as a client query. See the decision register.</li>
+<li>[x] BASE-RTM Decided 13 Dec 2026: the RTM Workflow test and Performance test columns are fed from tagged test files with the first sprint.</li>
+<li>
+<p>[x] BASE-TOKEN and BASE-IDN done 13 Dec 2026 (ICR-02): identity module reopened for session end on role change (AC-IDN criteria AC-PADM-07-08, AC-TADM-07-05, AC-SEC-IDN-05; sub-tasks ST-IDN01-009-BE-05, ST-IDN01-002-FE-05, ST-IDN01-005-FE-05; test cases J08, E08, J05, E05, S11); token store named in platform LLD; blue marking removed in baseline SC-A07-09. New open decision: HLD data dictionary lacks a sessions and refresh-token table.</p>
+</li>
+<li>
+<p>[ ] RAIL-DEMO Railway demo environment (DEC-85, DEC-86, ICR-03): all functionality is tested on Railway, as for FaceDetectionAPI. Files are in <code>deploy/railway/</code> and <code>docs/runbook/DEPLOY-RAILWAY-DEMO-v0.1.md</code>; none has been run. Open: Railway plan and size (OpenSearch and AI services), mail through an HTTPS key, image versions, HLD hosting section in the next version. DEC-86 closed (Pro plan, data services first); the Railway project <code>pdf-intelligence-demo</code> is NOT created yet and needs the product owner's go-ahead (it costs money).</p>
+</li>
+<li>
+<p>[ ] LIC-REVIEW Legal reviews <code>docs/foundation/LIBRARY-LICENCE-REVIEW-LIST-v0.1.md</code> (10 rows, Ghostscript is the main question); then close DEC-05 and put the licence table in the next HLD version.</p>
+</li>
+<li>[ ] HLD-NEXT Next HLD version: hosting forms (Railway demo, AWS production, on-premise), sessions and refresh-token table in the data dictionary, library licence table.</li>
+</ul></div></div><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

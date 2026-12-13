@@ -1,0 +1,233 @@
+{
+ "title": "Delivery documents",
+ "subtitle": "PDF Intelligence Platform",
+ "intro": "PDF Intelligence Platform. Prepared by Deepmindz presales for KCHSL (first tenant). Draft v0.1 for review, 11 Dec 2026.",
+ "note": "All documents are drafts. Text in blue is suggested and needs confirmation. The code letters A01 to A10 are an internal tag of the secure coding baseline; they are not a claim of compliance or certification. No test has been run and no code has been built yet.",
+ "brand_teal": "00646B",
+ "out": "SOW-HTML/Delivery",
+ "back_url": "../index.html",
+ "back_label": "Back to the review site",
+ "site_card": {
+  "index": "SOW-HTML/index.html",
+  "href": "Delivery/index.html",
+  "title": "Delivery documents (draft v0.1)",
+  "sub": "Epics, user stories, low-level designs, sub-tasks, test cases, traceability matrix and module completion plan"
+ },
+ "copy": [
+  {
+   "from": "docs/modules",
+   "to": "modules",
+   "recursive": true,
+   "skip": [
+    "/pseudo-code/",
+    "/archive/"
+   ]
+  },
+  {
+   "from": "docs/coverage",
+   "to": "coverage"
+  },
+  {
+   "from": "docs/rtm",
+   "to": "rtm"
+  },
+  {
+   "from": "docs/test-cases",
+   "to": "test-cases"
+  },
+  {
+   "from": "docs/module-checklist",
+   "to": "module-checklist"
+  },
+  {
+   "from": "docs/ux",
+   "to": "ux"
+  },
+  {
+   "from": "docs/foundation",
+   "to": "foundation"
+  },
+  {
+   "from": "docs/standards",
+   "to": "standards"
+  }
+ ],
+ "extra_files": [
+  {
+   "from": "ToDo",
+   "to": "ToDo",
+   "pattern": "*.html"
+  },
+  {
+   "from": "docs/change-requests",
+   "to": "change-requests",
+   "pattern": "*.html"
+  }
+ ],
+ "render": [
+  {
+   "glob": "docs/modules/*/MODULE-HOME.md",
+   "to": "modules/{g1}/MODULE-HOME.html",
+   "title": "Module {g1}",
+   "back": "../../index.html"
+  },
+  {
+   "glob": "docs/modules/*/lld/EPIC-*/pseudo-code/README.md",
+   "to": "modules/{g1}/lld/{g2}/pseudo-code/README.html",
+   "title": "Pseudo-code {g2}",
+   "back": "../LLD-{g2}*.html"
+  },
+  {
+   "glob": "docs/MASTER-INDEX.md",
+   "to": "MASTER-INDEX.html",
+   "title": "Master index",
+   "back": "index.html"
+  },
+  {
+   "glob": "docs/releases/planned/STANDBY-*.md",
+   "to": "releases/planned/{name}.html",
+   "title": "{name}",
+   "back": "index.html",
+   "index_page": {
+    "to": "releases/planned/index.html",
+    "title": "Standby sprint plans",
+    "intro": "Plans only: no release or sprint number is given yet.",
+    "back": "../../index.html"
+   }
+  }
+ ],
+ "link_fixes": [
+  [
+   "MASTER-INDEX.md",
+   "MASTER-INDEX.html"
+  ]
+ ],
+ "sections": [
+  {
+   "heading": "Indexes",
+   "cards": [
+    {
+     "href": "modules/EPICS-INDEX.html",
+     "title": "Epics (27)",
+     "sub": "Word and web page for each epic"
+    },
+    {
+     "href": "modules/STORIES-INDEX.html",
+     "title": "User stories (262)",
+     "sub": "Stories per epic, with acceptance criteria"
+    },
+    {
+     "href": "modules/lld-index.html",
+     "title": "Low-level designs (27)",
+     "sub": "Slices per story, security controls, reserved sub-task IDs, pseudo-code"
+    },
+    {
+     "href": "modules/subtasks-index.html",
+     "title": "Sub-tasks (262 documents, 902 cards)",
+     "sub": "Work cards per story"
+    },
+    {
+     "href": "modules/testcases-index.html",
+     "title": "Test cases",
+     "sub": "Core, functional, workflow, security (per epic), performance, integrated chains and OWASP web probes"
+    }
+   ]
+  },
+  {
+   "heading": "Rules for the build",
+   "cards": [
+    {
+     "href": "foundation/SECURITY-BASELINE-v0.1.html",
+     "title": "Secure coding baseline (v0.3)",
+     "sub": "The security controls built into the code and how each is proved"
+    },
+    {
+     "href": "standards/CODING-AND-DOCUMENTATION-STANDARD-v0.1.html",
+     "title": "Coding and documentation standard (v0.3)",
+     "sub": "File headers, trace tags, layers, front-end rules, tests and reviewer checklist"
+    },
+    {
+     "href": "../HLD/PDFIntelligence_HLD-v1.5.html",
+     "title": "High-level design (v1.5)",
+     "sub": "Architecture, security design and data"
+    }
+   ]
+  },
+  {
+   "heading": "Traceability and plan",
+   "cards": [
+    {
+     "href": "rtm/RTM-MASTER-v0.1.html",
+     "title": "Requirements traceability matrix (master)",
+     "sub": "Requirement to story, design, sub-task and test case; one matrix per epic inside each module"
+    },
+    {
+     "href": "coverage/INTEGRATION-MATRIX-v0.1.html",
+     "title": "Integration matrix and gap list",
+     "sub": "Workflow coverage per module and the hand-overs between modules"
+    },
+    {
+     "href": "module-checklist/MODULE-CHECKLIST.html",
+     "title": "Module checklist and completion plan",
+     "sub": "Modules, dependencies, regression releases"
+    },
+    {
+     "href": "releases/planned/index.html",
+     "title": "Standby sprint plans (129)",
+     "sub": "Plans only; no dates and no release numbers"
+    },
+    {
+     "href": "test-cases/TESTCASES-INTEGRATED-WORKFLOWS-v0.1.html",
+     "title": "Integrated workflow test cases",
+     "sub": "Six chains across modules"
+    },
+    {
+     "href": "test-cases/TESTCASES-OWASP-WEB-v0.1.html",
+     "title": "Web probes of the running application",
+     "sub": "One probe per applicable row of the secure coding baseline"
+    },
+    {
+     "href": "coverage/REVIEW-13-MAPPINGS-v0.1.html",
+     "title": "Review sheet: 13 step-to-story mappings",
+     "sub": "Waiting for the product owner: confirm or change each proposed story"
+    },
+    {
+     "href": "ToDo/MASTER-TODO.html",
+     "title": "Master to-do",
+     "sub": "Open gaps, items waiting on the product owner, and later steps"
+    },
+    {
+     "href": "ToDo/DECISIONS-PENDING.html",
+     "title": "Decisions pending and suggested (27)",
+     "sub": "Open design decisions, assumptions and confirmations needed from the client"
+    },
+    {
+     "href": "ToDo/DECISIONS-TAKEN.html",
+     "title": "Decisions taken (59)",
+     "sub": "Decisions made and recorded with who and when"
+    },
+    {
+     "href": "change-requests/CHANGE-REGISTER.html",
+     "title": "Change register",
+     "sub": "Customer change requests and internal changes, with effect, approval and steps to re-open"
+    },
+    {
+     "href": "ux/UX-INVENTORY-v0.1.html",
+     "title": "UX fidelity inventory",
+     "sub": "33 high-fidelity pages, 237 states and their UX test cases; one map per module"
+    },
+    {
+     "href": "MASTER-INDEX.html",
+     "title": "Master index",
+     "sub": "Every document of the project"
+    }
+   ]
+  }
+ ],
+ "module_table": {
+  "heading": "Modules",
+  "glob": "docs/modules/*/MODULE-HOME.md",
+  "epics_dir": "epics",
+  "epic_prefix": "EPIC-"
+ }
+}

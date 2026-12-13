@@ -1,0 +1,16 @@
+﻿Epic,Story,Test case,Scenario,State
+EPIC-AIG-01,US-AIG01-001,TC-AIG01-001-F01,Console load,Proposed
+EPIC-AIG-01,US-AIG01-002,TC-AIG01-002-F01,Console load,Proposed
+EPIC-AIG-01,US-AIG01-003,TC-AIG01-003-F01,Console load,Proposed
+EPIC-AIG-01,US-AIG01-004,TC-AIG01-004-F01,Gateway overhead on a provider call,Proposed
+EPIC-AIG-01,US-AIG01-004,TC-AIG01-004-F02,Read latency,Proposed
+EPIC-AIG-01,US-AIG01-004,TC-AIG01-004-F03,Write latency,Proposed
+EPIC-AIG-01,US-AIG01-006,TC-AIG01-006-F01,Read latency,Proposed
+EPIC-AIG-01,US-AIG01-006,TC-AIG01-006-F02,Write latency,Proposed
+EPIC-AIG-01,US-AIG01-007,TC-AIG01-007-F01,Read latency,Proposed
+EPIC-AIG-01,US-AIG01-007,TC-AIG01-007-F02,Write latency,Proposed
+EPIC-AIG-01,US-AIG01-009,TC-AIG01-009-F01,Read latency,Proposed
+EPIC-AIG-01,US-AIG01-011,TC-AIG01-011-F01,Read latency,Proposed
+EPIC-AIG-01,US-AIG01-011,TC-AIG01-011-F02,Write latency,Proposed
+EPIC-AIG-01,US-AIG01-012,TC-AIG01-012-F01,Read latency,Proposed
+EPIC-AIG-01,US-AIG01-012,TC-AIG01-012-F02,Write latency,Proposed

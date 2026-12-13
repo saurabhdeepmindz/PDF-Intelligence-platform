@@ -1,0 +1,347 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>SUBTASKS-US-PUB01-005-v0.1</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>SUBTASKS-US-PUB01-005-v0.1</h1><p>PDF Intelligence Platform</p><a class='btn' href='../../../subtasks-index.html'>Back</a></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-and-status'>1. Purpose and status</a></li><li><a href='#2-acceptance-criteria-and-tests'>2. Acceptance criteria and tests</a></li><li><a href='#3-what-must-exist-first'>3. What must exist first</a></li><li><a href='#4-work-order-test-first'>4. Work order (test first)</a></li><li><a href='#5-the-sub-tasks'>5. The sub-tasks</a><ul><li><a href='#st-pub01-005-be-02-themingwhitelabellingpolicy-policy'>ST-PUB01-005-BE-02 - ThemingWhiteLabellingPolicy (policy)</a></li><li><a href='#st-pub01-005-be-01-themingwhitelabellingrules-service'>ST-PUB01-005-BE-01 - ThemingWhiteLabellingRules (service)</a></li></ul></li><li><a href='#6-trace-of-the-storys-sub-tasks'>6. Trace of the story&#x27;s sub-tasks</a></li><li><a href='#7-rules-for-the-developer'>7. Rules for the developer</a></li><li><a href='#8-open-points'>8. Open points</a></li><li><a href='#9-version-history'>9. Version history</a></li></ul></nav><div class='wrap'><h1 id="sub-tasks-us-pub01-005-theming-white-labelling-platform-rules">Sub-tasks - US-PUB01-005 Theming &amp; white-labelling: platform rules</h1>
+<p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
+<h2 id="1-purpose-and-status">1. Purpose and status</h2>
+<p>Each card below is one piece of work a developer can pick up: it names the file, class and method, what to do, what it needs, the test written first and when it is done. The IDs were reserved by the LLD and are not changed here.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Story</td>
+<td>US-PUB01-005 - Theming &amp; white-labelling: platform rules (Backend)</td>
+</tr>
+<tr>
+<td>Epic</td>
+<td>EPIC-PUB-01 Publishing and document viewer (APIs)</td>
+</tr>
+<tr>
+<td>Built from</td>
+<td>Story set v0.1, LLD EPIC-PUB-01 v0.1 section 6.5, API contract draft v1.0.0-draft.1</td>
+</tr>
+<tr>
+<td>Sub-task cards</td>
+<td>2 (ST-PUB01-005-BE-01, ST-PUB01-005-BE-02)</td>
+</tr>
+<tr>
+<td>Contracts</td>
+<td>owns none; uses none</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td>Written in LLD Pass 2 (11 Dec 2026): <code>lld/EPIC-PUB-01/pseudo-code/</code>; each card names its file.</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>0.1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-acceptance-criteria-and-tests">2. Acceptance criteria and tests</h2>
+<p>Security criteria have one security test (S) each; the other criteria have the pair for the story type. Test IDs follow the story page.</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Meaning</th>
+<th>Jest case</th>
+<th>pytest case</th>
+<th>Made to pass by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PUB01-005-A01</td>
+<td>AC-PUB-19: Given the pre-requisites of section 7 are met and the caller has the right to use Theming &amp; white-labelling (VIEW-05); when the caller uses it, the ...</td>
+<td>TC-PUB01-005-J01</td>
+<td>TC-PUB01-005-P01</td>
+<td>ST-PUB01-005-BE-01</td>
+</tr>
+<tr>
+<td>PUB01-005-A02</td>
+<td>AC-PUB-20: Given the pre-requisites of section 7 are met and the caller has the right to use Theming &amp; white-labelling (VIEW-05); when the caller uses it, the ...</td>
+<td>TC-PUB01-005-J02</td>
+<td>TC-PUB01-005-P02</td>
+<td>ST-PUB01-005-BE-01</td>
+</tr>
+<tr>
+<td>PUB01-005-A03</td>
+<td>AC-PUB-21: Given the pre-requisites of section 7 are met and the caller has the right to use Theming &amp; white-labelling (VIEW-05); when the caller uses it, theme ...</td>
+<td>TC-PUB01-005-J03</td>
+<td>TC-PUB01-005-P03</td>
+<td>ST-PUB01-005-BE-01</td>
+</tr>
+<tr>
+<td>PUB01-005-A04</td>
+<td>AC-PUB-22: Given the pre-requisites of section 7 are met and the caller has the right to use Theming &amp; white-labelling (VIEW-05); when the caller uses it, a ...</td>
+<td>TC-PUB01-005-J04</td>
+<td>TC-PUB01-005-P04</td>
+<td>ST-PUB01-005-BE-01</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-what-must-exist-first">3. What must exist first</h2>
+<p>Shared classes from the Security Baseline epic. The cards call them and do not rebuild them. Until they exist, a stand-in with the same method keeps the work moving.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Built by sub-task</th>
+<th>Used by cards</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AccessGuard</td>
+<td>ST-PLT00-001-BE-03</td>
+<td>ST-PUB01-005-BE-01, ST-PUB01-005-BE-02</td>
+</tr>
+<tr>
+<td>AuditWriter</td>
+<td>ST-PLT00-004-BE-03</td>
+<td>ST-PUB01-005-BE-01, ST-PUB01-005-BE-02</td>
+</tr>
+<tr>
+<td>RequestValidator</td>
+<td>ST-PLT00-002-BE-03</td>
+<td>ST-PUB01-005-BE-01, ST-PUB01-005-BE-02</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-work-order-test-first">4. Work order (test first)</h2>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Sub-task</th>
+<th>Tests to write first</th>
+<th>Then write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ST-PUB01-005-BE-02</td>
+<td>own unit tests of the class</td>
+<td><code>ThemingWhiteLabellingPolicy</code>: the decision of each rule, no I/O</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ST-PUB01-005-BE-01</td>
+<td>TC-PUB01-005-J01, TC-PUB01-005-J02, TC-PUB01-005-J03, TC-PUB01-005-J04</td>
+<td><code>ThemingWhiteLabellingRules</code>: one method per requirement of the story (see the steps ...</td>
+</tr>
+</tbody>
+</table>
+<p>The last card, ST-PUB01-005-BE-01, also closes the story's tests: it holds the story's test files and the final run of all cases in section 2. The LLD reserves no separate test-pack ID; see section 8.</p>
+<h2 id="5-the-sub-tasks">5. The sub-tasks</h2>
+<h3 id="st-pub01-005-be-02-themingwhitelabellingpolicy-policy">ST-PUB01-005-BE-02 - ThemingWhiteLabellingPolicy (policy)</h3>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relative size</td>
+<td>Small</td>
+</tr>
+<tr>
+<td>Files</td>
+<td>backend/libs/publishing/src/policies/theming-white-labelling.policy.ts</td>
+</tr>
+<tr>
+<td>Classes and methods</td>
+<td><code>ThemingWhiteLabellingPolicy</code>: the decision of each rule, no I/O</td>
+</tr>
+<tr>
+<td>What to do</td>
+<td>Write the decision of each rule as a pure function with no I/O; test it with a table of cases.</td>
+</tr>
+<tr>
+<td>Depends on</td>
+<td>none inside this story</td>
+</tr>
+<tr>
+<td>Test first</td>
+<td>own unit tests of the class; they carry the story and the criterion (written from the criterion before the code; supporting tests carry the same story ID)</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td><code>lld/EPIC-PUB-01/pseudo-code/backend/libs/publishing/src/policies/theming-white-labelling.policy.ts</code> (status pseudo, written in LLD Pass 2). Copy it first and keep the <code>@status</code> and <code>@lld</code> tags.</td>
+</tr>
+<tr>
+<td>Prevention checks</td>
+<td>Identifiers in the path: not applicable (not a route); Rollback test: not applicable (no write); Date rule: not applicable (no date comparison in the story rules); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story)</td>
+</tr>
+<tr>
+<td>Done when</td>
+<td>the unit tests of the class pass; the class is under its size limits; the trace tags name story US-PUB01-005 and the contracts</td>
+</tr>
+</tbody>
+</table>
+<h3 id="st-pub01-005-be-01-themingwhitelabellingrules-service">ST-PUB01-005-BE-01 - ThemingWhiteLabellingRules (service)</h3>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relative size</td>
+<td>Small</td>
+</tr>
+<tr>
+<td>Files</td>
+<td>backend/libs/publishing/src/services/theming-white-labelling.rules.ts</td>
+</tr>
+<tr>
+<td>Classes and methods</td>
+<td><code>ThemingWhiteLabellingRules</code>: one method per requirement of the story (see the steps table)</td>
+</tr>
+<tr>
+<td>What to do</td>
+<td>Write the use cases: checkFR102_1: Apply requirement FR-102.1 inside the operations that call it; checkFR102_2: Apply requirement FR-102.2 inside the operations that call it; checkFR102_3: Apply requirement FR-102.3 inside the operations that call it; checkFR102_4: Apply requirement FR-102.4 inside the operations that call it. Keep each method under 30 lines and the class under 250.</td>
+</tr>
+<tr>
+<td>Depends on</td>
+<td>AccessGuard.canActivate, AuditWriter.write</td>
+</tr>
+<tr>
+<td>Test first</td>
+<td>TC-PUB01-005-J01/TC-PUB01-005-P01, TC-PUB01-005-J02/TC-PUB01-005-P02, TC-PUB01-005-J03/TC-PUB01-005-P03, TC-PUB01-005-J04/TC-PUB01-005-P04 (written from the criterion before the code; supporting tests carry the same story ID)</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td><code>lld/EPIC-PUB-01/pseudo-code/backend/libs/publishing/src/services/theming-white-labelling.rules.ts</code> (status pseudo, written in LLD Pass 2). Copy it first and keep the <code>@status</code> and <code>@lld</code> tags.</td>
+</tr>
+<tr>
+<td>Prevention checks</td>
+<td>Identifiers in the path: not applicable (no identifier in a path in this card); Rollback test: not applicable (no multi-row write in this card); Date rule: not applicable (no date comparison in the story rules); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story)</td>
+</tr>
+<tr>
+<td>Done when</td>
+<td>TC-PUB01-005-J01/TC-PUB01-005-P01, TC-PUB01-005-J02/TC-PUB01-005-P02, TC-PUB01-005-J03/TC-PUB01-005-P03, TC-PUB01-005-J04/TC-PUB01-005-P04 pass; the class is under its size limits; the trace tags name story US-PUB01-005 and the contracts</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-trace-of-the-storys-sub-tasks">6. Trace of the story's sub-tasks</h2>
+<table>
+<thead>
+<tr>
+<th>Epic criterion</th>
+<th>Test cases</th>
+<th>Sub-task</th>
+<th>File</th>
+<th>LLD section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AC-PUB-19</td>
+<td>TC-PUB01-005-J01, TC-PUB01-005-P01</td>
+<td>ST-PUB01-005-BE-01</td>
+<td>backend/libs/publishing/src/services/theming-white-labelling.rules.ts</td>
+<td>LLD EPIC-PUB-01 section 6.5</td>
+</tr>
+<tr>
+<td>AC-PUB-20</td>
+<td>TC-PUB01-005-J02, TC-PUB01-005-P02</td>
+<td>ST-PUB01-005-BE-01</td>
+<td>backend/libs/publishing/src/services/theming-white-labelling.rules.ts</td>
+<td>LLD EPIC-PUB-01 section 6.5</td>
+</tr>
+<tr>
+<td>AC-PUB-21</td>
+<td>TC-PUB01-005-J03, TC-PUB01-005-P03</td>
+<td>ST-PUB01-005-BE-01</td>
+<td>backend/libs/publishing/src/services/theming-white-labelling.rules.ts</td>
+<td>LLD EPIC-PUB-01 section 6.5</td>
+</tr>
+<tr>
+<td>AC-PUB-22</td>
+<td>TC-PUB01-005-J04, TC-PUB01-005-P04</td>
+<td>ST-PUB01-005-BE-01</td>
+<td>backend/libs/publishing/src/services/theming-white-labelling.rules.ts</td>
+<td>LLD EPIC-PUB-01 section 6.5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-rules-for-the-developer">7. Rules for the developer</h2>
+<ol>
+<li>Start from the copied pseudo-code when it exists; until then start from the LLD file table.</li>
+<li>Write the test first, from the criterion; watch it fail; then write the code.</li>
+<li>When the code differs from the LLD, update the LLD in the same piece of work and raise its version.</li>
+<li>Status values of a class: <code>pseudo</code>, <code>elaborated</code>, <code>built</code>. A class that carries a security control is not <code>built</code> until its security test passes.</li>
+<li>No secrets, keys, passwords or personal data in logs, tests or screenshots; use the synthetic test data of the project.</li>
+<li>Keep to the class limits (250 lines a class, 30 lines a method) and call shared classes through their library door.</li>
+</ol>
+<h2 id="8-open-points">8. Open points</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Point</th>
+<th>Suggested answer</th>
+<th>Decision made</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test-pack card</td>
+<td>The LLD reserves no separate test-pack sub-task for this story. Suggested: the last card above closes the tests; add a <code>-TS</code> card in LLD v0.2 if the team prefers a separate one.</td>
+<td><span class="blue">Last card closes the tests</span></td>
+<td>Open</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td>Resolved 11 Dec 2026: the pseudo-code is written (LLD Pass 2); cards name their files.</td>
+<td>Bodies are TODO steps; <code>/prd</code> elaborates them</td>
+<td>Closed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-version-history">9. Version history</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>11 Dec 2026</td>
+<td>First draft generated from the story, the LLD slice and the control table; for review</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

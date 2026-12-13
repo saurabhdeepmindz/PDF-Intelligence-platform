@@ -1,0 +1,91 @@
+{
+  "project_slug": "pdf-intelligence-platform",
+  "registry": "REGISTRY_HOST/pdf-intelligence",
+  "node_image": "node:22",
+  "python_image": "python:3.12",
+  "docs_dir": "docs",
+  "repo_host": "github",
+  "areas": {
+    "node": [
+      "backend",
+      "frontend"
+    ],
+    "python": [
+      "ai"
+    ]
+  },
+  "services": [
+    {
+      "name": "event-worker",
+      "kind": "node",
+      "context": "backend",
+      "app": "event-worker",
+      "port": 3000
+    },
+    {
+      "name": "platform-api",
+      "kind": "node",
+      "context": "backend",
+      "app": "platform-api",
+      "port": 3000
+    },
+    {
+      "name": "ai-gateway",
+      "kind": "python",
+      "context": "ai",
+      "app": "ai_gateway",
+      "port": 8000
+    },
+    {
+      "name": "ai-worker",
+      "kind": "python",
+      "context": "ai",
+      "app": "ai_worker",
+      "port": 8000
+    },
+    {
+      "name": "doc-worker",
+      "kind": "python",
+      "context": "ai",
+      "app": "doc_worker",
+      "port": 8000
+    },
+    {
+      "name": "pipeline-orchestrator",
+      "kind": "python",
+      "context": "ai",
+      "app": "pipeline_orchestrator",
+      "port": 8000
+    },
+    {
+      "name": "search-service",
+      "kind": "python",
+      "context": "ai",
+      "app": "search_service",
+      "port": 8000
+    },
+    {
+      "name": "console-web",
+      "kind": "next",
+      "context": "frontend",
+      "app": ".",
+      "port": 3000
+    }
+  ],
+  "criteria": {
+    "A06-audit": "AC-SEC-PLT-32",
+    "A06-lock": "AC-SEC-PLT-33",
+    "A06-sbom": "AC-SEC-PLT-34",
+    "A06-hash": "AC-SEC-PLT-35",
+    "A06-rules": "AC-SEC-PLT-36",
+    "A08-build": "AC-SEC-PLT-43"
+  },
+  "story": "US-PLT00-005",
+  "lld_file": "docs/modules/PLT/lld/LLD-EPIC-PLT-00-security-baseline-v0.1.md",
+  "demo_deploy": {
+    "target": "railway",
+    "config": "deploy/railway/railway.services.json",
+    "script": "deploy/railway/deploy.sh",
+    "note": "added 13 Dec 2026 (ICR-03); not run, no code yet"
+  }
+}

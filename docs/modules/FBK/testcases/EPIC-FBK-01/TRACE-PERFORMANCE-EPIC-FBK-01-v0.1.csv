@@ -1,0 +1,8 @@
+﻿Epic,Story,Test case,Scenario,State
+EPIC-FBK-01,US-FBK01-001,TC-FBK01-001-F01,Console load,Proposed
+EPIC-FBK-01,US-FBK01-002,TC-FBK01-002-F01,Write latency,Proposed
+EPIC-FBK-01,US-FBK01-005,TC-FBK01-005-F01,Write latency,Proposed
+EPIC-FBK-01,US-FBK01-006,TC-FBK01-006-F01,Write latency,Proposed
+EPIC-FBK-01,US-FBK01-008,TC-FBK01-008-F01,Read latency,Proposed
+EPIC-FBK-01,US-FBK01-009,TC-FBK01-009-F01,Write latency,Proposed
+EPIC-FBK-01,US-FBK01-010,TC-FBK01-010-F01,Write latency,Proposed

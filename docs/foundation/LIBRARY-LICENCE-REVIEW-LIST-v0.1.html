@@ -1,0 +1,118 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Library licence review list</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Library licence review list</h1><p>PDF Intelligence Platform</p></div></header><div class='layout nomenu'><div class='wrap'><h1 id="pdf-and-ocr-library-licence-review-list-for-legal-dec-05">PDF and OCR library licence review: list for legal (DEC-05)</h1>
+<p>Version 0.1 - 13 December 2026. Written for: the person who reviews licences for Deepmindz. Source: HLD v1.5 section 9 and section 7 (doc-worker). <strong>The licence column is what the author remembers; it is not verified. Legal confirms each row from the licence text of the exact version chosen.</strong> This list does not say that any library is acceptable.</p>
+<p>Question to answer for each row: may the platform be shipped to a tenant (hosted form, and the on-premise form where the tenant receives images) under this licence without passing on a commercial licence (DEC-56) or opening our own source?</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Library or tool</th>
+<th>Used for</th>
+<th>Licence to check</th>
+<th>Why it needs a look</th>
+<th>Answer (legal)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>pypdf</td>
+<td>Reading PDFs</td>
+<td>BSD-style</td>
+<td>Low risk expected</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>pdfplumber (with pdfminer.six)</td>
+<td>Reading text, tables</td>
+<td>MIT</td>
+<td>Low risk expected</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>pikepdf</td>
+<td>Repair, merge, split, protect</td>
+<td>MPL-2.0</td>
+<td>File-level terms if we change the library itself</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>qpdf</td>
+<td>Repair, merge, split, protect</td>
+<td>Apache-2.0 (older versions differ)</td>
+<td>Check the version</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Tesseract</td>
+<td>Text recognition</td>
+<td>Apache-2.0</td>
+<td>Language data files have their own terms</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>OCRmyPDF</td>
+<td>Searchable PDF output</td>
+<td>MPL-2.0</td>
+<td>It calls other programs (see row 8)</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Camelot</td>
+<td>Tables</td>
+<td>MIT</td>
+<td>Some modes need Ghostscript (row 8)</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Ghostscript</td>
+<td>Used by OCRmyPDF and Camelot</td>
+<td>AGPL or a commercial licence</td>
+<td><strong>Highest risk</strong>: network-use and source-offer terms; confirm whether it is needed at all, or use a replacement</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>ClamAV</td>
+<td>Malware scan</td>
+<td>GPL-2.0</td>
+<td>Runs as a separate daemon in the cluster; the on-premise image would carry it</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Any PDF library that "allows commercial redistribution" (HLD 9, still unnamed)</td>
+<td>Reading, drawing, redaction</td>
+<td>To be named</td>
+<td>Libraries such as PyMuPDF are under AGPL and are <strong>not</strong> chosen</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-the-answer-changes">What the answer changes</h2>
+<ul>
+<li>A row that fails: pick a replacement behind the adapter (HLD lists OCR and malware scan as replaceable adapters) and record it in the decision register.</li>
+<li>Row 8 decides whether Camelot and OCRmyPDF stay as they are.</li>
+<li>When all rows are answered, close DEC-05 and add the licence table to the next HLD version.</li>
+</ul></div></div><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

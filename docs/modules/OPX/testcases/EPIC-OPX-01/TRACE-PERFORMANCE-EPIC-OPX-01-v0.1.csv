@@ -1,0 +1,6 @@
+﻿Epic,Story,Test case,Scenario,State
+EPIC-OPX-01,US-OPX01-001,TC-OPX01-001-F01,Read latency,Proposed
+EPIC-OPX-01,US-OPX01-004,TC-OPX01-004-F01,Ten times the launch load,Proposed
+EPIC-OPX-01,US-OPX01-005,TC-OPX01-005-F01,Loss of a service instance,Proposed
+EPIC-OPX-01,US-OPX01-005,TC-OPX01-005-F02,Backup restore,Proposed
+EPIC-OPX-01,US-OPX01-006,TC-OPX01-006-F01,Zero-downtime upgrade,Proposed

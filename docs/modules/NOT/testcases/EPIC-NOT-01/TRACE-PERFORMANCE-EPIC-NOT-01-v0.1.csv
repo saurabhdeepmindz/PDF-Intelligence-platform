@@ -1,0 +1,9 @@
+﻿Epic,Story,Test case,Scenario,State
+EPIC-NOT-01,US-NOT01-001,TC-NOT01-001-F01,Console load,Proposed
+EPIC-NOT-01,US-NOT01-002,TC-NOT01-002-F01,Read latency,Proposed
+EPIC-NOT-01,US-NOT01-003,TC-NOT01-003-F01,Read latency,Proposed
+EPIC-NOT-01,US-NOT01-003,TC-NOT01-003-F02,Write latency,Proposed
+EPIC-NOT-01,US-NOT01-006,TC-NOT01-006-F01,Read latency,Proposed
+EPIC-NOT-01,US-NOT01-006,TC-NOT01-006-F02,Write latency,Proposed
+EPIC-NOT-01,US-NOT01-007,TC-NOT01-007-F01,Read latency,Proposed
+EPIC-NOT-01,US-NOT01-007,TC-NOT01-007-F02,Write latency,Proposed

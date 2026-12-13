@@ -1,0 +1,1908 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>TESTCASES-FUNCTIONAL-EPIC-DEV-01-v0.1</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>TESTCASES-FUNCTIONAL-EPIC-DEV-01-v0.1</h1><p>PDF Intelligence Platform</p><a class='btn' href='../../../testcases-index.html'>Back</a></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-and-how-to-read-this'>1. Purpose and how to read this</a></li><li><a href='#2-test-data-sets-used'>2. Test data sets used</a></li><li><a href='#3-criterion-cases-j-p-e'>3. Criterion cases (J, P, E)</a><ul><li><a href='#us-dev01-001-developer-portal-screen-frontend'>US-DEV01-001 - Developer Portal screen (Frontend)</a></li><li><a href='#us-dev01-002-api-versions-and-limits-screen-frontend'>US-DEV01-002 - API Versions and Limits screen (Frontend)</a></li><li><a href='#us-dev01-003-language-sdks-platform-rules-backend'>US-DEV01-003 - Language SDKs: platform rules (Backend)</a></li><li><a href='#us-dev01-004-rest-api-platform-rules-backend'>US-DEV01-004 - REST API: platform rules (Backend)</a></li><li><a href='#us-dev01-005-embeddable-ui-components-platform-rules-backend'>US-DEV01-005 - Embeddable UI components: platform rules (Backend)</a></li><li><a href='#us-dev01-006-embedded-in-process-mode-platform-rules-backend'>US-DEV01-006 - Embedded / in-process mode: platform rules (Backend)</a></li><li><a href='#us-dev01-007-api-keys-oauth-clients-server-rules-backend'>US-DEV01-007 - API keys &amp; OAuth clients: server rules (Backend)</a></li><li><a href='#us-dev01-008-developer-portal-docs-server-rules-backend'>US-DEV01-008 - Developer portal &amp; docs: server rules (Backend)</a></li><li><a href='#us-dev01-009-api-versioning-backward-compatibility-server-rules-backend'>US-DEV01-009 - API versioning &amp; backward compatibility: server rules (Backend)</a></li><li><a href='#us-dev01-010-cli-tool-platform-rules-backend'>US-DEV01-010 - CLI tool: platform rules (Backend)</a></li><li><a href='#us-dev01-011-idempotency-rate-limit-headers-server-rules-backend'>US-DEV01-011 - Idempotency &amp; rate-limit headers: server rules (Backend)</a></li></ul></li><li><a href='#4-negative-and-error-cases-n'>4. Negative and error cases (N)</a></li><li><a href='#5-validation-cases-v'>5. Validation cases (V)</a></li><li><a href='#6-contract-cases-c'>6. Contract cases (C)</a></li><li><a href='#7-dialog-keyboard-matrix-k'>7. Dialog keyboard matrix (K)</a></li><li><a href='#8-case-docblock-every-test-starts-like-this'>8. Case docblock (every test starts like this)</a></li><li><a href='#9-closing-a-gap-and-open-points'>9. Closing a gap and open points</a></li><li><a href='#10-version-history'>10. Version history</a></li></ul></nav><div class='wrap'><h1 id="functional-test-cases-epic-dev-01-developer-portal-api-versions-limits-and-oauth-clients">Functional test cases - EPIC-DEV-01 Developer portal, API versions, limits and OAuth clients</h1>
+<p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
+<h2 id="1-purpose-and-how-to-read-this">1. Purpose and how to read this</h2>
+<p>This document says, for each functional test case of the epic, what it does, what it expects, which data it needs and which sub-task makes it pass. The case list and the trace are those of the core test-case document; nothing is renamed. A case is a plan until a test with its <code>@tc</code> tag exists.</p>
+<p>Letters: J Jest or Vitest unit, P pytest API, E Playwright browser (the same IDs as the story test plan); N negative or error, V validation, C contract, K keyboard (dialogs). Security (S) and workflow (W) cases are written in their own steps.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Epic</td>
+<td>EPIC-DEV-01 Developer portal, API versions, limits and OAuth clients</td>
+</tr>
+<tr>
+<td>Stories</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>Core test-case document v0.1, stories v0.1, sub-task documents v0.1, high-fidelity pages, test data sets T1 to T6</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td>Not yet written; the case docblock below is what each test starts from</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-test-data-sets-used">2. Test data sets used</h2>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 Accounts by actor</td>
+<td>Every case: the demo account of the role in the Given step</td>
+</tr>
+<tr>
+<td>T2 Tenants and workspaces</td>
+<td>Tenant separation and any case that names another tenant</td>
+</tr>
+<tr>
+<td>T3 States</td>
+<td>Error and edge cases: suspended, being deleted, locked and similar states</td>
+</tr>
+<tr>
+<td>T4 Platform masters</td>
+<td>Plans, the stub AI provider and the golden-set shell</td>
+</tr>
+<tr>
+<td>T5 Sample documents</td>
+<td>Upload, validation, extraction, OCR, table, form and error cases (synthetic files only)</td>
+</tr>
+<tr>
+<td>T6 Volumes</td>
+<td>List, search and paging cases; built only when asked (--sets T6)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-criterion-cases-j-p-e">3. Criterion cases (J, P, E)</h2>
+<h3 id="us-dev01-001-developer-portal-screen-frontend">US-DEV01-001 - Developer Portal screen (Frontend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-001-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-20-01</td>
+<td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: Tabs Guides / Sandbox; then switches tab.</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>switches tab.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-E01</td>
+<td>Playwright browser</td>
+<td>AC-PADM-20-01</td>
+<td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: Tabs Guides / Sandbox; then switches tab.</td>
+<td>Playwright in the browser on the HF page HF-PADM-20-developer-portal.html, screenshot kept</td>
+<td>switches tab.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-20-02</td>
+<td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: New guide / Edit; then drawer with validation; saves; ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>drawer with validation; saves; highlights; audit row. Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-E02</td>
+<td>Playwright browser</td>
+<td>AC-PADM-20-02</td>
+<td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: New guide / Edit; then drawer with validation; saves; ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-20-developer-portal.html, screenshot kept</td>
+<td>drawer with validation; saves; highlights; audit row. Audit entry written.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-20-03</td>
+<td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: Published toggle; then publish or unpublish a guide; audit row.</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>publish or unpublish a guide; audit row. Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-E03</td>
+<td>Playwright browser</td>
+<td>AC-PADM-20-03</td>
+<td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: Published toggle; then publish or unpublish a guide; audit row.</td>
+<td>Playwright in the browser on the HF page HF-PADM-20-developer-portal.html, screenshot kept</td>
+<td>publish or unpublish a guide; audit row. Audit entry written.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-J04</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-20-04</td>
+<td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: Row menu &gt; Delete guide; then confirm, removes.</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>confirm, removes. Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-E04</td>
+<td>Playwright browser</td>
+<td>AC-PADM-20-04</td>
+<td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: Row menu &gt; Delete guide; then confirm, removes.</td>
+<td>Playwright in the browser on the HF page HF-PADM-20-developer-portal.html, screenshot kept</td>
+<td>confirm, removes. Audit entry written.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-J05</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-20-05</td>
+<td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: Reset now; then confirm, records reset time, audit row.</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>confirm, records reset time, audit row. Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-E05</td>
+<td>Playwright browser</td>
+<td>AC-PADM-20-05</td>
+<td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: Reset now; then confirm, records reset time, audit row.</td>
+<td>Playwright in the browser on the HF page HF-PADM-20-developer-portal.html, screenshot kept</td>
+<td>confirm, records reset time, audit row. Audit entry written.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-J06</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-20-06</td>
+<td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: Who may see the portal toggles; then confirm for public; audit ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>confirm for public; audit row. Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-E06</td>
+<td>Playwright browser</td>
+<td>AC-PADM-20-06</td>
+<td>Given Platform administrator (Full) is on the Developer Portal screen, when they use: Who may see the portal toggles; then confirm for public; audit ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-20-developer-portal.html, screenshot kept</td>
+<td>confirm for public; audit row. Audit entry written.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-J07</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-20-07</td>
+<td>Given the Developer Portal screen is open for an allowed role; then applies to (Column): The platform version each guide applies to.</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>applies to (Column): The platform version each guide applies to.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-001-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-E07</td>
+<td>Playwright browser</td>
+<td>AC-PADM-20-07</td>
+<td>Given the Developer Portal screen is open for an allowed role; then applies to (Column): The platform version each guide applies to.</td>
+<td>Playwright in the browser on the HF page HF-PADM-20-developer-portal.html, screenshot kept</td>
+<td>applies to (Column): The platform version each guide applies to.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-001-FE-01</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-dev01-002-api-versions-and-limits-screen-frontend">US-DEV01-002 - API Versions and Limits screen (Frontend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-002-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-21-01</td>
+<td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Tabs Versions / Rate limits; then switch tab.</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>switch tab.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-E01</td>
+<td>Playwright browser</td>
+<td>AC-PADM-21-01</td>
+<td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Tabs Versions / Rate limits; then switch tab.</td>
+<td>Playwright in the browser on the HF page HF-PADM-21-api-versions-and-limits.html, screenshot kept</td>
+<td>switch tab.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-21-02</td>
+<td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Add a version; then drawer with version name (format and ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>drawer with version name (format and duplicate checks); optionally makes it current, with a confirm that deprecates the old one; ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-E02</td>
+<td>Playwright browser</td>
+<td>AC-PADM-21-02</td>
+<td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Add a version; then drawer with version name (format and ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-21-api-versions-and-limits.html, screenshot kept</td>
+<td>drawer with version name (format and duplicate checks); optionally makes it current, with a confirm that deprecates the old one; ...</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-21-03</td>
+<td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Change log; then drawer with sample change-log entries.</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>drawer with sample change-log entries. Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-E03</td>
+<td>Playwright browser</td>
+<td>AC-PADM-21-03</td>
+<td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Change log; then drawer with sample change-log entries.</td>
+<td>Playwright in the browser on the HF page HF-PADM-21-api-versions-and-limits.html, screenshot kept</td>
+<td>drawer with sample change-log entries. Audit entry written.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-J04</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-21-04</td>
+<td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Row menu &gt; Deprecate this version; then confirm, then ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>confirm, then status Deprecated with end date from the support period.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-E04</td>
+<td>Playwright browser</td>
+<td>AC-PADM-21-04</td>
+<td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Row menu &gt; Deprecate this version; then confirm, then ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-21-api-versions-and-limits.html, screenshot kept</td>
+<td>confirm, then status Deprecated with end date from the support period.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-J05</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-21-05</td>
+<td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Minimum support period; then dropdown; saved with toast.</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>dropdown; saved with toast.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-E05</td>
+<td>Playwright browser</td>
+<td>AC-PADM-21-05</td>
+<td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Minimum support period; then dropdown; saved with toast.</td>
+<td>Playwright in the browser on the HF page HF-PADM-21-api-versions-and-limits.html, screenshot kept</td>
+<td>dropdown; saved with toast.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-J06</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-21-06</td>
+<td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Rate limits &gt; Edit; then drawer with per-minute and ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>drawer with per-minute and per-day validation; saved with toast.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-E06</td>
+<td>Playwright browser</td>
+<td>AC-PADM-21-06</td>
+<td>Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Rate limits &gt; Edit; then drawer with per-minute and ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-21-api-versions-and-limits.html, screenshot kept</td>
+<td>drawer with per-minute and per-day validation; saved with toast.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-J07</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-21-07</td>
+<td>Given the API Versions and Limits screen is open for an allowed role; then ends (Column): The end date of a deprecated version.</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>ends (Column): The end date of a deprecated version.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-E07</td>
+<td>Playwright browser</td>
+<td>AC-PADM-21-07</td>
+<td>Given the API Versions and Limits screen is open for an allowed role; then ends (Column): The end date of a deprecated version.</td>
+<td>Playwright in the browser on the HF page HF-PADM-21-api-versions-and-limits.html, screenshot kept</td>
+<td>ends (Column): The end date of a deprecated version.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-J08</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-21-08</td>
+<td>Given the API Versions and Limits screen is open for an allowed role; then deprecation policy (Field): How long an old version is supported.</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>deprecation policy (Field): How long an old version is supported.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-E08</td>
+<td>Playwright browser</td>
+<td>AC-PADM-21-08</td>
+<td>Given the API Versions and Limits screen is open for an allowed role; then deprecation policy (Field): How long an old version is supported.</td>
+<td>Playwright in the browser on the HF page HF-PADM-21-api-versions-and-limits.html, screenshot kept</td>
+<td>deprecation policy (Field): How long an old version is supported.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-J09</td>
+<td>Jest or Vitest unit</td>
+<td>AC-PADM-21-09</td>
+<td>Given the API Versions and Limits screen is open for an allowed role; then headers and repeats (Note): Every response shows the limit and what is ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>headers and repeats (Note): Every response shows the limit and what is left; a repeated request is carried out once.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-002-FE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-E09</td>
+<td>Playwright browser</td>
+<td>AC-PADM-21-09</td>
+<td>Given the API Versions and Limits screen is open for an allowed role; then headers and repeats (Note): Every response shows the limit and what is ...</td>
+<td>Playwright in the browser on the HF page HF-PADM-21-api-versions-and-limits.html, screenshot kept</td>
+<td>headers and repeats (Note): Every response shows the limit and what is left; a repeated request is carried out once.</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-002-FE-01</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-dev01-003-language-sdks-platform-rules-backend">US-DEV01-003 - Language SDKs: platform rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-003-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses it, the platform will ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-003-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-P01</td>
+<td>pytest API</td>
+<td>AC-DEV-01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses it, the platform will ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-003-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses it, the platform will ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-003-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-P02</td>
+<td>pytest API</td>
+<td>AC-DEV-02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses it, the platform will ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-003-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses it, every SDK will ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-003-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-P03</td>
+<td>pytest API</td>
+<td>AC-DEV-03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses it, every SDK will ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-003-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-J04</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses it, every SDK will be ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-003-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-P04</td>
+<td>pytest API</td>
+<td>AC-DEV-04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses it, every SDK will be ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-003-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-J05</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-05</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses it, the SDKs will be ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-003-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-P05</td>
+<td>pytest API</td>
+<td>AC-DEV-05</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses it, the SDKs will be ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01); when the caller uses ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-003-BE-01</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-dev01-004-rest-api-platform-rules-backend">US-DEV01-004 - REST API: platform rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-004-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-06</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, the platform will ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-004-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-P01</td>
+<td>pytest API</td>
+<td>AC-DEV-06</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, the platform will ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, the ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-004-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-07</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, the platform will ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-004-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-P02</td>
+<td>pytest API</td>
+<td>AC-DEV-07</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, the platform will ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, the ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-004-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-08</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, every response will use ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-004-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-P03</td>
+<td>pytest API</td>
+<td>AC-DEV-08</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, every response will use ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-004-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-J04</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-09</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, long lists will be ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-004-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-P04</td>
+<td>pytest API</td>
+<td>AC-DEV-09</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, long lists will be ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-004-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-J05</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-10</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, every request will be ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-004-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-P05</td>
+<td>pytest API</td>
+<td>AC-DEV-10</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, every request will be ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02); when the caller uses it, ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-004-BE-01</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-dev01-005-embeddable-ui-components-platform-rules-backend">US-DEV01-005 - Embeddable UI components: platform rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-005-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-11</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the caller uses it, the ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-005-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-005-P01</td>
+<td>pytest API</td>
+<td>AC-DEV-11</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the caller uses it, the ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-005-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-005-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-12</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the caller uses it, each ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-005-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-005-P02</td>
+<td>pytest API</td>
+<td>AC-DEV-12</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the caller uses it, each ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-005-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-005-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-13</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the caller uses it, the ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-005-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-005-P03</td>
+<td>pytest API</td>
+<td>AC-DEV-13</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the caller uses it, the ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-005-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-005-J04</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-14</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the caller uses it, the ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-005-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-005-P04</td>
+<td>pytest API</td>
+<td>AC-DEV-14</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the caller uses it, the ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03); when the ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-005-BE-01</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-dev01-006-embedded-in-process-mode-platform-rules-backend">US-DEV01-006 - Embedded / in-process mode: platform rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-006-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-15</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the caller uses it, the ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-006-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-006-P01</td>
+<td>pytest API</td>
+<td>AC-DEV-15</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the caller uses it, the ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-006-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-006-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-16</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the caller uses it, the ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-006-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-006-P02</td>
+<td>pytest API</td>
+<td>AC-DEV-16</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the caller uses it, the ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-006-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-006-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-17</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the caller uses it, the ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-006-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-006-P03</td>
+<td>pytest API</td>
+<td>AC-DEV-17</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the caller uses it, the ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-006-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-006-J04</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-18</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the caller uses it, the ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-006-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-006-P04</td>
+<td>pytest API</td>
+<td>AC-DEV-18</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the caller uses it, the ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04); when the ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-006-BE-01</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-dev01-007-api-keys-oauth-clients-server-rules-backend">US-DEV01-007 - API keys &amp; OAuth clients: server rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-007-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-19</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the caller uses it, a ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the ... Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-007-BE-02</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-P01</td>
+<td>pytest API</td>
+<td>AC-DEV-19</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the caller uses it, a ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-ACC-09, API-ACC-10</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the ... Audit entry written.</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-007-BE-02</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-20</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the caller uses it, ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-007-BE-02</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-P02</td>
+<td>pytest API</td>
+<td>AC-DEV-20</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the caller uses it, ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-ACC-09, API-ACC-10</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-007-BE-02</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-21</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the caller uses it, a ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the ... Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-007-BE-02</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-P03</td>
+<td>pytest API</td>
+<td>AC-DEV-21</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the caller uses it, a ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-ACC-09, API-ACC-10</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the ... Audit entry written.</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-007-BE-02</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-J04</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-22</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the caller uses it, each ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-007-BE-02</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-P04</td>
+<td>pytest API</td>
+<td>AC-DEV-22</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the caller uses it, each ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-ACC-09, API-ACC-10</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-007-BE-02</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-J05</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-23</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the caller uses it, the ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-007-BE-02</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-P05</td>
+<td>pytest API</td>
+<td>AC-DEV-23</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the caller uses it, the ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-ACC-09, API-ACC-10</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API keys &amp; OAuth clients (DEV-05); when the ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-007-BE-02</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-dev01-008-developer-portal-docs-server-rules-backend">US-DEV01-008 - Developer portal &amp; docs: server rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-008-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-24</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Developer portal &amp; docs (DEV-06); when the caller uses it, the ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Developer portal &amp; docs (DEV-06); when the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-008-BE-02</td>
+</tr>
+<tr>
+<td>TC-DEV01-008-P01</td>
+<td>pytest API</td>
+<td>AC-DEV-24</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Developer portal &amp; docs (DEV-06); when the caller uses it, the ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-DEV-03, API-DEV-04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Developer portal &amp; docs (DEV-06); when the ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-008-BE-02</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-dev01-009-api-versioning-backward-compatibility-server-rules-backend">US-DEV01-009 - API versioning &amp; backward compatibility: server rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-009-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-25</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API versioning &amp; backward compatibility (DEV-07); when the caller ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API versioning &amp; backward compatibility ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-009-BE-02</td>
+</tr>
+<tr>
+<td>TC-DEV01-009-P01</td>
+<td>pytest API</td>
+<td>AC-DEV-25</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API versioning &amp; backward compatibility (DEV-07); when the caller ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-DEV-01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API versioning &amp; backward compatibility ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-009-BE-02</td>
+</tr>
+<tr>
+<td>TC-DEV01-009-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-26</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API versioning &amp; backward compatibility (DEV-07); when the caller ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API versioning &amp; backward compatibility ... Audit entry written.</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-009-BE-02</td>
+</tr>
+<tr>
+<td>TC-DEV01-009-P02</td>
+<td>pytest API</td>
+<td>AC-DEV-26</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API versioning &amp; backward compatibility (DEV-07); when the caller ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-DEV-01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use API versioning &amp; backward compatibility ... Audit entry written.</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-009-BE-02</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-dev01-010-cli-tool-platform-rules-backend">US-DEV01-010 - CLI tool: platform rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-010-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-27</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, the platform will ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-010-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-010-P01</td>
+<td>pytest API</td>
+<td>AC-DEV-27</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, the platform will ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, the ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-010-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-010-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-28</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, the tool will use the ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-010-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-010-P02</td>
+<td>pytest API</td>
+<td>AC-DEV-28</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, the tool will use the ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, the ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-010-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-010-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-29</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, the tool will print ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, the ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-010-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-010-P03</td>
+<td>pytest API</td>
+<td>AC-DEV-29</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, the tool will print ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, the ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-010-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-010-J04</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-30</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, a command that fails ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, a ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-010-BE-01</td>
+</tr>
+<tr>
+<td>TC-DEV01-010-P04</td>
+<td>pytest API</td>
+<td>AC-DEV-30</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, a command that fails ...</td>
+<td>pytest call to the test-mode API as the role of Given</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08); when the caller uses it, a ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-010-BE-01</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-dev01-011-idempotency-rate-limit-headers-server-rules-backend">US-DEV01-011 - Idempotency &amp; rate-limit headers: server rules (Backend)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Layer</th>
+<th>Epic criterion</th>
+<th>Given / when (meaning)</th>
+<th>How it runs</th>
+<th>Expected</th>
+<th>Data</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-011-J01</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-31</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency &amp; rate-limit headers (DEV-09); when the caller uses it, ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency &amp; rate-limit headers (DEV-09); when ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-011-BE-02</td>
+</tr>
+<tr>
+<td>TC-DEV01-011-P01</td>
+<td>pytest API</td>
+<td>AC-DEV-31</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency &amp; rate-limit headers (DEV-09); when the caller uses it, ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-DEV-02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency &amp; rate-limit headers (DEV-09); when ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-011-BE-02</td>
+</tr>
+<tr>
+<td>TC-DEV01-011-J02</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-32</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency &amp; rate-limit headers (DEV-09); when the caller uses it, ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency &amp; rate-limit headers (DEV-09); when ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-011-BE-02</td>
+</tr>
+<tr>
+<td>TC-DEV01-011-P02</td>
+<td>pytest API</td>
+<td>AC-DEV-32</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency &amp; rate-limit headers (DEV-09); when the caller uses it, ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-DEV-02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency &amp; rate-limit headers (DEV-09); when ...</td>
+<td>T1 (demo account of the role) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-011-BE-02</td>
+</tr>
+<tr>
+<td>TC-DEV01-011-J03</td>
+<td>Jest or Vitest unit</td>
+<td>AC-DEV-33</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency &amp; rate-limit headers (DEV-09); when the caller uses it, ...</td>
+<td>Unit test of the class named in the card with fakes for the repository and the guard</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency &amp; rate-limit headers (DEV-09); when ...</td>
+<td>none (unit test with fakes)</td>
+<td>ST-DEV01-011-BE-02</td>
+</tr>
+<tr>
+<td>TC-DEV01-011-P03</td>
+<td>pytest API</td>
+<td>AC-DEV-33</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency &amp; rate-limit headers (DEV-09); when the caller uses it, ...</td>
+<td>pytest call to the test-mode API as the role of Given on API-DEV-02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency &amp; rate-limit headers (DEV-09); when ...</td>
+<td>T1 (demo account of the role) + T2 (alpha and beta tenants) + T4 (plans, stub provider)</td>
+<td>ST-DEV01-011-BE-02</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-negative-and-error-cases-n">4. Negative and error cases (N)</h2>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Story</th>
+<th>Alternative flow</th>
+<th>Expected</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-001-N01</td>
+<td>US-DEV01-001</td>
+<td>State drawn: Empty guides list</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-N01</td>
+<td>US-DEV01-002</td>
+<td>The server refuses the action (permission, validation or limit): the screen shows the message of the contract and keeps the user's input.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-N01</td>
+<td>US-DEV01-003</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-N02</td>
+<td>US-DEV01-003</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-N03</td>
+<td>US-DEV01-003</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-N04</td>
+<td>US-DEV01-003</td>
+<td>The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-N05</td>
+<td>US-DEV01-003</td>
+<td>The credential is lost or its secret was not saved. The administrator cancels it and creates a new one.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-N01</td>
+<td>US-DEV01-004</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-N02</td>
+<td>US-DEV01-004</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-N03</td>
+<td>US-DEV01-004</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-N04</td>
+<td>US-DEV01-004</td>
+<td>The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-N05</td>
+<td>US-DEV01-004</td>
+<td>The credential is lost or its secret was not saved. The administrator cancels it and creates a new one.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-005-N01</td>
+<td>US-DEV01-005</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-005-N02</td>
+<td>US-DEV01-005</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-005-N03</td>
+<td>US-DEV01-005</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-005-N04</td>
+<td>US-DEV01-005</td>
+<td>The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-005-N05</td>
+<td>US-DEV01-005</td>
+<td>The credential is lost or its secret was not saved. The administrator cancels it and creates a new one.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-006-N01</td>
+<td>US-DEV01-006</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-006-N02</td>
+<td>US-DEV01-006</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-006-N03</td>
+<td>US-DEV01-006</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-006-N04</td>
+<td>US-DEV01-006</td>
+<td>The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-006-N05</td>
+<td>US-DEV01-006</td>
+<td>The credential is lost or its secret was not saved. The administrator cancels it and creates a new one.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-N01</td>
+<td>US-DEV01-007</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-N02</td>
+<td>US-DEV01-007</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-N03</td>
+<td>US-DEV01-007</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-N04</td>
+<td>US-DEV01-007</td>
+<td>The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-N05</td>
+<td>US-DEV01-007</td>
+<td>The credential is lost or its secret was not saved. The administrator cancels it and creates a new one.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-008-N01</td>
+<td>US-DEV01-008</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-008-N02</td>
+<td>US-DEV01-008</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-008-N03</td>
+<td>US-DEV01-008</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-008-N04</td>
+<td>US-DEV01-008</td>
+<td>The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-008-N05</td>
+<td>US-DEV01-008</td>
+<td>The credential is lost or its secret was not saved. The administrator cancels it and creates a new one.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-009-N01</td>
+<td>US-DEV01-009</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-009-N02</td>
+<td>US-DEV01-009</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-009-N03</td>
+<td>US-DEV01-009</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-009-N04</td>
+<td>US-DEV01-009</td>
+<td>The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-009-N05</td>
+<td>US-DEV01-009</td>
+<td>The credential is lost or its secret was not saved. The administrator cancels it and creates a new one.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-010-N01</td>
+<td>US-DEV01-010</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-010-N02</td>
+<td>US-DEV01-010</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-010-N03</td>
+<td>US-DEV01-010</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-010-N04</td>
+<td>US-DEV01-010</td>
+<td>The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-010-N05</td>
+<td>US-DEV01-010</td>
+<td>The credential is lost or its secret was not saved. The administrator cancels it and creates a new one.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-011-N01</td>
+<td>US-DEV01-011</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-011-N02</td>
+<td>US-DEV01-011</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-011-N03</td>
+<td>US-DEV01-011</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-011-N04</td>
+<td>US-DEV01-011</td>
+<td>The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-011-N05</td>
+<td>US-DEV01-011</td>
+<td>The credential is lost or its secret was not saved. The administrator cancels it and creates a new one.</td>
+<td>The answer is 401, 403, 404, 422 or 429 as the contract says; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-012-N01</td>
+<td>US-DEV01-012</td>
+<td>A test fails: the owner of the contract is the first suspect (contract rule); the defect goes to the story that owns the contract.</td>
+<td>The answer is the message of the screen; the state of the data is unchanged; the audit or security log records the refusal where the story says so</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-validation-cases-v">5. Validation cases (V)</h2>
+<p>Each case runs the five boundary checks on the field rule: at the limit, one over the limit, empty, wrong type, too long. The server answers 422 and names the field; the screen shows the same message beside the field.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Story</th>
+<th>Field rule</th>
+<th>Checks</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-001-V01</td>
+<td>US-DEV01-001</td>
+<td>Any field: Type, length and format as in the contract -&gt; The server answers 422 with the field name</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-V01</td>
+<td>US-DEV01-002</td>
+<td>Deprecation policy: How long an old version is supported. -&gt; Shown beside the field; the server re-checks and answers 422 with the field name</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-003-V01</td>
+<td>US-DEV01-003</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-004-V01</td>
+<td>US-DEV01-004</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-005-V01</td>
+<td>US-DEV01-005</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-006-V01</td>
+<td>US-DEV01-006</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-V01</td>
+<td>US-DEV01-007</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-008-V01</td>
+<td>US-DEV01-008</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-009-V01</td>
+<td>US-DEV01-009</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-010-V01</td>
+<td>US-DEV01-010</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+<tr>
+<td>TC-DEV01-011-V01</td>
+<td>US-DEV01-011</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>limit / limit+1 / empty / wrong type / too long</td>
+<td>T1 (demo account of the role) + T3 (unusual states) + T4 (plans, stub provider)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-contract-cases-c">6. Contract cases (C)</h2>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Operation</th>
+<th>Layer</th>
+<th>Checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-001-C02</td>
+<td>API-DEV-02</td>
+<td>GET /api/v1/developer/limits</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-C05</td>
+<td>API-DEV-05</td>
+<td>GET /api/v1/developer/oauth-clients</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-C06</td>
+<td>API-DEV-06</td>
+<td>POST /api/v1/developer/oauth-clients</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-C07</td>
+<td>API-DEV-07</td>
+<td>DELETE /api/v1/developer/oauth-clients/{client_id}</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-DEV01-001-C01</td>
+<td>API-DEV-01</td>
+<td>GET /api/v1/developer/versions</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-C03</td>
+<td>API-DEV-03</td>
+<td>GET /api/v1/developer/portal/content</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-DEV01-002-C04</td>
+<td>API-DEV-04</td>
+<td>PUT /api/v1/developer/portal/content/{page_id}</td>
+<td>Playwright through the screen (user)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-C09</td>
+<td>API-ACC-09</td>
+<td>GET /api/v1/access/keys</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-C10</td>
+<td>API-ACC-10</td>
+<td>POST /api/v1/access/keys</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-C12</td>
+<td>API-ACC-12</td>
+<td>DELETE /api/v1/access/keys/{key_id}</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-C11</td>
+<td>API-ACC-11</td>
+<td>POST /api/v1/access/keys/{key_id}/rotate</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-C05</td>
+<td>API-DEV-05</td>
+<td>GET /api/v1/developer/oauth-clients</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-C06</td>
+<td>API-DEV-06</td>
+<td>POST /api/v1/developer/oauth-clients</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-DEV01-007-C07</td>
+<td>API-DEV-07</td>
+<td>DELETE /api/v1/developer/oauth-clients/{client_id}</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-DEV01-008-C03</td>
+<td>API-DEV-03</td>
+<td>GET /api/v1/developer/portal/content</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-DEV01-008-C04</td>
+<td>API-DEV-04</td>
+<td>PUT /api/v1/developer/portal/content/{page_id}</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, VALIDATION_FAILED, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-DEV01-009-C01</td>
+<td>API-DEV-01</td>
+<td>GET /api/v1/developer/versions</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+<tr>
+<td>TC-DEV01-011-C02</td>
+<td>API-DEV-02</td>
+<td>GET /api/v1/developer/limits</td>
+<td>pytest on the API (owner)</td>
+<td>Request with every required field gives the success code and the standard envelope; each missing required field, a wrong type and an extra field give 422; a caller without the right gives 403; no sign-in gives 401; error codes: UNAUTHENTICATED, FORBIDDEN, RATE_LIMITED, INTERNAL</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-dialog-keyboard-matrix-k">7. Dialog keyboard matrix (K)</h2>
+<p>Four rules for every dialog or drawer: (1) first focus inside it; (2) Tab and Shift+Tab never leave it; (3) Escape does what the screen says; (4) on closing, focus returns to the control that opened it. The shared dialog component is tested once with a parametrised unit test over its variants; one dialog of each kind is opened in a real browser. A failing case is a defect, never an edited test.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Screen</th>
+<th>Dialog (HF state)</th>
+<th>1 First focus inside</th>
+<th>2 Tab trap</th>
+<th>3 Escape</th>
+<th>4 Focus returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-DEV01-001-K01</td>
+<td>PADM-20</td>
+<td>Reset a practice tenant</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Per the HF page (closes, or off on purpose)</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-case-docblock-every-test-starts-like-this">8. Case docblock (every test starts like this)</h2>
+<pre><code>@tc TC-&lt;ID&gt; @story &lt;STORY&gt; @ac &lt;AC ID&gt; @subtask &lt;ST id&gt;
+In plain words: &lt;one sentence&gt;
+Data: &lt;test-data set name&gt;
+</code></pre>
+<p>Steps are Given / When / Then. The expected result names the visible outcome and, when the story writes data, the audit record.</p>
+<h2 id="9-closing-a-gap-and-open-points">9. Closing a gap and open points</h2>
+<p>A criterion that has only a Proposed case becomes a task in the next sprint with the case written first; the trace is then rebuilt and the state turns Automated.</p>
+<table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Suggested answer</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cases from the story text (N, V) have not been reviewed</td>
+<td><span class="blue">A tester removes a case that an automated case already covers and records why</span></td>
+<td>Tester</td>
+</tr>
+<tr>
+<td>Expected values use the wording of the criterion</td>
+<td><span class="blue">Exact messages and status codes are taken from the contract and the HF page when the test is written</span></td>
+<td>Developer</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-version-history">10. Version history</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>11 Dec 2026</td>
+<td>First draft generated from the core test cases, the stories, the sub-task cards and the HF pages; for review</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

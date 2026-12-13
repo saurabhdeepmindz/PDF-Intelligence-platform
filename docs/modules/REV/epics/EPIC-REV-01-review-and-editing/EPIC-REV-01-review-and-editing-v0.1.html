@@ -1,0 +1,305 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>EPIC-REV-01 Human review and editing (APIs)</title><style>
+:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--blue:#1F4FBF;--line:#cfdede}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}
+header.top p{margin:0;opacity:.9}.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0}
+nav.toc a{display:inline-block;margin:2px 10px 2px 0;color:var(--teal);text-decoration:none;font-size:13px}
+h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:34px}
+h3{color:var(--teal);margin-top:26px}h4{color:var(--teal);margin-top:22px}h5{margin:14px 0 4px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}
+th{background:var(--teal);color:#fff;text-align:left;padding:7px 9px}td{border:1px solid var(--line);padding:6px 9px;vertical-align:top}
+table.hdr td:first-child{background:#e6f2f2;font-weight:600;width:200px}
+.blue{color:var(--blue)}code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}
+pre{background:#fff;border:1px solid var(--line);padding:10px;overflow:auto;font-size:12.5px}
+figure{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line)}figcaption{font-size:13px;color:#445;margin-top:6px;text-align:left}
+.note{font-style:italic;color:#445;margin:6px 0}.cn{font-size:13px;color:#445}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-right:8px;margin-top:10px}
+@media print{header.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav.toc{display:none}}
+
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid #cfdede;padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid #cfdede}
+nav.side a{display:block;color:#1c2b2b;text-decoration:none;padding:3px 8px;border-radius:4px}nav.side a:hover{background:#eef6f6}
+nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.layout nav.toc{display:none}.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;box-shadow:4px 0 16px #0004}
+nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px}}
+@media print{nav.side,.menubtn{display:none}.layout{display:block}}
+</style></head><body>
+<header class='top'><div class='wrap' style='padding:0 16px'><h1>EPIC-REV-01 Human review and editing (APIs)</h1><p>PDF Intelligence Platform</p>
+<a class='btn' href='EPIC-REV-01-review-and-editing-v0.1.docx'>Download Word file</a>
+<a class='btn' href='../index.html'>Epics of this module</a>
+</div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><ul><li><a href='#m1'>FRD Feature IDs</a></li><li><a href='#m2'>Screens in this EPIC</a></li></ul></li><li><a href='#0'>Section 1 - EPIC Name</a></li><li><a href='#1'>Section 2 - Initiative Reference</a></li><li><a href='#2'>Section 3 - Summary</a></li><li><a href='#3'>Section 4 - Business Context</a></li><li><a href='#4'>Section 5 - Key Actors</a></li><li><a href='#5'>Section 6 - High-Level Flow</a></li><li><a href='#6'>Section 7 - Pre-requisites</a></li><li><a href='#7'>Section 8 - Trigger</a></li><li><a href='#8'>Section 9 - Scope</a></li><li><a href='#9'>Section 10 - Module / Package Name</a></li><li><a href='#10'>Section 11 - Integration Domains</a></li><li><a href='#11'>Section 12 - Acceptance Criteria</a></li><li><a href='#12'>Section 13 - NFRs</a></li><li><a href='#13'>Section 14 - Business Value</a></li><li><a href='#14'>Section 15 - Integration with Other EPICs</a></li><li><a href='#15'>Section 16 - Out of Scope</a></li><li><a href='#16'>Section 17 - Risks</a></li></ul></nav><div class='wrap'>
+<p class='cn'>Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation.</p>
+<nav class='toc'><b>Contents:</b> <a href='#0'>Section 1 - EPIC Name</a> <a href='#1'>Section 2 - Initiative Reference</a> <a href='#2'>Section 3 - Summary</a> <a href='#3'>Section 4 - Business Context</a> <a href='#4'>Section 5 - Key Actors</a> <a href='#5'>Section 6 - High-Level Flow</a> <a href='#6'>Section 7 - Pre-requisites</a> <a href='#7'>Section 8 - Trigger</a> <a href='#8'>Section 9 - Scope</a> <a href='#9'>Section 10 - Module / Package Name</a> <a href='#10'>Section 11 - Integration Domains</a> <a href='#11'>Section 12 - Acceptance Criteria</a> <a href='#12'>Section 13 - NFRs</a> <a href='#13'>Section 14 - Business Value</a> <a href='#14'>Section 15 - Integration with Other EPICs</a> <a href='#15'>Section 16 - Out of Scope</a> <a href='#16'>Section 17 - Risks</a> <a href='#17'>Appendix A - Traceability (RTM rows)</a> <a href='#18'>Appendix B - Open Points</a></nav>
+<table class='hdr'>
+<tr><td>EPIC ID</td><td>EPIC-REV-01</td></tr>
+<tr><td>EPIC name</td><td>Human review and editing (APIs)</td></tr>
+<tr><td>Module</td><td>M012 Human-in-the-Loop Review &amp; Editing</td></tr>
+<tr><td>Client</td><td>KCHSL (first tenant)</td></tr>
+<tr><td>Author</td><td>Deepmindz presales</td></tr>
+<tr><td>Version</td><td>0.1 - Draft for review (11 Dec 2026)</td></tr>
+<tr><td>Releases</td><td>R1: 6, R2: 2 (8 features, 38 requirements)</td></tr>
+<tr><td>Actors</td><td>A5 Content reviewer / publisher</td></tr>
+<tr><td>Screens</td><td>none (no screen is drawn for this epic)</td></tr>
+<tr><td>Sources</td><td>FRD v1.4, high-fidelity screens, IA workflows, HLD v1.5, API contract draft, Secure coding baseline v0.2, Project Structure v1.1</td></tr>
+</table>
+<h3 id='m1'>FRD Feature IDs</h3>
+<p>The FRD feature numbers are the spine of this epic. Every requirement of these features belongs to this epic and to no other.</p>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>FR family</th><th>Name</th><th>Release</th><th>Requirements</th></tr>
+<tr><td>REV-01</td><td>FR-090</td><td>Hierarchical structure editor</td><td>R1</td><td>5</td></tr>
+<tr><td>REV-02</td><td>FR-091</td><td>Edit headings &amp; content</td><td>R1</td><td>5</td></tr>
+<tr><td>REV-03</td><td>FR-092</td><td>Add, remove, reorder, merge, split nodes</td><td>R1</td><td>5</td></tr>
+<tr><td>REV-04</td><td>FR-093</td><td>Review queue</td><td>R1</td><td>5</td></tr>
+<tr><td>REV-05</td><td>FR-094</td><td>Approval workflow</td><td>R1</td><td>5</td></tr>
+<tr><td>REV-06</td><td>FR-095</td><td>Change history</td><td>R1</td><td>4</td></tr>
+<tr><td>REV-07</td><td>FR-096</td><td>Side-by-side source verification</td><td>R2</td><td>4</td></tr>
+<tr><td>REV-08</td><td>FR-097</td><td>Extraction correction (tables, fields)</td><td>R2</td><td>5</td></tr>
+</table></div>
+<p>Count: 8 features, 38 requirements. Text in blue is a suggestion that KCHSL has not confirmed.</p>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Statement</th><th>Release</th></tr>
+<tr><td>FR-090.1</td><td>The platform shall give a review screen the section tree of a document, with each section&#x27;s title, number and page (REV-01).</td><td>R1</td></tr>
+<tr><td>FR-090.2</td><td>The review screen shall show the tree beside the original PDF page (REV-01).</td><td>R1</td></tr>
+<tr><td>FR-090.3</td><td><span class="blue">Selecting a section in the tree shall move the page view to that section.</span></td><td>R1</td></tr>
+<tr><td>FR-090.4</td><td><span class="blue">Only a person with a reviewer right shall be able to open a document in the editor.</span></td><td>R1</td></tr>
+<tr><td>FR-090.5</td><td><span class="blue">The screen shall be delivered with the client-side components, after the API and the SDK.</span></td><td>R1</td></tr>
+<tr><td>FR-091.1</td><td>The platform shall let a reviewer change the title, number and text of a section (REV-02).</td><td>R1</td></tr>
+<tr><td>FR-091.2</td><td><span class="blue">The platform shall keep the original machine output alongside the corrected value.</span></td><td>R1</td></tr>
+<tr><td>FR-091.3</td><td><span class="blue">A change shall be saved as part of a working draft until the document is approved.</span></td><td>R1</td></tr>
+<tr><td>FR-091.4</td><td><span class="blue">Two reviewers editing the same section at once shall be warned, and neither shall silently overwrite the other.</span></td><td>R1</td></tr>
+<tr><td>FR-091.5</td><td><span class="blue">The editing screen shall be delivered in the client-side stream.</span></td><td>R1</td></tr>
+<tr><td>FR-092.1</td><td>The platform shall let a reviewer add, remove, reorder, merge and split sections of the hierarchy (REV-03).</td><td>R1</td></tr>
+<tr><td>FR-092.2</td><td><span class="blue">The platform shall renumber the affected sections after each change.</span></td><td>R1</td></tr>
+<tr><td>FR-092.3</td><td><span class="blue">The platform shall keep each section&#x27;s link to its source page and position after a merge or a split.</span></td><td>R1</td></tr>
+<tr><td>FR-092.4</td><td>The screen shall offer both drag-and-drop and plain action buttons (REV-03).</td><td>R1</td></tr>
+<tr><td>FR-092.5</td><td><span class="blue">A removed section shall be recoverable until the document is approved.</span></td><td>R1</td></tr>
+<tr><td>FR-093.1</td><td>The platform shall keep a queue of documents and sections flagged for human review (REV-04).</td><td>R1</td></tr>
+<tr><td>FR-093.2</td><td>The platform shall let a caller filter the queue by confidence and by status (REV-04).</td><td>R1</td></tr>
+<tr><td>FR-093.3</td><td><span class="blue">The platform shall let an item be assigned to a named reviewer and claimed so that two people do not take the same item.</span></td><td>R1</td></tr>
+<tr><td>FR-093.4</td><td><span class="blue">The platform shall show how many items are waiting, in progress and done.</span></td><td>R1</td></tr>
+<tr><td>FR-093.5</td><td><span class="blue">The confidence level below which an item is flagged shall be a setting per tenant.</span></td><td>R1</td></tr>
+<tr><td>FR-094.1</td><td>The platform shall support approval by one person or by several levels in turn before a document can be published (REV-05).</td><td>R1</td></tr>
+<tr><td>FR-094.2</td><td>The platform shall let each tenant set the number of levels and who approves at each level (REV-05).</td><td>R1</td></tr>
+<tr><td>FR-094.3</td><td><span class="blue">An approver shall be able to approve, or return the document with a reason.</span></td><td>R1</td></tr>
+<tr><td>FR-094.4</td><td><span class="blue">A document shall not be publishable until its last approval has been given.</span></td><td>R1</td></tr>
+<tr><td>FR-094.5</td><td><span class="blue">The platform shall record who approved, at which level and when.</span></td><td>R1</td></tr>
+<tr><td>FR-095.1</td><td>The platform shall record each change made during review with who made it, what changed and when (REV-06).</td><td>R1</td></tr>
+<tr><td>FR-095.2</td><td>The platform shall let a reviewer undo a change, and shall record the undo as a change too (REV-06).</td><td>R1</td></tr>
+<tr><td>FR-095.3</td><td><span class="blue">The history of a document shall be viewable by authorised reviewers and administrators.</span></td><td>R1</td></tr>
+<tr><td>FR-095.4</td><td><span class="blue">The history shall not be editable or deletable by reviewers.</span></td><td>R1</td></tr>
+<tr><td>FR-096.1</td><td>The platform shall give each section and value the page and position of its source region (REV-07).</td><td>R2</td></tr>
+<tr><td>FR-096.2</td><td>The review screen shall highlight that region on the original page when a section is selected (REV-07).</td><td>R2</td></tr>
+<tr><td>FR-096.3</td><td><span class="blue">A section with no known source region shall be shown as such, and shall not point to a wrong place.</span></td><td>R2</td></tr>
+<tr><td>FR-096.4</td><td><span class="blue">The screen shall be delivered in the client-side stream after the API and the SDK.</span></td><td>R2</td></tr>
+<tr><td>FR-097.1</td><td>The platform shall let a reviewer correct cells, rows and columns of an extracted table (REV-08).</td><td>R2</td></tr>
+<tr><td>FR-097.2</td><td>The platform shall let a reviewer correct the label and value of extracted form fields (REV-08).</td><td>R2</td></tr>
+<tr><td>FR-097.3</td><td><span class="blue">A corrected value shall be marked as human-verified and shall keep the original machine value in the history.</span></td><td>R2</td></tr>
+<tr><td>FR-097.4</td><td><span class="blue">The correction screen shall show the table or field beside its source region on the page.</span></td><td>R2</td></tr>
+<tr><td>FR-097.5</td><td><span class="blue">The screen shall be delivered with the client-side components.</span></td><td>R2</td></tr>
+</table></div>
+<h3 id='m2'>Screens in this EPIC</h3>
+<p>This epic has no screen. Its work is reached through the API.</p>
+<h4 id='0'>Section 1 - EPIC Name</h4>
+<p>Human review and editing (APIs).</p>
+<h4 id='1'>Section 2 - Initiative Reference</h4>
+<p>PDF Intelligence Platform, first release for KCHSL, stream 1 (APIs and administration consoles). FRD module M012. Features: REV-01, REV-02, REV-03, REV-04, REV-05, REV-06, REV-07, REV-08.</p>
+<h4 id='2'>Section 3 - Summary</h4>
+<p>Lets authorised reviewers verify, correct and approve machine-generated output before it is published or consumed.</p>
+<p>A reviewer opens a structure from the review queue, checks it against the original page and fixes headings or content. When satisfied, the reviewer submits it for approval. Every change is kept in a history. These screens belong to the later client-side stream.</p>
+<h4 id='3'>Section 4 - Business Context</h4>
+<p>The source asks for a tree view of sections and subsections shown alongside the original PDF page (Features §5.12, REV-01). It is the base of the review screens.</p>
+<p>The source lets a reviewer edit section titles, numbering and content text (Features §5.12, REV-02).</p>
+<p>In everyday words: Think of an architect&#x27;s drawing laid next to the finished building. You walk through the building and tick each room against the drawing. The structure editor puts the machine-built outline of a document, with its chapters and sub-chapters, beside the real page. The reviewer looks at one and checks it against the other. It is built this way because a person can only trust an outline that they can see against the page it came from.</p>
+<h4 id='4'>Section 5 - Key Actors</h4>
+<div style='overflow-x:auto'><table><tr><th>Actor</th><th>Role in this epic</th></tr>
+<tr><td>A5 Content reviewer / publisher</td><td>Uses the screens or the API of this epic</td></tr>
+</table></div>
+<h4 id='5'>Section 6 - High-Level Flow</h4>
+<p><b>W13 - Review and approve a structure</b>. Trigger: A structure is placed in the review queue after processing.</p>
+<ol><li>The reviewer opens the review queue and picks a document.</li><li>The reviewer sees the structure beside the original page.</li><li>The reviewer edits headings, content or order where needed.</li><li>The platform keeps each change in the change history.</li><li>The reviewer submits the structure for approval.</li><li>An approver approves it or sends it back with a reason.</li><li>The platform marks the structure as approved.</li></ol>
+<h4 id='6'>Section 7 - Pre-requisites</h4>
+<ul><li>A structure exists and the reviewer holds a reviewing role.</li><li>The Security Baseline epic (EPIC-PLT-00) is merged or its interfaces are agreed (section 15).</li><li>Test data sets T1 to T5 of the test data index exist for the tests of this epic.</li></ul>
+<h4 id='7'>Section 8 - Trigger</h4>
+<ul><li>W13: A structure is placed in the review queue after processing.</li></ul>
+<h4 id='8'>Section 9 - Scope</h4>
+<h5>9a Module</h5>
+<p>M012 Human-in-the-Loop Review &amp; Editing. Related contract operations: 8 of the draft API contract (list in 9c).</p>
+<h5>9b Features</h5>
+<div style='overflow-x:auto'><table><tr><th>Feature</th><th>Name</th><th>Release</th><th>In Phase 1 (R1 and R2)?</th></tr>
+<tr><td>REV-01</td><td>Hierarchical structure editor</td><td>R1</td><td>Yes</td></tr>
+<tr><td>REV-02</td><td>Edit headings &amp; content</td><td>R1</td><td>Yes</td></tr>
+<tr><td>REV-03</td><td>Add, remove, reorder, merge, split nodes</td><td>R1</td><td>Yes</td></tr>
+<tr><td>REV-04</td><td>Review queue</td><td>R1</td><td>Yes</td></tr>
+<tr><td>REV-05</td><td>Approval workflow</td><td>R1</td><td>Yes</td></tr>
+<tr><td>REV-06</td><td>Change history</td><td>R1</td><td>Yes</td></tr>
+<tr><td>REV-07</td><td>Side-by-side source verification</td><td>R2</td><td>Yes</td></tr>
+<tr><td>REV-08</td><td>Extraction correction (tables, fields)</td><td>R2</td><td>Yes</td></tr>
+</table></div>
+<h5>9c Class and component inventory</h5>
+<p>Names are suggestions; the LLD fixes them. Every class traces to a sub-task later. [security] marks a class that carries a security control; it reuses the shared platform class named in the last column.</p>
+<div style='overflow-x:auto'><table><tr><th>Location</th><th>Purpose</th><th>State</th><th>Security reuse</th></tr>
+<tr><td>backend/libs/review/src/module.ts, index.ts</td><td>Library door and module</td><td>new</td><td>-</td></tr>
+<tr><td>backend/apps/platform-api/src/controllers/review/review.controller.ts</td><td>Thin controller: route, guard, one service call, for 8 operations in the contract</td><td>new</td><td>[security] access guard</td></tr>
+<tr><td>backend/libs/review/src/repositories/reviews/ (contract.ts, database.ts, index.ts)</td><td>Repository for the reviews table</td><td>new</td><td>[security] tenant-aware base repository (libs/db)</td></tr>
+<tr><td>backend/libs/review/src/repositories/approvals/ (contract.ts, database.ts, index.ts)</td><td>Repository for the approvals table</td><td>new</td><td>[security] tenant-aware base repository (libs/db)</td></tr>
+<tr><td>backend/libs/review/src/services/*.service.ts</td><td>Use cases of the features above, one service per capability</td><td>new</td><td>[security] rights service (libs/identity)</td></tr>
+<tr><td>backend/libs/review/src/errors/*.exception.ts</td><td>One exception per reason, mapped to the standard error body</td><td>new</td><td>[security] global exception filter</td></tr>
+<tr><td>frontend/src/features/review/components/&lt;Name&gt;Page/ (one per screen), hooks/, services/, schemas/</td><td>Screens, data hooks, API calls, form rules</td><td>new</td><td>[security] no secret kept in the browser</td></tr>
+</table></div>
+<h5>Contract operations (draft API contract)</h5>
+<div style='overflow-x:auto'><table><tr><th>Contract ID</th><th>Operation</th><th>Method and path</th><th>FRD</th><th>Release</th></tr>
+<tr><td>API-REV-01</td><td>listReviewQueue</td><td>GET /api/v1/reviews/queue</td><td>FR-093</td><td>R1</td></tr>
+<tr><td>API-REV-02</td><td>getReview</td><td>GET /api/v1/reviews/{review_id}</td><td>FR-090, FR-096</td><td>R1</td></tr>
+<tr><td>API-REV-07</td><td>approveReview</td><td>POST /api/v1/reviews/{review_id}/approve</td><td>FR-094</td><td>R1</td></tr>
+<tr><td>API-REV-05</td><td>correctExtraction</td><td>PATCH /api/v1/reviews/{review_id}/extractions/{extraction_id}</td><td>FR-097</td><td>R2</td></tr>
+<tr><td>API-REV-06</td><td>listReviewHistory</td><td>GET /api/v1/reviews/{review_id}/history</td><td>FR-095</td><td>R1</td></tr>
+<tr><td>API-REV-04</td><td>applyNodeOperation</td><td>POST /api/v1/reviews/{review_id}/node-operations</td><td>FR-092</td><td>R1</td></tr>
+<tr><td>API-REV-03</td><td>editNode</td><td>PATCH /api/v1/reviews/{review_id}/nodes/{node_id}</td><td>FR-091</td><td>R1</td></tr>
+<tr><td>API-REV-08</td><td>rejectReview</td><td>POST /api/v1/reviews/{review_id}/reject</td><td>FR-094</td><td>R1</td></tr>
+</table></div>
+<h5>9d Edge cases</h5>
+<ul><li>W13: The approver sends the structure back, so the reviewer corrects it and submits again.</li><li>W13: Another person is editing the same structure, so the platform warns and shows the latest version.</li><li>W13: An approved structure is ready to go to readers.</li></ul>
+<h4 id='9'>Section 10 - Module / Package Name</h4>
+<ul><li>backend library <code>backend/libs/review</code></li><li>front-end feature(s) <code>frontend/src/features/review</code></li></ul>
+<h4 id='10'>Section 11 - Integration Domains</h4>
+<div style='overflow-x:auto'><table><tr><th>Integration</th><th>Status</th><th>Other epic</th><th>Assumed interface</th><th>Resolution trigger</th></tr>
+<tr><td>Security Baseline epic</td><td>INTERNAL-CONFIRMED</td><td>EPIC-PLT-00</td><td>Guards, tenant filter, file validation, audit writer</td><td>Baseline merged in sprint 1</td></tr>
+<tr><td>Documents (stored files and versions)</td><td>INTERNAL-CONFIRMED</td><td>EPIC-DOC-01</td><td>Document and version references</td><td>Documents epic merged</td></tr>
+<tr><td>Structuring results to review</td><td>INTERNAL-TBD-Future</td><td>EPIC-STR-01</td><td>Structured result and confidence</td><td>Structuring epic merged</td></tr>
+<tr><td>Review screens</td><td>INTERNAL-TBD-Future</td><td>Client UI stream</td><td>API of this epic</td><td>Client UI stream starts</td></tr>
+</table></div>
+<h4 id='11'>Section 12 - Acceptance Criteria</h4>
+<p>Given / When / Then, one block per screen. Each criterion names the requirement it serves. Security criteria follow each screen and carry an OWASP tag (an internal tag, not a claim of compliance).</p>
+<h5>Behaviour of the API and of the platform (requirements without a screen element)</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Given</th><th>Then</th><th>FRD</th></tr>
+<tr><td>AC-REV-01</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Hierarchical structure editor (REV-01)</td><td>When the caller uses it, the platform will give a review screen the section tree of a document, with each section&#x27;s title, number and page (REV-01).</td><td>FR-090.1</td></tr>
+<tr><td>AC-REV-02</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Hierarchical structure editor (REV-01)</td><td>When the caller uses it, the review screen will show the tree beside the original PDF page (REV-01).</td><td>FR-090.2</td></tr>
+<tr><td>AC-REV-03</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Hierarchical structure editor (REV-01)</td><td>When the caller uses it, selecting a section in the tree will move the page view to that section.</td><td>FR-090.3</td></tr>
+<tr><td>AC-REV-04</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Hierarchical structure editor (REV-01)</td><td>When the caller uses it, only a person with a reviewer right will be able to open a document in the editor.</td><td>FR-090.4</td></tr>
+<tr><td>AC-REV-05</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Hierarchical structure editor (REV-01)</td><td>When the caller uses it, the screen will be delivered with the client-side components, after the API and the SDK.</td><td>FR-090.5</td></tr>
+<tr><td>AC-REV-06</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Edit headings &amp; content (REV-02)</td><td>When the caller uses it, the platform will let a reviewer change the title, number and text of a section (REV-02).</td><td>FR-091.1</td></tr>
+<tr><td>AC-REV-07</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Edit headings &amp; content (REV-02)</td><td>When the caller uses it, the platform will keep the original machine output alongside the corrected value.</td><td>FR-091.2</td></tr>
+<tr><td>AC-REV-08</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Edit headings &amp; content (REV-02)</td><td>When the caller uses it, a change will be saved as part of a working draft until the document is approved.</td><td>FR-091.3</td></tr>
+<tr><td>AC-REV-09</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Edit headings &amp; content (REV-02)</td><td>When the caller uses it, two reviewers editing the same section at once will be warned, and neither will silently overwrite the other.</td><td>FR-091.4</td></tr>
+<tr><td>AC-REV-10</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Edit headings &amp; content (REV-02)</td><td>When the caller uses it, the editing screen will be delivered in the client-side stream.</td><td>FR-091.5</td></tr>
+<tr><td>AC-REV-11</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Add, remove, reorder, merge, split nodes (REV-03)</td><td>When the caller uses it, the platform will let a reviewer add, remove, reorder, merge and split sections of the hierarchy (REV-03).</td><td>FR-092.1</td></tr>
+<tr><td>AC-REV-12</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Add, remove, reorder, merge, split nodes (REV-03)</td><td>When the caller uses it, the platform will renumber the affected sections after each change.</td><td>FR-092.2</td></tr>
+<tr><td>AC-REV-13</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Add, remove, reorder, merge, split nodes (REV-03)</td><td>When the caller uses it, the platform will keep each section&#x27;s link to its source page and position after a merge or a split.</td><td>FR-092.3</td></tr>
+<tr><td>AC-REV-14</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Add, remove, reorder, merge, split nodes (REV-03)</td><td>When the caller uses it, the screen will offer both drag-and-drop and plain action buttons (REV-03).</td><td>FR-092.4</td></tr>
+<tr><td>AC-REV-15</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Add, remove, reorder, merge, split nodes (REV-03)</td><td>When the caller uses it, a removed section will be recoverable until the document is approved.</td><td>FR-092.5</td></tr>
+<tr><td>AC-REV-16</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Review queue (REV-04)</td><td>When the caller uses it, the platform will keep a queue of documents and sections flagged for human review (REV-04).</td><td>FR-093.1</td></tr>
+<tr><td>AC-REV-17</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Review queue (REV-04)</td><td>When the caller uses it, the platform will let a caller filter the queue by confidence and by status (REV-04).</td><td>FR-093.2</td></tr>
+<tr><td>AC-REV-18</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Review queue (REV-04)</td><td>When the caller uses it, the platform will let an item be assigned to a named reviewer and claimed so that two people do not take the same item.</td><td>FR-093.3</td></tr>
+<tr><td>AC-REV-19</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Review queue (REV-04)</td><td>When the caller uses it, the platform will show how many items are waiting, in progress and done.</td><td>FR-093.4</td></tr>
+<tr><td>AC-REV-20</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Review queue (REV-04)</td><td>When the caller uses it, the confidence level below which an item is flagged will be a setting per tenant.</td><td>FR-093.5</td></tr>
+<tr><td>AC-REV-21</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Approval workflow (REV-05)</td><td>When the caller uses it, the platform will support approval by one person or by several levels in turn before a document can be published (REV-05).</td><td>FR-094.1</td></tr>
+<tr><td>AC-REV-22</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Approval workflow (REV-05)</td><td>When the caller uses it, the platform will let each tenant set the number of levels and who approves at each level (REV-05).</td><td>FR-094.2</td></tr>
+<tr><td>AC-REV-23</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Approval workflow (REV-05)</td><td>When the caller uses it, an approver will be able to approve, or return the document with a reason.</td><td>FR-094.3</td></tr>
+<tr><td>AC-REV-24</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Approval workflow (REV-05)</td><td>When the caller uses it, a document will not be publishable until its last approval has been given.</td><td>FR-094.4</td></tr>
+<tr><td>AC-REV-25</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Approval workflow (REV-05)</td><td>When the caller uses it, the platform will record who approved, at which level and when.</td><td>FR-094.5</td></tr>
+<tr><td>AC-REV-26</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Change history (REV-06)</td><td>When the caller uses it, the platform will record each change made during review with who made it, what changed and when (REV-06).</td><td>FR-095.1</td></tr>
+<tr><td>AC-REV-27</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Change history (REV-06)</td><td>When the caller uses it, the platform will let a reviewer undo a change, and will record the undo as a change too (REV-06).</td><td>FR-095.2</td></tr>
+<tr><td>AC-REV-28</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Change history (REV-06)</td><td>When the caller uses it, the history of a document will be viewable by authorised reviewers and administrators.</td><td>FR-095.3</td></tr>
+<tr><td>AC-REV-29</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Change history (REV-06)</td><td>When the caller uses it, the history will not be editable or deletable by reviewers.</td><td>FR-095.4</td></tr>
+<tr><td>AC-REV-30</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Side-by-side source verification (REV-07)</td><td>When the caller uses it, the platform will give each section and value the page and position of its source region (REV-07).</td><td>FR-096.1</td></tr>
+<tr><td>AC-REV-31</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Side-by-side source verification (REV-07)</td><td>When the caller uses it, the review screen will highlight that region on the original page when a section is selected (REV-07).</td><td>FR-096.2</td></tr>
+<tr><td>AC-REV-32</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Side-by-side source verification (REV-07)</td><td>When the caller uses it, a section with no known source region will be shown as such, and will not point to a wrong place.</td><td>FR-096.3</td></tr>
+<tr><td>AC-REV-33</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Side-by-side source verification (REV-07)</td><td>When the caller uses it, the screen will be delivered in the client-side stream after the API and the SDK.</td><td>FR-096.4</td></tr>
+<tr><td>AC-REV-34</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Extraction correction (tables, fields) (REV-08)</td><td>When the caller uses it, the platform will let a reviewer correct cells, rows and columns of an extracted table (REV-08).</td><td>FR-097.1</td></tr>
+<tr><td>AC-REV-35</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Extraction correction (tables, fields) (REV-08)</td><td>When the caller uses it, the platform will let a reviewer correct the label and value of extracted form fields (REV-08).</td><td>FR-097.2</td></tr>
+<tr><td>AC-REV-36</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Extraction correction (tables, fields) (REV-08)</td><td>When the caller uses it, a corrected value will be marked as human-verified and will keep the original machine value in the history.</td><td>FR-097.3</td></tr>
+<tr><td>AC-REV-37</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Extraction correction (tables, fields) (REV-08)</td><td>When the caller uses it, the correction screen will show the table or field beside its source region on the page.</td><td>FR-097.4</td></tr>
+<tr><td>AC-REV-38</td><td>Given the pre-requisites of section 7 are met and the caller has the right to use Extraction correction (tables, fields) (REV-08)</td><td>When the caller uses it, the screen will be delivered with the client-side components.</td><td>FR-097.5</td></tr>
+</table></div>
+<h5>Security acceptance criteria - API of this epic</h5>
+<div style='overflow-x:auto'><table><tr><th>ID</th><th>Criterion</th><th>Tag</th><th>Serves</th></tr>
+<tr><td>AC-SEC-REV-01</td><td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td><td>OWASP: A01</td><td>FR-161.1; baseline SC-A01-01</td></tr>
+<tr><td>AC-SEC-REV-02</td><td><span class="blue">Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</span></td><td>OWASP: A03</td><td><span class="blue">Security NFR: input validation (baseline SC-A03-01)</span></td></tr>
+<tr><td>AC-SEC-REV-03</td><td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td><td>OWASP: A04</td><td>FR-151 (rate-limit headers); baseline SC-A04-03</td></tr>
+<tr><td>AC-SEC-REV-04</td><td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td><td>OWASP: A09</td><td>FR-186</td></tr>
+</table></div>
+<h4 id='12'>Section 13 - NFRs</h4>
+<div style='overflow-x:auto'><table><tr><th>Requirement</th><th>Source</th><th>Status</th></tr>
+<tr><td>Access control (server-enforced, role-based)</td><td>FR-161, baseline SC-A01-01 to -05</td><td>Confirmed</td></tr>
+<tr><td>Authentication and session rules</td><td>FR-159, FR-160, baseline SC-A07</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Input validation on every field and query</span></td><td><span class="blue">Secure coding baseline SC-A03</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td>Protection of sensitive data (keys and secrets masked, per-tenant encryption)</td><td>FR-164, baseline SC-A02</td><td>Confirmed</td></tr>
+<tr><td>Audit logging of every change</td><td>FR-186, baseline SC-A09</td><td>Confirmed</td></tr>
+<tr><td><span class="blue">Secure configuration and dependency checks in the build</span></td><td><span class="blue">Baseline SC-A05, SC-A06</span></td><td><span class="blue">CR-baseline (suggested)</span></td></tr>
+<tr><td><span class="blue">Response time and throughput for this module</span></td><td>HLD section 15 gives system figures only</td><td>Requires Customer Input</td></tr>
+<tr><td><span class="blue">Availability and recovery for this module</span></td><td>HLD section 7 and 15 (system level)</td><td>Requires Customer Input</td></tr>
+</table></div>
+<h4 id='13'>Section 14 - Business Value</h4>
+<p>Hierarchical structure editor; Edit headings &amp; content; Add, remove, reorder, merge, split nodes; Review queue; Approval workflow; Change history; Side-by-side source verification; Extraction correction (tables, fields). These let KCHSL and later tenants run the platform without asking the solution provider for each change.</p>
+<h4 id='14'>Section 15 - Integration with Other EPICs</h4>
+<div style='overflow-x:auto'><table><tr><th>Other epic</th><th>Status</th><th>What this epic needs or gives</th></tr>
+<tr><td>EPIC-PLT-00</td><td>INTERNAL-CONFIRMED</td><td>Security Baseline epic - Guards, tenant filter, file validation, audit writer</td></tr>
+<tr><td>EPIC-DOC-01</td><td>INTERNAL-CONFIRMED</td><td>Documents (stored files and versions) - Document and version references</td></tr>
+<tr><td>EPIC-STR-01</td><td>INTERNAL-TBD-Future</td><td>Structuring results to review - Structured result and confidence</td></tr>
+<tr><td>Client UI stream</td><td>INTERNAL-TBD-Future</td><td>Review screens - API of this epic</td></tr>
+</table></div>
+<h4 id='15'>Section 16 - Out of Scope</h4>
+<ul><li>No feature of this module is planned later than R2.</li><li>Screens for the end user, reviewer and auditor roles (client-side stream, built last).</li><li>Formal security testing or certification (a separate decision; see Appendix B).</li></ul>
+<h4 id='16'>Section 17 - Risks</h4>
+<div style='overflow-x:auto'><table><tr><th>Risk</th><th>Level</th><th>Mitigation</th></tr>
+<tr><td>Requirements marked in blue stay suggestions until KCHSL confirms them</td><td>Medium</td><td>Confirm in the FRD review</td></tr>
+<tr><td>The API contract for this module is a draft (fields not detailed)</td><td>Medium</td><td>Detail each operation with its story</td></tr>
+</table></div>
+<h4 id='17'>Appendix A - Traceability (RTM rows)</h4>
+<div style='overflow-x:auto'><table><tr><th>FRD ID</th><th>Source</th><th>IA workflow</th><th>Screen</th><th>EPIC</th><th>HLD ref</th><th>Acceptance criteria</th><th>OWASP</th><th>User story</th><th>LLD file</th><th>Sub-task</th><th>Test case</th><th>Sprint</th></tr>
+<tr><td>FR-090.1</td><td>FRD v1.4</td><td>W13</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-01</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-090.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-02</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-090.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-03</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-090.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-04</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-090.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-05</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-091.1</td><td>FRD v1.4</td><td>W13</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-06</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-091.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-07</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-091.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-08</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-091.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-09</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-091.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-10</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-092.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-11</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-092.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-12</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-092.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-13</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-092.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-14</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-092.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-15</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-093.1</td><td>FRD v1.4</td><td>W13</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-16</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-093.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-17</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-093.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-18</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-093.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-19</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-093.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-20</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-094.1</td><td>FRD v1.4</td><td>W13</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-21</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-094.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-22</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-094.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-23</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-094.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-24</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-094.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-25</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-095.1</td><td>FRD v1.4</td><td>W13</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-26</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-095.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-27</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-095.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-28</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-095.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-29</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-096.1</td><td>FRD v1.4</td><td>W13</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-30</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-096.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-31</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-096.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-32</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-096.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-33</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-097.1</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-34</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-097.2</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-35</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-097.3</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-36</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-097.4</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-37</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>FR-097.5</td><td>FRD v1.4</td><td>-</td><td>-</td><td>EPIC-REV-01</td><td>§5.5, §18</td><td>AC-REV-38</td><td>-</td><td></td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+<h4 id='18'>Appendix B - Open Points</h4>
+<div style='overflow-x:auto'><table><tr><th>Where</th><th>Point</th><th>Owner (suggested)</th></tr>
+<tr><td>W13</td><td>Assumed - confirm: whether approval needs one or two people is a setting per tenant.</td><td>Customer (KCHSL)</td></tr>
+<tr><td>W13</td><td>These screens are part of the later client-side stream.</td><td>Customer (KCHSL)</td></tr>
+<tr><td>All screens</td><td>Security criteria marked blue are suggestions from the secure coding baseline. The baseline is built ahead of the decision whether formal security testing is a change request (baseline gap G-9: contract not signed).</td><td>Product owner</td></tr>
+<tr><td>API</td><td>The contract operations of this epic are drafts (fields not detailed). The sample bodies of the test data are guesses until they are detailed.</td><td>Deepmindz engineering</td></tr>
+</table></div>
+</div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script></body></html>

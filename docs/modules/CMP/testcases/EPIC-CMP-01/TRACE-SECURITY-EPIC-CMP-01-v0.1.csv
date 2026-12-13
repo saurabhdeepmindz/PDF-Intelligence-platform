@@ -1,0 +1,11 @@
+﻿Epic,Story,Criterion,Test case,State,OWASP code,Where
+EPIC-CMP-01,US-CMP01-001,AC-SEC-CMP-01,TC-CMP01-001-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-CMP-01,US-CMP01-001,AC-SEC-CMP-02,TC-CMP01-001-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-CMP-01,US-CMP01-001,AC-SEC-CMP-03,TC-CMP01-001-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-CMP-01,US-CMP01-001,AC-SEC-CMP-04,TC-CMP01-001-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-CMP-01,US-CMP01-006,shared control: AC-SEC-ADM-01,TC-CMP01-006-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-CMP-01,US-CMP01-006,shared control: AC-SEC-ADM-02,TC-CMP01-006-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-CMP-01,US-CMP01-006,shared control: AC-SEC-ADM-03,TC-CMP01-006-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-CMP-01,US-CMP01-006,shared control: AC-SEC-ADM-04,TC-CMP01-006-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-CMP-01,,,TC-SEC01-CMP01-S90,Proposed,A03,API sweep
+EPIC-CMP-01,,,TC-SEC01-CMP01-S91,Proposed,A01,API

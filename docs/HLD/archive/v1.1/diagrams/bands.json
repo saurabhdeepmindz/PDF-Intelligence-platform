@@ -1,0 +1,102 @@
+[
+ {
+  "id": "B01",
+  "title": "50,000-ft system view",
+  "base": "b01-50-000-ft-system-view",
+  "kind": "bands",
+  "png": true,
+  "w": 772,
+  "h": 1262,
+  "px_per_css": 2
+ },
+ {
+  "id": "B02",
+  "title": "Layered technical view",
+  "base": "b02-layered-technical-view",
+  "kind": "bands",
+  "png": true,
+  "w": 772,
+  "h": 901,
+  "px_per_css": 2
+ },
+ {
+  "id": "B03",
+  "title": "Detailed component view",
+  "base": "b03-detailed-component-view",
+  "kind": "bands",
+  "png": true,
+  "w": 772,
+  "h": 929,
+  "px_per_css": 2
+ },
+ {
+  "id": "B04",
+  "title": "Architecture style and patterns view",
+  "base": "b04-architecture-style-and-patterns-view",
+  "kind": "bands",
+  "png": true,
+  "w": 772,
+  "h": 695,
+  "px_per_css": 2
+ },
+ {
+  "id": "B05",
+  "title": "Deployment view - AWS service catalogue",
+  "base": "b05-deployment-view-aws-service-catalogue",
+  "kind": "bands",
+  "png": true,
+  "w": 772,
+  "h": 539,
+  "px_per_css": 2
+ },
+ {
+  "id": "F01",
+  "title": "End-to-end document flow",
+  "base": "f01-end-to-end-document-flow",
+  "kind": "tierflow",
+  "png": true,
+  "w": 772,
+  "h": 396,
+  "px_per_css": 2
+ },
+ {
+  "id": "B06",
+  "title": "Hosting option A - AWS",
+  "base": "b06-hosting-option-a-aws",
+  "kind": "bands",
+  "png": true,
+  "w": 772,
+  "h": 471,
+  "px_per_css": 2
+ },
+ {
+  "id": "B07",
+  "title": "Hosting option B - on-premise",
+  "base": "b07-hosting-option-b-on-premise",
+  "kind": "bands",
+  "png": true,
+  "w": 772,
+  "h": 546,
+  "px_per_css": 2
+ },
+ {
+  "id": "B08",
+  "title": "Project structure",
+  "base": "b08-project-structure",
+  "kind": "bands",
+  "png": true,
+  "w": 772,
+  "h": 390,
+  "px_per_css": 2
+ },
+ {
+  "id": "F02",
+  "title": "Dashboard data flow",
+  "base": "f02-dashboard-data-flow",
+  "kind": "tierflow",
+  "png": true,
+  "w": 772,
+  "h": 322,
+  "px_per_css": 2
+ }
+]

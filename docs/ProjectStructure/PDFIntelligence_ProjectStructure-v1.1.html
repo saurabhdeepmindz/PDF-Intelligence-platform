@@ -1,0 +1,424 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>PDF Intelligence Platform - Project Structure v1.1</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>PDF Intelligence Platform - Project Structure v1.1</h1><p>Project Structure</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-what-this-document-is'>1. What this document is</a></li><li><a href='#2-decision-taken'>2. Decision taken</a></li><li><a href='#3-repository-layout'>3. Repository layout</a></li><li><a href='#4-differences-from-hld-section-17-for-your-confirmation'>4. Differences from HLD section 17 (for your confirmation)</a></li><li><a href='#5-back-end-nodejs'>5. Back end (Node.js)</a><ul><li><a href='#51-libraries-in-layers-rule-b3'>5.1 Libraries in layers (rule B3)</a></li><li><a href='#52-inside-a-library'>5.2 Inside a library</a></li><li><a href='#53-inside-an-app'>5.3 Inside an app</a></li></ul></li><li><a href='#6-front-end-console'>6. Front end (console)</a></li><li><a href='#7-python-ai-services-checked-tree-ai'>7. Python AI services (checked tree ai/)</a><ul><li><a href='#71-apps-aiapps'>7.1 Apps (ai/apps)</a></li><li><a href='#72-libraries-in-layers-ailibs'>7.2 Libraries in layers (ai/libs)</a></li><li><a href='#73-python-and-the-database-decision-b'>7.3 Python and the database (decision B)</a></li><li><a href='#74-rest-of-ai'>7.4 Rest of ai/</a></li></ul></li><li><a href='#8-names'>8. Names</a></li><li><a href='#9-how-the-structure-is-kept'>9. How the structure is kept</a></li><li><a href='#10-how-the-structure-was-checked-s14-and-v11'>10. How the structure was checked (S14 and v1.1)</a></li><li><a href='#11-open-points'>11. Open points</a></li></ul></nav><div class='wrap'><h1 id="pdf-intelligence-platform-project-structure-v11">PDF Intelligence Platform - Project Structure v1.1</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client</td>
+<td>KCHSL (first tenant)</td>
+</tr>
+<tr>
+<td>Author</td>
+<td>Deepmindz presales</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>v1 agreed (S04 Done, 10 Dec 2026); v1.1 issued 11 Dec 2026 after S14, for confirmation</td>
+</tr>
+<tr>
+<td>Basis</td>
+<td>HLD v1.5 sections 9, 17 and 19, FRD v1.3 (modules M001 to M026, wireframes WF-01 to WF-28), the scaffold built in S14</td>
+</tr>
+<tr>
+<td>Checker profiles</td>
+<td><code>nextjs-nestjs</code> for <code>frontend/</code> and <code>backend/</code>; <code>nextjs-fastapi</code> (back end only) for <code>ai/</code> (skill <code>create-project-structure</code> v1.5; profile files in <code>profile/</code>)</td>
+</tr>
+<tr>
+<td>Version history</td>
+<td>v1 (10 Dec 2026) first issue. v1.1 (11 Dec 2026): scaffold as built (S14); Python services now checked in a second tree; Python does not touch the database; library names aligned across documents; PostgreSQL with Prisma; section 10 replaced by the real S14 results</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-what-this-document-is">1. What this document is</h2>
+<p>It fixes the folders of the code repository so every module looks the same and a checker can refuse a file in the wrong place. The repository was created in S14 from v1 and the files in <code>profile/</code>; this version (v1.1) describes it as built.</p>
+<p>Rules come from the skill's rules file <code>rules/nextjs-nestjs.md</code> (IDs G1 to G8, F1 to F18, B1 to B15). This document shows how they apply here; it does not repeat them.</p>
+<h2 id="2-decision-taken">2. Decision taken</h2>
+<p>The HLD (section 17) draws a monorepo with Node.js and Python parts. The skill ships two checker profiles: <code>nextjs-nestjs</code> and <code>nextjs-fastapi</code>. <code>nextjs-nestjs</code> checks <code>frontend/</code> and <code>backend/</code>. In v1.1 the Python AI services in <code>ai/</code> are also checked, by a second tree that uses the <code>nextjs-fastapi</code> profile with no front end (section 7). The product owner approved this on 11 Dec 2026 (decision A), with the rule that Python does not touch the database (decision B) and one set of library names across documents (decision C).</p>
+<h2 id="3-repository-layout">3. Repository layout</h2>
+<pre><code class="language-text">pdf-intelligence/
+├── frontend/                  administration console and developer portal (React, Next.js app router)   [checked: frontend]
+├── backend/                   Node.js core                                                              [checked: backend]
+│   ├── apps/
+│   │   ├── platform-api/      REST API (modular core)
+│   │   └── event-worker/      webhooks, mail, digests, usage counting, scheduled jobs
+│   └── libs/                  one library per module, in layers (section 5)
+├── ai/                        Python services; its own checked tree (section 7)                          [checked: ai]
+│   ├── apps/                  pipeline_orchestrator, doc_worker, ai_worker, ai_gateway, search_service
+│   ├── libs/                  22 libraries in 4 layers
+│   └── models/                local model files (not committed; ignored by git)
+├── packages/                  api-contract, sdk-python, sdk-js, ui-components   (streams 2 and 3)
+├── database/                  Prisma migrations and seeds
+├── deploy/                    helm/ and terraform/
+├── docker/                    Dockerfiles and developer compose
+├── scripts/                   developer and CI helpers (check.sh)
+├── tests/                     end-to-end and contract tests
+├── structure.profile.json
+├── Jenkinsfile and .github/workflows/
+└── Makefile, CLAUDE.md, .env.example, .gitignore, .dockerignore
+</code></pre>
+<h2 id="4-differences-from-hld-section-17-for-your-confirmation">4. Differences from HLD section 17 (for your confirmation)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>HLD section 17 says</th>
+<th>This document does</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PS-1</td>
+<td><code>apps/</code> and <code>libs/</code> at the repository root, <code>apps/console-web</code></td>
+<td><code>frontend/</code> and <code>backend/{apps,libs}</code></td>
+<td>The checker expects one front-end folder and one back-end folder with <code>apps</code> and <code>libs</code> inside.</td>
+</tr>
+<tr>
+<td>PS-2</td>
+<td>Console is "React", routes in <code>src/routes</code></td>
+<td>Next.js app router, <code>src/app</code> (rule F1)</td>
+<td>The profile is built for Next.js. It is still React. The HLD tech stack row for the console needs the word Next.js added.</td>
+</tr>
+<tr>
+<td>PS-3</td>
+<td>Each module in <code>platform-api/src/modules/&lt;m&gt;/</code> with folders <code>interface/ controller/ service/ workflow/ policy/ repository/ entity/ dto/ mapper/ event/ exception/ guard/</code></td>
+<td>Each module is a library <code>backend/libs/&lt;m&gt;/src/</code> (rule B14); its controllers sit in <code>apps/platform-api/src/controllers/&lt;m&gt;/</code> (rule B15). Folder names follow the profile (section 5.2).</td>
+<td>The checker enforces the profile layout. The idea (one place per kind of file, public door, thin controller) is the same.</td>
+</tr>
+<tr>
+<td>PS-4</td>
+<td>Python services at <code>apps/</code> beside Node apps</td>
+<td>Python under <code>ai/apps</code> and <code>ai/libs</code></td>
+<td>Keeps the checked Node tree clean.</td>
+</tr>
+<tr>
+<td>PS-5</td>
+<td>Shared components area <code>components/shared</code></td>
+<td>Areas <code>ui</code>, <code>layout</code>, <code>shared</code> set in <code>profile/frontend.structure.config.json</code></td>
+<td>The profile default is <code>common</code>; the HLD word is kept.</td>
+</tr>
+<tr>
+<td>PS-8</td>
+<td>Python services at <code>ai/apps/&lt;service&gt;</code> with folders <code>api service tasks adapters schemas repository</code>, kebab-case names (v1)</td>
+<td><code>ai/apps/&lt;app&gt;</code> and <code>ai/libs/&lt;lib&gt;</code> in snake_case, libraries in layers, checked (section 7)</td>
+<td>Python packages cannot have a hyphen in the name; the checker enforces layers, one door per library and no database import.</td>
+</tr>
+<tr>
+<td>PS-9</td>
+<td>HLD 5.3 and 7 show the Python services using the database</td>
+<td>Python services do not touch the database; they read and write records through <code>platform-api</code> (HLD 17.4 already says results are written through platform-api data access)</td>
+<td>One owner of the data model and the tenant filter; HLD v1.5 changes the tables for the Python services.</td>
+</tr>
+</tbody>
+</table>
+<p>PS-1 to PS-5 were accepted on 10 Dec 2026 and HLD v1.1 carries them (sections 9 and 17, difference DF-06). PS-8 and PS-9 are new in v1.1 (decisions A and B, 11 Dec 2026); HLD v1.5 carries them.</p>
+<h2 id="5-back-end-nodejs">5. Back end (Node.js)</h2>
+<h3 id="51-libraries-in-layers-rule-b3">5.1 Libraries in layers (rule B3)</h3>
+<p>A library imports only its own layer or a lower one. Two libraries must not import each other.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Libraries</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 base</td>
+<td><code>common</code></td>
+<td>errors, logging, pagination, response envelope</td>
+</tr>
+<tr>
+<td>1 technical</td>
+<td><code>db</code>, <code>security</code>, <code>messaging</code>, <code>mail</code>, <code>settings</code></td>
+<td>tenant-aware data access base, guards and key hashing, event publisher and outbox, e-mail templates and sending (SMTP or Amazon SES behind one port, M015), typed settings</td>
+</tr>
+<tr>
+<td>2 domain</td>
+<td><code>tenancy</code> (M020), <code>identity</code> (M021), <code>documents</code> (M001, M003), <code>plans-usage</code> (M024), <code>audit-analytics</code> (M025), <code>review</code> (M012), <code>publishing</code> (M013), <code>feedback</code> (M014), <code>developer</code> (M019), <code>pipelines-api</code> (M018 definitions and job views), <code>admin-console-api</code> (M023 support)</td>
+<td>one library per capability</td>
+</tr>
+<tr>
+<td>3 application core</td>
+<td>none yet</td>
+<td>cross-domain use cases, only if two domain libraries need to be combined</td>
+</tr>
+</tbody>
+</table>
+<p>Python-side capabilities (M002, M004 to M011, M016, M017, M018 execution, M022) are in <code>ai/</code> (section 7). <code>backend/libs/db</code> holds the Prisma client and the tenant-aware base repository; the tenant filter is applied once there. Security helpers (hashing, masking, idempotency, rate limit) are in <code>security</code>; the audit writer is in <code>audit-analytics</code>; the outside-call client is in <code>common</code>.</p>
+<h3 id="52-inside-a-library">5.2 Inside a library</h3>
+<pre><code class="language-text">backend/libs/documents/src/
+├── index.ts            public door: the only file other libraries and apps import
+├── module.ts
+├── services/           use cases: upload.service.ts, version.service.ts
+├── repositories/&lt;entity&gt;/   contract.ts, database.ts, index.ts   (the only code that touches PostgreSQL, rule B5)
+├── errors/             &lt;reason&gt;.exception.ts, one per file
+└── (policies, events, workflow as the module needs them; names from the rules file)
+</code></pre>
+<p>The skill creates the starting folders (<code>new_item.py lib &lt;name&gt; --layer N</code>).</p>
+<h3 id="53-inside-an-app">5.3 Inside an app</h3>
+<pre><code class="language-text">backend/apps/platform-api/src/
+├── main.ts   module.ts
+├── controllers/&lt;module&gt;/&lt;thing&gt;.controller.ts    thin: route, guard, DTO, one service call (B4)
+├── dtos/&lt;area&gt;/&lt;thing&gt;.dto.ts   transformers/   guards/   interceptors/
+└── config/   typed settings; no process.env outside it (B12)
+</code></pre>
+<p><code>event-worker</code> has <code>main.ts</code>, <code>module.ts</code> and <code>processors/</code> for queue consumers (rule B11).</p>
+<h2 id="6-front-end-console">6. Front end (console)</h2>
+<p>Features are named by module, not by role (F17). Mapping from the HLD:</p>
+<table>
+<thead>
+<tr>
+<th>Feature folder</th>
+<th>Wireframes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenants</code></td>
+<td>WF-04, WF-05, WF-06</td>
+</tr>
+<tr>
+<td><code>access</code></td>
+<td>WF-01, WF-07, WF-08, WF-09</td>
+</tr>
+<tr>
+<td><code>ai-models</code></td>
+<td>WF-10, WF-11, WF-12</td>
+</tr>
+<tr>
+<td><code>pipelines</code></td>
+<td>WF-13, WF-14</td>
+</tr>
+<tr>
+<td><code>usage</code></td>
+<td>WF-15, WF-16</td>
+</tr>
+<tr>
+<td><code>monitoring</code></td>
+<td>WF-02, WF-03, WF-17, WF-19</td>
+</tr>
+<tr>
+<td><code>audit</code></td>
+<td>WF-18</td>
+</tr>
+<tr>
+<td><code>developer</code></td>
+<td>WF-20, WF-21</td>
+</tr>
+<tr>
+<td><code>engines</code></td>
+<td>WF-22</td>
+</tr>
+<tr>
+<td><code>documents</code></td>
+<td>WF-24, WF-27, WF-28</td>
+</tr>
+<tr>
+<td><code>feedback</code></td>
+<td>WF-25</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>WF-23, WF-26</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">frontend/src/
+├── app/                    routes only; a page.tsx is a thin wrapper (F1); route groups by shell: public, signed-in (F16)
+├── features/&lt;feature&gt;/     components/ hooks/ services/ schemas/ types/  (+ utils/ constants/ store/), index.ts is the door (F6, F7)
+├── components/{ui,layout,shared}/&lt;Name&gt;/   Name.tsx, index.ts, Name.test.tsx (F2, F5)
+├── constants/addressMap.ts page addresses in one place (F18)
+├── lib/                    generated API client, auth, utils
+└── styles/
+</code></pre>
+<p>Page addresses follow the menu groups of the information architecture. The check for typed addresses (F18) is switched on at S14, when the menu is final.</p>
+<h2 id="7-python-ai-services-checked-tree-ai">7. Python AI services (checked tree <code>ai/</code>)</h2>
+<p><code>ai/</code> is its own checked tree: <code>ai/structure.profile.json</code> (profile <code>nextjs-fastapi</code>, no front end), <code>ai/structure.config.json</code>, <code>ai/scripts/check_structure.py</code>, <code>ai/Makefile</code> (<code>make lint-structure</code>). Rules are the skill's <code>rules/nextjs-fastapi.md</code> (B1 to B20). Names are <code>lower_snake_case</code>. Apps import libraries (<code>libs.&lt;lib&gt;</code>); a library never imports an app; libraries are in layers and are used only through their <code>__init__.py</code>.</p>
+<h3 id="71-apps-aiapps">7.1 Apps (<code>ai/apps</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>App</th>
+<th>Kind</th>
+<th>Runs</th>
+<th>Modules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ai_gateway</code></td>
+<td>rest</td>
+<td>One controlled layer for every AI call: routing, cache, cost, guardrails</td>
+<td>M022</td>
+</tr>
+<tr>
+<td><code>doc_worker</code></td>
+<td>worker</td>
+<td>Validation, scan, PDF operations, extraction, OCR, generation, redaction</td>
+<td>M002, M004 to M007, M016, M017</td>
+</tr>
+<tr>
+<td><code>ai_worker</code></td>
+<td>worker</td>
+<td>Structuring, understanding, comparison, sensitive-data detection</td>
+<td>M008, M009, M011</td>
+</tr>
+<tr>
+<td><code>pipeline_orchestrator</code></td>
+<td>worker</td>
+<td>Runs a pipeline step by step with retry and timers</td>
+<td>M018</td>
+</tr>
+<tr>
+<td><code>search_service</code></td>
+<td>rest</td>
+<td>Indexing, keyword and vector search, chat retrieval</td>
+<td>M010</td>
+</tr>
+</tbody>
+</table>
+<h3 id="72-libraries-in-layers-ailibs">7.2 Libraries in layers (<code>ai/libs</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Libraries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 base</td>
+<td><code>common</code> (errors, logging, outside-call client)</td>
+</tr>
+<tr>
+<td>1 technical</td>
+<td><code>platform_client</code> (the only way to read and write records: platform-api over its internal interface), <code>queues</code>, <code>cache</code>, <code>storage</code>, <code>search_index</code>, <code>observability</code>, <code>document_runtime</code> and <code>llm_runtime</code> (runtime libraries, B16: PDF and OCR tools, and model-provider clients, imported only there, behind ports)</td>
+</tr>
+<tr>
+<td>2 domain</td>
+<td><code>validation</code> (M002), <code>pdf_operations</code> (M004), <code>extraction</code> (M005), <code>ocr</code> (M006), <code>elements</code> (M007), <code>structuring</code> (M008), <code>insights</code> (M009), <code>search</code> (M010), <code>comparison</code> (M011), <code>generation</code> (M016), <code>redaction</code> (M017), <code>model_gateway</code> (M022)</td>
+</tr>
+<tr>
+<td>3 application core</td>
+<td><code>pipeline</code> (M018 execution: steps, retry, one step failed alone)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="73-python-and-the-database-decision-b">7.3 Python and the database (decision B)</h3>
+<p>Python code does not touch the database. The checker has no <code>database</code> library and refuses any import of the database tools (rule B5), which I tested with a deliberate import. Records go through <code>platform_client</code>; files through <code>storage</code>; the search index through <code>search_index</code>; jobs through <code>queues</code>. PostgreSQL, Prisma and the tenant filter therefore live only in <code>backend/</code>. The cost is one more internal call per write; the gain is one owner of the data model.</p>
+<h3 id="74-rest-of-ai">7.4 Rest of <code>ai/</code></h3>
+<p><code>ai/models/</code> holds local model files (not committed; <code>.gitignore</code> ignores its contents). Python tests sit beside the code (<code>test_*.py</code>) and in <code>ai/tests/{api,e2e,security,accuracy}</code> when they exist (rule B13).</p>
+<h2 id="8-names">8. Names</h2>
+<p>As HLD 17.5: folders kebab-case; TypeScript files kebab-case with a role suffix (<code>document.service.ts</code>); classes and components PascalCase; constants UPPER_SNAKE_CASE; PostgreSQL tables snake_case plural; API routes kebab-case, versioned (<code>/api/v1/documents</code>); events <code>&lt;module&gt;.&lt;entity&gt;.&lt;past-tense-verb&gt;</code>; branches <code>type/short-name</code>, Conventional Commits.</p>
+<h2 id="9-how-the-structure-is-kept">9. How the structure is kept</h2>
+<ul>
+<li><code>make check</code> runs the three structure checks (<code>npm run lint:structure</code> in <code>frontend</code> and <code>backend</code>, and <code>make lint-structure</code> in <code>ai</code>), the header check (<code>scripts/check_headers.py</code>, coding standard section 3) and any lint, type or test steps that exist.</li>
+<li>A finding that cannot be fixed now goes to <code>structure-allowlist.json</code> with an owner and a reason; a stale entry fails the check.</li>
+<li>Never commit machine-made folders (G4); <code>.gitignore</code> lists them.</li>
+<li>S14 built the repository with <code>init_structure.py --root . --profile nextjs-nestjs --author "Deepmindz presales" --scaffold-root</code>, copied <code>profile/*.structure.config.json</code> over the generated ones, and made the lists above with <code>new_item.py</code>. In v1.1 the <code>ai/</code> tree was made with <code>init_structure.py --root ai --profile nextjs-fastapi --frontend none --backend . --runtime documents,llm</code>.</li>
+<li>New work: <code>new_item.py lib|feature|app|controller|component</code>; never create a folder by hand.</li>
+</ul>
+<h2 id="10-how-the-structure-was-checked-s14-and-v11">10. How the structure was checked (S14 and v1.1)</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>backend</code> structure check</td>
+<td>PASS, 0 violations: 17 libraries in layers 0 / 1 / 5 / 11, 2 apps, 11 controllers</td>
+</tr>
+<tr>
+<td><code>frontend</code> structure check</td>
+<td>0 violations: 12 features, 3 component areas</td>
+</tr>
+<tr>
+<td><code>ai</code> structure check</td>
+<td>PASS, 0 violations: 22 libraries in 4 layers, 5 apps; a deliberate database import in <code>libs/ocr</code> was refused (B5) and removed</td>
+</tr>
+<tr>
+<td>Header and length check (<code>check_headers.py</code>, scaffold phase)</td>
+<td>0 findings over 89 files</td>
+</tr>
+<tr>
+<td>Skill's own tests (<code>test_skill.py --project .</code>)</td>
+<td>OK, 27 tests (run for the Node tree before the <code>ai/</code> tree was added)</td>
+</tr>
+<tr>
+<td><code>scripts/check.sh</code></td>
+<td>RESULT: PASS</td>
+</tr>
+</tbody>
+</table>
+<p>Added in v1.1 after review of the team's library layout: the <code>mail</code> library (layer 1); roles and users stay together in <code>identity</code> (M021). Changes to v1 made while building: the profile listed every back-end library twice; the duplicates were removed (<code>profile/backend.structure.config.json</code>). Limits: no application code exists yet, so the import rules are proven only on the empty skeleton and one probe; a probe that imported from a library into an app was not flagged by the back-end checker in one earlier try and has not been investigated.</p>
+<h2 id="11-open-points">11. Open points</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PS-1 to PS-5</td>
+<td>Differences from HLD section 17 (section 4)</td>
+<td>accepted; HLD v1.1 issued</td>
+</tr>
+<tr>
+<td>PS-6</td>
+<td>Python services were not checked</td>
+<td>resolved in v1.1 (section 7)</td>
+</tr>
+<tr>
+<td>PS-7</td>
+<td>Page-address check (F18) off until the menu is final</td>
+<td>still off; switch on when the menu is final</td>
+</tr>
+<tr>
+<td>PS-8, PS-9</td>
+<td>Python tree and no database access from Python (section 4)</td>
+<td>carried by HLD v1.5 (sections 5.1, 5.3, 17.1, 17.2, 17.4)</td>
+</tr>
+<tr>
+<td>PS-11</td>
+<td><code>mail</code> library added to the back end (decided 11 Dec 2026); HLD v1.5 carries it</td>
+<td>done</td>
+</tr>
+<tr>
+<td>PS-10</td>
+<td>Python library list is a proposal made from the module list; names may change when the LLD is written</td>
+<td>review at S16 to S27</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

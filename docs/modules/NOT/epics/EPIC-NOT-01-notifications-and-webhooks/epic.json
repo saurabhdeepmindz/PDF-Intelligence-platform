@@ -1,0 +1,1874 @@
+{
+ "meta": {
+  "file_stem": "EPIC-NOT-01-notifications-and-webhooks-v0.1",
+  "title": "EPIC-NOT-01 Notifications, events, e-mail and webhooks",
+  "subtitle": "PDF Intelligence Platform",
+  "colour_note": "Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation."
+ },
+ "header": [
+  [
+   "EPIC ID",
+   "EPIC-NOT-01"
+  ],
+  [
+   "EPIC name",
+   "Notifications, events, e-mail and webhooks"
+  ],
+  [
+   "Module",
+   "M015 Notifications & Events"
+  ],
+  [
+   "Client",
+   "KCHSL (first tenant)"
+  ],
+  [
+   "Author",
+   "Deepmindz presales"
+  ],
+  [
+   "Version",
+   "0.1 - Draft for review (11 Dec 2026)"
+  ],
+  [
+   "Releases",
+   "R1: 3, R2: 3, R3+: 1 (7 features, 31 requirements)"
+  ],
+  [
+   "Actors",
+   "A4 Tenant administrator, A1 Consuming application (system)"
+  ],
+  [
+   "Screens",
+   "TADM-26"
+  ],
+  [
+   "Sources",
+   "FRD v1.4, high-fidelity screens, IA workflows, HLD v1.5, API contract draft, Secure coding baseline v0.2, Project Structure v1.1"
+  ]
+ ],
+ "blocks": [
+  {
+   "t": "h3",
+   "text": "FRD Feature IDs"
+  },
+  {
+   "t": "p",
+   "text": "The FRD feature numbers are the spine of this epic. Every requirement of these features belongs to this epic and to no other."
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Feature",
+    "FR family",
+    "Name",
+    "Release",
+    "Requirements"
+   ],
+   "rows": [
+    [
+     "NOT-01",
+     "FR-117",
+     "Event catalogue",
+     "R1",
+     "4"
+    ],
+    [
+     "NOT-02",
+     "FR-118",
+     "Webhooks",
+     "R1",
+     "5"
+    ],
+    [
+     "NOT-03",
+     "FR-119",
+     "Built-in channels",
+     "R2",
+     "5"
+    ],
+    [
+     "NOT-04",
+     "FR-120",
+     "Host notification hand-off",
+     "R1",
+     "4"
+    ],
+    [
+     "NOT-05",
+     "FR-121",
+     "User preferences",
+     "R2",
+     "4"
+    ],
+    [
+     "NOT-06",
+     "FR-122",
+     "Templates",
+     "R2",
+     "5"
+    ],
+    [
+     "NOT-07",
+     "FR-123",
+     "Digests",
+     "R3+",
+     "4"
+    ]
+   ],
+   "widths": [
+    12,
+    14,
+    44,
+    12,
+    18
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Count: 7 features, 31 requirements. Text in blue is a suggestion that KCHSL has not confirmed."
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Requirement",
+    "Statement",
+    "Release"
+   ],
+   "rows": [
+    [
+     "FR-117.1",
+     "The platform shall raise a named event for each of: document uploaded, processed, failed, needs review, published, feedback submitted, reply posted and status changed (NOT-01).",
+     "R1"
+    ],
+    [
+     "FR-117.2",
+     "{blue}Every event shall carry the same basic details: event name, time, tenant, and the number of the document or item concerned.",
+     "R1"
+    ],
+    [
+     "FR-117.3",
+     "{blue}The list of events shall be published and versioned, so that listeners can rely on it.",
+     "R1"
+    ],
+    [
+     "FR-117.4",
+     "{blue}An event shall be raised only for the tenant that owns the document, and shall never be visible to another tenant.",
+     "R1"
+    ],
+    [
+     "FR-118.1",
+     "The platform shall send each event to the web address registered by the consuming application as a webhook call (NOT-02).",
+     "R1"
+    ],
+    [
+     "FR-118.2",
+     "Each webhook call shall be signed, so that the receiver can check it came from the platform and was not changed on the way (NOT-02).",
+     "R1"
+    ],
+    [
+     "FR-118.3",
+     "The platform shall retry a call that is not accepted, following a policy for the number and spacing of retries (NOT-02).",
+     "R1"
+    ],
+    [
+     "FR-118.4",
+     "{blue}The platform shall record every delivery attempt with its result, and shall let the tenant see and re-send a failed delivery.",
+     "R1"
+    ],
+    [
+     "FR-118.5",
+     "{blue}A webhook address and its signing secret shall be managed by the tenant, and the secret shall never be shown after it is created.",
+     "R1"
+    ],
+    [
+     "FR-119.1",
+     "The platform shall deliver notifications by email and as in-app notifications (NOT-03).",
+     "R2"
+    ],
+    [
+     "FR-119.2",
+     "The platform shall support SMS, WhatsApp, Teams and Slack through adapters that can be added without changing the rest of the platform (NOT-03).",
+     "R2"
+    ],
+    [
+     "FR-119.3",
+     "{blue}Each channel shall be switched on or off per tenant.",
+     "R2"
+    ],
+    [
+     "FR-119.4",
+     "{blue}A message that cannot be delivered on a channel shall be recorded as failed with a reason.",
+     "R2"
+    ],
+    [
+     "FR-119.5",
+     "{blue}Credentials for a channel shall be held by the tenant and kept secret.",
+     "R2"
+    ],
+    [
+     "FR-120.1",
+     "The platform shall be able to raise events to the host application for it to deliver, instead of sending a message itself (NOT-04).",
+     "R1"
+    ],
+    [
+     "FR-120.2",
+     "{blue}A tenant shall be able to choose, per event, whether the platform sends the message or hands the event to the host.",
+     "R1"
+    ],
+    [
+     "FR-120.3",
+     "{blue}An event handed to the host shall carry enough detail for the host to write the message without asking the platform again.",
+     "R1"
+    ],
+    [
+     "FR-120.4",
+     "{blue}The platform shall record that an event was handed to the host and when.",
+     "R1"
+    ],
+    [
+     "FR-121.1",
+     "A user shall be able to opt in or out for each event type and each channel (NOT-05).",
+     "R2"
+    ],
+    [
+     "FR-121.2",
+     "{blue}The platform shall check a user's preferences before every notification is sent.",
+     "R2"
+    ],
+    [
+     "FR-121.3",
+     "{blue}A tenant shall be able to mark certain events as always sent, and the user shall be told which ones.",
+     "R2"
+    ],
+    [
+     "FR-121.4",
+     "{blue}A new user shall start with the tenant's default preferences.",
+     "R2"
+    ],
+    [
+     "FR-122.1",
+     "A tenant shall be able to edit the wording of each notification template (NOT-06).",
+     "R2"
+    ],
+    [
+     "FR-122.2",
+     "A template shall exist in several languages, and the platform shall pick the language of the recipient (NOT-06).",
+     "R2"
+    ],
+    [
+     "FR-122.3",
+     "{blue}A template shall be able to include details of the event, such as the document title, in the wording.",
+     "R2"
+    ],
+    [
+     "FR-122.4",
+     "{blue}The platform shall use a standard template when a tenant has not edited one, and shall use a default language when the recipient's language is missing.",
+     "R2"
+    ],
+    [
+     "FR-122.5",
+     "{blue}Each change of a template shall be recorded with who made it and when.",
+     "R2"
+    ],
+    [
+     "FR-123.1",
+     "The platform shall be able to send a daily or weekly summary of events instead of individual alerts (NOT-07).",
+     "R3+"
+    ],
+    [
+     "FR-123.2",
+     "{blue}A user shall choose individual alerts, a daily digest or a weekly digest.",
+     "R3+"
+    ],
+    [
+     "FR-123.3",
+     "{blue}A digest shall list each event with a link to the item it concerns.",
+     "R3+"
+    ],
+    [
+     "FR-123.4",
+     "{blue}A digest shall not be sent when there is nothing to report.",
+     "R3+"
+    ]
+   ],
+   "widths": [
+    14,
+    74,
+    12
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Screens in this EPIC"
+  },
+  {
+   "t": "h4",
+   "text": "TADM-26 - Notifications and Webhooks (WF-26)"
+  },
+  {
+   "t": "p",
+   "text": "Live page (the master; the pictures are snapshots): https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-26-notifications-and-webhooks.html"
+  },
+  {
+   "t": "p",
+   "text": "Set where events are sent and how people are told. Webhooks serve applications; channels serve people. Credentials and signing secrets stay secret."
+  },
+  {
+   "t": "img",
+   "file": "images/tadm-26-webhooks.png",
+   "caption": "TADM-26: Webhooks",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-26-notifications-and-webhooks.html"
+  },
+  {
+   "t": "img",
+   "file": "images/tadm-26-add-webhook.png",
+   "caption": "TADM-26: Add a webhook",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-26-notifications-and-webhooks.html#add-webhook"
+  },
+  {
+   "t": "img",
+   "file": "images/tadm-26-secret-once.png",
+   "caption": "TADM-26: Signing secret shown once",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/03-Tenant-Administrator/HF-TADM-26-notifications-and-webhooks.html#secret-once"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "#",
+    "Element",
+    "Control",
+    "FRD",
+    "What it does"
+   ],
+   "rows": [
+    [
+     "1",
+     "Webhooks",
+     "Tab",
+     "FR-118.1",
+     "Web addresses that receive each event, each call signed (FR-118.2)."
+    ],
+    [
+     "2",
+     "Deliveries",
+     "Column",
+     "FR-118.4",
+     "Result of each delivery; a failed one can be seen and sent again."
+    ],
+    [
+     "3",
+     "Channels",
+     "Tab",
+     "FR-119.3",
+     "Email, in-app, SMS, WhatsApp, Teams and Slack, each switched on or off."
+    ],
+    [
+     "4",
+     "Send or hand over",
+     "Note",
+     "FR-120.2",
+     "Per event, the platform sends the message or hands the event to the host application."
+    ],
+    [
+     "5",
+     "Wording",
+     "Tab",
+     "FR-122.1",
+     "Edit the wording of each message, in several languages; changes are recorded (FR-122.5)."
+    ]
+   ],
+   "widths": [
+    5,
+    22,
+    15,
+    12,
+    46
+   ]
+  },
+  {
+   "t": "p",
+   "text": "States drawn: Webhooks; Channels; Wording; Add a webhook; Signing secret shown once; Test event result; Deliveries; Webhook paused; Tenant suspended."
+  },
+  {
+   "t": "h4",
+   "text": "Section 1 - EPIC Name"
+  },
+  {
+   "t": "p",
+   "text": "Notifications, events, e-mail and webhooks."
+  },
+  {
+   "t": "h4",
+   "text": "Section 2 - Initiative Reference"
+  },
+  {
+   "t": "p",
+   "text": "PDF Intelligence Platform, first release for KCHSL, stream 1 (APIs and administration consoles). FRD module M015. Features: NOT-01, NOT-02, NOT-03, NOT-04, NOT-05, NOT-06, NOT-07."
+  },
+  {
+   "t": "h4",
+   "text": "Section 3 - Summary"
+  },
+  {
+   "t": "p",
+   "text": "Tells people and systems when something happens on the platform, through the channels the consuming application chooses."
+  },
+  {
+   "t": "p",
+   "text": "The tenant administrator registers a web address and picks the events to send. When one of those events happens, the platform sends a signed message to the address and retries if it fails."
+  },
+  {
+   "t": "h4",
+   "text": "Section 4 - Business Context"
+  },
+  {
+   "t": "p",
+   "text": "The source defines a standard list of events: document uploaded, processed, failed, needs review, published, feedback submitted, reply posted and status changed (Features §5.15, NOT-01). Every other notification feature builds on this list."
+  },
+  {
+   "t": "p",
+   "text": "The source sends signed webhook callbacks to consuming applications, with retries (Features §5.15, NOT-02)."
+  },
+  {
+   "t": "p",
+   "text": "Screens this epic builds: TADM-26 - Notifications and Webhooks."
+  },
+  {
+   "t": "p",
+   "text": "In everyday words: A railway station has a fixed set of announcements: the train is arriving, the train is delayed, the platform has changed. Because the set is fixed, every passenger and every display board understands each one in the same way. The event catalogue is that fixed set for the platform. Each time something noteworthy happens to a document, the platform raises one named event with the same shape every time. It is built as a published list so that the applications listening can plan for each event in advance and never have to guess what a message means."
+  },
+  {
+   "t": "h4",
+   "text": "Section 5 - Key Actors"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Actor",
+    "Role in this epic"
+   ],
+   "rows": [
+    [
+     "A4 Tenant administrator",
+     "Uses the screens or the API of this epic"
+    ],
+    [
+     "A1 Consuming application (system)",
+     "Uses the screens or the API of this epic"
+    ]
+   ],
+   "widths": [
+    30,
+    70
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 6 - High-Level Flow"
+  },
+  {
+   "t": "p",
+   "text": "**W16 - Set up a webhook and receive an event**. Trigger: The tenant administrator wants the consuming application to hear about events."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "The tenant administrator opens the webhook list and adds a web address.",
+    "The tenant administrator picks the events to send from the event catalogue.",
+    "The platform gives a secret used to sign each message.",
+    "The tenant administrator sends a test message.",
+    "A real event happens, for example a document finishes processing.",
+    "The platform sends the signed message to the address.",
+    "The consuming application checks the signature and confirms receipt."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 7 - Pre-requisites"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The tenant has a receiving address and the administrator may manage notices.",
+    "The Security Baseline epic (EPIC-PLT-00) is merged or its interfaces are agreed (section 15).",
+    "Test data sets T1 to T5 of the test data index exist for the tests of this epic."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 8 - Trigger"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "W16: The tenant administrator wants the consuming application to hear about events."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 9 - Scope"
+  },
+  {
+   "t": "h5",
+   "text": "9a Module"
+  },
+  {
+   "t": "p",
+   "text": "M015 Notifications & Events. Related contract operations: 13 of the draft API contract (list in 9c)."
+  },
+  {
+   "t": "h5",
+   "text": "9b Features"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Feature",
+    "Name",
+    "Release",
+    "In Phase 1 (R1 and R2)?"
+   ],
+   "rows": [
+    [
+     "NOT-01",
+     "Event catalogue",
+     "R1",
+     "Yes"
+    ],
+    [
+     "NOT-02",
+     "Webhooks",
+     "R1",
+     "Yes"
+    ],
+    [
+     "NOT-03",
+     "Built-in channels",
+     "R2",
+     "Yes"
+    ],
+    [
+     "NOT-04",
+     "Host notification hand-off",
+     "R1",
+     "Yes"
+    ],
+    [
+     "NOT-05",
+     "User preferences",
+     "R2",
+     "Yes"
+    ],
+    [
+     "NOT-06",
+     "Templates",
+     "R2",
+     "Yes"
+    ],
+    [
+     "NOT-07",
+     "Digests",
+     "R3+",
+     "No, later release"
+    ]
+   ],
+   "widths": [
+    14,
+    52,
+    12,
+    22
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "9c Class and component inventory"
+  },
+  {
+   "t": "p",
+   "text": "Names are suggestions; the LLD fixes them. Every class traces to a sub-task later. [security] marks a class that carries a security control; it reuses the shared platform class named in the last column."
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Location",
+    "Purpose",
+    "State",
+    "Security reuse"
+   ],
+   "rows": [
+    [
+     "backend/libs/messaging/src/module.ts, index.ts",
+     "Library door and module",
+     "new",
+     "-"
+    ],
+    [
+     "backend/apps/platform-api/src/controllers/messaging/events.controller.ts",
+     "Thin controller: route, guard, one service call, for 13 operations in the contract",
+     "new",
+     "[security] access guard"
+    ],
+    [
+     "backend/libs/messaging/src/repositories/webhook-endpoints/ (contract.ts, database.ts, index.ts)",
+     "Repository for the webhook_endpoints table",
+     "new",
+     "[security] tenant-aware base repository (libs/db)"
+    ],
+    [
+     "backend/libs/messaging/src/repositories/notifications/ (contract.ts, database.ts, index.ts)",
+     "Repository for the notifications table",
+     "new",
+     "[security] tenant-aware base repository (libs/db)"
+    ],
+    [
+     "backend/libs/messaging/src/repositories/webhook-deliveries/ (contract.ts, database.ts, index.ts)",
+     "Repository for the webhook_deliveries table",
+     "new",
+     "[security] tenant-aware base repository (libs/db)"
+    ],
+    [
+     "backend/libs/messaging/src/services/*.service.ts",
+     "Use cases of the features above, one service per capability",
+     "new",
+     "[security] rights service (libs/identity)"
+    ],
+    [
+     "backend/libs/messaging/src/errors/*.exception.ts",
+     "One exception per reason, mapped to the standard error body",
+     "new",
+     "[security] global exception filter"
+    ],
+    [
+     "frontend/src/features/settings/components/<Name>Page/ (one per screen), hooks/, services/, schemas/",
+     "Screens, data hooks, API calls, form rules",
+     "new",
+     "[security] no secret kept in the browser"
+    ],
+    [
+     "ai/libs/queues/",
+     "Python library of this module (no database access; records through platform_client)",
+     "new",
+     "-"
+    ]
+   ],
+   "widths": [
+    44,
+    30,
+    8,
+    18
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Contract operations (draft API contract)"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Contract ID",
+    "Operation",
+    "Method and path",
+    "FRD",
+    "Release"
+   ],
+   "rows": [
+    [
+     "API-WHK-01",
+     "registerWebhook",
+     "POST /api/v1/webhooks",
+     "FR-118",
+     "R1"
+    ],
+    [
+     "API-WHK-02",
+     "listWebhooks",
+     "GET /api/v1/webhooks",
+     "FR-118",
+     "R1"
+    ],
+    [
+     "API-WHK-09",
+     "listEventTypes",
+     "GET /api/v1/webhooks/events",
+     "FR-117",
+     "R1"
+    ],
+    [
+     "API-WHK-10",
+     "getNotificationPreferences",
+     "GET /api/v1/webhooks/notifications/preferences",
+     "FR-121",
+     "R2"
+    ],
+    [
+     "API-WHK-11",
+     "updateNotificationPreferences",
+     "PUT /api/v1/webhooks/notifications/preferences",
+     "FR-121",
+     "R2"
+    ],
+    [
+     "API-WHK-12",
+     "listNotificationTemplates",
+     "GET /api/v1/webhooks/notifications/templates",
+     "FR-122",
+     "R2"
+    ],
+    [
+     "API-WHK-13",
+     "updateNotificationTemplate",
+     "PUT /api/v1/webhooks/notifications/templates/{template_id}",
+     "FR-122",
+     "R2"
+    ],
+    [
+     "API-WHK-03",
+     "getWebhook",
+     "GET /api/v1/webhooks/{webhook_id}",
+     "FR-118",
+     "R1"
+    ],
+    [
+     "API-WHK-04",
+     "updateWebhook",
+     "PATCH /api/v1/webhooks/{webhook_id}",
+     "FR-118",
+     "R1"
+    ],
+    [
+     "API-WHK-05",
+     "deleteWebhook",
+     "DELETE /api/v1/webhooks/{webhook_id}",
+     "FR-118",
+     "R1"
+    ],
+    [
+     "API-WHK-07",
+     "listWebhookDeliveries",
+     "GET /api/v1/webhooks/{webhook_id}/deliveries",
+     "FR-118",
+     "R1"
+    ],
+    [
+     "API-WHK-08",
+     "resendWebhookDelivery",
+     "POST /api/v1/webhooks/{webhook_id}/deliveries/{delivery_id}/resend",
+     "FR-118",
+     "R1"
+    ],
+    [
+     "API-WHK-06",
+     "testWebhook",
+     "POST /api/v1/webhooks/{webhook_id}/test",
+     "FR-118",
+     "R1"
+    ]
+   ],
+   "widths": [
+    14,
+    22,
+    40,
+    14,
+    10
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "9d Edge cases"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "W16: The address does not answer, so the platform retries and then marks the delivery as failed.",
+    "W16: The signature does not match, so the consuming application ignores the message.",
+    "W16: The administrator turns the webhook off, so no more events are sent."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 10 - Module / Package Name"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "backend library `backend/libs/messaging`",
+    "front-end feature(s) `frontend/src/features/settings`",
+    "Python library `ai/libs/queues`"
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 11 - Integration Domains"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Integration",
+    "Status",
+    "Other epic",
+    "Assumed interface",
+    "Resolution trigger"
+   ],
+   "rows": [
+    [
+     "Security Baseline epic",
+     "INTERNAL-CONFIRMED",
+     "EPIC-PLT-00",
+     "Webhook signer, outside-call client",
+     "Baseline merged in sprint 1"
+    ],
+    [
+     "Mail relay (Amazon SES or customer SMTP)",
+     "EXTERNAL-CONFIRMED",
+     "-",
+     "Port in libs/mail; channels open (CQ-23)",
+     "Customer confirms channels"
+    ],
+    [
+     "Message broker",
+     "EXTERNAL-CONFIRMED",
+     "-",
+     "Event publisher and outbox in libs/messaging",
+     "Broker chosen in the deployment epic"
+    ]
+   ],
+   "widths": [
+    26,
+    18,
+    16,
+    24,
+    16
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 12 - Acceptance Criteria"
+  },
+  {
+   "t": "p",
+   "text": "Given / When / Then, one block per screen. Each criterion names the requirement it serves. Security criteria follow each screen and carry an OWASP tag (an internal tag, not a claim of compliance)."
+  },
+  {
+   "t": "h5",
+   "text": "TADM-26 - Notifications and Webhooks"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Given / When",
+    "Then",
+    "FRD"
+   ],
+   "rows": [
+    [
+     "AC-TADM-26-01",
+     "Given Tenant administrator (Full) is on the Notifications and Webhooks screen, when they use: Add webhook",
+     "Drawer: address (https, duplicate) and events; then the signing secret is shown once.",
+     "FR-118.1"
+    ],
+    [
+     "AC-TADM-26-02",
+     "Given Tenant administrator (Full) is on the Notifications and Webhooks screen, when they use: Deliveries",
+     "Drawer listing deliveries; Re-send on failed ones.",
+     "FR-118.4"
+    ],
+    [
+     "AC-TADM-26-03",
+     "Given Tenant administrator (Full) is on the Notifications and Webhooks screen, when they use: Row menu",
+     "Send a test event, pause or resume, delete with confirm.",
+     "FR-118.1"
+    ],
+    [
+     "AC-TADM-26-04",
+     "Given Tenant administrator (Full) is on the Notifications and Webhooks screen, when they use: Channels toggles",
+     "Switch each channel on or off with toast.",
+     "FR-119.3"
+    ],
+    [
+     "AC-TADM-26-05",
+     "Given Tenant administrator (Full) is on the Notifications and Webhooks screen, when they use: Edit wording",
+     "Drawer with language, subject, message, standard wording; saved with history.",
+     "FR-122.1"
+    ],
+    [
+     "AC-TADM-26-06",
+     "Given the Notifications and Webhooks screen is open for an allowed role",
+     "Send or hand over (Note): Per event, the platform sends the message or hands the event to the host application.",
+     "FR-120.2"
+    ]
+   ],
+   "widths": [
+    14,
+    36,
+    38,
+    12
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Security acceptance criteria - TADM-26"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Criterion",
+    "Tag",
+    "Serves"
+   ],
+   "rows": [
+    [
+     "AC-SEC-TADM-26-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Tenant administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.",
+     "OWASP: A01",
+     "FR-161.1 (role-based access)"
+    ],
+    [
+     "AC-SEC-TADM-26-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.",
+     "OWASP: A01",
+     "FR-155 (tenant separation)"
+    ],
+    [
+     "AC-SEC-TADM-26-03",
+     "{blue}Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.",
+     "OWASP: A03",
+     "{blue}Security NFR: input validation (baseline SC-A03-01, SC-A03-02)"
+    ],
+    [
+     "AC-SEC-TADM-26-04",
+     "Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result.",
+     "OWASP: A09",
+     "FR-186 (audit trail)"
+    ],
+    [
+     "AC-SEC-TADM-26-05",
+     "{blue}Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result.",
+     "OWASP: A04",
+     "{blue}Security NFR: repeat safety (baseline SC-A04-02)"
+    ],
+    [
+     "AC-SEC-TADM-26-06",
+     "{blue}Given an address, key or setting for an outside system, when the platform calls it, then the call times out, a failure is handled without showing internal detail, and an address outside the allowed list is refused.",
+     "OWASP: A10",
+     "{blue}Security NFR: outside calls (baseline SC-A10-01, SC-A10-02)"
+    ]
+   ],
+   "widths": [
+    16,
+    52,
+    12,
+    20
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Behaviour of the API and of the platform (requirements without a screen element)"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Given",
+    "Then",
+    "FRD"
+   ],
+   "rows": [
+    [
+     "AC-NOT-01",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Event catalogue (NOT-01)",
+     "When the caller uses it, the platform will raise a named event for each of: document uploaded, processed, failed, needs review, published, feedback submitted, reply posted and status changed (NOT-01).",
+     "FR-117.1"
+    ],
+    [
+     "AC-NOT-02",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Event catalogue (NOT-01)",
+     "When the caller uses it, every event will carry the same basic details: event name, time, tenant, and the number of the document or item concerned.",
+     "FR-117.2"
+    ],
+    [
+     "AC-NOT-03",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Event catalogue (NOT-01)",
+     "When the caller uses it, the list of events will be published and versioned, so that listeners can rely on it.",
+     "FR-117.3"
+    ],
+    [
+     "AC-NOT-04",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Event catalogue (NOT-01)",
+     "When the caller uses it, an event will be raised only for the tenant that owns the document, and will never be visible to another tenant.",
+     "FR-117.4"
+    ],
+    [
+     "AC-NOT-05",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Webhooks (NOT-02)",
+     "When the caller uses it, each webhook call will be signed, so that the receiver can check it came from the platform and was not changed on the way (NOT-02).",
+     "FR-118.2"
+    ],
+    [
+     "AC-NOT-06",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Webhooks (NOT-02)",
+     "When the caller uses it, the platform will retry a call that is not accepted, following a policy for the number and spacing of retries (NOT-02).",
+     "FR-118.3"
+    ],
+    [
+     "AC-NOT-07",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Webhooks (NOT-02)",
+     "When the caller uses it, a webhook address and its signing secret will be managed by the tenant, and the secret will never be shown after it is created.",
+     "FR-118.5"
+    ],
+    [
+     "AC-NOT-08",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Built-in channels (NOT-03)",
+     "When the caller uses it, the platform will deliver notifications by email and as in-app notifications (NOT-03).",
+     "FR-119.1"
+    ],
+    [
+     "AC-NOT-09",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Built-in channels (NOT-03)",
+     "When the caller uses it, the platform will support SMS, WhatsApp, Teams and Slack through adapters that can be added without changing the rest of the platform (NOT-03).",
+     "FR-119.2"
+    ],
+    [
+     "AC-NOT-10",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Built-in channels (NOT-03)",
+     "When the caller uses it, a message that cannot be delivered on a channel will be recorded as failed with a reason.",
+     "FR-119.4"
+    ],
+    [
+     "AC-NOT-11",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Built-in channels (NOT-03)",
+     "When the caller uses it, credentials for a channel will be held by the tenant and kept secret.",
+     "FR-119.5"
+    ],
+    [
+     "AC-NOT-12",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Host notification hand-off (NOT-04)",
+     "When the caller uses it, the platform will be able to raise events to the host application for it to deliver, instead of sending a message itself (NOT-04).",
+     "FR-120.1"
+    ],
+    [
+     "AC-NOT-13",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Host notification hand-off (NOT-04)",
+     "When the caller uses it, an event handed to the host will carry enough detail for the host to write the message without asking the platform again.",
+     "FR-120.3"
+    ],
+    [
+     "AC-NOT-14",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Host notification hand-off (NOT-04)",
+     "When the caller uses it, the platform will record that an event was handed to the host and when.",
+     "FR-120.4"
+    ],
+    [
+     "AC-NOT-15",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use User preferences (NOT-05)",
+     "When the caller uses it, a user will be able to opt in or out for each event type and each channel (NOT-05).",
+     "FR-121.1"
+    ],
+    [
+     "AC-NOT-16",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use User preferences (NOT-05)",
+     "When the caller uses it, the platform will check a user's preferences before every notification is sent.",
+     "FR-121.2"
+    ],
+    [
+     "AC-NOT-17",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use User preferences (NOT-05)",
+     "When the caller uses it, a tenant will be able to mark certain events as always sent, and the user will be told which ones.",
+     "FR-121.3"
+    ],
+    [
+     "AC-NOT-18",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use User preferences (NOT-05)",
+     "When the caller uses it, a new user will start with the tenant's default preferences.",
+     "FR-121.4"
+    ],
+    [
+     "AC-NOT-19",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Templates (NOT-06)",
+     "When the caller uses it, a template will exist in several languages, and the platform will pick the language of the recipient (NOT-06).",
+     "FR-122.2"
+    ],
+    [
+     "AC-NOT-20",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Templates (NOT-06)",
+     "When the caller uses it, a template will be able to include details of the event, such as the document title, in the wording.",
+     "FR-122.3"
+    ],
+    [
+     "AC-NOT-21",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Templates (NOT-06)",
+     "When the caller uses it, the platform will use a standard template when a tenant has not edited one, and will use a default language when the recipient's language is missing.",
+     "FR-122.4"
+    ],
+    [
+     "AC-NOT-22",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Templates (NOT-06)",
+     "When the caller uses it, each change of a template will be recorded with who made it and when.",
+     "FR-122.5"
+    ],
+    [
+     "AC-NOT-23",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Digests (NOT-07)",
+     "When the caller uses it, the platform will be able to send a daily or weekly summary of events instead of individual alerts (NOT-07).",
+     "FR-123.1"
+    ],
+    [
+     "AC-NOT-24",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Digests (NOT-07)",
+     "When the caller uses it, a user will choose individual alerts, a daily digest or a weekly digest.",
+     "FR-123.2"
+    ],
+    [
+     "AC-NOT-25",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Digests (NOT-07)",
+     "When the caller uses it, a digest will list each event with a link to the item it concerns.",
+     "FR-123.3"
+    ],
+    [
+     "AC-NOT-26",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Digests (NOT-07)",
+     "When the caller uses it, a digest will not be sent when there is nothing to report.",
+     "FR-123.4"
+    ]
+   ],
+   "widths": [
+    14,
+    36,
+    38,
+    12
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Security acceptance criteria - API of this epic"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Criterion",
+    "Tag",
+    "Serves"
+   ],
+   "rows": [
+    [
+     "AC-SEC-NOT-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.",
+     "OWASP: A01",
+     "FR-161.1; baseline SC-A01-01"
+    ],
+    [
+     "AC-SEC-NOT-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.",
+     "OWASP: A03",
+     "{blue}Security NFR: input validation (baseline SC-A03-01)"
+    ],
+    [
+     "AC-SEC-NOT-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.",
+     "OWASP: A04",
+     "FR-151 (rate-limit headers); baseline SC-A04-03"
+    ],
+    [
+     "AC-SEC-NOT-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.",
+     "OWASP: A09",
+     "FR-186"
+    ]
+   ],
+   "widths": [
+    16,
+    52,
+    12,
+    20
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 13 - NFRs"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Requirement",
+    "Source",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Access control (server-enforced, role-based)",
+     "FR-161, baseline SC-A01-01 to -05",
+     "Confirmed"
+    ],
+    [
+     "Authentication and session rules",
+     "FR-159, FR-160, baseline SC-A07",
+     "Confirmed"
+    ],
+    [
+     "{blue}Input validation on every field and query",
+     "{blue}Secure coding baseline SC-A03",
+     "{blue}CR-baseline (suggested)"
+    ],
+    [
+     "Protection of sensitive data (keys and secrets masked, per-tenant encryption)",
+     "FR-164, baseline SC-A02",
+     "Confirmed"
+    ],
+    [
+     "Audit logging of every change",
+     "FR-186, baseline SC-A09",
+     "Confirmed"
+    ],
+    [
+     "{blue}Secure configuration and dependency checks in the build",
+     "{blue}Baseline SC-A05, SC-A06",
+     "{blue}CR-baseline (suggested)"
+    ],
+    [
+     "{blue}Response time and throughput for this module",
+     "HLD section 15 gives system figures only",
+     "Requires Customer Input"
+    ],
+    [
+     "{blue}Availability and recovery for this module",
+     "HLD section 7 and 15 (system level)",
+     "Requires Customer Input"
+    ]
+   ],
+   "widths": [
+    46,
+    36,
+    18
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 14 - Business Value"
+  },
+  {
+   "t": "p",
+   "text": "Event catalogue; Webhooks; Built-in channels; Host notification hand-off; User preferences; Templates. These let KCHSL and later tenants run the platform without asking the solution provider for each change."
+  },
+  {
+   "t": "h4",
+   "text": "Section 15 - Integration with Other EPICs"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Other epic",
+    "Status",
+    "What this epic needs or gives"
+   ],
+   "rows": [
+    [
+     "EPIC-PLT-00",
+     "INTERNAL-CONFIRMED",
+     "Security Baseline epic - Webhook signer, outside-call client"
+    ]
+   ],
+   "widths": [
+    26,
+    18,
+    56
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 16 - Out of Scope"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "NOT-07 Digests (R3+)",
+    "Screens for the end user, reviewer and auditor roles (client-side stream, built last).",
+    "Formal security testing or certification (a separate decision; see Appendix B)."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 17 - Risks"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Risk",
+    "Level",
+    "Mitigation"
+   ],
+   "rows": [
+    [
+     "Requirements marked in blue stay suggestions until KCHSL confirms them",
+     "Medium",
+     "Confirm in the FRD review"
+    ],
+    [
+     "The API contract for this module is a draft (fields not detailed)",
+     "Medium",
+     "Detail each operation with its story"
+    ]
+   ],
+   "widths": [
+    60,
+    12,
+    28
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Appendix A - Traceability (RTM rows)"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "FRD ID",
+    "Source",
+    "IA workflow",
+    "Screen",
+    "EPIC",
+    "HLD ref",
+    "Acceptance criteria",
+    "OWASP",
+    "User story",
+    "LLD file",
+    "Sub-task",
+    "Test case",
+    "Sprint"
+   ],
+   "rows": [
+    [
+     "FR-117.1",
+     "FRD v1.4",
+     "W16",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-01",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-117.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-02",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-117.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-03",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-117.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-04",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-118.1",
+     "FRD v1.4",
+     "W16",
+     "TADM-26",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-TADM-26-01, AC-TADM-26-03",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-118.2",
+     "FRD v1.4",
+     "W16",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-05",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-118.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-06",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-118.4",
+     "FRD v1.4",
+     "-",
+     "TADM-26",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-TADM-26-02",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-118.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-07",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-119.1",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-08",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-119.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-09",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-119.3",
+     "FRD v1.4",
+     "-",
+     "TADM-26",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-TADM-26-04",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-119.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-10",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-119.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-11",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-120.1",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-12",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-120.2",
+     "FRD v1.4",
+     "-",
+     "TADM-26",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-TADM-26-06",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-120.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-13",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-120.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-14",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-121.1",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-15",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-121.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-16",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-121.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-17",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-121.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-18",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-122.1",
+     "FRD v1.4",
+     "W16",
+     "TADM-26",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-TADM-26-05",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-122.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-19",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-122.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-20",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-122.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-21",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-122.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-22",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-123.1",
+     "FRD v1.4",
+     "W16",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-23",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-123.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-24",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-123.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-25",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-123.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-NOT-01",
+     "§13 (INT-07, INT-08), §18",
+     "AC-NOT-26",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "widths": [
+    8,
+    6,
+    7,
+    8,
+    9,
+    6,
+    14,
+    6,
+    7,
+    7,
+    7,
+    8,
+    7
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Appendix B - Open Points"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Where",
+    "Point",
+    "Owner (suggested)"
+   ],
+   "rows": [
+    [
+     "TADM-26 Channels",
+     "Which channels at the start, and how many retries? (CQ-23)",
+     "Customer (KCHSL)"
+    ],
+    [
+     "TADM-26",
+     "The channels to start with are not agreed.",
+     "Product owner and KCHSL"
+    ],
+    [
+     "TADM-26",
+     "Not drawn: Retry spacing",
+     "Product owner"
+    ],
+    [
+     "W16",
+     "Assumed - confirm: the number of retries and the waiting time between them.",
+     "Customer (KCHSL)"
+    ],
+    [
+     "All screens",
+     "Security criteria marked blue are suggestions from the secure coding baseline. The baseline is built ahead of the decision whether formal security testing is a change request (baseline gap G-9: contract not signed).",
+     "Product owner"
+    ],
+    [
+     "API",
+     "The contract operations of this epic are drafts (fields not detailed). The sample bodies of the test data are guesses until they are detailed.",
+     "Deepmindz engineering"
+    ]
+   ],
+   "widths": [
+    20,
+    58,
+    22
+   ]
+  }
+ ]
+}

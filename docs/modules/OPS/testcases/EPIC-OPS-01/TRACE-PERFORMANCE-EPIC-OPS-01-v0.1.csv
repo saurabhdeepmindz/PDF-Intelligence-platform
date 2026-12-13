@@ -1,0 +1,9 @@
+﻿Epic,Story,Test case,Scenario,State
+EPIC-OPS-01,US-OPS01-001,TC-OPS01-001-F01,Write latency,Proposed
+EPIC-OPS-01,US-OPS01-002,TC-OPS01-002-F01,Write latency,Proposed
+EPIC-OPS-01,US-OPS01-003,TC-OPS01-003-F01,Write latency,Proposed
+EPIC-OPS-01,US-OPS01-004,TC-OPS01-004-F01,Write latency,Proposed
+EPIC-OPS-01,US-OPS01-005,TC-OPS01-005-F01,Write latency,Proposed
+EPIC-OPS-01,US-OPS01-006,TC-OPS01-006-F01,Write latency,Proposed
+EPIC-OPS-01,US-OPS01-007,TC-OPS01-007-F01,Write latency,Proposed
+EPIC-OPS-01,US-OPS01-009,TC-OPS01-009-F01,Read latency,Proposed

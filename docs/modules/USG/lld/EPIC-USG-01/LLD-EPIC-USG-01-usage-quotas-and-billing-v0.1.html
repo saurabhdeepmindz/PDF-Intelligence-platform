@@ -1,0 +1,1524 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>LLD - EPIC-USG-01</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD - EPIC-USG-01</h1><p>PDF Intelligence Platform</p><a class='btn' href='../../../lld-index.html'>Back</a></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-usg01-001-plans-and-quotas-screen-frontend'>6.1 US-USG01-001 - Plans and Quotas screen (Frontend)</a></li><li><a href='#62-us-usg01-002-usage-and-billing-export-screen-frontend'>6.2 US-USG01-002 - Usage and Billing Export screen (Frontend)</a></li><li><a href='#63-us-usg01-003-usage-and-billing-export-screen-frontend'>6.3 US-USG01-003 - Usage and Billing Export screen (Frontend)</a></li><li><a href='#64-us-usg01-004-usage-metering-server-rules-backend'>6.4 US-USG01-004 - Usage metering: server rules (Backend)</a></li><li><a href='#65-us-usg01-005-quotas-limits-server-rules-backend'>6.5 US-USG01-005 - Quotas &amp; limits: server rules (Backend)</a></li><li><a href='#66-us-usg01-006-plans-entitlements-server-rules-backend'>6.6 US-USG01-006 - Plans &amp; entitlements: server rules (Backend)</a></li><li><a href='#67-us-usg01-007-usage-reports-export-server-rules-backend'>6.7 US-USG01-007 - Usage reports &amp; export: server rules (Backend)</a></li><li><a href='#68-us-usg01-008-licence-management-on-premise-server-rules-backend'>6.8 US-USG01-008 - Licence management (on-premise): server rules (Backend)</a></li><li><a href='#69-us-usg01-009-check-access-input-limits-and-audit-of-usage-metering-plans-quotas-and-billing-export-end-to-end-integration'>6.9 US-USG01-009 - Check access, input limits and audit of usage metering, plans, quotas and billing export end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a></li></ul></nav><div class='wrap'><h1 id="lld-epic-usg-01-usage-metering-plans-quotas-and-billing-export">LLD - EPIC-USG-01 Usage metering, plans, quotas and billing export</h1>
+<p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
+<h2 id="1-purpose-scope-and-status">1. Purpose, scope and status</h2>
+<p>This design turns the user stories of <strong>EPIC-USG-01</strong> into classes, methods and files, so that sub-tasks can be written without a new design discussion. It does not repeat the stories or the contracts; it names them.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Epic</td>
+<td>EPIC-USG-01 Usage metering, plans, quotas and billing export</td>
+</tr>
+<tr>
+<td>Module</td>
+<td>M024 Usage Metering, Quotas &amp; Billing</td>
+</tr>
+<tr>
+<td>Stories</td>
+<td>9 (3 Frontend, 5 Backend, 1 Integration)</td>
+</tr>
+<tr>
+<td>Contracts owned</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Screens</td>
+<td>PADM-15, PADM-16, TADM-16</td>
+</tr>
+<tr>
+<td>Sources</td>
+<td>Epic v0.1, stories v0.1, API contract draft v1.0.0-draft.1, Project Structure v1.1, Secure coding baseline v0.2, HLD v1.5, Coding standard v0.2</td>
+</tr>
+<tr>
+<td>Pseudo-code</td>
+<td>Written (Pass 2, 11 Dec 2026): 39 files in <code>pseudo-code/</code> (see <code>pseudo-code/README.md</code>); status pseudo; bodies are TODO steps</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-approach-in-plain-words">2. Approach in plain words</h2>
+<ul>
+<li><strong>Reuse first.</strong> The shared security parts (access guard, validator, audit writer and the rest) are built once in the Security Baseline epic and only reused here.</li>
+<li><strong>Thin controllers.</strong> A controller has the route, the guard, the request shape and one call to a service. Rules live in services and policies; only the repository touches PostgreSQL.</li>
+<li><strong>One owner per contract.</strong> The Backend story that owns a contract builds it; Frontend stories use it by ID.</li>
+<li><strong>Small classes.</strong> A service that would pass 250 lines, or 30 lines in one method, is split here, before it is written.</li>
+<li><strong>Assume, never block.</strong> Work owned by another epic is reached through a named interface with a stand-in (section 8).</li>
+<li>Class and file names below are suggestions; the sub-task step may rename them in agreement with this document.</li>
+</ul>
+<h2 id="3-reuse-and-change-register">3. Reuse and change register</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Platform or domain</th>
+<th>Action</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Back-end library <code>backend/libs/plans-usage</code></td>
+<td>Domain</td>
+<td>Exists from the structure scaffold (S14): extend</td>
+<td>keep door and module; add services, repositories, errors</td>
+</tr>
+<tr>
+<td>Front-end feature <code>frontend/src/features/usage</code></td>
+<td>Domain</td>
+<td>Exists from the scaffold: extend</td>
+<td>add components, hooks, services, schemas</td>
+</tr>
+<tr>
+<td><code>AccessGuard</code> - Refuse the call unless the role holds the right; deny by default</td>
+<td>Platform</td>
+<td>Reuse (built in EPIC-PLT-00)</td>
+<td><code>backend/apps/platform-api/src/guards/access.guard.ts</code></td>
+</tr>
+<tr>
+<td><code>AuditWriter</code> - Write one audit entry: who, what, when, tenant, result</td>
+<td>Platform</td>
+<td>Reuse (built in EPIC-PLT-00)</td>
+<td><code>backend/libs/audit-analytics/src/services/audit-writer.service.ts</code></td>
+</tr>
+<tr>
+<td><code>FileInspector</code> - Check a file by content, size and type</td>
+<td>Platform</td>
+<td>Reuse (built in EPIC-PLT-00)</td>
+<td><code>backend/libs/security/src/file-inspector.ts</code></td>
+</tr>
+<tr>
+<td><code>IdempotencyInterceptor</code> - Return the first result for a repeated request</td>
+<td>Platform</td>
+<td>Reuse (built in EPIC-PLT-00)</td>
+<td><code>backend/apps/platform-api/src/interceptors/idempotency.interceptor.ts</code></td>
+</tr>
+<tr>
+<td><code>RateLimiter</code> - Refuse calls over the limit with the standard headers</td>
+<td>Platform</td>
+<td>Reuse (built in EPIC-PLT-00)</td>
+<td><code>backend/libs/security/src/rate-limiter.ts</code></td>
+</tr>
+<tr>
+<td><code>RequestValidator</code> - Check type, length, format and range of every field</td>
+<td>Platform</td>
+<td>Reuse (built in EPIC-PLT-00)</td>
+<td><code>backend/libs/security/src/request-validator.ts</code></td>
+</tr>
+<tr>
+<td><code>TenantScopeFilter</code> - Add the caller's tenant to every read and write</td>
+<td>Platform</td>
+<td>Reuse (built in EPIC-PLT-00)</td>
+<td><code>backend/libs/security/src/tenant-scope.filter.ts</code></td>
+</tr>
+<tr>
+<td>Controllers folder <code>backend/apps/platform-api/src/controllers/plans-usage/</code></td>
+<td>Domain</td>
+<td>Exists (empty, scaffold)</td>
+<td>add the controllers of section 6</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-architecture">4. Architecture</h2>
+<p>Back end: a thin controller calls a service in <code>backend/libs/plans-usage</code>; the service uses the repository and the shared security classes. Front end: a page uses a hook, the hook uses a service that calls the contract.</p>
+<pre class="mermaid">flowchart LR
+  FE[Front-end pages and hooks] --&gt;|HTTPS contract| CT[Controllers]
+  CT --&gt; SV[Services]
+  SV --&gt; RP[Repositories]
+  RP --&gt; DB[(PostgreSQL)]
+  CT -.-&gt; SEC[Shared security classes]
+  SV -.-&gt; SEC
+</pre>
+<p>Status diagram: this epic has no lifecycle of its own that needs one; statuses of documents and jobs are drawn in the epics that own them.</p>
+<h2 id="5-data">5. Data</h2>
+<p>The schema is in the HLD data dictionary and the foundation data model; it is not repeated here. What each story reads and writes:</p>
+<table>
+<thead>
+<tr>
+<th>Story</th>
+<th>Reads</th>
+<th>Writes</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US-USG01-001</td>
+<td>none directly</td>
+<td>none directly</td>
+<td>Data comes through the contracts the screen uses</td>
+</tr>
+<tr>
+<td>US-USG01-002</td>
+<td>none directly</td>
+<td>none directly</td>
+<td>Data comes through the contracts the screen uses</td>
+</tr>
+<tr>
+<td>US-USG01-003</td>
+<td>none directly</td>
+<td>none directly</td>
+<td>Data comes through the contracts the screen uses</td>
+</tr>
+<tr>
+<td>US-USG01-004</td>
+<td><code>plans</code>, <code>usage_records</code>, <code>usage_statements</code>, <code>licences</code></td>
+<td>none</td>
+<td>Every row carries the tenant identifier; changes in one transaction</td>
+</tr>
+<tr>
+<td>US-USG01-005</td>
+<td><code>plans</code>, <code>usage_records</code>, <code>usage_statements</code>, <code>licences</code></td>
+<td><code>plans</code>, <code>usage_records</code>, <code>usage_statements</code>, <code>licences</code></td>
+<td>Every row carries the tenant identifier; changes in one transaction</td>
+</tr>
+<tr>
+<td>US-USG01-006</td>
+<td><code>plans</code>, <code>usage_records</code>, <code>usage_statements</code>, <code>licences</code></td>
+<td><code>plans</code>, <code>usage_records</code>, <code>usage_statements</code>, <code>licences</code></td>
+<td>Every row carries the tenant identifier; changes in one transaction</td>
+</tr>
+<tr>
+<td>US-USG01-007</td>
+<td><code>plans</code>, <code>usage_records</code>, <code>usage_statements</code>, <code>licences</code></td>
+<td><code>plans</code>, <code>usage_records</code>, <code>usage_statements</code>, <code>licences</code></td>
+<td>Every row carries the tenant identifier; changes in one transaction</td>
+</tr>
+<tr>
+<td>US-USG01-008</td>
+<td><code>plans</code>, <code>usage_records</code>, <code>usage_statements</code>, <code>licences</code></td>
+<td><code>plans</code>, <code>usage_records</code>, <code>usage_statements</code>, <code>licences</code></td>
+<td>Every row carries the tenant identifier; changes in one transaction</td>
+</tr>
+<tr>
+<td>US-USG01-009</td>
+<td>test data only</td>
+<td>test data only</td>
+<td>Seed and reset scripts of the project</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-slices">6. Slices</h2>
+<p>One slice per story. Sub-task IDs are reserved here; the sub-task step adds detail and never changes an ID.</p>
+<h3 id="61-us-usg01-001-plans-and-quotas-screen-frontend">6.1 US-USG01-001 - Plans and Quotas screen (Frontend)</h3>
+<p>Contracts: owns none; uses API-USG-09, API-USG-10, API-USG-01, API-USG-02, API-USG-03, API-USG-04, API-USG-05. Screens: PADM-15.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Class and methods</th>
+<th>Story</th>
+<th>Contract</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>frontend/src/features/usage/components/PlansAndQuotasPage/PlansAndQuotasPage.tsx</td>
+<td><code>PlansAndQuotasPage</code>: render(), handlePlans(), handleModulesOn(), handleTenantLimits(), handleWarnAt(), handlePlanChange(), renderRefusal(), maskSecret(), showLockedState()</td>
+<td>US-USG01-001</td>
+<td>API-USG-09, API-USG-10, API-USG-01, API-USG-02, API-USG-03, API-USG-04, API-USG-05</td>
+<td>ST-USG01-001-FE-01</td>
+</tr>
+<tr>
+<td>frontend/src/features/usage/hooks/usePlansAndQuotas.ts</td>
+<td><code>usePlansAndQuotas</code>: load(), submit(), reset()</td>
+<td>US-USG01-001</td>
+<td>API-USG-09, API-USG-10, API-USG-01, API-USG-02, API-USG-03, API-USG-04, API-USG-05</td>
+<td>ST-USG01-001-FE-02</td>
+</tr>
+<tr>
+<td>frontend/src/features/usage/services/plansandquotas.service.ts</td>
+<td><code>PlansAndQuotasService</code>: one method per contract used (listLicences, activateLicence, listPlans, createPlan, updatePlan, getTenantQuota, setTenantQuota)</td>
+<td>US-USG01-001</td>
+<td>API-USG-09, API-USG-10, API-USG-01, API-USG-02, API-USG-03, API-USG-04, API-USG-05</td>
+<td>ST-USG01-001-FE-03</td>
+</tr>
+<tr>
+<td>frontend/src/features/usage/schemas/plansandquotas.schema.ts</td>
+<td><code>PlansAndQuotasSchema</code>: comfort checks of the fields (the server decides)</td>
+<td>US-USG01-001</td>
+<td>-</td>
+<td>ST-USG01-001-FE-04</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Steps (control steps named)</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PlansAndQuotasPage.render</td>
+<td>Draw the states of the HF page (HF-PADM-15-plans-and-quotas.html states: Plans, Limits of a tenant, When a plan change applies, Limit below current use, Limit reached, Plan in use cannot be deleted); show only what the role may see</td>
+<td>usePlansAndQuotas.load</td>
+</tr>
+<tr>
+<td>PlansAndQuotasPage.renderRefusal</td>
+<td>Show the message of the contract when the server answers 401, 403 or 422; keep the user's input</td>
+<td>none</td>
+</tr>
+<tr>
+<td>usePlansAndQuotas.submit</td>
+<td>Check comfort rules, send once, disable the button until the answer, show the result</td>
+<td>PlansAndQuotasService</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">sequenceDiagram
+  actor U as Platform administrator
+  participant P as PlansAndQuotasPage
+  participant H as usePlansAndQuotas
+  participant A as PlansAndQuotasService
+  participant API as platform-api
+  U-&gt;&gt;P: open the screen
+  P-&gt;&gt;H: load()
+  H-&gt;&gt;A: call the contract
+  A-&gt;&gt;API: HTTPS request
+  API--&gt;&gt;A: envelope or standard error
+  A--&gt;&gt;H: data or error
+  H--&gt;&gt;P: state to draw
+</pre>
+<h3 id="62-us-usg01-002-usage-and-billing-export-screen-frontend">6.2 US-USG01-002 - Usage and Billing Export screen (Frontend)</h3>
+<p>Contracts: owns none; uses API-USG-07, API-USG-08, API-USG-06. Screens: PADM-16.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Class and methods</th>
+<th>Story</th>
+<th>Contract</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>frontend/src/features/usage/components/UsageAndBillingExportPage/UsageAndBillingExportPage.tsx</td>
+<td><code>UsageAndBillingExportPage</code>: render(), handleUsageCounts(), handleRecordsBehindAFigure(), handleMonthlyStatements(), handleExportForBilling(), handleLicences(), renderRefusal(), maskSecret(), showLockedState()</td>
+<td>US-USG01-002</td>
+<td>API-USG-07, API-USG-08, API-USG-06</td>
+<td>ST-USG01-002-FE-01</td>
+</tr>
+<tr>
+<td>frontend/src/features/usage/hooks/useUsageAndBillingExport.ts</td>
+<td><code>useUsageAndBillingExport</code>: load(), submit(), reset()</td>
+<td>US-USG01-002</td>
+<td>API-USG-07, API-USG-08, API-USG-06</td>
+<td>ST-USG01-002-FE-02</td>
+</tr>
+<tr>
+<td>frontend/src/features/usage/services/usageandbillingexport.service.ts</td>
+<td><code>UsageAndBillingExportService</code>: one method per contract used (listUsageStatements, createUsageExport, getUsageSummary)</td>
+<td>US-USG01-002</td>
+<td>API-USG-07, API-USG-08, API-USG-06</td>
+<td>ST-USG01-002-FE-03</td>
+</tr>
+<tr>
+<td>frontend/src/features/usage/schemas/usageandbillingexport.schema.ts</td>
+<td><code>UsageAndBillingExportSchema</code>: comfort checks of the fields (the server decides)</td>
+<td>US-USG01-002</td>
+<td>-</td>
+<td>ST-USG01-002-FE-04</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Steps (control steps named)</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UsageAndBillingExportPage.render</td>
+<td>Draw the states of the HF page (HF-PADM-16-usage-and-billing-export.html states: Usage, Running figure (not final), Records behind a figure, Monthly statements, Issue a statement, Adjustment to an issued statement); show only what the role may see</td>
+<td>useUsageAndBillingExport.load</td>
+</tr>
+<tr>
+<td>UsageAndBillingExportPage.renderRefusal</td>
+<td>Show the message of the contract when the server answers 401, 403 or 422; keep the user's input</td>
+<td>none</td>
+</tr>
+<tr>
+<td>useUsageAndBillingExport.submit</td>
+<td>Check comfort rules, send once, disable the button until the answer, show the result</td>
+<td>UsageAndBillingExportService</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">sequenceDiagram
+  actor U as Platform administrator
+  participant P as UsageAndBillingExportPage
+  participant H as useUsageAndBillingExport
+  participant A as UsageAndBillingExportService
+  participant API as platform-api
+  U-&gt;&gt;P: open the screen
+  P-&gt;&gt;H: load()
+  H-&gt;&gt;A: call the contract
+  A-&gt;&gt;API: HTTPS request
+  API--&gt;&gt;A: envelope or standard error
+  A--&gt;&gt;H: data or error
+  H--&gt;&gt;P: state to draw
+</pre>
+<h3 id="63-us-usg01-003-usage-and-billing-export-screen-frontend">6.3 US-USG01-003 - Usage and Billing Export screen (Frontend)</h3>
+<p>Contracts: owns none; uses API-USG-07, API-USG-08, API-USG-06. Screens: TADM-16.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Class and methods</th>
+<th>Story</th>
+<th>Contract</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>frontend/src/features/usage/components/UsageAndBillingExportPage/UsageAndBillingExportPage.tsx</td>
+<td><code>UsageAndBillingExportPage</code>: render(), handleUsageCounts(), handleRecordsBehindAFigure(), handleMonthlyStatements(), handleExportForBilling(), handleLicences(), renderRefusal(), maskSecret(), showLockedState()</td>
+<td>US-USG01-003</td>
+<td>API-USG-07, API-USG-08, API-USG-06</td>
+<td>ST-USG01-003-FE-01</td>
+</tr>
+<tr>
+<td>frontend/src/features/usage/hooks/useUsageAndBillingExport.ts</td>
+<td><code>useUsageAndBillingExport</code>: load(), submit(), reset()</td>
+<td>US-USG01-003</td>
+<td>API-USG-07, API-USG-08, API-USG-06</td>
+<td>ST-USG01-003-FE-02</td>
+</tr>
+<tr>
+<td>frontend/src/features/usage/services/usageandbillingexport.service.ts</td>
+<td><code>UsageAndBillingExportService</code>: one method per contract used (listUsageStatements, createUsageExport, getUsageSummary)</td>
+<td>US-USG01-003</td>
+<td>API-USG-07, API-USG-08, API-USG-06</td>
+<td>ST-USG01-003-FE-03</td>
+</tr>
+<tr>
+<td>frontend/src/features/usage/schemas/usageandbillingexport.schema.ts</td>
+<td><code>UsageAndBillingExportSchema</code>: comfort checks of the fields (the server decides)</td>
+<td>US-USG01-003</td>
+<td>-</td>
+<td>ST-USG01-003-FE-04</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Steps (control steps named)</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UsageAndBillingExportPage.render</td>
+<td>Draw the states of the HF page (HF-TADM-16-usage-and-billing-export.html states: Usage, Running figure (not final), Records behind a figure, Monthly statements, Export my usage, Export recorded); show only what the role may see</td>
+<td>useUsageAndBillingExport.load</td>
+</tr>
+<tr>
+<td>UsageAndBillingExportPage.renderRefusal</td>
+<td>Show the message of the contract when the server answers 401, 403 or 422; keep the user's input</td>
+<td>none</td>
+</tr>
+<tr>
+<td>useUsageAndBillingExport.submit</td>
+<td>Check comfort rules, send once, disable the button until the answer, show the result</td>
+<td>UsageAndBillingExportService</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">sequenceDiagram
+  actor U as Tenant administrator
+  participant P as UsageAndBillingExportPage
+  participant H as useUsageAndBillingExport
+  participant A as UsageAndBillingExportService
+  participant API as platform-api
+  U-&gt;&gt;P: open the screen
+  P-&gt;&gt;H: load()
+  H-&gt;&gt;A: call the contract
+  A-&gt;&gt;API: HTTPS request
+  API--&gt;&gt;A: envelope or standard error
+  A--&gt;&gt;H: data or error
+  H--&gt;&gt;P: state to draw
+</pre>
+<h3 id="64-us-usg01-004-usage-metering-server-rules-backend">6.4 US-USG01-004 - Usage metering: server rules (Backend)</h3>
+<p>Contracts: owns API-USG-06; uses none. Screens: none.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Class and methods</th>
+<th>Story</th>
+<th>Contract</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>backend/apps/platform-api/src/controllers/plans-usage/usage-metering.controller.ts</td>
+<td><code>UsageMeteringController</code>: getUsageSummary()</td>
+<td>US-USG01-004</td>
+<td>API-USG-06</td>
+<td>ST-USG01-004-BE-01</td>
+</tr>
+<tr>
+<td>backend/libs/plans-usage/src/services/usage-metering.service.ts</td>
+<td><code>UsageMeteringService</code>: getUsageSummary()</td>
+<td>US-USG01-004</td>
+<td>API-USG-06</td>
+<td>ST-USG01-004-BE-02</td>
+</tr>
+<tr>
+<td>backend/libs/plans-usage/src/repositories/usage-metering/contract.ts, database.ts, index.ts</td>
+<td><code>UsageMeteringRepository</code>: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5)</td>
+<td>US-USG01-004</td>
+<td>-</td>
+<td>ST-USG01-004-BE-03</td>
+</tr>
+<tr>
+<td>backend/apps/platform-api/src/dtos/plans-usage/usage-metering.dto.ts</td>
+<td><code>UsageMeteringDto</code>: one request and one response shape per contract</td>
+<td>US-USG01-004</td>
+<td>API-USG-06</td>
+<td>ST-USG01-004-BE-04</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Steps (control steps named)</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UsageMeteringService.getUsageSummary</td>
+<td>Guard checks role and tenant; validator checks every field; apply the rules of the story; read only this tenant's rows and page the result</td>
+<td>AccessGuard.canActivate, RequestValidator.validate, UsageMeteringRepository.list</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">sequenceDiagram
+  participant C as Caller
+  participant K as UsageMeteringController
+  participant G as AccessGuard
+  participant S as UsageMeteringService
+  participant R as UsageMeteringRepository
+  participant A as AuditWriter
+  C-&gt;&gt;K: GET /api/v1/usage/summary
+  K-&gt;&gt;G: canActivate
+  G--&gt;&gt;K: allowed or refused
+  K-&gt;&gt;S: getUsageSummary
+  S-&gt;&gt;R: read or save
+  S-&gt;&gt;A: write (changes only)
+  S--&gt;&gt;K: result
+  K--&gt;&gt;C: envelope or standard error
+</pre>
+<h3 id="65-us-usg01-005-quotas-limits-server-rules-backend">6.5 US-USG01-005 - Quotas &amp; limits: server rules (Backend)</h3>
+<p>Contracts: owns API-USG-04, API-USG-05; uses none. Screens: none.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Class and methods</th>
+<th>Story</th>
+<th>Contract</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>backend/apps/platform-api/src/controllers/plans-usage/quotas-limits.controller.ts</td>
+<td><code>QuotasLimitsController</code>: getTenantQuota(), setTenantQuota()</td>
+<td>US-USG01-005</td>
+<td>API-USG-04, API-USG-05</td>
+<td>ST-USG01-005-BE-01</td>
+</tr>
+<tr>
+<td>backend/libs/plans-usage/src/services/quotas-limits.service.ts</td>
+<td><code>QuotasLimitsService</code>: getTenantQuota(), setTenantQuota()</td>
+<td>US-USG01-005</td>
+<td>API-USG-04, API-USG-05</td>
+<td>ST-USG01-005-BE-02</td>
+</tr>
+<tr>
+<td>backend/libs/plans-usage/src/repositories/quotas-limits/contract.ts, database.ts, index.ts</td>
+<td><code>QuotasLimitsRepository</code>: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5)</td>
+<td>US-USG01-005</td>
+<td>-</td>
+<td>ST-USG01-005-BE-03</td>
+</tr>
+<tr>
+<td>backend/apps/platform-api/src/dtos/plans-usage/quotas-limits.dto.ts</td>
+<td><code>QuotasLimitsDto</code>: one request and one response shape per contract</td>
+<td>US-USG01-005</td>
+<td>API-USG-04, API-USG-05</td>
+<td>ST-USG01-005-BE-04</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Steps (control steps named)</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QuotasLimitsService.getTenantQuota</td>
+<td>Guard checks role and tenant; validator checks every field; apply the rules of the story; read only this tenant's rows and page the result</td>
+<td>AccessGuard.canActivate, RequestValidator.validate, QuotasLimitsRepository.list</td>
+</tr>
+<tr>
+<td>QuotasLimitsService.setTenantQuota</td>
+<td>Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry</td>
+<td>AccessGuard.canActivate, RequestValidator.validate, QuotasLimitsRepository.save, AuditWriter.write</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">sequenceDiagram
+  participant C as Caller
+  participant K as QuotasLimitsController
+  participant G as AccessGuard
+  participant S as QuotasLimitsService
+  participant R as QuotasLimitsRepository
+  participant A as AuditWriter
+  C-&gt;&gt;K: GET /api/v1/usage/tenants/{tenant_id}/quota
+  K-&gt;&gt;G: canActivate
+  G--&gt;&gt;K: allowed or refused
+  K-&gt;&gt;S: getTenantQuota
+  S-&gt;&gt;R: read or save
+  S-&gt;&gt;A: write (changes only)
+  S--&gt;&gt;K: result
+  K--&gt;&gt;C: envelope or standard error
+</pre>
+<h3 id="66-us-usg01-006-plans-entitlements-server-rules-backend">6.6 US-USG01-006 - Plans &amp; entitlements: server rules (Backend)</h3>
+<p>Contracts: owns API-USG-01, API-USG-02, API-USG-03; uses none. Screens: none.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Class and methods</th>
+<th>Story</th>
+<th>Contract</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>backend/apps/platform-api/src/controllers/plans-usage/plans-entitlements.controller.ts</td>
+<td><code>PlansEntitlementsController</code>: listPlans(), createPlan(), updatePlan()</td>
+<td>US-USG01-006</td>
+<td>API-USG-01, API-USG-02, API-USG-03</td>
+<td>ST-USG01-006-BE-01</td>
+</tr>
+<tr>
+<td>backend/libs/plans-usage/src/services/plans-entitlements.service.ts</td>
+<td><code>PlansEntitlementsService</code>: listPlans(), createPlan(), updatePlan()</td>
+<td>US-USG01-006</td>
+<td>API-USG-01, API-USG-02, API-USG-03</td>
+<td>ST-USG01-006-BE-02</td>
+</tr>
+<tr>
+<td>backend/libs/plans-usage/src/repositories/plans-entitlements/contract.ts, database.ts, index.ts</td>
+<td><code>PlansEntitlementsRepository</code>: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5)</td>
+<td>US-USG01-006</td>
+<td>-</td>
+<td>ST-USG01-006-BE-03</td>
+</tr>
+<tr>
+<td>backend/apps/platform-api/src/dtos/plans-usage/plans-entitlements.dto.ts</td>
+<td><code>PlansEntitlementsDto</code>: one request and one response shape per contract</td>
+<td>US-USG01-006</td>
+<td>API-USG-01, API-USG-02, API-USG-03</td>
+<td>ST-USG01-006-BE-04</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Steps (control steps named)</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PlansEntitlementsService.listPlans</td>
+<td>Guard checks role and tenant; validator checks every field; apply the rules of the story; read only this tenant's rows and page the result</td>
+<td>AccessGuard.canActivate, RequestValidator.validate, PlansEntitlementsRepository.list</td>
+</tr>
+<tr>
+<td>PlansEntitlementsService.createPlan</td>
+<td>Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry</td>
+<td>AccessGuard.canActivate, RequestValidator.validate, PlansEntitlementsRepository.save, AuditWriter.write</td>
+</tr>
+<tr>
+<td>PlansEntitlementsService.updatePlan</td>
+<td>Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry</td>
+<td>AccessGuard.canActivate, RequestValidator.validate, PlansEntitlementsRepository.save, AuditWriter.write</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">sequenceDiagram
+  participant C as Caller
+  participant K as PlansEntitlementsController
+  participant G as AccessGuard
+  participant S as PlansEntitlementsService
+  participant R as PlansEntitlementsRepository
+  participant A as AuditWriter
+  C-&gt;&gt;K: GET /api/v1/usage/plans
+  K-&gt;&gt;G: canActivate
+  G--&gt;&gt;K: allowed or refused
+  K-&gt;&gt;S: listPlans
+  S-&gt;&gt;R: read or save
+  S-&gt;&gt;A: write (changes only)
+  S--&gt;&gt;K: result
+  K--&gt;&gt;C: envelope or standard error
+</pre>
+<h3 id="67-us-usg01-007-usage-reports-export-server-rules-backend">6.7 US-USG01-007 - Usage reports &amp; export: server rules (Backend)</h3>
+<p>Contracts: owns API-USG-07, API-USG-08; uses none. Screens: none.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Class and methods</th>
+<th>Story</th>
+<th>Contract</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>backend/apps/platform-api/src/controllers/plans-usage/usage-reports-export.controller.ts</td>
+<td><code>UsageReportsExportController</code>: listUsageStatements(), createUsageExport()</td>
+<td>US-USG01-007</td>
+<td>API-USG-07, API-USG-08</td>
+<td>ST-USG01-007-BE-01</td>
+</tr>
+<tr>
+<td>backend/libs/plans-usage/src/services/usage-reports-export.service.ts</td>
+<td><code>UsageReportsExportService</code>: listUsageStatements(), createUsageExport()</td>
+<td>US-USG01-007</td>
+<td>API-USG-07, API-USG-08</td>
+<td>ST-USG01-007-BE-02</td>
+</tr>
+<tr>
+<td>backend/libs/plans-usage/src/repositories/usage-reports-export/contract.ts, database.ts, index.ts</td>
+<td><code>UsageReportsExportRepository</code>: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5)</td>
+<td>US-USG01-007</td>
+<td>-</td>
+<td>ST-USG01-007-BE-03</td>
+</tr>
+<tr>
+<td>backend/apps/platform-api/src/dtos/plans-usage/usage-reports-export.dto.ts</td>
+<td><code>UsageReportsExportDto</code>: one request and one response shape per contract</td>
+<td>US-USG01-007</td>
+<td>API-USG-07, API-USG-08</td>
+<td>ST-USG01-007-BE-04</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Steps (control steps named)</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UsageReportsExportService.listUsageStatements</td>
+<td>Guard checks role and tenant; validator checks every field; apply the rules of the story; read only this tenant's rows and page the result</td>
+<td>AccessGuard.canActivate, RequestValidator.validate, UsageReportsExportRepository.list</td>
+</tr>
+<tr>
+<td>UsageReportsExportService.createUsageExport</td>
+<td>Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry</td>
+<td>AccessGuard.canActivate, RequestValidator.validate, UsageReportsExportRepository.save, AuditWriter.write</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">sequenceDiagram
+  participant C as Caller
+  participant K as UsageReportsExportController
+  participant G as AccessGuard
+  participant S as UsageReportsExportService
+  participant R as UsageReportsExportRepository
+  participant A as AuditWriter
+  C-&gt;&gt;K: GET /api/v1/usage/statements
+  K-&gt;&gt;G: canActivate
+  G--&gt;&gt;K: allowed or refused
+  K-&gt;&gt;S: listUsageStatements
+  S-&gt;&gt;R: read or save
+  S-&gt;&gt;A: write (changes only)
+  S--&gt;&gt;K: result
+  K--&gt;&gt;C: envelope or standard error
+</pre>
+<h3 id="68-us-usg01-008-licence-management-on-premise-server-rules-backend">6.8 US-USG01-008 - Licence management (on-premise): server rules (Backend)</h3>
+<p>Contracts: owns API-USG-09, API-USG-10; uses none. Screens: none.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Class and methods</th>
+<th>Story</th>
+<th>Contract</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>backend/apps/platform-api/src/controllers/plans-usage/licence-management-on-premise.controller.ts</td>
+<td><code>LicenceManagementOnPremiseController</code>: listLicences(), activateLicence()</td>
+<td>US-USG01-008</td>
+<td>API-USG-09, API-USG-10</td>
+<td>ST-USG01-008-BE-01</td>
+</tr>
+<tr>
+<td>backend/libs/plans-usage/src/services/licence-management-on-premise.service.ts</td>
+<td><code>LicenceManagementOnPremiseService</code>: listLicences(), activateLicence()</td>
+<td>US-USG01-008</td>
+<td>API-USG-09, API-USG-10</td>
+<td>ST-USG01-008-BE-02</td>
+</tr>
+<tr>
+<td>backend/libs/plans-usage/src/repositories/licence-management-on-premise/contract.ts, database.ts, index.ts</td>
+<td><code>LicenceManagementOnPremiseRepository</code>: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5)</td>
+<td>US-USG01-008</td>
+<td>-</td>
+<td>ST-USG01-008-BE-03</td>
+</tr>
+<tr>
+<td>backend/apps/platform-api/src/dtos/plans-usage/licence-management-on-premise.dto.ts</td>
+<td><code>LicenceManagementOnPremiseDto</code>: one request and one response shape per contract</td>
+<td>US-USG01-008</td>
+<td>API-USG-09, API-USG-10</td>
+<td>ST-USG01-008-BE-04</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Steps (control steps named)</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LicenceManagementOnPremiseService.listLicences</td>
+<td>Guard checks role and tenant; validator checks every field; apply the rules of the story; read only this tenant's rows and page the result</td>
+<td>AccessGuard.canActivate, RequestValidator.validate, LicenceManagementOnPremiseRepository.list</td>
+</tr>
+<tr>
+<td>LicenceManagementOnPremiseService.activateLicence</td>
+<td>Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry</td>
+<td>AccessGuard.canActivate, RequestValidator.validate, LicenceManagementOnPremiseRepository.save, AuditWriter.write</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">sequenceDiagram
+  participant C as Caller
+  participant K as LicenceManagementOnPremiseController
+  participant G as AccessGuard
+  participant S as LicenceManagementOnPremiseService
+  participant R as LicenceManagementOnPremiseRepository
+  participant A as AuditWriter
+  C-&gt;&gt;K: GET /api/v1/usage/licences
+  K-&gt;&gt;G: canActivate
+  G--&gt;&gt;K: allowed or refused
+  K-&gt;&gt;S: listLicences
+  S-&gt;&gt;R: read or save
+  S-&gt;&gt;A: write (changes only)
+  S--&gt;&gt;K: result
+  K--&gt;&gt;C: envelope or standard error
+</pre>
+<h3 id="69-us-usg01-009-check-access-input-limits-and-audit-of-usage-metering-plans-quotas-and-billing-export-end-to-end-integration">6.9 US-USG01-009 - Check access, input limits and audit of usage metering, plans, quotas and billing export end to end (Integration)</h3>
+<p>Contracts: owns none; uses none. Screens: none.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Class and methods</th>
+<th>Story</th>
+<th>Contract</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tests/security/usg/test_security.py</td>
+<td><code>PlansUsageSecurityPack</code>: runs the security cases against every operation of the epic</td>
+<td>US-USG01-009</td>
+<td>all of the epic</td>
+<td>ST-USG01-009-IN-01</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Steps (control steps named)</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PlansUsageSecurityPack.run</td>
+<td>Seed the test data; call each operation as each caller type; check the answer; check the audit entry; reset</td>
+<td>tests/data seed and reset scripts</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">sequenceDiagram
+  participant Q as QA engineer
+  participant T as SecurityPack
+  participant API as platform-api
+  participant D as Test data
+  Q-&gt;&gt;T: run
+  T-&gt;&gt;D: seed
+  T-&gt;&gt;API: calls per caller type
+  API--&gt;&gt;T: answers
+  T-&gt;&gt;D: reset
+  T--&gt;&gt;Q: results
+</pre>
+<h2 id="7-contract-ownership">7. Contract ownership</h2>
+<table>
+<thead>
+<tr>
+<th>Contract</th>
+<th>Operation</th>
+<th>Method and path</th>
+<th>Owner story</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API-USG-09</td>
+<td>listLicences</td>
+<td>GET /api/v1/usage/licences</td>
+<td>US-USG01-008</td>
+<td>US-USG01-001</td>
+</tr>
+<tr>
+<td>API-USG-10</td>
+<td>activateLicence</td>
+<td>PUT /api/v1/usage/licences/{licence_id}</td>
+<td>US-USG01-008</td>
+<td>US-USG01-001</td>
+</tr>
+<tr>
+<td>API-USG-01</td>
+<td>listPlans</td>
+<td>GET /api/v1/usage/plans</td>
+<td>US-USG01-006</td>
+<td>US-USG01-001</td>
+</tr>
+<tr>
+<td>API-USG-02</td>
+<td>createPlan</td>
+<td>POST /api/v1/usage/plans</td>
+<td>US-USG01-006</td>
+<td>US-USG01-001</td>
+</tr>
+<tr>
+<td>API-USG-03</td>
+<td>updatePlan</td>
+<td>PATCH /api/v1/usage/plans/{plan_id}</td>
+<td>US-USG01-006</td>
+<td>US-USG01-001</td>
+</tr>
+<tr>
+<td>API-USG-07</td>
+<td>listUsageStatements</td>
+<td>GET /api/v1/usage/statements</td>
+<td>US-USG01-007</td>
+<td>US-USG01-002, US-USG01-003</td>
+</tr>
+<tr>
+<td>API-USG-08</td>
+<td>createUsageExport</td>
+<td>POST /api/v1/usage/statements/exports</td>
+<td>US-USG01-007</td>
+<td>US-USG01-002, US-USG01-003</td>
+</tr>
+<tr>
+<td>API-USG-06</td>
+<td>getUsageSummary</td>
+<td>GET /api/v1/usage/summary</td>
+<td>US-USG01-004</td>
+<td>US-USG01-002, US-USG01-003</td>
+</tr>
+<tr>
+<td>API-USG-04</td>
+<td>getTenantQuota</td>
+<td>GET /api/v1/usage/tenants/{tenant_id}/quota</td>
+<td>US-USG01-005</td>
+<td>US-USG01-001</td>
+</tr>
+<tr>
+<td>API-USG-05</td>
+<td>setTenantQuota</td>
+<td>PUT /api/v1/usage/tenants/{tenant_id}/quota</td>
+<td>US-USG01-005</td>
+<td>US-USG01-001</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7a-security-controls-owasp-control-table">7a. Security controls (OWASP control table)</h2>
+<p>The codes are an internal tag of the secure coding baseline; they are not a claim of compliance or certification. One row per security criterion of the stories; every code A01 to A10 appears.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Control (plain words)</th>
+<th>Story or contract</th>
+<th>Class.method</th>
+<th>Sub-task</th>
+<th>Epic criterion</th>
+<th>Reuse or new</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A01</td>
+<td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same...</td>
+<td>US-USG01-006 · API-USG-01, API-USG-02</td>
+<td>AccessGuard.canActivate</td>
+<td>ST-USG01-006-BE-01</td>
+<td>AC-SEC-PADM-15-01</td>
+<td>Reuse AccessGuard (LLD of EPIC-PLT-00)</td>
+</tr>
+<tr>
+<td>A01</td>
+<td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not...</td>
+<td>US-USG01-006 · API-USG-01, API-USG-02</td>
+<td>TenantScopeFilter.apply</td>
+<td>ST-USG01-006-BE-01</td>
+<td>AC-SEC-PADM-15-02</td>
+<td>Reuse TenantScopeFilter (LLD of EPIC-PLT-00)</td>
+</tr>
+<tr>
+<td>A01</td>
+<td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (View)), when they ope...</td>
+<td>US-USG01-004 · API-USG-06</td>
+<td>AccessGuard.canActivate</td>
+<td>ST-USG01-004-BE-01</td>
+<td>AC-SEC-PADM-16-01</td>
+<td>Reuse AccessGuard (LLD of EPIC-PLT-00)</td>
+</tr>
+<tr>
+<td>A01</td>
+<td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not...</td>
+<td>US-USG01-004 · API-USG-06</td>
+<td>TenantScopeFilter.apply</td>
+<td>ST-USG01-004-BE-01</td>
+<td>AC-SEC-PADM-16-02</td>
+<td>Reuse TenantScopeFilter (LLD of EPIC-PLT-00)</td>
+</tr>
+<tr>
+<td>A01</td>
+<td>Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full), Tenant administrator (View)), when they ope...</td>
+<td>US-USG01-004 · API-USG-06</td>
+<td>AccessGuard.canActivate</td>
+<td>ST-USG01-004-BE-01</td>
+<td>AC-SEC-TADM-16-01</td>
+<td>Reuse AccessGuard (LLD of EPIC-PLT-00)</td>
+</tr>
+<tr>
+<td>A01</td>
+<td>Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not...</td>
+<td>US-USG01-004 · API-USG-06</td>
+<td>TenantScopeFilter.apply</td>
+<td>ST-USG01-004-BE-01</td>
+<td>AC-SEC-TADM-16-02</td>
+<td>Reuse TenantScopeFilter (LLD of EPIC-PLT-00)</td>
+</tr>
+<tr>
+<td>A01</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and ...</td>
+<td>US-USG01-005 · API-USG-04, API-USG-05</td>
+<td>AccessGuard.canActivate</td>
+<td>ST-USG01-005-BE-01</td>
+<td>AC-SEC-USG-01</td>
+<td>Reuse AccessGuard (LLD of EPIC-PLT-00)</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>Given a key, secret, token or password on this screen, when it is shown, listed, logged or exported, then only a masked form appears; a new secret is ...</td>
+<td>US-USG01-002</td>
+<td>UsageAndBillingExportPage.maskSecret</td>
+<td>ST-USG01-002-FE-01</td>
+<td>AC-SEC-PADM-16-06</td>
+<td>New (screen-specific)</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>Given a key, secret, token or password on this screen, when it is shown, listed, logged or exported, then only a masked form appears; a new secret is ...</td>
+<td>US-USG01-003</td>
+<td>UsageAndBillingExportPage.maskSecret</td>
+<td>ST-USG01-003-FE-01</td>
+<td>AC-SEC-TADM-16-06</td>
+<td>New (screen-specific)</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or...</td>
+<td>US-USG01-004 · API-USG-06</td>
+<td>RequestValidator.validate</td>
+<td>ST-USG01-004-BE-02</td>
+<td>AC-SEC-PADM-16-03</td>
+<td>Reuse RequestValidator (LLD of EPIC-PLT-00)</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or...</td>
+<td>US-USG01-004 · API-USG-06</td>
+<td>RequestValidator.validate</td>
+<td>ST-USG01-004-BE-02</td>
+<td>AC-SEC-TADM-16-03</td>
+<td>Reuse RequestValidator (LLD of EPIC-PLT-00)</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the serve...</td>
+<td>US-USG01-005 · API-USG-04, API-USG-05</td>
+<td>RequestValidator.validate</td>
+<td>ST-USG01-005-BE-02</td>
+<td>AC-SEC-USG-02</td>
+<td>Reuse RequestValidator (LLD of EPIC-PLT-00)</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and th...</td>
+<td>US-USG01-006 · API-USG-01, API-USG-02</td>
+<td>IdempotencyInterceptor.intercept</td>
+<td>ST-USG01-006-BE-02</td>
+<td>AC-SEC-PADM-15-04</td>
+<td>Reuse IdempotencyInterceptor (LLD of EPIC-PLT-00)</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and th...</td>
+<td>US-USG01-004 · API-USG-06</td>
+<td>IdempotencyInterceptor.intercept</td>
+<td>ST-USG01-004-BE-02</td>
+<td>AC-SEC-PADM-16-05</td>
+<td>Reuse IdempotencyInterceptor (LLD of EPIC-PLT-00)</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and th...</td>
+<td>US-USG01-004 · API-USG-06</td>
+<td>IdempotencyInterceptor.intercept</td>
+<td>ST-USG01-004-BE-02</td>
+<td>AC-SEC-TADM-16-05</td>
+<td>Reuse IdempotencyInterceptor (LLD of EPIC-PLT-00)</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused w...</td>
+<td>US-USG01-005 · API-USG-04, API-USG-05</td>
+<td>RateLimiter.check</td>
+<td>ST-USG01-005-BE-02</td>
+<td>AC-SEC-USG-03</td>
+<td>Reuse RateLimiter (LLD of EPIC-PLT-00)</td>
+</tr>
+<tr>
+<td>A05</td>
+<td>No control of this epic for settings and defaults</td>
+<td>-</td>
+<td>N/A</td>
+<td>-</td>
+<td>-</td>
+<td>no setting or header of its own; the shared header set and error handling of the Security Baseline epic apply to every response</td>
+</tr>
+<tr>
+<td>A06</td>
+<td>No control of this epic for libraries and versions</td>
+<td>-</td>
+<td>N/A</td>
+<td>-</td>
+<td>-</td>
+<td>no new library in this epic; the platform dependency scan covers every library</td>
+</tr>
+<tr>
+<td>A07</td>
+<td>No control of this epic for sign-in and session</td>
+<td>-</td>
+<td>N/A</td>
+<td>-</td>
+<td>-</td>
+<td>no sign-in or session rule of its own in this epic; the identity epic and the shared session check apply</td>
+</tr>
+<tr>
+<td>A08</td>
+<td>Given a file that is uploaded or downloaded here, when it is processed, then its type and size are checked by content, it is stored outside the ...</td>
+<td>US-USG01-004 · API-USG-06</td>
+<td>FileInspector.inspect</td>
+<td>ST-USG01-004-BE-02</td>
+<td>AC-SEC-PADM-16-07</td>
+<td>Reuse FileInspector (LLD of EPIC-PLT-00)</td>
+</tr>
+<tr>
+<td>A08</td>
+<td>Given a file that is uploaded or downloaded here, when it is processed, then its type and size are checked by content, it is stored outside the ...</td>
+<td>US-USG01-004 · API-USG-06</td>
+<td>FileInspector.inspect</td>
+<td>ST-USG01-004-BE-02</td>
+<td>AC-SEC-TADM-16-07</td>
+<td>Reuse FileInspector (LLD of EPIC-PLT-00)</td>
+</tr>
+<tr>
+<td>A09</td>
+<td>Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused...</td>
+<td>US-USG01-006 · API-USG-01, API-USG-02</td>
+<td>AuditWriter.write</td>
+<td>ST-USG01-006-BE-02</td>
+<td>AC-SEC-PADM-15-03</td>
+<td>Reuse AuditWriter (LLD of EPIC-PLT-00)</td>
+</tr>
+<tr>
+<td>A09</td>
+<td>Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused...</td>
+<td>US-USG01-004 · API-USG-06</td>
+<td>AuditWriter.write</td>
+<td>ST-USG01-004-BE-02</td>
+<td>AC-SEC-PADM-16-04</td>
+<td>Reuse AuditWriter (LLD of EPIC-PLT-00)</td>
+</tr>
+<tr>
+<td>A09</td>
+<td>Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused...</td>
+<td>US-USG01-004 · API-USG-06</td>
+<td>AuditWriter.write</td>
+<td>ST-USG01-004-BE-02</td>
+<td>AC-SEC-TADM-16-04</td>
+<td>Reuse AuditWriter (LLD of EPIC-PLT-00)</td>
+</tr>
+<tr>
+<td>A09</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>US-USG01-005 · API-USG-04, API-USG-05</td>
+<td>AuditWriter.write</td>
+<td>ST-USG01-005-BE-02</td>
+<td>AC-SEC-USG-04</td>
+<td>Reuse AuditWriter (LLD of EPIC-PLT-00)</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>No control of this epic for calls to outside addresses</td>
+<td>-</td>
+<td>N/A</td>
+<td>-</td>
+<td>-</td>
+<td>no criterion of this epic makes a call to an outside address; the shared outbound client applies if one is added</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-integration-and-dependencies">8. Integration and Dependencies</h2>
+<p><strong>What this epic needs from others</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dependency</th>
+<th>Status</th>
+<th>Epic</th>
+<th>How it is reached</th>
+<th>Stand-in until it exists</th>
+<th>Resolved when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Security Baseline epic</td>
+<td>INTERNAL-CONFIRMED</td>
+<td>EPIC-PLT-00</td>
+<td>Guards, rate limiter</td>
+<td>Built before this epic in the build order</td>
+<td>Baseline merged in sprint 1</td>
+</tr>
+<tr>
+<td>Tenant management</td>
+<td>INTERNAL-CONFIRMED</td>
+<td>EPIC-TEN-01</td>
+<td>Plan on the tenant</td>
+<td>Built before this epic in the build order</td>
+<td>Tenants epic merged</td>
+</tr>
+<tr>
+<td>Billing system of the customer</td>
+<td>EXTERNAL-CONFIRMED</td>
+<td>-</td>
+<td>Billing export file only (no live integration assumed)</td>
+<td>Real service or the test-data scripts</td>
+<td>Customer names a billing system</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What other epics need from this one</strong></p>
+<table>
+<thead>
+<tr>
+<th>Epic</th>
+<th>Their dependency</th>
+<th>Interface they expect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EPIC-ADM-01</td>
+<td>Jobs, usage and audit figures on the dashboards (INTERNAL-TBD-Future)</td>
+<td>Summary reads</td>
+</tr>
+<tr>
+<td>EPIC-AIG-01</td>
+<td>Usage metering (AI cost per tenant) (INTERNAL-TBD-Future)</td>
+<td>Usage record per AI call</td>
+</tr>
+<tr>
+<td>EPIC-TEN-01</td>
+<td>Plans and quotas (plan chosen at creation) (INTERNAL-TBD-Future)</td>
+<td>listPlans (API-USG-01)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Risks</strong></p>
+<ul>
+<li>A dependency listed as TBD-Future arrives late: the stand-in keeps the work moving, and the contract test proves the swap.</li>
+<li>A contract changes after the stories are accepted: the owner story changes it first and tells every user story (rule of the join).</li>
+</ul>
+<h2 id="9-build-order">9. Build order</h2>
+<p>By dependency, not by story number. Sprint allocation comes at sprint planning.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Story</th>
+<th>Why here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>US-USG01-004 - Usage metering: server rules</td>
+<td>Owns the contracts the screens use</td>
+</tr>
+<tr>
+<td>2</td>
+<td>US-USG01-005 - Quotas &amp; limits: server rules</td>
+<td>Owns the contracts the screens use</td>
+</tr>
+<tr>
+<td>3</td>
+<td>US-USG01-006 - Plans &amp; entitlements: server rules</td>
+<td>Owns the contracts the screens use</td>
+</tr>
+<tr>
+<td>4</td>
+<td>US-USG01-007 - Usage reports &amp; export: server rules</td>
+<td>Owns the contracts the screens use</td>
+</tr>
+<tr>
+<td>5</td>
+<td>US-USG01-008 - Licence management (on-premise): server rules</td>
+<td>Owns the contracts the screens use</td>
+</tr>
+<tr>
+<td>6</td>
+<td>US-USG01-001 - Plans and Quotas screen</td>
+<td>Uses the contracts built before</td>
+</tr>
+<tr>
+<td>7</td>
+<td>US-USG01-002 - Usage and Billing Export screen</td>
+<td>Uses the contracts built before</td>
+</tr>
+<tr>
+<td>8</td>
+<td>US-USG01-003 - Usage and Billing Export screen</td>
+<td>Uses the contracts built before</td>
+</tr>
+<tr>
+<td>9</td>
+<td>US-USG01-009 - Check access, input limits and audit of usage metering, plans, quotas and billing export end to end</td>
+<td>Proves the whole epic; needs the stories above</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-test-plan-summary">10. Test plan summary</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Tool</th>
+<th>Count (from the stories' test plans)</th>
+<th>Result folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit (J)</td>
+<td>Jest (back end), Vitest (front end)</td>
+<td>32</td>
+<td>docs/releases/R<n>/sprints/S<nn>/test-results/unit-backend-jest or unit-frontend-vitest</td>
+</tr>
+<tr>
+<td>API (P)</td>
+<td>pytest</td>
+<td>10</td>
+<td>.../test-results/api-pytest</td>
+</tr>
+<tr>
+<td>End-to-end (E)</td>
+<td>Playwright</td>
+<td>22</td>
+<td>.../test-results/e2e-playwright</td>
+</tr>
+<tr>
+<td>Contract (C)</td>
+<td>pytest and Playwright</td>
+<td>23</td>
+<td>.../test-results/api-pytest and e2e-playwright</td>
+</tr>
+<tr>
+<td>Security (S)</td>
+<td>pytest API or Playwright</td>
+<td>40 (one per security criterion; also the control table above)</td>
+<td>.../test-results/security</td>
+</tr>
+<tr>
+<td>UX (UX-*)</td>
+<td>Playwright screenshots</td>
+<td>23 (one per screen state)</td>
+<td>.../test-results/e2e-playwright</td>
+</tr>
+<tr>
+<td>Journeys (WF-, IT-)</td>
+<td>Playwright and pytest</td>
+<td>workflows of the epic: W29, W30</td>
+<td>.../test-results/e2e-playwright</td>
+</tr>
+</tbody>
+</table>
+<p>The OWASP, negative-case and performance suites (letters O, N, F) are listed here by name when their skills exist. Pseudo-code (Pass 2) was written on 11 Dec 2026 from the file tables of section 6.</p>
+<h2 id="11-open-points">11. Open points</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Point (suggested answer in blue)</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PADM-15 Plan change</td>
+<td>Which plans and limits at launch? (CQ-13)</td>
+<td>Customer (KCHSL)</td>
+</tr>
+<tr>
+<td>PADM-15</td>
+<td>The plans are not agreed.</td>
+<td>Product owner and KCHSL</td>
+</tr>
+<tr>
+<td>PADM-15</td>
+<td>Not drawn: Overage rules</td>
+<td>Product owner</td>
+</tr>
+<tr>
+<td>PADM-16 Export for billing</td>
+<td>Which format and fields does billing need? (CQ-14)</td>
+<td>Customer (KCHSL)</td>
+</tr>
+<tr>
+<td>PADM-16</td>
+<td>The billing format is not agreed.</td>
+<td>Product owner and KCHSL</td>
+</tr>
+<tr>
+<td>PADM-16</td>
+<td>Not drawn: Currency</td>
+<td>Product owner</td>
+</tr>
+<tr>
+<td>TADM-16 Export for billing</td>
+<td>Which format and fields does billing need? (CQ-14)</td>
+<td>Customer (KCHSL)</td>
+</tr>
+<tr>
+<td>TADM-16</td>
+<td>The billing format is not agreed.</td>
+<td>Product owner and KCHSL</td>
+</tr>
+<tr>
+<td>Class names</td>
+<td><span class="blue">All class and file names are suggestions; the sub-task step may rename them in agreement with this document.</span></td>
+<td>Developers</td>
+</tr>
+<tr>
+<td>Sub-task IDs</td>
+<td><span class="blue">IDs reserved here are final; a new class takes the next number in its story.</span></td>
+<td>Delivery lead</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-version-history">12. Version history</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>11 Dec 2026</td>
+<td>First draft generated from the epic, the stories and the contract draft; for review</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

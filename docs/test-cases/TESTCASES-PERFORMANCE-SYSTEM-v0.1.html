@@ -1,0 +1,190 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Performance test cases - whole system</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Performance test cases - whole system</h1><p>Performance test cases v0.1 Draft</p><a class='btn' href='../MASTER-INDEX.md'>Back</a></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose'>1. Purpose</a></li><li><a href='#2-workload-derivation-assumptions'>2. Workload derivation (assumptions)</a></li><li><a href='#3-scenarios'>3. Scenarios</a></li><li><a href='#4-environment-needs'>4. Environment needs</a></li><li><a href='#5-open-points'>5. Open points</a></li><li><a href='#6-version-history'>6. Version history</a></li></ul></nav><div class='wrap'><h1 id="performance-test-cases-whole-system">Performance test cases - whole system</h1>
+<p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
+<h2 id="1-purpose">1. Purpose</h2>
+<p>Runs that no single story owns: the multiple of the launch load, a long soak, loss and restore, and the mix of everything at once. They belong to the final release (full run) and, in a smaller form, to each module completion release (performance smoke). Environment: staging, indicative while staging is smaller than production; never a client production system.</p>
+<h2 id="2-workload-derivation-assumptions">2. Workload derivation (assumptions)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sizing basis</td>
+<td>A few thousand documents a month at the start; documents up to 1,000 pages (Q-004); a small number of console users per tenant; a handful of tenants in year one</td>
+<td>HLD 15 and the sizing basis in the HLD</td>
+</tr>
+<tr>
+<td>Launch profile L</td>
+<td><span class="blue">5 tenants, 10 console users each (50 users), 20 requests/s in the working hours (80 % reads, 20 % writes), 100 documents a day over 8 working hours</span></td>
+<td>Derived: 3,000 documents a month is about 100 a day</td>
+</tr>
+<tr>
+<td>Peak</td>
+<td><span class="blue">3 times L for 5 minutes</span></td>
+<td>Assumed</td>
+</tr>
+<tr>
+<td>Scale profile 10L</td>
+<td><span class="blue">50 tenants, 500 users, 200 requests/s, 1,000 documents a day</span></td>
+<td>HLD 15: sized for ten times the launch load</td>
+</tr>
+<tr>
+<td>Document sizes</td>
+<td>A 5 MB PDF (upload), 50 native pages (extraction), A4 scans at 300 dpi (reading), 1,000 pages (large)</td>
+<td>HLD 15</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-scenarios">3. Scenarios</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Story</th>
+<th>Target</th>
+<th>Workload</th>
+<th>Data</th>
+<th>Tool</th>
+<th>Environment</th>
+<th>Threshold</th>
+<th>Run status</th>
+<th>Route, screen or step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-PERF-SYS-F01</td>
+<td>Platform</td>
+<td>HLD 15: sized for ten times the launch load</td>
+<td>Profile 10L for 60 minutes with every module's routes in the mix of their stories</td>
+<td>T1 + T2 (50 tenants)</td>
+<td>k6 and the platform's scaling commands</td>
+<td>Staging (indicative while staging is smaller than production)</td>
+<td>p95 reads under 300 ms, writes under 800 ms, error rate under 1 percent; capacity added without a restart</td>
+<td>Named skip until the application is deployed to staging; owner: delivery lead</td>
+<td>All routes</td>
+</tr>
+<tr>
+<td>TC-PERF-SYS-F02</td>
+<td>Platform</td>
+<td>HLD 15: availability 99.9 percent per month hosted</td>
+<td>Profile L for 8 hours</td>
+<td>T1 + T2</td>
+<td>k6 and the metrics dashboard</td>
+<td>Staging (indicative while staging is smaller than production)</td>
+<td><span class="blue">no growth of memory over 10 percent and no error over 0.1 percent in 8 hours (suggested)</span></td>
+<td>Named skip until the application is deployed to staging; owner: delivery lead</td>
+<td>All routes</td>
+</tr>
+<tr>
+<td>TC-PERF-SYS-F03</td>
+<td>Platform</td>
+<td>HLD 15: two replicas of every request-path service; 3-node data clusters</td>
+<td>Stop a data node, then a replica of each service, one at a time, during profile L</td>
+<td>T1 + T2</td>
+<td>k6 and the platform's fail-over commands</td>
+<td>Staging (indicative while staging is smaller than production)</td>
+<td>error rate 0 percent after 30 seconds; no accepted upload is lost</td>
+<td>Named skip until the application is deployed to staging; owner: delivery lead</td>
+<td>Data clusters and services</td>
+</tr>
+<tr>
+<td>TC-PERF-SYS-F04</td>
+<td>Platform</td>
+<td>HLD 15: RPO 1 hour, RTO 4 hours (assumed; Q-079)</td>
+<td>Quarterly restore test: restore into an empty environment, run the sign-in and read the last upload</td>
+<td>T2 seed plus 100 documents</td>
+<td>The platform's restore commands and a stopwatch</td>
+<td>Staging (indicative while staging is smaller than production)</td>
+<td>RPO at most 1 hour; RTO at most 4 hours</td>
+<td>Named skip until the application is deployed to staging; owner: delivery lead</td>
+<td>Database, storage, index</td>
+</tr>
+<tr>
+<td>TC-PERF-SYS-F05</td>
+<td>Platform</td>
+<td>HLD 15: a job reference within 1 second; processing 2 minutes and 10 seconds</td>
+<td>100 documents of mixed type uploaded in 10 minutes during profile L; follow each to the end of its pipeline</td>
+<td>T5 sample documents</td>
+<td>k6 and the job log timestamps</td>
+<td>Staging (indicative while staging is smaller than production)</td>
+<td>Job reference p95 under 1 s; 50-page native PDF p95 under 2 minutes; scanned page p95 under 10 seconds</td>
+<td>Named skip until the application is deployed to staging; owner: delivery lead</td>
+<td>Upload, pipeline, extraction, OCR</td>
+</tr>
+<tr>
+<td>TC-PERF-SYS-F06</td>
+<td>Platform</td>
+<td>HLD 15: console loads in under 2.5 seconds</td>
+<td>20 console sessions of 6 roles open their home screen while profile L runs</td>
+<td>T1 accounts</td>
+<td>Playwright timing</td>
+<td>Staging (indicative while staging is smaller than production)</td>
+<td>p95 under 2.5 s to the first full view</td>
+<td>Named skip until the application is deployed to staging; owner: delivery lead</td>
+<td>Console screens</td>
+</tr>
+<tr>
+<td>TC-PERF-SYS-F07</td>
+<td>Platform</td>
+<td>Tenant isolation under load (FR-153)</td>
+<td>Tenant alpha at 10 times the rate of tenant beta; beta's latency is measured</td>
+<td>T2 alpha and beta</td>
+<td>k6</td>
+<td>Staging (indicative while staging is smaller than production)</td>
+<td><span class="blue">beta p95 within 10 percent of its value without alpha's load (suggested)</span></td>
+<td>Named skip until the application is deployed to staging; owner: delivery lead</td>
+<td>All routes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-environment-needs">4. Environment needs</h2>
+<p>A staging environment of the same layout as the hosted solution (two replicas of each request-path service, a three-node data cluster), a load generator that can reach it, the platform's metrics dashboard, 50 seeded tenants for the 10L run, the 1,000-page and 50-page sample documents, and at least one real AI provider key for the gateway scenario. While staging is smaller than production the results are indicative.</p>
+<h2 id="5-open-points">5. Open points</h2>
+<ol>
+<li>Workload numbers are assumptions until the customer confirms volumes (HLD sizing basis).</li>
+<li>Accuracy benchmarks need an agreed target and a golden set (Q-010); not written.</li>
+<li>The scenarios marked suggested have no target in the HLD. The product owner accepted the five suggested thresholds and the launch workload on 13 Dec 2026 (decisions in the decision register); they stay blue until KCHSL confirms them.</li>
+<li>A 1,000-page sample, a 5,000-document search set and a fake AI provider are to be added to the test data.</li>
+</ol>
+<h2 id="6-version-history">6. Version history</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>11 Dec 2026</td>
+<td>First draft.</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

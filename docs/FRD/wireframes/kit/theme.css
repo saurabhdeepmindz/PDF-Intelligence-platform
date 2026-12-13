@@ -1,0 +1,12 @@
+/* Maps the generic --wf-* variables to the default system guide (brand tokens of the default guide). */
+:root{
+  --wf-font-display:'Noto Sans','Inter',system-ui,sans-serif; --wf-font-body:'Noto Sans','Inter',system-ui,sans-serif;
+  --wf-ink:#212121; --wf-heading:#003F42; --wf-muted:#5e5e5e; --wf-page:#f3f3f3; --wf-surface:#ffffff; --wf-sunken:#f7f9f9;
+  --wf-border:#dddddd; --wf-border-soft:#ececec; --wf-border-strong:#b0b0b0;
+  --wf-primary:#00646B; --wf-primary-ink:#ffffff; --wf-accent:#04939A; --wf-accent-tint:#EDF7F8;
+  --wf-nav-bg:#003F42; --wf-nav-ink:#ffffff;
+  --wf-ok:#107400; --wf-ok-bg:#edf7e6; --wf-warn:#bb772b; --wf-warn-bg:#fef1e7; --wf-warn-fg:#8b5000; --wf-bad:#b7131a; --wf-bad-bg:#ffeeea;
+  --wf-radius:4px; --wf-radius-field:6px; --wf-radius-pill:999px; --wf-hit:44px;
+  --wf-marker:#00646B; --wf-marker-open:#bb772b;
+  --wf-proposal-bg:#EDF7F8;
+}

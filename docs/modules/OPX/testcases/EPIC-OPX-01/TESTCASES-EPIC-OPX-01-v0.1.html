@@ -1,0 +1,837 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>TESTCASES-EPIC-OPX-01-v0.1</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>TESTCASES-EPIC-OPX-01-v0.1</h1><p>PDF Intelligence Platform</p><a class='btn' href='../../../testcases-index.html'>Back</a></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#summary'>Summary</a></li><li><a href='#us-opx01-001-cloud-deployment-server-rules'>US-OPX01-001 - Cloud deployment: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-opx01-002-on-premise-deployment-platform-rules'>US-OPX01-002 - On-premise deployment: platform rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_1'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_1'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li><li><a href='#us-opx01-003-air-gapped-mode-platform-rules'>US-OPX01-003 - Air-gapped mode: platform rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_2'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_2'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li><li><a href='#us-opx01-004-horizontal-scalability-platform-rules'>US-OPX01-004 - Horizontal scalability: platform rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_3'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_3'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li><li><a href='#us-opx01-005-high-availability-disaster-recovery-platform-rules'>US-OPX01-005 - High availability &amp; disaster recovery: platform rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_4'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_4'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li><li><a href='#us-opx01-006-zero-downtime-upgrades-platform-rules'>US-OPX01-006 - Zero-downtime upgrades: platform rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_5'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_5'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li><li><a href='#us-opx01-007-configurable-sizing-profiles-platform-rules'>US-OPX01-007 - Configurable sizing profiles: platform rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_6'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_6'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li><li><a href='#us-opx01-008-check-access-input-limits-and-audit-of-deployment-scalability-and-operations-end-to-end'>US-OPX01-008 - Check access, input limits and audit of deployment, scalability and operations end to end</a><ul><li><a href='#acceptance-criteria-to-test-cases_7'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_7'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li></ul></nav><div class='wrap'><h1 id="test-cases-epic-opx-01-v01">Test cases - EPIC-OPX-01 (v0.1)</h1>
+<p>Built by <code>build_cases.py</code> from <code>stories.json</code> and the tags <code>@tc</code> and <code>@ac</code> in the test files. Do not edit by hand: change the story or the test and run again.</p>
+<h2 id="summary">Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stories</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Acceptance criteria</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Criteria with an automated test case</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Criteria without one (gap)</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Automated test cases found for these stories</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Proposed cases (no test yet)</td>
+<td>117</td>
+</tr>
+</tbody>
+</table>
+<p>Letters (v1.1): per criterion J Jest or Vitest, P pytest, E Playwright (same IDs as the story test plan), S security, C contract; extra cases V validation, N negative or error, W workflow journey, K keyboard.</p>
+<h2 id="us-opx01-001-cloud-deployment-server-rules">US-OPX01-001 - Cloud deployment: server rules</h2>
+<p>Type BE | workflow W32 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPX01-001-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Cloud deployment (OPSX-01); when the caller uses it, the platform will be deployable on the major public clouds named in the source (OPSX-01).</td>
+<td>TC-OPX01-001-J01 (proposed), TC-OPX01-001-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-001-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Cloud deployment (OPSX-01); when the caller uses it, the platform will also be offered as a managed hosted service run by the solution provider (OPSX-01).</td>
+<td>TC-OPX01-001-J02 (proposed), TC-OPX01-001-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-001-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Cloud deployment (OPSX-01); when the caller uses it, the platform will use only services that are available, or have an equivalent, on each supported cloud.</td>
+<td>TC-OPX01-001-J03 (proposed), TC-OPX01-001-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-001-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Cloud deployment (OPSX-01); when the caller uses it, the platform will be installed through scripted, repeatable steps, with the installation guide kept up to date.</td>
+<td>TC-OPX01-001-J04 (proposed), TC-OPX01-001-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-001-A05</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-OPX01-001-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-001-A06</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-OPX01-001-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-001-A07</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-OPX01-001-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-001-A08</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-OPX01-001-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPX01-001-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-001-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-001-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-001-N04</td>
+<td>negative or error</td>
+<td>The checks fail: the platform returns to the earlier version without loss of data and tells the operator.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-001-N05</td>
+<td>negative or error</td>
+<td>The signed package fails its check on arrival: the platform refuses it and the operator asks for a new package.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-001-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-001-W01</td>
+<td>workflow</td>
+<td>Journey W32: the steps of the workflow that touch this story (W32 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPX01-001-C01</td>
+<td>API-SYS-01</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-001-C02</td>
+<td>API-SYS-02</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-opx01-002-on-premise-deployment-platform-rules">US-OPX01-002 - On-premise deployment: platform rules</h2>
+<p>Type BE | workflow W32 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_1">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPX01-002-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use On-premise deployment (OPSX-02); when the caller uses it, the platform will be installable in a customer data centre with no dependence on public cloud services (OPSX-02).</td>
+<td>TC-OPX01-002-J01 (proposed), TC-OPX01-002-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-002-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use On-premise deployment (OPSX-02); when the caller uses it, every platform capability will use components that can be run on the customer's own servers.</td>
+<td>TC-OPX01-002-J02 (proposed), TC-OPX01-002-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-002-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use On-premise deployment (OPSX-02); when the caller uses it, the platform will publish the hardware and software it needs before installation.</td>
+<td>TC-OPX01-002-J03 (proposed), TC-OPX01-002-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-002-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use On-premise deployment (OPSX-02); when the caller uses it, an on-premise installation will be upgradable by the customer's team using supplied packages and instructions.</td>
+<td>TC-OPX01-002-J04 (proposed), TC-OPX01-002-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_1">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPX01-002-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-002-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-002-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-002-N04</td>
+<td>negative or error</td>
+<td>The checks fail: the platform returns to the earlier version without loss of data and tells the operator.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-002-N05</td>
+<td>negative or error</td>
+<td>The signed package fails its check on arrival: the platform refuses it and the operator asks for a new package.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-002-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-002-W01</td>
+<td>workflow</td>
+<td>Journey W32: the steps of the workflow that touch this story (W32 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-opx01-003-air-gapped-mode-platform-rules">US-OPX01-003 - Air-gapped mode: platform rules</h2>
+<p>Type BE | workflow W32 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_2">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPX01-003-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Air-gapped mode (OPSX-03); when the caller uses it, the platform will operate with no connection to the outside, using local text recognition and local AI models (OPSX-03).</td>
+<td>TC-OPX01-003-J01 (proposed), TC-OPX01-003-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-003-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Air-gapped mode (OPSX-03); when the caller uses it, the platform will make no outside call, including for licence checks, time or updates, while in air-gapped mode.</td>
+<td>TC-OPX01-003-J02 (proposed), TC-OPX01-003-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-003-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Air-gapped mode (OPSX-03); when the caller uses it, updates will be supplied as signed packages that can be carried in on physical media and checked on arrival.</td>
+<td>TC-OPX01-003-J03 (proposed), TC-OPX01-003-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-003-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Air-gapped mode (OPSX-03); when the caller uses it, the platform will show which features are limited in air-gapped mode.</td>
+<td>TC-OPX01-003-J04 (proposed), TC-OPX01-003-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_2">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPX01-003-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-003-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-003-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-003-N04</td>
+<td>negative or error</td>
+<td>The checks fail: the platform returns to the earlier version without loss of data and tells the operator.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-003-N05</td>
+<td>negative or error</td>
+<td>The signed package fails its check on arrival: the platform refuses it and the operator asks for a new package.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-003-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-003-W01</td>
+<td>workflow</td>
+<td>Journey W32: the steps of the workflow that touch this story (W32 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-opx01-004-horizontal-scalability-platform-rules">US-OPX01-004 - Horizontal scalability: platform rules</h2>
+<p>Type BE | workflow W32 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_3">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPX01-004-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Horizontal scalability (OPSX-04); when the caller uses it, the platform will let capacity for extraction, text recognition and AI workloads be added independently (OPSX-04).</td>
+<td>TC-OPX01-004-J01 (proposed), TC-OPX01-004-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-004-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Horizontal scalability (OPSX-04); when the caller uses it, added capacity will start taking work without a restart of the platform.</td>
+<td>TC-OPX01-004-J02 (proposed), TC-OPX01-004-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-004-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Horizontal scalability (OPSX-04); when the caller uses it, the platform will expose the load figures needed to decide when to add or remove capacity.</td>
+<td>TC-OPX01-004-J03 (proposed), TC-OPX01-004-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-004-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Horizontal scalability (OPSX-04); when the caller uses it, very large documents will be split into parts so they can be handled by several workers at once.</td>
+<td>TC-OPX01-004-J04 (proposed), TC-OPX01-004-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_3">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPX01-004-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-004-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-004-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-004-N04</td>
+<td>negative or error</td>
+<td>The checks fail: the platform returns to the earlier version without loss of data and tells the operator.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-004-N05</td>
+<td>negative or error</td>
+<td>The signed package fails its check on arrival: the platform refuses it and the operator asks for a new package.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-004-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-004-W01</td>
+<td>workflow</td>
+<td>Journey W32: the steps of the workflow that touch this story (W32 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-opx01-005-high-availability-disaster-recovery-platform-rules">US-OPX01-005 - High availability &amp; disaster recovery: platform rules</h2>
+<p>Type BE | workflow W32 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_4">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPX01-005-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use High availability &amp; disaster recovery (OPSX-05); when the caller uses it, the platform will have no single point of failure in its normal installation (OPSX-05).</td>
+<td>TC-OPX01-005-J01 (proposed), TC-OPX01-005-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-005-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use High availability &amp; disaster recovery (OPSX-05); when the caller uses it, the platform will make backups of documents, records and settings and will be able to restore them (OPSX-05).</td>
+<td>TC-OPX01-005-J02 (proposed), TC-OPX01-005-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-005-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use High availability &amp; disaster recovery (OPSX-05); when the caller uses it, the platform will have agreed recovery point and recovery time targets for each type of installation (OPSX-05).</td>
+<td>TC-OPX01-005-J03 (proposed), TC-OPX01-005-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-005-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use High availability &amp; disaster recovery (OPSX-05); when the caller uses it, the restore process will be tested at agreed intervals and the result reported to the customer.</td>
+<td>TC-OPX01-005-J04 (proposed), TC-OPX01-005-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_4">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPX01-005-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-005-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-005-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-005-N04</td>
+<td>negative or error</td>
+<td>The checks fail: the platform returns to the earlier version without loss of data and tells the operator.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-005-N05</td>
+<td>negative or error</td>
+<td>The signed package fails its check on arrival: the platform refuses it and the operator asks for a new package.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-005-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-005-W01</td>
+<td>workflow</td>
+<td>Journey W32: the steps of the workflow that touch this story (W32 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-opx01-006-zero-downtime-upgrades-platform-rules">US-OPX01-006 - Zero-downtime upgrades: platform rules</h2>
+<p>Type BE | workflow W32 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_5">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPX01-006-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Zero-downtime upgrades (OPSX-06); when the caller uses it, the platform will be upgradable to a new version without interrupting tenants (OPSX-06).</td>
+<td>TC-OPX01-006-J01 (proposed), TC-OPX01-006-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-006-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Zero-downtime upgrades (OPSX-06); when the caller uses it, jobs running during an upgrade will be completed or safely resumed without loss.</td>
+<td>TC-OPX01-006-J02 (proposed), TC-OPX01-006-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-006-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Zero-downtime upgrades (OPSX-06); when the caller uses it, a new version will remain compatible with the previous version's requests for an agreed period.</td>
+<td>TC-OPX01-006-J03 (proposed), TC-OPX01-006-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-006-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Zero-downtime upgrades (OPSX-06); when the caller uses it, an upgrade that fails checks will be reversed to the earlier version without loss of data.</td>
+<td>TC-OPX01-006-J04 (proposed), TC-OPX01-006-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_5">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPX01-006-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-006-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-006-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-006-N04</td>
+<td>negative or error</td>
+<td>The checks fail: the platform returns to the earlier version without loss of data and tells the operator.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-006-N05</td>
+<td>negative or error</td>
+<td>The signed package fails its check on arrival: the platform refuses it and the operator asks for a new package.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-006-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-006-W01</td>
+<td>workflow</td>
+<td>Journey W32: the steps of the workflow that touch this story (W32 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-opx01-007-configurable-sizing-profiles-platform-rules">US-OPX01-007 - Configurable sizing profiles: platform rules</h2>
+<p>Type BE | workflow W32 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_6">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPX01-007-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Configurable sizing profiles (OPSX-07); when the caller uses it, the platform will provide small, medium and large installation profiles for different customer volumes (OPSX-07).</td>
+<td>TC-OPX01-007-J01 (proposed), TC-OPX01-007-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-007-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Configurable sizing profiles (OPSX-07); when the caller uses it, each profile will list the machines, storage and settings it needs and the volume it is meant for.</td>
+<td>TC-OPX01-007-J02 (proposed), TC-OPX01-007-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-007-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Configurable sizing profiles (OPSX-07); when the caller uses it, an installation will be able to move from one profile to another without reinstalling.</td>
+<td>TC-OPX01-007-J03 (proposed), TC-OPX01-007-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-007-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Configurable sizing profiles (OPSX-07); when the caller uses it, the platform will show an administrator how close the installation is to the limits of its profile.</td>
+<td>TC-OPX01-007-J04 (proposed), TC-OPX01-007-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_6">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPX01-007-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-007-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-007-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-007-N04</td>
+<td>negative or error</td>
+<td>The checks fail: the platform returns to the earlier version without loss of data and tells the operator.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-007-N05</td>
+<td>negative or error</td>
+<td>The signed package fails its check on arrival: the platform refuses it and the operator asks for a new package.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-007-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-007-W01</td>
+<td>workflow</td>
+<td>Journey W32: the steps of the workflow that touch this story (W32 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-opx01-008-check-access-input-limits-and-audit-of-deployment-scalability-and-operations-end-to-end">US-OPX01-008 - Check access, input limits and audit of deployment, scalability and operations end to end</h2>
+<p>Type INT | workflow W32 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_7">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPX01-008-A01</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-OPX01-008-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-008-A02</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-OPX01-008-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-008-A03</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-OPX01-008-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>OPX01-008-A04</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-OPX01-008-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_7">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-OPX01-008-N01</td>
+<td>negative or error</td>
+<td>A test fails: the owner of the contract is the first suspect (contract rule); the defect goes to the story that owns the contract.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-OPX01-008-W01</td>
+<td>workflow</td>
+<td>Journey W32: the steps of the workflow that touch this story (end-to-end run of W32)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

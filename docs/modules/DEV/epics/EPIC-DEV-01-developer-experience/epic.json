@@ -1,0 +1,2399 @@
+{
+ "meta": {
+  "file_stem": "EPIC-DEV-01-developer-experience-v0.1",
+  "title": "EPIC-DEV-01 Developer portal, API versions, limits and OAuth clients",
+  "subtitle": "PDF Intelligence Platform",
+  "colour_note": "Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation."
+ },
+ "header": [
+  [
+   "EPIC ID",
+   "EPIC-DEV-01"
+  ],
+  [
+   "EPIC name",
+   "Developer portal, API versions, limits and OAuth clients"
+  ],
+  [
+   "Module",
+   "M019 SDKs, APIs & Developer Experience"
+  ],
+  [
+   "Client",
+   "KCHSL (first tenant)"
+  ],
+  [
+   "Author",
+   "Deepmindz presales"
+  ],
+  [
+   "Version",
+   "0.1 - Draft for review (11 Dec 2026)"
+  ],
+  [
+   "Releases",
+   "R1: 6, R2: 2, R3+: 1 (9 features, 42 requirements)"
+  ],
+  [
+   "Actors",
+   "A3 Platform administrator, A2 Developer / integrator, A1 Consuming application (system)"
+  ],
+  [
+   "Screens",
+   "PADM-20, PADM-21"
+  ],
+  [
+   "Sources",
+   "FRD v1.4, high-fidelity screens, IA workflows, HLD v1.5, API contract draft, Secure coding baseline v0.2, Project Structure v1.1"
+  ]
+ ],
+ "blocks": [
+  {
+   "t": "h3",
+   "text": "FRD Feature IDs"
+  },
+  {
+   "t": "p",
+   "text": "The FRD feature numbers are the spine of this epic. Every requirement of these features belongs to this epic and to no other."
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Feature",
+    "FR family",
+    "Name",
+    "Release",
+    "Requirements"
+   ],
+   "rows": [
+    [
+     "DEV-01",
+     "FR-143",
+     "Language SDKs",
+     "R1",
+     "5"
+    ],
+    [
+     "DEV-02",
+     "FR-144",
+     "REST API",
+     "R1",
+     "5"
+    ],
+    [
+     "DEV-03",
+     "FR-145",
+     "Embeddable UI components",
+     "R1",
+     "4"
+    ],
+    [
+     "DEV-04",
+     "FR-146",
+     "Embedded / in-process mode",
+     "R2",
+     "4"
+    ],
+    [
+     "DEV-05",
+     "FR-147",
+     "API keys & OAuth clients",
+     "R1",
+     "5"
+    ],
+    [
+     "DEV-06",
+     "FR-148",
+     "Developer portal & docs",
+     "R2",
+     "5"
+    ],
+    [
+     "DEV-07",
+     "FR-149",
+     "API versioning & backward compatibility",
+     "R1",
+     "5"
+    ],
+    [
+     "DEV-08",
+     "FR-150",
+     "CLI tool",
+     "R3+",
+     "4"
+    ],
+    [
+     "DEV-09",
+     "FR-151",
+     "Idempotency & rate-limit headers",
+     "R1",
+     "5"
+    ]
+   ],
+   "widths": [
+    12,
+    14,
+    44,
+    12,
+    18
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Count: 9 features, 42 requirements. Text in blue is a suggestion that KCHSL has not confirmed."
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Requirement",
+    "Statement",
+    "Release"
+   ],
+   "rows": [
+    [
+     "FR-143.1",
+     "{blue}The platform shall provide client SDKs, starting with Python and JavaScript/TypeScript, which fit the platform's own stack (DEV-01).",
+     "R1"
+    ],
+    [
+     "FR-143.2",
+     "The platform shall then provide SDKs for other languages, in an order agreed with the customer (DEV-01).",
+     "R1"
+    ],
+    [
+     "FR-143.3",
+     "{blue}Every SDK shall offer the same operations, names and behaviour as the REST operations it wraps.",
+     "R1"
+    ],
+    [
+     "FR-143.4",
+     "{blue}Every SDK shall be versioned and shall state which platform versions it works with.",
+     "R1"
+    ],
+    [
+     "FR-143.5",
+     "{blue}The SDKs shall be delivered after the REST operations and the administration console, as the third step of the first stream.",
+     "R1"
+    ],
+    [
+     "FR-144.1",
+     "The platform shall provide a documented, versioned REST API that covers every feature of the platform (DEV-02).",
+     "R1"
+    ],
+    [
+     "FR-144.2",
+     "The platform shall publish an OpenAPI specification that describes every request and response (DEV-02).",
+     "R1"
+    ],
+    [
+     "FR-144.3",
+     "{blue}Every response shall use a consistent format, including a consistent form for errors with a reason and a code.",
+     "R1"
+    ],
+    [
+     "FR-144.4",
+     "{blue}Long lists shall be returned in pages, with a clear way to ask for the next page.",
+     "R1"
+    ],
+    [
+     "FR-144.5",
+     "{blue}Every request shall be limited to the tenant it is authorised for.",
+     "R1"
+    ],
+    [
+     "FR-145.1",
+     "The platform shall provide an upload widget, a structure editor, a viewer and a feedback panel as embeddable web components (DEV-03).",
+     "R1"
+    ],
+    [
+     "FR-145.2",
+     "{blue}Each component shall work with the platform's REST operations and the signed-in user's permissions.",
+     "R1"
+    ],
+    [
+     "FR-145.3",
+     "{blue}The host application shall be able to adjust the colours, fonts and wording of a component to match its own look.",
+     "R1"
+    ],
+    [
+     "FR-145.4",
+     "{blue}The components shall be delivered in the client-side stream, after the REST operations, the administration console and the SDKs.",
+     "R1"
+    ],
+    [
+     "FR-146.1",
+     "The platform shall allow the core extraction to be used as a library inside an application, without a server, where licensing allows (DEV-04).",
+     "R2"
+    ],
+    [
+     "FR-146.2",
+     "{blue}The embedded mode shall give the same results for the same document as the server mode.",
+     "R2"
+    ],
+    [
+     "FR-146.3",
+     "{blue}The platform shall state which capabilities are available in the embedded mode and which need the server.",
+     "R2"
+    ],
+    [
+     "FR-146.4",
+     "{blue}The library shall work without an internet connection, in line with the offline deployment principle.",
+     "R2"
+    ],
+    [
+     "FR-147.1",
+     "A tenant shall be able to create and cancel credentials, as API keys and OAuth clients, for itself without help from the solution provider (DEV-05).",
+     "R1"
+    ],
+    [
+     "FR-147.2",
+     "Credentials shall be issued per tenant and per application (DEV-05).",
+     "R1"
+    ],
+    [
+     "FR-147.3",
+     "{blue}A secret shall be shown once when it is created and shall never be shown again.",
+     "R1"
+    ],
+    [
+     "FR-147.4",
+     "{blue}Each credential shall carry limits on what it may do and shall be cancellable at once.",
+     "R1"
+    ],
+    [
+     "FR-147.5",
+     "{blue}The last-used time of each credential shall be recorded and shown to the administrator.",
+     "R1"
+    ],
+    [
+     "FR-148.1",
+     "The platform shall provide a developer portal with guides, an API reference and code samples (DEV-06).",
+     "R2"
+    ],
+    [
+     "FR-148.2",
+     "The platform shall provide a sandbox tenant in which developers can try operations without touching real data (DEV-06).",
+     "R2"
+    ],
+    [
+     "FR-148.3",
+     "{blue}The reference shall be generated from the published specification, so that it never disagrees with the platform.",
+     "R2"
+    ],
+    [
+     "FR-148.4",
+     "{blue}The sandbox shall be separate from every real tenant and shall be reset on a schedule.",
+     "R2"
+    ],
+    [
+     "FR-148.5",
+     "{blue}The portal shall show which version of the platform each guide applies to.",
+     "R2"
+    ],
+    [
+     "FR-149.1",
+     "The platform shall version its interface, so that existing consumers keep working when a new version is released (DEV-07).",
+     "R1"
+    ],
+    [
+     "FR-149.2",
+     "The platform shall publish a deprecation policy that says how long an old version is supported and how consumers are warned (DEV-07).",
+     "R1"
+    ],
+    [
+     "FR-149.3",
+     "{blue}A change that adds only new optional items shall not require a new version.",
+     "R1"
+    ],
+    [
+     "FR-149.4",
+     "{blue}A response to an old version shall carry a notice of its coming end date.",
+     "R1"
+    ],
+    [
+     "FR-149.5",
+     "{blue}The platform shall list changes between versions in a published change log.",
+     "R1"
+    ],
+    [
+     "FR-150.1",
+     "The platform shall provide a command-line tool for batch jobs, testing and administration (DEV-08).",
+     "R3+"
+    ],
+    [
+     "FR-150.2",
+     "{blue}The tool shall use the same REST operations and credentials as every other consumer.",
+     "R3+"
+    ],
+    [
+     "FR-150.3",
+     "{blue}The tool shall print results in a form that a person can read and in a form that a program can read.",
+     "R3+"
+    ],
+    [
+     "FR-150.4",
+     "{blue}A command that fails shall end with a clear message and a code that scripts can test.",
+     "R3+"
+    ],
+    [
+     "FR-151.1",
+     "The platform shall accept a caller-supplied label on a request so that a repeated request is carried out only once (DEV-09).",
+     "R1"
+    ],
+    [
+     "FR-151.2",
+     "The platform shall show rate-limit information in every response, so that callers can see their limit and what remains (DEV-09).",
+     "R1"
+    ],
+    [
+     "FR-151.3",
+     "{blue}A request refused because of a limit shall say when the caller may try again.",
+     "R1"
+    ],
+    [
+     "FR-151.4",
+     "{blue}A repeated request shall return the original answer for a period set by the platform.",
+     "R1"
+    ],
+    [
+     "FR-151.5",
+     "{blue}Limits shall be applied per tenant and per credential, and shall follow the tenant's plan.",
+     "R1"
+    ]
+   ],
+   "widths": [
+    14,
+    74,
+    12
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Screens in this EPIC"
+  },
+  {
+   "t": "h4",
+   "text": "PADM-20 - Developer Portal (WF-20)"
+  },
+  {
+   "t": "p",
+   "text": "Live page (the master; the pictures are snapshots): https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-20-developer-portal.html"
+  },
+  {
+   "t": "p",
+   "text": "Publish guides and the reference for developers and look after the practice tenants. Developers learn the platform here and try it in a sandbox that does not touch real data."
+  },
+  {
+   "t": "img",
+   "file": "images/padm-20-guides.png",
+   "caption": "PADM-20: Guides",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-20-developer-portal.html"
+  },
+  {
+   "t": "img",
+   "file": "images/padm-20-reset-confirm.png",
+   "caption": "PADM-20: Reset a practice tenant",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-20-developer-portal.html#reset-confirm"
+  },
+  {
+   "t": "img",
+   "file": "images/padm-20-sandbox.png",
+   "caption": "PADM-20: Sandbox",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-20-developer-portal.html#sandbox"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "#",
+    "Element",
+    "Control",
+    "FRD",
+    "What it does"
+   ],
+   "rows": [
+    [
+     "1",
+     "Guides and reference",
+     "Tab",
+     "FR-148.1",
+     "Guides and the reference built from the interface description, with samples for each SDK."
+    ],
+    [
+     "2",
+     "Applies to",
+     "Column",
+     "FR-148.2",
+     "The platform version each guide applies to."
+    ],
+    [
+     "3",
+     "Sandbox",
+     "Tab",
+     "FR-148.3",
+     "Practice tenants that are reset every night or on request."
+    ],
+    [
+     "4",
+     "Who may see",
+     "Switch",
+     "FR-148.4",
+     "Whether the portal is public or only for signed-in customers."
+    ]
+   ],
+   "widths": [
+    5,
+    22,
+    15,
+    12,
+    46
+   ]
+  },
+  {
+   "t": "p",
+   "text": "States drawn: Guides; Sandbox; Empty guides list; Reset a practice tenant."
+  },
+  {
+   "t": "h4",
+   "text": "PADM-21 - API Versions and Limits (WF-21)"
+  },
+  {
+   "t": "p",
+   "text": "Live page (the master; the pictures are snapshots): https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-21-api-versions-and-limits.html"
+  },
+  {
+   "t": "p",
+   "text": "Control which interface versions are live and the rate limits of each plan. An old version is kept for a published period before it ends."
+  },
+  {
+   "t": "img",
+   "file": "images/padm-21-versions.png",
+   "caption": "PADM-21: Versions",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-21-api-versions-and-limits.html"
+  },
+  {
+   "t": "img",
+   "file": "images/padm-21-limits.png",
+   "caption": "PADM-21: Rate limits",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-21-api-versions-and-limits.html#limits"
+  },
+  {
+   "t": "img",
+   "file": "images/padm-21-ending-soon.png",
+   "caption": "PADM-21: Version ending soon",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-21-api-versions-and-limits.html#ending-soon"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "#",
+    "Element",
+    "Control",
+    "FRD",
+    "What it does"
+   ],
+   "rows": [
+    [
+     "1",
+     "Versions",
+     "Tab",
+     "FR-149.1",
+     "Versions in use with their status and change log."
+    ],
+    [
+     "2",
+     "Ends",
+     "Column",
+     "FR-149.2",
+     "The end date of a deprecated version."
+    ],
+    [
+     "3",
+     "Rate limits",
+     "Tab",
+     "FR-151.1",
+     "Requests allowed per minute and per day for each plan."
+    ],
+    [
+     "4",
+     "Deprecation policy",
+     "Field",
+     "FR-149.3",
+     "How long an old version is supported."
+    ],
+    [
+     "5",
+     "Headers and repeats",
+     "Note",
+     "FR-151.2",
+     "Every response shows the limit and what is left; a repeated request is carried out once."
+    ]
+   ],
+   "widths": [
+    5,
+    22,
+    15,
+    12,
+    46
+   ]
+  },
+  {
+   "t": "p",
+   "text": "States drawn: Versions; Rate limits; Version ending soon."
+  },
+  {
+   "t": "h4",
+   "text": "Section 1 - EPIC Name"
+  },
+  {
+   "t": "p",
+   "text": "Developer portal, API versions, limits and OAuth clients."
+  },
+  {
+   "t": "h4",
+   "text": "Section 2 - Initiative Reference"
+  },
+  {
+   "t": "p",
+   "text": "PDF Intelligence Platform, first release for KCHSL, stream 1 (APIs and administration consoles). FRD module M019. Features: DEV-01, DEV-02, DEV-03, DEV-04, DEV-05, DEV-06, DEV-07, DEV-08, DEV-09."
+  },
+  {
+   "t": "h4",
+   "text": "Section 3 - Summary"
+  },
+  {
+   "t": "p",
+   "text": "How other projects consume the platform. The SDK is the first product form; every capability is also exposed through stable APIs."
+  },
+  {
+   "t": "p",
+   "text": "A developer reads the guides and the API reference, tries operations in a sandbox tenant, and receives a credential from the tenant administrator for the real tenant. The sandbox holds no real data."
+  },
+  {
+   "t": "p",
+   "text": "The KCHSL portal calls the platform's REST operations with its own key to send a document, and receives the result through an event or by asking. A caller-supplied label makes sure a repeated request is carried out only once. Every response shows the rate-limit information."
+  },
+  {
+   "t": "h4",
+   "text": "Section 4 - Business Context"
+  },
+  {
+   "t": "p",
+   "text": "The source provides client SDKs, starting with those needed by the first consumers, such as PHP and Laravel for KCHSL, then Java, .NET, Python and Node.js (Features §5.19, DEV-01). KCHSL is the first consumer."
+  },
+  {
+   "t": "p",
+   "text": "The source provides a versioned, documented REST API covering every feature, with an OpenAPI specification (Features §5.19, DEV-02). It is the base on which every other developer feature stands."
+  },
+  {
+   "t": "p",
+   "text": "Screens this epic builds: PADM-20 - Developer Portal; PADM-21 - API Versions and Limits."
+  },
+  {
+   "t": "p",
+   "text": "In everyday words: A traveller finds it easier to deal with a shopkeeper who speaks the traveller's own language than to use a phrasebook for every sentence. A language kit does that for developers. It is a ready-made package, written in the language the developer already uses, that carries out each platform operation in a few lines instead of the developer building every request by hand. It is built first for the language the first customer uses and then for others, so that connecting to the platform is quick and mistakes are fewer."
+  },
+  {
+   "t": "h4",
+   "text": "Section 5 - Key Actors"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Actor",
+    "Role in this epic"
+   ],
+   "rows": [
+    [
+     "A3 Platform administrator",
+     "Uses the screens or the API of this epic"
+    ],
+    [
+     "A2 Developer / integrator",
+     "Uses the screens or the API of this epic"
+    ],
+    [
+     "A1 Consuming application (system)",
+     "Uses the screens or the API of this epic"
+    ]
+   ],
+   "widths": [
+    30,
+    70
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 6 - High-Level Flow"
+  },
+  {
+   "t": "p",
+   "text": "**W21 - Get started as a developer**. Trigger: A developer is asked to connect an application to the platform."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "The developer opens the developer portal and reads the guide for the platform version in use.",
+    "The developer reads the API reference, which is generated from the published specification.",
+    "The developer tries operations in the sandbox tenant with sample documents.",
+    "The developer asks the tenant administrator for a credential.",
+    "The tenant administrator creates the credential for the application on the key screen.",
+    "The platform shows the secret once, and the administrator passes it to the developer safely.",
+    "The developer places the credential in the application and calls the real tenant."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**W33 - The KCHSL portal sends a document and receives the result**. Trigger: A member of the housing society uploads a document in the KCHSL portal."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "The portal signs in to the platform with its application key.",
+    "The portal sends the document with a caller-supplied label and its own reference.",
+    "The platform checks the key, the plan and the rate limit for the tenant.",
+    "The platform accepts the document and answers with an identifier and the rate-limit information.",
+    "The platform processes the document with the chosen pipeline.",
+    "The platform tells the portal that the result is ready, by event or when asked.",
+    "The portal reads the result and stores it against its own record."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 7 - Pre-requisites"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The developer has access to the developer portal. The tenant administrator can create credentials for the tenant.",
+    "The tenant has an application key for the portal and a webhook is set up, or the portal is ready to ask for status.",
+    "The Security Baseline epic (EPIC-PLT-00) is merged or its interfaces are agreed (section 15).",
+    "Test data sets T1 to T5 of the test data index exist for the tests of this epic."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 8 - Trigger"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "W21: A developer is asked to connect an application to the platform.",
+    "W33: A member of the housing society uploads a document in the KCHSL portal."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 9 - Scope"
+  },
+  {
+   "t": "h5",
+   "text": "9a Module"
+  },
+  {
+   "t": "p",
+   "text": "M019 SDKs, APIs & Developer Experience. Related contract operations: 11 of the draft API contract (list in 9c)."
+  },
+  {
+   "t": "h5",
+   "text": "9b Features"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Feature",
+    "Name",
+    "Release",
+    "In Phase 1 (R1 and R2)?"
+   ],
+   "rows": [
+    [
+     "DEV-01",
+     "Language SDKs",
+     "R1",
+     "Yes"
+    ],
+    [
+     "DEV-02",
+     "REST API",
+     "R1",
+     "Yes"
+    ],
+    [
+     "DEV-03",
+     "Embeddable UI components",
+     "R1",
+     "Yes"
+    ],
+    [
+     "DEV-04",
+     "Embedded / in-process mode",
+     "R2",
+     "Yes"
+    ],
+    [
+     "DEV-05",
+     "API keys & OAuth clients",
+     "R1",
+     "Yes"
+    ],
+    [
+     "DEV-06",
+     "Developer portal & docs",
+     "R2",
+     "Yes"
+    ],
+    [
+     "DEV-07",
+     "API versioning & backward compatibility",
+     "R1",
+     "Yes"
+    ],
+    [
+     "DEV-08",
+     "CLI tool",
+     "R3+",
+     "No, later release"
+    ],
+    [
+     "DEV-09",
+     "Idempotency & rate-limit headers",
+     "R1",
+     "Yes"
+    ]
+   ],
+   "widths": [
+    14,
+    52,
+    12,
+    22
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "9c Class and component inventory"
+  },
+  {
+   "t": "p",
+   "text": "Names are suggestions; the LLD fixes them. Every class traces to a sub-task later. [security] marks a class that carries a security control; it reuses the shared platform class named in the last column."
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Location",
+    "Purpose",
+    "State",
+    "Security reuse"
+   ],
+   "rows": [
+    [
+     "backend/libs/developer/src/module.ts, index.ts",
+     "Library door and module",
+     "new",
+     "-"
+    ],
+    [
+     "backend/apps/platform-api/src/controllers/developer/developer.controller.ts",
+     "Thin controller: route, guard, one service call, for 11 operations in the contract",
+     "new",
+     "[security] access guard"
+    ],
+    [
+     "backend/libs/developer/src/services/*.service.ts",
+     "Use cases of the features above, one service per capability",
+     "new",
+     "[security] rights service (libs/identity)"
+    ],
+    [
+     "backend/libs/developer/src/errors/*.exception.ts",
+     "One exception per reason, mapped to the standard error body",
+     "new",
+     "[security] global exception filter"
+    ],
+    [
+     "frontend/src/features/developer/components/<Name>Page/ (one per screen), hooks/, services/, schemas/",
+     "Screens, data hooks, API calls, form rules",
+     "new",
+     "[security] no secret kept in the browser"
+    ]
+   ],
+   "widths": [
+    44,
+    30,
+    8,
+    18
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Contract operations (draft API contract)"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Contract ID",
+    "Operation",
+    "Method and path",
+    "FRD",
+    "Release"
+   ],
+   "rows": [
+    [
+     "API-ACC-09",
+     "listApplicationKeys",
+     "GET /api/v1/access/keys",
+     "FR-147",
+     "R1"
+    ],
+    [
+     "API-ACC-10",
+     "createApplicationKey",
+     "POST /api/v1/access/keys",
+     "FR-147",
+     "R1"
+    ],
+    [
+     "API-ACC-12",
+     "revokeApplicationKey",
+     "DELETE /api/v1/access/keys/{key_id}",
+     "FR-147",
+     "R1"
+    ],
+    [
+     "API-ACC-11",
+     "rotateApplicationKey",
+     "POST /api/v1/access/keys/{key_id}/rotate",
+     "FR-147",
+     "R1"
+    ],
+    [
+     "API-DEV-02",
+     "getRateLimits",
+     "GET /api/v1/developer/limits",
+     "FR-151",
+     "R1"
+    ],
+    [
+     "API-DEV-05",
+     "listOauthClients",
+     "GET /api/v1/developer/oauth-clients",
+     "FR-147",
+     "R1"
+    ],
+    [
+     "API-DEV-06",
+     "createOauthClient",
+     "POST /api/v1/developer/oauth-clients",
+     "FR-147",
+     "R1"
+    ],
+    [
+     "API-DEV-07",
+     "deleteOauthClient",
+     "DELETE /api/v1/developer/oauth-clients/{client_id}",
+     "FR-147",
+     "R1"
+    ],
+    [
+     "API-DEV-03",
+     "listPortalContent",
+     "GET /api/v1/developer/portal/content",
+     "FR-148",
+     "R2"
+    ],
+    [
+     "API-DEV-04",
+     "updatePortalContent",
+     "PUT /api/v1/developer/portal/content/{page_id}",
+     "FR-148",
+     "R2"
+    ],
+    [
+     "API-DEV-01",
+     "listApiVersions",
+     "GET /api/v1/developer/versions",
+     "FR-149",
+     "R1"
+    ]
+   ],
+   "widths": [
+    14,
+    22,
+    40,
+    14,
+    10
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "9d Edge cases"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "W21: The sandbox has been reset on its schedule and sample data is gone. The developer uploads the sample again.",
+    "W21: The credential is lost or its secret was not saved. The administrator cancels it and creates a new one.",
+    "W33: The portal sends the same request again after a time-out: the platform carries it out only once and returns the first answer.",
+    "W33: The portal is over its limit: the platform refuses and says when to try again.",
+    "W33: The portal is not reachable when the event is sent: the platform retries and the portal can also ask for status.",
+    "PADM-20 state: Empty guides list"
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 10 - Module / Package Name"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "backend library `backend/libs/developer`",
+    "front-end feature(s) `frontend/src/features/developer`"
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 11 - Integration Domains"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Integration",
+    "Status",
+    "Other epic",
+    "Assumed interface",
+    "Resolution trigger"
+   ],
+   "rows": [
+    [
+     "Security Baseline epic",
+     "INTERNAL-CONFIRMED",
+     "EPIC-PLT-00",
+     "Guards, rate limiter",
+     "Baseline merged in sprint 1"
+    ],
+    [
+     "Identity (application keys and OAuth clients)",
+     "INTERNAL-CONFIRMED",
+     "EPIC-IDN-01",
+     "createApplicationKey (API-ACC-10)",
+     "Identity epic merged"
+    ],
+    [
+     "API contract and SDKs",
+     "INTERNAL-TBD-Future",
+     "SDK epics (later stream)",
+     "packages/api-contract",
+     "SDK stream starts"
+    ]
+   ],
+   "widths": [
+    26,
+    18,
+    16,
+    24,
+    16
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 12 - Acceptance Criteria"
+  },
+  {
+   "t": "p",
+   "text": "Given / When / Then, one block per screen. Each criterion names the requirement it serves. Security criteria follow each screen and carry an OWASP tag (an internal tag, not a claim of compliance)."
+  },
+  {
+   "t": "h5",
+   "text": "PADM-20 - Developer Portal"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Given / When",
+    "Then",
+    "FRD"
+   ],
+   "rows": [
+    [
+     "AC-PADM-20-01",
+     "Given Platform administrator (Full) is on the Developer Portal screen, when they use: Tabs Guides / Sandbox",
+     "Switches tab.",
+     "FR-148.3"
+    ],
+    [
+     "AC-PADM-20-02",
+     "Given Platform administrator (Full) is on the Developer Portal screen, when they use: New guide / Edit",
+     "Drawer with validation; saves; highlights; audit row.",
+     "FR-148.1"
+    ],
+    [
+     "AC-PADM-20-03",
+     "Given Platform administrator (Full) is on the Developer Portal screen, when they use: Published toggle",
+     "Publish or unpublish a guide; audit row.",
+     "FR-148.1"
+    ],
+    [
+     "AC-PADM-20-04",
+     "Given Platform administrator (Full) is on the Developer Portal screen, when they use: Row menu > Delete guide",
+     "Confirm, removes.",
+     "FR-148.1"
+    ],
+    [
+     "AC-PADM-20-05",
+     "Given Platform administrator (Full) is on the Developer Portal screen, when they use: Reset now",
+     "Confirm, records reset time, audit row.",
+     "FR-148.1"
+    ],
+    [
+     "AC-PADM-20-06",
+     "Given Platform administrator (Full) is on the Developer Portal screen, when they use: Who may see the portal toggles",
+     "Confirm for public; audit row.",
+     "FR-148.4"
+    ],
+    [
+     "AC-PADM-20-07",
+     "Given the Developer Portal screen is open for an allowed role",
+     "Applies to (Column): The platform version each guide applies to.",
+     "FR-148.2"
+    ]
+   ],
+   "widths": [
+    14,
+    36,
+    38,
+    12
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Security acceptance criteria - PADM-20"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Criterion",
+    "Tag",
+    "Serves"
+   ],
+   "rows": [
+    [
+     "AC-SEC-PADM-20-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.",
+     "OWASP: A01",
+     "FR-161.1 (role-based access)"
+    ],
+    [
+     "AC-SEC-PADM-20-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.",
+     "OWASP: A01",
+     "FR-155 (tenant separation)"
+    ],
+    [
+     "AC-SEC-PADM-20-03",
+     "{blue}Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.",
+     "OWASP: A03",
+     "{blue}Security NFR: input validation (baseline SC-A03-01, SC-A03-02)"
+    ],
+    [
+     "AC-SEC-PADM-20-04",
+     "Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result.",
+     "OWASP: A09",
+     "FR-186 (audit trail)"
+    ],
+    [
+     "AC-SEC-PADM-20-05",
+     "{blue}Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result.",
+     "OWASP: A04",
+     "{blue}Security NFR: repeat safety (baseline SC-A04-02)"
+    ]
+   ],
+   "widths": [
+    16,
+    52,
+    12,
+    20
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "PADM-21 - API Versions and Limits"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Given / When",
+    "Then",
+    "FRD"
+   ],
+   "rows": [
+    [
+     "AC-PADM-21-01",
+     "Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Tabs Versions / Rate limits",
+     "Switch tab.",
+     "FR-149.1"
+    ],
+    [
+     "AC-PADM-21-02",
+     "Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Add a version",
+     "Drawer with version name (format and duplicate checks); optionally makes it current, with a confirm that deprecates the old one; toast and highlighted row.",
+     "FR-149.1"
+    ],
+    [
+     "AC-PADM-21-03",
+     "Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Change log",
+     "Drawer with sample change-log entries.",
+     "FR-149.1"
+    ],
+    [
+     "AC-PADM-21-04",
+     "Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Row menu > Deprecate this version",
+     "Confirm, then status Deprecated with end date from the support period.",
+     "FR-149.1"
+    ],
+    [
+     "AC-PADM-21-05",
+     "Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Minimum support period",
+     "Dropdown; saved with toast.",
+     "FR-149.1"
+    ],
+    [
+     "AC-PADM-21-06",
+     "Given Platform administrator (Full) is on the API Versions and Limits screen, when they use: Rate limits > Edit",
+     "Drawer with per-minute and per-day validation; saved with toast.",
+     "FR-151.1"
+    ],
+    [
+     "AC-PADM-21-07",
+     "Given the API Versions and Limits screen is open for an allowed role",
+     "Ends (Column): The end date of a deprecated version.",
+     "FR-149.2"
+    ],
+    [
+     "AC-PADM-21-08",
+     "Given the API Versions and Limits screen is open for an allowed role",
+     "Deprecation policy (Field): How long an old version is supported.",
+     "FR-149.3"
+    ],
+    [
+     "AC-PADM-21-09",
+     "Given the API Versions and Limits screen is open for an allowed role",
+     "Headers and repeats (Note): Every response shows the limit and what is left; a repeated request is carried out once.",
+     "FR-151.2"
+    ]
+   ],
+   "widths": [
+    14,
+    36,
+    38,
+    12
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Security acceptance criteria - PADM-21"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Criterion",
+    "Tag",
+    "Serves"
+   ],
+   "rows": [
+    [
+     "AC-SEC-PADM-21-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry.",
+     "OWASP: A01",
+     "FR-161.1 (role-based access)"
+    ],
+    [
+     "AC-SEC-PADM-21-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed.",
+     "OWASP: A01",
+     "FR-155 (tenant separation)"
+    ],
+    [
+     "AC-SEC-PADM-21-03",
+     "{blue}Given any field or search box on this screen, when text with quotes, comment marks, statement separators or script is sent, then it is stored or searched as plain text, shown safely, and no query or page is altered; values outside the allowed type or length are refused by the server.",
+     "OWASP: A03",
+     "{blue}Security NFR: input validation (baseline SC-A03-01, SC-A03-02)"
+    ],
+    [
+     "AC-SEC-PADM-21-04",
+     "Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result.",
+     "OWASP: A09",
+     "FR-186 (audit trail)"
+    ],
+    [
+     "AC-SEC-PADM-21-05",
+     "{blue}Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result.",
+     "OWASP: A04",
+     "{blue}Security NFR: repeat safety (baseline SC-A04-02)"
+    ]
+   ],
+   "widths": [
+    16,
+    52,
+    12,
+    20
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Behaviour of the API and of the platform (requirements without a screen element)"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Given",
+    "Then",
+    "FRD"
+   ],
+   "rows": [
+    [
+     "AC-DEV-01",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01)",
+     "When the caller uses it, the platform will provide client SDKs, starting with Python and JavaScript/TypeScript, which fit the platform's own stack (DEV-01).",
+     "FR-143.1"
+    ],
+    [
+     "AC-DEV-02",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01)",
+     "When the caller uses it, the platform will then provide SDKs for other languages, in an order agreed with the customer (DEV-01).",
+     "FR-143.2"
+    ],
+    [
+     "AC-DEV-03",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01)",
+     "When the caller uses it, every SDK will offer the same operations, names and behaviour as the REST operations it wraps.",
+     "FR-143.3"
+    ],
+    [
+     "AC-DEV-04",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01)",
+     "When the caller uses it, every SDK will be versioned and will state which platform versions it works with.",
+     "FR-143.4"
+    ],
+    [
+     "AC-DEV-05",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Language SDKs (DEV-01)",
+     "When the caller uses it, the SDKs will be delivered after the REST operations and the administration console, as the third step of the first stream.",
+     "FR-143.5"
+    ],
+    [
+     "AC-DEV-06",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02)",
+     "When the caller uses it, the platform will provide a documented, versioned REST API that covers every feature of the platform (DEV-02).",
+     "FR-144.1"
+    ],
+    [
+     "AC-DEV-07",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02)",
+     "When the caller uses it, the platform will publish an OpenAPI specification that describes every request and response (DEV-02).",
+     "FR-144.2"
+    ],
+    [
+     "AC-DEV-08",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02)",
+     "When the caller uses it, every response will use a consistent format, including a consistent form for errors with a reason and a code.",
+     "FR-144.3"
+    ],
+    [
+     "AC-DEV-09",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02)",
+     "When the caller uses it, long lists will be returned in pages, with a clear way to ask for the next page.",
+     "FR-144.4"
+    ],
+    [
+     "AC-DEV-10",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use REST API (DEV-02)",
+     "When the caller uses it, every request will be limited to the tenant it is authorised for.",
+     "FR-144.5"
+    ],
+    [
+     "AC-DEV-11",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03)",
+     "When the caller uses it, the platform will provide an upload widget, a structure editor, a viewer and a feedback panel as embeddable web components (DEV-03).",
+     "FR-145.1"
+    ],
+    [
+     "AC-DEV-12",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03)",
+     "When the caller uses it, each component will work with the platform's REST operations and the signed-in user's permissions.",
+     "FR-145.2"
+    ],
+    [
+     "AC-DEV-13",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03)",
+     "When the caller uses it, the host application will be able to adjust the colours, fonts and wording of a component to match its own look.",
+     "FR-145.3"
+    ],
+    [
+     "AC-DEV-14",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Embeddable UI components (DEV-03)",
+     "When the caller uses it, the components will be delivered in the client-side stream, after the REST operations, the administration console and the SDKs.",
+     "FR-145.4"
+    ],
+    [
+     "AC-DEV-15",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04)",
+     "When the caller uses it, the platform will allow the core extraction to be used as a library inside an application, without a server, where licensing allows (DEV-04).",
+     "FR-146.1"
+    ],
+    [
+     "AC-DEV-16",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04)",
+     "When the caller uses it, the embedded mode will give the same results for the same document as the server mode.",
+     "FR-146.2"
+    ],
+    [
+     "AC-DEV-17",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04)",
+     "When the caller uses it, the platform will state which capabilities are available in the embedded mode and which need the server.",
+     "FR-146.3"
+    ],
+    [
+     "AC-DEV-18",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Embedded / in-process mode (DEV-04)",
+     "When the caller uses it, the library will work without an internet connection, in line with the offline deployment principle.",
+     "FR-146.4"
+    ],
+    [
+     "AC-DEV-19",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use API keys & OAuth clients (DEV-05)",
+     "When the caller uses it, a tenant will be able to create and cancel credentials, as API keys and OAuth clients, for itself without help from the solution provider (DEV-05).",
+     "FR-147.1"
+    ],
+    [
+     "AC-DEV-20",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use API keys & OAuth clients (DEV-05)",
+     "When the caller uses it, credentials will be issued per tenant and per application (DEV-05).",
+     "FR-147.2"
+    ],
+    [
+     "AC-DEV-21",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use API keys & OAuth clients (DEV-05)",
+     "When the caller uses it, a secret will be shown once when it is created and will never be shown again.",
+     "FR-147.3"
+    ],
+    [
+     "AC-DEV-22",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use API keys & OAuth clients (DEV-05)",
+     "When the caller uses it, each credential will carry limits on what it may do and will be cancellable at once.",
+     "FR-147.4"
+    ],
+    [
+     "AC-DEV-23",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use API keys & OAuth clients (DEV-05)",
+     "When the caller uses it, the last-used time of each credential will be recorded and shown to the administrator.",
+     "FR-147.5"
+    ],
+    [
+     "AC-DEV-24",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Developer portal & docs (DEV-06)",
+     "When the caller uses it, the portal will show which version of the platform each guide applies to.",
+     "FR-148.5"
+    ],
+    [
+     "AC-DEV-25",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use API versioning & backward compatibility (DEV-07)",
+     "When the caller uses it, a response to an old version will carry a notice of its coming end date.",
+     "FR-149.4"
+    ],
+    [
+     "AC-DEV-26",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use API versioning & backward compatibility (DEV-07)",
+     "When the caller uses it, the platform will list changes between versions in a published change log.",
+     "FR-149.5"
+    ],
+    [
+     "AC-DEV-27",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08)",
+     "When the caller uses it, the platform will provide a command-line tool for batch jobs, testing and administration (DEV-08).",
+     "FR-150.1"
+    ],
+    [
+     "AC-DEV-28",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08)",
+     "When the caller uses it, the tool will use the same REST operations and credentials as every other consumer.",
+     "FR-150.2"
+    ],
+    [
+     "AC-DEV-29",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08)",
+     "When the caller uses it, the tool will print results in a form that a person can read and in a form that a program can read.",
+     "FR-150.3"
+    ],
+    [
+     "AC-DEV-30",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use CLI tool (DEV-08)",
+     "When the caller uses it, a command that fails will end with a clear message and a code that scripts can test.",
+     "FR-150.4"
+    ],
+    [
+     "AC-DEV-31",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency & rate-limit headers (DEV-09)",
+     "When the caller uses it, a request refused because of a limit will say when the caller may try again.",
+     "FR-151.3"
+    ],
+    [
+     "AC-DEV-32",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency & rate-limit headers (DEV-09)",
+     "When the caller uses it, a repeated request will return the original answer for a period set by the platform.",
+     "FR-151.4"
+    ],
+    [
+     "AC-DEV-33",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Idempotency & rate-limit headers (DEV-09)",
+     "When the caller uses it, limits will be applied per tenant and per credential, and will follow the tenant's plan.",
+     "FR-151.5"
+    ]
+   ],
+   "widths": [
+    14,
+    36,
+    38,
+    12
+   ]
+  },
+  {
+   "t": "h5",
+   "text": "Security acceptance criteria - API of this epic"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "ID",
+    "Criterion",
+    "Tag",
+    "Serves"
+   ],
+   "rows": [
+    [
+     "AC-SEC-DEV-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.",
+     "OWASP: A01",
+     "FR-161.1; baseline SC-A01-01"
+    ],
+    [
+     "AC-SEC-DEV-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.",
+     "OWASP: A03",
+     "{blue}Security NFR: input validation (baseline SC-A03-01)"
+    ],
+    [
+     "AC-SEC-DEV-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.",
+     "OWASP: A04",
+     "FR-151 (rate-limit headers); baseline SC-A04-03"
+    ],
+    [
+     "AC-SEC-DEV-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.",
+     "OWASP: A09",
+     "FR-186"
+    ]
+   ],
+   "widths": [
+    16,
+    52,
+    12,
+    20
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 13 - NFRs"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Requirement",
+    "Source",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Access control (server-enforced, role-based)",
+     "FR-161, baseline SC-A01-01 to -05",
+     "Confirmed"
+    ],
+    [
+     "Authentication and session rules",
+     "FR-159, FR-160, baseline SC-A07",
+     "Confirmed"
+    ],
+    [
+     "{blue}Input validation on every field and query",
+     "{blue}Secure coding baseline SC-A03",
+     "{blue}CR-baseline (suggested)"
+    ],
+    [
+     "Protection of sensitive data (keys and secrets masked, per-tenant encryption)",
+     "FR-164, baseline SC-A02",
+     "Confirmed"
+    ],
+    [
+     "Audit logging of every change",
+     "FR-186, baseline SC-A09",
+     "Confirmed"
+    ],
+    [
+     "{blue}Secure configuration and dependency checks in the build",
+     "{blue}Baseline SC-A05, SC-A06",
+     "{blue}CR-baseline (suggested)"
+    ],
+    [
+     "{blue}Response time and throughput for this module",
+     "HLD section 15 gives system figures only",
+     "Requires Customer Input"
+    ],
+    [
+     "{blue}Availability and recovery for this module",
+     "HLD section 7 and 15 (system level)",
+     "Requires Customer Input"
+    ]
+   ],
+   "widths": [
+    46,
+    36,
+    18
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 14 - Business Value"
+  },
+  {
+   "t": "p",
+   "text": "Language SDKs; REST API; Embeddable UI components; Embedded / in-process mode; API keys & OAuth clients; Developer portal & docs; API versioning & backward compatibility; Idempotency & rate-limit headers. These let KCHSL and later tenants run the platform without asking the solution provider for each change."
+  },
+  {
+   "t": "h4",
+   "text": "Section 15 - Integration with Other EPICs"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Other epic",
+    "Status",
+    "What this epic needs or gives"
+   ],
+   "rows": [
+    [
+     "EPIC-PLT-00",
+     "INTERNAL-CONFIRMED",
+     "Security Baseline epic - Guards, rate limiter"
+    ],
+    [
+     "EPIC-IDN-01",
+     "INTERNAL-CONFIRMED",
+     "Identity (application keys and OAuth clients) - createApplicationKey (API-ACC-10)"
+    ],
+    [
+     "SDK epics (later stream)",
+     "INTERNAL-TBD-Future",
+     "API contract and SDKs - packages/api-contract"
+    ]
+   ],
+   "widths": [
+    26,
+    18,
+    56
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 16 - Out of Scope"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "DEV-08 CLI tool (R3+)",
+    "Screens for the end user, reviewer and auditor roles (client-side stream, built last).",
+    "Formal security testing or certification (a separate decision; see Appendix B)."
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Section 17 - Risks"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Risk",
+    "Level",
+    "Mitigation"
+   ],
+   "rows": [
+    [
+     "Requirements marked in blue stay suggestions until KCHSL confirms them",
+     "Medium",
+     "Confirm in the FRD review"
+    ],
+    [
+     "The API contract for this module is a draft (fields not detailed)",
+     "Medium",
+     "Detail each operation with its story"
+    ]
+   ],
+   "widths": [
+    60,
+    12,
+    28
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Appendix A - Traceability (RTM rows)"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "FRD ID",
+    "Source",
+    "IA workflow",
+    "Screen",
+    "EPIC",
+    "HLD ref",
+    "Acceptance criteria",
+    "OWASP",
+    "User story",
+    "LLD file",
+    "Sub-task",
+    "Test case",
+    "Sprint"
+   ],
+   "rows": [
+    [
+     "FR-143.1",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-01",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-143.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-02",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-143.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-03",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-143.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-04",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-143.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-05",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-144.1",
+     "FRD v1.4",
+     "W33",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-06",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-144.2",
+     "FRD v1.4",
+     "W21",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-07",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-144.3",
+     "FRD v1.4",
+     "W33",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-08",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-144.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-09",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-144.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-10",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-145.1",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-11",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-145.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-12",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-145.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-13",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-145.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-14",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-146.1",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-15",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-146.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-16",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-146.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-17",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-146.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-18",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-147.1",
+     "FRD v1.4",
+     "W21",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-19",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-147.2",
+     "FRD v1.4",
+     "W33",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-20",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-147.3",
+     "FRD v1.4",
+     "W21",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-21",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-147.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-22",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-147.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-23",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-148.1",
+     "FRD v1.4",
+     "W21",
+     "PADM-20",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-PADM-20-02, AC-PADM-20-03, AC-PADM-20-04, AC-PADM-20-05",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-148.2",
+     "FRD v1.4",
+     "W21",
+     "PADM-20",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-PADM-20-07",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-148.3",
+     "FRD v1.4",
+     "-",
+     "PADM-20",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-PADM-20-01",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-148.4",
+     "FRD v1.4",
+     "W21",
+     "PADM-20",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-PADM-20-06",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-148.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-24",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-149.1",
+     "FRD v1.4",
+     "-",
+     "PADM-21",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-PADM-21-01, AC-PADM-21-02, AC-PADM-21-03, AC-PADM-21-04, AC-PADM-21-05",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-149.2",
+     "FRD v1.4",
+     "-",
+     "PADM-21",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-PADM-21-07",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-149.3",
+     "FRD v1.4",
+     "-",
+     "PADM-21",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-PADM-21-08",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-149.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-25",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-149.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-26",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-150.1",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-27",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-150.2",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-28",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-150.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-29",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-150.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-30",
+     "-",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-151.1",
+     "FRD v1.4",
+     "W33",
+     "PADM-21",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-PADM-21-06",
+     "A04",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-151.2",
+     "FRD v1.4",
+     "W33",
+     "PADM-21",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-PADM-21-09",
+     "A04",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-151.3",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-31",
+     "A04",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-151.4",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-32",
+     "A04",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "FR-151.5",
+     "FRD v1.4",
+     "-",
+     "-",
+     "EPIC-DEV-01",
+     "§5.5, §9, §17",
+     "AC-DEV-33",
+     "A04",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "widths": [
+    8,
+    6,
+    7,
+    8,
+    9,
+    6,
+    14,
+    6,
+    7,
+    7,
+    7,
+    8,
+    7
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Appendix B - Open Points"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Where",
+    "Point",
+    "Owner (suggested)"
+   ],
+   "rows": [
+    [
+     "PADM-20 Who may see",
+     "Is the developer portal public? (CQ-17)",
+     "Customer (KCHSL)"
+    ],
+    [
+     "PADM-20",
+     "Portal access is not agreed.",
+     "Product owner and KCHSL"
+    ],
+    [
+     "PADM-20",
+     "Not drawn: Sandbox limits",
+     "Product owner"
+    ],
+    [
+     "PADM-21 Deprecation policy",
+     "How long is an old version supported, and what are the limits? (CQ-18)",
+     "Customer (KCHSL)"
+    ],
+    [
+     "PADM-21",
+     "The support period is not agreed.",
+     "Product owner and KCHSL"
+    ],
+    [
+     "PADM-21",
+     "Not drawn: Warning to developers",
+     "Product owner"
+    ],
+    [
+     "W21",
+     "Assumed - confirm: the developer has no console role and works only through the portal and the credential given.",
+     "Customer (KCHSL)"
+    ],
+    [
+     "W21",
+     "Assumed - confirm: SDKs are used here once available; the first step is the REST API.",
+     "Customer (KCHSL)"
+    ],
+    [
+     "W33",
+     "Assumed - confirm: whether the portal receives results by event, by asking for status, or both is not yet decided by the customer.",
+     "Customer (KCHSL)"
+    ],
+    [
+     "W33",
+     "Assumed - confirm: how long the platform remembers a label for a repeated request is a value set by the platform.",
+     "Customer (KCHSL)"
+    ],
+    [
+     "All screens",
+     "Security criteria marked blue are suggestions from the secure coding baseline. The baseline is built ahead of the decision whether formal security testing is a change request (baseline gap G-9: contract not signed).",
+     "Product owner"
+    ],
+    [
+     "API",
+     "The contract operations of this epic are drafts (fields not detailed). The sample bodies of the test data are guesses until they are detailed.",
+     "Deepmindz engineering"
+    ]
+   ],
+   "widths": [
+    20,
+    58,
+    22
+   ]
+  }
+ ]
+}

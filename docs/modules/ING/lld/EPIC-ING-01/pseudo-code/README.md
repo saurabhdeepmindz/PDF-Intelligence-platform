@@ -1,0 +1,62 @@
+# Pseudo-code of EPIC-ING-01
+
+Status pseudo. Written 11 Dec 2026 from `LLD-EPIC-ING-01-document-ingestion-and-intake-v0.1.md` (v0.1). One file per class of the LLD file tables; bodies are `TODO` steps; `/prd` copies the files of the stories in a sprint into the source tree.
+
+| File | Class | Stories | Sub-tasks |
+|---|---|---|---|
+| backend/apps/platform-api/src/controllers/documents/single-file-upload.controller.ts | SingleFileUploadController | US-ING01-001 | ST-ING01-001-BE-01 |
+| backend/libs/documents/src/services/single-file-upload.service.ts | SingleFileUploadService | US-ING01-001 | ST-ING01-001-BE-02 |
+| backend/libs/documents/src/repositories/single-file-upload/contract.ts | SingleFileUploadRepository | US-ING01-001 | ST-ING01-001-BE-03 |
+| backend/libs/documents/src/repositories/single-file-upload/database.ts | SingleFileUploadRepository | US-ING01-001 | ST-ING01-001-BE-03 |
+| backend/libs/documents/src/repositories/single-file-upload/index.ts | barrel | US-ING01-001 | ST-ING01-001-BE-03 |
+| backend/apps/platform-api/src/dtos/documents/single-file-upload.dto.ts | SingleFileUploadDto | US-ING01-001 | ST-ING01-001-BE-04 |
+| ai/libs/storage/single_file_upload_step.py | SingleFileUploadStep | US-ING01-001 | ST-ING01-001-BE-05 |
+| backend/apps/platform-api/src/controllers/documents/bulk-batch-upload.controller.ts | BulkBatchUploadController | US-ING01-002 | ST-ING01-002-BE-01 |
+| backend/libs/documents/src/services/bulk-batch-upload.service.ts | BulkBatchUploadService | US-ING01-002 | ST-ING01-002-BE-02 |
+| backend/libs/documents/src/repositories/bulk-batch-upload/contract.ts | BulkBatchUploadRepository | US-ING01-002 | ST-ING01-002-BE-03 |
+| backend/libs/documents/src/repositories/bulk-batch-upload/database.ts | BulkBatchUploadRepository | US-ING01-002 | ST-ING01-002-BE-03 |
+| backend/libs/documents/src/repositories/bulk-batch-upload/index.ts | barrel | US-ING01-002 | ST-ING01-002-BE-03 |
+| backend/apps/platform-api/src/dtos/documents/bulk-batch-upload.dto.ts | BulkBatchUploadDto | US-ING01-002 | ST-ING01-002-BE-04 |
+| ai/libs/queues/bulk_batch_upload_step.py | BulkBatchUploadStep | US-ING01-002 | ST-ING01-002-BE-05 |
+| backend/apps/platform-api/src/controllers/documents/large-file-resumable-upload.controller.ts | LargeFileResumableUploadController | US-ING01-003 | ST-ING01-003-BE-01 |
+| backend/libs/documents/src/services/large-file-resumable-upload.service.ts | LargeFileResumableUploadService | US-ING01-003 | ST-ING01-003-BE-02 |
+| backend/libs/documents/src/repositories/large-file-resumable-upload/contract.ts | LargeFileResumableUploadRepository | US-ING01-003 | ST-ING01-003-BE-03 |
+| backend/libs/documents/src/repositories/large-file-resumable-upload/database.ts | LargeFileResumableUploadRepository | US-ING01-003 | ST-ING01-003-BE-03 |
+| backend/libs/documents/src/repositories/large-file-resumable-upload/index.ts | barrel | US-ING01-003 | ST-ING01-003-BE-03 |
+| backend/apps/platform-api/src/dtos/documents/large-file-resumable-upload.dto.ts | LargeFileResumableUploadDto | US-ING01-003 | ST-ING01-003-BE-04 |
+| ai/libs/storage/large_file_resumable_upload_step.py | LargeFileResumableUploadStep | US-ING01-003 | ST-ING01-003-BE-05 |
+| backend/apps/platform-api/src/controllers/documents/ingest-by-reference.controller.ts | IngestByReferenceController | US-ING01-004 | ST-ING01-004-BE-01 |
+| backend/libs/documents/src/services/ingest-by-reference.service.ts | IngestByReferenceService | US-ING01-004 | ST-ING01-004-BE-02 |
+| backend/libs/documents/src/repositories/ingest-by-reference/contract.ts | IngestByReferenceRepository | US-ING01-004 | ST-ING01-004-BE-03 |
+| backend/libs/documents/src/repositories/ingest-by-reference/database.ts | IngestByReferenceRepository | US-ING01-004 | ST-ING01-004-BE-03 |
+| backend/libs/documents/src/repositories/ingest-by-reference/index.ts | barrel | US-ING01-004 | ST-ING01-004-BE-03 |
+| backend/apps/platform-api/src/dtos/documents/ingest-by-reference.dto.ts | IngestByReferenceDto | US-ING01-004 | ST-ING01-004-BE-04 |
+| ai/libs/queues/ingest_by_reference_step.py | IngestByReferenceStep | US-ING01-004 | ST-ING01-004-BE-05 |
+| backend/libs/documents/src/services/connector-based-ingestion.rules.ts | ConnectorBasedIngestionRules | US-ING01-005 | ST-ING01-005-BE-01 |
+| backend/libs/documents/src/policies/connector-based-ingestion.policy.ts | ConnectorBasedIngestionPolicy | US-ING01-005 | ST-ING01-005-BE-02 |
+| ai/libs/storage/connector_based_ingestion_step.py | ConnectorBasedIngestionStep | US-ING01-005 | ST-ING01-005-BE-03 |
+| backend/apps/platform-api/src/controllers/documents/client-supplied-metadata-tags.controller.ts | ClientSuppliedMetadataTagsController | US-ING01-006 | ST-ING01-006-BE-01 |
+| backend/libs/documents/src/services/client-supplied-metadata-tags.service.ts | ClientSuppliedMetadataTagsService | US-ING01-006 | ST-ING01-006-BE-02 |
+| backend/libs/documents/src/repositories/client-supplied-metadata-tags/contract.ts | ClientSuppliedMetadataTagsRepository | US-ING01-006 | ST-ING01-006-BE-03 |
+| backend/libs/documents/src/repositories/client-supplied-metadata-tags/database.ts | ClientSuppliedMetadataTagsRepository | US-ING01-006 | ST-ING01-006-BE-03 |
+| backend/libs/documents/src/repositories/client-supplied-metadata-tags/index.ts | barrel | US-ING01-006 | ST-ING01-006-BE-03 |
+| backend/apps/platform-api/src/dtos/documents/client-supplied-metadata-tags.dto.ts | ClientSuppliedMetadataTagsDto | US-ING01-006 | ST-ING01-006-BE-04 |
+| ai/libs/queues/client_supplied_metadata_tags_step.py | ClientSuppliedMetadataTagsStep | US-ING01-006 | ST-ING01-006-BE-05 |
+| backend/apps/platform-api/src/controllers/documents/processing-profile-selection.controller.ts | ProcessingProfileSelectionController | US-ING01-007 | ST-ING01-007-BE-01 |
+| backend/libs/documents/src/services/processing-profile-selection.service.ts | ProcessingProfileSelectionService | US-ING01-007 | ST-ING01-007-BE-02 |
+| backend/libs/documents/src/repositories/processing-profile-selection/contract.ts | ProcessingProfileSelectionRepository | US-ING01-007 | ST-ING01-007-BE-03 |
+| backend/libs/documents/src/repositories/processing-profile-selection/database.ts | ProcessingProfileSelectionRepository | US-ING01-007 | ST-ING01-007-BE-03 |
+| backend/libs/documents/src/repositories/processing-profile-selection/index.ts | barrel | US-ING01-007 | ST-ING01-007-BE-03 |
+| backend/apps/platform-api/src/dtos/documents/processing-profile-selection.dto.ts | ProcessingProfileSelectionDto | US-ING01-007 | ST-ING01-007-BE-04 |
+| ai/libs/storage/processing_profile_selection_step.py | ProcessingProfileSelectionStep | US-ING01-007 | ST-ING01-007-BE-05 |
+| backend/libs/documents/src/services/duplicate-detection.rules.ts | DuplicateDetectionRules | US-ING01-008 | ST-ING01-008-BE-01 |
+| backend/libs/documents/src/policies/duplicate-detection.policy.ts | DuplicateDetectionPolicy | US-ING01-008 | ST-ING01-008-BE-02 |
+| ai/libs/queues/duplicate_detection_step.py | DuplicateDetectionStep | US-ING01-008 | ST-ING01-008-BE-03 |
+| backend/apps/platform-api/src/controllers/documents/processing-status-tracking.controller.ts | ProcessingStatusTrackingController | US-ING01-009 | ST-ING01-009-BE-01 |
+| backend/libs/documents/src/services/processing-status-tracking.service.ts | ProcessingStatusTrackingService | US-ING01-009 | ST-ING01-009-BE-02 |
+| backend/libs/documents/src/repositories/processing-status-tracking/contract.ts | ProcessingStatusTrackingRepository | US-ING01-009 | ST-ING01-009-BE-03 |
+| backend/libs/documents/src/repositories/processing-status-tracking/database.ts | ProcessingStatusTrackingRepository | US-ING01-009 | ST-ING01-009-BE-03 |
+| backend/libs/documents/src/repositories/processing-status-tracking/index.ts | barrel | US-ING01-009 | ST-ING01-009-BE-03 |
+| backend/apps/platform-api/src/dtos/documents/processing-status-tracking.dto.ts | ProcessingStatusTrackingDto | US-ING01-009 | ST-ING01-009-BE-04 |
+| ai/libs/storage/processing_status_tracking_step.py | ProcessingStatusTrackingStep | US-ING01-009 | ST-ING01-009-BE-05 |
+| tests/security/ing/test_security.py | DocumentsSecurityPack | US-ING01-010 | ST-ING01-010-IN-01 |

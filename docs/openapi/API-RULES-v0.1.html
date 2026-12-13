@@ -1,0 +1,133 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>API-RULES-v0.1</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>API-RULES-v0.1</h1><p>PDF Intelligence Platform · API contract</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose'>1. Purpose</a></li><li><a href='#2-versions'>2. Versions</a></li><li><a href='#3-breaking-and-non-breaking-changes'>3. Breaking and non-breaking changes</a></li><li><a href='#4-deprecation'>4. Deprecation</a></li><li><a href='#5-contract-ids-and-the-register'>5. Contract IDs and the register</a></li><li><a href='#6-order-of-change'>6. Order of change</a></li><li><a href='#7-contract-test-after-the-first-code-exists'>7. Contract test (after the first code exists)</a></li><li><a href='#8-sdk-and-the-portal'>8. SDK and the portal</a></li><li><a href='#9-version-history'>9. Version history</a></li></ul></nav><div class='wrap'><h1 id="api-rules">API rules</h1>
+<h2 id="1-purpose">1. Purpose</h2>
+<p>These rules say how the API contract of the PDF Intelligence Platform changes without breaking the people who use it: versions, what counts as a breaking change, how a change is announced, and how the contract and the code are kept equal.</p>
+<h2 id="2-versions">2. Versions</h2>
+<ul>
+<li>The version is the path prefix: <code>/api/v1</code>. The file <code>info.version</code> is <code>MAJOR.MINOR.PATCH</code>; MAJOR equals the prefix number.</li>
+<li>MINOR rises when something is added; PATCH when only a description or example changes.</li>
+<li>A breaking change is released only as a new MAJOR under a new prefix, mounted next to the old one.</li>
+<li>The old MAJOR is supported for <strong>12 months (assumed, CQ-18)</strong> after the new one is released (HLD v1.3 section 5.5).</li>
+</ul>
+<h2 id="3-breaking-and-non-breaking-changes">3. Breaking and non-breaking changes</h2>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remove an operation, a path, a method, a response field or a status code the caller relies on</td>
+<td>Breaking</td>
+</tr>
+<tr>
+<td>Rename a path, parameter, field or enum value</td>
+<td>Breaking</td>
+</tr>
+<tr>
+<td>Change a type, a format, or make a field more limited</td>
+<td>Breaking</td>
+</tr>
+<tr>
+<td>Add a required request parameter or required request field</td>
+<td>Breaking</td>
+</tr>
+<tr>
+<td>Make an optional request field required</td>
+<td>Breaking</td>
+</tr>
+<tr>
+<td>Change the meaning of a value or of an error code</td>
+<td>Breaking</td>
+</tr>
+<tr>
+<td>Add an operation</td>
+<td>Not breaking</td>
+</tr>
+<tr>
+<td>Add an optional request parameter or field</td>
+<td>Not breaking</td>
+</tr>
+<tr>
+<td>Add a response field</td>
+<td>Not breaking (callers must ignore fields they do not know)</td>
+</tr>
+<tr>
+<td>Add a new error code to an existing operation</td>
+<td>Not breaking, announced</td>
+</tr>
+<tr>
+<td>Change a description or example</td>
+<td>Not breaking</td>
+</tr>
+</tbody>
+</table>
+<p><code>scripts/diff_contract.py old.json new.json</code> lists the breaking ones; a build that carries any of them without a new MAJOR fails.</p>
+<h2 id="4-deprecation">4. Deprecation</h2>
+<ol>
+<li>The owner story marks the operation <code>deprecated: true</code> in the contract and states the replacement.</li>
+<li>Responses carry <code>Deprecation: true</code> and <code>Sunset: &lt;date&gt;</code> headers from the day of announcement.</li>
+<li>The release notes and the developer portal list it. The sunset date is not earlier than the support window of section 2.</li>
+<li>After the sunset date the operation is removed in the next MAJOR; its contract ID stays in the register as <code>removed</code> and is never reused.</li>
+</ol>
+<h2 id="5-contract-ids-and-the-register">5. Contract IDs and the register</h2>
+<ul>
+<li><code>API-&lt;AREA&gt;-nn</code>: area codes come from the API groups of the HLD: DOC, BAT, PIP, JOB, CNT, SRC, REV, FBK, WHK, TEN, ACC, AIG, USG, AUD, DEV, ENG (the 16 groups of HLD v1.3 section 5.5), SYS (public health routes), INT (the internal AI gateway file).</li>
+<li>The register (<code>CONTRACT-REGISTER.md</code>) has one row per operation: ID, operation, group, method and path, owner story, consumer stories, status, version introduced.</li>
+<li>The owner story is the <strong>backend story</strong>; frontend and SDK stories use the ID and never copy the definition (stories skill).</li>
+</ul>
+<h2 id="6-order-of-change">6. Order of change</h2>
+<ol>
+<li>The owner story changes the contract file.</li>
+<li><code>check_contract.py</code> and <code>diff_contract.py</code> run.</li>
+<li>Every consumer story is told; the register is updated.</li>
+<li>The code changes; the contract test passes.
+A change made in the code first is a defect against the contract.</li>
+</ol>
+<h2 id="7-contract-test-after-the-first-code-exists">7. Contract test (after the first code exists)</h2>
+<ul>
+<li>Export the OpenAPI file from the running application (NestJS: the <code>@nestjs/swagger</code> document builder) to a temporary file.</li>
+<li><code>check_contract.py --contract docs/openapi/&lt;api&gt;.v1.json --against &lt;export&gt;</code> compares the set of method-and-path pairs; a difference in either direction fails the build.</li>
+<li>A per-operation contract test (type C in the test cases) checks the response shape and the standard error body; the SDK tests run against the same file.</li>
+<li>Production servers answer 404 for the documentation page and the OpenAPI file (docs profile test of the security baseline).</li>
+</ul>
+<h2 id="8-sdk-and-the-portal">8. SDK and the portal</h2>
+<p>The SDK version follows the contract MAJOR; its release notes name the contract version it was built from. The developer portal's API reference is generated from the contract file; nothing is copied by hand.</p>
+<h2 id="9-version-history">9. Version history</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>2026-12-11</td>
+<td>First draft from the template of the skill <code>create-openapi-contract</code> v1.0</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

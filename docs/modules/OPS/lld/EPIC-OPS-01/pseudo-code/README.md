@@ -1,0 +1,66 @@
+# Pseudo-code of EPIC-OPS-01
+
+Status pseudo. Written 11 Dec 2026 from `LLD-EPIC-OPS-01-pdf-core-operations-v0.1.md` (v0.1). One file per class of the LLD file tables; bodies are `TODO` steps; `/prd` copies the files of the stories in a sprint into the source tree.
+
+| File | Class | Stories | Sub-tasks |
+|---|---|---|---|
+| backend/apps/platform-api/src/controllers/tenancy/merge-split.controller.ts | MergeSplitController | US-OPS01-001 | ST-OPS01-001-BE-01 |
+| backend/libs/tenancy/src/services/merge-split.service.ts | MergeSplitService | US-OPS01-001 | ST-OPS01-001-BE-02 |
+| backend/libs/tenancy/src/repositories/merge-split/contract.ts | MergeSplitRepository | US-OPS01-001 | ST-OPS01-001-BE-03 |
+| backend/libs/tenancy/src/repositories/merge-split/database.ts | MergeSplitRepository | US-OPS01-001 | ST-OPS01-001-BE-03 |
+| backend/libs/tenancy/src/repositories/merge-split/index.ts | barrel | US-OPS01-001 | ST-OPS01-001-BE-03 |
+| backend/apps/platform-api/src/dtos/tenancy/merge-split.dto.ts | MergeSplitDto | US-OPS01-001 | ST-OPS01-001-BE-04 |
+| ai/libs/pdf_operations/merge_split_step.py | MergeSplitStep | US-OPS01-001 | ST-OPS01-001-BE-05 |
+| backend/apps/platform-api/src/controllers/tenancy/page-operations.controller.ts | PageOperationsController | US-OPS01-002 | ST-OPS01-002-BE-01 |
+| backend/libs/tenancy/src/services/page-operations.service.ts | PageOperationsService | US-OPS01-002 | ST-OPS01-002-BE-02 |
+| backend/libs/tenancy/src/repositories/page-operations/contract.ts | PageOperationsRepository | US-OPS01-002 | ST-OPS01-002-BE-03 |
+| backend/libs/tenancy/src/repositories/page-operations/database.ts | PageOperationsRepository | US-OPS01-002 | ST-OPS01-002-BE-03 |
+| backend/libs/tenancy/src/repositories/page-operations/index.ts | barrel | US-OPS01-002 | ST-OPS01-002-BE-03 |
+| backend/apps/platform-api/src/dtos/tenancy/page-operations.dto.ts | PageOperationsDto | US-OPS01-002 | ST-OPS01-002-BE-04 |
+| ai/libs/pdf_operations/page_operations_step.py | PageOperationsStep | US-OPS01-002 | ST-OPS01-002-BE-05 |
+| backend/apps/platform-api/src/controllers/tenancy/compression-optimisation.controller.ts | CompressionOptimisationController | US-OPS01-003 | ST-OPS01-003-BE-01 |
+| backend/libs/tenancy/src/services/compression-optimisation.service.ts | CompressionOptimisationService | US-OPS01-003 | ST-OPS01-003-BE-02 |
+| backend/libs/tenancy/src/repositories/compression-optimisation/contract.ts | CompressionOptimisationRepository | US-OPS01-003 | ST-OPS01-003-BE-03 |
+| backend/libs/tenancy/src/repositories/compression-optimisation/database.ts | CompressionOptimisationRepository | US-OPS01-003 | ST-OPS01-003-BE-03 |
+| backend/libs/tenancy/src/repositories/compression-optimisation/index.ts | barrel | US-OPS01-003 | ST-OPS01-003-BE-03 |
+| backend/apps/platform-api/src/dtos/tenancy/compression-optimisation.dto.ts | CompressionOptimisationDto | US-OPS01-003 | ST-OPS01-003-BE-04 |
+| ai/libs/storage/compression_optimisation_step.py | CompressionOptimisationStep | US-OPS01-003 | ST-OPS01-003-BE-05 |
+| backend/apps/platform-api/src/controllers/tenancy/watermarking-stamping.controller.ts | WatermarkingStampingController | US-OPS01-004 | ST-OPS01-004-BE-01 |
+| backend/libs/tenancy/src/services/watermarking-stamping.service.ts | WatermarkingStampingService | US-OPS01-004 | ST-OPS01-004-BE-02 |
+| backend/libs/tenancy/src/repositories/watermarking-stamping/contract.ts | WatermarkingStampingRepository | US-OPS01-004 | ST-OPS01-004-BE-03 |
+| backend/libs/tenancy/src/repositories/watermarking-stamping/database.ts | WatermarkingStampingRepository | US-OPS01-004 | ST-OPS01-004-BE-03 |
+| backend/libs/tenancy/src/repositories/watermarking-stamping/index.ts | barrel | US-OPS01-004 | ST-OPS01-004-BE-03 |
+| backend/apps/platform-api/src/dtos/tenancy/watermarking-stamping.dto.ts | WatermarkingStampingDto | US-OPS01-004 | ST-OPS01-004-BE-04 |
+| ai/libs/pdf_operations/watermarking_stamping_step.py | WatermarkingStampingStep | US-OPS01-004 | ST-OPS01-004-BE-05 |
+| backend/apps/platform-api/src/controllers/tenancy/password-protection-permissions.controller.ts | PasswordProtectionPermissionsController | US-OPS01-005 | ST-OPS01-005-BE-01 |
+| backend/libs/tenancy/src/services/password-protection-permissions.service.ts | PasswordProtectionPermissionsService | US-OPS01-005 | ST-OPS01-005-BE-02 |
+| backend/libs/tenancy/src/repositories/password-protection-permissions/contract.ts | PasswordProtectionPermissionsRepository | US-OPS01-005 | ST-OPS01-005-BE-03 |
+| backend/libs/tenancy/src/repositories/password-protection-permissions/database.ts | PasswordProtectionPermissionsRepository | US-OPS01-005 | ST-OPS01-005-BE-03 |
+| backend/libs/tenancy/src/repositories/password-protection-permissions/index.ts | barrel | US-OPS01-005 | ST-OPS01-005-BE-03 |
+| backend/apps/platform-api/src/dtos/tenancy/password-protection-permissions.dto.ts | PasswordProtectionPermissionsDto | US-OPS01-005 | ST-OPS01-005-BE-04 |
+| ai/libs/pdf_operations/password_protection_permissions_step.py | PasswordProtectionPermissionsStep | US-OPS01-005 | ST-OPS01-005-BE-05 |
+| backend/apps/platform-api/src/controllers/tenancy/bookmarks-outline.controller.ts | BookmarksOutlineController | US-OPS01-006 | ST-OPS01-006-BE-01 |
+| backend/libs/tenancy/src/services/bookmarks-outline.service.ts | BookmarksOutlineService | US-OPS01-006 | ST-OPS01-006-BE-02 |
+| backend/libs/tenancy/src/repositories/bookmarks-outline/contract.ts | BookmarksOutlineRepository | US-OPS01-006 | ST-OPS01-006-BE-03 |
+| backend/libs/tenancy/src/repositories/bookmarks-outline/database.ts | BookmarksOutlineRepository | US-OPS01-006 | ST-OPS01-006-BE-03 |
+| backend/libs/tenancy/src/repositories/bookmarks-outline/index.ts | barrel | US-OPS01-006 | ST-OPS01-006-BE-03 |
+| backend/apps/platform-api/src/dtos/tenancy/bookmarks-outline.dto.ts | BookmarksOutlineDto | US-OPS01-006 | ST-OPS01-006-BE-04 |
+| ai/libs/storage/bookmarks_outline_step.py | BookmarksOutlineStep | US-OPS01-006 | ST-OPS01-006-BE-05 |
+| backend/apps/platform-api/src/controllers/tenancy/flatten-sanitise.controller.ts | FlattenSanitiseController | US-OPS01-007 | ST-OPS01-007-BE-01 |
+| backend/libs/tenancy/src/services/flatten-sanitise.service.ts | FlattenSanitiseService | US-OPS01-007 | ST-OPS01-007-BE-02 |
+| backend/libs/tenancy/src/repositories/flatten-sanitise/contract.ts | FlattenSanitiseRepository | US-OPS01-007 | ST-OPS01-007-BE-03 |
+| backend/libs/tenancy/src/repositories/flatten-sanitise/database.ts | FlattenSanitiseRepository | US-OPS01-007 | ST-OPS01-007-BE-03 |
+| backend/libs/tenancy/src/repositories/flatten-sanitise/index.ts | barrel | US-OPS01-007 | ST-OPS01-007-BE-03 |
+| backend/apps/platform-api/src/dtos/tenancy/flatten-sanitise.dto.ts | FlattenSanitiseDto | US-OPS01-007 | ST-OPS01-007-BE-04 |
+| ai/libs/pdf_operations/flatten_sanitise_step.py | FlattenSanitiseStep | US-OPS01-007 | ST-OPS01-007-BE-05 |
+| backend/libs/tenancy/src/services/pdf-a-conversion.rules.ts | PDFAConversionRules | US-OPS01-008 | ST-OPS01-008-BE-01 |
+| backend/libs/tenancy/src/policies/pdf-a-conversion.policy.ts | PDFAConversionPolicy | US-OPS01-008 | ST-OPS01-008-BE-02 |
+| ai/libs/pdf_operations/pdf_a_conversion_step.py | PDFAConversionStep | US-OPS01-008 | ST-OPS01-008-BE-03 |
+| backend/apps/platform-api/src/controllers/tenancy/thumbnails-page-rendering.controller.ts | ThumbnailsPageRenderingController | US-OPS01-009 | ST-OPS01-009-BE-01 |
+| backend/libs/tenancy/src/services/thumbnails-page-rendering.service.ts | ThumbnailsPageRenderingService | US-OPS01-009 | ST-OPS01-009-BE-02 |
+| backend/libs/tenancy/src/repositories/thumbnails-page-rendering/contract.ts | ThumbnailsPageRenderingRepository | US-OPS01-009 | ST-OPS01-009-BE-03 |
+| backend/libs/tenancy/src/repositories/thumbnails-page-rendering/database.ts | ThumbnailsPageRenderingRepository | US-OPS01-009 | ST-OPS01-009-BE-03 |
+| backend/libs/tenancy/src/repositories/thumbnails-page-rendering/index.ts | barrel | US-OPS01-009 | ST-OPS01-009-BE-03 |
+| backend/apps/platform-api/src/dtos/tenancy/thumbnails-page-rendering.dto.ts | ThumbnailsPageRenderingDto | US-OPS01-009 | ST-OPS01-009-BE-04 |
+| ai/libs/storage/thumbnails_page_rendering_step.py | ThumbnailsPageRenderingStep | US-OPS01-009 | ST-OPS01-009-BE-05 |
+| tests/security/ops/test_security.py | OPSSecurityPack | US-OPS01-010 | ST-OPS01-010-IN-01 |

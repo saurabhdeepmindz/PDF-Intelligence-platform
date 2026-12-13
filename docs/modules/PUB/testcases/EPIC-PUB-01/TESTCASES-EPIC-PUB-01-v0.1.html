@@ -1,0 +1,1042 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>TESTCASES-EPIC-PUB-01-v0.1</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>TESTCASES-EPIC-PUB-01-v0.1</h1><p>PDF Intelligence Platform</p><a class='btn' href='../../../testcases-index.html'>Back</a></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#summary'>Summary</a></li><li><a href='#us-pub01-001-publish-unpublish-server-rules'>US-PUB01-001 - Publish / unpublish: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-pub01-002-audience-access-rules-server-rules'>US-PUB01-002 - Audience &amp; access rules: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_1'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_1'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_1'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-pub01-003-structured-document-viewer-component-platform-rules'>US-PUB01-003 - Structured document viewer component: platform rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_2'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_2'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li><li><a href='#us-pub01-004-original-pdf-viewer-component-platform-rules'>US-PUB01-004 - Original PDF viewer component: platform rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_3'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_3'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li><li><a href='#us-pub01-005-theming-white-labelling-platform-rules'>US-PUB01-005 - Theming &amp; white-labelling: platform rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_4'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_4'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li><li><a href='#us-pub01-006-download-export-controls-platform-rules'>US-PUB01-006 - Download &amp; export controls: platform rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_5'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_5'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li><li><a href='#us-pub01-007-accessibility-platform-rules'>US-PUB01-007 - Accessibility: platform rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_6'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_6'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li><li><a href='#us-pub01-008-scheduled-publishing-expiry-server-rules'>US-PUB01-008 - Scheduled publishing &amp; expiry: server rules</a><ul><li><a href='#acceptance-criteria-to-test-cases_7'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_7'>Proposed negative, validation and workflow cases (from the story text)</a></li><li><a href='#contract-cases-from-the-story-contracts_2'>Contract cases (from the story contracts)</a></li></ul></li><li><a href='#us-pub01-009-check-access-input-limits-and-audit-of-publishing-and-document-viewer-apis-end-to-end'>US-PUB01-009 - Check access, input limits and audit of publishing and document viewer (apis) end to end</a><ul><li><a href='#acceptance-criteria-to-test-cases_8'>Acceptance criteria to test cases</a></li><li><a href='#proposed-negative-validation-and-workflow-cases-from-the-story-text_8'>Proposed negative, validation and workflow cases (from the story text)</a></li></ul></li></ul></nav><div class='wrap'><h1 id="test-cases-epic-pub-01-v01">Test cases - EPIC-PUB-01 (v0.1)</h1>
+<p>Built by <code>build_cases.py</code> from <code>stories.json</code> and the tags <code>@tc</code> and <code>@ac</code> in the test files. Do not edit by hand: change the story or the test and run again.</p>
+<h2 id="summary">Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stories</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Acceptance criteria</td>
+<td>51</td>
+</tr>
+<tr>
+<td>Criteria with an automated test case</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Criteria without one (gap)</td>
+<td>51</td>
+</tr>
+<tr>
+<td>Automated test cases found for these stories</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Proposed cases (no test yet)</td>
+<td>149</td>
+</tr>
+</tbody>
+</table>
+<p>Letters (v1.1): per criterion J Jest or Vitest, P pytest, E Playwright (same IDs as the story test plan), S security, C contract; extra cases V validation, N negative or error, W workflow journey, K keyboard.</p>
+<h2 id="us-pub01-001-publish-unpublish-server-rules">US-PUB01-001 - Publish / unpublish: server rules</h2>
+<p>Type BE | workflow W14 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PUB01-001-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Publish / unpublish (VIEW-01); when the caller uses it, the platform will publish an approved version of a document, making it visible to end users (VIEW-01).</td>
+<td>TC-PUB01-001-J01 (proposed), TC-PUB01-001-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-001-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Publish / unpublish (VIEW-01); when the caller uses it, the platform will hide an unpublished document from end users (VIEW-01).</td>
+<td>TC-PUB01-001-J02 (proposed), TC-PUB01-001-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-001-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Publish / unpublish (VIEW-01); when the caller uses it, a version that has not completed its approvals will not be publishable.</td>
+<td>TC-PUB01-001-J03 (proposed), TC-PUB01-001-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-001-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Publish / unpublish (VIEW-01); when the caller uses it, the platform will record who published or unpublished a document, and when.</td>
+<td>TC-PUB01-001-J04 (proposed), TC-PUB01-001-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-001-A05</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Publish / unpublish (VIEW-01); when the caller uses it, only one version of a document will be the published version at any time.</td>
+<td>TC-PUB01-001-J05 (proposed), TC-PUB01-001-P05 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-001-A06</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-PUB01-001-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-001-A07</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-PUB01-001-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-001-A08</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-PUB01-001-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-001-A09</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-PUB01-001-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-PUB01-001-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-001-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-001-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-001-N04</td>
+<td>negative or error</td>
+<td>The structure is not approved, so publishing is refused.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-001-N05</td>
+<td>negative or error</td>
+<td>A reader outside the audience tries to open it and is refused.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-001-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-001-W01</td>
+<td>workflow</td>
+<td>Journey W14: the steps of the workflow that touch this story (W14 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-PUB01-001-C09</td>
+<td>API-REV-09</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-001-C10</td>
+<td>API-REV-10</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-pub01-002-audience-access-rules-server-rules">US-PUB01-002 - Audience &amp; access rules: server rules</h2>
+<p>Type BE | workflow W14 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_1">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PUB01-002-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Audience &amp; access rules (VIEW-02); when the caller uses it, the platform will let a document be published to all users, or to chosen roles or groups (VIEW-02).</td>
+<td>TC-PUB01-002-J01 (proposed), TC-PUB01-002-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-002-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Audience &amp; access rules (VIEW-02); when the caller uses it, roles and groups will be the names supplied by the consuming application (VIEW-02).</td>
+<td>TC-PUB01-002-J02 (proposed), TC-PUB01-002-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-002-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Audience &amp; access rules (VIEW-02); when the caller uses it, the platform will check the audience every time a document is opened, not only when it is listed.</td>
+<td>TC-PUB01-002-J03 (proposed), TC-PUB01-002-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-002-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Audience &amp; access rules (VIEW-02); when the caller uses it, a change of audience will take effect for new requests at once.</td>
+<td>TC-PUB01-002-J04 (proposed), TC-PUB01-002-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-002-A05</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-PUB01-002-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-002-A06</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-PUB01-002-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-002-A07</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-PUB01-002-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-002-A08</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-PUB01-002-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_1">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-PUB01-002-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-002-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-002-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-002-N04</td>
+<td>negative or error</td>
+<td>The structure is not approved, so publishing is refused.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-002-N05</td>
+<td>negative or error</td>
+<td>A reader outside the audience tries to open it and is refused.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-002-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-002-W01</td>
+<td>workflow</td>
+<td>Journey W14: the steps of the workflow that touch this story (W14 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_1">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-PUB01-002-C11</td>
+<td>API-REV-11</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-002-C12</td>
+<td>API-REV-12</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-pub01-003-structured-document-viewer-component-platform-rules">US-PUB01-003 - Structured document viewer component: platform rules</h2>
+<p>Type BE | workflow W14 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_2">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PUB01-003-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Structured document viewer component (VIEW-03); when the caller uses it, the platform will provide an embeddable viewer that shows a published document's hierarchy with expand and collapse (VIEW-03).</td>
+<td>TC-PUB01-003-J01 (proposed), TC-PUB01-003-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-003-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Structured document viewer component (VIEW-03); when the caller uses it, the viewer will show the content of the selected section (VIEW-03).</td>
+<td>TC-PUB01-003-J02 (proposed), TC-PUB01-003-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-003-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Structured document viewer component (VIEW-03); when the caller uses it, the viewer will show only published versions, and only to people in the audience.</td>
+<td>TC-PUB01-003-J03 (proposed), TC-PUB01-003-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-003-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Structured document viewer component (VIEW-03); when the caller uses it, the viewer will be embeddable in a host application with a small amount of setup and no separate sign-in.</td>
+<td>TC-PUB01-003-J04 (proposed), TC-PUB01-003-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-003-A05</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Structured document viewer component (VIEW-03); when the caller uses it, the viewer will be delivered in the client-side stream after the API and the SDK.</td>
+<td>TC-PUB01-003-J05 (proposed), TC-PUB01-003-P05 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_2">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-PUB01-003-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-003-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-003-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-003-N04</td>
+<td>negative or error</td>
+<td>The structure is not approved, so publishing is refused.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-003-N05</td>
+<td>negative or error</td>
+<td>A reader outside the audience tries to open it and is refused.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-003-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-003-W01</td>
+<td>workflow</td>
+<td>Journey W14: the steps of the workflow that touch this story (W14 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-pub01-004-original-pdf-viewer-component-platform-rules">US-PUB01-004 - Original PDF viewer component: platform rules</h2>
+<p>Type BE | workflow W14 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_3">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PUB01-004-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Original PDF viewer component (VIEW-04); when the caller uses it, the platform will provide an embeddable viewer for the original PDF with zoom, search and page navigation (VIEW-04).</td>
+<td>TC-PUB01-004-J01 (proposed), TC-PUB01-004-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-004-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Original PDF viewer component (VIEW-04); when the caller uses it, the viewer will let a reader jump from a section to its page and back (VIEW-04).</td>
+<td>TC-PUB01-004-J02 (proposed), TC-PUB01-004-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-004-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Original PDF viewer component (VIEW-04); when the caller uses it, the viewer will respect the download, print and copy controls set for the document.</td>
+<td>TC-PUB01-004-J03 (proposed), TC-PUB01-004-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-004-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Original PDF viewer component (VIEW-04); when the caller uses it, the viewer will be delivered with the client-side components.</td>
+<td>TC-PUB01-004-J04 (proposed), TC-PUB01-004-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_3">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-PUB01-004-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-004-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-004-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-004-N04</td>
+<td>negative or error</td>
+<td>The structure is not approved, so publishing is refused.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-004-N05</td>
+<td>negative or error</td>
+<td>A reader outside the audience tries to open it and is refused.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-004-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-004-W01</td>
+<td>workflow</td>
+<td>Journey W14: the steps of the workflow that touch this story (W14 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-pub01-005-theming-white-labelling-platform-rules">US-PUB01-005 - Theming &amp; white-labelling: platform rules</h2>
+<p>Type BE | workflow W14 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_4">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PUB01-005-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Theming &amp; white-labelling (VIEW-05); when the caller uses it, the platform will let a tenant set colours, fonts and logo of the viewer to match the host application (VIEW-05).</td>
+<td>TC-PUB01-005-J01 (proposed), TC-PUB01-005-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-005-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Theming &amp; white-labelling (VIEW-05); when the caller uses it, the viewer will adapt to phone, tablet and desktop screen sizes (VIEW-05).</td>
+<td>TC-PUB01-005-J02 (proposed), TC-PUB01-005-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-005-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Theming &amp; white-labelling (VIEW-05); when the caller uses it, theme settings will be stored per tenant and may be overridden by the host application on each use.</td>
+<td>TC-PUB01-005-J03 (proposed), TC-PUB01-005-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-005-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Theming &amp; white-labelling (VIEW-05); when the caller uses it, a theme will be checked so that text stays readable against its background.</td>
+<td>TC-PUB01-005-J04 (proposed), TC-PUB01-005-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_4">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-PUB01-005-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-005-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-005-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-005-N04</td>
+<td>negative or error</td>
+<td>The structure is not approved, so publishing is refused.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-005-N05</td>
+<td>negative or error</td>
+<td>A reader outside the audience tries to open it and is refused.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-005-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-005-W01</td>
+<td>workflow</td>
+<td>Journey W14: the steps of the workflow that touch this story (W14 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-pub01-006-download-export-controls-platform-rules">US-PUB01-006 - Download &amp; export controls: platform rules</h2>
+<p>Type BE | workflow W14 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_5">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PUB01-006-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Download &amp; export controls (VIEW-06); when the caller uses it, the platform will let download, print and copy be allowed or blocked for each document (VIEW-06).</td>
+<td>TC-PUB01-006-J01 (proposed), TC-PUB01-006-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-006-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Download &amp; export controls (VIEW-06); when the caller uses it, the platform will refuse a download request for a document where download is blocked, even if the button is hidden.</td>
+<td>TC-PUB01-006-J02 (proposed), TC-PUB01-006-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-006-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Download &amp; export controls (VIEW-06); when the caller uses it, the viewer will hide or disable the blocked actions (VIEW-06).</td>
+<td>TC-PUB01-006-J03 (proposed), TC-PUB01-006-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-006-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Download &amp; export controls (VIEW-06); when the caller uses it, each download will be recorded with who, what and when.</td>
+<td>TC-PUB01-006-J04 (proposed), TC-PUB01-006-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_5">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-PUB01-006-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-006-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-006-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-006-N04</td>
+<td>negative or error</td>
+<td>The structure is not approved, so publishing is refused.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-006-N05</td>
+<td>negative or error</td>
+<td>A reader outside the audience tries to open it and is refused.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-006-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-006-W01</td>
+<td>workflow</td>
+<td>Journey W14: the steps of the workflow that touch this story (W14 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-pub01-007-accessibility-platform-rules">US-PUB01-007 - Accessibility: platform rules</h2>
+<p>Type BE | workflow W14 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_6">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PUB01-007-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Accessibility (VIEW-07); when the caller uses it, the viewer will meet the WCAG accessibility guidelines at an agreed level (VIEW-07).</td>
+<td>TC-PUB01-007-J01 (proposed), TC-PUB01-007-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-007-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Accessibility (VIEW-07); when the caller uses it, the viewer's structure will be readable by screen readers, with sections as headings and levels (VIEW-07).</td>
+<td>TC-PUB01-007-J02 (proposed), TC-PUB01-007-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-007-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Accessibility (VIEW-07); when the caller uses it, every action in the viewer will be reachable with the keyboard alone.</td>
+<td>TC-PUB01-007-J03 (proposed), TC-PUB01-007-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-007-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Accessibility (VIEW-07); when the caller uses it, accessibility will be checked with automatic tests and with a manual test before each release.</td>
+<td>TC-PUB01-007-J04 (proposed), TC-PUB01-007-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_6">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-PUB01-007-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-007-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-007-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-007-N04</td>
+<td>negative or error</td>
+<td>The structure is not approved, so publishing is refused.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-007-N05</td>
+<td>negative or error</td>
+<td>A reader outside the audience tries to open it and is refused.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-007-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-007-W01</td>
+<td>workflow</td>
+<td>Journey W14: the steps of the workflow that touch this story (W14 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-pub01-008-scheduled-publishing-expiry-server-rules">US-PUB01-008 - Scheduled publishing &amp; expiry: server rules</h2>
+<p>Type BE | workflow W14 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_7">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PUB01-008-A01</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Scheduled publishing &amp; expiry (VIEW-08); when the caller uses it, the platform will publish an approved document at a future date and time chosen by the user (VIEW-08).</td>
+<td>TC-PUB01-008-J01 (proposed), TC-PUB01-008-P01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-008-A02</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Scheduled publishing &amp; expiry (VIEW-08); when the caller uses it, the platform will make a document unavailable automatically after an expiry date (VIEW-08).</td>
+<td>TC-PUB01-008-J02 (proposed), TC-PUB01-008-P02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-008-A03</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Scheduled publishing &amp; expiry (VIEW-08); when the caller uses it, a scheduled change will use the time zone set for the tenant.</td>
+<td>TC-PUB01-008-J03 (proposed), TC-PUB01-008-P03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-008-A04</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Scheduled publishing &amp; expiry (VIEW-08); when the caller uses it, an expired document will stay stored and be available to administrators, not deleted.</td>
+<td>TC-PUB01-008-J04 (proposed), TC-PUB01-008-P04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-008-A05</td>
+<td>Given the pre-requisites of section 7 are met and the caller has the right to use Scheduled publishing &amp; expiry (VIEW-08); when the caller uses it, the platform will let a schedule be changed or cancelled before it runs.</td>
+<td>TC-PUB01-008-J05 (proposed), TC-PUB01-008-P05 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-008-A06</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-PUB01-008-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-008-A07</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-PUB01-008-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-008-A08</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-PUB01-008-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-008-A09</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-PUB01-008-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_7">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-PUB01-008-N01</td>
+<td>negative or error</td>
+<td>The caller lacks the permission: the server answers 403 and writes a security-log entry.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-008-N02</td>
+<td>negative or error</td>
+<td>A field is wrong: the server answers 422 and names the field; nothing is saved.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-008-N03</td>
+<td>negative or error</td>
+<td>The caller sends more than the limit: the server answers 429 with the rate-limit headers.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-008-N04</td>
+<td>negative or error</td>
+<td>The structure is not approved, so publishing is refused.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-008-N05</td>
+<td>negative or error</td>
+<td>A reader outside the audience tries to open it and is refused.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-008-V01</td>
+<td>validation</td>
+<td>Every field: Type, length, format and range of the contract -&gt; 422 VALIDATION_FAILED naming the field</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-008-W01</td>
+<td>workflow</td>
+<td>Journey W14: the steps of the workflow that touch this story (W14 server-side steps)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contract-cases-from-the-story-contracts_2">Contract cases (from the story contracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Contract</th>
+<th>Layer</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-PUB01-008-C13</td>
+<td>API-REV-13</td>
+<td>pytest</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-pub01-009-check-access-input-limits-and-audit-of-publishing-and-document-viewer-apis-end-to-end">US-PUB01-009 - Check access, input limits and audit of publishing and document viewer (apis) end to end</h2>
+<p>Type INT | workflow W14 | screens -</p>
+<h3 id="acceptance-criteria-to-test-cases_8">Acceptance criteria to test cases</h3>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion</th>
+<th>Test cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PUB01-009-A01</td>
+<td>Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list.</td>
+<td>TC-PUB01-009-S01 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-009-A02</td>
+<td>Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored.</td>
+<td>TC-PUB01-009-S02 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-009-A03</td>
+<td>Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers.</td>
+<td>TC-PUB01-009-S03 (proposed)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>PUB01-009-A04</td>
+<td>Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result.</td>
+<td>TC-PUB01-009-S04 (proposed)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-negative-validation-and-workflow-cases-from-the-story-text_8">Proposed negative, validation and workflow cases (from the story text)</h3>
+<p>Only a case whose text is not already covered by an automated case is built; the tester removes a row that is covered.</p>
+<table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Kind</th>
+<th>Case</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-PUB01-009-N01</td>
+<td>negative or error</td>
+<td>A test fails: the owner of the contract is the first suspect (contract rule); the defect goes to the story that owns the contract.</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>TC-PUB01-009-W01</td>
+<td>workflow</td>
+<td>Journey W14: the steps of the workflow that touch this story (end-to-end run of W14)</td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

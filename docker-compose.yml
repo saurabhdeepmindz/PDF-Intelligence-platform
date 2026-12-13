@@ -1,0 +1,44 @@
+# Developer use only: runs the services and their stores on one machine. Values come from your own .env (never committed).
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports: ["5432:5432"]
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+  event-worker:
+    build: {context: backend, dockerfile: ../docker/event-worker/Dockerfile}
+    env_file: .env
+    ports: ["3000:3000"]
+  platform-api:
+    build: {context: backend, dockerfile: ../docker/platform-api/Dockerfile}
+    env_file: .env
+    ports: ["3000:3000"]
+  ai-gateway:
+    build: {context: ai, dockerfile: ../docker/ai-gateway/Dockerfile}
+    env_file: .env
+    ports: ["8000:8000"]
+  ai-worker:
+    build: {context: ai, dockerfile: ../docker/ai-worker/Dockerfile}
+    env_file: .env
+    ports: ["8000:8000"]
+  doc-worker:
+    build: {context: ai, dockerfile: ../docker/doc-worker/Dockerfile}
+    env_file: .env
+    ports: ["8000:8000"]
+  pipeline-orchestrator:
+    build: {context: ai, dockerfile: ../docker/pipeline-orchestrator/Dockerfile}
+    env_file: .env
+    ports: ["8000:8000"]
+  search-service:
+    build: {context: ai, dockerfile: ../docker/search-service/Dockerfile}
+    env_file: .env
+    ports: ["8000:8000"]
+  console-web:
+    build: {context: frontend, dockerfile: ../docker/console-web/Dockerfile}
+    env_file: .env
+    ports: ["3000:3000"]

@@ -1,0 +1,1371 @@
+{
+ "meta": {
+  "file_stem": "STORIES-EPIC-OCR-01-ocr-and-engines-v0.1",
+  "title": "User stories - EPIC-OCR-01 OCR processing and the engines and storage settings",
+  "subtitle": "PDF Intelligence Platform",
+  "colour_note": "Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation.",
+  "epic_id": "EPIC-OCR-01",
+  "module": "M006 OCR & Scanned Document Processing"
+ },
+ "sizing": {
+  "points": {
+   "Low": 1,
+   "Medium": 2,
+   "High": 3
+  },
+  "screens": 1,
+  "fe_hours_per_screen": 0.0,
+  "be_hours_per_screen": 378.5,
+  "baseline": "Estimate workbook v2, row B2 Document processing: front-end hours and back-end, AI, integration and hook-up hours, shared between the epics of the row by FRD requirement count (26 % for this epic); testing, UAT and go-live sit in the Testing line",
+  "reference": [
+   [
+    "Estimate workbook v2: allowance of this epic, shown as one block",
+    0.0,
+    378.5,
+    378.5
+   ]
+  ],
+  "observation": "14 points share 378.5 h, about 27.0 h per point. It is in a normal range."
+ },
+ "contract_note": "Contract draft v1.0.0-draft.1. The owner story holds the contract; the body fields follow the screens that call it and are fixed in the LLD.",
+ "screens": {
+  "PADM-22": {
+   "name": "Engines and Storage",
+   "image": "images/padm-22-engines.png",
+   "link": "https://pdf-intelligence-sow.vercel.app/HighFidelity/02-Platform-Administrator/HF-PADM-22-engines-and-storage.html"
+  }
+ },
+ "contracts": [
+  {
+   "id": "API-CNT-08",
+   "method": "GET",
+   "path": "/api/v1/documents/{document_id}/content/ocr",
+   "purpose": "Get the text-recognition result with confidence",
+   "owner": "US-OCR01-002",
+   "request": [
+    [
+     "document_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "internal": true
+  },
+  {
+   "id": "API-ENG-01",
+   "method": "GET",
+   "path": "/api/v1/engines",
+   "purpose": "List text-recognition and processing engines",
+   "owner": "US-OCR01-008",
+   "request": [
+    [
+     "limit",
+     "integer (query)",
+     "No",
+     "{blue}Default 25 and maximum 100 are suggested.{/blue}."
+    ],
+    [
+     "cursor",
+     "string (query)",
+     "No",
+     "Opaque value from meta.next_cursor of the previous page."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R2."
+  },
+  {
+   "id": "API-ENG-02",
+   "method": "PATCH",
+   "path": "/api/v1/engines/{engine_id}",
+   "purpose": "Switch on or configure an engine",
+   "owner": "US-OCR01-008",
+   "request": [
+    [
+     "engine_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "No",
+     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R2."
+  },
+  {
+   "id": "API-ENG-03",
+   "method": "POST",
+   "path": "/api/v1/engines/{engine_id}/test",
+   "purpose": "Test an engine",
+   "owner": "US-OCR01-008",
+   "request": [
+    [
+     "engine_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R2."
+  }
+ ],
+ "stories": [
+  {
+   "key": "FPADM-22",
+   "name": "Engines and Storage screen",
+   "type": "FE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Medium",
+   "frd": [
+    "FR-049.1",
+    "FR-049.2",
+    "FR-049.3"
+   ],
+   "workflow": "none (no IA workflow of its own)",
+   "wf_steps": "none",
+   "screens": [
+    "PADM-22"
+   ],
+   "pictures": [
+    "PADM-22"
+   ],
+   "owns": [],
+   "uses": [
+    "API-ENG-01",
+    "API-ENG-02",
+    "API-ENG-03"
+   ],
+   "ui_only": false,
+   "hf": [
+    {
+     "file": "02-Platform-Administrator/HF-PADM-22-engines-and-storage.html",
+     "states": [
+      "Engines",
+      "Storage back ends",
+      "Connection failed"
+     ]
+    }
+   ],
+   "goal": "As a platform administrator, I want to choose which text-recognition engines and storage back ends can be used, so that the work is done without a developer.",
+   "actor": "Platform administrator",
+   "trigger": "The platform administrator opens the Engines and Storage screen (page HF-PADM-22-engines-and-storage.html).",
+   "flow": [
+    "Open the high-fidelity page HF-PADM-22-engines-and-storage.html in its first state.",
+    "Tabs engines / storage: Switch tab",
+    "Edit (engine): Drawer: allowance, tenants that allow it, make default; validation that the default is allowed",
+    "Row menu > Make the default: Sets default engine or warns",
+    "Add an engine / Add a back end: Drawer with name (duplicate check), kind; toast",
+    "Test connection: Short wait then a success or failure toast and status change"
+   ],
+   "alt": [
+    "Test connection - Short wait then a success or failure toast and status change",
+    "State drawn: Connection failed"
+   ],
+   "states": "States drawn on the high-fidelity page: Engines; Storage back ends; Connection failed.",
+   "fields": [
+    [
+     "Engines",
+     "Tab",
+     "Screen element 1; FRD FR-049.1"
+    ],
+    [
+     "Allowed",
+     "Column",
+     "Screen element 2; FRD FR-049.2"
+    ],
+    [
+     "Storage back ends",
+     "Tab",
+     "Screen element 3; FRD FR-024.1"
+    ],
+    [
+     "Connection check",
+     "Column",
+     "Screen element 4; FRD FR-024.2"
+    ],
+    [
+     "Clouds",
+     "Note",
+     "Screen element 5; FRD FR-049.3"
+    ]
+   ],
+   "entities": [
+    "None (display only; data comes from the contracts it uses)"
+   ],
+   "rules": [
+    "The platform must support several text recognition engines, both open-source and commercial or cloud (OCR-07).",
+    "A tenant or a profile must be able to choose the engine to be used (OCR-07).",
+    "All engines must return their results in one common shape, so that later steps do not depend on the engine used."
+   ],
+   "vals": [
+    [
+     "Any field",
+     "Type, length and format as in the contract",
+     "The server answers 422 with the field name"
+    ]
+   ],
+   "integ": [
+    "Uses contract API-ENG-01 through the platform API.",
+    "Uses contract API-ENG-02 through the platform API.",
+    "Uses contract API-ENG-03 through the platform API.",
+    "Uses the console's shared access guard, error display and audit view (EPIC-PLT-00, EPIC-IDN-01)."
+   ],
+   "algo": [],
+   "errors": [
+    [
+     "Server refuses",
+     "401, 403 or 422 from the contract",
+     "Show the contract message; keep the user's input; show nothing the user may not see"
+    ],
+    [
+     "Server unavailable",
+     "Timeout or 5xx",
+     "Show a plain message and let the user retry; a create action is not repeated without the same idempotency key"
+    ]
+   ],
+   "ac": [
+    [
+     "OCR01-001-A01",
+     "AC-PADM-22-01",
+     "Given Platform administrator (Full) is on the Engines and Storage screen, when they use: Tabs engines / storage; then switch tab."
+    ],
+    [
+     "OCR01-001-A02",
+     "AC-PADM-22-02",
+     "Given Platform administrator (Full) is on the Engines and Storage screen, when they use: Edit (engine); then drawer: allowance, tenants that allow it, make default; validation that the default is allowed."
+    ],
+    [
+     "OCR01-001-A03",
+     "AC-PADM-22-03",
+     "Given Platform administrator (Full) is on the Engines and Storage screen, when they use: Row menu > Make the default; then sets default engine or warns."
+    ],
+    [
+     "OCR01-001-A04",
+     "AC-PADM-22-04",
+     "Given Platform administrator (Full) is on the Engines and Storage screen, when they use: Add an engine / Add a back end; then drawer with name (duplicate check), kind; toast."
+    ],
+    [
+     "OCR01-001-A05",
+     "AC-PADM-22-05",
+     "Given Platform administrator (Full) is on the Engines and Storage screen, when they use: Test connection; then short wait then a success or failure toast and status change."
+    ],
+    [
+     "OCR01-001-A06",
+     "AC-PADM-22-06",
+     "Given the Engines and Storage screen is open for an allowed role; then allowed (Column): Which tenants may use each engine."
+    ],
+    [
+     "OCR01-001-A07",
+     "AC-PADM-22-07",
+     "Given the Engines and Storage screen is open for an allowed role; then storage back ends (Tab): Where files are kept: local disk, S3-compatible storage or a network folder."
+    ],
+    [
+     "OCR01-001-A08",
+     "AC-PADM-22-08",
+     "Given the Engines and Storage screen is open for an allowed role; then connection check (Column): Checked at start-up and on request."
+    ],
+    [
+     "OCR01-001-A09",
+     "AC-PADM-22-09",
+     "Given the Engines and Storage screen is open for an allowed role; then clouds (Note): The clouds and engines to support are still to be agreed."
+    ],
+    [
+     "OCR01-001-A10",
+     "AC-SEC-PADM-22-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry."
+    ],
+    [
+     "OCR01-001-A11",
+     "AC-SEC-PADM-22-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PADM-22-01": [
+     "A01"
+    ],
+    "AC-SEC-PADM-22-02": [
+     "A01"
+    ]
+   },
+   "cls": "Front-end feature page under `frontend/src/features/` for Engines and Storage (epic section 9c; the LLD fixes names).",
+   "id": "US-OCR01-001"
+  },
+  {
+   "key": "BFR-043",
+   "name": "OCR for scanned pages: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-043.1",
+    "FR-043.2",
+    "FR-043.3",
+    "FR-043.4",
+    "FR-043.5"
+   ],
+   "workflow": "none (no IA workflow of its own)",
+   "wf_steps": "none",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-CNT-08"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As a platform administrator, I want the platform to provide oCR for scanned pages (OCR-01), so that the platform will convert every image-only page into text, with the position of each word on the page (OCR-01).",
+   "actor": "Platform administrator",
+   "trigger": "A screen or a consuming application calls the operations of OCR for scanned pages.",
+   "flow": [
+    "GET /api/v1/documents/{document_id}/content/ocr: Get the text-recognition result with confidence (API-CNT-08)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`engines` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must convert every image-only page into text, with the position of each word on the page (OCR-01).",
+    "The platform must attach a confidence score to each recognised word (OCR-01).",
+    "The recognised text must be stored against the page number of the original document so that it can be traced back to the page.",
+    "A page that cannot be read at all must be reported with a clear reason and must not stop the other pages of the document.",
+    "The platform must record which engine and which settings produced the text for each page.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Outside-call client, file validation",
+    "Validation and extraction (INTERNAL-CONFIRMED; EPIC-VAL-01, EPIC-EXT-01 (batch 2)): Step contract in the pipeline library",
+    "OCR engines (EXTERNAL-CONFIRMED): Engines behind document_runtime ports; engine choice open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Read only what belongs to the caller's tenant and page the result.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "OCR01-002-A01",
+     "AC-OCR-01",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use OCR for scanned pages (OCR-01); when the caller uses it, the platform will convert every image-only page into text, with the position of each word on the page (OCR-01)."
+    ],
+    [
+     "OCR01-002-A02",
+     "AC-OCR-02",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use OCR for scanned pages (OCR-01); when the caller uses it, the platform will attach a confidence score to each recognised word (OCR-01)."
+    ],
+    [
+     "OCR01-002-A03",
+     "AC-OCR-03",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use OCR for scanned pages (OCR-01); when the caller uses it, the recognised text will be stored against the page number of the original document so that it can be traced back to the page."
+    ],
+    [
+     "OCR01-002-A04",
+     "AC-OCR-04",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use OCR for scanned pages (OCR-01); when the caller uses it, a page that cannot be read at all will be reported with a clear reason and will not stop the other pages of the document."
+    ],
+    [
+     "OCR01-002-A05",
+     "AC-OCR-05",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use OCR for scanned pages (OCR-01); when the caller uses it, the platform will record which engine and which settings produced the text for each page."
+    ],
+    [
+     "OCR01-002-A06",
+     "AC-SEC-OCR-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "OCR01-002-A07",
+     "AC-SEC-OCR-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "OCR01-002-A08",
+     "AC-SEC-OCR-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "OCR01-002-A09",
+     "AC-SEC-OCR-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-OCR-01": [
+     "A01"
+    ],
+    "AC-SEC-OCR-02": [
+     "A03"
+    ],
+    "AC-SEC-OCR-03": [
+     "A04"
+    ],
+    "AC-SEC-OCR-04": [
+     "A09"
+    ]
+   },
+   "cls": "ai/libs/ocr, document_runtime/__init__.py; backend/apps/platform-api/src/controllers/engines/engines.controller.ts (epic section 9c; the LLD fixes the final names for OCR for scanned pages)",
+   "id": "US-OCR01-002"
+  },
+  {
+   "key": "BFR-044",
+   "name": "Automatic OCR routing: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-044.1",
+    "FR-044.2",
+    "FR-044.3",
+    "FR-044.4"
+   ],
+   "workflow": "none (no IA workflow of its own)",
+   "wf_steps": "none",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a platform administrator, I want the platform to provide automatic OCR routing (OCR-02), so that the platform will decide for each page whether it already holds usable text or is only an image (OCR-02).",
+   "actor": "Platform administrator",
+   "trigger": "A request reaches a rule of Automatic OCR routing inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must decide for each page whether it already holds usable text or is only an image (OCR-02).",
+    "The platform must apply text recognition only to the pages that need it, in documents that mix both kinds (OCR-02).",
+    "The platform must record, for every page, whether its text came from the file itself or from text recognition.",
+    "A caller must be able to force text recognition on chosen pages, or switch routing off, for a request."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`engines` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must decide for each page whether it already holds usable text or is only an image (OCR-02).",
+    "The platform must apply text recognition only to the pages that need it, in documents that mix both kinds (OCR-02).",
+    "The platform must record, for every page, whether its text came from the file itself or from text recognition.",
+    "A caller must be able to force text recognition on chosen pages, or switch routing off, for a request."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Outside-call client, file validation",
+    "Validation and extraction (INTERNAL-CONFIRMED; EPIC-VAL-01, EPIC-EXT-01 (batch 2)): Step contract in the pipeline library",
+    "OCR engines (EXTERNAL-CONFIRMED): Engines behind document_runtime ports; engine choice open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "OCR01-003-A01",
+     "AC-OCR-06",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Automatic OCR routing (OCR-02); when the caller uses it, the platform will decide for each page whether it already holds usable text or is only an image (OCR-02)."
+    ],
+    [
+     "OCR01-003-A02",
+     "AC-OCR-07",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Automatic OCR routing (OCR-02); when the caller uses it, the platform will apply text recognition only to the pages that need it, in documents that mix both kinds (OCR-02)."
+    ],
+    [
+     "OCR01-003-A03",
+     "AC-OCR-08",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Automatic OCR routing (OCR-02); when the caller uses it, the platform will record, for every page, whether its text came from the file itself or from text recognition."
+    ],
+    [
+     "OCR01-003-A04",
+     "AC-OCR-09",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Automatic OCR routing (OCR-02); when the caller uses it, a caller will be able to force text recognition on chosen pages, or switch routing off, for a request."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/ocr, document_runtime/__init__.py; backend/apps/platform-api/src/controllers/engines/engines.controller.ts (epic section 9c; the LLD fixes the final names for Automatic OCR routing)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-OCR01-003"
+  },
+  {
+   "key": "BFR-045",
+   "name": "Image pre-processing: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-045.1",
+    "FR-045.2",
+    "FR-045.3",
+    "FR-045.4",
+    "FR-045.5"
+   ],
+   "workflow": "none (no IA workflow of its own)",
+   "wf_steps": "none",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a platform administrator, I want the platform to provide image pre-processing (OCR-03), so that the platform will straighten tilted pages, remove speckle noise and rotate pages to the upright position before reading (OCR-03).",
+   "actor": "Platform administrator",
+   "trigger": "A request reaches a rule of Image pre-processing inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must straighten tilted pages, remove speckle noise and rotate pages to the upright position before reading (OCR-03).",
+    "The platform must convert pages to black and white and correct contrast before reading (OCR-03).",
+    "Each clean-up step must be switchable on or off through a profile, so that a tenant can match it to its own scans.",
+    "The original page image must never be changed; clean-up must work on a copy."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`engines` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must straighten tilted pages, remove speckle noise and rotate pages to the upright position before reading (OCR-03).",
+    "The platform must convert pages to black and white and correct contrast before reading (OCR-03).",
+    "Each clean-up step must be switchable on or off through a profile, so that a tenant can match it to its own scans.",
+    "The original page image must never be changed; clean-up must work on a copy.",
+    "The platform must record which clean-up steps were applied to each page."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Outside-call client, file validation",
+    "Validation and extraction (INTERNAL-CONFIRMED; EPIC-VAL-01, EPIC-EXT-01 (batch 2)): Step contract in the pipeline library",
+    "OCR engines (EXTERNAL-CONFIRMED): Engines behind document_runtime ports; engine choice open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "OCR01-004-A01",
+     "AC-OCR-10",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Image pre-processing (OCR-03); when the caller uses it, the platform will straighten tilted pages, remove speckle noise and rotate pages to the upright position before reading (OCR-03)."
+    ],
+    [
+     "OCR01-004-A02",
+     "AC-OCR-11",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Image pre-processing (OCR-03); when the caller uses it, the platform will convert pages to black and white and correct contrast before reading (OCR-03)."
+    ],
+    [
+     "OCR01-004-A03",
+     "AC-OCR-12",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Image pre-processing (OCR-03); when the caller uses it, each clean-up step will be switchable on or off through a profile, so that a tenant can match it to its own scans."
+    ],
+    [
+     "OCR01-004-A04",
+     "AC-OCR-13",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Image pre-processing (OCR-03); when the caller uses it, the original page image will never be changed; clean-up will work on a copy."
+    ],
+    [
+     "OCR01-004-A05",
+     "AC-OCR-14",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Image pre-processing (OCR-03); when the caller uses it, the platform will record which clean-up steps were applied to each page."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/ocr, document_runtime/__init__.py; backend/apps/platform-api/src/controllers/engines/engines.controller.ts (epic section 9c; the LLD fixes the final names for Image pre-processing)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-OCR01-004"
+  },
+  {
+   "key": "BFR-046",
+   "name": "Multi-language OCR: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-046.1",
+    "FR-046.2",
+    "FR-046.3",
+    "FR-046.4"
+   ],
+   "workflow": "none (no IA workflow of its own)",
+   "wf_steps": "none",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a platform administrator, I want the platform to provide multi-language OCR (OCR-04), so that the platform will support configurable language packs for text recognition, including Indian languages (OCR-04).",
+   "actor": "Platform administrator",
+   "trigger": "A request reaches a rule of Multi-language OCR inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must support configurable language packs for text recognition, including Indian languages (OCR-04).",
+    "A tenant must be able to choose the languages for its documents, and a caller must be able to override the choice for one request.",
+    "The platform must report the language detected for each recognised block of text.",
+    "A request that names a language with no active pack must be refused with a reason that lists the languages available."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`engines` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must support configurable language packs for text recognition, including Indian languages (OCR-04).",
+    "A tenant must be able to choose the languages for its documents, and a caller must be able to override the choice for one request.",
+    "The platform must report the language detected for each recognised block of text.",
+    "A request that names a language with no active pack must be refused with a reason that lists the languages available."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Outside-call client, file validation",
+    "Validation and extraction (INTERNAL-CONFIRMED; EPIC-VAL-01, EPIC-EXT-01 (batch 2)): Step contract in the pipeline library",
+    "OCR engines (EXTERNAL-CONFIRMED): Engines behind document_runtime ports; engine choice open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "OCR01-005-A01",
+     "AC-OCR-15",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Multi-language OCR (OCR-04); when the caller uses it, the platform will support configurable language packs for text recognition, including Indian languages (OCR-04)."
+    ],
+    [
+     "OCR01-005-A02",
+     "AC-OCR-16",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Multi-language OCR (OCR-04); when the caller uses it, a tenant will be able to choose the languages for its documents, and a caller will be able to override the choice for one request."
+    ],
+    [
+     "OCR01-005-A03",
+     "AC-OCR-17",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Multi-language OCR (OCR-04); when the caller uses it, the platform will report the language detected for each recognised block of text."
+    ],
+    [
+     "OCR01-005-A04",
+     "AC-OCR-18",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Multi-language OCR (OCR-04); when the caller uses it, a request that names a language with no active pack will be refused with a reason that lists the languages available."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/ocr, document_runtime/__init__.py; backend/apps/platform-api/src/controllers/engines/engines.controller.ts (epic section 9c; the LLD fixes the final names for Multi-language OCR)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-OCR01-005"
+  },
+  {
+   "key": "BFR-047",
+   "name": "Searchable PDF output: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-047.1",
+    "FR-047.2",
+    "FR-047.3",
+    "FR-047.4",
+    "FR-047.5"
+   ],
+   "workflow": "none (no IA workflow of its own)",
+   "wf_steps": "none",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a platform administrator, I want the platform to provide searchable PDF output (OCR-05), so that the platform will produce a searchable PDF in which an invisible text layer sits over the original page image (OCR-05).",
+   "actor": "Platform administrator",
+   "trigger": "A request reaches a rule of Searchable PDF output inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must produce a searchable PDF in which an invisible text layer sits over the original page image (OCR-05).",
+    "The visible appearance of every page in the searchable PDF must be identical to the original.",
+    "The searchable PDF must be stored as a new version linked to the original, and the original must be kept.",
+    "The platform must place each word of the text layer at the position recorded during reading."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`engines` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must produce a searchable PDF in which an invisible text layer sits over the original page image (OCR-05).",
+    "The visible appearance of every page in the searchable PDF must be identical to the original.",
+    "The searchable PDF must be stored as a new version linked to the original, and the original must be kept.",
+    "The platform must place each word of the text layer at the position recorded during reading.",
+    "A page that could not be read must be left as an image and listed in the result."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Outside-call client, file validation",
+    "Validation and extraction (INTERNAL-CONFIRMED; EPIC-VAL-01, EPIC-EXT-01 (batch 2)): Step contract in the pipeline library",
+    "OCR engines (EXTERNAL-CONFIRMED): Engines behind document_runtime ports; engine choice open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "OCR01-006-A01",
+     "AC-OCR-19",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Searchable PDF output (OCR-05); when the caller uses it, the platform will produce a searchable PDF in which an invisible text layer sits over the original page image (OCR-05)."
+    ],
+    [
+     "OCR01-006-A02",
+     "AC-OCR-20",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Searchable PDF output (OCR-05); when the caller uses it, the visible appearance of every page in the searchable PDF will be identical to the original."
+    ],
+    [
+     "OCR01-006-A03",
+     "AC-OCR-21",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Searchable PDF output (OCR-05); when the caller uses it, the searchable PDF will be stored as a new version linked to the original, and the original will be kept."
+    ],
+    [
+     "OCR01-006-A04",
+     "AC-OCR-22",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Searchable PDF output (OCR-05); when the caller uses it, the platform will place each word of the text layer at the position recorded during reading."
+    ],
+    [
+     "OCR01-006-A05",
+     "AC-OCR-23",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Searchable PDF output (OCR-05); when the caller uses it, a page that could not be read will be left as an image and listed in the result."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/ocr, document_runtime/__init__.py; backend/apps/platform-api/src/controllers/engines/engines.controller.ts (epic section 9c; the LLD fixes the final names for Searchable PDF output)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-OCR01-006"
+  },
+  {
+   "key": "BFR-048",
+   "name": "Handwriting recognition: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-048.1",
+    "FR-048.2",
+    "FR-048.3",
+    "FR-048.4"
+   ],
+   "workflow": "none (no IA workflow of its own)",
+   "wf_steps": "none",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a platform administrator, I want the platform to provide handwriting recognition (OCR-06), so that the platform will read handwritten text on a page and return it with positions and confidence scores (OCR-06).",
+   "actor": "Platform administrator",
+   "trigger": "A request reaches a rule of Handwriting recognition inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must read handwritten text on a page and return it with positions and confidence scores (OCR-06).",
+    "The platform must detect whether a signature is present on a page and where it sits (OCR-06).",
+    "Handwritten text must be marked as handwritten in the result, so that users can tell it apart from printed text.",
+    "The platform must not state who a signature belongs to; presence only must be reported."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`engines` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must read handwritten text on a page and return it with positions and confidence scores (OCR-06).",
+    "The platform must detect whether a signature is present on a page and where it sits (OCR-06).",
+    "Handwritten text must be marked as handwritten in the result, so that users can tell it apart from printed text.",
+    "The platform must not state who a signature belongs to; presence only must be reported."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Outside-call client, file validation",
+    "Validation and extraction (INTERNAL-CONFIRMED; EPIC-VAL-01, EPIC-EXT-01 (batch 2)): Step contract in the pipeline library",
+    "OCR engines (EXTERNAL-CONFIRMED): Engines behind document_runtime ports; engine choice open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "OCR01-007-A01",
+     "AC-OCR-24",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Handwriting recognition (OCR-06); when the caller uses it, the platform will read handwritten text on a page and return it with positions and confidence scores (OCR-06)."
+    ],
+    [
+     "OCR01-007-A02",
+     "AC-OCR-25",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Handwriting recognition (OCR-06); when the caller uses it, the platform will detect whether a signature is present on a page and where it sits (OCR-06)."
+    ],
+    [
+     "OCR01-007-A03",
+     "AC-OCR-26",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Handwriting recognition (OCR-06); when the caller uses it, handwritten text will be marked as handwritten in the result, so that users can tell it apart from printed text."
+    ],
+    [
+     "OCR01-007-A04",
+     "AC-OCR-27",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Handwriting recognition (OCR-06); when the caller uses it, the platform will not state who a signature belongs to; presence only will be reported."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/ocr, document_runtime/__init__.py; backend/apps/platform-api/src/controllers/engines/engines.controller.ts (epic section 9c; the LLD fixes the final names for Handwriting recognition)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-OCR01-007"
+  },
+  {
+   "key": "BFR-049",
+   "name": "Pluggable OCR engines: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-049.1",
+    "FR-049.2",
+    "FR-049.3",
+    "FR-049.4",
+    "FR-049.5"
+   ],
+   "workflow": "none (no IA workflow of its own)",
+   "wf_steps": "none",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-ENG-01",
+    "API-ENG-02",
+    "API-ENG-03"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As a platform administrator, I want the platform to provide pluggable OCR engines (OCR-07), so that the platform will support several text recognition engines, both open-source and commercial or cloud (OCR-07).",
+   "actor": "Platform administrator",
+   "trigger": "A screen or a consuming application calls the operations of Pluggable OCR engines.",
+   "flow": [
+    "GET /api/v1/engines: List text-recognition and processing engines (API-ENG-01).",
+    "PATCH /api/v1/engines/{engine_id}: Switch on or configure an engine (API-ENG-02).",
+    "POST /api/v1/engines/{engine_id}/test: Test an engine (API-ENG-03)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`engines` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must support several text recognition engines, both open-source and commercial or cloud (OCR-07).",
+    "A tenant or a profile must be able to choose the engine to be used (OCR-07).",
+    "All engines must return their results in one common shape, so that later steps do not depend on the engine used.",
+    "A cloud engine must be used only when the tenant has allowed it, and an offline engine must remain available.",
+    "The platform must record which engine read each page, for audit.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data.",
+    "Prevention: when the operation writes more than one row, all rows are written in one transaction; a failure leaves none (rollback test)."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Outside-call client, file validation",
+    "Validation and extraction (INTERNAL-CONFIRMED; EPIC-VAL-01, EPIC-EXT-01 (batch 2)): Step contract in the pipeline library",
+    "OCR engines (EXTERNAL-CONFIRMED): Engines behind document_runtime ports; engine choice open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "OCR01-008-A01",
+     "AC-SEC-PADM-22-01",
+     "Given a signed-in user whose role is not in the access list of this screen (Platform administrator (Full)), when they open the screen or call the same operation of the API, then the server refuses with the standard error, shows no data, and writes a security-log entry."
+    ],
+    [
+     "OCR01-008-A02",
+     "AC-SEC-PADM-22-02",
+     "Given a user of one tenant, when they change an identifier in the address or the request to one that belongs to another tenant, then the record is not returned or changed."
+    ],
+    [
+     "OCR01-008-A03",
+     "AC-SEC-PADM-22-03",
+     "Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this screen, when the action completes or is refused, then the audit trail records who, what, when, the tenant and the result."
+    ],
+    [
+     "OCR01-008-A04",
+     "AC-SEC-PADM-22-04",
+     "{blue}Given the same create or change request sent twice (double click or retry), when the second request arrives, then it has no second effect and the caller gets the first result."
+    ],
+    [
+     "OCR01-008-A05",
+     "AC-SEC-PADM-22-05",
+     "{blue}Given a file that is uploaded or downloaded here, when it is processed, then its type and size are checked by content, it is stored outside the web path, and only a person with the right can download it."
+    ],
+    [
+     "OCR01-008-A06",
+     "AC-SEC-PADM-22-06",
+     "{blue}Given an address, key or setting for an outside system, when the platform calls it, then the call times out, a failure is handled without showing internal detail, and an address outside the allowed list is refused."
+    ],
+    [
+     "OCR01-008-A07",
+     "AC-OCR-28",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Pluggable OCR engines (OCR-07); when the caller uses it, a cloud engine will be used only when the tenant has allowed it, and an offline engine will remain available."
+    ],
+    [
+     "OCR01-008-A08",
+     "AC-OCR-29",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Pluggable OCR engines (OCR-07); when the caller uses it, the platform will record which engine read each page, for audit."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-PADM-22-01": [
+     "A01"
+    ],
+    "AC-SEC-PADM-22-02": [
+     "A01"
+    ],
+    "AC-SEC-PADM-22-03": [
+     "A09"
+    ],
+    "AC-SEC-PADM-22-04": [
+     "A04"
+    ],
+    "AC-SEC-PADM-22-05": [
+     "A08"
+    ],
+    "AC-SEC-PADM-22-06": [
+     "A10"
+    ]
+   },
+   "cls": "ai/libs/ocr, document_runtime/__init__.py; backend/apps/platform-api/src/controllers/engines/engines.controller.ts (epic section 9c; the LLD fixes the final names for Pluggable OCR engines)",
+   "id": "US-OCR01-008"
+  },
+  {
+   "key": "BFR-050",
+   "name": "Low-confidence flagging: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-050.1",
+    "FR-050.2",
+    "FR-050.3",
+    "FR-050.4",
+    "FR-050.5"
+   ],
+   "workflow": "none (no IA workflow of its own)",
+   "wf_steps": "none",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As a platform administrator, I want the platform to provide low-confidence flagging (OCR-08), so that the platform will flag any page or region whose confidence is below a threshold (OCR-08).",
+   "actor": "Platform administrator",
+   "trigger": "A request reaches a rule of Low-confidence flagging inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must flag any page or region whose confidence is below a threshold (OCR-08).",
+    "The flagged pages and regions must be made available for human review (OCR-08).",
+    "The threshold must be a value set per tenant, and a profile must be able to override it.",
+    "Each flag must state the page, the region, the score and the reason for flagging."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`engines` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must flag any page or region whose confidence is below a threshold (OCR-08).",
+    "The flagged pages and regions must be made available for human review (OCR-08).",
+    "The threshold must be a value set per tenant, and a profile must be able to override it.",
+    "Each flag must state the page, the region, the score and the reason for flagging.",
+    "When a reviewer corrects a flagged region, the platform must record who changed it and when."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Outside-call client, file validation",
+    "Validation and extraction (INTERNAL-CONFIRMED; EPIC-VAL-01, EPIC-EXT-01 (batch 2)): Step contract in the pipeline library",
+    "OCR engines (EXTERNAL-CONFIRMED): Engines behind document_runtime ports; engine choice open",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "OCR01-009-A01",
+     "AC-OCR-30",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Low-confidence flagging (OCR-08); when the caller uses it, the platform will flag any page or region whose confidence is below a threshold (OCR-08)."
+    ],
+    [
+     "OCR01-009-A02",
+     "AC-OCR-31",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Low-confidence flagging (OCR-08); when the caller uses it, the flagged pages and regions will be made available for human review (OCR-08)."
+    ],
+    [
+     "OCR01-009-A03",
+     "AC-OCR-32",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Low-confidence flagging (OCR-08); when the caller uses it, the threshold will be a value set per tenant, and a profile will be able to override it."
+    ],
+    [
+     "OCR01-009-A04",
+     "AC-OCR-33",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Low-confidence flagging (OCR-08); when the caller uses it, each flag will state the page, the region, the score and the reason for flagging."
+    ],
+    [
+     "OCR01-009-A05",
+     "AC-OCR-34",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Low-confidence flagging (OCR-08); when the caller uses it, when a reviewer corrects a flagged region, the platform will record who changed it and when."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/ocr, document_runtime/__init__.py; backend/apps/platform-api/src/controllers/engines/engines.controller.ts (epic section 9c; the LLD fixes the final names for Low-confidence flagging)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-OCR01-009"
+  },
+  {
+   "key": "INT",
+   "name": "Check access, input limits and audit of ocr processing and the engines and storage settings end to end",
+   "type": "INT",
+   "status": "CONFIRMED-PARTIAL",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-043.1",
+    "FR-043.2",
+    "FR-043.3"
+   ],
+   "workflow": "none (no IA workflow of its own)",
+   "wf_steps": "none",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "goal": "As a QA engineer, I want one test pack that proves access control, input limits, rate limits and audit for every operation of ocr processing and the engines and storage settings, so that the epic is not released with a hole.",
+   "actor": "QA engineer",
+   "trigger": "A sprint of this epic closes, or a contract of this epic changes.",
+   "flow": [
+    "Run the security suite against every operation of the epic with a caller of each role, a caller of another tenant, and a caller with no sign-in.",
+    "Run the end-to-end flow of the epic workflows against the test data sets of the project.",
+    "Save the results in the security folder of the sprint."
+   ],
+   "alt": [
+    "A test fails: the owner of the contract is the first suspect (contract rule); the defect goes to the story that owns the contract."
+   ],
+   "states": "Pack planned → run → results saved; failed tests become defects.",
+   "fields": [],
+   "entities": [
+    "Test data sets of the project (tests/data), not production data"
+   ],
+   "rules": [
+    "Every operation is covered by at least one test per caller type.",
+    "No test uses real documents or real people; only the synthetic test data of the project."
+   ],
+   "vals": [],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Outside-call client, file validation",
+    "Validation and extraction (INTERNAL-CONFIRMED; EPIC-VAL-01, EPIC-EXT-01 (batch 2)): Step contract in the pipeline library",
+    "OCR engines (EXTERNAL-CONFIRMED): Engines behind document_runtime ports; engine choice open",
+    "Uses the test data seed and reset scripts (S15) and the security suite folder."
+   ],
+   "algo": [
+    "Seed the test data sets.",
+    "For each operation of the epic, call it as each caller type and check the answer against the contract.",
+    "Check that every change wrote one audit entry and every refusal wrote a security-log entry.",
+    "Reset the test data and save the results."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "OCR01-010-A01",
+     "AC-SEC-OCR-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "OCR01-010-A02",
+     "AC-SEC-OCR-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "OCR01-010-A03",
+     "AC-SEC-OCR-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "OCR01-010-A04",
+     "AC-SEC-OCR-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-OCR-01": [
+     "A01"
+    ],
+    "AC-SEC-OCR-02": [
+     "A03"
+    ],
+    "AC-SEC-OCR-03": [
+     "A04"
+    ],
+    "AC-SEC-OCR-04": [
+     "A09"
+    ]
+   },
+   "cls": "Test pack under `tests/` (the LLD names files); no production class.",
+   "tbd": [
+    "TBD-Future: EPIC-VAL-01, EPIC-EXT-01 (batch 2)"
+   ],
+   "id": "US-OCR01-010"
+  }
+ ]
+}

@@ -1,0 +1,1158 @@
+{
+ "meta": {
+  "file_stem": "STORIES-EPIC-EXT-01-content-and-layout-extraction-v0.1",
+  "title": "User stories - EPIC-EXT-01 Text and layout extraction from native PDFs",
+  "subtitle": "PDF Intelligence Platform",
+  "colour_note": "Text in black is stated in the FRD or agreed. Text in blue is suggested and needs confirmation.",
+  "epic_id": "EPIC-EXT-01",
+  "module": "M005 Content & Layout Extraction (Native PDFs)"
+ },
+ "sizing": {
+  "points": {
+   "Low": 1,
+   "Medium": 2,
+   "High": 3
+  },
+  "screens": 1,
+  "fe_hours_per_screen": 0.0,
+  "be_hours_per_screen": 378.5,
+  "baseline": "Estimate workbook v2, row B2 Document processing: front-end hours and back-end, AI, integration and hook-up hours, shared between the epics of the row by FRD requirement count (26 % for this epic); testing, UAT and go-live sit in the Testing line",
+  "reference": [
+   [
+    "Estimate workbook v2: allowance of this epic, shown as one block",
+    0.0,
+    378.5,
+    378.5
+   ]
+  ],
+  "observation": "13 points share 378.5 h, about 29.1 h per point. It is in a normal range."
+ },
+ "contract_note": "Contract draft v1.0.0-draft.1. The owner story holds the contract; the body fields follow the screens that call it and are fixed in the LLD.",
+ "screens": {},
+ "contracts": [
+  {
+   "id": "API-CNT-02",
+   "method": "GET",
+   "path": "/api/v1/documents/{document_id}/content/layout",
+   "purpose": "Get layout, fonts and styles",
+   "owner": "US-EXT01-002",
+   "request": [
+    [
+     "document_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "internal": true
+  },
+  {
+   "id": "API-CNT-01",
+   "method": "GET",
+   "path": "/api/v1/documents/{document_id}/content/text",
+   "purpose": "Get the extracted text",
+   "owner": "US-EXT01-001",
+   "request": [
+    [
+     "document_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "internal": true
+  }
+ ],
+ "stories": [
+  {
+   "key": "BFR-034",
+   "name": "Text extraction: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-034.1",
+    "FR-034.2",
+    "FR-034.3",
+    "FR-034.4",
+    "FR-034.5"
+   ],
+   "workflow": "W7",
+   "wf_steps": "W7 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-CNT-01"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As an application developer, I want the platform to provide text extraction (EXT-01), so that the platform will extract all text from a native PDF (EXT-01).",
+   "actor": "Application developer",
+   "trigger": "A screen or a consuming application calls the operations of Text extraction.",
+   "flow": [
+    "GET /api/v1/documents/{document_id}/content/text: Get the extracted text (API-CNT-01)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "A page cannot be read at all, so it is reported with a reason and the other pages carry on.",
+    "The caller forces recognition on chosen pages, or switches routing off for the document."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`extracted_content` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must extract all text from a native PDF (EXT-01).",
+    "The platform must record, for each piece of text, its page number and its position as a bounding box (EXT-01).",
+    "The platform must return the text in reading order (EXT-01).",
+    "The position must be given in a stated unit and origin, so that any viewer can place a highlight exactly.",
+    "The extraction must be replaceable by another engine without changes to the form of the answer.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "OCR and engines (INTERNAL-CONFIRMED; EPIC-OCR-01): Engine port for scanned pages",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Read only what belongs to the caller's tenant and page the result.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "EXT01-001-A01",
+     "AC-EXT-01",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Text extraction (EXT-01); when the caller uses it, the platform will extract all text from a native PDF (EXT-01)."
+    ],
+    [
+     "EXT01-001-A02",
+     "AC-EXT-02",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Text extraction (EXT-01); when the caller uses it, the platform will record, for each piece of text, its page number and its position as a bounding box (EXT-01)."
+    ],
+    [
+     "EXT01-001-A03",
+     "AC-EXT-03",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Text extraction (EXT-01); when the caller uses it, the platform will return the text in reading order (EXT-01)."
+    ],
+    [
+     "EXT01-001-A04",
+     "AC-EXT-04",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Text extraction (EXT-01); when the caller uses it, the position will be given in a stated unit and origin, so that any viewer can place a highlight exactly."
+    ],
+    [
+     "EXT01-001-A05",
+     "AC-EXT-05",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Text extraction (EXT-01); when the caller uses it, the extraction will be replaceable by another engine without changes to the form of the answer."
+    ],
+    [
+     "EXT01-001-A06",
+     "AC-SEC-EXT-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "EXT01-001-A07",
+     "AC-SEC-EXT-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "EXT01-001-A08",
+     "AC-SEC-EXT-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "EXT01-001-A09",
+     "AC-SEC-EXT-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-EXT-01": [
+     "A01"
+    ],
+    "AC-SEC-EXT-02": [
+     "A03"
+    ],
+    "AC-SEC-EXT-03": [
+     "A04"
+    ],
+    "AC-SEC-EXT-04": [
+     "A09"
+    ]
+   },
+   "cls": "ai/libs/extraction/__init__.py; backend/apps/platform-api/src/controllers/content/content.controller.ts (epic section 9c; the LLD fixes the final names for Text extraction)",
+   "id": "US-EXT01-001"
+  },
+  {
+   "key": "BFR-035",
+   "name": "Layout analysis: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-035.1",
+    "FR-035.2",
+    "FR-035.3",
+    "FR-035.4"
+   ],
+   "workflow": "W7",
+   "wf_steps": "W7 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-CNT-02"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As an application developer, I want the platform to provide layout analysis (EXT-02), so that the platform will identify blocks of type title, heading, paragraph, list, header, footer, footnote and caption (EXT-02).",
+   "actor": "Application developer",
+   "trigger": "A screen or a consuming application calls the operations of Layout analysis.",
+   "flow": [
+    "GET /api/v1/documents/{document_id}/content/layout: Get layout, fonts and styles (API-CNT-02)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "A page cannot be read at all, so it is reported with a reason and the other pages carry on.",
+    "The caller forces recognition on chosen pages, or switches routing off for the document."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`extracted_content` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must identify blocks of type title, heading, paragraph, list, header, footer, footnote and caption (EXT-02).",
+    "The platform must identify multi-column regions and read them in the correct order (EXT-02).",
+    "Each block must carry its type, its page and its position.",
+    "The platform must give a confidence value for each block type, so that doubtful blocks can be sent for human review.",
+    "Prevention: the identifier in the path must be a valid identifier of a record of the caller's own tenant; any other value gives NOT_FOUND, never another tenant's data."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "OCR and engines (INTERNAL-CONFIRMED; EPIC-OCR-01): Engine port for scanned pages",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Read only what belongs to the caller's tenant and page the result.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "EXT01-002-A01",
+     "AC-EXT-06",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Layout analysis (EXT-02); when the caller uses it, the platform will identify blocks of type title, heading, paragraph, list, header, footer, footnote and caption (EXT-02)."
+    ],
+    [
+     "EXT01-002-A02",
+     "AC-EXT-07",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Layout analysis (EXT-02); when the caller uses it, the platform will identify multi-column regions and read them in the correct order (EXT-02)."
+    ],
+    [
+     "EXT01-002-A03",
+     "AC-EXT-08",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Layout analysis (EXT-02); when the caller uses it, each block will carry its type, its page and its position."
+    ],
+    [
+     "EXT01-002-A04",
+     "AC-EXT-09",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Layout analysis (EXT-02); when the caller uses it, the platform will give a confidence value for each block type, so that doubtful blocks can be sent for human review."
+    ],
+    [
+     "EXT01-002-A05",
+     "AC-SEC-EXT-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "EXT01-002-A06",
+     "AC-SEC-EXT-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "EXT01-002-A07",
+     "AC-SEC-EXT-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "EXT01-002-A08",
+     "AC-SEC-EXT-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-EXT-01": [
+     "A01"
+    ],
+    "AC-SEC-EXT-02": [
+     "A03"
+    ],
+    "AC-SEC-EXT-03": [
+     "A04"
+    ],
+    "AC-SEC-EXT-04": [
+     "A09"
+    ]
+   },
+   "cls": "ai/libs/extraction/__init__.py; backend/apps/platform-api/src/controllers/content/content.controller.ts (epic section 9c; the LLD fixes the final names for Layout analysis)",
+   "id": "US-EXT01-002"
+  },
+  {
+   "key": "BFR-036",
+   "name": "Font & style signals: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-036.1",
+    "FR-036.2",
+    "FR-036.3",
+    "FR-036.4"
+   ],
+   "workflow": "W7",
+   "wf_steps": "W7 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide font & style signals (EXT-03), so that the platform will capture the font size, weight and style of each piece of text (EXT-03).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Font & style signals inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must capture the font size, weight and style of each piece of text (EXT-03).",
+    "The captured font signals must be made available as cues for heading detection (EXT-03).",
+    "The platform must also record the typeface name and the text colour.",
+    "The font signals must be returned with the text, so that no second reading of the file is needed."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "A page cannot be read at all, so it is reported with a reason and the other pages carry on.",
+    "The caller forces recognition on chosen pages, or switches routing off for the document."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`extracted_content` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must capture the font size, weight and style of each piece of text (EXT-03).",
+    "The captured font signals must be made available as cues for heading detection (EXT-03).",
+    "The platform must also record the typeface name and the text colour.",
+    "The font signals must be returned with the text, so that no second reading of the file is needed."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "OCR and engines (INTERNAL-CONFIRMED; EPIC-OCR-01): Engine port for scanned pages",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "EXT01-003-A01",
+     "AC-EXT-10",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Font & style signals (EXT-03); when the caller uses it, the platform will capture the font size, weight and style of each piece of text (EXT-03)."
+    ],
+    [
+     "EXT01-003-A02",
+     "AC-EXT-11",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Font & style signals (EXT-03); when the caller uses it, the captured font signals will be made available as cues for heading detection (EXT-03)."
+    ],
+    [
+     "EXT01-003-A03",
+     "AC-EXT-12",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Font & style signals (EXT-03); when the caller uses it, the platform will also record the typeface name and the text colour."
+    ],
+    [
+     "EXT01-003-A04",
+     "AC-EXT-13",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Font & style signals (EXT-03); when the caller uses it, the font signals will be returned with the text, so that no second reading of the file is needed."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/extraction/__init__.py; backend/apps/platform-api/src/controllers/content/content.controller.ts (epic section 9c; the LLD fixes the final names for Font & style signals)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-EXT01-003"
+  },
+  {
+   "key": "BFR-037",
+   "name": "Header/footer & noise removal: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-037.1",
+    "FR-037.2",
+    "FR-037.3",
+    "FR-037.4"
+   ],
+   "workflow": "W7",
+   "wf_steps": "W7 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide header/footer & noise removal (EXT-04), so that the platform will detect repeating headers, footers, page numbers and watermarks (EXT-04).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Header/footer & noise removal inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must detect repeating headers, footers, page numbers and watermarks (EXT-04).",
+    "The platform must remove these items from the body content (EXT-04).",
+    "The removed items must be kept in a separate list with their page and position, and not discarded.",
+    "A caller must be able to switch the removal off for a document."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "A page cannot be read at all, so it is reported with a reason and the other pages carry on.",
+    "The caller forces recognition on chosen pages, or switches routing off for the document."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`extracted_content` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must detect repeating headers, footers, page numbers and watermarks (EXT-04).",
+    "The platform must remove these items from the body content (EXT-04).",
+    "The removed items must be kept in a separate list with their page and position, and not discarded.",
+    "A caller must be able to switch the removal off for a document."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "OCR and engines (INTERNAL-CONFIRMED; EPIC-OCR-01): Engine port for scanned pages",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "EXT01-004-A01",
+     "AC-EXT-14",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Header/footer & noise removal (EXT-04); when the caller uses it, the platform will detect repeating headers, footers, page numbers and watermarks (EXT-04)."
+    ],
+    [
+     "EXT01-004-A02",
+     "AC-EXT-15",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Header/footer & noise removal (EXT-04); when the caller uses it, the platform will remove these items from the body content (EXT-04)."
+    ],
+    [
+     "EXT01-004-A03",
+     "AC-EXT-16",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Header/footer & noise removal (EXT-04); when the caller uses it, the removed items will be kept in a separate list with their page and position, and not discarded."
+    ],
+    [
+     "EXT01-004-A04",
+     "AC-EXT-17",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Header/footer & noise removal (EXT-04); when the caller uses it, a caller will be able to switch the removal off for a document."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/extraction/__init__.py; backend/apps/platform-api/src/controllers/content/content.controller.ts (epic section 9c; the LLD fixes the final names for Header/footer & noise removal)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-EXT01-004"
+  },
+  {
+   "key": "BFR-038",
+   "name": "Native outline / bookmark extraction: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-038.1",
+    "FR-038.2",
+    "FR-038.3",
+    "FR-038.4"
+   ],
+   "workflow": "W7",
+   "wf_steps": "W7 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide native outline / bookmark extraction (EXT-05), so that the platform will read the bookmarks of a PDF where they exist (EXT-05).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Native outline / bookmark extraction inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must read the bookmarks of a PDF where they exist (EXT-05).",
+    "The platform must read the tagged structure of a PDF where it exists (EXT-05).",
+    "The platform must report clearly when a document has no bookmarks or tags, so the next step knows to detect the structure instead.",
+    "Each bookmark returned must carry its title, level and target page."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "A page cannot be read at all, so it is reported with a reason and the other pages carry on.",
+    "The caller forces recognition on chosen pages, or switches routing off for the document."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`extracted_content` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must read the bookmarks of a PDF where they exist (EXT-05).",
+    "The platform must read the tagged structure of a PDF where it exists (EXT-05).",
+    "The platform must report clearly when a document has no bookmarks or tags, so the next step knows to detect the structure instead.",
+    "Each bookmark returned must carry its title, level and target page."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "OCR and engines (INTERNAL-CONFIRMED; EPIC-OCR-01): Engine port for scanned pages",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "EXT01-005-A01",
+     "AC-EXT-18",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Native outline / bookmark extraction (EXT-05); when the caller uses it, the platform will read the bookmarks of a PDF where they exist (EXT-05)."
+    ],
+    [
+     "EXT01-005-A02",
+     "AC-EXT-19",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Native outline / bookmark extraction (EXT-05); when the caller uses it, the platform will read the tagged structure of a PDF where it exists (EXT-05)."
+    ],
+    [
+     "EXT01-005-A03",
+     "AC-EXT-20",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Native outline / bookmark extraction (EXT-05); when the caller uses it, the platform will report clearly when a document has no bookmarks or tags, so the next step knows to detect the structure instead."
+    ],
+    [
+     "EXT01-005-A04",
+     "AC-EXT-21",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Native outline / bookmark extraction (EXT-05); when the caller uses it, each bookmark returned will carry its title, level and target page."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/extraction/__init__.py; backend/apps/platform-api/src/controllers/content/content.controller.ts (epic section 9c; the LLD fixes the final names for Native outline / bookmark extraction)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-EXT01-005"
+  },
+  {
+   "key": "BFR-039",
+   "name": "Hyperlink & cross-reference extraction: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-039.1",
+    "FR-039.2",
+    "FR-039.3",
+    "FR-039.4"
+   ],
+   "workflow": "W7",
+   "wf_steps": "W7 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide hyperlink & cross-reference extraction (EXT-06), so that the platform will extract hyperlinks from a PDF, with their target (EXT-06).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Hyperlink & cross-reference extraction inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must extract hyperlinks from a PDF, with their target (EXT-06).",
+    "The platform must extract internal references and footnote anchors, and join each anchor to its note (EXT-06).",
+    "The platform must list links to outside addresses without opening them.",
+    "Each link or reference must carry the page and position of the text it is attached to."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "A page cannot be read at all, so it is reported with a reason and the other pages carry on.",
+    "The caller forces recognition on chosen pages, or switches routing off for the document."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`extracted_content` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must extract hyperlinks from a PDF, with their target (EXT-06).",
+    "The platform must extract internal references and footnote anchors, and join each anchor to its note (EXT-06).",
+    "The platform must list links to outside addresses without opening them.",
+    "Each link or reference must carry the page and position of the text it is attached to."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "OCR and engines (INTERNAL-CONFIRMED; EPIC-OCR-01): Engine port for scanned pages",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "EXT01-006-A01",
+     "AC-EXT-22",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Hyperlink & cross-reference extraction (EXT-06); when the caller uses it, the platform will extract hyperlinks from a PDF, with their target (EXT-06)."
+    ],
+    [
+     "EXT01-006-A02",
+     "AC-EXT-23",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Hyperlink & cross-reference extraction (EXT-06); when the caller uses it, the platform will extract internal references and footnote anchors, and join each anchor to its note (EXT-06)."
+    ],
+    [
+     "EXT01-006-A03",
+     "AC-EXT-24",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Hyperlink & cross-reference extraction (EXT-06); when the caller uses it, the platform will list links to outside addresses without opening them."
+    ],
+    [
+     "EXT01-006-A04",
+     "AC-EXT-25",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Hyperlink & cross-reference extraction (EXT-06); when the caller uses it, each link or reference will carry the page and position of the text it is attached to."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/extraction/__init__.py; backend/apps/platform-api/src/controllers/content/content.controller.ts (epic section 9c; the LLD fixes the final names for Hyperlink & cross-reference extraction)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-EXT01-006"
+  },
+  {
+   "key": "BFR-040",
+   "name": "Metadata extraction: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-040.1",
+    "FR-040.2",
+    "FR-040.3",
+    "FR-040.4"
+   ],
+   "workflow": "W7",
+   "wf_steps": "W7 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide metadata extraction (EXT-07), so that the platform will extract the author, dates, producer, language and page size of a PDF (EXT-07).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Metadata extraction inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must extract the author, dates, producer, language and page size of a PDF (EXT-07).",
+    "The extracted properties must be stored in the metadata catalogue of the document.",
+    "The platform must show a property as 'not available' when the file does not carry it, and not guess it.",
+    "The properties must be kept separately from any custom metadata the caller supplied at upload."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "A page cannot be read at all, so it is reported with a reason and the other pages carry on.",
+    "The caller forces recognition on chosen pages, or switches routing off for the document."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`extracted_content` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must extract the author, dates, producer, language and page size of a PDF (EXT-07).",
+    "The extracted properties must be stored in the metadata catalogue of the document.",
+    "The platform must show a property as 'not available' when the file does not carry it, and not guess it.",
+    "The properties must be kept separately from any custom metadata the caller supplied at upload.",
+    "Prevention: date comparisons use the shared day helper and a clock test, never the raw system clock."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "OCR and engines (INTERNAL-CONFIRMED; EPIC-OCR-01): Engine port for scanned pages",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "EXT01-007-A01",
+     "AC-EXT-26",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Metadata extraction (EXT-07); when the caller uses it, the platform will extract the author, dates, producer, language and page size of a PDF (EXT-07)."
+    ],
+    [
+     "EXT01-007-A02",
+     "AC-EXT-27",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Metadata extraction (EXT-07); when the caller uses it, the extracted properties will be stored in the metadata catalogue of the document."
+    ],
+    [
+     "EXT01-007-A03",
+     "AC-EXT-28",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Metadata extraction (EXT-07); when the caller uses it, the platform will show a property as 'not available' when the file does not carry it, and not guess it."
+    ],
+    [
+     "EXT01-007-A04",
+     "AC-EXT-29",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Metadata extraction (EXT-07); when the caller uses it, the properties will be kept separately from any custom metadata the caller supplied at upload."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/extraction/__init__.py; backend/apps/platform-api/src/controllers/content/content.controller.ts (epic section 9c; the LLD fixes the final names for Metadata extraction)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-EXT01-007"
+  },
+  {
+   "key": "BFR-041",
+   "name": "Multi-language & right-to-left text: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-041.1",
+    "FR-041.2",
+    "FR-041.3",
+    "FR-041.4"
+   ],
+   "workflow": "W7",
+   "wf_steps": "W7 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide multi-language & right-to-left text (EXT-08), so that the platform will extract text correctly for Indic, CJK and Arabic scripts, and other scripts (EXT-08).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Multi-language & right-to-left text inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must extract text correctly for Indic, CJK and Arabic scripts, and other scripts (EXT-08).",
+    "The platform must handle right-to-left text in its correct reading order (EXT-08).",
+    "The platform must report the language detected for each block of text.",
+    "A document that mixes scripts must be extracted block by block, each in its own language."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "A page cannot be read at all, so it is reported with a reason and the other pages carry on.",
+    "The caller forces recognition on chosen pages, or switches routing off for the document."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`extracted_content` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must extract text correctly for Indic, CJK and Arabic scripts, and other scripts (EXT-08).",
+    "The platform must handle right-to-left text in its correct reading order (EXT-08).",
+    "The platform must report the language detected for each block of text.",
+    "A document that mixes scripts must be extracted block by block, each in its own language."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "OCR and engines (INTERNAL-CONFIRMED; EPIC-OCR-01): Engine port for scanned pages",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "EXT01-008-A01",
+     "AC-EXT-30",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Multi-language & right-to-left text (EXT-08); when the caller uses it, the platform will extract text correctly for Indic, CJK and Arabic scripts, and other scripts (EXT-08)."
+    ],
+    [
+     "EXT01-008-A02",
+     "AC-EXT-31",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Multi-language & right-to-left text (EXT-08); when the caller uses it, the platform will handle right-to-left text in its correct reading order (EXT-08)."
+    ],
+    [
+     "EXT01-008-A03",
+     "AC-EXT-32",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Multi-language & right-to-left text (EXT-08); when the caller uses it, the platform will report the language detected for each block of text."
+    ],
+    [
+     "EXT01-008-A04",
+     "AC-EXT-33",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Multi-language & right-to-left text (EXT-08); when the caller uses it, a document that mixes scripts will be extracted block by block, each in its own language."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/extraction/__init__.py; backend/apps/platform-api/src/controllers/content/content.controller.ts (epic section 9c; the LLD fixes the final names for Multi-language & right-to-left text)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-EXT01-008"
+  },
+  {
+   "key": "BFR-042",
+   "name": "Mathematical & special content: platform rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Stated",
+   "size": "Low",
+   "frd": [
+    "FR-042.1",
+    "FR-042.2",
+    "FR-042.3",
+    "FR-042.4"
+   ],
+   "workflow": "W7",
+   "wf_steps": "W7 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "platform": true,
+   "goal": "As an application developer, I want the platform to provide mathematical & special content (EXT-09), so that the platform will extract formulae, symbols and special characters faithfully (EXT-09).",
+   "actor": "Application developer",
+   "trigger": "A request reaches a rule of Mathematical & special content inside another operation of this module.",
+   "flow": [
+    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "The platform must extract formulae, symbols and special characters faithfully (EXT-09).",
+    "The platform must give formulae in a form that keeps their structure, such as powers and fractions.",
+    "A formula that cannot be read with confidence must be marked for human review and not guessed.",
+    "The platform must keep the page and position of every formula, as for ordinary text."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "A page cannot be read at all, so it is reported with a reason and the other pages carry on.",
+    "The caller forces recognition on chosen pages, or switches routing off for the document."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`extracted_content` (HLD data dictionary)"
+   ],
+   "rules": [
+    "The platform must extract formulae, symbols and special characters faithfully (EXT-09).",
+    "The platform must give formulae in a form that keeps their structure, such as powers and fractions.",
+    "A formula that cannot be read with confidence must be marked for human review and not guessed.",
+    "The platform must keep the page and position of every formula, as for ordinary text."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "OCR and engines (INTERNAL-CONFIRMED; EPIC-OCR-01): Engine port for scanned pages",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "EXT01-009-A01",
+     "AC-EXT-34",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Mathematical & special content (EXT-09); when the caller uses it, the platform will extract formulae, symbols and special characters faithfully (EXT-09)."
+    ],
+    [
+     "EXT01-009-A02",
+     "AC-EXT-35",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Mathematical & special content (EXT-09); when the caller uses it, the platform will give formulae in a form that keeps their structure, such as powers and fractions."
+    ],
+    [
+     "EXT01-009-A03",
+     "AC-EXT-36",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Mathematical & special content (EXT-09); when the caller uses it, a formula that cannot be read with confidence will be marked for human review and not guessed."
+    ],
+    [
+     "EXT01-009-A04",
+     "AC-EXT-37",
+     "Given the pre-requisites of section 7 are met and the caller has the right to use Mathematical & special content (EXT-09); when the caller uses it, the platform will keep the page and position of every formula, as for ordinary text."
+    ]
+   ],
+   "owasp": {},
+   "cls": "ai/libs/extraction/__init__.py; backend/apps/platform-api/src/controllers/content/content.controller.ts (epic section 9c; the LLD fixes the final names for Mathematical & special content)",
+   "sec_none": "platform rules with no route of their own; they run inside operations whose security criteria are in the other stories of this epic (shared guard, validator and audit writer of EPIC-PLT-00)",
+   "id": "US-EXT01-009"
+  },
+  {
+   "key": "INT",
+   "name": "Check access, input limits and audit of text and layout extraction from native pdfs end to end",
+   "type": "INT",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Medium",
+   "frd": [
+    "FR-034.1",
+    "FR-034.2",
+    "FR-034.3"
+   ],
+   "workflow": "W7",
+   "wf_steps": "end-to-end run of W7",
+   "screens": [],
+   "pictures": [],
+   "owns": [],
+   "uses": [],
+   "goal": "As a QA engineer, I want one test pack that proves access control, input limits, rate limits and audit for every operation of text and layout extraction from native pdfs, so that the epic is not released with a hole.",
+   "actor": "QA engineer",
+   "trigger": "A sprint of this epic closes, or a contract of this epic changes.",
+   "flow": [
+    "Run the security suite against every operation of the epic with a caller of each role, a caller of another tenant, and a caller with no sign-in.",
+    "Run the end-to-end flow of the epic workflows against the test data sets of the project.",
+    "Save the results in the security folder of the sprint."
+   ],
+   "alt": [
+    "A test fails: the owner of the contract is the first suspect (contract rule); the defect goes to the story that owns the contract."
+   ],
+   "states": "Pack planned → run → results saved; failed tests become defects.",
+   "fields": [],
+   "entities": [
+    "Test data sets of the project (tests/data), not production data"
+   ],
+   "rules": [
+    "Every operation is covered by at least one test per caller type.",
+    "No test uses real documents or real people; only the synthetic test data of the project."
+   ],
+   "vals": [],
+   "integ": [
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, tenant filter, file validation, audit writer",
+    "Documents (stored files and versions) (INTERNAL-CONFIRMED; EPIC-DOC-01): Document and version references",
+    "Pipeline runner (runs this step) (INTERNAL-CONFIRMED; EPIC-PIP-01): Step contract in the pipeline library",
+    "OCR and engines (INTERNAL-CONFIRMED; EPIC-OCR-01): Engine port for scanned pages",
+    "Uses the test data seed and reset scripts (S15) and the security suite folder."
+   ],
+   "algo": [
+    "Seed the test data sets.",
+    "For each operation of the epic, call it as each caller type and check the answer against the contract.",
+    "Check that every change wrote one audit entry and every refusal wrote a security-log entry.",
+    "Reset the test data and save the results."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "EXT01-010-A01",
+     "AC-SEC-EXT-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "EXT01-010-A02",
+     "AC-SEC-EXT-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "EXT01-010-A03",
+     "AC-SEC-EXT-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "EXT01-010-A04",
+     "AC-SEC-EXT-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-EXT-01": [
+     "A01"
+    ],
+    "AC-SEC-EXT-02": [
+     "A03"
+    ],
+    "AC-SEC-EXT-03": [
+     "A04"
+    ],
+    "AC-SEC-EXT-04": [
+     "A09"
+    ]
+   },
+   "cls": "Test pack under `tests/` (the LLD names files); no production class.",
+   "id": "US-EXT01-010"
+  }
+ ]
+}

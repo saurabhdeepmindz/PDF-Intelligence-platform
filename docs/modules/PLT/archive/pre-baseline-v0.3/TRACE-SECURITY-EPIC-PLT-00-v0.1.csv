@@ -1,0 +1,61 @@
+﻿Epic,Story,Criterion,Test case,State,OWASP code,Where
+EPIC-PLT-00,US-PLT00-001,AC-SEC-PLT-01,TC-PLT00-001-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-001,AC-SEC-PLT-02,TC-PLT00-001-S02,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-001,AC-SEC-PLT-03,TC-PLT00-001-S03,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-001,AC-SEC-PLT-04,TC-PLT00-001-S04,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-001,AC-SEC-PLT-05,TC-PLT00-001-S05,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-001,AC-SEC-PLT-56,TC-PLT00-001-S06,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-002,AC-SEC-PLT-13,TC-PLT00-002-S01,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-002,AC-SEC-PLT-14,TC-PLT00-002-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-002,AC-SEC-PLT-15,TC-PLT00-002-S03,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-002,AC-SEC-PLT-16,TC-PLT00-002-S04,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-002,AC-SEC-PLT-17,TC-PLT00-002-S05,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-002,AC-SEC-PLT-18,TC-PLT00-002-S06,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-002,AC-SEC-PLT-19,TC-PLT00-002-S07,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-002,AC-SEC-PLT-58,TC-PLT00-002-S08,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-003,AC-SEC-PLT-06,TC-PLT00-003-S01,Proposed,A02,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-003,AC-SEC-PLT-07,TC-PLT00-003-S02,Proposed,A02,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-003,AC-SEC-PLT-08,TC-PLT00-003-S03,Proposed,A02,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-003,AC-SEC-PLT-09,TC-PLT00-003-S04,Proposed,A02,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-003,AC-SEC-PLT-10,TC-PLT00-003-S05,Proposed,A02,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-003,AC-SEC-PLT-11,TC-PLT00-003-S06,Proposed,A02,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-003,AC-SEC-PLT-12,TC-PLT00-003-S07,Proposed,A02,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-003,AC-SEC-PLT-37,TC-PLT00-003-S08,Proposed,A07,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-003,AC-SEC-PLT-38,TC-PLT00-003-S09,Proposed,A07,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-003,AC-SEC-PLT-39,TC-PLT00-003-S10,Proposed,A07,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-003,AC-SEC-PLT-40,TC-PLT00-003-S11,Proposed,A07,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-003,AC-SEC-PLT-41,TC-PLT00-003-S12,Proposed,A07,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-003,AC-SEC-PLT-42,TC-PLT00-003-S13,Proposed,A07,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-003,AC-SEC-PLT-57,TC-PLT00-003-S14,Proposed,A02,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-004,AC-SEC-PLT-48,TC-PLT00-004-S01,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-004,AC-SEC-PLT-49,TC-PLT00-004-S02,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-004,AC-SEC-PLT-50,TC-PLT00-004-S03,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-004,AC-SEC-PLT-51,TC-PLT00-004-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-004,AC-SEC-PLT-52,TC-PLT00-004-S05,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-005,AC-SEC-PLT-26,TC-PLT00-005-S01,Proposed,A05,Environment (named skip until the environment exists)
+EPIC-PLT-00,US-PLT00-005,AC-SEC-PLT-27,TC-PLT00-005-S02,Proposed,A05,Environment (named skip until the environment exists)
+EPIC-PLT-00,US-PLT00-005,AC-SEC-PLT-28,TC-PLT00-005-S03,Proposed,A05,Environment (named skip until the environment exists)
+EPIC-PLT-00,US-PLT00-005,AC-SEC-PLT-29,TC-PLT00-005-S04,Proposed,A05,Environment (named skip until the environment exists)
+EPIC-PLT-00,US-PLT00-005,AC-SEC-PLT-30,TC-PLT00-005-S05,Proposed,A05,Environment (named skip until the environment exists)
+EPIC-PLT-00,US-PLT00-005,AC-SEC-PLT-31,TC-PLT00-005-S06,Proposed,A05,Environment (named skip until the environment exists)
+EPIC-PLT-00,US-PLT00-005,AC-SEC-PLT-32,TC-PLT00-005-S07,Proposed,A06,Environment (named skip until the environment exists)
+EPIC-PLT-00,US-PLT00-005,AC-SEC-PLT-33,TC-PLT00-005-S08,Proposed,A06,Environment (named skip until the environment exists)
+EPIC-PLT-00,US-PLT00-005,AC-SEC-PLT-34,TC-PLT00-005-S09,Proposed,A06,Environment (named skip until the environment exists)
+EPIC-PLT-00,US-PLT00-005,AC-SEC-PLT-35,TC-PLT00-005-S10,Proposed,A06,Environment (named skip until the environment exists)
+EPIC-PLT-00,US-PLT00-005,AC-SEC-PLT-36,TC-PLT00-005-S11,Proposed,A06,Environment (named skip until the environment exists)
+EPIC-PLT-00,US-PLT00-005,AC-SEC-PLT-43,TC-PLT00-005-S12,Proposed,A08,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-005,AC-SEC-PLT-44,TC-PLT00-005-S13,Proposed,A08,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-005,AC-SEC-PLT-45,TC-PLT00-005-S14,Proposed,A08,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-005,AC-SEC-PLT-46,TC-PLT00-005-S15,Proposed,A08,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-005,AC-SEC-PLT-47,TC-PLT00-005-S16,Proposed,A08,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-005,AC-SEC-PLT-53,TC-PLT00-005-S17,Proposed,A10,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-005,AC-SEC-PLT-54,TC-PLT00-005-S18,Proposed,A10,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-005,AC-SEC-PLT-55,TC-PLT00-005-S19,Proposed,A10,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-006,AC-SEC-PLT-20,TC-PLT00-006-S01,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-006,AC-SEC-PLT-21,TC-PLT00-006-S02,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-006,AC-SEC-PLT-22,TC-PLT00-006-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-006,AC-SEC-PLT-23,TC-PLT00-006-S04,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-006,AC-SEC-PLT-24,TC-PLT00-006-S05,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-PLT-00,US-PLT00-006,AC-SEC-PLT-25,TC-PLT00-006-S06,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-PLT-00,,,TC-SEC01-PLT00-S90,Proposed,A03,API sweep
+EPIC-PLT-00,,,TC-SEC01-PLT00-S91,Proposed,A01,API

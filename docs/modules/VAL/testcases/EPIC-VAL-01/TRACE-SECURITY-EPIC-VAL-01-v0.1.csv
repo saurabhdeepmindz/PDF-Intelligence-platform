@@ -1,0 +1,7 @@
+﻿Epic,Story,Criterion,Test case,State,OWASP code,Where
+EPIC-VAL-01,US-VAL01-008,AC-SEC-VAL-01,TC-VAL01-008-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-VAL-01,US-VAL01-008,AC-SEC-VAL-02,TC-VAL01-008-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-VAL-01,US-VAL01-008,AC-SEC-VAL-03,TC-VAL01-008-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-VAL-01,US-VAL01-008,AC-SEC-VAL-04,TC-VAL01-008-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-VAL-01,,,TC-SEC01-VAL01-S90,Proposed,A03,API sweep
+EPIC-VAL-01,,,TC-SEC01-VAL01-S91,Proposed,A01,API

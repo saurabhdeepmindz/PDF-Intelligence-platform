@@ -1,0 +1,71 @@
+﻿Epic,Story,Criterion,Test case,State,OWASP code,Where
+EPIC-IDN-01,US-IDN01-001,shared control: AC-SEC-LGN-01-01,TC-IDN01-001-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-001,shared control: AC-SEC-PADM-02-02,TC-IDN01-001-S02,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-002,shared control: AC-SEC-PADM-02-01,TC-IDN01-002-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-002,shared control: AC-SEC-PADM-02-02,TC-IDN01-002-S02,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-002,AC-SEC-PADM-07-06,TC-IDN01-002-S03,Proposed,A07,Playwright on the screen
+EPIC-IDN-01,US-IDN01-003,shared control: AC-SEC-PADM-02-01,TC-IDN01-003-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-003,shared control: AC-SEC-PADM-02-02,TC-IDN01-003-S02,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-003,AC-SEC-PADM-08-06,TC-IDN01-003-S03,Proposed,A02,Playwright on the screen
+EPIC-IDN-01,US-IDN01-003,AC-SEC-PADM-08-08,TC-IDN01-003-S04,Proposed,A07,Playwright on the screen
+EPIC-IDN-01,US-IDN01-004,shared control: AC-SEC-PADM-02-01,TC-IDN01-004-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-004,shared control: AC-SEC-PADM-02-02,TC-IDN01-004-S02,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-004,AC-SEC-PADM-09-06,TC-IDN01-004-S03,Proposed,A02,Playwright on the screen
+EPIC-IDN-01,US-IDN01-004,AC-SEC-PADM-09-08,TC-IDN01-004-S04,Proposed,A07,Playwright on the screen
+EPIC-IDN-01,US-IDN01-005,shared control: AC-SEC-PADM-02-01,TC-IDN01-005-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-005,shared control: AC-SEC-PADM-02-02,TC-IDN01-005-S02,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-005,AC-SEC-TADM-07-06,TC-IDN01-005-S03,Proposed,A07,Playwright on the screen
+EPIC-IDN-01,US-IDN01-006,shared control: AC-SEC-PADM-02-01,TC-IDN01-006-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-006,shared control: AC-SEC-PADM-02-02,TC-IDN01-006-S02,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-006,AC-SEC-TADM-08-06,TC-IDN01-006-S03,Proposed,A02,Playwright on the screen
+EPIC-IDN-01,US-IDN01-006,AC-SEC-TADM-08-08,TC-IDN01-006-S04,Proposed,A07,Playwright on the screen
+EPIC-IDN-01,US-IDN01-007,AC-SEC-LGN-01-01,TC-IDN01-007-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-007,AC-SEC-LGN-01-02,TC-IDN01-007-S02,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-008,AC-SEC-PADM-08-01,TC-IDN01-008-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-008,AC-SEC-PADM-08-02,TC-IDN01-008-S02,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-008,AC-SEC-PADM-08-03,TC-IDN01-008-S03,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-008,AC-SEC-PADM-08-04,TC-IDN01-008-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-008,AC-SEC-PADM-08-05,TC-IDN01-008-S05,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-008,AC-SEC-PADM-08-07,TC-IDN01-008-S06,Proposed,A10,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-008,AC-SEC-PADM-08-01,TC-IDN01-008-S07,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-008,AC-SEC-PADM-08-02,TC-IDN01-008-S08,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-008,AC-SEC-PADM-08-03,TC-IDN01-008-S09,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-008,AC-SEC-PADM-08-04,TC-IDN01-008-S10,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-008,AC-SEC-PADM-08-05,TC-IDN01-008-S11,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-008,AC-SEC-PADM-08-07,TC-IDN01-008-S12,Proposed,A10,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-009,AC-SEC-PADM-07-01,TC-IDN01-009-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-009,AC-SEC-PADM-07-02,TC-IDN01-009-S02,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-009,AC-SEC-PADM-07-03,TC-IDN01-009-S03,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-009,AC-SEC-PADM-07-04,TC-IDN01-009-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-009,AC-SEC-PADM-07-05,TC-IDN01-009-S05,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-009,AC-SEC-PADM-07-01,TC-IDN01-009-S06,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-009,AC-SEC-PADM-07-02,TC-IDN01-009-S07,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-009,AC-SEC-PADM-07-03,TC-IDN01-009-S08,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-009,AC-SEC-PADM-07-04,TC-IDN01-009-S09,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-009,AC-SEC-PADM-07-05,TC-IDN01-009-S10,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-009,AC-SEC-IDN-05,TC-IDN01-009-S11,Proposed,A07,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-010,AC-SEC-IDN-01,TC-IDN01-010-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-010,AC-SEC-IDN-02,TC-IDN01-010-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-010,AC-SEC-IDN-03,TC-IDN01-010-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-010,AC-SEC-IDN-04,TC-IDN01-010-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-011,shared control: AC-SEC-ADM-01,TC-IDN01-011-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-011,shared control: AC-SEC-ADM-02,TC-IDN01-011-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-011,shared control: AC-SEC-ADM-03,TC-IDN01-011-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-011,shared control: AC-SEC-ADM-04,TC-IDN01-011-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-012,AC-SEC-PADM-09-01,TC-IDN01-012-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-012,AC-SEC-PADM-09-02,TC-IDN01-012-S02,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-012,AC-SEC-PADM-09-03,TC-IDN01-012-S03,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-012,AC-SEC-PADM-09-04,TC-IDN01-012-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-012,AC-SEC-PADM-09-05,TC-IDN01-012-S05,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-012,AC-SEC-PADM-09-07,TC-IDN01-012-S06,Proposed,A08,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-013,shared control: AC-SEC-ADM-01,TC-IDN01-013-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-013,shared control: AC-SEC-ADM-02,TC-IDN01-013-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-013,shared control: AC-SEC-ADM-03,TC-IDN01-013-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-013,shared control: AC-SEC-ADM-04,TC-IDN01-013-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-015,shared control: AC-SEC-ADM-01,TC-IDN01-015-S01,Proposed,A01,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-015,shared control: AC-SEC-ADM-02,TC-IDN01-015-S02,Proposed,A03,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-015,shared control: AC-SEC-ADM-03,TC-IDN01-015-S03,Proposed,A04,API test (pytest or Jest) against the contract
+EPIC-IDN-01,US-IDN01-015,shared control: AC-SEC-ADM-04,TC-IDN01-015-S04,Proposed,A09,API test (pytest or Jest) against the contract
+EPIC-IDN-01,,,TC-SEC01-IDN01-S90,Proposed,A03,API sweep
+EPIC-IDN-01,,,TC-SEC01-IDN01-S91,Proposed,A01,API
+EPIC-IDN-01,,,TC-SEC01-IDN01-S92,Proposed,A07,API

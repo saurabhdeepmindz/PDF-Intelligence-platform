@@ -1,0 +1,621 @@
+{
+ "title": "Platform Administrator wireframes - review against the IA workflows",
+ "subtitle": "PDF Intelligence Platform · IA V05 (A3, HF code PADM) · Deepmindz presales (solution provider) for KCHSL · 2026-12-10 · for team review",
+ "summary": "I checked 18 workflows (W19-W32, W34, IBW1, IBW5, IBW6) against IA V05 and the 20 platform screens WF-02, 04-22 plus the sign-in and landing, header, menu and the six screens shared with the Tenant Administrator IA. Nearly every human step has a screen; three have none (W24 step 6 who can reach an item, W30 step 5 issue the statement, W32 step 7 version on Health) and the rest of the gaps are missing states (empty, error, refusal, confirmation, read-only). 24 findings need no input and will be built in the high-fidelity screens. 27 decisions need an answer, 17 of them are customer queries already on the wireframes (CQ-01 to CQ-19 except CQ-02, which is closed by P-D13). Shared with the Tenant Administrator review (asked once, here): P-D1, P-D3, P-D4, P-D7, P-D8, P-D11, P-D14, P-D16, P-D17, P-D21, P-D22, P-D23.",
+ "how_to_respond": [
+  "Write your answer in the Team input column (yellow cells). Each cell has a suggested response - keep one option, edit it, or write your own under it.",
+  "Rows marked \"No input needed - will be built in the high-fidelity screens\" are findings that need no decision; the wireframes, the FRD and the HLD are the signed-off baseline and are not changed, so the high-fidelity screens will add what the row says. Comment only if you disagree.",
+  "Questions already asked in the other review are not repeated; they are referenced (P- = Platform Administrator review, T- = Tenant Administrator review). CQ-nn are the customer queries of the wireframes."
+ ],
+ "paths": {
+  "wireframes": "docs/FRD/wireframes (hf-handover.json, ia-v05.html, ia-v06.html)",
+  "workflows": "docs/FRD/workflows (W1-W35, IBW1-IBW6)"
+ },
+ "workflows": [
+  {
+   "id": "W19 Choose or copy a pipeline",
+   "wireframes": "WF-13",
+   "status": "Covered for the tenant steps. The platform administrator's side (W19 note) has only the ready-made editor; a tenant's own pipelines are not drawn. Missing states in P-G16.",
+   "input": "See P-D4, P-D16"
+  },
+  {
+   "id": "W20 Follow and retry a failed job",
+   "wireframes": "WF-14",
+   "status": "Covered (jobs, failed, detail). The workflow is tenant-only; the platform administrator has no step at the re-run limit. States in P-G17.",
+   "input": "See P-D17"
+  },
+  {
+   "id": "W21 Get started as a developer",
+   "wireframes": "WF-20, WF-08",
+   "status": "Covered: guides, sandbox, key creation. The developer's own sign-in (A2) is not drawn (OI-002); sandbox reset state added in P-G22.",
+   "input": "See P-D24"
+  },
+  {
+   "id": "W22 Onboard a tenant",
+   "wireframes": "WF-04, WF-06, WF-05",
+   "status": "Steps 1-7 have screens; tier and region are missing from the create form, name-exists and not-available states are missing (P-G6); the trigger for Active is unclear.",
+   "input": "See P-D10, P-D13, P-D12"
+  },
+  {
+   "id": "W23 Suspend or delete a tenant",
+   "wireframes": "WF-04",
+   "status": "Covered (suspend and delete dialogs). Resume confirmation and the Deleting status are missing (P-G7).",
+   "input": "See P-D9, P-D8"
+  },
+  {
+   "id": "W24 Give a user a role",
+   "wireframes": "WF-07",
+   "status": "Steps 1-4 covered (users, roles, role-edit, mapping). Refusal state not drawn (P-G10); step 6 'who can reach an item and why' has no screen (T-D5).",
+   "input": "See P-D5, P-D6"
+  },
+  {
+   "id": "W25 Create an application key",
+   "wireframes": "WF-08",
+   "status": "Covered (keys, create, created, sso). Cancel confirmation, expired and empty states missing (P-G11).",
+   "input": "See P-D14"
+  },
+  {
+   "id": "W26 Add an AI provider and set fall-back",
+   "wireframes": "WF-10",
+   "status": "Covered (providers, routing, add). Test-failed, provider-down and routing-edit states missing (P-G13).",
+   "input": "See P-D18"
+  },
+  {
+   "id": "W27 Approve a new prompt version",
+   "wireframes": "WF-11, WF-12",
+   "status": "Covered for list, versions and the Quality run. Compare, test result, draft-kept and switch-back states missing (P-G14).",
+   "input": "See P-D19, P-D20"
+  },
+  {
+   "id": "W28 Check platform health",
+   "wireframes": "WF-02, WF-17",
+   "status": "Covered (normal, alert, thresholds, dashboard). Service-down and loading missing; recipients not shown (P-G20).",
+   "input": "See P-D27"
+  },
+  {
+   "id": "W29 Set a plan and quota for a tenant",
+   "wireframes": "WF-15",
+   "status": "Covered (plans, tenant). Timing dialog, conflict and limit-reached missing (P-G18).",
+   "input": "See P-D13"
+  },
+  {
+   "id": "W30 Export usage for billing",
+   "wireframes": "WF-16",
+   "status": "Select, trace and export covered. 'Issue the statement' (step 5), adjustment and running figure missing (P-G19).",
+   "input": "See P-D21, P-D22"
+  },
+  {
+   "id": "W31 Look into an event in the audit trail",
+   "wireframes": "WF-18",
+   "status": "Covered (normal, filtered). Empty and record states missing (P-G21).",
+   "input": "See P-D23"
+  },
+  {
+   "id": "W32 Install and update the platform",
+   "wireframes": "WF-17",
+   "status": "Mostly outside the console (operations guide; M026 has no screens by design). Step 7 asks to confirm the version on Health and Status; no version is shown (P-G20).",
+   "input": "No input needed - see P-G20"
+  },
+  {
+   "id": "W34 Send text to an AI provider and fall back to another",
+   "wireframes": "WF-10",
+   "status": "The platform side is the routing set-up of W26; no separate screen step. Covered.",
+   "input": "No input needed"
+  },
+  {
+   "id": "IBW1 Bring KCHSL onto the platform and process its first document",
+   "wireframes": "WF-04, WF-08, WF-13",
+   "status": "Platform steps covered; the hand-over to the tenant administrator (first sign-in, key, pipeline) is not linked (P-G24).",
+   "input": "See P-D10"
+  },
+  {
+   "id": "IBW5 Month-end usage and billing",
+   "wireframes": "WF-15, WF-17, WF-18, WF-16",
+   "status": "Order of screens covered; no link from the usage records to the audit trail (P-G19).",
+   "input": "No input needed - see P-G19"
+  },
+  {
+   "id": "IBW6 Close down a tenant",
+   "wireframes": "WF-04, WF-24, WF-27, WF-18",
+   "status": "Platform steps covered. The tenant administrator's steps clash with 'a suspended tenant cannot send new work'.",
+   "input": "See P-D8, P-D9"
+  }
+ ],
+ "decisions": [
+  {
+   "id": "P-D1",
+   "decision": "Login placement and landing page per role",
+   "detail": "WF-01 (states Sign in, Sign-in failed, No access) is in neither IA picture as a screen: both pictures start with a 'Login' box and say 'landing page not discussed'; the IA pages list WF-01 under 'Sign in' for both. The wireframe sends an e-mail ending @deepmindz.example to WF-02 and any other e-mail to WF-03 (a mock-up rule only); the FRD proposal is that the e-mail finds the tenant (WF-01 item 2). Shared with the Tenant Administrator review. Who answers: product owner.",
+   "options": [
+    "Accepted - one login set outside both IAs; after sign-in the platform administrator lands on Platform Dashboard (WF-02) and the tenant administrator on Tenant Home (WF-03); the role comes from the account, not from the e-mail domain",
+    "Land on the first menu item instead of the dashboards",
+    "Other: ..."
+   ]
+  },
+  {
+   "id": "P-D2",
+   "decision": "Sign-in service, first sign-in and strong sign-in for platform administrators",
+   "detail": "CQ-01 (WF-01). Assumption: single sign-in with the organisation's own service; a person is created on first sign-in with no rights until a role is given. HLD section 11 adds, as a suggestion, that a platform administrator's sign-in must state a strong method (second factor). Who answers: KCHSL (which service), product owner (strong sign-in).",
+   "options": [
+    "Accepted - as the CQ-01 assumption; the strong sign-in rule applies to platform administrators only (HF shows a 'Stronger sign-in needed' message)",
+    "The strong sign-in rule applies to tenant administrators too",
+    "Other: ..."
+   ]
+  },
+  {
+   "id": "P-D3",
+   "decision": "One person holding both roles (role switcher)",
+   "detail": "Each IA has one role. No role switcher is drawn in the header (only Sign out; a bell exists on the mobile header only); the role selector on the wireframe pages is a review tool. The W19 note and WF-07 / WF-14 show the platform administrator helping a tenant. Shared with the Tenant Administrator review. Who answers: product owner.",
+   "options": [
+    "Accepted - no switcher: one account has one role; the platform administrator works inside a tenant with the tenant picker (P-D4)",
+    "A header role switcher for accounts that hold both roles (landing follows the chosen role; extra state in both shells)",
+    "Other: ..."
+   ]
+  },
+  {
+   "id": "P-D4",
+   "decision": "Working inside one tenant on the shared screens",
+   "detail": "Shared screens WF-07, 08, 13, 14, 16, 18. Only WF-07 has a tenant picker (item 4, open point; 'Change tenant' is not wired); WF-08's subtitle says 'chosen tenant' but draws no picker; WF-13 shows the platform administrator only the ready-made pipelines while the W19 note says the platform administrator may open the screen to help a tenant; WF-14 has a Tenant filter; WF-16 and WF-18 list every tenant. Shared with the Tenant Administrator review. Who answers: product owner.",
+   "options": [
+    "Accepted - one tenant picker (one tenant at a time) on WF-07, WF-08 and the 'My pipelines' tab of WF-13 (read-only there); WF-14, WF-16 and WF-18 stay all-tenant with a tenant filter or column",
+    "A tenant picker in the header of every platform screen",
+    "Other: ..."
+   ]
+  },
+  {
+   "id": "P-D5",
+   "decision": "Standard roles and their rights",
+   "detail": "CQ-03 (WF-07 item 2). Assumption: the six standard roles of the source (Platform Admin, Tenant Admin, Reviewer, Publisher, Viewer, Contributor) with the rights shown; custom roles for anything else. Q-068 left the exact rights to the wireframe stage. Who answers: KCHSL.",
+   "options": [
+    "Accepted - the six standard roles with the rights shown on WF-07; KCHSL marks the ones it will use",
+    "Other: roles and rights to change ..."
+   ]
+  },
+  {
+   "id": "P-D6",
+   "decision": "Where the platform's own staff are managed",
+   "detail": "WF-07 for the platform administrator is titled 'Platform users and roles of every tenant', and only a platform administrator can give the Platform Admin role, but no view of the platform's own staff is drawn (the picker lists tenants). Who answers: product owner.",
+   "options": [
+    "Accepted - same screen: the first entry of the tenant picker is 'Platform (own staff)'; only a platform administrator can give the Platform Admin role",
+    "A separate screen for platform staff (new screen, addendum item)",
+    "Other: ..."
+   ]
+  },
+  {
+   "id": "P-D7",
+   "decision": "Who may change which tenant settings, including retention",
+   "detail": "CQ-04 (WF-05 item 6). The CQ-04 assumption says the platform administrator keeps modules and retention; CQ-24 (WF-27) assumes the tenant sets retention; Q-024 and the W5 note say retention is per tenant; WF-05 item 4 lets the platform administrator edit retention and branding while WF-23 lets the tenant edit branding. One rule is needed for WF-05, WF-23 and WF-27. Shared with the Tenant Administrator review (CQ-24 there). Who answers: KCHSL / product owner.",
+   "options": [
+    "Accepted - tenant administrator: limits within the plan, branding and retention periods (WF-23, WF-27); platform administrator: modules, plan, isolation, region and the 'Who may change what' switches; a field the tenant may not change shows read-only",
+    "The platform administrator keeps retention (as CQ-04 assumes); the policy tab of WF-27 is read-only for the tenant",
+    "Other: ..."
+   ]
+  },
+  {
+   "id": "P-D8",
+   "decision": "What the tenant administrator can do while the tenant is suspended",
+   "detail": "WF-04 item 3: a suspended tenant cannot send new work. IBW6 step 2 and W5 need the tenant administrator to delete, restore or purge documents after the tenant is suspended, and IBW6 says a tenant may ask to return while suspended. The HLD life cycle says Suspended = no new work, data intact. What the tenant administrator sees is not drawn. Shared with the Tenant Administrator review. Who answers: product owner.",
+   "options": [
+    "Accepted - the tenant administrator can still sign in; a banner says 'Suspended - no new documents or jobs'; upload and re-run are off; viewing, restore, removal and the audit trail stay available",
+    "Sign-in is refused while the tenant is suspended; the platform administrator does the IBW6 document steps",
+    "Other: ..."
+   ]
+  },
+  {
+   "id": "P-D9",
+   "decision": "Waiting period before a deleted tenant's data is removed, and who is told",
+   "detail": "WF-04 item 10 (open), W23 note, HLD tenant life cycle (Deleting: can return to Active within the period). Q-066 accepted 'waiting period then removal' without a length. Who answers: KCHSL.",
+   "options": [
+    "Accepted - 30 days (our proposal, not stated), set per tenant; the platform administrator can cancel within the period; the platform administrator group and the tenant administrator are told by e-mail",
+    "Other period: ... days",
+    "Other: ..."
+   ]
+  },
+  {
+   "id": "P-D10",
+   "decision": "When a tenant changes from Onboarding to Active",
+   "detail": "WF-04 statuses are Onboarding, Active and Suspended (FR-152.2); W22 ends 'the tenant is active and ready' without saying what triggers it; the HLD life cycle has no Onboarding state. Who answers: product owner.",
+   "options": [
+    "Accepted - Active when the first tenant administrator has signed in once; until then the row shows Onboarding with 'Send the invitation again'",
+    "The platform administrator sets Active by hand (a button on the row)",
+    "Other: ..."
+   ]
+  },
+  {
+   "id": "P-D11",
+   "decision": "Workspaces (organisation, department, project) in the console",
+   "detail": "FR-155 (release 2). WF-04 has a Workspaces column and its note lists the workspaces tree as not drawn; Q-074 accepted counting usage per workspace and tenant; the HLD has a workspaces collection and a workspace scope in roles. No screen in either IA shows or edits them. This is one of the two console areas without a screen (the other is the tenant's own analytics, T-D11). Shared with the Tenant Administrator review. Who answers: product owner.",
+   "options": [
+    "Accepted - not a Phase 1 console screen: workspaces stay a count on WF-04 and a scope in roles, managed through the API; usage per workspace is a later column",
+    "Add a workspaces tree (platform view under Tenants, tenant view in the tenant menu) - new screens, addendum item",
+    "Other: ..."
+   ]
+  },
+  {
+   "id": "P-D12",
+   "decision": "Regions and backups",
+   "detail": "CQ-05 (WF-06 item 4). Assumption: India first; backups stay in the same region (HLD 14: region decided by each tenant). Who answers: KCHSL.",
+   "options": [
+    "Accepted - India is the only region offered; backups stay in the chosen region",
+    "Other regions to list: ..."
+   ]
+  },
+  {
+   "id": "P-D13",
+   "decision": "Plans offered, what a new tenant starts with, plan limits",
+   "detail": "CQ-13 (WF-15), which also closes CQ-02 (WF-04: the same question, plans at creation and the starting configuration). Assumptions: Trial, Standard and Enterprise; limits set by the platform administrator; a new tenant starts as a copy of the platform defaults on Standard. Who answers: KCHSL.",
+   "options": [
+    "Accepted - Trial, Standard and Enterprise; a new tenant starts on Standard with the platform defaults; KCHSL gives the limits of each plan",
+    "Other plan names or starting plan: ..."
+   ]
+  },
+  {
+   "id": "P-D14",
+   "decision": "First application sign-in method and key lifetime",
+   "detail": "CQ-06 (WF-08 item 5), shared screen (the Tenant Administrator review refers here). Assumption: access keys first, optional expiry date set by the tenant (HLD 11 suggests rotation at least yearly). Who answers: KCHSL.",
+   "options": [
+    "Accepted - access keys first with an optional expiry date; client credential and signed request are listed but cannot be chosen until agreed",
+    "Other method or lifetime: ..."
+   ]
+  },
+  {
+   "id": "P-D15",
+   "decision": "Secure link lifetimes",
+   "detail": "CQ-07 (WF-09 item 2). Assumption: default 15 minutes, longest 24 hours, both set per tenant (Q-069: links last minutes by default). Who answers: KCHSL.",
+   "options": [
+    "Accepted - default 15 minutes, longest 24 hours, per tenant",
+    "Other lifetimes: ..."
+   ]
+  },
+  {
+   "id": "P-D16",
+   "decision": "Ready-made pipelines at the start",
+   "detail": "CQ-08 (WF-13 item 1), shared screen (the Tenant Administrator review refers here). Assumption: three pipelines. Who answers: KCHSL.",
+   "options": [
+    "Accepted - Extract only, Extract and AI structure, Scan to published",
+    "Other list: ..."
+   ]
+  },
+  {
+   "id": "P-D17",
+   "decision": "Retries, who is told, and what happens after the re-run limit",
+   "detail": "CQ-09 (WF-14 item 5, W20, FR-178.4), shared screen. Assumption: three attempts, then the tenant administrator is told. Also: at the re-run limit WF-14 says 'Ask the platform administrator', but the platform administrator has no action for it (W20: the administrator 'seeks support'). Who answers: KCHSL (count, who is told), product owner (platform action).",
+   "options": [
+    "Accepted - three attempts, then the tenant administrator is told; the platform administrator can re-run beyond the limit from WF-14 and the re-run is recorded in the audit trail",
+    "Three attempts and the tenant administrator is told; no re-run beyond the limit (support by contact only)",
+    "Other: ..."
+   ]
+  },
+  {
+   "id": "P-D18",
+   "decision": "AI providers and models first, private models",
+   "detail": "CQ-10 (WF-10 item 1). Assumption: one cloud provider and one private model; the tenant chooses which is used (Q-070). Who answers: KCHSL.",
+   "options": [
+    "Accepted - one cloud provider and one private model, chosen per tenant",
+    "Other providers or models: ..."
+   ]
+  },
+  {
+   "id": "P-D19",
+   "decision": "Who approves a new prompt version",
+   "detail": "CQ-11 (WF-11 item 4). Assumption: the platform administrator approves; a tenant cannot change shared prompts (agrees with Q-071). Who answers: KCHSL.",
+   "options": [
+    "Accepted - the platform administrator approves; tenants cannot change shared prompts",
+    "Other approver: ..."
+   ]
+  },
+  {
+   "id": "P-D20",
+   "decision": "Price tables and the quality bar",
+   "detail": "CQ-12 (WF-12 item 2). Assumption: prices entered by the platform administrator (Q-072); the accuracy bar is set per document type. Who answers: KCHSL.",
+   "options": [
+    "Accepted - prices entered by the platform administrator; the bar is set per document type, KCHSL gives the first values",
+    "Other: ..."
+   ]
+  },
+  {
+   "id": "P-D21",
+   "decision": "Billing export format and fields",
+   "detail": "CQ-14 (WF-16 item 4), shared screen. Assumption: a spreadsheet file with one line per tenant and month, plus a data feed (Q-075: common spreadsheet format first). Who answers: KCHSL.",
+   "options": [
+    "Accepted - spreadsheet, one line per tenant and month; data feed later",
+    "Other format or fields: ..."
+   ]
+  },
+  {
+   "id": "P-D22",
+   "decision": "Does the tenant administrator export its own usage and audit records",
+   "detail": "WF-16 and WF-18 give the tenant administrator 'View' access in the IA pages, yet both draw an Export button for the tenant (own usage, own audit records). W30 and IBW5, which the IA page lists for the tenant's WF-16, are platform administrator workflows with no tenant step. Shared with the Tenant Administrator review. Who answers: product owner.",
+   "options": [
+    "Accepted - the tenant administrator may export only its own usage and audit records; each export is recorded in the audit trail (as drawn)",
+    "View only: no export button for the tenant administrator",
+    "Other: ..."
+   ]
+  },
+  {
+   "id": "P-D23",
+   "decision": "Audit retention and export form",
+   "detail": "CQ-15 (WF-18 item 5), shared screen. Assumption: kept seven years; exported as a spreadsheet file (HLD 19.5). Who answers: KCHSL.",
+   "options": [
+    "Accepted - seven years; spreadsheet export",
+    "Other period or form: ..."
+   ]
+  },
+  {
+   "id": "P-D24",
+   "decision": "Developer portal: public or signed-in customers only",
+   "detail": "CQ-17 (WF-20 item 4). Assumption: signed-in customers only; guides can be made public later. The developer's own sign-in screens (A2) wait for this answer (OI-002). Who answers: KCHSL.",
+   "options": [
+    "Accepted - signed-in customers only; the 'Who may see' switch can make guides public later",
+    "Public from the start"
+   ]
+  },
+  {
+   "id": "P-D25",
+   "decision": "How long an old API version is supported; rate limits per plan",
+   "detail": "CQ-18 (WF-21 item 4). Assumption: twelve months of support (HLD 5.5); limits as on the plans screen. Who answers: KCHSL.",
+   "options": [
+    "Accepted - twelve months after the successor; rate limits as on Plans and Quotas",
+    "Other period: ... months"
+   ]
+  },
+  {
+   "id": "P-D26",
+   "decision": "Clouds, storage and text-recognition engines",
+   "detail": "CQ-19 (WF-22 item 5). Assumption: offline engine for all; one cloud engine only where the tenant allows it; storage on the hosted platform (HLD Option A; the hosting choice itself is an HLD client query). Who answers: KCHSL.",
+   "options": [
+    "Accepted - offline engine for all; one cloud engine only where the tenant allows it; hosted storage",
+    "Other clouds or engines: ..."
+   ]
+  },
+  {
+   "id": "P-D27",
+   "decision": "What the bell shows the platform administrator",
+   "detail": "Q-073 (accepted): alerts go to screen and e-mail first. No bell is drawn on desktop (see P-G3). HLD 5.3 and 7.10: health alerts and a failed retention purge are sent to the platform administrator group. Who answers: product owner.",
+   "suggestion": "open health alerts (FR-180.2); retention purge failed (HLD 5.3); each opens Health and Status or the audit trail"
+  }
+ ],
+ "gaps_intro": "Open points already on the wireframes stay as they are. The gaps below are findings from the workflows, the notes on each wireframe ('what is not drawn'), the IA pages and the HLD; none needs a decision.",
+ "gaps": [
+  {
+   "id": "P-G1",
+   "screen": "WF-01 (login set)",
+   "gap": "The login is in neither IA picture as a screen, and no document names the demo accounts or the landing per role.",
+   "fixed": "HF build will add: One login set with the demo accounts - 'Platform administrator' at an @deepmindz.example address and Meera Shah, Tenant administrator, meera.shah@society.example (name taken from the wireframe sample data) - and the landing as P-D1; states Sign in, Sign-in failed and No access as drawn; the 'error' and 'locked' demo prefixes explained on the page.",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G2",
+   "screen": "WF-01",
+   "gap": "The wireframe note lists session timeout as not drawn; the HLD (section 11) gives 30 minutes of inactivity and a strong sign-in rule for platform administrators.",
+   "fixed": "HF build will add: Two states in the login set: 'expired' (Your session ended, sign in again) and 'strong' (Stronger sign-in needed, per P-D2). The HLD lock-out applies to service-held sessions only, so no lock-out screen is drawn.",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G3",
+   "screen": "All platform screens (header and menu)",
+   "gap": "The desktop header has no bell and no name or role (the mobile header has an empty bell); IA V05 has no role switcher; the landing link repeats the Dashboard.",
+   "fixed": "HF build will add: One shell for all 20 screens: bell (list per P-D27), a user block 'Platform administrator' with Sign out, the nine menu groups of IA V05 exactly as drawn, the active item marked, a mobile drawer; no role switcher (per P-D3).",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G4",
+   "screen": "IA V05 against the wireframes",
+   "gap": "All 20 menu screens are drawn and every IA sub-item is drawn except that 'Set where alerts go' (Health and Status) is drawn as thresholds only. The IA picture still says 'Screen - not shown (to be designed)' and uses S-numbers (S01-S20).",
+   "fixed": "HF build will add: A review page that maps every IA item to its HF id (HF-PADM-nn) and WF number; the alert recipients (screen and e-mail, Q-073) in the 'Alert limits' state.",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G5",
+   "screen": "WF-02 Platform Dashboard",
+   "gap": "States 'No tenants yet', 'Loading' and 'Access denied' are listed as not drawn.",
+   "fixed": "HF build will add: States empty, loading and denied; tile links as drawn (tenants, jobs, documents processed, health).",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G6",
+   "screen": "WF-04 Tenants - New tenant",
+   "gap": "W22 step 3 and WF-06 item 1 say the isolation tier and region are chosen at creation, but the New tenant form has only name, plan, starting configuration and administrator e-mail. The W22 alternatives (name exists; tier or region not available) have no state.",
+   "fixed": "HF build will add: Isolation tier and Data region choices in the New tenant state (region list per P-D12; tiers Shared, Dedicated database and Fully dedicated as on WF-06); states create-duplicate (name already exists), create-unavailable (tier or region not available) and an empty list.",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G7",
+   "screen": "WF-04 Tenants - statuses and dialogs",
+   "gap": "The list shows Onboarding, Active and Suspended; the HLD life cycle has Deleting; Resume has no confirmation state; Onboarding rows cannot send the invitation again (W22 step 7).",
+   "fixed": "HF build will add: Status Deleting with the waiting-period text (P-D9), a resume confirmation state, 'Send the invitation again' on Onboarding rows, the tenant link to WF-05, and the toast 'Invitation sent to <e-mail>'.",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G8",
+   "screen": "WF-05 Tenant Configuration",
+   "gap": "'Unsaved changes warning' and 'validation errors' are listed as not drawn; which fields the tenant may change depends on P-D7.",
+   "fixed": "HF build will add: States unsaved (discard confirmation) and invalid (field errors); the 'Who may change what' switches as in the suggested answer of P-D7; the platform default tag as drawn.",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G9",
+   "screen": "WF-06 Isolation, Keys and Region",
+   "gap": "Add key, plan a tier move and change region exist only as flows; the wireframe note lists them as states not drawn. A key that fails its test is refused, but the refusal has no state.",
+   "fixed": "HF build will add: States add-key, key-test-failed, plan-move and region-change (drawer or confirmation each), next to overview and withdraw.",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G10",
+   "screen": "WF-07 Users and Roles (shared)",
+   "gap": "The platform administrator view (tenant picker, Platform Admin role, title 'every tenant') and the tenant administrator view differ but only one is documented; invite, change role, remove user, refusal (W24: a right the person does not hold cannot be given, FR-161.4) and empty list are not drawn.",
+   "fixed": "HF build will add: The A3 view: 'Viewing' bar with the tenant picker (P-D4, P-D6) and Platform Admin offered in role lists; the A4 view without them (see T-G11); states invite, change-role, remove-user, refused, empty and suspended-access.",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G11",
+   "screen": "WF-08 Sign-in and Application Keys (shared)",
+   "gap": "W25 step 8 ('decide whether the key must be cancelled now') has no cancel-confirmation state; expired key, empty list and a failed single sign-in test are listed as not drawn; the platform administrator view has no tenant picker.",
+   "fixed": "HF build will add: States cancel-confirm, expired (key row), empty and sso-test-failed; the A3 view with the tenant picker per P-D4; the 'shown once' dialog keeps an 'I have saved it' confirmation (W25 alternative: a lost secret means cancel and create again).",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G12",
+   "screen": "WF-09 Security Settings",
+   "gap": "'Rotation in progress' and 'blocked attempts list' are listed as not drawn. No workflow covers this screen.",
+   "fixed": "HF build will add: States rotating and blocked (list of refused addresses) next to settings and the lock-out warning; the review page notes that no workflow covers the screen.",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G13",
+   "screen": "WF-10 AI Providers and Routing",
+   "gap": "W26 step 3 (check the provider can be reached) and the 'cannot reach' alternative have no state; the routing edit (first choice, backup, no fall-back) is a flow only; 'provider down' is listed as not drawn.",
+   "fixed": "HF build will add: States test-failed (add dialog), provider-down (row) and routing-edit (dialog), next to providers, routing and add.",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G14",
+   "screen": "WF-11 Prompt Library",
+   "gap": "W27 steps 2 and 3 and the alternatives (worse results stay a draft; one-step switch back) need compare, test result and switch-back states; the note lists compare and test run result as not drawn.",
+   "fixed": "HF build will add: States compare (two versions side by side), test-result, draft-kept (not approved) and switch-back (confirmation), next to list and versions.",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G15",
+   "screen": "WF-12 AI Cost, Cache and Quality",
+   "gap": "'Budget warning' and 'cache cleared' are listed as not drawn; W27 step 5 (decide whether results are good enough) reads the Quality tab.",
+   "fixed": "HF build will add: States budget-warning and cache-cleared; the Quality tab keeps the 'Run a set' result that W27 reads.",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G16",
+   "screen": "WF-13 Pipelines and Profiles (shared)",
+   "gap": "The platform administrator edits the ready-made pipelines (new platform version); the tenant administrator can only view and copy. 'Step options', 'version history' and 'empty pipeline list' are listed as not drawn; the platform administrator's view of a tenant's own pipelines is not drawn (P-D4).",
+   "fixed": "HF build will add: The A3 view (Edit on ready-made, platform version number) and the A4 view (View and Copy, see T-G13); states step-options, versions and empty; a read-only 'My pipelines' tab for A3 when a tenant is picked.",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G17",
+   "screen": "WF-14 Jobs and Logs (shared)",
+   "gap": "The platform administrator sees every tenant (Tenant filter and column), the tenant administrator its own. 'Scheduled and off-peak jobs' and priority lanes (FR-139) are listed as not drawn; the re-run limit refusal has no state.",
+   "fixed": "HF build will add: The A3 view (Tenant filter and column) and the A4 view (see T-G14); states rerun-limit (refused, per P-D17) and scheduled (off-peak list); the processing log marked read-only.",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G18",
+   "screen": "WF-15 Plans and Quotas",
+   "gap": "W29 step 5 (change at once or at the next period), the conflict when a plan lowers a limit below current use, 'limit reached' and 'plan in use cannot be deleted' have no states.",
+   "fixed": "HF build will add: States change-timing (dialog), conflict (shows the conflict and asks for a start date), limit-reached and plan-in-use, next to plans and tenant.",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G19",
+   "screen": "WF-16 Usage and Billing Export (shared)",
+   "gap": "W30 step 5 ('issue the statement so it cannot change') has no action or state; the adjustment and 'period not complete' alternatives and 'statement being prepared' are not drawn; IBW5 step 3 (any odd count: look into the audit trail) has no link from the records drawer.",
+   "fixed": "HF build will add: States issue-confirm, adjustment, statement-preparing and running-figure (marked 'not final'); a link from the records drawer to Audit Trail (WF-18); the A3 view with Licences and Export for billing; the A4 view (see T-G15, P-D22).",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G20",
+   "screen": "WF-17 Health and Status",
+   "gap": "W32 step 7 asks to confirm the version on Health and Status, but no version is shown; 'service down' and 'loading' are listed as not drawn; alert recipients are not shown (Q-073).",
+   "fixed": "HF build will add: A 'Running version and last update' line (W32 step 7, FR-196); states service-down and loading; the recipients (screen and e-mail) in the Alert limits state.",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G21",
+   "screen": "WF-18 Audit Trail (shared)",
+   "gap": "'No results' and 'loading' are not drawn; the record detail is a drawer without a state id.",
+   "fixed": "HF build will add: States empty, loading and record (read-only drawer); the A3 view with the Tenant column and 'Platform' rows; the A4 view see T-G16.",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G22",
+   "screen": "WF-19, WF-20, WF-21, WF-22",
+   "gap": "Listed as not drawn: no data yet (WF-19), empty guides list (WF-20), version ending soon (WF-21), connection failed (WF-22). No workflow covers WF-19, WF-21 and WF-22. WF-19 is platform-only; the tenant's own view is T-D11.",
+   "fixed": "HF build will add: States no-data, empty, ending-soon and connection-failed; the sandbox reset confirmation (W21 alternative) as a state; the review page notes which screens have no workflow.",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G23",
+   "screen": "Read-only and locked states (platform screens)",
+   "gap": "Only the lock-out warning is drawn as a locked state; other read-only cases follow from the notes but are not marked.",
+   "fixed": "HF build will add: A visible 'Read only: <reason>' mark where the notes say so: approved prompt versions, issued statements, the processing log, audit records, a key after cancelling, and the data of a Deleting tenant.",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  },
+  {
+   "id": "P-G24",
+   "screen": "Hand-overs to the Tenant Administrator IA",
+   "gap": "The hand-overs exist in the workflows but not on the screens: invite the first administrator (W22), a suspended or deleting tenant (W23, IBW6), the plan and limits the tenant sees, 'ask the platform administrator' messages on tenant screens.",
+   "fixed": "HF build will add: After New tenant, a link to the tenant set's first-sign-in page (Tenant Home, empty state); links from WF-04 rows and the dashboard to the tenant set; the banner texts of P-D8; all links checked across both folders.",
+   "input": "No input needed - will be built in the high-fidelity screens"
+  }
+ ],
+ "dependencies": [
+  {
+   "ia": "00 Login (WF-01)",
+   "screens": "WF-01 states, demo accounts",
+   "why": "Landing per role and the session and strong sign-in states.",
+   "input": "See P-D1, P-D2"
+  },
+  {
+   "ia": "06 Tenant Administrator (V06)",
+   "screens": "WF-03, WF-07, 08, 13, 14, 16, 18",
+   "why": "Six screens are shared; the tenant set must show the tenant side of each (see the Tenant Administrator review, T-G for each).",
+   "input": "See P-D4, P-D7, P-D22"
+  },
+  {
+   "ia": "06 Tenant Administrator (V06)",
+   "screens": "WF-03 empty state, suspended banner",
+   "why": "Hand-over of IBW1 (first sign-in of the invited administrator) and IBW6 (suspended or deleting tenant).",
+   "input": "See P-D10, P-D8, P-D9"
+  },
+  {
+   "ia": "06 Tenant Administrator (V06)",
+   "screens": "WF-19 tenant view, WF-27 retention, workspaces",
+   "why": "Tenant analytics and retention rules touch platform screens WF-19 and WF-05; workspaces touch WF-04.",
+   "input": "See T-D11, P-D7, P-D11"
+  },
+  {
+   "ia": "Client-side stream (A5, A6, A7)",
+   "screens": "Reviewer, publisher, reader, auditor screens",
+   "why": "The HLD lets the auditor (A7) read the audit trail; the screens are drawn later (OI-001, OI-004). Nothing to draw now.",
+   "input": "No input needed"
+  },
+  {
+   "ia": "Developer portal sign-in (A2)",
+   "screens": "Developer's own sign-in",
+   "why": "Waits for the portal access answer (OI-002).",
+   "input": "See P-D24"
+  },
+  {
+   "ia": "Operations guide (M026)",
+   "screens": "Install and update (W32)",
+   "why": "Outside the console by design; only the version line on Health and Status is on a console screen.",
+   "input": "No input needed - see P-G20"
+  }
+ ],
+ "changes_intro": "No wireframe, FRD, HLD or site file was changed: they were baselined at S08. This table lists what the high-fidelity build will add on top; nothing needs to be done to the wireframes.",
+ "changes": [
+  {
+   "wireframe": "All 20 platform screens",
+   "change": "Wireframes and FRD are the S08 baseline and were not changed. The HF build adds the shell (header with bell and user block, menu per IA V05), the states listed in section 3 and a review strip per screen.",
+   "also": "-"
+  },
+  {
+   "wireframe": "WF-04 Tenants",
+   "change": "HF adds tier and region to New tenant, status Deleting, resume and invitation states (P-G6, P-G7).",
+   "also": "-"
+  },
+  {
+   "wireframe": "WF-16 Usage and Billing Export",
+   "change": "HF adds issue, adjustment and running-figure states (P-G19).",
+   "also": "Tenant Administrator set (view)"
+  },
+  {
+   "wireframe": "WF-17 Health and Status",
+   "change": "HF adds the version line, service-down, loading and alert recipients (P-G20).",
+   "also": "-"
+  },
+  {
+   "wireframe": "WF-01 Login",
+   "change": "HF adds the demo accounts, expired and strong sign-in states (P-G1, P-G2).",
+   "also": "Tenant Administrator set"
+  }
+ ]
+}

@@ -1,0 +1,595 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="10560" height="2084" viewBox="0 0 10560 2084" font-family="Inter, Segoe UI, Arial, sans-serif"><title>Information architecture - Platform Administrator</title><defs><style>@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:200 900;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:200 900;src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Inter';font-style:italic;font-display:swap;font-weight:200 900;src:url(fonts/inter-latin-wght-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Inter';font-style:italic;font-display:swap;font-weight:200 900;src:url(fonts/inter-latin-ext-wght-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Source Serif 4';font-style:normal;font-display:swap;font-weight:200 900;src:url(fonts/source-serif-4-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Source Serif 4';font-style:normal;font-display:swap;font-weight:200 900;src:url(fonts/source-serif-4-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Source Serif 4';font-style:italic;font-display:swap;font-weight:200 900;src:url(fonts/source-serif-4-latin-wght-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Source Serif 4';font-style:italic;font-display:swap;font-weight:200 900;src:url(fonts/source-serif-4-latin-ext-wght-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style></defs><rect width="10560" height="2084" fill="#fff"/><rect x="20.0" y="20.0" width="10520.0" height="2044.0" rx="0" fill="none" stroke="#CFCFCF" stroke-width="2"/>
+<path d="M5280.0,388 V432" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5271.0,422 L5280.0,432 L5289.0,422" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5280.0,528 V572" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5271.0,562 L5280.0,572 L5289.0,562" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5280.0,800 V862" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250.0,862 H9530.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250.0,862 V914" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M241.0,904 L250.0,914 L259.0,904" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1410.0,862 V914" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1401.0,904 L1410.0,914 L1419.0,904" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2570.0,862 V914" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2561.0,904 L2570.0,914 L2579.0,904" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3730.0,862 V914" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3721.0,904 L3730.0,914 L3739.0,904" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4890.0,862 V914" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4881.0,904 L4890.0,914 L4899.0,904" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6050.0,862 V914" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6041.0,904 L6050.0,914 L6059.0,904" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7210.0,862 V914" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7201.0,904 L7210.0,914 L7219.0,904" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8370.0,862 V914" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8361.0,904 L8370.0,914 L8379.0,904" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9530.0,862 V914" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9521.0,904 L9530.0,914 L9539.0,904" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90,954 H94 Q78,954 78,970 V1738.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M78,1100.0 Q78,1116.0 94,1116.0 H122" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112,1107.0 L122,1116.0 L112,1125.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M78,1474.0 Q78,1490.0 94,1490.0 H122" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112,1481.0 L122,1490.0 L112,1499.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M78,1738.0 Q78,1754.0 94,1754.0 H122" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112,1745.0 L122,1754.0 L112,1763.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1250,954 H1254 Q1238,954 1238,970 V1782.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1238,1100.0 Q1238,1116.0 1254,1116.0 H1282" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1272,1107.0 L1282,1116.0 L1272,1125.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1238,1408.0 Q1238,1424.0 1254,1424.0 H1282" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1272,1415.0 L1282,1424.0 L1272,1433.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1238,1782.0 Q1238,1798.0 1254,1798.0 H1282" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1272,1789.0 L1282,1798.0 L1272,1807.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2410,954 H2414 Q2398,954 2398,970 V1694.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2398,1100.0 Q2398,1116.0 2414,1116.0 H2442" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2432,1107.0 L2442,1116.0 L2432,1125.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2398,1408.0 Q2398,1424.0 2414,1424.0 H2442" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2432,1415.0 L2442,1424.0 L2432,1433.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2398,1694.0 Q2398,1710.0 2414,1710.0 H2442" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2432,1701.0 L2442,1710.0 L2432,1719.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3570,954 H3574 Q3558,954 3558,970 V1474.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3558,1100.0 Q3558,1116.0 3574,1116.0 H3602" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3592,1107.0 L3602,1116.0 L3592,1125.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3558,1474.0 Q3558,1490.0 3574,1490.0 H3602" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3592,1481.0 L3602,1490.0 L3592,1499.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4730,954 H4734 Q4718,954 4718,970 V1408.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4718,1100.0 Q4718,1116.0 4734,1116.0 H4762" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4752,1107.0 L4762,1116.0 L4752,1125.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4718,1408.0 Q4718,1424.0 4734,1424.0 H4762" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4752,1415.0 L4762,1424.0 L4752,1433.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5890,954 H5894 Q5878,954 5878,970 V1100.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5878,1100.0 Q5878,1116.0 5894,1116.0 H5922" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5912,1107.0 L5922,1116.0 L5912,1125.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7050,954 H7054 Q7038,954 7038,970 V1342.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7038,1100.0 Q7038,1116.0 7054,1116.0 H7082" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7072,1107.0 L7082,1116.0 L7072,1125.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7038,1342.0 Q7038,1358.0 7054,1358.0 H7082" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7072,1349.0 L7082,1358.0 L7072,1367.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8210,954 H8214 Q8198,954 8198,970 V1100.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8198,1100.0 Q8198,1116.0 8214,1116.0 H8242" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8232,1107.0 L8242,1116.0 L8232,1125.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9370,954 H9374 Q9358,954 9358,970 V1408.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9358,1100.0 Q9358,1116.0 9374,1116.0 H9402" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9392,1107.0 L9402,1116.0 L9392,1125.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9358,1408.0 Q9358,1424.0 9374,1424.0 H9402" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9392,1415.0 L9402,1424.0 L9392,1433.0" fill="none" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40.0" y="62.0" font-size="30" fill="#1B3A5C" font-weight="bold" text-anchor="start">Information architecture - Platform Administrator</text>
+<text x="40.0" y="96.0" font-size="17" fill="#555" font-weight="normal" text-anchor="start">Menus and screens of the platform administrator in the administration console.</text>
+<rect x="40.0" y="130.0" width="34.0" height="22.0" rx="4" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="86.0" y="147.0" font-size="15" fill="#333" font-weight="normal" text-anchor="start">menu / screen and what the user can do there</text>
+<rect x="40.0" y="164.0" width="34.0" height="22.0" rx="4" fill="#CFEFD6" stroke="none" stroke-width="1.6"/>
+<text x="86.0" y="181.0" font-size="15" fill="#333" font-weight="normal" text-anchor="start">where it is defined in the FRD, and the screen or figure that shows it</text>
+<text x="40.0" y="220.0" font-size="15" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm</text>
+<text x="200.0" y="220.0" font-size="15" fill="#333" font-weight="normal" text-anchor="start">= assembled by the analyst or taken from a source document; to be confirmed with the client</text>
+<text x="40.0" y="246.0" font-size="15" fill="#222" font-weight="bold" text-anchor="start">Screen - not shown</text>
+<text x="200.0" y="246.0" font-size="15" fill="#333" font-weight="normal" text-anchor="start">= no screen or wireframe yet</text>
+<rect x="5170.0" y="300.0" width="220.0" height="80.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="5280.0" y="348.0" font-size="19" fill="#222" font-weight="normal" text-anchor="middle">Start</text>
+<rect x="5110.0" y="440.0" width="340.0" height="80.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="5280.0" y="488.0" font-size="19" fill="#222" font-weight="normal" text-anchor="middle">Platform Administrator Login</text>
+<rect x="4840.0" y="580.0" width="880.0" height="212.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="4876.0" y="626.0" font-size="19" fill="#222" font-weight="bold" text-anchor="start">Platform Dashboard</text>
+<text x="4876.0" y="652.0" font-size="14" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm: landing page not discussed</text>
+<circle cx="4890.0" cy="679" r="3" fill="#222"/>
+<text x="4904.0" y="684.0" font-size="16" fill="#222" font-weight="normal" text-anchor="start">Tenants and their status - FR-176</text>
+<circle cx="4890.0" cy="703" r="3" fill="#222"/>
+<text x="4904.0" y="708.0" font-size="16" fill="#222" font-weight="normal" text-anchor="start">Jobs running, waiting and failed - FR-176</text>
+<circle cx="4890.0" cy="727" r="3" fill="#222"/>
+<text x="4904.0" y="732.0" font-size="16" fill="#222" font-weight="normal" text-anchor="start">Usage against plans - FR-181</text>
+<circle cx="4890.0" cy="751" r="3" fill="#222"/>
+<text x="4904.0" y="756.0" font-size="16" fill="#222" font-weight="normal" text-anchor="start">Health of the services and alerts - FR-180</text>
+<rect x="90.0" y="922.0" width="320.0" height="64.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="250.0" y="952.0" font-size="17" fill="#222" font-weight="normal" text-anchor="middle">Tenants</text>
+<text x="250.0" y="974.0" font-size="13.5" fill="#555" font-weight="normal" text-anchor="middle">M020  ·  Section 24</text>
+<rect x="130.0" y="1036.0" width="540.0" height="164.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="150.0" y="1074.0" font-size="16.5" fill="#222" font-weight="bold" text-anchor="start">Tenants</text>
+<text x="150.0" y="1096.0" font-size="13.5" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm</text>
+<circle cx="162" cy="1113" r="2.6" fill="#222"/>
+<text x="174.0" y="1118.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Create a tenant and set it up</text>
+<circle cx="162" cy="1135" r="2.6" fill="#222"/>
+<text x="174.0" y="1140.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Suspend, resume or delete a tenant</text>
+<circle cx="162" cy="1157" r="2.6" fill="#222"/>
+<text x="174.0" y="1162.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">See each tenant at a glance</text>
+<rect x="710.0" y="1036.0" width="420.0" height="328.0" rx="8" fill="#CFEFD6" stroke="none" stroke-width="1.6"/>
+<text x="730.0" y="1074.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">FRD</text>
+<circle cx="742" cy="1091" r="2.6" fill="#0d2a12"/>
+<text x="754.0" y="1096.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 24.3 - FR-152</text>
+<circle cx="742" cy="1113" r="2.6" fill="#0d2a12"/>
+<text x="754.0" y="1118.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 24.6 - FR-155</text>
+<text x="730.0" y="1140.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Screen</text>
+<circle cx="742" cy="1157" r="2.6" fill="#0d2a12"/>
+<text x="754.0" y="1162.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">S01 Tenants</text>
+<text x="730.0" y="1184.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Wireframe</text>
+<circle cx="742" cy="1201" r="2.6" fill="#0d2a12"/>
+<text x="754.0" y="1206.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">WF-04 Tenants</text>
+<text x="730.0" y="1228.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Workflows</text>
+<circle cx="742" cy="1245" r="2.6" fill="#0d2a12"/>
+<text x="754.0" y="1250.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">W22 Onboard a tenant</text>
+<circle cx="742" cy="1267" r="2.6" fill="#0d2a12"/>
+<text x="754.0" y="1272.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">W23 Suspend or delete a tenant</text>
+<circle cx="742" cy="1289" r="2.6" fill="#0d2a12"/>
+<text x="754.0" y="1294.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">IBW1 Bring KCHSL onto the platform and</text>
+<text x="754.0" y="1316.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">process its first document</text>
+<circle cx="742" cy="1333" r="2.6" fill="#0d2a12"/>
+<text x="754.0" y="1338.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">IBW6 Close down a tenant</text>
+<rect x="130.0" y="1410.0" width="540.0" height="142.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="150.0" y="1448.0" font-size="16.5" fill="#222" font-weight="bold" text-anchor="start">Tenant Configuration</text>
+<text x="150.0" y="1470.0" font-size="13.5" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm</text>
+<circle cx="162" cy="1487" r="2.6" fill="#222"/>
+<text x="174.0" y="1492.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Set the limits, features and defaults of a tenant</text>
+<circle cx="162" cy="1509" r="2.6" fill="#222"/>
+<text x="174.0" y="1514.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Decide which settings a tenant administrator may change</text>
+<rect x="710.0" y="1410.0" width="420.0" height="218.0" rx="8" fill="#CFEFD6" stroke="none" stroke-width="1.6"/>
+<text x="730.0" y="1448.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">FRD</text>
+<circle cx="742" cy="1465" r="2.6" fill="#0d2a12"/>
+<text x="754.0" y="1470.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 24.5 - FR-154</text>
+<text x="730.0" y="1492.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Screen</text>
+<circle cx="742" cy="1509" r="2.6" fill="#0d2a12"/>
+<text x="754.0" y="1514.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">S02 Tenant Configuration</text>
+<text x="730.0" y="1536.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Wireframe</text>
+<circle cx="742" cy="1553" r="2.6" fill="#0d2a12"/>
+<text x="754.0" y="1558.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">WF-05 Tenant Configuration</text>
+<text x="730.0" y="1580.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Workflows</text>
+<circle cx="742" cy="1597" r="2.6" fill="#0d2a12"/>
+<text x="754.0" y="1602.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">W22 Onboard a tenant</text>
+<rect x="130.0" y="1674.0" width="540.0" height="164.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="150.0" y="1712.0" font-size="16.5" fill="#222" font-weight="bold" text-anchor="start">Isolation, Keys and Region</text>
+<text x="150.0" y="1734.0" font-size="13.5" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm</text>
+<circle cx="162" cy="1751" r="2.6" fill="#222"/>
+<text x="174.0" y="1756.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Choose the isolation tier of a tenant</text>
+<circle cx="162" cy="1773" r="2.6" fill="#222"/>
+<text x="174.0" y="1778.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Link a tenant to its own encryption keys</text>
+<circle cx="162" cy="1795" r="2.6" fill="#222"/>
+<text x="174.0" y="1800.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Choose the data region</text>
+<rect x="710.0" y="1674.0" width="420.0" height="284.0" rx="8" fill="#CFEFD6" stroke="none" stroke-width="1.6"/>
+<text x="730.0" y="1712.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">FRD</text>
+<circle cx="742" cy="1729" r="2.6" fill="#0d2a12"/>
+<text x="754.0" y="1734.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 24.4 - FR-153</text>
+<circle cx="742" cy="1751" r="2.6" fill="#0d2a12"/>
+<text x="754.0" y="1756.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 24.7 - FR-156</text>
+<circle cx="742" cy="1773" r="2.6" fill="#0d2a12"/>
+<text x="754.0" y="1778.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 24.8 - FR-157</text>
+<circle cx="742" cy="1795" r="2.6" fill="#0d2a12"/>
+<text x="754.0" y="1800.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 24.9 - FR-158</text>
+<text x="730.0" y="1822.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Screen</text>
+<circle cx="742" cy="1839" r="2.6" fill="#0d2a12"/>
+<text x="754.0" y="1844.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">S03 Isolation, Keys and Region</text>
+<text x="730.0" y="1866.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Wireframe</text>
+<circle cx="742" cy="1883" r="2.6" fill="#0d2a12"/>
+<text x="754.0" y="1888.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">WF-06 Isolation, Keys and Region</text>
+<text x="730.0" y="1910.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Workflows</text>
+<circle cx="742" cy="1927" r="2.6" fill="#0d2a12"/>
+<text x="754.0" y="1932.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">W22 Onboard a tenant</text>
+<rect x="1250.0" y="922.0" width="320.0" height="64.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="1410.0" y="952.0" font-size="17" fill="#222" font-weight="normal" text-anchor="middle">Access and Security</text>
+<text x="1410.0" y="974.0" font-size="13.5" fill="#555" font-weight="normal" text-anchor="middle">M021  ·  Section 25</text>
+<rect x="1290.0" y="1036.0" width="540.0" height="142.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="1310.0" y="1074.0" font-size="16.5" fill="#222" font-weight="bold" text-anchor="start">Users and Roles</text>
+<text x="1310.0" y="1096.0" font-size="13.5" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm</text>
+<circle cx="1322" cy="1113" r="2.6" fill="#222"/>
+<text x="1334.0" y="1118.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Add platform users and give them roles</text>
+<circle cx="1322" cy="1135" r="2.6" fill="#222"/>
+<text x="1334.0" y="1140.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Map the roles of a host application</text>
+<rect x="1870.0" y="1036.0" width="420.0" height="262.0" rx="8" fill="#CFEFD6" stroke="none" stroke-width="1.6"/>
+<text x="1890.0" y="1074.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">FRD</text>
+<circle cx="1902" cy="1091" r="2.6" fill="#0d2a12"/>
+<text x="1914.0" y="1096.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 25.5 - FR-161</text>
+<circle cx="1902" cy="1113" r="2.6" fill="#0d2a12"/>
+<text x="1914.0" y="1118.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 25.6 - FR-162</text>
+<circle cx="1902" cy="1135" r="2.6" fill="#0d2a12"/>
+<text x="1914.0" y="1140.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 25.7 - FR-163</text>
+<text x="1890.0" y="1162.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Screen</text>
+<circle cx="1902" cy="1179" r="2.6" fill="#0d2a12"/>
+<text x="1914.0" y="1184.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">S04 Users and Roles</text>
+<text x="1890.0" y="1206.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Wireframe</text>
+<circle cx="1902" cy="1223" r="2.6" fill="#0d2a12"/>
+<text x="1914.0" y="1228.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">WF-07 Users and Roles</text>
+<text x="1890.0" y="1250.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Workflows</text>
+<circle cx="1902" cy="1267" r="2.6" fill="#0d2a12"/>
+<text x="1914.0" y="1272.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">W24 Give a user a role</text>
+<rect x="1290.0" y="1344.0" width="540.0" height="142.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="1310.0" y="1382.0" font-size="16.5" fill="#222" font-weight="bold" text-anchor="start">Sign-in and Application Keys</text>
+<text x="1310.0" y="1404.0" font-size="13.5" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm</text>
+<circle cx="1322" cy="1421" r="2.6" fill="#222"/>
+<text x="1334.0" y="1426.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Create and withdraw application keys</text>
+<circle cx="1322" cy="1443" r="2.6" fill="#222"/>
+<text x="1334.0" y="1448.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Set up single sign-in</text>
+<rect x="1870.0" y="1344.0" width="420.0" height="328.0" rx="8" fill="#CFEFD6" stroke="none" stroke-width="1.6"/>
+<text x="1890.0" y="1382.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">FRD</text>
+<circle cx="1902" cy="1399" r="2.6" fill="#0d2a12"/>
+<text x="1914.0" y="1404.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 25.3 - FR-159</text>
+<circle cx="1902" cy="1421" r="2.6" fill="#0d2a12"/>
+<text x="1914.0" y="1426.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 25.4 - FR-160</text>
+<circle cx="1902" cy="1443" r="2.6" fill="#0d2a12"/>
+<text x="1914.0" y="1448.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 23.7 - FR-147</text>
+<text x="1890.0" y="1470.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Screen</text>
+<circle cx="1902" cy="1487" r="2.6" fill="#0d2a12"/>
+<text x="1914.0" y="1492.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">S05 Sign-in and Application Keys</text>
+<text x="1890.0" y="1514.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Wireframe</text>
+<circle cx="1902" cy="1531" r="2.6" fill="#0d2a12"/>
+<text x="1914.0" y="1536.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">WF-08 Sign-in and Application Keys</text>
+<text x="1890.0" y="1558.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Workflows</text>
+<circle cx="1902" cy="1575" r="2.6" fill="#0d2a12"/>
+<text x="1914.0" y="1580.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">W21 Get started as a developer</text>
+<circle cx="1902" cy="1597" r="2.6" fill="#0d2a12"/>
+<text x="1914.0" y="1602.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">W25 Create an application key</text>
+<circle cx="1902" cy="1619" r="2.6" fill="#0d2a12"/>
+<text x="1914.0" y="1624.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">IBW1 Bring KCHSL onto the platform and</text>
+<text x="1914.0" y="1646.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">process its first document</text>
+<rect x="1290.0" y="1718.0" width="540.0" height="164.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="1310.0" y="1756.0" font-size="16.5" fill="#222" font-weight="bold" text-anchor="start">Security Settings</text>
+<text x="1310.0" y="1778.0" font-size="13.5" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm</text>
+<circle cx="1322" cy="1795" r="2.6" fill="#222"/>
+<text x="1334.0" y="1800.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Set encryption options</text>
+<circle cx="1322" cy="1817" r="2.6" fill="#222"/>
+<text x="1334.0" y="1822.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Set link lifetimes</text>
+<circle cx="1322" cy="1839" r="2.6" fill="#222"/>
+<text x="1334.0" y="1844.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Set network allow-lists</text>
+<rect x="1870.0" y="1718.0" width="420.0" height="218.0" rx="8" fill="#CFEFD6" stroke="none" stroke-width="1.6"/>
+<text x="1890.0" y="1756.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">FRD</text>
+<circle cx="1902" cy="1773" r="2.6" fill="#0d2a12"/>
+<text x="1914.0" y="1778.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 25.8 - FR-164</text>
+<circle cx="1902" cy="1795" r="2.6" fill="#0d2a12"/>
+<text x="1914.0" y="1800.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 25.9 - FR-165</text>
+<circle cx="1902" cy="1817" r="2.6" fill="#0d2a12"/>
+<text x="1914.0" y="1822.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 25.10 - FR-166</text>
+<text x="1890.0" y="1844.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Screen</text>
+<circle cx="1902" cy="1861" r="2.6" fill="#0d2a12"/>
+<text x="1914.0" y="1866.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">S06 Security Settings</text>
+<text x="1890.0" y="1888.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Wireframe</text>
+<circle cx="1902" cy="1905" r="2.6" fill="#0d2a12"/>
+<text x="1914.0" y="1910.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">WF-09 Security Settings</text>
+<rect x="2410.0" y="922.0" width="320.0" height="64.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="2570.0" y="952.0" font-size="17" fill="#222" font-weight="normal" text-anchor="middle">AI Models</text>
+<text x="2570.0" y="974.0" font-size="13.5" fill="#555" font-weight="normal" text-anchor="middle">M022  ·  Section 26</text>
+<rect x="2450.0" y="1036.0" width="540.0" height="142.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="2470.0" y="1074.0" font-size="16.5" fill="#222" font-weight="bold" text-anchor="start">AI Providers and Routing</text>
+<text x="2470.0" y="1096.0" font-size="13.5" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm</text>
+<circle cx="2482" cy="1113" r="2.6" fill="#222"/>
+<text x="2494.0" y="1118.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Add AI providers and locally run models</text>
+<circle cx="2482" cy="1135" r="2.6" fill="#222"/>
+<text x="2494.0" y="1140.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Set routing and fall-back</text>
+<rect x="3030.0" y="1036.0" width="420.0" height="262.0" rx="8" fill="#CFEFD6" stroke="none" stroke-width="1.6"/>
+<text x="3050.0" y="1074.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">FRD</text>
+<circle cx="3062" cy="1091" r="2.6" fill="#0d2a12"/>
+<text x="3074.0" y="1096.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 26.3 - FR-167</text>
+<circle cx="3062" cy="1113" r="2.6" fill="#0d2a12"/>
+<text x="3074.0" y="1118.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 26.4 - FR-168</text>
+<circle cx="3062" cy="1135" r="2.6" fill="#0d2a12"/>
+<text x="3074.0" y="1140.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 26.5 - FR-169</text>
+<text x="3050.0" y="1162.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Screen</text>
+<circle cx="3062" cy="1179" r="2.6" fill="#0d2a12"/>
+<text x="3074.0" y="1184.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">S07 AI Providers and Routing</text>
+<text x="3050.0" y="1206.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Wireframe</text>
+<circle cx="3062" cy="1223" r="2.6" fill="#0d2a12"/>
+<text x="3074.0" y="1228.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">WF-10 AI Providers and Routing</text>
+<text x="3050.0" y="1250.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Workflows</text>
+<circle cx="3062" cy="1267" r="2.6" fill="#0d2a12"/>
+<text x="3074.0" y="1272.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">W26 Add an AI provider and set fall-back</text>
+<rect x="2450.0" y="1344.0" width="540.0" height="142.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="2470.0" y="1382.0" font-size="16.5" fill="#222" font-weight="bold" text-anchor="start">Prompt Library</text>
+<text x="2470.0" y="1404.0" font-size="13.5" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm</text>
+<circle cx="2482" cy="1421" r="2.6" fill="#222"/>
+<text x="2494.0" y="1426.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Review and version prompts</text>
+<circle cx="2482" cy="1443" r="2.6" fill="#222"/>
+<text x="2494.0" y="1448.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Approve a prompt for use</text>
+<rect x="3030.0" y="1344.0" width="420.0" height="240.0" rx="8" fill="#CFEFD6" stroke="none" stroke-width="1.6"/>
+<text x="3050.0" y="1382.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">FRD</text>
+<circle cx="3062" cy="1399" r="2.6" fill="#0d2a12"/>
+<text x="3074.0" y="1404.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 26.6 - FR-170</text>
+<circle cx="3062" cy="1421" r="2.6" fill="#0d2a12"/>
+<text x="3074.0" y="1426.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 26.7 - FR-171</text>
+<text x="3050.0" y="1448.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Screen</text>
+<circle cx="3062" cy="1465" r="2.6" fill="#0d2a12"/>
+<text x="3074.0" y="1470.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">S08 Prompt Library</text>
+<text x="3050.0" y="1492.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Wireframe</text>
+<circle cx="3062" cy="1509" r="2.6" fill="#0d2a12"/>
+<text x="3074.0" y="1514.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">WF-11 Prompt Library</text>
+<text x="3050.0" y="1536.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Workflows</text>
+<circle cx="3062" cy="1553" r="2.6" fill="#0d2a12"/>
+<text x="3074.0" y="1558.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">W27 Approve a new prompt version</text>
+<rect x="2450.0" y="1630.0" width="540.0" height="164.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="2470.0" y="1668.0" font-size="16.5" fill="#222" font-weight="bold" text-anchor="start">AI Cost, Cache and Quality</text>
+<text x="2470.0" y="1690.0" font-size="13.5" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm</text>
+<circle cx="2482" cy="1707" r="2.6" fill="#222"/>
+<text x="2494.0" y="1712.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">See AI cost by tenant</text>
+<circle cx="2482" cy="1729" r="2.6" fill="#222"/>
+<text x="2494.0" y="1734.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">See cache use and quality benchmarks</text>
+<circle cx="2482" cy="1751" r="2.6" fill="#222"/>
+<text x="2494.0" y="1756.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Set guardrails</text>
+<rect x="3030.0" y="1630.0" width="420.0" height="284.0" rx="8" fill="#CFEFD6" stroke="none" stroke-width="1.6"/>
+<text x="3050.0" y="1668.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">FRD</text>
+<circle cx="3062" cy="1685" r="2.6" fill="#0d2a12"/>
+<text x="3074.0" y="1690.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 26.8 - FR-172</text>
+<circle cx="3062" cy="1707" r="2.6" fill="#0d2a12"/>
+<text x="3074.0" y="1712.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 26.9 - FR-173</text>
+<circle cx="3062" cy="1729" r="2.6" fill="#0d2a12"/>
+<text x="3074.0" y="1734.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 26.10 - FR-174</text>
+<circle cx="3062" cy="1751" r="2.6" fill="#0d2a12"/>
+<text x="3074.0" y="1756.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 26.11 - FR-175</text>
+<text x="3050.0" y="1778.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Screen</text>
+<circle cx="3062" cy="1795" r="2.6" fill="#0d2a12"/>
+<text x="3074.0" y="1800.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">S09 AI Cost, Cache and Quality</text>
+<text x="3050.0" y="1822.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Wireframe</text>
+<circle cx="3062" cy="1839" r="2.6" fill="#0d2a12"/>
+<text x="3074.0" y="1844.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">WF-12 AI Cost, Cache and Quality</text>
+<text x="3050.0" y="1866.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Workflows</text>
+<circle cx="3062" cy="1883" r="2.6" fill="#0d2a12"/>
+<text x="3074.0" y="1888.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">W27 Approve a new prompt version</text>
+<rect x="3570.0" y="922.0" width="320.0" height="64.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="3730.0" y="952.0" font-size="17" fill="#222" font-weight="normal" text-anchor="middle">Processing</text>
+<text x="3730.0" y="974.0" font-size="13.5" fill="#555" font-weight="normal" text-anchor="middle">M018  ·  Section 22</text>
+<rect x="3610.0" y="1036.0" width="540.0" height="164.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="3630.0" y="1074.0" font-size="16.5" fill="#222" font-weight="bold" text-anchor="start">Pipelines and Profiles</text>
+<text x="3630.0" y="1096.0" font-size="13.5" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm</text>
+<circle cx="3642" cy="1113" r="2.6" fill="#222"/>
+<text x="3654.0" y="1118.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Choose and copy ready-made pipelines</text>
+<circle cx="3642" cy="1135" r="2.6" fill="#222"/>
+<text x="3654.0" y="1140.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Edit a pipeline and its steps</text>
+<circle cx="3642" cy="1157" r="2.6" fill="#222"/>
+<text x="3654.0" y="1162.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Set conditional routing</text>
+<rect x="4190.0" y="1036.0" width="420.0" height="328.0" rx="8" fill="#CFEFD6" stroke="none" stroke-width="1.6"/>
+<text x="4210.0" y="1074.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">FRD</text>
+<circle cx="4222" cy="1091" r="2.6" fill="#0d2a12"/>
+<text x="4234.0" y="1096.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 22.3 - FR-135</text>
+<circle cx="4222" cy="1113" r="2.6" fill="#0d2a12"/>
+<text x="4234.0" y="1118.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 22.4 - FR-136</text>
+<circle cx="4222" cy="1135" r="2.6" fill="#0d2a12"/>
+<text x="4234.0" y="1140.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 22.9 - FR-141</text>
+<circle cx="4222" cy="1157" r="2.6" fill="#0d2a12"/>
+<text x="4234.0" y="1162.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 22.8 - FR-140</text>
+<text x="4210.0" y="1184.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Screen</text>
+<circle cx="4222" cy="1201" r="2.6" fill="#0d2a12"/>
+<text x="4234.0" y="1206.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">S10 Pipelines and Profiles</text>
+<text x="4210.0" y="1228.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Wireframe</text>
+<circle cx="4222" cy="1245" r="2.6" fill="#0d2a12"/>
+<text x="4234.0" y="1250.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">WF-13 Pipelines and Profiles</text>
+<text x="4210.0" y="1272.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Workflows</text>
+<circle cx="4222" cy="1289" r="2.6" fill="#0d2a12"/>
+<text x="4234.0" y="1294.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">W19 Choose or copy a pipeline</text>
+<circle cx="4222" cy="1311" r="2.6" fill="#0d2a12"/>
+<text x="4234.0" y="1316.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">IBW1 Bring KCHSL onto the platform and</text>
+<text x="4234.0" y="1338.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">process its first document</text>
+<rect x="3610.0" y="1410.0" width="540.0" height="164.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="3630.0" y="1448.0" font-size="16.5" fill="#222" font-weight="bold" text-anchor="start">Jobs and Logs</text>
+<text x="3630.0" y="1470.0" font-size="13.5" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm</text>
+<circle cx="3642" cy="1487" r="2.6" fill="#222"/>
+<text x="3654.0" y="1492.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Follow background jobs</text>
+<circle cx="3642" cy="1509" r="2.6" fill="#222"/>
+<text x="3654.0" y="1514.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Retry a failed job</text>
+<circle cx="3642" cy="1531" r="2.6" fill="#222"/>
+<text x="3654.0" y="1536.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Read processing logs</text>
+<rect x="4190.0" y="1410.0" width="420.0" height="284.0" rx="8" fill="#CFEFD6" stroke="none" stroke-width="1.6"/>
+<text x="4210.0" y="1448.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">FRD</text>
+<circle cx="4222" cy="1465" r="2.6" fill="#0d2a12"/>
+<text x="4234.0" y="1470.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 22.5 - FR-137</text>
+<circle cx="4222" cy="1487" r="2.6" fill="#0d2a12"/>
+<text x="4234.0" y="1492.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 22.6 - FR-138</text>
+<circle cx="4222" cy="1509" r="2.6" fill="#0d2a12"/>
+<text x="4234.0" y="1514.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 22.7 - FR-139</text>
+<circle cx="4222" cy="1531" r="2.6" fill="#0d2a12"/>
+<text x="4234.0" y="1536.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 22.10 - FR-142</text>
+<text x="4210.0" y="1558.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Screen</text>
+<circle cx="4222" cy="1575" r="2.6" fill="#0d2a12"/>
+<text x="4234.0" y="1580.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">S11 Jobs and Logs</text>
+<text x="4210.0" y="1602.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Wireframe</text>
+<circle cx="4222" cy="1619" r="2.6" fill="#0d2a12"/>
+<text x="4234.0" y="1624.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">WF-14 Jobs and Logs</text>
+<text x="4210.0" y="1646.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Workflows</text>
+<circle cx="4222" cy="1663" r="2.6" fill="#0d2a12"/>
+<text x="4234.0" y="1668.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">W20 Follow and retry a failed job</text>
+<rect x="4730.0" y="922.0" width="320.0" height="64.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="4890.0" y="952.0" font-size="17" fill="#222" font-weight="normal" text-anchor="middle">Plans and Usage</text>
+<text x="4890.0" y="974.0" font-size="13.5" fill="#555" font-weight="normal" text-anchor="middle">M024  ·  Section 28</text>
+<rect x="4770.0" y="1036.0" width="540.0" height="142.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="4790.0" y="1074.0" font-size="16.5" fill="#222" font-weight="bold" text-anchor="start">Plans and Quotas</text>
+<text x="4790.0" y="1096.0" font-size="13.5" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm</text>
+<circle cx="4802" cy="1113" r="2.6" fill="#222"/>
+<text x="4814.0" y="1118.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Define plans and what each includes</text>
+<circle cx="4802" cy="1135" r="2.6" fill="#222"/>
+<text x="4814.0" y="1140.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Set quotas and limits for a tenant</text>
+<rect x="5350.0" y="1036.0" width="420.0" height="262.0" rx="8" fill="#CFEFD6" stroke="none" stroke-width="1.6"/>
+<text x="5370.0" y="1074.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">FRD</text>
+<circle cx="5382" cy="1091" r="2.6" fill="#0d2a12"/>
+<text x="5394.0" y="1096.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 28.4 - FR-182</text>
+<circle cx="5382" cy="1113" r="2.6" fill="#0d2a12"/>
+<text x="5394.0" y="1118.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 28.5 - FR-183</text>
+<text x="5370.0" y="1140.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Screen</text>
+<circle cx="5382" cy="1157" r="2.6" fill="#0d2a12"/>
+<text x="5394.0" y="1162.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">S12 Plans and Quotas</text>
+<text x="5370.0" y="1184.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Wireframe</text>
+<circle cx="5382" cy="1201" r="2.6" fill="#0d2a12"/>
+<text x="5394.0" y="1206.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">WF-15 Plans and Quotas</text>
+<text x="5370.0" y="1228.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Workflows</text>
+<circle cx="5382" cy="1245" r="2.6" fill="#0d2a12"/>
+<text x="5394.0" y="1250.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">W29 Set a plan and quota for a tenant</text>
+<circle cx="5382" cy="1267" r="2.6" fill="#0d2a12"/>
+<text x="5394.0" y="1272.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">IBW5 Month-end usage and billing</text>
+<rect x="4770.0" y="1344.0" width="540.0" height="164.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="4790.0" y="1382.0" font-size="16.5" fill="#222" font-weight="bold" text-anchor="start">Usage and Billing Export</text>
+<text x="4790.0" y="1404.0" font-size="13.5" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm</text>
+<circle cx="4802" cy="1421" r="2.6" fill="#222"/>
+<text x="4814.0" y="1426.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">See usage by tenant</text>
+<circle cx="4802" cy="1443" r="2.6" fill="#222"/>
+<text x="4814.0" y="1448.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Export usage for billing</text>
+<circle cx="4802" cy="1465" r="2.6" fill="#222"/>
+<text x="4814.0" y="1470.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Manage licences of on-premise installations</text>
+<rect x="5350.0" y="1344.0" width="420.0" height="284.0" rx="8" fill="#CFEFD6" stroke="none" stroke-width="1.6"/>
+<text x="5370.0" y="1382.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">FRD</text>
+<circle cx="5382" cy="1399" r="2.6" fill="#0d2a12"/>
+<text x="5394.0" y="1404.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 28.3 - FR-181</text>
+<circle cx="5382" cy="1421" r="2.6" fill="#0d2a12"/>
+<text x="5394.0" y="1426.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 28.6 - FR-184</text>
+<circle cx="5382" cy="1443" r="2.6" fill="#0d2a12"/>
+<text x="5394.0" y="1448.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 28.7 - FR-185</text>
+<text x="5370.0" y="1470.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Screen</text>
+<circle cx="5382" cy="1487" r="2.6" fill="#0d2a12"/>
+<text x="5394.0" y="1492.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">S13 Usage and Billing Export</text>
+<text x="5370.0" y="1514.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Wireframe</text>
+<circle cx="5382" cy="1531" r="2.6" fill="#0d2a12"/>
+<text x="5394.0" y="1536.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">WF-16 Usage and Billing Export</text>
+<text x="5370.0" y="1558.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Workflows</text>
+<circle cx="5382" cy="1575" r="2.6" fill="#0d2a12"/>
+<text x="5394.0" y="1580.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">W30 Export usage for billing</text>
+<circle cx="5382" cy="1597" r="2.6" fill="#0d2a12"/>
+<text x="5394.0" y="1602.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">IBW5 Month-end usage and billing</text>
+<rect x="5890.0" y="922.0" width="320.0" height="64.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="6050.0" y="952.0" font-size="17" fill="#222" font-weight="normal" text-anchor="middle">Engines</text>
+<text x="6050.0" y="974.0" font-size="13.5" fill="#555" font-weight="normal" text-anchor="middle">M006  ·  Section 10</text>
+<rect x="5930.0" y="1036.0" width="540.0" height="142.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="5950.0" y="1074.0" font-size="16.5" fill="#222" font-weight="bold" text-anchor="start">Engines and Storage</text>
+<text x="5950.0" y="1096.0" font-size="13.5" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm</text>
+<circle cx="5962" cy="1113" r="2.6" fill="#222"/>
+<text x="5974.0" y="1118.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Choose text-recognition engines</text>
+<circle cx="5962" cy="1135" r="2.6" fill="#222"/>
+<text x="5974.0" y="1140.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Choose storage back ends</text>
+<rect x="6510.0" y="1036.0" width="420.0" height="196.0" rx="8" fill="#CFEFD6" stroke="none" stroke-width="1.6"/>
+<text x="6530.0" y="1074.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">FRD</text>
+<circle cx="6542" cy="1091" r="2.6" fill="#0d2a12"/>
+<text x="6554.0" y="1096.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 10.9 - FR-049</text>
+<circle cx="6542" cy="1113" r="2.6" fill="#0d2a12"/>
+<text x="6554.0" y="1118.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 7.10 - FR-024</text>
+<text x="6530.0" y="1140.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Screen</text>
+<circle cx="6542" cy="1157" r="2.6" fill="#0d2a12"/>
+<text x="6554.0" y="1162.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">S20 Engines and Storage</text>
+<text x="6530.0" y="1184.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Wireframe</text>
+<circle cx="6542" cy="1201" r="2.6" fill="#0d2a12"/>
+<text x="6554.0" y="1206.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">WF-22 Engines and Storage</text>
+<rect x="7050.0" y="922.0" width="320.0" height="64.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="7210.0" y="952.0" font-size="17" fill="#222" font-weight="normal" text-anchor="middle">Developer Services</text>
+<text x="7210.0" y="974.0" font-size="13.5" fill="#555" font-weight="normal" text-anchor="middle">M019  ·  Section 23</text>
+<rect x="7090.0" y="1036.0" width="540.0" height="142.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="7110.0" y="1074.0" font-size="16.5" fill="#222" font-weight="bold" text-anchor="start">API Versions and Limits</text>
+<text x="7110.0" y="1096.0" font-size="13.5" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm</text>
+<circle cx="7122" cy="1113" r="2.6" fill="#222"/>
+<text x="7134.0" y="1118.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Manage API versions and their retirement</text>
+<circle cx="7122" cy="1135" r="2.6" fill="#222"/>
+<text x="7134.0" y="1140.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Set rate limits per plan</text>
+<rect x="7670.0" y="1036.0" width="420.0" height="196.0" rx="8" fill="#CFEFD6" stroke="none" stroke-width="1.6"/>
+<text x="7690.0" y="1074.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">FRD</text>
+<circle cx="7702" cy="1091" r="2.6" fill="#0d2a12"/>
+<text x="7714.0" y="1096.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 23.9 - FR-149</text>
+<circle cx="7702" cy="1113" r="2.6" fill="#0d2a12"/>
+<text x="7714.0" y="1118.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 23.11 - FR-151</text>
+<text x="7690.0" y="1140.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Screen</text>
+<circle cx="7702" cy="1157" r="2.6" fill="#0d2a12"/>
+<text x="7714.0" y="1162.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">S19 API Versions and Limits</text>
+<text x="7690.0" y="1184.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Wireframe</text>
+<circle cx="7702" cy="1201" r="2.6" fill="#0d2a12"/>
+<text x="7714.0" y="1206.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">WF-21 API Versions and Limits</text>
+<rect x="7090.0" y="1278.0" width="540.0" height="142.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="7110.0" y="1316.0" font-size="16.5" fill="#222" font-weight="bold" text-anchor="start">Developer Portal</text>
+<text x="7110.0" y="1338.0" font-size="13.5" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm</text>
+<circle cx="7122" cy="1355" r="2.6" fill="#222"/>
+<text x="7134.0" y="1360.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Publish guides and the sandbox</text>
+<circle cx="7122" cy="1377" r="2.6" fill="#222"/>
+<text x="7134.0" y="1382.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">See sandbox tenants</text>
+<rect x="7670.0" y="1278.0" width="420.0" height="240.0" rx="8" fill="#CFEFD6" stroke="none" stroke-width="1.6"/>
+<text x="7690.0" y="1316.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">FRD</text>
+<circle cx="7702" cy="1333" r="2.6" fill="#0d2a12"/>
+<text x="7714.0" y="1338.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 23.8 - FR-148</text>
+<circle cx="7702" cy="1355" r="2.6" fill="#0d2a12"/>
+<text x="7714.0" y="1360.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 23.9 - FR-149</text>
+<text x="7690.0" y="1382.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Screen</text>
+<circle cx="7702" cy="1399" r="2.6" fill="#0d2a12"/>
+<text x="7714.0" y="1404.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">S18 Developer Portal</text>
+<text x="7690.0" y="1426.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Wireframe</text>
+<circle cx="7702" cy="1443" r="2.6" fill="#0d2a12"/>
+<text x="7714.0" y="1448.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">WF-20 Developer Portal</text>
+<text x="7690.0" y="1470.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Workflows</text>
+<circle cx="7702" cy="1487" r="2.6" fill="#0d2a12"/>
+<text x="7714.0" y="1492.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">W21 Get started as a developer</text>
+<rect x="8210.0" y="922.0" width="320.0" height="64.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="8370.0" y="952.0" font-size="17" fill="#222" font-weight="normal" text-anchor="middle">Monitoring</text>
+<text x="8370.0" y="974.0" font-size="13.5" fill="#555" font-weight="normal" text-anchor="middle">M023  ·  Section 27</text>
+<rect x="8250.0" y="1036.0" width="540.0" height="142.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="8270.0" y="1074.0" font-size="16.5" fill="#222" font-weight="bold" text-anchor="start">Health and Status</text>
+<text x="8270.0" y="1096.0" font-size="13.5" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm</text>
+<circle cx="8282" cy="1113" r="2.6" fill="#222"/>
+<text x="8294.0" y="1118.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">See the health of every service</text>
+<circle cx="8282" cy="1135" r="2.6" fill="#222"/>
+<text x="8294.0" y="1140.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Set where alerts go</text>
+<rect x="8830.0" y="1036.0" width="420.0" height="262.0" rx="8" fill="#CFEFD6" stroke="none" stroke-width="1.6"/>
+<text x="8850.0" y="1074.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">FRD</text>
+<circle cx="8862" cy="1091" r="2.6" fill="#0d2a12"/>
+<text x="8874.0" y="1096.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 27.7 - FR-180</text>
+<text x="8850.0" y="1118.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Screen</text>
+<circle cx="8862" cy="1135" r="2.6" fill="#0d2a12"/>
+<text x="8874.0" y="1140.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">S15 Health and Status</text>
+<text x="8850.0" y="1162.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Wireframe</text>
+<circle cx="8862" cy="1179" r="2.6" fill="#0d2a12"/>
+<text x="8874.0" y="1184.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">WF-17 Health and Status</text>
+<text x="8850.0" y="1206.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Workflows</text>
+<circle cx="8862" cy="1223" r="2.6" fill="#0d2a12"/>
+<text x="8874.0" y="1228.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">W28 Check platform health</text>
+<circle cx="8862" cy="1245" r="2.6" fill="#0d2a12"/>
+<text x="8874.0" y="1250.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">W32 Install and update the platform</text>
+<circle cx="8862" cy="1267" r="2.6" fill="#0d2a12"/>
+<text x="8874.0" y="1272.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">IBW5 Month-end usage and billing</text>
+<rect x="9370.0" y="922.0" width="320.0" height="64.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="9530.0" y="952.0" font-size="17" fill="#222" font-weight="normal" text-anchor="middle">Audit and Analytics</text>
+<text x="9530.0" y="974.0" font-size="13.5" fill="#555" font-weight="normal" text-anchor="middle">M025  ·  Section 29</text>
+<rect x="9410.0" y="1036.0" width="540.0" height="142.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="9430.0" y="1074.0" font-size="16.5" fill="#222" font-weight="bold" text-anchor="start">Audit Trail</text>
+<text x="9430.0" y="1096.0" font-size="13.5" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm</text>
+<circle cx="9442" cy="1113" r="2.6" fill="#222"/>
+<text x="9454.0" y="1118.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Search who did what and when</text>
+<circle cx="9442" cy="1135" r="2.6" fill="#222"/>
+<text x="9454.0" y="1140.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Export audit records</text>
+<rect x="9990.0" y="1036.0" width="420.0" height="262.0" rx="8" fill="#CFEFD6" stroke="none" stroke-width="1.6"/>
+<text x="10010.0" y="1074.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">FRD</text>
+<circle cx="10022" cy="1091" r="2.6" fill="#0d2a12"/>
+<text x="10034.0" y="1096.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 29.3 - FR-186</text>
+<text x="10010.0" y="1118.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Screen</text>
+<circle cx="10022" cy="1135" r="2.6" fill="#0d2a12"/>
+<text x="10034.0" y="1140.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">S16 Audit Trail</text>
+<text x="10010.0" y="1162.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Wireframe</text>
+<circle cx="10022" cy="1179" r="2.6" fill="#0d2a12"/>
+<text x="10034.0" y="1184.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">WF-18 Audit Trail</text>
+<text x="10010.0" y="1206.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Workflows</text>
+<circle cx="10022" cy="1223" r="2.6" fill="#0d2a12"/>
+<text x="10034.0" y="1228.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">W31 Look into an event in the audit trail</text>
+<circle cx="10022" cy="1245" r="2.6" fill="#0d2a12"/>
+<text x="10034.0" y="1250.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">IBW5 Month-end usage and billing</text>
+<circle cx="10022" cy="1267" r="2.6" fill="#0d2a12"/>
+<text x="10034.0" y="1272.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">IBW6 Close down a tenant</text>
+<rect x="9410.0" y="1344.0" width="540.0" height="142.0" rx="8" fill="#F0EEE6" stroke="none" stroke-width="1.6"/>
+<text x="9430.0" y="1382.0" font-size="16.5" fill="#222" font-weight="bold" text-anchor="start">Analytics</text>
+<text x="9430.0" y="1404.0" font-size="13.5" fill="#1F5FBF" font-weight="bold" text-anchor="start" font-style="italic">Assumed - confirm</text>
+<circle cx="9442" cy="1421" r="2.6" fill="#222"/>
+<text x="9454.0" y="1426.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">See processing, quality and engagement figures</text>
+<circle cx="9442" cy="1443" r="2.6" fill="#222"/>
+<text x="9454.0" y="1448.0" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Export logs and metrics</text>
+<rect x="9990.0" y="1344.0" width="420.0" height="240.0" rx="8" fill="#CFEFD6" stroke="none" stroke-width="1.6"/>
+<text x="10010.0" y="1382.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">FRD</text>
+<circle cx="10022" cy="1399" r="2.6" fill="#0d2a12"/>
+<text x="10034.0" y="1404.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 29.4 - FR-187</text>
+<circle cx="10022" cy="1421" r="2.6" fill="#0d2a12"/>
+<text x="10034.0" y="1426.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 29.5 - FR-188</text>
+<circle cx="10022" cy="1443" r="2.6" fill="#0d2a12"/>
+<text x="10034.0" y="1448.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 29.6 - FR-189</text>
+<circle cx="10022" cy="1465" r="2.6" fill="#0d2a12"/>
+<text x="10034.0" y="1470.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">Section 29.7 - FR-190</text>
+<text x="10010.0" y="1492.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Screen</text>
+<circle cx="10022" cy="1509" r="2.6" fill="#0d2a12"/>
+<text x="10034.0" y="1514.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">S17 Analytics</text>
+<text x="10010.0" y="1536.0" font-size="15.5" fill="#0d2a12" font-weight="bold" text-anchor="start">Wireframe</text>
+<circle cx="10022" cy="1553" r="2.6" fill="#0d2a12"/>
+<text x="10034.0" y="1558.0" font-size="15" fill="#0d2a12" font-weight="normal" text-anchor="start">WF-19 Analytics</text></svg>
