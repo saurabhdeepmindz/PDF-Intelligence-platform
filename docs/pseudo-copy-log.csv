@@ -1,0 +1,8 @@
+date,story,file,lld_version,result
+2026-12-13,US-PLT00-001,backend/apps/platform-api/src/guards/access.guard.ts,v0.1,copied
+2026-12-13,US-PLT00-001,backend/libs/security/src/tenant-scope.filter.ts,v0.1,copied
+2026-12-13,US-PLT00-003,backend/libs/identity/src/services/refresh-token-consumer.service.ts,v0.1,copied
+2026-12-13,US-PLT00-003,backend/libs/identity/src/services/session-end.service.ts,v0.1,copied
+2026-12-13,US-PLT00-003,backend/libs/identity/src/services/session-verifier.service.ts,v0.1,copied
+2026-12-13,US-PLT00-003,backend/libs/security/src/secret-masker.ts,v0.1,copied
+2026-12-13,US-PLT00-004,backend/libs/audit-analytics/src/services/audit-writer.service.ts,v0.1,copied

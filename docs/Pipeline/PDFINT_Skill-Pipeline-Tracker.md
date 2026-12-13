@@ -2,7 +2,7 @@
 
 Updated 2026-12-13 · skills root `D:\Saurabh Verma\NewPresales\Skills\Project-Skills` · plan agreed
 
-Status counts: Done 36, Not started 13
+Status counts: Done 36, In progress 1, Not started 12
 
 | # | Step | Skill | Status | Ran | Latest | Version check | Location of skill file |
 |---|---|---|---|---|---|---|---|
@@ -40,7 +40,7 @@ Status counts: Done 36, Not started 13
 | S25 | Workflow coverage check | check-workflow-coverage | Done | 1.0 | 1.0 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\check-workflow-coverage\SKILL.md` |
 | S26 | Requirements traceability matrix | maintain-rtm | Done | 1.1 | 1.1 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\maintain-rtm\SKILL.md` |
 | S27 | Module completion plan | plan-module-completion | Done | 1.3 | 1.3 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\plan-module-completion\SKILL.md` |
-| S28 | Sprint PRD from the LLD | prd-from-lld | Not started | - | 1.6 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\prd-from-lld\SKILL.md` |
+| S28 | Sprint PRD from the LLD | prd-from-lld | In progress | - | 1.6 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\prd-from-lld\SKILL.md` |
 | S29 | Develop from the LLD | dev-from-lld | Not started | - | 1.5 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\dev-from-lld\SKILL.md` |
 | S30 | Run tests | run-tests | Not started | - | 1.0 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\run-tests\SKILL.md` |
 | S31 | HF fidelity check of the built screens | check-hf-fidelity | Not started | - | 1.1 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\check-hf-fidelity\SKILL.md` |

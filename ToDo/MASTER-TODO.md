@@ -19,7 +19,7 @@ One item per open gap in `docs/coverage/INTEGRATION-MATRIX-v0.1.md`. Nothing is 
 
 - [ ] UX-TAB Tablet size is not in the UX fidelity comparison (desktop 1440x900 and mobile 390x844 only). Add it only if KCHSL asks.
 - [ ] DEC-CONFIRM 24 rows still open in `ToDo/DECISIONS-PENDING.html` (9 pending, 15 suggested). 11 service-level rows (group C) wait for KCHSL; DEC-01, 06, 29, 77, 78, 80 wait for KCHSL; DEC-05 waits for legal (list ready); DEC-11 to 15 are deferred to their streams.
-- [ ] CODE-START When code starts: elaborate the pseudo-code and build the first sprint (`prd-from-lld`, `dev-from-lld`), CI/CD, SDK.
+- [ ] CODE-START Sprint S01 of release R1 is planned (13 Dec 2026): PRD and TASKS written, 7 pseudo-code files copied into `backend/`; next is `/dev` (Task 0 baseline first) after the owner's go-ahead; S02 (US-PLT00-002, 005, 006) still to plan. Original line: When code starts: elaborate the pseudo-code and build the first sprint (`prd-from-lld`, `dev-from-lld`), CI/CD, SDK.
 
 Closed on 12 Dec 2026 (kept for the record):
 

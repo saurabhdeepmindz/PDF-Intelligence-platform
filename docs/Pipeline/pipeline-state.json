@@ -283,6 +283,9 @@
       "note": "Approved by product owner 12 Dec 2026. RTM not edited by the skill; ICR-01 baseline delta recorded.",
       "date": "2026-12-12",
       "executed_with": "1.0"
+    },
+    "S28": {
+      "status": "In progress"
     }
   },
   "plan": [
