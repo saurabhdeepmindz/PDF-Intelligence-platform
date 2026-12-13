@@ -16,3 +16,9 @@ date,story,file,lld_version,result
 2026-12-14,US-PLT00-006,backend/libs/common/src/after-commit-publisher.ts,v0.1,copied
 2026-12-14,US-PLT00-006,backend/libs/security/src/rate-limiter.ts,v0.1,copied
 2026-12-14,US-PLT00-006,backend/libs/security/src/state-guard.ts,v0.1,copied
+2026-12-14,US-TEN01-004,backend/apps/platform-api/src/controllers/tenancy/tenant-onboarding.controller.ts,v0.1,copied
+2026-12-14,US-TEN01-004,backend/apps/platform-api/src/dtos/tenancy/tenant-onboarding.dto.ts,v0.1,copied
+2026-12-14,US-TEN01-004,backend/libs/tenancy/src/repositories/tenant-onboarding/contract.ts,v0.1,copied
+2026-12-14,US-TEN01-004,backend/libs/tenancy/src/repositories/tenant-onboarding/database.ts,v0.1,copied
+2026-12-14,US-TEN01-004,backend/libs/tenancy/src/repositories/tenant-onboarding/index.ts,v0.1,copied
+2026-12-14,US-TEN01-004,backend/libs/tenancy/src/services/tenant-onboarding.service.ts,v0.1,copied
