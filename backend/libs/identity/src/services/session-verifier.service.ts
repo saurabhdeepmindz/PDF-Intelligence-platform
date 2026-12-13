@@ -13,11 +13,26 @@
  * @lld-file      docs/modules/PLT/lld/EPIC-PLT-00/LLD-EPIC-PLT-00-security-baseline-v0.1.md
  * @pseudo-source docs/modules/PLT/lld/EPIC-PLT-00/pseudo-code/backend/libs/identity/src/services/session-verifier.service.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        elaborated
  *
  * @story   US-PLT00-003
  * @subtask ST-PLT00-003-BE-04
  */
+
+import type { SessionEndInput } from './session-end.service';
+
+/** What the signed access token says (its signature is checked by the reader). */
+export interface AccessClaims { sessionId: string; userId: string; tenantId: string; role: string; secondFactor: boolean }
+export interface AccessTokenReader { read(credential: string): Promise<AccessClaims | undefined> }
+export interface SessionRecord { sessionId: string; userId: string; createdAt: number; lastSeenAt: number; revoked: boolean }
+export interface SessionLookup { get(sessionId: string): Promise<SessionRecord | undefined>; touch(sessionId: string): Promise<void> }
+export interface LockLookup { lockedUntil(userId: string): Promise<number | undefined> }
+export interface SessionEnder { end(input: SessionEndInput): Promise<void> }
+export interface VerifierSettings { idleSeconds: number; absoluteSeconds: number; privilegedRoles: readonly string[] }
+
+export type VerifyResult =
+  | { ok: true; session: { userId: string; tenantId: string; sessionId: string; role: string } }
+  | { ok: false; reason: 'MISSING' | 'INVALID' | 'REVOKED' | 'IDLE_TIMEOUT' | 'ABSOLUTE_TIMEOUT' | 'LOCKED' | 'SECOND_FACTOR_REQUIRED' };
 
 /**
  * SessionVerifier
@@ -36,21 +51,48 @@
  * @owasp   A07 AC-SEC-PLT-42
  */
 export class SessionVerifier {
+  constructor(
+    private readonly reader: AccessTokenReader,
+    private readonly sessions: SessionLookup,
+    private readonly locks: LockLookup,
+    private readonly ender: SessionEnder,
+    private readonly settings: VerifierSettings,
+    private readonly now: () => number = Date.now,
+  ) {}
+
   /**
    * Verify.
-   * In plain words: this is where the rule of the story is carried out; this step is "verify".
+   * In plain words: check the sign-in, the session age, the lock state and, for the most privileged role, the second proof.
    *
    * @story    US-PLT00-003
    * @subtask  ST-PLT00-003-BE-04
    * @contract none
-   * @ac       AC-SEC-PLT-37, AC-SEC-PLT-38, AC-SEC-PLT-39
-   * @dependencies none (leaf component)
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
+   * @ac       AC-SEC-PLT-37, AC-SEC-PLT-38, AC-SEC-PLT-42
+   * @dependencies none
+   * @param   credential - the access token the caller sent
+   * @returns the session of the caller, or the reason it is refused
    */
-  verify(input: unknown): unknown {
-    // TODO: Check the sign-in, the session age and the lock state (criteria AC-SEC-PLT-37, AC-SEC-PLT-38, AC-SEC-PLT-39, AC-SEC-PLT-40 ...)
-    throw new Error('NOT_IMPLEMENTED');
+  async verify(credential: string | undefined): Promise<VerifyResult> {
+    if (!credential) return { ok: false, reason: 'MISSING' };
+    const claims = await this.reader.read(credential);
+    if (!claims) return { ok: false, reason: 'INVALID' };
+    const session = await this.sessions.get(claims.sessionId);
+    if (!session || session.revoked) return { ok: false, reason: 'REVOKED' };
+    const age = await this.ageProblem(claims, session);
+    if (age) return { ok: false, reason: age };
+    const lockedUntil = await this.locks.lockedUntil(claims.userId);
+    if (lockedUntil !== undefined && lockedUntil > this.now()) return { ok: false, reason: 'LOCKED' };
+    if (this.settings.privilegedRoles.includes(claims.role) && !claims.secondFactor) return { ok: false, reason: 'SECOND_FACTOR_REQUIRED' };
+    await this.sessions.touch(claims.sessionId);
+    return { ok: true, session: { userId: claims.userId, tenantId: claims.tenantId, sessionId: claims.sessionId, role: claims.role } };
   }
 
+  private async ageProblem(c: AccessClaims, s: SessionRecord): Promise<'IDLE_TIMEOUT' | 'ABSOLUTE_TIMEOUT' | undefined> {
+    const at = this.now();
+    const idle = at - s.lastSeenAt > this.settings.idleSeconds * 1000;
+    const old = at - s.createdAt > this.settings.absoluteSeconds * 1000;
+    if (!idle && !old) return undefined;
+    await this.ender.end({ sessionId: c.sessionId, userId: c.userId, tenantId: c.tenantId, reason: old ? 'absolute-timeout' : 'idle-timeout' });
+    return old ? 'ABSOLUTE_TIMEOUT' : 'IDLE_TIMEOUT';
+  }
 }

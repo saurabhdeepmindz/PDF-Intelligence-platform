@@ -16,7 +16,7 @@ S01 (planned, files written), S02 (proposed). Client UAT week follows S02; the U
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
-| S01 | | | |
+| S01 | 14 Dec 2026 green (code gate) | 14 Dec 2026 green: 39 passed, 8 pending | not closed: 3 classes elaborated, 8 tests pending (see sprint summary) |
 
 ## Go / no-go
 Open until the release closes.

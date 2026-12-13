@@ -1,4 +1,4 @@
-<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>LLD EPIC-PLT-00 Security Baseline</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>LLD - EPIC-PLT-00 Security Baseline</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
 *{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
 .wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
@@ -13,7 +13,7 @@ nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 1
 nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
-.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-PLT-00 Security Baseline</h1><p>PDF Intelligence Platform, v0.1</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-plt00-001-baseline-controls-access-control-backend'>6.1 US-PLT00-001 - Baseline controls: Access control (Backend)</a></li><li><a href='#62-us-plt00-002-baseline-controls-input-handling-backend'>6.2 US-PLT00-002 - Baseline controls: Input handling (Backend)</a></li><li><a href='#63-us-plt00-003-baseline-controls-session-credentials-and-secrets-backend'>6.3 US-PLT00-003 - Baseline controls: Session, credentials and secrets (Backend)</a></li><li><a href='#64-us-plt00-004-baseline-controls-audit-and-logging-backend'>6.4 US-PLT00-004 - Baseline controls: Audit and logging (Backend)</a></li><li><a href='#65-us-plt00-005-baseline-controls-configuration-delivery-and-outside-calls-backend'>6.5 US-PLT00-005 - Baseline controls: Configuration, delivery and outside calls (Backend)</a></li><li><a href='#66-us-plt00-006-baseline-controls-safe-design-limits-repeats-and-errors-backend'>6.6 US-PLT00-006 - Baseline controls: Safe design: limits, repeats and errors (Backend)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a></li></ul></nav><div class='wrap'><h1 id="lld-epic-plt-00-security-baseline">LLD - EPIC-PLT-00 Security Baseline</h1>
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD - EPIC-PLT-00 Security Baseline</h1><p>PDF Intelligence Platform</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-plt00-001-baseline-controls-access-control-backend'>6.1 US-PLT00-001 - Baseline controls: Access control (Backend)</a></li><li><a href='#62-us-plt00-002-baseline-controls-input-handling-backend'>6.2 US-PLT00-002 - Baseline controls: Input handling (Backend)</a></li><li><a href='#63-us-plt00-003-baseline-controls-session-credentials-and-secrets-backend'>6.3 US-PLT00-003 - Baseline controls: Session, credentials and secrets (Backend)</a></li><li><a href='#64-us-plt00-004-baseline-controls-audit-and-logging-backend'>6.4 US-PLT00-004 - Baseline controls: Audit and logging (Backend)</a></li><li><a href='#65-us-plt00-005-baseline-controls-configuration-delivery-and-outside-calls-backend'>6.5 US-PLT00-005 - Baseline controls: Configuration, delivery and outside calls (Backend)</a></li><li><a href='#66-us-plt00-006-baseline-controls-safe-design-limits-repeats-and-errors-backend'>6.6 US-PLT00-006 - Baseline controls: Safe design: limits, repeats and errors (Backend)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a></li><li><a href='#13-differences-found-while-building-sprint-s01-14-dec-2026'>13. Differences found while building (Sprint S01, 14 Dec 2026)</a></li></ul></nav><div class='wrap'><h1 id="lld-epic-plt-00-security-baseline">LLD - EPIC-PLT-00 Security Baseline</h1>
 <p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
 <h2 id="1-purpose-scope-and-status">1. Purpose, scope and status</h2>
 <p>This design turns the user stories of <strong>EPIC-PLT-00</strong> into classes, methods and files, so that sub-tasks can be written without a new design discussion. It does not repeat the stories or the contracts; it names them.</p>
@@ -1510,8 +1510,63 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>13 Dec 2026</td>
 <td>Store of refresh-token records named in section 5 (platform database; decided by the product owner); no version change</td>
 </tr>
+<tr>
+<td>0.1</td>
+<td>14 Dec 2026</td>
+<td>Sprint S01 built seven classes; the differences are listed in section 13; no version change (same practice as the earlier 0.1 rows); the seven pseudo-code files are replaced by the built code</td>
+</tr>
 </tbody>
-</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+</table>
+<h2 id="13-differences-found-while-building-sprint-s01-14-dec-2026">13. Differences found while building (Sprint S01, 14 Dec 2026)</h2>
+<p>Seven classes were built test first (<code>US-PLT00-001</code>, <code>003</code>, <code>004</code>). The code adds the following to the slices of section 6. Every class reaches the others only through ports (small interfaces), so a library never imports a sibling library's inner file.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Added or decided</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AccessGuard</td>
+<td>Takes four ports (session check, rights lookup, security log, public route list); returns the session or <code>{public: true}</code>; refuses with the standard error body <code>{error:{code,message,fields[]}}</code>; a route with no declared right is refused (deny by default); rights are read on every call and never kept; a right <code>&lt;permission&gt;:any</code> lets a user reach another owner's record</td>
+<td>AC-SEC-PLT-01 to 05</td>
+</tr>
+<tr>
+<td>TenantScopeFilter</td>
+<td>Methods <code>applyToWrite</code>, <code>cacheKey</code>, <code>indexAlias</code> added next to <code>apply</code></td>
+<td>AC-SEC-PLT-56 (cache keys and index aliases carry the tenant)</td>
+</tr>
+<tr>
+<td>SecretMasker</td>
+<td>Methods <code>maskFields</code>, <code>maskText</code>, <code>hashSecret</code> (scrypt, salted), <code>verifySecret</code>, <code>randomToken</code> (at least 16 bytes), <code>noStoreHeaders</code> added next to <code>mask</code></td>
+<td>AC-SEC-PLT-08, 10, 11, 12</td>
+</tr>
+<tr>
+<td>AuditWriter</td>
+<td>Entries are chained by a hash per tenant; the store port can only add and read; the detail is masked before storing; a keep-until time is stamped; an alert is raised once when failures reach the threshold in the window</td>
+<td>AC-SEC-PLT-48 to 51</td>
+</tr>
+<tr>
+<td>SessionEndService</td>
+<td>Method <code>endAllForUser</code> added (role removal ends every session at once); a second ending of the same session writes no second audit entry; the session is revoked before the audit write</td>
+<td>AC-SEC-PLT-60</td>
+</tr>
+<tr>
+<td>RefreshTokenConsumer</td>
+<td>Method <code>hashOf</code> added; only a hash is stored; <code>claim</code> is one conditional update in the store port; a second use ends the session and its family</td>
+<td>AC-SEC-PLT-59</td>
+</tr>
+<tr>
+<td>SessionVerifier</td>
+<td>Ends an idle or over-age session through <code>SessionEndService</code>; a role named in the settings needs the second-factor claim</td>
+<td>AC-SEC-PLT-38, 42</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Criteria with no code in these classes (tests are written as pending and name their owner):</strong> AC-SEC-PLT-06 and 07 (transport and storage settings: <code>US-PLT00-005</code> StartupConfigCheck), AC-SEC-PLT-57 (per-tenant data keys: the key service of the infrastructure stream), AC-SEC-PLT-37 counting and unlocking, 40 and 41 (sign-in story of module IDN), AC-SEC-PLT-39 (<code>US-PLT00-006</code> RateLimiter and IDN), AC-SEC-PLT-52 (the written incident plan: a document the product owner owns). <span class="blue">Suggested: the product owner names the owner of the incident plan and of the log retention period before release R1 closes.</span></p>
+<p><strong>Open points found:</strong> a platform administrator (A3) must reach several tenants; AccessGuard refuses another tenant's record today, so a rule for the platform administrator is needed before the first admin-console story <span class="blue">Suggested: a right <code>platform:any-tenant</code> held only by A3, written in the guard when that story starts</span>.</p></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
 <script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
 var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
 function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});

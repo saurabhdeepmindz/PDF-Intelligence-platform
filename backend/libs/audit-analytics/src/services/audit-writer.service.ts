@@ -13,11 +13,57 @@
  * @lld-file      docs/modules/PLT/lld/EPIC-PLT-00/LLD-EPIC-PLT-00-security-baseline-v0.1.md
  * @pseudo-source docs/modules/PLT/lld/EPIC-PLT-00/pseudo-code/backend/libs/audit-analytics/src/services/audit-writer.service.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        elaborated
  *
  * @story   US-PLT00-004
  * @subtask ST-PLT00-004-BE-03
  */
+
+import { createHash } from 'node:crypto';
+import { SecretMasker } from '@pdf/security';
+
+export type AuditResult = 'success' | 'failure' | 'refused';
+
+/** One thing that happened: who did what to what, in which tenant, with what result. */
+export interface AuditEntryInput {
+  actorId: string;
+  action: string;
+  tenantId: string;
+  result: AuditResult;
+  targetId?: string;
+  detail?: Record<string, unknown>;
+}
+
+/** One stored line: the entry, its time, its keep-until time and its place in the chain. */
+export interface AuditRecord extends AuditEntryInput {
+  at: number;
+  retainUntil: number;
+  prevHash: string;
+  hash: string;
+}
+
+/** The one store. It can only add and read; it has no change or delete. */
+export interface AuditStore {
+  tail(tenantId: string): Promise<string | undefined>;
+  append(record: AuditRecord, expectedPrevHash: string | undefined): Promise<boolean>;
+  countRecentFailures(tenantId: string, actorId: string, sinceMs: number): Promise<number>;
+}
+
+export interface AlertSink {
+  raise(alert: { owner: string; tenantId: string; actorId: string; failures: number; windowSeconds: number }): Promise<void>;
+}
+
+export interface AuditSettings {
+  retentionDays: number;
+  failureThreshold: number;
+  windowSeconds: number;
+  alertOwner: string;
+}
+
+const DAY_MS = 86_400_000;
+const RESULTS: readonly AuditResult[] = ['success', 'failure', 'refused'];
+const MAX_TRIES = 5;
+const GENESIS = 'genesis';
 
 /**
  * AuditWriter
@@ -35,21 +81,56 @@
  * @owasp   A09 AC-SEC-PLT-52
  */
 export class AuditWriter {
+  private readonly masker = new SecretMasker();
+
+  constructor(
+    private readonly store: AuditStore,
+    private readonly alerts: AlertSink,
+    private readonly settings: AuditSettings,
+    private readonly now: () => number = Date.now,
+  ) {
+    if (!(settings.retentionDays >= 1)) throw new Error('AUDIT_RETENTION_REQUIRED');
+  }
+
   /**
    * Write.
-   * In plain words: this is where the rule of the story is carried out; this step is "write".
+   * In plain words: write one audit entry (who, what, when, tenant, result), chained to the one before it.
    *
    * @story    US-PLT00-004
    * @subtask  ST-PLT00-004-BE-03
    * @contract none
-   * @ac       AC-SEC-PLT-48, AC-SEC-PLT-49, AC-SEC-PLT-50
-   * @dependencies none (leaf component)
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
+   * @ac       AC-SEC-PLT-48, AC-SEC-PLT-49, AC-SEC-PLT-50, AC-SEC-PLT-51
+   * @dependencies AccessGuard.canActivate
+   * @param   input - who, what, tenant, result, and an optional target and detail
+   * @returns nothing; throws AUDIT_ENTRY_INVALID for an incomplete entry
    */
-  write(input: unknown): unknown {
-    // TODO: Write one audit entry: who, what, when, tenant, result (criteria AC-SEC-PLT-48, AC-SEC-PLT-49, AC-SEC-PLT-50, AC-SEC-PLT-51 ...)
-    throw new Error('NOT_IMPLEMENTED');
+  async write(input: AuditEntryInput): Promise<void> {
+    this.validate(input);
+    const at = this.now();
+    const detail = input.detail ? this.masker.maskFields(input.detail) : undefined;
+    await this.appendChained({ ...input, detail, at, retainUntil: at + this.settings.retentionDays * DAY_MS });
+    if (input.result !== 'success') await this.alertOnRepeats(input, at);
   }
 
+  private validate(e: AuditEntryInput): void {
+    if (!e.actorId || !e.action || !e.tenantId || !RESULTS.includes(e.result)) throw new Error('AUDIT_ENTRY_INVALID');
+  }
+
+  private async appendChained(entry: Omit<AuditRecord, 'prevHash' | 'hash'>): Promise<void> {
+    for (let attempt = 0; attempt < MAX_TRIES; attempt += 1) {
+      const tail = await this.store.tail(entry.tenantId);
+      const prevHash = tail ?? GENESIS;
+      const hash = createHash('sha256').update(prevHash).update(JSON.stringify(entry)).digest('hex');
+      if (await this.store.append({ ...entry, prevHash, hash }, tail)) return;
+    }
+    throw new Error('AUDIT_APPEND_FAILED');
+  }
+
+  private async alertOnRepeats(e: AuditEntryInput, at: number): Promise<void> {
+    const { failureThreshold, windowSeconds, alertOwner } = this.settings;
+    const failures = await this.store.countRecentFailures(e.tenantId, e.actorId, at - windowSeconds * 1000);
+    if (failures === failureThreshold) {
+      await this.alerts.raise({ owner: alertOwner, tenantId: e.tenantId, actorId: e.actorId, failures, windowSeconds });
+    }
+  }
 }

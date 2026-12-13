@@ -13,11 +13,37 @@
  * @lld-file      docs/modules/PLT/lld/EPIC-PLT-00/LLD-EPIC-PLT-00-security-baseline-v0.1.md
  * @pseudo-source docs/modules/PLT/lld/EPIC-PLT-00/pseudo-code/backend/libs/identity/src/services/session-end.service.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
  * @story   US-PLT00-003
  * @subtask ST-PLT00-003-BE-06
  */
+
+export type EndReason = 'sign-out' | 'idle-timeout' | 'absolute-timeout' | 'reuse' | 'account-lock' | 'role-removal' | 'admin-action';
+
+export interface SessionEndInput {
+  sessionId: string;
+  userId: string;
+  tenantId: string;
+  reason: EndReason;
+  /** Who caused the ending, when it is not the user (for example an administrator). */
+  actorId?: string;
+  /** The refresh family to revoke with it, for a reuse. */
+  familyId?: string;
+}
+
+/** The session records. `revoke` is true only for the call that changed it. */
+export interface SessionStore {
+  revoke(sessionId: string): Promise<boolean>;
+  removeFromActive(userId: string, sessionId: string): Promise<void>;
+  activeSessionIds(userId: string): Promise<readonly string[]>;
+  revokeFamily(familyId: string): Promise<void>;
+}
+
+/** Answered by the audit writer. */
+export interface AuditPort {
+  write(entry: { actorId: string; action: string; tenantId: string; result: 'success' | 'failure' | 'refused'; targetId?: string }): Promise<void>;
+}
 
 /**
  * SessionEndService
@@ -31,21 +57,38 @@
  * @owasp   A07 AC-SEC-PLT-60
  */
 export class SessionEndService {
+  constructor(private readonly store: SessionStore, private readonly audit: AuditPort) {}
+
   /**
    * End.
-   * In plain words: this is where the rule of the story is carried out; this step is "end".
+   * In plain words: revoke the session, take it off the user's active list and write the audit entry; every ending goes through here.
    *
    * @story    US-PLT00-003
    * @subtask  ST-PLT00-003-BE-06
    * @contract none
    * @ac       AC-SEC-PLT-60
    * @dependencies AuditWriter.write
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
+   * @param   input - the session, the user, the tenant and the reason
+   * @returns nothing; the session is revoked even if the audit write then fails (the error is passed on)
    */
-  end(input: unknown): unknown {
-    // TODO: Revoke the session, remove it from the user's active list and write the audit entry; the one path for every ending (criteria AC-SEC-PLT-60)
-    throw new Error('NOT_IMPLEMENTED');
+  async end(input: SessionEndInput): Promise<void> {
+    const changed = await this.store.revoke(input.sessionId);
+    await this.store.removeFromActive(input.userId, input.sessionId);
+    if (input.familyId) await this.store.revokeFamily(input.familyId);
+    if (!changed) return;
+    await this.audit.write({
+      actorId: input.actorId ?? input.userId,
+      action: `session-end:${input.reason}`,
+      tenantId: input.tenantId,
+      result: 'success',
+      targetId: input.sessionId,
+    });
   }
 
+  /** End every active session of a user, for example when a role is removed (AC-SEC-PLT-60). */
+  async endAllForUser(input: Omit<SessionEndInput, 'sessionId'>): Promise<void> {
+    for (const sessionId of await this.store.activeSessionIds(input.userId)) {
+      await this.end({ ...input, sessionId });
+    }
+  }
 }

@@ -13,11 +13,43 @@
  * @lld-file      docs/modules/PLT/lld/EPIC-PLT-00/LLD-EPIC-PLT-00-security-baseline-v0.1.md
  * @pseudo-source docs/modules/PLT/lld/EPIC-PLT-00/pseudo-code/backend/apps/platform-api/src/guards/access.guard.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
  * @story   US-PLT00-001
  * @subtask ST-PLT00-001-BE-03
  */
+
+import { ForbiddenException, UnauthorizedException } from '@nestjs/common';
+
+/** What the guard needs to know about one call. */
+export interface AccessRequest {
+  method: string;
+  path: string;
+  credential?: string;
+  /** The right the route declares. A route that declares none is refused (deny by default). */
+  permission?: string;
+  /** The record the call touches, when it names one. */
+  resource?: { tenantId?: string; ownerUserId?: string; holderUserId?: string };
+}
+
+export interface Session { userId: string; tenantId: string; sessionId: string; role: string }
+export type SessionCheck = { ok: true; session: Session } | { ok: false; reason: string };
+
+/** Answered by the session verifier of the identity library. */
+export interface SessionVerifierPort { verify(credential: string | undefined): Promise<SessionCheck> }
+/** Answered by the rights store; read on every call, never kept. */
+export interface RightsLookup { rightsOf(userId: string, tenantId: string): Promise<readonly string[]> }
+export interface SecurityLogEvent { reason: string; route: string; userId?: string; tenantId?: string; at: number }
+export interface SecurityLog { record(event: SecurityLogEvent): Promise<void> }
+
+export type AccessGranted = Session | { public: true };
+
+const MESSAGES: Record<string, string> = {
+  PERMISSION_DENIED: 'You are not allowed to do this.',
+  OUT_OF_SCOPE: 'You are not allowed to do this.',
+  HOLDER_ONLY: 'You are not allowed to do this.',
+  DENY_BY_DEFAULT: 'You are not allowed to do this.',
+};
 
 /**
  * AccessGuard
@@ -35,22 +67,57 @@
  * @owasp   A01 AC-SEC-PLT-05
  */
 export class AccessGuard {
+  constructor(
+    private readonly verifier: SessionVerifierPort,
+    private readonly rights: RightsLookup,
+    private readonly securityLog: SecurityLog,
+    private readonly publicRoutes: readonly string[],
+    private readonly now: () => number = Date.now,
+  ) {}
+
   /**
    * Can activate.
-   * In plain words: this checks that the user may do the action; this step is "can activate".
+   * In plain words: this checks that the user may do the action; anything not allowed is refused and logged.
    *
    * @story    US-PLT00-001
    * @subtask  ST-PLT00-001-BE-03
    * @contract none
-   * @ac       AC-SEC-PLT-01, AC-SEC-PLT-02, AC-SEC-PLT-03
+   * @ac       AC-SEC-PLT-01, AC-SEC-PLT-02, AC-SEC-PLT-03, AC-SEC-PLT-04, AC-SEC-PLT-05
    * @dependencies SessionVerifier.verify
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
+   * @param   input - the call: route, credential, the right the route declares, the record it touches
+   * @returns the session of the caller, or `{ public: true }` for a listed public route; otherwise throws the standard error
    */
-  canActivate(input: unknown): unknown {
-    // TODO: Refuse the call unless the role holds the right
-    // TODO: deny by default (criteria AC-SEC-PLT-01, AC-SEC-PLT-02, AC-SEC-PLT-03, AC-SEC-PLT-04 ...)
-    throw new Error('NOT_IMPLEMENTED');
+  async canActivate(input: AccessRequest): Promise<AccessGranted> {
+    const route = `${input.method} ${input.path}`;
+    if (this.publicRoutes.includes(route)) return { public: true };
+    if (!input.permission) return this.refuse('DENY_BY_DEFAULT', route);
+    const check = await this.verifier.verify(input.credential);
+    if (!check.ok) return this.unauthorised(check.reason, route);
+    const { session } = check;
+    const held = await this.rights.rightsOf(session.userId, session.tenantId);
+    if (!held.includes(input.permission)) return this.refuse('PERMISSION_DENIED', route, session);
+    const scope = this.scopeProblem(input, session, held);
+    if (scope) return this.refuse(scope, route, session);
+    return session;
   }
 
+  private scopeProblem(input: AccessRequest, s: Session, held: readonly string[]): string | undefined {
+    const r = input.resource;
+    if (!r) return undefined;
+    if (r.tenantId !== undefined && r.tenantId !== s.tenantId) return 'OUT_OF_SCOPE';
+    const others = held.includes(`${input.permission}:any`);
+    if (r.ownerUserId !== undefined && r.ownerUserId !== s.userId && !others) return 'OUT_OF_SCOPE';
+    if (r.holderUserId !== undefined && r.holderUserId !== s.userId) return 'HOLDER_ONLY';
+    return undefined;
+  }
+
+  private async refuse(reason: string, route: string, s?: Session): Promise<never> {
+    await this.securityLog.record({ reason, route, userId: s?.userId, tenantId: s?.tenantId, at: this.now() });
+    throw new ForbiddenException({ error: { code: reason, message: MESSAGES[reason], fields: [] } });
+  }
+
+  private async unauthorised(reason: string, route: string): Promise<never> {
+    await this.securityLog.record({ reason, route, at: this.now() });
+    throw new UnauthorizedException({ error: { code: 'UNAUTHENTICATED', message: 'Sign in to continue.', fields: [] } });
+  }
 }

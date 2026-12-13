@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "strict": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@pdf/security": ["libs/security/src/index.ts"],
+      "@pdf/identity": ["libs/identity/src/index.ts"],
+      "@pdf/audit-analytics": ["libs/audit-analytics/src/index.ts"],
+      "@pdf/common": ["libs/common/src/index.ts"]
+    },
+    "types": ["jest", "node"]
+  },
+  "include": ["apps/**/*.ts", "libs/**/*.ts"]
+}

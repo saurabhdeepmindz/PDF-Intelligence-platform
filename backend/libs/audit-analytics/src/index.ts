@@ -11,4 +11,5 @@
  *
  * @status  skeleton
  */
-export {};
+export { AuditWriter } from './services/audit-writer.service';
+export type { AuditRecord, AuditStore, AuditEntryInput, AlertSink, AuditSettings } from './services/audit-writer.service';

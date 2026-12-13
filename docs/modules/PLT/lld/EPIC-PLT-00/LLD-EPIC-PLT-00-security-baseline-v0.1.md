@@ -392,3 +392,22 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
 | 0.1 | 12 Dec 2026 | Baseline v0.3 delta (no version change): 4 classes added for AC-SEC-PLT-59 to 62 (RefreshTokenConsumer, SessionEndService, AfterCommitPublisher, StartupConfigCheck), 4 rows in 7a, test count 62; pseudo-code 17 files |
 | 0.1 | 13 Dec 2026 | Store of refresh-token records named in section 5 (platform database; decided by the product owner); no version change |
+| 0.1 | 14 Dec 2026 | Sprint S01 built seven classes; the differences are listed in section 13; no version change (same practice as the earlier 0.1 rows); the seven pseudo-code files are replaced by the built code |
+
+## 13. Differences found while building (Sprint S01, 14 Dec 2026)
+
+Seven classes were built test first (`US-PLT00-001`, `003`, `004`). The code adds the following to the slices of section 6. Every class reaches the others only through ports (small interfaces), so a library never imports a sibling library's inner file.
+
+| Class | Added or decided | Why |
+|---|---|---|
+| AccessGuard | Takes four ports (session check, rights lookup, security log, public route list); returns the session or `{public: true}`; refuses with the standard error body `{error:{code,message,fields[]}}`; a route with no declared right is refused (deny by default); rights are read on every call and never kept; a right `<permission>:any` lets a user reach another owner's record | AC-SEC-PLT-01 to 05 |
+| TenantScopeFilter | Methods `applyToWrite`, `cacheKey`, `indexAlias` added next to `apply` | AC-SEC-PLT-56 (cache keys and index aliases carry the tenant) |
+| SecretMasker | Methods `maskFields`, `maskText`, `hashSecret` (scrypt, salted), `verifySecret`, `randomToken` (at least 16 bytes), `noStoreHeaders` added next to `mask` | AC-SEC-PLT-08, 10, 11, 12 |
+| AuditWriter | Entries are chained by a hash per tenant; the store port can only add and read; the detail is masked before storing; a keep-until time is stamped; an alert is raised once when failures reach the threshold in the window | AC-SEC-PLT-48 to 51 |
+| SessionEndService | Method `endAllForUser` added (role removal ends every session at once); a second ending of the same session writes no second audit entry; the session is revoked before the audit write | AC-SEC-PLT-60 |
+| RefreshTokenConsumer | Method `hashOf` added; only a hash is stored; `claim` is one conditional update in the store port; a second use ends the session and its family | AC-SEC-PLT-59 |
+| SessionVerifier | Ends an idle or over-age session through `SessionEndService`; a role named in the settings needs the second-factor claim | AC-SEC-PLT-38, 42 |
+
+**Criteria with no code in these classes (tests are written as pending and name their owner):** AC-SEC-PLT-06 and 07 (transport and storage settings: `US-PLT00-005` StartupConfigCheck), AC-SEC-PLT-57 (per-tenant data keys: the key service of the infrastructure stream), AC-SEC-PLT-37 counting and unlocking, 40 and 41 (sign-in story of module IDN), AC-SEC-PLT-39 (`US-PLT00-006` RateLimiter and IDN), AC-SEC-PLT-52 (the written incident plan: a document the product owner owns). {blue}Suggested: the product owner names the owner of the incident plan and of the log retention period before release R1 closes.{/blue}
+
+**Open points found:** a platform administrator (A3) must reach several tenants; AccessGuard refuses another tenant's record today, so a rule for the platform administrator is needed before the first admin-console story {blue}Suggested: a right `platform:any-tenant` held only by A3, written in the guard when that story starts{/blue}.

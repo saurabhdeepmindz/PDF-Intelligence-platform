@@ -11,4 +11,5 @@
  *
  * @status  skeleton
  */
-export {};
+export { SecretMasker } from './secret-masker';
+export { TenantScopeFilter } from './tenant-scope.filter';

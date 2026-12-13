@@ -1,6 +1,6 @@
 # Pipeline status - PDF Intelligence Platform
 
-Made 2026-12-13. Done 36 of 49 steps; planned or in progress 1. Next step: -.
+Made 2026-12-14. Done 36 of 49 steps; planned or in progress 2. Next step: -.
 
 Legend: ✔ done, ◐ in progress (waiting for confirmation), ○ planned, ● in that run (not done yet), ⏸ deferred, n/a not applicable, – not in any run yet.
 
@@ -41,7 +41,7 @@ Legend: ✔ done, ◐ in progress (waiting for confirmation), ○ planned, ● i
 | S26 | D | maintain-rtm | v1.1 | ✔ Done |
 | S27 | D | plan-module-completion | v1.3 | ✔ Done |
 | S28 | E | prd-from-lld | v1.6 | ◐ In progress |
-| S29 | E | dev-from-lld | v1.5 | – Not in a run yet |
+| S29 | E | dev-from-lld | v1.5 | ◐ In progress |
 | S30 | E | run-tests | v1.0 | – Not in a run yet |
 | S31 | E | check-hf-fidelity | v1.1 | – Not in a run yet |
 | S44 | E | create-sdk (placeholder) | v0.1 | – Not in a run yet |

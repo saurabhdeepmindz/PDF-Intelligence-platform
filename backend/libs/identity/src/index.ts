@@ -11,4 +11,9 @@
  *
  * @status  skeleton
  */
-export {};
+export { SessionEndService } from './services/session-end.service';
+export type { SessionStore, SessionEndInput, EndReason, AuditPort } from './services/session-end.service';
+export { RefreshTokenConsumer } from './services/refresh-token-consumer.service';
+export type { RefreshRecord, RefreshTokenStore, ClaimResult, ConsumeResult } from './services/refresh-token-consumer.service';
+export { SessionVerifier } from './services/session-verifier.service';
+export type { VerifyResult, SessionRecord, AccessClaims, VerifierSettings } from './services/session-verifier.service';
