@@ -11,4 +11,7 @@
  *
  * @status  skeleton
  */
-export {};
+export { StartupConfigCheck } from './startup-config-check';
+export type { SettingRule, Settings, Env, Environment } from './startup-config-check';
+export { AfterCommitPublisher } from './after-commit-publisher';
+export type { Transaction, TransactionRunner, Outbox, Effect, Step, PublishResult } from './after-commit-publisher';

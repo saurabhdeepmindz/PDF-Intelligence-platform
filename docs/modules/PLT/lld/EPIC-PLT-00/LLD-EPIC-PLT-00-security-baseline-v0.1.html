@@ -13,7 +13,7 @@ nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 1
 nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
-.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD - EPIC-PLT-00 Security Baseline</h1><p>PDF Intelligence Platform</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-plt00-001-baseline-controls-access-control-backend'>6.1 US-PLT00-001 - Baseline controls: Access control (Backend)</a></li><li><a href='#62-us-plt00-002-baseline-controls-input-handling-backend'>6.2 US-PLT00-002 - Baseline controls: Input handling (Backend)</a></li><li><a href='#63-us-plt00-003-baseline-controls-session-credentials-and-secrets-backend'>6.3 US-PLT00-003 - Baseline controls: Session, credentials and secrets (Backend)</a></li><li><a href='#64-us-plt00-004-baseline-controls-audit-and-logging-backend'>6.4 US-PLT00-004 - Baseline controls: Audit and logging (Backend)</a></li><li><a href='#65-us-plt00-005-baseline-controls-configuration-delivery-and-outside-calls-backend'>6.5 US-PLT00-005 - Baseline controls: Configuration, delivery and outside calls (Backend)</a></li><li><a href='#66-us-plt00-006-baseline-controls-safe-design-limits-repeats-and-errors-backend'>6.6 US-PLT00-006 - Baseline controls: Safe design: limits, repeats and errors (Backend)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a></li><li><a href='#13-differences-found-while-building-sprint-s01-14-dec-2026'>13. Differences found while building (Sprint S01, 14 Dec 2026)</a></li></ul></nav><div class='wrap'><h1 id="lld-epic-plt-00-security-baseline">LLD - EPIC-PLT-00 Security Baseline</h1>
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD - EPIC-PLT-00 Security Baseline</h1><p>PDF Intelligence Platform</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-plt00-001-baseline-controls-access-control-backend'>6.1 US-PLT00-001 - Baseline controls: Access control (Backend)</a></li><li><a href='#62-us-plt00-002-baseline-controls-input-handling-backend'>6.2 US-PLT00-002 - Baseline controls: Input handling (Backend)</a></li><li><a href='#63-us-plt00-003-baseline-controls-session-credentials-and-secrets-backend'>6.3 US-PLT00-003 - Baseline controls: Session, credentials and secrets (Backend)</a></li><li><a href='#64-us-plt00-004-baseline-controls-audit-and-logging-backend'>6.4 US-PLT00-004 - Baseline controls: Audit and logging (Backend)</a></li><li><a href='#65-us-plt00-005-baseline-controls-configuration-delivery-and-outside-calls-backend'>6.5 US-PLT00-005 - Baseline controls: Configuration, delivery and outside calls (Backend)</a></li><li><a href='#66-us-plt00-006-baseline-controls-safe-design-limits-repeats-and-errors-backend'>6.6 US-PLT00-006 - Baseline controls: Safe design: limits, repeats and errors (Backend)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a></li><li><a href='#13-differences-found-while-building-sprints-s01-and-s02-14-dec-2026'>13. Differences found while building (Sprints S01 and S02, 14 Dec 2026)</a></li></ul></nav><div class='wrap'><h1 id="lld-epic-plt-00-security-baseline">LLD - EPIC-PLT-00 Security Baseline</h1>
 <p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
 <h2 id="1-purpose-scope-and-status">1. Purpose, scope and status</h2>
 <p>This design turns the user stories of <strong>EPIC-PLT-00</strong> into classes, methods and files, so that sub-tasks can be written without a new design discussion. It does not repeat the stories or the contracts; it names them.</p>
@@ -1517,7 +1517,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 </tbody>
 </table>
-<h2 id="13-differences-found-while-building-sprint-s01-14-dec-2026">13. Differences found while building (Sprint S01, 14 Dec 2026)</h2>
+<p>| 0.1 | 14 Dec 2026 | Sprint S02 built ten more classes; differences added to section 13; no version change; pseudo-code files replaced by the built code |</p>
+<h2 id="13-differences-found-while-building-sprints-s01-and-s02-14-dec-2026">13. Differences found while building (Sprints S01 and S02, 14 Dec 2026)</h2>
 <p>Seven classes were built test first (<code>US-PLT00-001</code>, <code>003</code>, <code>004</code>). The code adds the following to the slices of section 6. Every class reaches the others only through ports (small interfaces), so a library never imports a sibling library's inner file.</p>
 <table>
 <thead>
@@ -1566,7 +1567,75 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tbody>
 </table>
 <p><strong>Criteria with no code in these classes (tests are written as pending and name their owner):</strong> AC-SEC-PLT-06 and 07 (transport and storage settings: <code>US-PLT00-005</code> StartupConfigCheck), AC-SEC-PLT-57 (per-tenant data keys: the key service of the infrastructure stream), AC-SEC-PLT-37 counting and unlocking, 40 and 41 (sign-in story of module IDN), AC-SEC-PLT-39 (<code>US-PLT00-006</code> RateLimiter and IDN), AC-SEC-PLT-52 (the written incident plan: a document the product owner owns). <span class="blue">Suggested: the product owner names the owner of the incident plan and of the log retention period before release R1 closes.</span></p>
-<p><strong>Open points found:</strong> a platform administrator (A3) must reach several tenants; AccessGuard refuses another tenant's record today, so a rule for the platform administrator is needed before the first admin-console story <span class="blue">Suggested: a right <code>platform:any-tenant</code> held only by A3, written in the guard when that story starts</span>.</p></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<p><strong>Open points found:</strong> a platform administrator (A3) must reach several tenants; AccessGuard refuses another tenant's record today, so a rule for the platform administrator is needed before the first admin-console story <span class="blue">Suggested: a right <code>platform:any-tenant</code> held only by A3, written in the guard when that story starts</span>.</p>
+<p><strong>Sprint S02 (ten classes).</strong> The classes keep their LLD names; each uses ports (small interfaces) for the database, the cache and the network so the tests run without them.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Added or decided</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>StartupConfigCheck</td>
+<td>Methods <code>cookieFlags</code>, <code>transportProblems</code>, <code>storageProblems</code> next to <code>check</code>; every bad setting is named in one message, never its value</td>
+<td>AC-SEC-PLT-62, 06, 07, 28, 41</td>
+</tr>
+<tr>
+<td>StateGuard</td>
+<td><code>assertTransition(table, from, to)</code> takes the table of allowed steps as an argument</td>
+<td>AC-SEC-PLT-20</td>
+</tr>
+<tr>
+<td>RateLimiter</td>
+<td><code>check</code> is named <code>check</code>; methods <code>assertSize</code> and <code>pageSize</code> added; the counter store is a port (Redis in production)</td>
+<td>AC-SEC-PLT-22</td>
+</tr>
+<tr>
+<td>RequestValidator</td>
+<td>Methods <code>likePattern</code>, <code>escapeHtml</code>, <code>allowListed</code>, <code>safeLineValue</code>, <code>asModelData</code> added next to <code>validate</code>; unknown fields are refused</td>
+<td>AC-SEC-PLT-13 to 15, 17, 18, 58</td>
+</tr>
+<tr>
+<td>SecurityHeaders</td>
+<td>Methods <code>corsOrigin</code>, <code>isBlockedPath</code>, <code>failureBody</code> added next to <code>apply</code>; the class is not yet wired into the application</td>
+<td>AC-SEC-PLT-26 to 29</td>
+</tr>
+<tr>
+<td>OutboundClient</td>
+<td>Retries wait 100 ms, 200 ms and so on, count each failed try toward the breaker, and one trial call follows an open period</td>
+<td>AC-SEC-PLT-53 to 55</td>
+</tr>
+<tr>
+<td>FileInspector</td>
+<td>Besides <code>inspect</code>: <code>storagePath</code>, <code>checksum</code>, <code>verifyChecksum</code>, <code>canonicalJson</code>, <code>verifyChain</code>, <code>parsePlain</code>, <code>verifyInbound</code>; the audit chain uses <code>canonicalJson</code></td>
+<td>AC-SEC-PLT-16, 44 to 47</td>
+</tr>
+<tr>
+<td>AfterCommitPublisher</td>
+<td><code>publish(steps, effects)</code> runs the steps in one transaction, writes <code>durable</code> effects to the outbox inside it, runs the others after the commit and reports the ones that failed</td>
+<td>AC-SEC-PLT-25, 61</td>
+</tr>
+<tr>
+<td>IdempotencyInterceptor</td>
+<td><code>intercept(tenantId, key, run)</code> is a plain method over a store port, not yet a Nest interceptor; a missing key is refused</td>
+<td>AC-SEC-PLT-21</td>
+</tr>
+<tr>
+<td>DependencyScan</td>
+<td>Python script with <code>run_audit</code>, <code>missing_locks</code>, <code>components</code>, <code>install_problems</code>; tested with <code>unittest</code> because pytest is not installed on this machine</td>
+<td>AC-SEC-PLT-32 to 35</td>
+</tr>
+<tr>
+<td>AccessGuard</td>
+<td>Fails closed: an error inside the session check or the rights lookup refuses the call (S01 class, changed in S02)</td>
+<td>AC-SEC-PLT-24</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tests that read project files instead of running code:</strong> AC-SEC-PLT-15 (markup), 19 (no operating-system command), 14 (no joined query), 23 (threat notes in <code>docs/foundation/THREAT-NOTES-v0.1.md</code>), 30 (<code>.env.example</code>), 31 (image users), 32 to 36 and 43 (<code>Jenkinsfile</code>, lock file). AC-SEC-PLT-36 is checked only as far as the pipeline reading the branch rules; the live GitHub rule cannot be checked until the repository is pushed. The front end shows text through React escaping; the console tests for AC-SEC-PLT-15 come with the console stories.</p></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
 <script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
 var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
 function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});

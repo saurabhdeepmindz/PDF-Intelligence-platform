@@ -13,6 +13,7 @@
  * @contract none
  * @subtask  ST-PLT00-004-BE-03
  */
+import { FileInspector } from '@pdf/security';
 import { AuditRecord, AuditStore, AuditWriter } from './audit-writer.service';
 
 const DAY = 86_400_000;
@@ -107,6 +108,15 @@ describe('AuditWriter', () => {
     expect(rows).toHaveLength(3);
     expect(rows[1].prevHash).toBe(rows[0].hash);
     expect(rows[2].prevHash).toBe(rows[1].hash);
+  });
+
+  it('TC-PLT00-004-S01 the stored chain is whole for the checker and breaks if any entry is changed', async () => {
+    const { writer, rows } = build();
+    for (let i = 0; i < 3; i += 1) await writer.write({ actorId: 'u1', action: `a${i}`, tenantId: 't1', result: 'success', detail: { n: i } });
+    const check = new FileInspector();
+    expect(check.verifyChain(rows as never)).toBe(-1);
+    const tampered = rows.map((r) => ({ ...r })); tampered[1].result = 'failure';
+    expect(check.verifyChain(tampered as never)).toBe(1);
   });
 
   it.todo('TC-PLT00-004-S05 AC-SEC-PLT-52 written incident plan with owner, steps, contacts and evidence, walked through once: a document and a walk-through by people, owner the product owner (runbook), not code');

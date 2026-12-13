@@ -20,7 +20,7 @@
  */
 
 import { createHash } from 'node:crypto';
-import { SecretMasker } from '@pdf/security';
+import { FileInspector, SecretMasker } from '@pdf/security';
 
 export type AuditResult = 'success' | 'failure' | 'refused';
 
@@ -82,6 +82,7 @@ const GENESIS = 'genesis';
  */
 export class AuditWriter {
   private readonly masker = new SecretMasker();
+  private readonly json = new FileInspector();
 
   constructor(
     private readonly store: AuditStore,
@@ -120,7 +121,7 @@ export class AuditWriter {
     for (let attempt = 0; attempt < MAX_TRIES; attempt += 1) {
       const tail = await this.store.tail(entry.tenantId);
       const prevHash = tail ?? GENESIS;
-      const hash = createHash('sha256').update(prevHash).update(JSON.stringify(entry)).digest('hex');
+      const hash = createHash('sha256').update(prevHash).update(this.json.canonicalJson(entry)).digest('hex');
       if (await this.store.append({ ...entry, prevHash, hash }, tail)) return;
     }
     throw new Error('AUDIT_APPEND_FAILED');

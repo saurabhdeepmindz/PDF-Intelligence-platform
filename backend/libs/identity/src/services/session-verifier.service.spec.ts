@@ -44,7 +44,7 @@ describe('SessionVerifier', () => {
     expect((await build({ lockedUntil: NOW - 1 }).verifier.verify('good')).ok).toBe(true);
   });
   it.todo('TC-PLT00-003-S08 AC-SEC-PLT-37 counting failed sign-ins, locking for the stated time and unlocking: owner the sign-in story of module IDN, not built yet');
-  it.todo('TC-PLT00-003-S10 AC-SEC-PLT-39 limits on repeated sign-in or reset, answer does not reveal the account: owner US-PLT00-006 (RateLimiter) and module IDN, not built yet');
+  it.todo('TC-PLT00-003-S10 AC-SEC-PLT-39 limits on repeated sign-in or reset, answer does not reveal the account: the RateLimiter is built (Sprint S02, TC-PLT00-006-S03); using it on sign-in and reset belongs to the sign-in story of module IDN, not built yet');
   it.todo('TC-PLT00-003-S11 AC-SEC-PLT-40 single sign-on identity with no account, or identity service down: owner module IDN (CQ-01 open), not built yet');
   it.todo('TC-PLT00-003-S12 AC-SEC-PLT-41 cookie flags and a new session value at sign-in: owner the sign-in story of module IDN, not built yet');
 

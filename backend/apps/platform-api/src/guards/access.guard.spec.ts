@@ -6,7 +6,7 @@
  * Security tests of the access guard. In plain words: these tests prove a caller is refused
  * unless the route is public or the caller's role holds the right, and that every refusal is logged.
  *
- * @tc       TC-PLT00-001-S01, TC-PLT00-001-S02, TC-PLT00-001-S03, TC-PLT00-001-S04, TC-PLT00-001-S05
+ * @tc       TC-PLT00-006-S05, TC-PLT00-001-S01, TC-PLT00-001-S02, TC-PLT00-001-S03, TC-PLT00-001-S04, TC-PLT00-001-S05
  * @story    US-PLT00-001
  * @ac       AC-SEC-PLT-01, AC-SEC-PLT-02, AC-SEC-PLT-03, AC-SEC-PLT-04, AC-SEC-PLT-05
  * @contract none
@@ -87,5 +87,19 @@ describe('AccessGuard', () => {
     const { guard, log } = build(['documents:read'], false);
     await expect(guard.canActivate(req())).rejects.toBeInstanceOf(UnauthorizedException);
     expect(log[0]).toMatchObject({ reason: 'INVALID' });
+  });
+
+  // In plain words: an error inside a security check never lets the request through; it is refused with the standard error.
+  it('TC-PLT00-006-S05 refuses when the session check or the rights lookup itself fails, and logs it', async () => {
+    const log: Array<Record<string, unknown>> = [];
+    const boom = async (): Promise<never> => { throw new Error('identity service down: internal detail'); };
+    const sec = { record: async (e: unknown) => { log.push(e as Record<string, unknown>); } };
+    const g1 = new AccessGuard({ verify: boom }, { rightsOf: async () => ['documents:read'] }, sec, []);
+    const e1 = (await g1.canActivate(req()).then(() => null, (e: unknown) => e)) as { getResponse(): unknown };
+    expect(e1).toBeInstanceOf(ForbiddenException);
+    expect(JSON.stringify(e1.getResponse())).not.toContain('internal detail');
+    const g2 = new AccessGuard({ verify: async () => ({ ok: true as const, session: SESSION }) }, { rightsOf: boom }, sec, []);
+    await expect(g2.canActivate(req())).rejects.toBeInstanceOf(ForbiddenException);
+    expect(log.map((e) => e.reason)).toEqual(['CHECK_FAILED', 'CHECK_FAILED']);
   });
 });

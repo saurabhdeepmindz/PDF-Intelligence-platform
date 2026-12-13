@@ -13,11 +13,13 @@
  * @lld-file      docs/modules/PLT/lld/EPIC-PLT-00/LLD-EPIC-PLT-00-security-baseline-v0.1.md
  * @pseudo-source docs/modules/PLT/lld/EPIC-PLT-00/pseudo-code/backend/libs/security/src/state-guard.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
  * @story   US-PLT00-006
  * @subtask ST-PLT00-006-BE-03
  */
+
+
 
 /**
  * StateGuard
@@ -33,19 +35,21 @@
 export class StateGuard {
   /**
    * Assert transition.
-   * In plain words: this helps the story work; this step is "assert transition".
+   * In plain words: refuse a status change that is not an allowed step; nothing changes when it refuses.
    *
    * @story    US-PLT00-006
    * @subtask  ST-PLT00-006-BE-03
    * @contract none
    * @ac       AC-SEC-PLT-20
-   * @dependencies none (leaf component)
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
+   * @dependencies none
+   * @param   table - for each status, the statuses it may move to
+   * @param   from - the current status
+   * @param   to - the wanted status
+   * @returns the new status; throws TRANSITION_REFUSED
    */
-  assertTransition(input: unknown): unknown {
-    // TODO: Refuse a status change that is not an allowed transition (criteria AC-SEC-PLT-20)
-    throw new Error('NOT_IMPLEMENTED');
+  assertTransition(table: Readonly<Record<string, readonly string[]>>, from: string, to: string): string {
+    const allowed = Object.prototype.hasOwnProperty.call(table, from) ? table[from] : undefined;
+    if (!allowed || !allowed.includes(to)) throw new Error('TRANSITION_REFUSED');
+    return to;
   }
-
 }

@@ -394,7 +394,9 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | 0.1 | 13 Dec 2026 | Store of refresh-token records named in section 5 (platform database; decided by the product owner); no version change |
 | 0.1 | 14 Dec 2026 | Sprint S01 built seven classes; the differences are listed in section 13; no version change (same practice as the earlier 0.1 rows); the seven pseudo-code files are replaced by the built code |
 
-## 13. Differences found while building (Sprint S01, 14 Dec 2026)
+| 0.1 | 14 Dec 2026 | Sprint S02 built ten more classes; differences added to section 13; no version change; pseudo-code files replaced by the built code |
+
+## 13. Differences found while building (Sprints S01 and S02, 14 Dec 2026)
 
 Seven classes were built test first (`US-PLT00-001`, `003`, `004`). The code adds the following to the slices of section 6. Every class reaches the others only through ports (small interfaces), so a library never imports a sibling library's inner file.
 
@@ -411,3 +413,21 @@ Seven classes were built test first (`US-PLT00-001`, `003`, `004`). The code add
 **Criteria with no code in these classes (tests are written as pending and name their owner):** AC-SEC-PLT-06 and 07 (transport and storage settings: `US-PLT00-005` StartupConfigCheck), AC-SEC-PLT-57 (per-tenant data keys: the key service of the infrastructure stream), AC-SEC-PLT-37 counting and unlocking, 40 and 41 (sign-in story of module IDN), AC-SEC-PLT-39 (`US-PLT00-006` RateLimiter and IDN), AC-SEC-PLT-52 (the written incident plan: a document the product owner owns). {blue}Suggested: the product owner names the owner of the incident plan and of the log retention period before release R1 closes.{/blue}
 
 **Open points found:** a platform administrator (A3) must reach several tenants; AccessGuard refuses another tenant's record today, so a rule for the platform administrator is needed before the first admin-console story {blue}Suggested: a right `platform:any-tenant` held only by A3, written in the guard when that story starts{/blue}.
+
+**Sprint S02 (ten classes).** The classes keep their LLD names; each uses ports (small interfaces) for the database, the cache and the network so the tests run without them.
+
+| Class | Added or decided | Why |
+|---|---|---|
+| StartupConfigCheck | Methods `cookieFlags`, `transportProblems`, `storageProblems` next to `check`; every bad setting is named in one message, never its value | AC-SEC-PLT-62, 06, 07, 28, 41 |
+| StateGuard | `assertTransition(table, from, to)` takes the table of allowed steps as an argument | AC-SEC-PLT-20 |
+| RateLimiter | `check` is named `check`; methods `assertSize` and `pageSize` added; the counter store is a port (Redis in production) | AC-SEC-PLT-22 |
+| RequestValidator | Methods `likePattern`, `escapeHtml`, `allowListed`, `safeLineValue`, `asModelData` added next to `validate`; unknown fields are refused | AC-SEC-PLT-13 to 15, 17, 18, 58 |
+| SecurityHeaders | Methods `corsOrigin`, `isBlockedPath`, `failureBody` added next to `apply`; the class is not yet wired into the application | AC-SEC-PLT-26 to 29 |
+| OutboundClient | Retries wait 100 ms, 200 ms and so on, count each failed try toward the breaker, and one trial call follows an open period | AC-SEC-PLT-53 to 55 |
+| FileInspector | Besides `inspect`: `storagePath`, `checksum`, `verifyChecksum`, `canonicalJson`, `verifyChain`, `parsePlain`, `verifyInbound`; the audit chain uses `canonicalJson` | AC-SEC-PLT-16, 44 to 47 |
+| AfterCommitPublisher | `publish(steps, effects)` runs the steps in one transaction, writes `durable` effects to the outbox inside it, runs the others after the commit and reports the ones that failed | AC-SEC-PLT-25, 61 |
+| IdempotencyInterceptor | `intercept(tenantId, key, run)` is a plain method over a store port, not yet a Nest interceptor; a missing key is refused | AC-SEC-PLT-21 |
+| DependencyScan | Python script with `run_audit`, `missing_locks`, `components`, `install_problems`; tested with `unittest` because pytest is not installed on this machine | AC-SEC-PLT-32 to 35 |
+| AccessGuard | Fails closed: an error inside the session check or the rights lookup refuses the call (S01 class, changed in S02) | AC-SEC-PLT-24 |
+
+**Tests that read project files instead of running code:** AC-SEC-PLT-15 (markup), 19 (no operating-system command), 14 (no joined query), 23 (threat notes in `docs/foundation/THREAT-NOTES-v0.1.md`), 30 (`.env.example`), 31 (image users), 32 to 36 and 43 (`Jenkinsfile`, lock file). AC-SEC-PLT-36 is checked only as far as the pipeline reading the branch rules; the live GitHub rule cannot be checked until the repository is pushed. The front end shows text through React escaping; the console tests for AC-SEC-PLT-15 come with the console stories.

@@ -30,8 +30,7 @@ function sources(dir: string, out: string[] = []): string[] {
 describe('SecretMasker', () => {
   const m = new SecretMasker();
 
-  it.todo('TC-PLT00-003-S01 AC-SEC-PLT-06 plain HTTP refused, secure transport settings on: owner US-PLT00-005 (StartupConfigCheck), not built yet');
-  it.todo('TC-PLT00-003-S02 AC-SEC-PLT-07 encryption at rest on, keys in a key service: owner US-PLT00-005 (StartupConfigCheck) and the infrastructure stream, not built yet');
+  // TC-PLT00-003-S01 and S02 (AC-SEC-PLT-06, 07) are tested in `libs/common/src/startup-config-check.spec.ts` (StartupConfigCheck, Sprint S02).
 
   // In plain words: a saved password or token is a salted hash; the same secret gives a different hash each time.
   it('TC-PLT00-003-S03 stores a secret as a salted hash, never the original, and verifies it', () => {

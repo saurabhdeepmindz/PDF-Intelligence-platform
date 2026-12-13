@@ -13,11 +13,19 @@
  * @lld-file      docs/modules/PLT/lld/EPIC-PLT-00/LLD-EPIC-PLT-00-security-baseline-v0.1.md
  * @pseudo-source docs/modules/PLT/lld/EPIC-PLT-00/pseudo-code/backend/libs/common/src/after-commit-publisher.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
  * @story   US-PLT00-006
  * @subtask ST-PLT00-006-BE-06
  */
+
+export interface Transaction { commit(): Promise<void>; rollback(): Promise<void> }
+export interface TransactionRunner { begin(): Promise<Transaction> }
+/** The outbox is a table written inside the transaction; a worker delivers it later, so a durable effect is never lost. */
+export interface Outbox { add(tx: Transaction, effectName: string): Promise<void> }
+export interface Effect { name: string; run(): Promise<void>; durable?: boolean }
+export type Step = (tx: Transaction) => Promise<void>;
+export interface PublishResult { failedEffects: string[] }
 
 /**
  * AfterCommitPublisher
@@ -31,21 +39,39 @@
  * @owasp   A04 AC-SEC-PLT-61
  */
 export class AfterCommitPublisher {
+  constructor(private readonly runner: TransactionRunner, private readonly outbox: Outbox) {}
+
   /**
    * Publish.
-   * In plain words: this is where the rule of the story is carried out; this step is "publish".
+   * In plain words: do all the steps in one transaction, undo them all if one fails, and run the side effects only after the commit.
    *
    * @story    US-PLT00-006
    * @subtask  ST-PLT00-006-BE-06
    * @contract none
-   * @ac       AC-SEC-PLT-61
-   * @dependencies none (leaf component)
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
+   * @ac       AC-SEC-PLT-25, AC-SEC-PLT-61
+   * @dependencies none
+   * @param   steps - the database steps of the action, in order
+   * @param   effects - cache, session or mail effects; a `durable` one goes to the outbox inside the transaction
+   * @returns the names of the effects that failed after the commit; throws ACTION_FAILED if a step failed (nothing is kept)
    */
-  publish(input: unknown): unknown {
-    // TODO: Run cache, session and mail effects only after the commit, through the outbox where delivery must not be lost (criteria AC-SEC-PLT-61)
-    throw new Error('NOT_IMPLEMENTED');
+  async publish(steps: readonly Step[], effects: readonly Effect[]): Promise<PublishResult> {
+    const tx = await this.runner.begin();
+    try {
+      for (const step of steps) await step(tx);
+      for (const e of effects.filter((x) => x.durable)) await this.outbox.add(tx, e.name);
+      await tx.commit();
+    } catch {
+      await tx.rollback();
+      throw new Error('ACTION_FAILED');
+    }
+    return { failedEffects: await this.runEffects(effects.filter((x) => !x.durable)) };
   }
 
+  private async runEffects(effects: readonly Effect[]): Promise<string[]> {
+    const failed: string[] = [];
+    for (const e of effects) {
+      try { await e.run(); } catch { failed.push(e.name); }
+    }
+    return failed;
+  }
 }

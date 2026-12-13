@@ -49,6 +49,7 @@ const MESSAGES: Record<string, string> = {
   OUT_OF_SCOPE: 'You are not allowed to do this.',
   HOLDER_ONLY: 'You are not allowed to do this.',
   DENY_BY_DEFAULT: 'You are not allowed to do this.',
+  CHECK_FAILED: 'You are not allowed to do this.',
 };
 
 /**
@@ -91,14 +92,25 @@ export class AccessGuard {
     const route = `${input.method} ${input.path}`;
     if (this.publicRoutes.includes(route)) return { public: true };
     if (!input.permission) return this.refuse('DENY_BY_DEFAULT', route);
-    const check = await this.verifier.verify(input.credential);
-    if (!check.ok) return this.unauthorised(check.reason, route);
-    const { session } = check;
-    const held = await this.rights.rightsOf(session.userId, session.tenantId);
+    const checked = await this.lookup(input, route);
+    const { session, held } = checked;
     if (!held.includes(input.permission)) return this.refuse('PERMISSION_DENIED', route, session);
     const scope = this.scopeProblem(input, session, held);
     if (scope) return this.refuse(scope, route, session);
     return session;
+  }
+
+  /** The session check and the rights lookup; an error inside either refuses the call (AC-SEC-PLT-24, fail closed). */
+  private async lookup(input: AccessRequest, route: string): Promise<{ session: Session; held: readonly string[] }> {
+    try {
+      const check = await this.verifier.verify(input.credential);
+      if (!check.ok) return await this.unauthorised(check.reason, route);
+      const held = await this.rights.rightsOf(check.session.userId, check.session.tenantId);
+      return { session: check.session, held };
+    } catch (e) {
+      if (e instanceof UnauthorizedException) throw e;
+      return this.refuse('CHECK_FAILED', route);
+    }
   }
 
   private scopeProblem(input: AccessRequest, s: Session, held: readonly string[]): string | undefined {

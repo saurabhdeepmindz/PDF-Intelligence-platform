@@ -6,3 +6,13 @@ date,story,file,lld_version,result
 2026-12-13,US-PLT00-003,backend/libs/identity/src/services/session-verifier.service.ts,v0.1,copied
 2026-12-13,US-PLT00-003,backend/libs/security/src/secret-masker.ts,v0.1,copied
 2026-12-13,US-PLT00-004,backend/libs/audit-analytics/src/services/audit-writer.service.ts,v0.1,copied
+2026-12-14,US-PLT00-002,backend/libs/security/src/request-validator.ts,v0.1,copied
+2026-12-14,US-PLT00-005,backend/apps/platform-api/src/interceptors/security-headers.interceptor.ts,v0.1,copied
+2026-12-14,US-PLT00-005,backend/libs/common/src/startup-config-check.ts,v0.1,copied
+2026-12-14,US-PLT00-005,backend/libs/security/src/file-inspector.ts,v0.1,copied
+2026-12-14,US-PLT00-005,backend/libs/security/src/outbound-client.ts,v0.1,copied
+2026-12-14,US-PLT00-005,scripts/dependency_scan.py,v0.1,copied
+2026-12-14,US-PLT00-006,backend/apps/platform-api/src/interceptors/idempotency.interceptor.ts,v0.1,copied
+2026-12-14,US-PLT00-006,backend/libs/common/src/after-commit-publisher.ts,v0.1,copied
+2026-12-14,US-PLT00-006,backend/libs/security/src/rate-limiter.ts,v0.1,copied
+2026-12-14,US-PLT00-006,backend/libs/security/src/state-guard.ts,v0.1,copied
