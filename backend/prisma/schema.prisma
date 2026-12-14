@@ -20,27 +20,28 @@ model Plan {
 }
 
 model Tenant {
-  id                  String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name                String    @unique
-  shortCode           String    @unique @map("short_code")
+  id                  String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                String            @unique
+  shortCode           String            @unique @map("short_code")
   status              String
-  isolationTier       String    @map("isolation_tier")
+  isolationTier       String            @map("isolation_tier")
   region              String
-  planId              String    @map("plan_id") @db.Uuid
-  previousStatus      String?   @map("previous_status")
-  deletionRequestedAt DateTime? @map("deletion_requested_at") @db.Timestamptz(6)
-  deletionDueAt       DateTime? @map("deletion_due_at") @db.Timestamptz(6)
-  createdAt           DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
-  createdBy           String    @map("created_by") @db.Uuid
-  updatedAt           DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
-  updatedBy           String    @map("updated_by") @db.Uuid
-  plan                Plan      @relation(fields: [planId], references: [id])
+  planId              String            @map("plan_id") @db.Uuid
+  previousStatus      String?           @map("previous_status")
+  deletionRequestedAt DateTime?         @map("deletion_requested_at") @db.Timestamptz(6)
+  deletionDueAt       DateTime?         @map("deletion_due_at") @db.Timestamptz(6)
+  createdAt           DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdBy           String            @map("created_by") @db.Uuid
+  updatedAt           DateTime          @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedBy           String            @map("updated_by") @db.Uuid
+  plan                Plan              @relation(fields: [planId], references: [id])
   settings            TenantSettings?
   workspaces          Workspace[]
   keys                TenantKey[]
   applicationKeys     ApplicationKey[]
   users               User[]
   roles               Role[]
+  hostRoleMappings    HostRoleMapping[]
 
   @@index([createdAt, id])
   @@map("tenants")
@@ -154,18 +155,19 @@ model User {
 // Standard roles (tenant_id empty, `standard` true) are shared by every tenant; a custom role belongs to one tenant.
 // `scope` is `platform` for the Platform Admin role, which no tenant administrator may give. `rights` is a list of text `resource:action`.
 model Role {
-  id        String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  tenantId  String?    @map("tenant_id") @db.Uuid
-  name      String
-  standard  Boolean    @default(false)
-  scope     String
-  rights    Json
-  createdAt DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
-  createdBy String     @map("created_by") @db.Uuid
-  updatedAt DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
-  updatedBy String     @map("updated_by") @db.Uuid
-  tenant    Tenant?    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
-  users     UserRole[]
+  id           String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId     String?           @map("tenant_id") @db.Uuid
+  name         String
+  standard     Boolean           @default(false)
+  scope        String
+  rights       Json
+  createdAt    DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdBy    String            @map("created_by") @db.Uuid
+  updatedAt    DateTime          @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedBy    String            @map("updated_by") @db.Uuid
+  tenant       Tenant?           @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  users        UserRole[]
+  hostMappings HostRoleMapping[]
 
   @@index([tenantId, createdAt, id])
   @@map("roles")
@@ -182,4 +184,19 @@ model UserRole {
   @@id([userId, roleId])
   @@index([roleId])
   @@map("user_roles")
+}
+
+// How the roles of a consuming application (host roles) map to platform roles, kept apart for each tenant (API-ACC-13, API-ACC-14).
+model HostRoleMapping {
+  tenantId  String   @map("tenant_id") @db.Uuid
+  hostRole  String   @map("host_role")
+  roleId    String   @map("role_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdBy String   @map("created_by") @db.Uuid
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  role      Role     @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([tenantId, hostRole, roleId])
+  @@index([roleId])
+  @@map("host_role_mappings")
 }

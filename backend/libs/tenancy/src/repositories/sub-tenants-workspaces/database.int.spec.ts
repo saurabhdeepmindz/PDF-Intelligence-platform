@@ -27,7 +27,7 @@ describeWithDatabase('PrismaSubTenantsWorkspacesRepository', () => {
   let tenants: PrismaTenantOnboardingRepository;
   let repo: PrismaSubTenantsWorkspacesRepository;
   const planId = '00000000-0000-4000-8000-000000000004';
-  const actor = '00000000-0000-4000-8000-0000000000ac';
+  const actor = '00000000-0000-4000-8000-0000000000b0';
   const newTenant = () => tenants.inTransaction((tx) => tenants.save(tx, {
     name: `Workspace tenant ${Math.random()}`, shortCode: `W${Math.floor(Math.random() * 1e8)}`, isolationTier: 'shared', region: 'in-mumbai', planId, status: 'active', actorId: actor,
   }));

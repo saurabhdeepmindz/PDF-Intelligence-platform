@@ -768,3 +768,15 @@ Story US-IDN01-010 (fine-grained permissions, server rules; API-ACC-08) was buil
 | FineGrainedPermissionsService | `listPermissions(caller)`: all 15 rights with resource, action, the standard tenant roles that carry each, and `canGive` (the caller holds it). Own-tenant call; a platform administrator gets 403 `FORBIDDEN`, recorded | Contract API-ACC-08; AC-IDN-07 and AC-IDN-12 |
 | Controller and route | `GET /api/v1/access/permissions`, right `access:read`; answer fields `right`, `resource`, `action`, `standard_roles`, `can_give` | The contract names no answer fields |
 | Not built here | Permissions on collections, documents, versions and sections, narrowing and widening, search and export respecting them (AC-IDN-09 to 11); "who can reach this item and why" for items | No documents exist until the document module |
+
+### 13.4 Release R8, Sprint S15; 14 Dec 2026
+
+Story US-IDN01-011 (map host roles, server rules; API-ACC-13, API-ACC-14) was built. Seven pseudo-code files are new (controller, DTO, service, rules and the three repository files).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Table `host_role_mappings` (Sprint S15) | New migration: `tenant_id`, `host_role` (1 to 80 characters), `role_id` (removed with the role), who and when; key is the three together; a second unique index treats host roles that differ only in letter case as one | The HLD data dictionary names `role_mappings`; the columns are ours |
+| `host-role-map-rules.ts` | Entry check (`host_role`, `role_ids` 1 to 5 distinct ids, no other field), 50 entries at most, repeat check ignoring case, `resolveHostRoles` (an unmapped host role gives nothing and is returned for recording) | Shared by service and sign-in story |
+| HostRoleMapService | `getMap`, `setMap` (whole map replaced in one transaction; roles must exist for the tenant, be tenant-level and carry no right the caller lacks; unchanged map writes no audit row; idempotent by key), `resolve(tenant, user, hostRoles)` for the sign-in story (audits `host_role.unmapped`) | AC-IDN-13, 14, AC-IDN-07 |
+| Controller and routes | `GET` and `PUT /api/v1/access/host-role-map`, rights `access:read` and `access:manage`; body and answer `{entries: [{host_role, role_ids}]}` | Contract API-ACC-13, 14 (the contract names no body fields) |
+| Not built here | Use of `resolve` at sign-in (federation story); 429 | Later stories |

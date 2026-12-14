@@ -29,3 +29,8 @@ export { PrismaRoleBasedAccessControlRepository } from './repositories/role-base
 export type { RoleBasedAccessControlRepository, RoleRecord, UserRecord, UserPage } from './repositories/role-based-access-control';
 export { FineGrainedPermissionsService } from './services/fine-grained-permissions.service';
 export type { PermissionEntry } from './services/fine-grained-permissions.service';
+export { HostRoleMapService } from './services/host-role-map.service';
+export { PrismaHostRoleMapRepository } from './repositories/host-role-map';
+export type { HostRoleMapRepository } from './repositories/host-role-map';
+export { resolveHostRoles } from './host-role-map-rules';
+export type { HostRoleEntry } from './host-role-map-rules';

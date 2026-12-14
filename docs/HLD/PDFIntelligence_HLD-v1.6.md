@@ -2267,6 +2267,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-125 | 14 Dec 2026 | Next epic after TEN is IDN (module order 3); server-side stories first; S12 = US-IDN01-007 application authentication in Release R7; no redeploy | Product owner | Release plan, module order |
 | DEC-129 | 14 Dec 2026 | S13 = US-IDN01-009 role-based access control (API-ACC-01 to 07) in Release R7; R7 now full; no redeploy | Product owner | Release plan, IDN |
 | DEC-132 | 14 Dec 2026 | S14 = US-IDN01-010 fine-grained permissions (API-ACC-08) opens Release R8; no redeploy | Product owner | Release plan, IDN |
+| DEC-135 | 14 Dec 2026 | S15 = US-IDN01-011 map host roles (API-ACC-13, 14) closes Release R8; no redeploy; owner also asked for the list of what remains | Product owner | Release plan, IDN |
 
 **Decisions pending or suggested (opened 14 Dec 2026)**
 
@@ -2300,9 +2301,11 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-127 | Suggested | {blue}application_keys table columns (key_id, name, secret_hash, allowed_operations, expires_at, revoked_at, last_used_at) and test-mode stand-in key test-client-<tenant id>{/blue} | Product owner |
 | DEC-130 | Suggested | {blue}Access control design: catalogue of 15 rights, rights of the six standard roles, join table user_roles instead of a JSON list, rights access:read and access:manage, nobody gives rights they do not hold, a tenant keeps one active Tenant Admin, Platform Admin role not assignable by tenant administrators{/blue} | KCHSL |
 | DEC-133 | Suggested | {blue}Permissions list answer: right, resource, action, standard_roles, can_give (caller holds the right); a platform administrator has no own tenant and is refused{/blue} | Product owner |
+| DEC-136 | Suggested | {blue}Host role map design: whole map replaced in one write; body {entries:[{host_role, role_ids}]}; an unmapped host role gets no rights (the defined minimum) and is audited; same-name host roles in another letter case are one; 50 entries, 5 roles each; table host_role_mappings{/blue} | KCHSL |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |
+| DEC-137 | Pending | The host role map is applied at sign-in only when the federation story (US-IDN01-008) calls resolve | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

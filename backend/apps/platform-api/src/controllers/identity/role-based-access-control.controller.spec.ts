@@ -110,3 +110,27 @@ describe('FineGrainedPermissionsController', () => {
     expect((await controller.listPermissions(call('tok-admin'))).status).toBe(403);
   });
 });
+
+describe('HostRoleMapController', () => {
+  it('API-ACC-13 / 14: read 200, change 200 with the answer shape; 403 without the right; 401; 403 for a platform administrator; 422 names the field', async () => {
+    const { HostRoleMapController } = await import('./host-role-map.controller');
+    const { HostRoleMapService } = await import('@pdf/identity');
+    const { InMemoryHostRoleMap } = await import('../../../../../libs/identity/src/testing/in-memory-host-role-map');
+    const sessions: Record<string, Session> = { 'tok-ta': TA, 'tok-admin': ADMIN, 'tok-low': LOW };
+    const rights: Record<string, string[]> = { 'u-ta': ['access:read', 'access:manage'], 'u-admin': ['access:read', 'access:manage'], 'u-low': ['access:read'] };
+    const guard = new AccessGuard({ verify: async (c) => (c && sessions[c] ? { ok: true, session: sessions[c] } : { ok: false, reason: 'NO_SESSION' }) }, { rightsOf: async (u) => rights[u] ?? [] }, { record: async () => undefined }, []);
+    const service = new HostRoleMapService(new InMemoryHostRoleMap(), new InMemoryRbacRepository(), { statusOf: async () => 'active' }, new RequestValidator(), { write: async () => undefined }, { intercept: async <T>(_t: string, _k: string | undefined, run: () => Promise<T>) => run() });
+    const controller = new HostRoleMapController(guard, service);
+    const call = (over: Partial<ApiCall>): ApiCall => ({ method: 'GET', path: '/api/v1/access/host-role-map', credential: 'tok-ta', requestId: 'req-1', ...over });
+    expect((await controller.getHostRoleMap(call({}))).body).toEqual({ data: { entries: [] } });
+    const set = await controller.setHostRoleMap(call({ method: 'PUT', body: { entries: [{ host_role: 'Editor', role_ids: [STANDARD_ROLES[4].id] }] } }));
+    expect(set.status).toBe(200);
+    expect(set.body).toEqual({ data: { entries: [{ host_role: 'Editor', role_ids: [STANDARD_ROLES[4].id] }] } });
+    expect((await controller.setHostRoleMap(call({ method: 'PUT', credential: 'tok-low', body: { entries: [] } }))).status).toBe(403);
+    expect((await controller.getHostRoleMap(call({ credential: undefined }))).status).toBe(401);
+    expect((await controller.getHostRoleMap(call({ credential: 'tok-admin' }))).status).toBe(403);
+    const bad = await controller.setHostRoleMap(call({ method: 'PUT', body: { entries: [{ host_role: "x'", role_ids: [] }] } }));
+    expect(bad.status).toBe(422);
+    expect((bad.body as Body).error?.fields.map((f) => f.name)).toEqual(['entries']);
+  });
+});

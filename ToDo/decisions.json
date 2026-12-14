@@ -1876,6 +1876,48 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-135",
+   "kind": "decision",
+   "title": "S15 = US-IDN01-011 map host roles (API-ACC-13, 14) closes Release R8; no redeploy; owner also asked for the list of what remains",
+   "detail": "Owner said go ahead with S15, no redeploy and share the remaining",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "Release plan, IDN",
+   "owner": "",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-136",
+   "kind": "decision",
+   "title": "Host role map design: whole map replaced in one write; body {entries:[{host_role, role_ids}]}; an unmapped host role gets no rights (the defined minimum) and is audited; same-name host roles in another letter case are one; 50 entries, 5 roles each; table host_role_mappings",
+   "detail": "The contract names no body fields; limits and the minimum are ours; KCHSL's host role names are not known (CQ-01)",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "API-ACC-13, API-ACC-14, IDN, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-137",
+   "kind": "open",
+   "title": "The host role map is applied at sign-in only when the federation story (US-IDN01-008) calls resolve",
+   "detail": "resolve is built and tested; nothing calls it yet",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "IDN",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
