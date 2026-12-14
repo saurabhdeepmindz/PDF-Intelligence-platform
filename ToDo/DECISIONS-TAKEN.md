@@ -1,6 +1,6 @@
 # Decisions taken - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 85 rows.
+Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 94 rows.
 
 ## Taken
 
@@ -76,6 +76,8 @@ Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Status
 | DEC-92 | NestJS 12 or later is the default for future projects | create-hld skill v2.6 states it in the Backend row of the technology defaults | Product owner | 14 Dec 2026 | ICR-03 | Taken |  |
 | DEC-93 | All source code goes in one source-code/ folder in future projects; this project keeps its code at the root | create-project-structure skill v1.7 (--source-root, default source-code). Other skills that write code paths are not updated yet | Product owner | 14 Dec 2026 | ICR-03 | Taken |  |
 | DEC-94 | No redeploy and nothing pushed to GitHub for releases R2 and R3 sprints S03 to S06 | Work stays in local commits; each deploy or push needs the product owner's approval | Product owner | 14 Dec 2026 | ICR-03 | Taken |  |
+| DEC-96 | Owner of the incident plan (AC-SEC-PLT-52) and reviewer of docs/foundation/THREAT-NOTES-v0.1.md | Test TC-PLT00-004-S05 stays pending until named / Closed: Closed for the demo: product owner is incident plan owner (DEC-154); change with the customer | Product owner | 14 Dec 2026 | ICR-03 | Taken |  |
+| DEC-98 | GitHub push: repository visibility, whether the customer requirement document may be pushed, commit author name and e-mail | Nothing is pushed; local commits use a placeholder author / Closed: Closed: pushed 14 Dec 2026 (DEC-151); owner to check repository visibility on GitHub | Product owner | 14 Dec 2026 | ICR-03 | Taken |  |
 | DEC-109 | Own-tenant calls belong to the tenant administrator (A4); a platform administrator has no own tenant (403) and uses API-TEN-04 with a tenant id | Rights tenant:update (A3), tenant:settings and tenant:export (A4); built in sprint S06; confirm with the access matrix when IDN is built | Product owner | 14 Dec 2026 | C-26 | Taken |  |
 | DEC-112 | Next story after S06 goes into Release R4 (S07 = US-TEN01-007 workspaces); no redeploy | Release R3 holds S05 and S06; the owner said go ahead with the next story in R4 | Product owner | 14 Dec 2026 | C-26 | Taken |  |
 | DEC-115 | Sprint S08 = US-TEN01-008 isolation tiers in Release R4; no redeploy | Owner said go ahead with S08, no redeploy | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
@@ -91,3 +93,10 @@ Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Status
 | DEC-144 | S18 = US-IDN01-014 IP allow-listing (platform rules) opens Release R10; no redeploy; continuing with other stories as the owner asked | Owner asked to continue with other stories until input is needed | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-147 | S19 = US-IDN01-013 secure links (API-DOC-34, 35) completes Release R10 code; no redeploy; continuing with other stories as the owner asked | Owner asked to continue with other stories until input is needed | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-150 | S20 = US-IDN01-015 security pack of epic IDN-01 opens Release R11; no product code changed; no redeploy; continuing as the owner asked | Owner asked to continue with other stories until input is needed | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-151 | Code pushed to GitHub (https://github.com/saurabhdeepmindz/PDF-Intelligence-platform.git, branch main, 27 commits, author Deepmindz presales no-reply identity); .env and SOW-HTML stay git-ignored; no secret found in tracked files before the push | Owner asked for the push on 14 Dec 2026 | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-152 | The accumulated rows of the throwaway test database (Docker, port 55432; 1831 test tenants) were emptied and the schema rebuilt from the migrations | Owner approved on 14 Dec 2026; only the local test database was touched | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-153 | Isolation tier and data region of a tenant change only while the tenant is being set up (safe-stop rule of sprint S08); the demo region is Asia Pacific (Mumbai) for the Indian customer | Owner accepted the recommendation on 14 Dec 2026; KCHSL still to confirm for production | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-154 | Incident plan owner for the demonstration: the product owner (Deepmindz presales), who also reviews THREAT-NOTES-v0.1; to be changed with the customer for production | Owner asked for a recommendation that can change later | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-155 | AI provider keys (OpenAI, Claude) are kept only in the git-ignored .env and in Railway variables; the owner supplies real keys when real model calls are built; AIG is built first on stand-ins | Owner said go ahead with AIG on stand-ins, no redeploy | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-156 | Sprint S21 starts epic AIG-01 (module 4, AI gateway and prompts), server-side stories first, on stand-ins; no redeploy | Owner said go ahead with AIG on stand-ins, no redeploy | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-157 | HLD v1.7 is built locally (Markdown, Word, HTML, site folder); the Vercel site is not redeployed until the owner approves | Owner said go ahead with the HLD rebuild | Product owner | 14 Dec 2026 | G1-09 | Taken |  |

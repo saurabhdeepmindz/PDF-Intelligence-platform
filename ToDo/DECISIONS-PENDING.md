@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 65 rows (35 pending, 30 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 64 rows (34 pending, 30 suggested).
 
 ## Design decisions
 
@@ -64,9 +64,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 |---|---|---|---|---|---|---|---|
 | DEC-80 | Accuracy benchmarks: left open; need an accuracy target and a golden set from KCHSL (FRD Q-010, risk R1); no target will be invented | Pending |  |  | PERF-ACC | KCHSL |  |
 | DEC-95 | Mark steps S28 (prd-from-lld) and S29 (dev-from-lld) Done or keep them In progress | Pending |  |  | ICR-03 | Product owner |  |
-| DEC-96 | Owner of the incident plan (AC-SEC-PLT-52) and reviewer of docs/foundation/THREAT-NOTES-v0.1.md | Pending |  |  | ICR-03 | Product owner |  |
 | DEC-97 | Go / no-go for releases R1, R2 and R3 | Pending |  |  | ICR-03 | Product owner |  |
-| DEC-98 | GitHub push: repository visibility, whether the customer requirement document may be pushed, commit author name and e-mail | Pending |  |  | ICR-03 | Product owner |  |
 | DEC-99 | Railway plan, size and cost; OpenSearch size | Pending |  |  | ICR-03 | Product owner |  |
 | DEC-103 | A search or document result that holds a record of another tenant: refuse the whole result, or filter it out | Pending |  |  | ICR-03 | Product owner |  |
 | DEC-104 | Remove the test-mode sign-in stand-in when the identity library is built | Pending |  |  | ICR-03 | Product owner |  |
@@ -86,4 +84,5 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-143 | The storing modules must call DataEncryptor for documents, outputs and records; the real key store and rotation schedule come with deployment; isSecureTransport is called by no route yet | Pending |  |  | G1-09 | Product owner |  |
 | DEC-146 | Network allow-list needs a trusted proxy setting to read the real address behind Railway or AWS, and an operator recovery for a tenant that locked itself out | Pending |  |  | G1-09 | Product owner |  |
 | DEC-149 | Secure links: the contract has no route to cancel a link, the document lookup is a test-mode stand-in until the DOC module, and the signing key is made at start-up (links die on restart) until the key store decision | Pending |  |  | G1-09 | Product owner |  |
+| DEC-158 | Go / no-go for releases R1 to R11: table with a recommendation and a reason per release sent to the owner on 14 Dec 2026 | Pending |  |  | G1-09 | Product owner |  |
 

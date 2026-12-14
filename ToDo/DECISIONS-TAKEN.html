@@ -14,7 +14,7 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
 .btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Decisions taken</h1><p>PDF-Intelligence-platform</p></div></header><div class='layout nomenu'><div class='wrap'><h1 id="decisions-taken-pdf-intelligence-platform">Decisions taken - PDF-Intelligence-platform</h1>
-<p>Made from <code>ToDo/decisions.json</code>. Do not edit by hand: use <code>decisions.py</code>. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 85 rows.</p>
+<p>Made from <code>ToDo/decisions.json</code>. Do not edit by hand: use <code>decisions.py</code>. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 94 rows.</p>
 <h2 id="taken">Taken</h2>
 <table>
 <thead>
@@ -731,6 +731,26 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td></td>
 </tr>
 <tr>
+<td>DEC-96</td>
+<td>Owner of the incident plan (AC-SEC-PLT-52) and reviewer of docs/foundation/THREAT-NOTES-v0.1.md</td>
+<td>Test TC-PLT00-004-S05 stays pending until named / Closed: Closed for the demo: product owner is incident plan owner (DEC-154); change with the customer</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>ICR-03</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-98</td>
+<td>GitHub push: repository visibility, whether the customer requirement document may be pushed, commit author name and e-mail</td>
+<td>Nothing is pushed; local commits use a placeholder author / Closed: Closed: pushed 14 Dec 2026 (DEC-151); owner to check repository visibility on GitHub</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>ICR-03</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
 <td>DEC-109</td>
 <td>Own-tenant calls belong to the tenant administrator (A4); a platform administrator has no own tenant (403) and uses API-TEN-04 with a tenant id</td>
 <td>Rights tenant:update (A3), tenant:settings and tenant:export (A4); built in sprint S06; confirm with the access matrix when IDN is built</td>
@@ -874,6 +894,76 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>DEC-150</td>
 <td>S20 = US-IDN01-015 security pack of epic IDN-01 opens Release R11; no product code changed; no redeploy; continuing as the owner asked</td>
 <td>Owner asked to continue with other stories until input is needed</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>G1-09</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-151</td>
+<td>Code pushed to GitHub (https://github.com/saurabhdeepmindz/PDF-Intelligence-platform.git, branch main, 27 commits, author Deepmindz presales no-reply identity); .env and SOW-HTML stay git-ignored; no secret found in tracked files before the push</td>
+<td>Owner asked for the push on 14 Dec 2026</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>G1-09</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-152</td>
+<td>The accumulated rows of the throwaway test database (Docker, port 55432; 1831 test tenants) were emptied and the schema rebuilt from the migrations</td>
+<td>Owner approved on 14 Dec 2026; only the local test database was touched</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>G1-09</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-153</td>
+<td>Isolation tier and data region of a tenant change only while the tenant is being set up (safe-stop rule of sprint S08); the demo region is Asia Pacific (Mumbai) for the Indian customer</td>
+<td>Owner accepted the recommendation on 14 Dec 2026; KCHSL still to confirm for production</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>G1-09</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-154</td>
+<td>Incident plan owner for the demonstration: the product owner (Deepmindz presales), who also reviews THREAT-NOTES-v0.1; to be changed with the customer for production</td>
+<td>Owner asked for a recommendation that can change later</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>G1-09</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-155</td>
+<td>AI provider keys (OpenAI, Claude) are kept only in the git-ignored .env and in Railway variables; the owner supplies real keys when real model calls are built; AIG is built first on stand-ins</td>
+<td>Owner said go ahead with AIG on stand-ins, no redeploy</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>G1-09</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-156</td>
+<td>Sprint S21 starts epic AIG-01 (module 4, AI gateway and prompts), server-side stories first, on stand-ins; no redeploy</td>
+<td>Owner said go ahead with AIG on stand-ins, no redeploy</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>G1-09</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-157</td>
+<td>HLD v1.7 is built locally (Markdown, Word, HTML, site folder); the Vercel site is not redeployed until the owner approves</td>
+<td>Owner said go ahead with the HLD rebuild</td>
 <td>Product owner</td>
 <td>14 Dec 2026</td>
 <td>G1-09</td>
