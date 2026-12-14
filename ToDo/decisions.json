@@ -2478,6 +2478,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-178",
+   "kind": "decision",
+   "title": "S30 = US-AIG01-013 security pack of epic AIG-01 closes Release R16; no product code changed; no redeploy; continuing as the owner asked",
+   "detail": "Owner asked to continue with other stories until input is needed",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "Release plan, AIG",
+   "owner": "",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

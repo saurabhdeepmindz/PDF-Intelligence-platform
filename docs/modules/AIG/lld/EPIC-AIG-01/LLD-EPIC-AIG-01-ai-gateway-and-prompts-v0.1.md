@@ -757,3 +757,13 @@ Story US-AIG01-012 (guardrails, server rules) was built. The skeleton files for 
 | GuardrailsService | Get and set (floor or tenant, idempotent, audited, all or nothing), `checkText` for the gateway with an audit entry of kinds and counts only | AC-AIG-20, 21, 22, AC-SEC-AIG-01, 04 |
 | Routes and rights | `GET` and `PUT /api/v1/ai/guardrails`; rights guardrails:read and guardrails:write | API-AIG-15, 16 |
 | Not built here | The gateway that calls `checkText`, the Python step, the review queue | Gateway and REV |
+
+### 13.10 Release R16, Sprint S30; 14 Dec 2026
+
+Story US-AIG01-013 (the epic security pack) was built as tests only. The skeleton `tests/security/aig/test_security.py` in the pseudo-code mirror is kept as the design; the built pack is in the repository `tests/` folder as `test_aig_security.py`.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| `tests/security/aig/test_aig_security.py` | One parametrised sweep over 16 operations for each caller type plus input, key, size and error-shape cases and one journey | AC-SEC-AIG-01 to 04 |
+| Skipped cases | 429 and audit read-back, each with a named owner | Pending since the TEN pack |
+| Not built here | The AI gateway service that joins router, cache, guardrails, structured output and cost for each request | Gateway story |

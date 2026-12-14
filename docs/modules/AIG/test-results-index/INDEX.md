@@ -13,3 +13,4 @@ Map only; the results live with the sprint and the release. One row per story: r
 | R15 | S27 | US-AIG01-010 | [Sprint S27 summary, 14 Dec 2026](../../../releases/R15/sprints/S27/test-results/summary.md) |
 | R15 | S28 | US-AIG01-011 | [Sprint S28 summary, 14 Dec 2026](../../../releases/R15/sprints/S28/test-results/summary.md) |
 | R16 | S29 | US-AIG01-012 | [Sprint S29 summary, 14 Dec 2026](../../../releases/R16/sprints/S29/test-results/summary.md) |
+| R16 | S30 | US-AIG01-013 | [Sprint S30 summary, 14 Dec 2026](../../../releases/R16/sprints/S30/test-results/summary.md) |

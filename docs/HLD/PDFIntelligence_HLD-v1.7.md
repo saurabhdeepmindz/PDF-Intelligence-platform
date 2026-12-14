@@ -2282,6 +2282,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-156 | 14 Dec 2026 | Sprint S21 starts epic AIG-01 (module 4, AI gateway and prompts), server-side stories first, on stand-ins; no redeploy | Product owner | Release plan, AIG |
 | DEC-157 | 14 Dec 2026 | HLD v1.7 is built locally (Markdown, Word, HTML, site folder); the Vercel site is not redeployed until the owner approves | Product owner | HLD, Vercel site |
 | DEC-163 | 14 Dec 2026 | The shared request validator refuses a field sent as null (422 naming the field); an optional field is left out instead | Product owner | All request bodies, PLT validator |
+| DEC-178 | 14 Dec 2026 | S30 = US-AIG01-013 security pack of epic AIG-01 closes Release R16; no product code changed; no redeploy; continuing as the owner asked | Product owner | Release plan, AIG |
 
 **Decisions pending or suggested (opened 14 Dec 2026)**
 
