@@ -42,6 +42,7 @@ model Tenant {
   users               User[]
   roles               Role[]
   hostRoleMappings    HostRoleMapping[]
+  securitySetting     SecuritySetting?
 
   @@index([createdAt, id])
   @@map("tenants")
@@ -199,4 +200,22 @@ model HostRoleMapping {
   @@id([tenantId, hostRole, roleId])
   @@index([roleId])
   @@map("host_role_mappings")
+}
+
+// The sign-in settings of one tenant (API-ACC-15, API-ACC-16): one row per tenant; no row means the defaults.
+model SecuritySetting {
+  tenantId           String   @id @map("tenant_id") @db.Uuid
+  ssoMethod          String   @default("none") @map("sso_method")
+  issuer             String?
+  audience           String?
+  jwksUri            String?  @map("jwks_uri")
+  accessTokenMinutes Int      @default(15) @map("access_token_minutes")
+  sessionMaxHours    Int      @default(8) @map("session_max_hours")
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdBy          String   @map("created_by") @db.Uuid
+  updatedAt          DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedBy          String   @map("updated_by") @db.Uuid
+  tenant             Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@map("security_settings")
 }

@@ -1918,6 +1918,48 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-138",
+   "kind": "decision",
+   "title": "S16 = US-IDN01-008 user identity federation (API-ACC-15, 16, 18) opens Release R9; no redeploy; owner asked to continue with other stories until input is needed",
+   "detail": "Owner said go ahead with S16, no redeploy, and continue with other stories",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "Release plan, IDN",
+   "owner": "",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-139",
+   "kind": "decision",
+   "title": "Sign-in settings and token check design: OIDC with RS256 first; fields sso_method, issuer, audience, jwks_uri, access_token_minutes 5 to 60 (15), session_max_hours 1 to 24 (8); outside addresses must be https and public; 60 seconds of clock slack; new right session:read; table security_settings",
+   "detail": "The contract names no body fields; values are ours; SAML and the real key fetch wait for CQ-01",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "API-ACC-15, 16, 18, IDN, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-140",
+   "kind": "open",
+   "title": "Identity token check has no route: the session story must call IdentityTokenService, the host role map resolve and open the session; real key-set fetch with a time limit and allow list; SAML",
+   "detail": "Built and tested as a library only",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "IDN, session story",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

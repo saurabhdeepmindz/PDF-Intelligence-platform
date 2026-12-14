@@ -134,3 +134,32 @@ describe('HostRoleMapController', () => {
     expect((bad.body as Body).error?.fields.map((f) => f.name)).toEqual(['entries']);
   });
 });
+
+describe('UserIdentityFederationController', () => {
+  it('API-ACC-18 / 15 / 16: me 200, settings read and changed; 403 without the right; 401; 403 for a platform administrator on settings; 422 names the field', async () => {
+    const { UserIdentityFederationController } = await import('./user-identity-federation.controller');
+    const { SecuritySettingsService, CurrentUserService } = await import('@pdf/identity');
+    const { InMemorySecuritySettings } = await import('../../../../../libs/identity/src/testing/in-memory-security-settings');
+    const sessions: Record<string, Session> = { 'tok-ta': TA, 'tok-admin': ADMIN, 'tok-low': LOW };
+    const rights: Record<string, string[]> = { 'u-ta': ['access:read', 'access:manage', 'session:read'], 'u-admin': ['session:read', 'access:read'], 'u-low': ['session:read'] };
+    const guard = new AccessGuard({ verify: async (c) => (c && sessions[c] ? { ok: true, session: sessions[c] } : { ok: false, reason: 'NO_SESSION' }) }, { rightsOf: async (u) => rights[u] ?? [] }, { record: async () => undefined }, []);
+    const settings = new SecuritySettingsService(new InMemorySecuritySettings(), { statusOf: async () => 'active' }, new RequestValidator(), { write: async () => undefined }, { intercept: async <T>(_t: string, _k: string | undefined, run: () => Promise<T>) => run() });
+    const controller = new UserIdentityFederationController(guard, settings, new CurrentUserService(new InMemoryRbacRepository()));
+    const call = (over: Partial<ApiCall>): ApiCall => ({ method: 'GET', path: '/api/v1/access/security-settings', credential: 'tok-ta', requestId: 'req-1', ...over });
+    const me = await controller.getCurrentUser(call({ path: '/api/v1/access/me' }));
+    expect(me.status).toBe(200);
+    expect((me.body as Body).data).toMatchObject({ user_id: 'u-ta', tenant_id: T1, role: 'A4', roles: [{ name: 'Tenant Admin' }] });
+    expect(((await controller.getCurrentUser(call({ path: '/api/v1/access/me', credential: 'tok-admin' }))).body as Body).data).toMatchObject({ tenant_id: null, role: 'A3', roles: [] });
+    expect((await controller.getCurrentUser(call({ credential: 'tok-low' }))).status).toBe(200);
+    expect(((await controller.getSecuritySettings(call({}))).body as Body).data).toMatchObject({ sso_method: 'none', issuer: null, access_token_minutes: 15 });
+    const put = await controller.setSecuritySettings(call({ method: 'PUT', body: { sso_method: 'oidc', issuer: 'https://idp.example.org', audience: 'pdf', jwks_uri: 'https://idp.example.org/keys' } }));
+    expect(put.status).toBe(200);
+    expect((put.body as Body).data).toMatchObject({ sso_method: 'oidc', jwks_uri: 'https://idp.example.org/keys' });
+    expect((await controller.getSecuritySettings(call({ credential: 'tok-low' }))).status).toBe(403);
+    expect((await controller.getSecuritySettings(call({ credential: undefined }))).status).toBe(401);
+    expect((await controller.getSecuritySettings(call({ credential: 'tok-admin' }))).status).toBe(403);
+    const bad = await controller.setSecuritySettings(call({ method: 'PUT', body: { jwks_uri: 'https://127.0.0.1/k' } }));
+    expect(bad.status).toBe(422);
+    expect((bad.body as Body).error?.fields.map((f) => f.name)).toEqual(['jwks_uri']);
+  });
+});

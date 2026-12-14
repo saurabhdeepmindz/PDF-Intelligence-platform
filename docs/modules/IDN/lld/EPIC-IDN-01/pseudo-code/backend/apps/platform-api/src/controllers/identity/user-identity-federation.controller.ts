@@ -3,94 +3,65 @@
  * @module  EPIC-IDN-01 Sign-in, users, roles, keys and security settings
  *
  * @description
- * Receives the calls of this epic and hands each to its service. In plain words: this is the front door of the operation: it takes the request and passes it on.
+ * The entry of the sign-in settings and current user calls. In plain words: checks the right to call, hands the request to the rules and answers in the standard shape.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md
  * @lld-file      docs/modules/IDN/lld/EPIC-IDN-01/LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md
  * @pseudo-source docs/modules/IDN/lld/EPIC-IDN-01/pseudo-code/backend/apps/platform-api/src/controllers/identity/user-identity-federation.controller.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-IDN01-008
- * @subtask ST-IDN01-008-BE-01
+ * @story    US-IDN01-008
+ * @ac       AC-SEC-PADM-08-01, AC-SEC-PADM-08-02, AC-SEC-PADM-08-03, AC-SEC-PADM-08-04
+ * @contract API-ACC-15, API-ACC-16, API-ACC-18
+ * @subtask  ST-IDN01-008-BE-01
  */
+
+import type { CurrentUserService, IdentityCaller, SecuritySettingsService } from '@pdf/identity';
+import type { Session } from '../../guards/access.guard';
+import { UserIdentityFederationDto as Dto } from '../../dtos/identity/user-identity-federation.dto';
+import { failureAnswer } from '../../http/api-failure';
+import type { ApiAnswer, ApiCall } from '../../http/api-failure';
+import type { GuardPort } from '../tenancy/tenant-level-configuration.controller';
 
 /**
  * UserIdentityFederationController
- * Receives the calls of this epic and hands each to its service.
- * In plain words: this is the front door of the operation: it takes the request and passes it on.
+ * Receives the calls of the story and answers in the standard shape.
+ * In plain words: one method per contract; the tenant is the session's, never a value of the request.
  *
- * @rtm      epic EPIC-IDN-01; stories US-IDN01-008; workflows W24, W25; frd FR-160.1, FR-160.2, FR-160.3, FR-160.4; contracts API-ACC-15, API-ACC-16, API-ACC-18
+ * @rtm      epic EPIC-IDN-01; stories US-IDN01-008; workflows W24, W25; frd FR-160; contracts API-ACC-15, API-ACC-16, API-ACC-18
  * @story    US-IDN01-008
  * @contract API-ACC-15, API-ACC-16, API-ACC-18
- * @ac       AC-IDN-03, AC-IDN-04, AC-IDN-05, AC-SEC-PADM-08-01, AC-SEC-PADM-08-02, AC-SEC-PADM-08-03, AC-SEC-PADM-08-04, AC-SEC-PADM-08-05, AC-SEC-PADM-08-07, AC-SEC-TADM-08-01, AC-SEC-TADM-08-02, AC-SEC-TADM-08-03
+ * @ac       AC-SEC-PADM-08-01, AC-SEC-PADM-08-02, AC-SEC-PADM-08-03, AC-SEC-PADM-08-04
  */
 export class UserIdentityFederationController {
-  /**
-   * Get current identity.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "get current identity".
-   *
-   * @story    US-IDN01-008
-   * @subtask  ST-IDN01-008-BE-01
-   * @contract API-ACC-18
-   * @ac       AC-IDN-03, AC-IDN-04, AC-IDN-05
-   * @dependencies UserIdentityFederationService.getCurrentIdentity
-   * @route    GET /api/v1/access/me
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  getCurrentIdentity(input: unknown): unknown {
-    // TODO: Route and guards come from GET /api/v1/access/me (API-ACC-18)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `getCurrentIdentity` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  constructor(private readonly guard: GuardPort, private readonly settings: SecuritySettingsService, private readonly me: CurrentUserService) {}
+
+  /** GET /api/v1/access/me (API-ACC-18), right session:read (held by every signed-in person). */
+  getCurrentUser(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'session:read', async (who) => ({ status: 200, body: { data: Dto.userToResponse(await this.me.whoAmI(who)) } }));
   }
 
-  /**
-   * Get security settings.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "get security settings".
-   *
-   * @story    US-IDN01-008
-   * @subtask  ST-IDN01-008-BE-01
-   * @contract API-ACC-15
-   * @ac       AC-IDN-03, AC-IDN-04, AC-IDN-05
-   * @dependencies UserIdentityFederationService.getSecuritySettings
-   * @route    GET /api/v1/access/security-settings
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  getSecuritySettings(input: unknown): unknown {
-    // TODO: Route and guards come from GET /api/v1/access/security-settings (API-ACC-15)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `getSecuritySettings` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  /** GET /api/v1/access/security-settings (API-ACC-15), right access:read. */
+  getSecuritySettings(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'access:read', async (who) => ({ status: 200, body: { data: Dto.settingsToResponse(await this.settings.getSettings(who)) } }));
   }
 
-  /**
-   * Update security settings.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "update security settings".
-   *
-   * @story    US-IDN01-008
-   * @subtask  ST-IDN01-008-BE-01
-   * @contract API-ACC-15
-   * @ac       AC-IDN-03, AC-IDN-04, AC-IDN-05
-   * @dependencies UserIdentityFederationService.updateSecuritySettings
-   * @route    GET /api/v1/access/security-settings
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  updateSecuritySettings(input: unknown): unknown {
-    // TODO: Route and guards come from GET /api/v1/access/security-settings (API-ACC-15)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `updateSecuritySettings` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  /** PUT /api/v1/access/security-settings (API-ACC-16), right access:manage. */
+  setSecuritySettings(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'access:manage', async (who) => ({ status: 200, body: { data: Dto.settingsToResponse(await this.settings.updateSettings(who, call.body, call.idempotencyKey)) } }));
   }
 
+  private async run(call: ApiCall, permission: string, act: (who: IdentityCaller) => Promise<ApiAnswer>): Promise<ApiAnswer> {
+    try {
+      const granted = (await this.guard.canActivate({ method: call.method, path: call.path, credential: call.credential, permission })) as Session;
+      return await act(granted);
+    } catch (e) {
+      return failureAnswer(e, call.requestId);
+    }
+  }
 }

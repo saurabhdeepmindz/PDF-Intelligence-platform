@@ -780,3 +780,16 @@ Story US-IDN01-011 (map host roles, server rules; API-ACC-13, API-ACC-14) was bu
 | HostRoleMapService | `getMap`, `setMap` (whole map replaced in one transaction; roles must exist for the tenant, be tenant-level and carry no right the caller lacks; unchanged map writes no audit row; idempotent by key), `resolve(tenant, user, hostRoles)` for the sign-in story (audits `host_role.unmapped`) | AC-IDN-13, 14, AC-IDN-07 |
 | Controller and routes | `GET` and `PUT /api/v1/access/host-role-map`, rights `access:read` and `access:manage`; body and answer `{entries: [{host_role, role_ids}]}` | Contract API-ACC-13, 14 (the contract names no body fields) |
 | Not built here | Use of `resolve` at sign-in (federation story); 429 | Later stories |
+
+### 13.5 Release R9, Sprint S16; 14 Dec 2026
+
+Story US-IDN01-008 (user identity federation, server rules; API-ACC-15, 16, 18) was built. Ten pseudo-code files are new or replaced.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Table `security_settings` | New migration: one row per tenant: `sso_method` (none or oidc), `issuer`, `audience`, `jwks_uri`, `access_token_minutes` (5 to 60), `session_max_hours` (1 to 24), who and when; checks refuse a sign-in switched on without issuer, audience and key address | The HLD data dictionary names the table; the columns are ours |
+| `security-settings-rules.ts` | Field rules (only fields sent change), `addressProblem` (https, public host, no password, port or fragment), `consistencyProblems`, defaults | Safe outside addresses (AC-SEC-PADM-08-07) |
+| `identity-token-rules.ts` and IdentityTokenService | `accept(tenant, token)`: RS256 only, key from the tenant's key address through a port, signature, issuer, audience, subject, expiry and not-before with 60 seconds of slack and an injected clock; one audit row per attempt (`sign_in`, method, reason code, never the token); answer `INVALID_IDENTITY_TOKEN` | Story rule: accept a token only if correctly signed, not expired and issued for the right tenant; record each sign-in |
+| SecuritySettingsService, CurrentUserService | Settings read and change (audited, idempotent, one transaction, platform administrator refused); `whoAmI` (own roles and rights; no record means Tenant Admin; platform administrator has no tenant roles) | Contract API-ACC-15, 16, 18 |
+| Controller and routes | `GET /api/v1/access/me` (`session:read`), `GET` and `PUT /api/v1/access/security-settings` (`access:read`, `access:manage`) | The contract names no body fields |
+| Not built here | Real key fetch, SAML, the route that opens a session from a token, 429 | Later stories and CQ-01 |

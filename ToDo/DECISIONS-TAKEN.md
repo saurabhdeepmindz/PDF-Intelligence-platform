@@ -1,6 +1,6 @@
 # Decisions taken - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 80 rows.
+Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 81 rows.
 
 ## Taken
 
@@ -86,3 +86,4 @@ Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Status
 | DEC-129 | S13 = US-IDN01-009 role-based access control (API-ACC-01 to 07) in Release R7; R7 now full; no redeploy | Owner said go ahead with S13, no redeploy | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-132 | S14 = US-IDN01-010 fine-grained permissions (API-ACC-08) opens Release R8; no redeploy | Owner said go ahead with S14, no redeploy | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-135 | S15 = US-IDN01-011 map host roles (API-ACC-13, 14) closes Release R8; no redeploy; owner also asked for the list of what remains | Owner said go ahead with S15, no redeploy and share the remaining | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-138 | S16 = US-IDN01-008 user identity federation (API-ACC-15, 16, 18) opens Release R9; no redeploy; owner asked to continue with other stories until input is needed | Owner said go ahead with S16, no redeploy, and continue with other stories | Product owner | 14 Dec 2026 | G1-09 | Taken |  |

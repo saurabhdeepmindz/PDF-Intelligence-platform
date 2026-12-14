@@ -8,3 +8,4 @@ Map only; the results live with the sprint and the release. One row per story: r
 | R7 | S13 | US-IDN01-009 | [Sprint S13 summary, 14 Dec 2026](../../../releases/R7/sprints/S13/test-results/summary.md) |
 | R8 | S14 | US-IDN01-010 | [Sprint S14 summary, 14 Dec 2026](../../../releases/R8/sprints/S14/test-results/summary.md) |
 | R8 | S15 | US-IDN01-011 | [Sprint S15 summary, 14 Dec 2026](../../../releases/R8/sprints/S15/test-results/summary.md) |
+| R9 | S16 | US-IDN01-008 | [Sprint S16 summary, 14 Dec 2026](../../../releases/R9/sprints/S16/test-results/summary.md) |

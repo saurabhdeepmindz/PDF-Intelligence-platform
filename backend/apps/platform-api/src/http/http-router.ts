@@ -24,6 +24,7 @@ import type { DataResidencyController } from '../controllers/tenancy/data-reside
 import type { ApplicationAuthenticationController } from '../controllers/identity/application-authentication.controller';
 import type { FineGrainedPermissionsController } from '../controllers/identity/fine-grained-permissions.controller';
 import type { HostRoleMapController } from '../controllers/identity/host-role-map.controller';
+import type { UserIdentityFederationController } from '../controllers/identity/user-identity-federation.controller';
 import type { RoleBasedAccessControlController } from '../controllers/identity/role-based-access-control.controller';
 import type { IsolationTiersController } from '../controllers/tenancy/isolation-tiers.controller';
 import type { SubTenantsWorkspacesController } from '../controllers/tenancy/sub-tenants-workspaces.controller';
@@ -37,15 +38,18 @@ type OnboardingTarget = 'create' | 'list' | 'get' | 'suspend' | 'reactivate' | '
 type ConfigurationTarget = 'getCurrentTenant' | 'updateCurrentTenant' | 'createTenantExport' | 'updateTenant';
 type WorkspaceTarget = 'listWorkspaces' | 'createWorkspace' | 'updateWorkspace' | 'deleteWorkspace';
 type RbacTarget = 'listRoles' | 'createRole' | 'updateRole' | 'deleteRole' | 'listUsers' | 'getUser' | 'setUserRoles';
-type Target = OnboardingTarget | ConfigurationTarget | WorkspaceTarget | 'setIsolationTier' | 'setTenantKeys' | 'setTenantRegion' | 'exchangeCredentials' | RbacTarget | 'listPermissions' | 'getHostRoleMap' | 'setHostRoleMap';
+type Target = OnboardingTarget | ConfigurationTarget | WorkspaceTarget | 'setIsolationTier' | 'setTenantKeys' | 'setTenantRegion' | 'exchangeCredentials' | RbacTarget | 'listPermissions' | 'getHostRoleMap' | 'setHostRoleMap' | 'getCurrentUser' | 'getSecuritySettings' | 'setSecuritySettings';
 /** The calls the router can reach: the two tenant controllers, side by side. */
-export type TenantCalls = Pick<TenantOnboardingController, OnboardingTarget> & Pick<TenantLevelConfigurationController, ConfigurationTarget> & Pick<SubTenantsWorkspacesController, WorkspaceTarget> & Pick<IsolationTiersController, 'setIsolationTier'> & Pick<BringYourOwnKeysModelsController, 'setTenantKeys'> & Pick<DataResidencyController, 'setTenantRegion'> & Pick<ApplicationAuthenticationController, 'exchangeCredentials'> & Pick<RoleBasedAccessControlController, RbacTarget> & Pick<FineGrainedPermissionsController, 'listPermissions'> & Pick<HostRoleMapController, 'getHostRoleMap' | 'setHostRoleMap'>;
+export type TenantCalls = Pick<TenantOnboardingController, OnboardingTarget> & Pick<TenantLevelConfigurationController, ConfigurationTarget> & Pick<SubTenantsWorkspacesController, WorkspaceTarget> & Pick<IsolationTiersController, 'setIsolationTier'> & Pick<BringYourOwnKeysModelsController, 'setTenantKeys'> & Pick<DataResidencyController, 'setTenantRegion'> & Pick<ApplicationAuthenticationController, 'exchangeCredentials'> & Pick<RoleBasedAccessControlController, RbacTarget> & Pick<FineGrainedPermissionsController, 'listPermissions'> & Pick<HostRoleMapController, 'getHostRoleMap' | 'setHostRoleMap'> & Pick<UserIdentityFederationController, 'getCurrentUser' | 'getSecuritySettings' | 'setSecuritySettings'>;
 const ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: Target; param?: string }> = [
   // The fixed address /tenants/current comes before /tenants/{id}, so "current" is never read as an identifier.
   { method: 'POST', pattern: /^\/api\/v1\/access\/token$/, target: 'exchangeCredentials' },
   { method: 'GET', pattern: /^\/api\/v1\/access\/permissions$/, target: 'listPermissions' },
   { method: 'GET', pattern: /^\/api\/v1\/access\/host-role-map$/, target: 'getHostRoleMap' },
   { method: 'PUT', pattern: /^\/api\/v1\/access\/host-role-map$/, target: 'setHostRoleMap' },
+  { method: 'GET', pattern: /^\/api\/v1\/access\/me$/, target: 'getCurrentUser' },
+  { method: 'GET', pattern: /^\/api\/v1\/access\/security-settings$/, target: 'getSecuritySettings' },
+  { method: 'PUT', pattern: /^\/api\/v1\/access\/security-settings$/, target: 'setSecuritySettings' },
   { method: 'GET', pattern: /^\/api\/v1\/access\/roles$/, target: 'listRoles' },
   { method: 'POST', pattern: /^\/api\/v1\/access\/roles$/, target: 'createRole' },
   { method: 'PUT', pattern: new RegExp(`^/api/v1/access/roles/${ID}$`), target: 'updateRole', param: 'role_id' },
