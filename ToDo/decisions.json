@@ -2590,6 +2590,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-186",
+   "kind": "decision",
+   "title": "Routing design: rule fields (type, language, confidence, page count), actions (send to review, skip a step, reject), low confidence below 0.6 goes to review, up to 20 rules with the first fit deciding, only tenant administrators change rules, `if_version` and `dry_run` added to the change",
+   "detail": "The fields, actions, line and the added fields are ours",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-141, PIP, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

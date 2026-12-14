@@ -3,103 +3,65 @@
  * @module  EPIC-PIP-01 Pipelines, profiles, jobs and processing logs
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * The database side of the routing records. In plain words: the only code that reads and writes the routing rules of a pipeline in PostgreSQL.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-PIP-01-pipelines-and-jobs-v0.1.md
  * @lld-file      docs/modules/PIP/lld/EPIC-PIP-01/LLD-EPIC-PIP-01-pipelines-and-jobs-v0.1.md
  * @pseudo-source docs/modules/PIP/lld/EPIC-PIP-01/pseudo-code/backend/libs/tenancy/src/repositories/conditional-routing/database.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-PIP01-011
- * @subtask ST-PIP01-011-BE-03
+ * @story    US-PIP01-011
+ * @ac       AC-PIP-21, AC-PIP-22, AC-PIP-23, AC-SEC-PIP-01, AC-SEC-PIP-02, AC-SEC-PIP-03, AC-SEC-PIP-04
+ * @contract API-PIP-07, API-PIP-08
+ * @subtask  ST-PIP01-011-BE-03
  */
+
+
+import type { Prisma, PrismaClient } from '@pdf/db';
+import type { RouteRule } from '../../routing-rules';
+import type { ConditionalRoutingRepository, RoutedPipeline, RouteRecord, RouteTx } from './contract';
+
+interface Handle extends RouteTx { client: Prisma.TransactionClient }
 
 /**
- * ConditionalRoutingRepository
- * The only code that touches PostgreSQL for these records.
- * In plain words: this reads and saves the records and nothing else does.
+ * PrismaConditionalRoutingRepository
+ * In plain words: one row of rules per pipeline; a change is accepted only on the version the caller read, so two people never overwrite each other.
  *
- * @rtm      epic EPIC-PIP-01; stories US-PIP01-011; workflows W19, W20; frd FR-141.1, FR-141.2, FR-141.3, FR-141.4; contracts none
  * @story    US-PIP01-011
- * @contract none
- * @ac       AC-PIP-21, AC-PIP-22, AC-PIP-23, AC-SEC-PIP-01, AC-SEC-PIP-02, AC-SEC-PIP-03, AC-SEC-PIP-04
+ * @subtask  ST-PIP01-011-BE-03
  */
-export class ConditionalRoutingRepository {
-  /**
-   * Find.
-   * In plain words: this reads and saves the records and nothing else does; this step is "find".
-   *
-   * @story    US-PIP01-011
-   * @subtask  ST-PIP01-011-BE-03
-   * @contract none
-   * @ac       AC-PIP-21, AC-PIP-22, AC-PIP-23
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  find(input: unknown): unknown {
-    // TODO: Read one row; the tenant filter is added by the base repository
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+export class PrismaConditionalRoutingRepository implements ConditionalRoutingRepository {
+  constructor(private readonly db: PrismaClient) {}
+
+  inTransaction<T>(work: (tx: RouteTx) => Promise<T>): Promise<T> {
+    return this.db.$transaction(async (client) => work({ kind: 'routing-tx', client } as Handle));
   }
 
-  /**
-   * List.
-   * In plain words: this reads and saves the records and nothing else does; this step is "list".
-   *
-   * @story    US-PIP01-011
-   * @subtask  ST-PIP01-011-BE-03
-   * @contract API-JOB-01
-   * @ac       AC-PIP-21, AC-PIP-22, AC-PIP-23
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  list(input: unknown): unknown {
-    // TODO: Read a page of rows of this tenant only; stable order; cursor
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+  async findPipeline(id: string): Promise<RoutedPipeline | undefined> {
+    const row = await this.db.pipeline.findUnique({ where: { id }, select: { id: true, scopeKey: true, predefined: true } });
+    return row ?? undefined;
   }
 
-  /**
-   * Save.
-   * In plain words: this reads and saves the records and nothing else does; this step is "save".
-   *
-   * @story    US-PIP01-011
-   * @subtask  ST-PIP01-011-BE-03
-   * @contract none
-   * @ac       AC-PIP-21, AC-PIP-22, AC-PIP-23
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  save(input: unknown): unknown {
-    // TODO: Write the row inside the caller's transaction; return the saved row
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+  async get(pipelineId: string, tx?: RouteTx): Promise<RouteRecord | undefined> {
+    const row = await (tx ? (tx as Handle).client : this.db).pipelineRoutingRules.findUnique({ where: { pipelineId } });
+    return row ? { pipelineId, rules: row.rules as unknown as RouteRule[], version: row.version, updatedAt: row.updatedAt } : undefined;
   }
 
-  /**
-   * Remove.
-   * In plain words: this reads and saves the records and nothing else does; this step is "remove".
-   *
-   * @story    US-PIP01-011
-   * @subtask  ST-PIP01-011-BE-03
-   * @contract none
-   * @ac       AC-PIP-21, AC-PIP-22, AC-PIP-23
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  remove(input: unknown): unknown {
-    // TODO: Mark the row removed (soft delete) in the caller's transaction
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+  async save(tx: RouteTx, o: { pipelineId: string; rules: RouteRule[]; expectedVersion: number; actorId: string }): Promise<RouteRecord | undefined> {
+    const client = (tx as Handle).client;
+    const data = { rules: o.rules as unknown as Prisma.InputJsonValue, updatedBy: o.actorId, updatedAt: new Date() };
+    if (o.expectedVersion === 0) {
+      if (await client.pipelineRoutingRules.findUnique({ where: { pipelineId: o.pipelineId } })) return undefined;
+      await client.pipelineRoutingRules.create({ data: { pipelineId: o.pipelineId, ...data, version: 1 } });
+    } else {
+      const moved = await client.pipelineRoutingRules.updateMany({ where: { pipelineId: o.pipelineId, version: o.expectedVersion }, data: { ...data, version: o.expectedVersion + 1 } });
+      if (moved.count === 0) return undefined;
+    }
+    return this.get(o.pipelineId, tx);
   }
-
 }

@@ -722,3 +722,15 @@ Story US-PIP01-010 (custom steps, platform rules) was built. No skeleton file ex
 | `pipeline-rules.ts` | A registered custom code is accepted in a pipeline with its own options; an unregistered code is refused naming the field | AC-PIP-18 |
 | `job-rules.ts` | Limit and retries work for any step; custom default 300 s and 2 | AC-PIP-19 |
 | Not built here | Loading plug-ins, workers, tenant limits for custom steps | Worker stories |
+
+### 13.7 Release R20, Sprint S37; 14 Dec 2026
+
+Story US-PIP01-011 (conditional routing, server rules) was built. The skeleton files for the service, controller, DTO and repository were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Routing records | Migration: one row per pipeline with the rules (a list of at most 20) and a version; goes away with the pipeline | AC-PIP-21, 22 |
+| `routing-rules.ts` | A rule is one condition (type, language, confidence, page count; operators by kind) and one action; checks name the field; first rule that fits decides; low-confidence line 0.6; reasons never contain document text | AC-PIP-21, 22, 23 |
+| ConditionalRoutingService | Read and replace rules of own or ready-made pipelines (ready-made read-only), `if_version` for safe change, `dry_run` with a sample, all or none with the audit entry, `routeFor` for workers writes the route and reason to the audit trail | AC-PIP-21, 22, 23, AC-SEC-PIP-01, 02, 04 |
+| Routes | `GET` and `PUT /api/v1/pipelines/{pipeline_id}/routing-rules` (200); rights pipelines:read and pipelines:configure | API-PIP-07, 08 |
+| Not built here | Workers, the route on the document record, logs | PIP story 012 and the worker stories |

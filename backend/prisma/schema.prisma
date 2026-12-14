@@ -427,21 +427,22 @@ model GoldenRun {
 // Pipelines (API-PIP-01, 02, 05). The ready-made ones belong to the platform (`scope_key` = platform, `predefined` = true) and cannot be changed by a tenant;
 // a tenant works on its own copy. `steps` is the ordered list of step codes; `version` goes up with every change, so a running job keeps the version it started on.
 model Pipeline {
-  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  scopeKey    String   @map("scope_key")
-  tenantId    String?  @map("tenant_id") @db.Uuid
-  name        String
-  description String
-  steps       Json
-  predefined  Boolean  @default(false)
-  version     Int      @default(1)
-  copyOf      String?  @map("copy_of") @db.Uuid
-  createdBy   String?  @map("created_by") @db.Uuid
-  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedBy   String?  @map("updated_by") @db.Uuid
-  updatedAt   DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
-  tenant      Tenant?  @relation(fields: [tenantId], references: [id], onDelete: Restrict)
-  jobs        Job[]
+  id           String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  scopeKey     String                @map("scope_key")
+  tenantId     String?               @map("tenant_id") @db.Uuid
+  name         String
+  description  String
+  steps        Json
+  predefined   Boolean               @default(false)
+  version      Int                   @default(1)
+  copyOf       String?               @map("copy_of") @db.Uuid
+  createdBy    String?               @map("created_by") @db.Uuid
+  createdAt    DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedBy    String?               @map("updated_by") @db.Uuid
+  updatedAt    DateTime              @default(now()) @map("updated_at") @db.Timestamptz(6)
+  tenant       Tenant?               @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  jobs         Job[]
+  routingRules PipelineRoutingRules?
 
   @@unique([scopeKey, name])
   @@map("pipelines")
@@ -484,4 +485,15 @@ model JobStep {
 
   @@unique([jobId, position])
   @@map("job_steps")
+}
+
+model PipelineRoutingRules {
+  pipelineId String   @id @map("pipeline_id") @db.Uuid
+  rules      Json     @default("[]")
+  version    Int      @default(1)
+  updatedBy  String   @map("updated_by") @db.Uuid
+  updatedAt  DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  pipeline   Pipeline @relation(fields: [pipelineId], references: [id], onDelete: Cascade)
+
+  @@map("pipeline_routing_rules")
 }
