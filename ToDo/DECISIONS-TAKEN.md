@@ -1,6 +1,6 @@
 # Decisions taken - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 74 rows.
+Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 75 rows.
 
 ## Taken
 
@@ -80,3 +80,4 @@ Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Status
 | DEC-112 | Next story after S06 goes into Release R4 (S07 = US-TEN01-007 workspaces); no redeploy | Release R3 holds S05 and S06; the owner said go ahead with the next story in R4 | Product owner | 14 Dec 2026 | C-26 | Taken |  |
 | DEC-115 | Sprint S08 = US-TEN01-008 isolation tiers in Release R4; no redeploy | Owner said go ahead with S08, no redeploy | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-116 | Sprint S09 = US-TEN01-009 bring-your-own keys in Release R5; no redeploy | Owner said go ahead with S09, no redeploy | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-120 | Sprint S10 = US-TEN01-010 data residency in Release R5; no redeploy | Owner said go ahead with S10, no redeploy | Product owner | 14 Dec 2026 | G1-09 | Taken |  |

@@ -39,3 +39,6 @@ export type { KeyView } from './services/bring-your-own-keys-models.service';
 export { KEY_FIELD_RULES, checkKeyRequest, keyProblem, maskRef, withdrawalImpact } from './key-rules';
 export type { KeyPurpose, KeyAction, KeyRequest } from './key-rules';
 export type { KeyServicePort } from './services/tenant-onboarding.types';
+export { DataResidencyService } from './services/data-residency.service';
+export { ON_PREMISE, residencyOf, REGION_FIELD_RULES } from './region-rules';
+export type { ResidencyView } from './region-rules';

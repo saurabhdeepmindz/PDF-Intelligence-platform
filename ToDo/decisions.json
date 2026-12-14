@@ -1666,6 +1666,48 @@
    "owner": "Product owner; KCHSL for first release",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-120",
+   "kind": "decision",
+   "title": "Sprint S10 = US-TEN01-010 data residency in Release R5; no redeploy",
+   "detail": "Owner said go ahead with S10, no redeploy",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "Release plan",
+   "owner": "",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-121",
+   "kind": "decision",
+   "title": "Region API design: platform administrator pins a tenant (right tenant:region); only an installation-offered region or on-premise; storage, processing and AI services share one place; change allowed only while the tenant is onboarding, audited with old and new value",
+   "detail": "Contract names no body fields; no table, region is a tenants column",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-158.1 to FR-158.4, API-TEN-11",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-122",
+   "kind": "open",
+   "title": "Moving a tenant that already holds data to another region, who approves it; and making storage, processing and AI services obey the pin (AC-TEN-17); the real list of regions for KCHSL",
+   "detail": "Until then the API refuses with REGION_MOVE_NOT_ALLOWED",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-158.2, FR-158.3, HLD section 14",
+   "owner": "Product owner; KCHSL for the region list",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

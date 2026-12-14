@@ -1,0 +1,62 @@
+/**
+ * @file    api-failure.ts
+ * @module  EPIC-TEN-01 Tenant management, isolation and regions
+ *
+ * @description
+ * The standard error answer of the tenant controllers. In plain words: turns an error thrown by a rule into the status and the
+ * standard error body of the contract, so every tenant controller answers a refusal the same way.
+ *
+ * @author  Deepmindz presales
+ * @version 0.1.0
+ * @since   2026-12-14
+ *
+ * @lld           LLD-EPIC-TEN-01-tenant-management-v0.1.md
+ * @lld-file      docs/modules/TEN/lld/EPIC-TEN-01/LLD-EPIC-TEN-01-tenant-management-v0.1.md
+ * @pseudo-source docs/modules/TEN/lld/EPIC-TEN-01/pseudo-code/backend/apps/platform-api/src/http/api-failure.ts
+ * @lld-synced    v0.1
+ * @status        built
+ *
+ * @story   US-TEN01-004, US-TEN01-006
+ * @subtask ST-TEN01-004-BE-01
+ */
+import { HttpException } from '@nestjs/common';
+
+export interface ApiCall {
+  method: string;
+  path: string;
+  credential?: string;
+  params?: Record<string, string>;
+  query?: Record<string, string>;
+  body?: unknown;
+  idempotencyKey?: string;
+  requestId: string;
+}
+export interface ApiAnswer { status: number; body: unknown }
+
+const KNOWN: Record<string, { status: number; code: string; message: string; field?: { name: string; message: string } }> = {
+  NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The tenant was not found.' },
+  FORBIDDEN: { status: 403, code: 'FORBIDDEN', message: 'You are not allowed to do this.' },
+  TRANSITION_REFUSED: { status: 422, code: 'STATE_NOT_ALLOWED', message: 'This step is not allowed from the current state.', field: { name: 'status', message: 'not allowed from the current state' } },
+  WAITING_PERIOD_OVER: { status: 422, code: 'WAITING_PERIOD_OVER', message: 'The waiting period is over, so the deletion cannot be cancelled.', field: { name: 'status', message: 'waiting period is over' } },
+  WORKSPACE_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The workspace was not found.' },
+  WORKSPACE_NOT_EMPTY: { status: 422, code: 'WORKSPACE_NOT_EMPTY', message: 'The workspace still has workspaces below it.', field: { name: 'workspace_id', message: 'has workspaces below it' } },
+  TIER_MOVE_NOT_ALLOWED: { status: 422, code: 'TIER_MOVE_NOT_ALLOWED', message: 'A tenant that is already in use cannot change its isolation tier here; a planned move is needed.', field: { name: 'isolation_tier', message: 'cannot change while the tenant is in use' } },
+  KEY_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The tenant holds no key of this kind.' },
+  CURSOR_INVALID: { status: 422, code: 'VALIDATION_FAILED', message: 'A field is not valid.', field: { name: 'cursor', message: 'not valid' } },
+  IDEMPOTENT_REQUEST_IN_PROGRESS: { status: 409, code: 'REQUEST_IN_PROGRESS', message: 'The same request is still running. Try again shortly.' },
+};
+
+export function failureAnswer(e: unknown, requestId: string): ApiAnswer {
+  if (e instanceof HttpException) {
+    const inner = (e.getResponse() as { error?: { code: string; message: string } }).error;
+    return { status: e.getStatus(), body: { error: { code: inner?.code ?? 'FORBIDDEN', message: inner?.message ?? 'You are not allowed to do this.', request_id: requestId, fields: [] } } };
+  }
+  const code = (e as Error)?.message;
+  const fields = (e as { fields?: { field: string; problem: string }[] }).fields;
+  if (code === 'VALIDATION_FAILED' && fields) {
+    return { status: 422, body: { error: { code, message: 'One or more fields are not valid.', request_id: requestId, fields: fields.map((f) => ({ name: f.field, message: f.problem })) } } };
+  }
+  const known = KNOWN[code];
+  if (known) return { status: known.status, body: { error: { code: known.code, message: known.message, request_id: requestId, fields: known.field ? [known.field] : [] } } };
+  return { status: 500, body: { error: { code: 'INTERNAL', message: 'Something went wrong. Try again later.', request_id: requestId, fields: [] } } };
+}

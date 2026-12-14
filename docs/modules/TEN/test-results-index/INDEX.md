@@ -10,3 +10,4 @@ Map only; the results live with the sprint and the release. One row per story: r
 | R4 | S07 | US-TEN01-007 | [Sprint S07 summary, 14 Dec 2026](../../../releases/R4/sprints/S07/test-results/summary.md) |
 | R4 | S08 | US-TEN01-008 | [Sprint S08 summary, 14 Dec 2026](../../../releases/R4/sprints/S08/test-results/summary.md) |
 | R5 | S09 | US-TEN01-009 | [Sprint S09 summary, 14 Dec 2026](../../../releases/R5/sprints/S09/test-results/summary.md) |
+| R5 | S10 | US-TEN01-010 | [Sprint S10 summary, 14 Dec 2026](../../../releases/R5/sprints/S10/test-results/summary.md) |

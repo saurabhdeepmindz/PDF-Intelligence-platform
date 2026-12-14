@@ -20,6 +20,7 @@ import { randomUUID } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { ApiAnswer, ApiCall } from './api-failure';
 import type { BringYourOwnKeysModelsController } from '../controllers/tenancy/bring-your-own-keys-models.controller';
+import type { DataResidencyController } from '../controllers/tenancy/data-residency.controller';
 import type { IsolationTiersController } from '../controllers/tenancy/isolation-tiers.controller';
 import type { SubTenantsWorkspacesController } from '../controllers/tenancy/sub-tenants-workspaces.controller';
 import type { TenantLevelConfigurationController } from '../controllers/tenancy/tenant-level-configuration.controller';
@@ -31,9 +32,9 @@ const ID = '([^/]+)';
 type OnboardingTarget = 'create' | 'list' | 'get' | 'suspend' | 'reactivate' | 'requestDeletion' | 'cancelDeletion';
 type ConfigurationTarget = 'getCurrentTenant' | 'updateCurrentTenant' | 'createTenantExport' | 'updateTenant';
 type WorkspaceTarget = 'listWorkspaces' | 'createWorkspace' | 'updateWorkspace' | 'deleteWorkspace';
-type Target = OnboardingTarget | ConfigurationTarget | WorkspaceTarget | 'setIsolationTier' | 'setTenantKeys';
+type Target = OnboardingTarget | ConfigurationTarget | WorkspaceTarget | 'setIsolationTier' | 'setTenantKeys' | 'setTenantRegion';
 /** The calls the router can reach: the two tenant controllers, side by side. */
-export type TenantCalls = Pick<TenantOnboardingController, OnboardingTarget> & Pick<TenantLevelConfigurationController, ConfigurationTarget> & Pick<SubTenantsWorkspacesController, WorkspaceTarget> & Pick<IsolationTiersController, 'setIsolationTier'> & Pick<BringYourOwnKeysModelsController, 'setTenantKeys'>;
+export type TenantCalls = Pick<TenantOnboardingController, OnboardingTarget> & Pick<TenantLevelConfigurationController, ConfigurationTarget> & Pick<SubTenantsWorkspacesController, WorkspaceTarget> & Pick<IsolationTiersController, 'setIsolationTier'> & Pick<BringYourOwnKeysModelsController, 'setTenantKeys'> & Pick<DataResidencyController, 'setTenantRegion'>;
 const ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: Target; param?: string }> = [
   // The fixed address /tenants/current comes before /tenants/{id}, so "current" is never read as an identifier.
   { method: 'GET', pattern: /^\/api\/v1\/tenants\/current$/, target: 'getCurrentTenant' },
@@ -42,6 +43,7 @@ const ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: Target; p
   { method: 'PATCH', pattern: new RegExp(`^/api/v1/tenants/${ID}$`), target: 'updateTenant' },
   { method: 'PUT', pattern: new RegExp(`^/api/v1/tenants/${ID}/isolation-tier$`), target: 'setIsolationTier' },
   { method: 'PUT', pattern: new RegExp(`^/api/v1/tenants/${ID}/encryption-keys$`), target: 'setTenantKeys' },
+  { method: 'PUT', pattern: new RegExp(`^/api/v1/tenants/${ID}/region$`), target: 'setTenantRegion' },
   { method: 'GET', pattern: /^\/api\/v1\/tenants\/current\/workspaces$/, target: 'listWorkspaces' },
   { method: 'POST', pattern: /^\/api\/v1\/tenants\/current\/workspaces$/, target: 'createWorkspace' },
   { method: 'PATCH', pattern: new RegExp(`^/api/v1/tenants/current/workspaces/${ID}$`), target: 'updateWorkspace', param: 'workspace_id' },
