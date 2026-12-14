@@ -73,3 +73,10 @@ export { TokenCostTrackingService } from './services/token-cost-tracking.service
 export type { UsageMeteringPort, CostView, CallEntry, RecordedCall } from './services/token-cost-tracking.service';
 export { GROUPS, CURRENCY, MAX_GROUPS, costMicro, formatCost, checkCostQuery } from './ai-cost-rules';
 export type { CostGroupBy, CostQuery } from './ai-cost-rules';
+export * from './repositories/caching';
+export { CachingRules } from './services/caching.rules';
+export type { Reused, Computed } from './services/caching.rules';
+export { CachingPolicy } from './policies/caching.policy';
+export type { ReuseDecision } from './policies/caching.policy';
+export { cacheKey, DEFAULT_CACHE_HOURS, MAX_CACHE_HOURS, MAX_RESULT_BYTES } from './ai-cache-rules';
+export type { CacheRequest } from './ai-cache-rules';

@@ -2394,6 +2394,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-172",
+   "kind": "decision",
+   "title": "Caching design: key from tenant, task, prompt version, model and input; reuse period per tenant (default 24 hours, 0 to 720, 0 = off); only valid, non-empty results up to 1 MB are kept; the entry holds the result, not the input",
+   "detail": "The story says a period set per tenant and no reuse after a prompt or model change; the default and the limits are ours",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-173, AIG, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-173",
+   "kind": "open",
+   "title": "Whether a result given by a fall-back model may be reused for a request that would first go to another model",
+   "detail": "Not in the story",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "AIG",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

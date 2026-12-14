@@ -64,4 +64,9 @@ describe('checkSettingsPatch', () => {
     expect(checkSettingsPatch(v, { ai_private_models_only: true }, false).values).toEqual({ ai_private_models_only: true });
     expect(fieldsOf({ ai_private_models_only: 'yes' })).toEqual(['ai_private_models_only']);
   });
+  it('the reuse period of AI results is a whole number of hours from 0 to 720', () => {
+    expect(checkSettingsPatch(v, { ai_cache_hours: 0 }, false).values).toEqual({ ai_cache_hours: 0 });
+    expect(checkSettingsPatch(v, { ai_cache_hours: 720 }, false).values).toEqual({ ai_cache_hours: 720 });
+    for (const bad of [-1, 721, 1.5, '5']) expect(fieldsOf({ ai_cache_hours: bad })).toEqual(['ai_cache_hours']);
+  });
 });

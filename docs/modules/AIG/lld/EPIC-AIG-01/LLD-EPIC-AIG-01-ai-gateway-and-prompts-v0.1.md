@@ -719,3 +719,16 @@ Story US-AIG01-009 (token and cost tracking, server rules) was built. The skelet
 | TokenCostTrackingService | `getAiCost` (platform administrator only; totals and groups or calls), `recordCall` (price at the call time, once per request, cost to usage metering, a metering failure keeps the record), `addPrice` (history kept, provider must exist, audited) | AC-AIG-12, 13, AC-SEC-PADM-12-01, 04 |
 | Route and rights | `GET /api/v1/ai/cost`; right ai:read | API-AIG-11 |
 | Not built here | The gateway that records calls, the usage module, a route to maintain prices | Gateway and USG stories |
+
+### 13.7 Release R15, Sprint S27; 14 Dec 2026
+
+Story US-AIG01-010 (caching, platform rules) was built. The skeleton files for the rules and the policy were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Table `ai_cache` | New migration: one entry per tenant and key (64-character hash), result, hit count, end of life; removed with the tenant | AC-AIG-14, 15 |
+| Setting `ai_cache_hours` | New tenant setting (0 to 720, default 24, 0 = off), read each time from the tenant own setting | AC-AIG-15 |
+| `ai-cache-rules.ts` | Key = SHA-256 of tenant, task, prompt, prompt version, model and input; end-of-life and size helpers | AC-AIG-14, 15 |
+| CachingPolicy | Reuse only for the same tenant, while alive and while reuse is on; limits the period; stores only a non-empty result up to 1 MB | AC-AIG-14, 15 |
+| CachingRules | Look up, compute and keep, mark reused results `cached`; expired entries removed when met; an unreadable setting switches reuse off; `purgeExpired` | AC-AIG-14, 15, 16 |
+| Not built here | Python gateway step, scheduled purge | Gateway and OPX |

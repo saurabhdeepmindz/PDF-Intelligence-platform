@@ -39,6 +39,7 @@ model Tenant {
   aiRouting           AiRouting?
   prompts             Prompt[]
   aiCalls             AiCall[]
+  aiCache             AiCache[]
   workspaces          Workspace[]
   keys                TenantKey[]
   applicationKeys     ApplicationKey[]
@@ -343,4 +344,21 @@ model AiCall {
   @@index([occurredAt])
   @@index([tenantId, occurredAt])
   @@map("ai_calls")
+}
+
+// Reused AI results (FR-173): tenant-scoped, one row per tenant and key, with an end of life. The key is a hash of task, prompt version, model and input.
+model AiCache {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId  String   @map("tenant_id") @db.Uuid
+  cacheKey  String   @map("cache_key")
+  task      String
+  result    Json
+  hits      Int      @default(0)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, cacheKey])
+  @@index([expiresAt])
+  @@map("ai_cache")
 }

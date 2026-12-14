@@ -58,7 +58,7 @@ export class TenantLevelConfigurationDto {
         retention: { document_years: v.document_retention_years, audit_years: v.audit_retention_years, restore_window_days: v.restore_window_days },
         branding: { product_name: v.product_name, main_colour: v.main_colour },
         time_zone: v.time_zone,
-        ai: { private_models_only: v.ai_private_models_only },
+        ai: { private_models_only: v.ai_private_models_only, cache_hours: v.ai_cache_hours },
         setting_sources: c.settings.sources,
         updated_at: c.settings.updatedAt?.toISOString() ?? null,
       },
