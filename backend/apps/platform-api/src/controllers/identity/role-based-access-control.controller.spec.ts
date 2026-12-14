@@ -91,3 +91,22 @@ describe('RoleBasedAccessControlController', () => {
     expect((await b.controller.listRoles(b.call({ credential: 'tok-admin' }))).status).toBe(403);
   });
 });
+
+describe('FineGrainedPermissionsController', () => {
+  it('API-ACC-08: 200 with the list; 403 without the right; 401 without a session; 403 for a platform administrator', async () => {
+    const { FineGrainedPermissionsController } = await import('./fine-grained-permissions.controller');
+    const { FineGrainedPermissionsService } = await import('@pdf/identity');
+    const sessions: Record<string, Session> = { 'tok-ta': TA, 'tok-admin': ADMIN, 'tok-none': { ...TA, userId: 'u-none' } };
+    const rights: Record<string, string[]> = { 'u-ta': ['access:read'], 'u-admin': ['access:read'], 'u-none': [] };
+    const guard = new AccessGuard({ verify: async (c) => (c && sessions[c] ? { ok: true, session: sessions[c] } : { ok: false, reason: 'NO_SESSION' }) }, { rightsOf: async (u) => rights[u] ?? [] }, { record: async () => undefined }, []);
+    const service = new FineGrainedPermissionsService(new InMemoryRbacRepository(), { statusOf: async () => 'active' }, new RequestValidator(), { write: async () => undefined });
+    const controller = new FineGrainedPermissionsController(guard, service);
+    const call = (credential?: string): ApiCall => ({ method: 'GET', path: '/api/v1/access/permissions', credential, requestId: 'req-1' });
+    const ok = await controller.listPermissions(call('tok-ta'));
+    expect(ok.status).toBe(200);
+    expect(((ok.body as Body).data as Record<string, unknown>[])[0]).toEqual({ right: 'documents:read', resource: 'documents', action: 'read', standard_roles: ['Tenant Admin', 'Reviewer', 'Publisher', 'Viewer', 'Contributor'], can_give: true });
+    expect((await controller.listPermissions(call('tok-none'))).status).toBe(403);
+    expect((await controller.listPermissions(call())).status).toBe(401);
+    expect((await controller.listPermissions(call('tok-admin'))).status).toBe(403);
+  });
+});

@@ -27,3 +27,5 @@ export type { Caller as IdentityCaller, RbacAuditPort, RbacIdempotencyPort, Tena
 export { RIGHTS_CATALOGUE, STANDARD_ROLES, TENANT_ADMIN_ROLE_ID, RBAC_FIELD_RULES } from './rbac-rules';
 export { PrismaRoleBasedAccessControlRepository } from './repositories/role-based-access-control';
 export type { RoleBasedAccessControlRepository, RoleRecord, UserRecord, UserPage } from './repositories/role-based-access-control';
+export { FineGrainedPermissionsService } from './services/fine-grained-permissions.service';
+export type { PermissionEntry } from './services/fine-grained-permissions.service';

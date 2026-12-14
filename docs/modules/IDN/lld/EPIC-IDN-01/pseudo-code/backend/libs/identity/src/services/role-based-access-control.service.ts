@@ -19,8 +19,9 @@
  * @subtask  ST-IDN01-009-BE-02
  */
 import type { FieldProblem } from '@pdf/security';
-import { MAX_RIGHTS_PER_ROLE, MAX_ROLES_PER_USER, RBAC_FIELD_RULES as Dto, STANDARD_ROLES, TENANT_ADMIN_ROLE_ID, rightProblem, rightsAbove, roleIdProblem } from '../rbac-rules';
+import { MAX_RIGHTS_PER_ROLE, MAX_ROLES_PER_USER, RBAC_FIELD_RULES as Dto, TENANT_ADMIN_ROLE_ID, rightProblem, rightsAbove, roleIdProblem } from '../rbac-rules';
 import type { RoleBasedAccessControlRepository, RoleRecord, UserPage, UserRecord } from '../repositories/role-based-access-control';
+import { heldRightsOf } from './held-rights';
 import { RbacContext } from './rbac-context';
 import type { Caller, RbacAuditPort, RbacIdempotencyPort, TenantStatusLookup, UserSessionsPort } from './rbac-context';
 
@@ -165,11 +166,8 @@ export class RoleBasedAccessControlService {
   }
 
   /** The rights the caller holds: those of the roles on their own user record, or all of them for the tenant administrator of the session. */
-  private async heldRights(caller: Caller, tenantId: string, tx?: Parameters<RoleBasedAccessControlRepository['findRole']>[2]): Promise<Set<string>> {
-    const me = await this.repo.findUser(tenantId, caller.userId, tx);
-    if (!me) return new Set(STANDARD_ROLES.find((r) => r.id === TENANT_ADMIN_ROLE_ID)?.rights);
-    const roles = await Promise.all(me.roleIds.map((r) => this.repo.findRole(tenantId, r, tx)));
-    return new Set(roles.flatMap((r) => r?.rights ?? []));
+  private heldRights(caller: Caller, tenantId: string, tx?: Parameters<RoleBasedAccessControlRepository['findRole']>[2]): Promise<Set<string>> {
+    return heldRightsOf(this.repo, tenantId, caller.userId, tx);
   }
 
   private async refuseTooMuch(caller: Caller, action: string, tenantId: string, targetId: string | undefined, rights: string[]): Promise<void> {

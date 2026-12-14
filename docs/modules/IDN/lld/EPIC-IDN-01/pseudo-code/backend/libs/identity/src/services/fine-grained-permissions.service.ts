@@ -3,51 +3,53 @@
  * @module  EPIC-IDN-01 Sign-in, users, roles, keys and security settings
  *
  * @description
- * Holds the business rules of the story. In plain words: this is where the rule of the story is carried out.
+ * Lists the rights that can be given. In plain words: an administrator sees every right of the platform, which standard roles carry it and whether they may give it themselves (nobody can give a right they do not hold).
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md
  * @lld-file      docs/modules/IDN/lld/EPIC-IDN-01/LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md
  * @pseudo-source docs/modules/IDN/lld/EPIC-IDN-01/pseudo-code/backend/libs/identity/src/services/fine-grained-permissions.service.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-IDN01-010
- * @subtask ST-IDN01-010-BE-02
+ * @story    US-IDN01-010
+ * @subtask  ST-IDN01-010-BE-02
  */
+import { RIGHTS_CATALOGUE, STANDARD_ROLES } from '../rbac-rules';
+import type { RoleBasedAccessControlRepository } from '../repositories/role-based-access-control';
+import { heldRightsOf } from './held-rights';
+import type { Caller, RbacAuditPort, TenantStatusLookup } from './rbac-context';
+import { RbacContext } from './rbac-context';
+
+export interface PermissionEntry { right: string; resource: string; action: string; standardRoles: string[]; canGive: boolean }
 
 /**
  * FineGrainedPermissionsService
  * Holds the business rules of the story.
- * In plain words: this is where the rule of the story is carried out.
+ * In plain words: the list of rights, for the caller's own tenant.
  *
- * @rtm      epic EPIC-IDN-01; stories US-IDN01-010; workflows W24, W25; frd FR-162.1, FR-162.2, FR-162.3, FR-162.4; contracts API-ACC-08
+ * @rtm      epic EPIC-IDN-01; stories US-IDN01-010; workflows none; frd FR-162; contracts API-ACC-08
  * @story    US-IDN01-010
  * @contract API-ACC-08
- * @ac       AC-IDN-09, AC-IDN-10, AC-IDN-11, AC-IDN-12, AC-SEC-IDN-01, AC-SEC-IDN-02, AC-SEC-IDN-03, AC-SEC-IDN-04
+ * @ac       AC-IDN-12, AC-SEC-IDN-01
+ * @owasp   A01 AC-SEC-IDN-01
  */
 export class FineGrainedPermissionsService {
-  /**
-   * List permissions.
-   * In plain words: this is where the rule of the story is carried out; this step is "list permissions".
-   *
-   * @story    US-IDN01-010
-   * @subtask  ST-IDN01-010-BE-02
-   * @contract API-ACC-08
-   * @ac       AC-IDN-09, AC-IDN-10, AC-IDN-11, AC-IDN-12
-   * @dependencies AccessGuard.canActivate, RequestValidator.validate, FineGrainedPermissionsRepository.list
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  listPermissions(input: unknown): unknown {
-    // TODO: Guard checks role and tenant
-    // TODO: validator checks every field
-    // TODO: apply the rules of the story
-    // TODO: read only this tenant's rows and page the result
-    throw new Error('NOT_IMPLEMENTED');
+  private readonly ctx: RbacContext;
+  constructor(private readonly repo: RoleBasedAccessControlRepository, tenants: TenantStatusLookup, ctxParts: ConstructorParameters<typeof RbacContext>[0], audit: RbacAuditPort) {
+    this.ctx = new RbacContext(ctxParts, audit, { intercept: (_t, _k, run) => run() }, tenants);
   }
 
+  /** API-ACC-08. Every right, the standard roles that carry it, and whether the caller holds it and so may give it. */
+  async listPermissions(caller: Caller): Promise<PermissionEntry[]> {
+    const tenantId = await this.ctx.ownTenantId(caller, 'permission.listed');
+    const held = await heldRightsOf(this.repo, tenantId, caller.userId);
+    return RIGHTS_CATALOGUE.map((right) => {
+      const [resource, action] = right.split(':');
+      return { right, resource, action, standardRoles: STANDARD_ROLES.filter((r) => r.scope === 'tenant' && r.rights.includes(right)).map((r) => r.name), canGive: held.has(right) };
+    });
+  }
 }

@@ -19,11 +19,12 @@ import { AuditWriter } from '@pdf/audit-analytics';
 import type { PrismaClient } from '@pdf/db';
 import { RequestValidator, StateGuard } from '@pdf/security';
 import { BringYourOwnKeysModelsService, DataIsolationRules, DataResidencyService, IsolationTiersService, PrismaTenantKeysRepository, PrismaTenantOnboardingRepository, PrismaSubTenantsWorkspacesRepository, PrismaTenantSettingsRepository, SubTenantsWorkspacesService, TenantLevelConfigurationService, TenantOnboardingService } from '@pdf/tenancy';
-import { ApplicationAuthenticationService, PrismaApplicationKeysRepository, PrismaRoleBasedAccessControlRepository, RoleBasedAccessControlService } from '@pdf/identity';
+import { ApplicationAuthenticationService, FineGrainedPermissionsService, PrismaApplicationKeysRepository, PrismaRoleBasedAccessControlRepository, RoleBasedAccessControlService } from '@pdf/identity';
 import type { OnboardingSettings } from '@pdf/tenancy';
 import { BringYourOwnKeysModelsController } from '../controllers/tenancy/bring-your-own-keys-models.controller';
 import { DataResidencyController } from '../controllers/tenancy/data-residency.controller';
 import { ApplicationAuthenticationController } from '../controllers/identity/application-authentication.controller';
+import { FineGrainedPermissionsController } from '../controllers/identity/fine-grained-permissions.controller';
 import { RoleBasedAccessControlController } from '../controllers/identity/role-based-access-control.controller';
 import { TestModeUsers } from '../test-mode/test-users';
 import { TestModeApplicationKeys } from '../test-mode/test-application-keys';
@@ -62,7 +63,9 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   const applicationKeys = new TestModeApplicationKeys(input.environment, input.testClientSecret ?? '', new PrismaApplicationKeysRepository(input.db));
   const tenantStatus = { statusOf: async (id: string) => (await tenants.find(id))?.status };
   const applicationAuth = new ApplicationAuthenticationService(applicationKeys, tenantStatus, new InMemoryTokenIssuer(), new RequestValidator(), audit);
-  const rbac = new RoleBasedAccessControlService(new TestModeUsers(input.environment, new PrismaRoleBasedAccessControlRepository(input.db)), tenantStatus, new InMemoryUserSessions(), new RequestValidator(), audit, idempotency);
+  const users = new TestModeUsers(input.environment, new PrismaRoleBasedAccessControlRepository(input.db));
+  const permissions = new FineGrainedPermissionsService(users, tenantStatus, new RequestValidator(), audit);
+  const rbac = new RoleBasedAccessControlService(users, tenantStatus, new InMemoryUserSessions(), new RequestValidator(), audit, idempotency);
   const guard = new AccessGuard(sessions, sessions, log, []);
   const first = new TenantOnboardingController(guard, onboarding);
   const second = new TenantLevelConfigurationController(guard, configuration);
@@ -72,6 +75,7 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   const sixth = new DataResidencyController(guard, residency);
   const seventh = new ApplicationAuthenticationController(applicationAuth);
   const eighth = new RoleBasedAccessControlController(guard, rbac);
+  const ninth = new FineGrainedPermissionsController(guard, permissions);
   return new HttpRouter({
     create: (c) => first.create(c), list: (c) => first.list(c), get: (c) => first.get(c), suspend: (c) => first.suspend(c), reactivate: (c) => first.reactivate(c),
     requestDeletion: (c) => first.requestDeletion(c), cancelDeletion: (c) => first.cancelDeletion(c),
@@ -79,7 +83,7 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
     createTenantExport: (c) => second.createTenantExport(c), updateTenant: (c) => second.updateTenant(c),
     setIsolationTier: (c) => fourth.setIsolationTier(c), setTenantKeys: (c) => fifth.setTenantKeys(c), setTenantRegion: (c) => sixth.setTenantRegion(c), exchangeCredentials: (c) => seventh.exchangeCredentials(c),
     listRoles: (c) => eighth.listRoles(c), createRole: (c) => eighth.createRole(c), updateRole: (c) => eighth.updateRole(c), deleteRole: (c) => eighth.deleteRole(c),
-    listUsers: (c) => eighth.listUsers(c), getUser: (c) => eighth.getUser(c), setUserRoles: (c) => eighth.setUserRoles(c),
+    listPermissions: (c) => ninth.listPermissions(c), listUsers: (c) => eighth.listUsers(c), getUser: (c) => eighth.getUser(c), setUserRoles: (c) => eighth.setUserRoles(c),
     listWorkspaces: (c) => third.listWorkspaces(c), createWorkspace: (c) => third.createWorkspace(c),
     updateWorkspace: (c) => third.updateWorkspace(c), deleteWorkspace: (c) => third.deleteWorkspace(c),
   }, input.environment);

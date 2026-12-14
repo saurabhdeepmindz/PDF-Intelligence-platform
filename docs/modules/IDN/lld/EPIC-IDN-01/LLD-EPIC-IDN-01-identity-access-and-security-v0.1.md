@@ -757,3 +757,14 @@ Story US-IDN01-009 (role-based access control, server rules; API-ACC-01 to 07) w
 | Test mode | `TestModeUsers` seeds three users per tenant (admin, reviewer, viewer @tenant.test) on the first users list; the session port is an in-memory stand-in; A4 test sessions carry the two access rights, A3 none | Users are made by the federation story, not here |
 | Errors | New codes: `ROLE_NOT_FOUND` (404), `USER_NOT_FOUND` (404), `STANDARD_ROLE_FIXED` (422) | Standard error answers of the contract |
 | Not built here | Making users; real session ending; 429; the permissions list (US-IDN01-010); screens | Later stories |
+
+### 13.3 Release R8, Sprint S14; 14 Dec 2026
+
+Story US-IDN01-010 (fine-grained permissions, server rules; API-ACC-08) was built. The pseudo-code files of its controller, DTO and service were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| `held-rights.ts` | New: `heldRightsOf(repo, tenantId, userId)`, the rights of the roles on the caller's user record, or the Tenant Admin rights for a session without one. The S13 service now calls it | One answer for "what may this person give" in both services |
+| FineGrainedPermissionsService | `listPermissions(caller)`: all 15 rights with resource, action, the standard tenant roles that carry each, and `canGive` (the caller holds it). Own-tenant call; a platform administrator gets 403 `FORBIDDEN`, recorded | Contract API-ACC-08; AC-IDN-07 and AC-IDN-12 |
+| Controller and route | `GET /api/v1/access/permissions`, right `access:read`; answer fields `right`, `resource`, `action`, `standard_roles`, `can_give` | The contract names no answer fields |
+| Not built here | Permissions on collections, documents, versions and sections, narrowing and widening, search and export respecting them (AC-IDN-09 to 11); "who can reach this item and why" for items | No documents exist until the document module |

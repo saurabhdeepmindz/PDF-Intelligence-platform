@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 53 rows (29 pending, 24 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 55 rows (30 pending, 25 suggested).
 
 ## Design decisions
 
@@ -25,6 +25,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-126 | {blue}Token call design: public POST /access/token; secret only in the body and never logged, audited or returned; wrong secret and unknown key give one answer; reasons named only after the secret is proved; token life 900 seconds; secret kept as a salted scrypt hash; a stopped tenant gets no token; Idempotency-Key not applied{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-127 | {blue}application_keys table columns (key_id, name, secret_hash, allowed_operations, expires_at, revoked_at, last_used_at) and test-mode stand-in key test-client-<tenant id>{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-130 | {blue}Access control design: catalogue of 15 rights, rights of the six standard roles, join table user_roles instead of a JSON list, rights access:read and access:manage, nobody gives rights they do not hold, a tenant keeps one active Tenant Admin, Platform Admin role not assignable by tenant administrators{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-133 | {blue}Permissions list answer: right, resource, action, standard_roles, can_give (caller holds the right); a platform administrator has no own tenant and is refused{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 
@@ -74,4 +75,5 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-124 | Wire the rate limiter to the routes (429 and rate-limit headers) and add an audit and security-log read operation, so the last two skipped tests of the security pack can run | Pending |  |  | G1-09 | Product owner |  |
 | DEC-128 | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Pending |  |  | G1-09 | Product owner |  |
 | DEC-131 | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Pending |  |  | G1-09 | Product owner |  |
+| DEC-134 | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Pending |  |  | G1-09 | Product owner |  |
 
