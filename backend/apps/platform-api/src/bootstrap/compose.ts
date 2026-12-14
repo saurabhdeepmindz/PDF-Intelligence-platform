@@ -18,8 +18,9 @@
 import { AuditWriter } from '@pdf/audit-analytics';
 import type { PrismaClient } from '@pdf/db';
 import { RequestValidator, StateGuard } from '@pdf/security';
-import { DataIsolationRules, PrismaTenantOnboardingRepository, PrismaTenantSettingsRepository, TenantLevelConfigurationService, TenantOnboardingService } from '@pdf/tenancy';
+import { DataIsolationRules, PrismaTenantOnboardingRepository, PrismaSubTenantsWorkspacesRepository, PrismaTenantSettingsRepository, SubTenantsWorkspacesService, TenantLevelConfigurationService, TenantOnboardingService } from '@pdf/tenancy';
 import type { OnboardingSettings } from '@pdf/tenancy';
+import { SubTenantsWorkspacesController } from '../controllers/tenancy/sub-tenants-workspaces.controller';
 import { TenantLevelConfigurationController } from '../controllers/tenancy/tenant-level-configuration.controller';
 import { TenantOnboardingController } from '../controllers/tenancy/tenant-onboarding.controller';
 import { AccessGuard } from '../guards/access.guard';
@@ -46,13 +47,17 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   const tenants = new PrismaTenantOnboardingRepository(input.db);
   const onboarding = new TenantOnboardingService(tenants, new RequestValidator(), audit, idempotency, new StateGuard(), isolation, TEST_SETTINGS);
   const configuration = new TenantLevelConfigurationService(tenants, new PrismaTenantSettingsRepository(input.db), new RequestValidator(), audit, idempotency, isolation, new InMemoryExportQueue());
+  const workspaces = new SubTenantsWorkspacesService(new PrismaSubTenantsWorkspacesRepository(input.db), tenants, new RequestValidator(), audit, idempotency, isolation);
   const guard = new AccessGuard(sessions, sessions, log, []);
   const first = new TenantOnboardingController(guard, onboarding);
   const second = new TenantLevelConfigurationController(guard, configuration);
+  const third = new SubTenantsWorkspacesController(guard, workspaces);
   return new HttpRouter({
     create: (c) => first.create(c), list: (c) => first.list(c), get: (c) => first.get(c), suspend: (c) => first.suspend(c), reactivate: (c) => first.reactivate(c),
     requestDeletion: (c) => first.requestDeletion(c), cancelDeletion: (c) => first.cancelDeletion(c),
     getCurrentTenant: (c) => second.getCurrentTenant(c), updateCurrentTenant: (c) => second.updateCurrentTenant(c),
     createTenantExport: (c) => second.createTenantExport(c), updateTenant: (c) => second.updateTenant(c),
+    listWorkspaces: (c) => third.listWorkspaces(c), createWorkspace: (c) => third.createWorkspace(c),
+    updateWorkspace: (c) => third.updateWorkspace(c), deleteWorkspace: (c) => third.deleteWorkspace(c),
   }, input.environment);
 }

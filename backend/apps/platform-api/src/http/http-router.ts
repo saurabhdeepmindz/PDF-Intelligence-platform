@@ -19,6 +19,7 @@
 import { randomUUID } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { ApiAnswer, ApiCall } from './api-failure';
+import type { SubTenantsWorkspacesController } from '../controllers/tenancy/sub-tenants-workspaces.controller';
 import type { TenantLevelConfigurationController } from '../controllers/tenancy/tenant-level-configuration.controller';
 import type { TenantOnboardingController } from '../controllers/tenancy/tenant-onboarding.controller';
 import { SecurityHeaders } from '../interceptors/security-headers.interceptor';
@@ -27,15 +28,20 @@ const MAX_BODY_BYTES = 64 * 1024;
 const ID = '([^/]+)';
 type OnboardingTarget = 'create' | 'list' | 'get' | 'suspend' | 'reactivate' | 'requestDeletion' | 'cancelDeletion';
 type ConfigurationTarget = 'getCurrentTenant' | 'updateCurrentTenant' | 'createTenantExport' | 'updateTenant';
-type Target = OnboardingTarget | ConfigurationTarget;
+type WorkspaceTarget = 'listWorkspaces' | 'createWorkspace' | 'updateWorkspace' | 'deleteWorkspace';
+type Target = OnboardingTarget | ConfigurationTarget | WorkspaceTarget;
 /** The calls the router can reach: the two tenant controllers, side by side. */
-export type TenantCalls = Pick<TenantOnboardingController, OnboardingTarget> & Pick<TenantLevelConfigurationController, ConfigurationTarget>;
-const ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: Target }> = [
+export type TenantCalls = Pick<TenantOnboardingController, OnboardingTarget> & Pick<TenantLevelConfigurationController, ConfigurationTarget> & Pick<SubTenantsWorkspacesController, WorkspaceTarget>;
+const ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: Target; param?: string }> = [
   // The fixed address /tenants/current comes before /tenants/{id}, so "current" is never read as an identifier.
   { method: 'GET', pattern: /^\/api\/v1\/tenants\/current$/, target: 'getCurrentTenant' },
   { method: 'PATCH', pattern: /^\/api\/v1\/tenants\/current$/, target: 'updateCurrentTenant' },
   { method: 'POST', pattern: /^\/api\/v1\/tenants\/current\/exports$/, target: 'createTenantExport' },
   { method: 'PATCH', pattern: new RegExp(`^/api/v1/tenants/${ID}$`), target: 'updateTenant' },
+  { method: 'GET', pattern: /^\/api\/v1\/tenants\/current\/workspaces$/, target: 'listWorkspaces' },
+  { method: 'POST', pattern: /^\/api\/v1\/tenants\/current\/workspaces$/, target: 'createWorkspace' },
+  { method: 'PATCH', pattern: new RegExp(`^/api/v1/tenants/current/workspaces/${ID}$`), target: 'updateWorkspace', param: 'workspace_id' },
+  { method: 'DELETE', pattern: new RegExp(`^/api/v1/tenants/current/workspaces/${ID}$`), target: 'deleteWorkspace', param: 'workspace_id' },
   { method: 'POST', pattern: /^\/api\/v1\/tenants$/, target: 'create' },
   { method: 'GET', pattern: /^\/api\/v1\/tenants$/, target: 'list' },
   { method: 'GET', pattern: new RegExp(`^/api/v1/tenants/${ID}$`), target: 'get' },
@@ -55,7 +61,7 @@ class BodyProblem extends Error {
  * In plain words: turns an HTTP request into a tenant call and the answer back into an HTTP response.
  *
  * @story    US-TEN01-004
- * @contract API-TEN-01 to API-TEN-10, API-TEN-18
+ * @contract API-TEN-01 to API-TEN-10, API-TEN-14 to API-TEN-18
  * @ac       AC-SEC-PLT-26, AC-SEC-PLT-28
  */
 export class HttpRouter {
@@ -75,7 +81,7 @@ export class HttpRouter {
       const call: ApiCall = {
         method, path: url.pathname, requestId, body,
         credential: this.bearer(req), idempotencyKey: this.one(req.headers['idempotency-key']),
-        params: route.id ? { tenant_id: decodeURIComponent(route.id) } : undefined,
+        params: route.id ? { [route.param ?? 'tenant_id']: decodeURIComponent(route.id) } : undefined,
         query: Object.fromEntries(url.searchParams.entries()),
       };
       this.send(res, await this.controller[route.target](call));
@@ -88,10 +94,10 @@ export class HttpRouter {
     }
   }
 
-  private find(method: string, path: string): { target: Target; id?: string } | undefined {
+  private find(method: string, path: string): { target: Target; id?: string; param?: string } | undefined {
     for (const r of ROUTES) {
       const m = r.method === method ? r.pattern.exec(path) : null;
-      if (m) return { target: r.target, id: m[1] };
+      if (m) return { target: r.target, id: m[1], param: r.param };
     }
     return undefined;
   }

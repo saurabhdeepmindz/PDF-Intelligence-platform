@@ -18,12 +18,12 @@ import { HttpRouter } from './http-router';
 import type { ApiAnswer, ApiCall } from './api-failure';
 
 const ID = '11111111-1111-4111-8111-111111111111';
-type Method = 'create' | 'list' | 'get' | 'suspend' | 'reactivate' | 'requestDeletion' | 'cancelDeletion' | 'getCurrentTenant' | 'updateCurrentTenant' | 'createTenantExport' | 'updateTenant';
+type Method = 'create' | 'list' | 'get' | 'suspend' | 'reactivate' | 'requestDeletion' | 'cancelDeletion' | 'getCurrentTenant' | 'updateCurrentTenant' | 'createTenantExport' | 'updateTenant' | 'listWorkspaces' | 'createWorkspace' | 'updateWorkspace' | 'deleteWorkspace';
 
 function build(environment = 'test') {
   const calls: Array<{ method: Method; call: ApiCall }> = [];
   const answer = (): ApiAnswer => ({ status: 200, body: { data: 'ok' } });
-  const controller = Object.fromEntries((['create', 'list', 'get', 'suspend', 'reactivate', 'requestDeletion', 'cancelDeletion', 'getCurrentTenant', 'updateCurrentTenant', 'createTenantExport', 'updateTenant'] as Method[])
+  const controller = Object.fromEntries((['create', 'list', 'get', 'suspend', 'reactivate', 'requestDeletion', 'cancelDeletion', 'getCurrentTenant', 'updateCurrentTenant', 'createTenantExport', 'updateTenant', 'listWorkspaces', 'createWorkspace', 'updateWorkspace', 'deleteWorkspace'] as Method[])
     .map((m) => [m, async (call: ApiCall) => { calls.push({ method: m, call }); return answer(); }])) as unknown as ConstructorParameters<typeof HttpRouter>[0];
   const router = new HttpRouter(controller, environment);
   const server = http.createServer((q, r) => { void router.handle(q, r); });
@@ -55,6 +55,10 @@ describe('HttpRouter', () => {
     ['PATCH', '/api/v1/tenants/current', 'updateCurrentTenant'],
     ['POST', '/api/v1/tenants/current/exports', 'createTenantExport'],
     ['PATCH', `/api/v1/tenants/${ID}`, 'updateTenant'],
+    ['GET', '/api/v1/tenants/current/workspaces', 'listWorkspaces'],
+    ['POST', '/api/v1/tenants/current/workspaces', 'createWorkspace'],
+    ['PATCH', `/api/v1/tenants/current/workspaces/${ID}`, 'updateWorkspace'],
+    ['DELETE', `/api/v1/tenants/current/workspaces/${ID}`, 'deleteWorkspace'],
   ])('%s %s reaches %s', async (method, path, target) => {
     const r = await send(ctx.server, method, path, { body: method === 'GET' ? undefined : '{}' });
     expect(r.status).toBe(200);

@@ -12,6 +12,7 @@ import secrets
 import shutil
 import socket
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 
@@ -85,12 +86,15 @@ def api():
     migrate = subprocess.run([npm, "exec", "--", "prisma", "migrate", "deploy"], cwd=BACKEND, env=env, capture_output=True, text=True)
     if migrate.returncode != 0:
         pytest.fail("could not reach the test database; start it with: docker compose -f backend/docker-compose.test.yml up -d\n" + migrate.stderr[-400:])
-    proc = subprocess.Popen([npm, "run", "start:test"], cwd=BACKEND, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    # The API writes one log line per security event. A pipe nobody reads fills up and stops the API, so the output goes to a file.
+    log = tempfile.NamedTemporaryFile(prefix="pdfi-api-", suffix=".log", delete=False)
+    proc = subprocess.Popen([npm, "run", "start:test"], cwd=BACKEND, env=env, stdout=log, stderr=subprocess.STDOUT, text=True)
     url = f"http://127.0.0.1:{port}"
     try:
         for _ in range(120):
             if proc.poll() is not None:
-                pytest.fail("the API stopped while starting:\n" + (proc.stdout.read() or "")[-800:])
+                log.flush()
+                pytest.fail("the API stopped while starting:\n" + open(log.name, encoding="utf-8", errors="replace").read()[-800:])
             try:
                 if requests.get(url + "/api/v1/tenants", timeout=1).status_code == 401:
                     break

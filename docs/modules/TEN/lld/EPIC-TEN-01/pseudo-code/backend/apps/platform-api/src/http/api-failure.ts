@@ -38,6 +38,8 @@ const KNOWN: Record<string, { status: number; code: string; message: string; fie
   FORBIDDEN: { status: 403, code: 'FORBIDDEN', message: 'You are not allowed to do this.' },
   TRANSITION_REFUSED: { status: 422, code: 'STATE_NOT_ALLOWED', message: 'This step is not allowed from the current state.', field: { name: 'status', message: 'not allowed from the current state' } },
   WAITING_PERIOD_OVER: { status: 422, code: 'WAITING_PERIOD_OVER', message: 'The waiting period is over, so the deletion cannot be cancelled.', field: { name: 'status', message: 'waiting period is over' } },
+  WORKSPACE_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The workspace was not found.' },
+  WORKSPACE_NOT_EMPTY: { status: 422, code: 'WORKSPACE_NOT_EMPTY', message: 'The workspace still has workspaces below it.', field: { name: 'workspace_id', message: 'has workspaces below it' } },
   CURSOR_INVALID: { status: 422, code: 'VALIDATION_FAILED', message: 'A field is not valid.', field: { name: 'cursor', message: 'not valid' } },
   IDEMPOTENT_REQUEST_IN_PROGRESS: { status: 409, code: 'REQUEST_IN_PROGRESS', message: 'The same request is still running. Try again shortly.' },
 };

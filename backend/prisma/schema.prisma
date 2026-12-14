@@ -36,6 +36,7 @@ model Tenant {
   updatedBy           String    @map("updated_by") @db.Uuid
   plan                Plan      @relation(fields: [planId], references: [id])
   settings            TenantSettings?
+  workspaces          Workspace[]
 
   @@index([createdAt, id])
   @@map("tenants")
@@ -59,4 +60,24 @@ model TenantSettings {
   tenant         Tenant   @relation(fields: [tenantId], references: [id])
 
   @@map("tenant_settings")
+}
+
+// Organisation, department or project below a tenant (HLD A.M1). Names are unique among the children of one parent (a unique index on
+// lower(name) written in the migration SQL, which this file cannot express); the parent must be one level above (checked by the rules).
+model Workspace {
+  id        String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId  String      @map("tenant_id") @db.Uuid
+  parentId  String?     @map("parent_id") @db.Uuid
+  name      String
+  kind      String
+  createdAt DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdBy String      @map("created_by") @db.Uuid
+  updatedAt DateTime    @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedBy String      @map("updated_by") @db.Uuid
+  tenant    Tenant      @relation(fields: [tenantId], references: [id])
+  parent    Workspace?  @relation("WorkspaceTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children  Workspace[] @relation("WorkspaceTree")
+
+  @@index([tenantId, createdAt, id])
+  @@map("workspaces")
 }

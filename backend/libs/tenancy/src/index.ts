@@ -27,3 +27,7 @@ export type { EffectiveSettings, SettingChange, SettingSource } from './services
 export { SETTING_NAMES, PLATFORM_DEFAULTS, KNOWN_MODULES, SETTINGS_FIELD_RULES, EXPORT_FIELD_RULES, checkSettingsPatch } from './tenant-settings-rules';
 export type { SettingName, SettingValues, SettingsPatch } from './tenant-settings-rules';
 export type { ExportPort } from './services/tenant-onboarding.types';
+export * from './repositories/sub-tenants-workspaces';
+export { SubTenantsWorkspacesService } from './services/sub-tenants-workspaces.service';
+export { WORKSPACE_FIELD_RULES, WORKSPACE_KINDS, PARENT_KIND, placementProblem } from './workspace-rules';
+export type { WorkspaceKind } from './workspace-rules';

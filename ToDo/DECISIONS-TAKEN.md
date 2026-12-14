@@ -1,6 +1,6 @@
 # Decisions taken - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 71 rows.
+Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 72 rows.
 
 ## Taken
 
@@ -77,3 +77,4 @@ Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Status
 | DEC-93 | All source code goes in one source-code/ folder in future projects; this project keeps its code at the root | create-project-structure skill v1.7 (--source-root, default source-code). Other skills that write code paths are not updated yet | Product owner | 14 Dec 2026 | ICR-03 | Taken |  |
 | DEC-94 | No redeploy and nothing pushed to GitHub for releases R2 and R3 sprints S03 to S06 | Work stays in local commits; each deploy or push needs the product owner's approval | Product owner | 14 Dec 2026 | ICR-03 | Taken |  |
 | DEC-109 | Own-tenant calls belong to the tenant administrator (A4); a platform administrator has no own tenant (403) and uses API-TEN-04 with a tenant id | Rights tenant:update (A3), tenant:settings and tenant:export (A4); built in sprint S06; confirm with the access matrix when IDN is built | Product owner | 14 Dec 2026 | C-26 | Taken |  |
+| DEC-112 | Next story after S06 goes into Release R4 (S07 = US-TEN01-007 workspaces); no redeploy | Release R3 holds S05 and S06; the owner said go ahead with the next story in R4 | Product owner | 14 Dec 2026 | C-26 | Taken |  |

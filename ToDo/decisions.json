@@ -1526,6 +1526,48 @@
    "owner": "",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-110",
+   "kind": "decision",
+   "title": "{blue}Workspace hierarchy: organisation, then department directly under it, then project directly under a department; rename only, no move; delete only when empty{/blue}",
+   "detail": "Built in release R4 sprint S07 (US-TEN01-007); the contract names no body fields. Field names name, kind, parent_id",
+   "status": "Suggested",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "C-26",
+   "affects": "workspaces table, API-TEN-14 to 17, console",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-111",
+   "kind": "open",
+   "title": "Workspace content rules left open: documents and members in one place (AC-TEN-09), settings inherited and overridden (AC-TEN-10), usage per level (AC-TEN-11), moving a workspace, and a limit on workspaces per tenant",
+   "detail": "They wait for the document, member, settings-inheritance and usage designs",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "C-26",
+   "affects": "FR-155.2, FR-155.3, FR-155.4, plans story",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-112",
+   "kind": "decision",
+   "title": "Next story after S06 goes into Release R4 (S07 = US-TEN01-007 workspaces); no redeploy",
+   "detail": "Release R3 holds S05 and S06; the owner said go ahead with the next story in R4",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "C-26",
+   "affects": "Release plan",
+   "owner": "",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

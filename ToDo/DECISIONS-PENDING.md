@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 38 rows (22 pending, 16 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 40 rows (23 pending, 17 suggested).
 
 ## Design decisions
 
@@ -17,6 +17,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-77 | {blue}Performance thresholds with no HLD target accepted: gateway overhead under 100 ms, search under 1 s, file check 5 s for 5 MB and 60 s for 1,000 pages, security overhead under 20 ms, rate-limit refusal under 100 ms{/blue} | Suggested | Product owner | 13 Dec 2026 | PERF-THR | KCHSL |  |
 | DEC-78 | {blue}Launch workload for performance tests: 5 tenants, 50 console users, 20 requests per second, 100 documents a day{/blue} | Suggested | Product owner | 13 Dec 2026 | PERF-WRK | KCHSL |  |
 | DEC-107 | {blue}{blue}Platform default values and ranges of tenant settings: 50 console users, 5,000 documents a month, retention 7 and 7 years, restore window 30 days, time zone Asia/Kolkata, modules documents, search and AI; retention 1 to 10 years, restore window 1 to 90 days{/blue}{/blue} | Suggested | Product owner | 14 Dec 2026 | C-26 | KCHSL |  |
+| DEC-110 | {blue}{blue}Workspace hierarchy: organisation, then department directly under it, then project directly under a department; rename only, no move; delete only when empty{/blue}{/blue} | Suggested | Product owner | 14 Dec 2026 | C-26 | Product owner |  |
 
 ## Assumptions
 
@@ -59,4 +60,5 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-105 | Update the skills copy_pseudo, create-project-wiring, create-ci-cd and dev/prd-from-lld for the source-code/ folder | Pending |  |  | ICR-03 | Product owner |  |
 | DEC-106 | Two gaps have no epic: GAP-001 (SDK stream) and GAP-002 (CI/CD step) | Pending |  |  | ICR-03 | Product owner |  |
 | DEC-108 | Tenant settings left out of S06: pipelines and AI models (FR-154.1) and plan limits as a ceiling on tenant limits | Pending |  |  | C-26 | Product owner |  |
+| DEC-111 | Workspace content rules left open: documents and members in one place (AC-TEN-09), settings inherited and overridden (AC-TEN-10), usage per level (AC-TEN-11), moving a workspace, and a limit on workspaces per tenant | Pending |  |  | C-26 | Product owner |  |
 
