@@ -37,7 +37,7 @@ export class InMemoryPipelines implements PredefinedPipelinesRepository {
   }
   async createJobs(_tx: PipelineTx, i: JobsToCreate): Promise<JobRecord[]> {
     const made = i.documentIds.map((documentId): JobRecord => ({
-      id: `00000000-0000-4000-9100-${String(++this.counter).padStart(12, '0')}`, tenantId: i.tenantId, pipelineId: i.pipeline.id, pipelineVersion: i.pipeline.version, documentId, state: 'queued',
+      id: `00000000-0000-4000-9100-${String(++this.counter).padStart(12, '0')}`, tenantId: i.tenantId, pipelineId: i.pipeline.id, pipelineVersion: i.pipeline.version, documentId, state: 'queued', priority: i.priority ?? 'normal', runAfter: i.runAfter,
       steps: i.pipeline.steps.filter((s) => s.enabled).map((s, position) => ({ position, step: s.step, state: 'queued' })), createdAt: new Date(),
     }));
     this.jobs.push(...made);

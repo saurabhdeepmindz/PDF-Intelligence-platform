@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 83 rows (40 pending, 43 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 84 rows (40 pending, 44 suggested).
 
 ## Design decisions
 
@@ -44,6 +44,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-181 | {blue}Configuration design: only a tenant copies and changes pipelines (a platform administrator has no tenant, ready-made pipelines change with a release); steps are saved as settings (step, enabled, options) in run order; a change of the steps is a new version, a rename is not; a small list of step options{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-182 | {blue}Job reading design: progress is the share of steps done, suggested default time limit per step, a platform administrator reads all tenants' jobs (read only){/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-183 | {blue}Retry design: suggested retries per step, waits 30 s doubling to 15 min, reasons from a short list, a platform administrator may also run a failed job again, run again resets the same job{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-184 | {blue}Scheduling design: lanes by plan (enterprise high, standard normal, trial low), a waiting job gains a rank every 10 minutes, off-peak 20:00 to 06:00 UTC until set, run_at and off_peak added to the run request, a platform administrator may cancel any job{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 

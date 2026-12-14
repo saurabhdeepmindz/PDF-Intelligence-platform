@@ -32,7 +32,7 @@ const READY = READY_MADE[1].id;
 const MINE = '00000000-0000-4000-9000-0000000000c1';
 const THEIRS = '00000000-0000-4000-9000-0000000000c2';
 
-function build(opts: { status?: string; missing?: string[]; auditFails?: boolean; queueFails?: boolean } = {}) {
+function build(opts: { status?: string; missing?: string[]; auditFails?: boolean; queueFails?: boolean; lane?: 'high' | 'normal' | 'low' } = {}) {
   const repo = new InMemoryPipelines();
   const own = (id: string, tenant: string, name: string) => repo.pipelines.set(id, { id, scopeKey: tenant, name, description: 'A copy.', steps: plain(['validate', 'extract']), predefined: false, version: 3, copyOf: READY, updatedAt: new Date() });
   own(MINE, T1.tenantId, 'mine'); own(THEIRS, T2.tenantId, 'theirs');
@@ -42,7 +42,8 @@ function build(opts: { status?: string; missing?: string[]; auditFails?: boolean
   const idem = { intercept: async <T>(t: string, k: string | undefined, run: () => Promise<T>): Promise<T> => { const id = `${t}:${k}`; if (kv.has(id)) return kv.get(id) as T; const r = await run(); kv.set(id, r); return r; } };
   const audit = { write: async (e: unknown) => { if (opts.auditFails && (e as { action: string }).action === 'pipeline.run_requested') throw new Error('AUDIT_DOWN'); rows.push(e as Record<string, unknown>); } };
   const service = new PredefinedPipelinesService(repo, { exists: async (_t, d) => !(opts.missing ?? []).includes(d) },
-    { enqueue: async (jobs) => { if (opts.queueFails) throw new Error('QUEUE_DOWN'); queued.push(...jobs); } }, { statusOf: async () => opts.status ?? 'active' }, new RequestValidator(), audit, idem);
+    { enqueue: async (jobs) => { if (opts.queueFails) throw new Error('QUEUE_DOWN'); queued.push(...jobs); } }, { statusOf: async () => opts.status ?? 'active' }, new RequestValidator(), audit, idem,
+    { laneOf: async () => opts.lane ?? 'normal', offPeakOf: async () => ({ startHour: 20, endHour: 6 }) }, () => new Date('2026-12-14T10:00:00Z'));
   return { service, repo, rows, queued };
 }
 const code = (p: Promise<unknown>) => p.then(() => 'OK', (e: Error) => e.message);
@@ -161,5 +162,23 @@ describe('PredefinedPipelinesService run', () => {
     const s = build({ queueFails: true });
     expect((await s.service.runPipeline(T1, idOf(READY), { document_ids: [D(1)] })).jobs).toHaveLength(1);
     expect(s.repo.jobs).toHaveLength(1);
+  });
+
+  it('puts the jobs in the lane of the tenant, and starts them now when no time is asked', async () => {
+    const s = build({ lane: 'high' });
+    const run = await s.service.runPipeline(T1, idOf(READY), { document_ids: [D(1)] });
+    expect(run.jobs[0]).toMatchObject({ priority: 'high', runAfter: undefined });
+  });
+  it('holds the jobs until the time asked, or until the next off-peak period (FR-139.2)', async () => {
+    const s = build();
+    expect((await s.service.runPipeline(T1, idOf(READY), { document_ids: [D(1)], run_at: '2026-12-15T09:00:00Z' })).jobs[0].runAfter).toEqual(new Date('2026-12-15T09:00:00Z'));
+    expect((await s.service.runPipeline(T1, idOf(READY), { document_ids: [D(2)], off_peak: true })).jobs[0].runAfter).toEqual(new Date('2026-12-14T20:00:00Z'));
+  });
+  it('refuses a time in the past, a time together with off-peak, and wrong types, naming the field, and makes nothing', async () => {
+    const s = build();
+    expect(await fields(s.service.runPipeline(T1, idOf(READY), { document_ids: [D(1)], run_at: '2026-12-14T09:00:00Z' }))).toEqual(['run_at']);
+    expect(await fields(s.service.runPipeline(T1, idOf(READY), { document_ids: [D(1)], run_at: '2026-12-15T09:00:00Z', off_peak: true }))).toEqual(['off_peak']);
+    expect(await fields(s.service.runPipeline(T1, idOf(READY), { document_ids: [D(1)], run_at: 5, off_peak: 'yes' }))).toEqual(['run_at', 'off_peak']);
+    expect(s.repo.jobs).toHaveLength(0);
   });
 });

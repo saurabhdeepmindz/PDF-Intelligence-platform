@@ -2562,6 +2562,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-184",
+   "kind": "decision",
+   "title": "Scheduling design: lanes by plan (enterprise high, standard normal, trial low), a waiting job gains a rank every 10 minutes, off-peak 20:00 to 06:00 UTC until set, run_at and off_peak added to the run request, a platform administrator may cancel any job",
+   "detail": "The numbers and the added fields are ours",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-139, PIP, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

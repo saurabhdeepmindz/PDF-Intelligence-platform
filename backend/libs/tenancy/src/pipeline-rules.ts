@@ -76,17 +76,19 @@ export function stepProblems(steps: readonly string[]): string[] {
   return out;
 }
 
-/** The body of API-PIP-05: the documents to run the pipeline on (1 to 50 different identifiers). */
-export function checkRun(validator: RequestValidator, input: unknown): { documentIds: string[] } {
+/** The body of API-PIP-05: the documents to run the pipeline on (1 to 50 different identifiers), and optionally a start time (`run_at`) or `off_peak: true`. */
+export function checkRun(validator: RequestValidator, input: unknown): { documentIds: string[]; runAt?: string; offPeak?: boolean } {
   if (!isObject(input)) return validator.validate({ document_ids: { type: 'string' } }, input) as never;
-  const { document_ids: ids, ...rest } = input;
+  const { document_ids: ids, run_at: runAt, off_peak: offPeak, ...rest } = input;
   const problems: FieldProblem[] = Object.keys(rest).map((k) => ({ field: k, problem: 'unknown field' }));
+  if (runAt !== undefined && typeof runAt !== 'string') problems.push({ field: 'run_at', problem: 'must be a date and time' });
+  if (offPeak !== undefined && typeof offPeak !== 'boolean') problems.push({ field: 'off_peak', problem: 'must be true or false' });
   if (!Array.isArray(ids) || ids.length < 1 || ids.length > MAX_DOCUMENTS_PER_RUN) problems.push({ field: 'document_ids', problem: `must list 1 to ${MAX_DOCUMENTS_PER_RUN} documents` });
   else {
     ids.forEach((v, i) => { if (typeof v !== 'string' || !UUID.test(v)) problems.push({ field: `document_ids[${i}]`, problem: 'is not a valid identifier' }); });
     if (!problems.length && new Set(ids).size !== ids.length) problems.push({ field: 'document_ids', problem: 'names a document more than once' });
   }
-  return problems.length ? fail(problems) : { documentIds: ids as string[] };
+  return problems.length ? fail(problems) : { documentIds: ids as string[], runAt: runAt as string | undefined, offPeak: offPeak as boolean | undefined };
 }
 
 export const NAME_PATTERN = /^[A-Za-z0-9][A-Za-z0-9 ._-]*$/;

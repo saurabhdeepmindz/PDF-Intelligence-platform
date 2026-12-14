@@ -33,7 +33,7 @@ import type { AuditPort, Caller } from './tenant-onboarding.types';
 export interface TimeLimitsPort { overrides(tenantId: string): Promise<Partial<Record<StepCode, number>>> }
 export interface JobStepView { position: number; step: string; state: string; attempts: number; errorCode?: string; startedAt?: Date; finishedAt?: Date; timeLimitSeconds: number }
 export interface JobView {
-  id: string; tenantId: string; pipelineId: string; pipelineName: string; pipelineVersion: number; documentId: string; state: string;
+  id: string; tenantId: string; pipelineId: string; pipelineName: string; pipelineVersion: number; documentId: string; state: string; priority: string; runAfter?: Date;
   progress: number; retriesUsed: number; resumeFromStep?: string; steps: JobStepView[]; createdAt: Date; startedAt?: Date; finishedAt?: Date;
 }
 const ROLES = new Set(['A1', 'A2', 'A3', 'A4']);
@@ -103,7 +103,7 @@ export class AsynchronousJobProcessingService {
   private view(j: JobDetail, own?: Partial<Record<StepCode, number>>): JobView {
     const resume = resumePoint(j.steps);
     return {
-      id: j.id, tenantId: j.tenantId, pipelineId: j.pipelineId, pipelineName: j.pipelineName, pipelineVersion: j.pipelineVersion, documentId: j.documentId, state: j.state,
+      id: j.id, tenantId: j.tenantId, pipelineId: j.pipelineId, pipelineName: j.pipelineName, pipelineVersion: j.pipelineVersion, documentId: j.documentId, state: j.state, priority: j.priority, runAfter: j.runAfter,
       progress: progressOf(j.steps), retriesUsed: j.steps.reduce((n, s) => n + Math.max(0, s.attempts - 1), 0),
       resumeFromStep: j.state === 'failed' || j.state === 'cancelled' ? resume?.step : undefined,
       steps: j.steps.map((s) => ({ ...s, timeLimitSeconds: limitFor(s.step as StepCode, own) })),

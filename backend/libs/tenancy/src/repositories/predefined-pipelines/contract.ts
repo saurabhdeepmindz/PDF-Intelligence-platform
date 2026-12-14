@@ -28,9 +28,9 @@ export interface PipelineTx { readonly kind: 'pipeline-tx' }
 /** `scopeKey` is `platform` for a ready-made pipeline, otherwise the tenant identifier. */
 export interface PipelineRecord { id: string; scopeKey: string; name: string; description: string; steps: StepSetting[]; predefined: boolean; version: number; copyOf?: string; updatedAt: Date }
 export interface JobStepRecord { position: number; step: StepCode; state: string }
-export interface JobRecord { id: string; tenantId: string; pipelineId: string; pipelineVersion: number; documentId: string; state: string; steps: JobStepRecord[]; createdAt: Date }
+export interface JobRecord { id: string; tenantId: string; pipelineId: string; pipelineVersion: number; documentId: string; state: string; priority: string; runAfter?: Date; steps: JobStepRecord[]; createdAt: Date }
 export interface PipelinePage { items: PipelineRecord[]; nextCursor?: string }
-export interface JobsToCreate { tenantId: string; pipeline: PipelineRecord; documentIds: string[]; actorId: string }
+export interface JobsToCreate { tenantId: string; pipeline: PipelineRecord; documentIds: string[]; actorId: string; priority?: string; runAfter?: Date }
 
 export interface PredefinedPipelinesRepository {
   inTransaction<T>(work: (tx: PipelineTx) => Promise<T>): Promise<T>;

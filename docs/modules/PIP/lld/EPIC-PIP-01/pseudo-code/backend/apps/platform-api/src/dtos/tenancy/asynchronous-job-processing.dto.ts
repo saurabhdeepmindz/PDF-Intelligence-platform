@@ -34,7 +34,7 @@ import type { JobView } from '@pdf/tenancy';
 export class AsynchronousJobProcessingDto {
   static toResponse(j: JobView): Record<string, unknown> {
     return {
-      id: j.id, tenant_id: j.tenantId, pipeline_id: j.pipelineId, pipeline_name: j.pipelineName, pipeline_version: j.pipelineVersion, document_id: j.documentId, state: j.state,
+      id: j.id, tenant_id: j.tenantId, pipeline_id: j.pipelineId, pipeline_name: j.pipelineName, pipeline_version: j.pipelineVersion, document_id: j.documentId, state: j.state, priority: j.priority, run_after: j.runAfter?.toISOString() ?? null,
       progress: j.progress, retries_used: j.retriesUsed, resume_from_step: j.resumeFromStep ?? null,
       steps: j.steps.map((s) => ({ position: s.position, step: s.step, state: s.state, attempts: s.attempts, error_code: s.errorCode ?? null, started_at: s.startedAt?.toISOString() ?? null, finished_at: s.finishedAt?.toISOString() ?? null, time_limit_seconds: s.timeLimitSeconds })),
       created_at: j.createdAt.toISOString(), started_at: j.startedAt?.toISOString() ?? null, finished_at: j.finishedAt?.toISOString() ?? null,

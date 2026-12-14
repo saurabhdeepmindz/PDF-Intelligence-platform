@@ -66,7 +66,7 @@ export class PrismaPredefinedPipelinesRepository implements PredefinedPipelinesR
     const made: JobRecord[] = [];
     for (const documentId of i.documentIds) {
       const row = await client.job.create({
-        data: { tenantId: i.tenantId, pipelineId: i.pipeline.id, pipelineVersion: i.pipeline.version, documentId, requestedBy: i.actorId, steps: { create: i.pipeline.steps.filter((s) => s.enabled).map((s, position) => ({ position, step: s.step })) } },
+        data: { tenantId: i.tenantId, pipelineId: i.pipeline.id, pipelineVersion: i.pipeline.version, documentId, requestedBy: i.actorId, priority: i.priority ?? 'normal', runAfter: i.runAfter ?? null, steps: { create: i.pipeline.steps.filter((s) => s.enabled).map((s, position) => ({ position, step: s.step })) } },
         include: { steps: { orderBy: { position: 'asc' } } },
       });
       made.push(this.toJob(row));
@@ -79,6 +79,6 @@ export class PrismaPredefinedPipelinesRepository implements PredefinedPipelinesR
   }
 
   private toJob(r: JobRow): JobRecord {
-    return { id: r.id, tenantId: r.tenantId, pipelineId: r.pipelineId, pipelineVersion: r.pipelineVersion, documentId: r.documentId, state: r.state, steps: r.steps.map((s) => ({ position: s.position, step: s.step as StepCode, state: s.state })), createdAt: r.createdAt };
+    return { id: r.id, tenantId: r.tenantId, pipelineId: r.pipelineId, pipelineVersion: r.pipelineVersion, documentId: r.documentId, state: r.state, priority: r.priority, runAfter: r.runAfter ?? undefined, steps: r.steps.map((s) => ({ position: s.position, step: s.step as StepCode, state: s.state })), createdAt: r.createdAt };
   }
 }

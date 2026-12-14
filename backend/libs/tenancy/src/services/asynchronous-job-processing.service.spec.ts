@@ -29,7 +29,7 @@ const OTHER = { userId: 'u', tenantId: T1.tenantId, role: 'A5' };
 const jid = (n: number) => `00000000-0000-4000-8100-0000000000${String(n).padStart(2, '0')}`;
 const P = '00000000-0000-4000-8100-000000000002';
 const job = (n: number, tenantId: string, over: Partial<JobDetail> = {}): JobDetail => ({
-  id: jid(n), tenantId, pipelineId: P, pipelineName: 'scanned', pipelineVersion: 1, documentId: jid(90 + n), state: 'queued', createdAt: new Date(2026, 11, 14, 10, n),
+  id: jid(n), tenantId, pipelineId: P, pipelineName: 'scanned', pipelineVersion: 1, documentId: jid(90 + n), state: 'queued', priority: 'normal', createdAt: new Date(2026, 11, 14, 10, n),
   steps: [{ position: 0, step: 'validate', state: 'queued', attempts: 0 }, { position: 1, step: 'ocr', state: 'queued', attempts: 0 }], ...over,
 });
 

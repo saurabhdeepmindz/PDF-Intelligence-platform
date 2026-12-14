@@ -456,6 +456,8 @@ model Job {
   pipelineVersion Int       @map("pipeline_version")
   documentId      String    @map("document_id") @db.Uuid
   state           String    @default("queued")
+  priority        String    @default("normal")
+  runAfter        DateTime? @map("run_after") @db.Timestamptz(6)
   requestedBy     String    @map("requested_by") @db.Uuid
   createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
   startedAt       DateTime? @map("started_at") @db.Timestamptz(6)

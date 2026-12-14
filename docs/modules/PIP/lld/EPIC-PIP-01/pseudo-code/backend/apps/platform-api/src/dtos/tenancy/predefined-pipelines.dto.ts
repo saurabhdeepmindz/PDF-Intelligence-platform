@@ -39,7 +39,7 @@ export class PredefinedPipelinesDto {
   static toRunResponse(r: PipelineRunView): Record<string, unknown> {
     return {
       pipeline_id: r.pipelineId, pipeline_version: r.pipelineVersion,
-      jobs: r.jobs.map((j) => ({ job_id: j.jobId, document_id: j.documentId, state: j.state, status_path: `/api/v1/jobs/${j.jobId}`, steps: j.steps.map((s) => ({ position: s.position, step: s.step, state: s.state })) })),
+      jobs: r.jobs.map((j) => ({ job_id: j.jobId, document_id: j.documentId, state: j.state, priority: j.priority, run_after: j.runAfter?.toISOString() ?? null, status_path: `/api/v1/jobs/${j.jobId}`, steps: j.steps.map((s) => ({ position: s.position, step: s.step, state: s.state })) })),
     };
   }
 }

@@ -24,7 +24,7 @@
 
 export interface JobStepDetail { position: number; step: string; state: string; attempts: number; errorCode?: string; startedAt?: Date; finishedAt?: Date }
 export interface JobDetail {
-  id: string; tenantId: string; pipelineId: string; pipelineName: string; pipelineVersion: number; documentId: string; state: string;
+  id: string; tenantId: string; pipelineId: string; pipelineName: string; pipelineVersion: number; documentId: string; state: string; priority: string; runAfter?: Date;
   steps: JobStepDetail[]; createdAt: Date; startedAt?: Date; finishedAt?: Date;
 }
 export interface JobFilter { tenantId?: string; state?: string; pipelineId?: string; documentId?: string }

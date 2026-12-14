@@ -698,3 +698,16 @@ Story US-PIP01-008 (error handling and retry) was built. The skeleton files for 
 | ErrorHandlingRetryService | `recordStepFailure` counts the try, retries or fails step and job together, raises the failed event once, audits; `rerunJob` restarts a failed job from the failed step, owner tenant or platform administrator, idempotent | AC-PIP-10, 11, 12, AC-SEC-PIP-01, 02, 04 |
 | Route and right | `POST /api/v1/jobs/{job_id}/rerun` (202); right jobs:rerun; JOB_NOT_RERUNNABLE 409 | API-JOB-03 |
 | Not built here | Workers, event channel, tenant retry setting, logs | PIP stories 009 and later |
+
+### 13.5 Release R19, Sprint S35; 14 Dec 2026
+
+Story US-PIP01-009 (priority, scheduling and cancel) was built. The skeleton files for the service, controller, DTO and repository were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Jobs | Migration: lane (high, normal, low, checked) and run_after; jobs show both | AC-PIP-13, 14 |
+| `scheduling-rules.ts` | Lanes by plan (suggested), ageing of one rank per 10 minutes, dispatch order, off-peak window with a platform default, `startFor` (time within 30 days or off-peak, not both) | AC-PIP-13, 14, 15, 16 |
+| PrioritySchedulingService | `nextJobs` for workers; `cancelJob` (queued or running, own tenant or platform administrator, job and open steps together, audited, idempotent) | AC-PIP-15, AC-SEC-PIP-01, 02, 04 |
+| Run request | Optional `run_at` and `off_peak`; wrong values refused naming the field | AC-PIP-14 |
+| Route and right | `POST /api/v1/jobs/{job_id}/cancel` (200); right jobs:cancel; JOB_NOT_CANCELLABLE 409 | API-JOB-05 |
+| Not built here | Workers, plan table, tenant lane and off-peak settings | PIP stories 010 and later |

@@ -30,7 +30,7 @@ const OTHER = { userId: 'u', tenantId: T1.tenantId, role: 'A5' };
 const J = '00000000-0000-4000-8100-000000000001';
 const step = (position: number, name: string, state = 'queued', attempts = 0) => ({ position, step: name, state, attempts });
 const job = (tenantId: string, over: Partial<JobDetail> = {}): JobDetail => ({
-  id: J, tenantId, pipelineId: '00000000-0000-4000-8100-000000000002', pipelineName: 'scanned', pipelineVersion: 1, documentId: '00000000-0000-4000-8100-000000000003', state: 'running', createdAt: new Date(), steps: [step(0, 'validate', 'succeeded', 1), step(1, 'ocr', 'running', 0), step(2, 'extract')], ...over,
+  id: J, tenantId, pipelineId: '00000000-0000-4000-8100-000000000002', pipelineName: 'scanned', pipelineVersion: 1, documentId: '00000000-0000-4000-8100-000000000003', state: 'running', priority: 'normal', createdAt: new Date(), steps: [step(0, 'validate', 'succeeded', 1), step(1, 'ocr', 'running', 0), step(2, 'extract')], ...over,
 });
 
 function build(opts: { status?: string; retries?: Record<string, number>; eventFails?: boolean } = {}) {

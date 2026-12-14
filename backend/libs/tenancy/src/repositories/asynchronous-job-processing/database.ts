@@ -58,7 +58,7 @@ export class PrismaAsynchronousJobProcessingRepository implements AsynchronousJo
 
   private toDetail(r: Row): JobDetail {
     return {
-      id: r.id, tenantId: r.tenantId, pipelineId: r.pipelineId, pipelineName: r.pipeline.name, pipelineVersion: r.pipelineVersion, documentId: r.documentId, state: r.state,
+      id: r.id, tenantId: r.tenantId, pipelineId: r.pipelineId, pipelineName: r.pipeline.name, pipelineVersion: r.pipelineVersion, documentId: r.documentId, state: r.state, priority: r.priority, runAfter: r.runAfter ?? undefined,
       steps: r.steps.map((s) => ({ position: s.position, step: s.step, state: s.state, attempts: s.attempts, errorCode: s.errorCode ?? undefined, startedAt: s.startedAt ?? undefined, finishedAt: s.finishedAt ?? undefined })),
       createdAt: r.createdAt, startedAt: r.startedAt ?? undefined, finishedAt: r.finishedAt ?? undefined,
     };

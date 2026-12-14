@@ -24,6 +24,8 @@
 
 import type { FieldProblem, RequestValidator } from '@pdf/security';
 import { DEFAULT_LIMIT, PIPELINE_RULES, checkRun } from '../pipeline-rules';
+import { DEFAULT_OFF_PEAK, startFor } from '../scheduling-rules';
+import type { Lane, OffPeakWindow } from '../scheduling-rules';
 import type { StepSetting } from '../pipeline-rules';
 import type { JobRecord, PipelineRecord, PredefinedPipelinesRepository } from '../repositories/predefined-pipelines';
 import type { TenantFlags } from './model-routing-fallback.service';
@@ -34,8 +36,10 @@ import type { AuditPort, Caller, IdempotencyPort } from './tenant-onboarding.typ
 export interface DocumentLookupPort { exists(tenantId: string, documentId: string): Promise<boolean> }
 /** The queue: hands the new jobs to the workers. A failure leaves the jobs queued in the database. */
 export interface JobQueuePort { enqueue(jobs: { jobId: string; tenantId: string }[]): Promise<void> }
+/** The priority lane of a tenant (by its plan, or its own setting) and its off-peak hours. Until the settings exist, stand-ins answer the normal lane and the platform window. */
+export interface SchedulingPort { laneOf(tenantId: string): Promise<Lane>; offPeakOf(tenantId: string): Promise<OffPeakWindow> }
 export interface PipelineView { id: string; name: string; description: string; steps: StepSetting[]; predefined: boolean; version: number; scope: 'platform' | 'tenant'; copyOf?: string; updatedAt: Date }
-export interface PipelineRunView { pipelineId: string; pipelineVersion: number; jobs: { jobId: string; documentId: string; state: string; steps: { position: number; step: string; state: string }[] }[] }
+export interface PipelineRunView { pipelineId: string; pipelineVersion: number; jobs: { jobId: string; documentId: string; state: string; priority: string; runAfter?: Date; steps: { position: number; step: string; state: string }[] }[] }
 const ROLES = new Set(['A1', 'A2', 'A3', 'A4']);
 const CLOSED = new Set(['deleting', 'removed']);
 
@@ -66,6 +70,8 @@ export class PredefinedPipelinesService {
     private readonly validator: RequestValidator,
     private readonly audit: AuditPort,
     private readonly idempotency: IdempotencyPort,
+    private readonly scheduling: SchedulingPort = { laneOf: async () => 'normal', offPeakOf: async () => DEFAULT_OFF_PEAK },
+    private readonly clock: () => Date = () => new Date(),
   ) {}
 
   /**
@@ -107,11 +113,12 @@ export class PredefinedPipelinesService {
     const id = await this.pipelineId(caller, params);
     const pipeline = await this.visible(caller, id);
     const req = await this.checked(caller, () => checkRun(this.validator, input));
+    const start = await this.checked(caller, async () => { const s = startFor(req, this.clock(), await this.scheduling.offPeakOf(caller.tenantId)); if ('problems' in s) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: s.problems }); return s.at; });
     if (CLOSED.has((await this.tenants.statusOf(caller.tenantId)) ?? 'removed')) await this.refuse(caller, id, 'TRANSITION_REFUSED');
     await this.checked(caller, () => this.knownDocuments(caller.tenantId, req.documentIds));
     return this.once(caller, `run:${id}`, key, async () => {
       const jobs = await this.repo.inTransaction(async (tx) => {
-        const made = await this.repo.createJobs(tx, { tenantId: caller.tenantId, pipeline, documentIds: req.documentIds, actorId: caller.userId });
+        const made = await this.repo.createJobs(tx, { tenantId: caller.tenantId, pipeline, documentIds: req.documentIds, actorId: caller.userId, priority: await this.scheduling.laneOf(caller.tenantId), runAfter: start });
         await this.audit.write({ actorId: caller.userId, action: 'pipeline.run_requested', tenantId: caller.tenantId, result: 'success', detail: { pipeline_id: id, pipeline_version: pipeline.version, documents: made.length, jobs: made.map((j) => j.id) } });
         return made;
       });
@@ -164,4 +171,4 @@ export class PredefinedPipelinesService {
   }
 }
 
-const jobView = (j: JobRecord): PipelineRunView['jobs'][number] => ({ jobId: j.id, documentId: j.documentId, state: j.state, steps: j.steps.map((s) => ({ position: s.position, step: s.step, state: s.state })) });
+const jobView = (j: JobRecord): PipelineRunView['jobs'][number] => ({ jobId: j.id, documentId: j.documentId, state: j.state, priority: j.priority, runAfter: j.runAfter, steps: j.steps.map((s) => ({ position: s.position, step: s.step, state: s.state })) });

@@ -8,3 +8,4 @@ Map only; the results live with the sprint and the release. One row per story: r
 | R17 | S32 | US-PIP01-006 | [Sprint S32 summary, 14 Dec 2026](../../../releases/R17/sprints/S32/test-results/summary.md) |
 | R18 | S33 | US-PIP01-007 | [Sprint S33 summary, 14 Dec 2026](../../../releases/R18/sprints/S33/test-results/summary.md) |
 | R18 | S34 | US-PIP01-008 | [Sprint S34 summary, 14 Dec 2026](../../../releases/R18/sprints/S34/test-results/summary.md) |
+| R19 | S35 | US-PIP01-009 | [Sprint S35 summary, 14 Dec 2026](../../../releases/R19/sprints/S35/test-results/summary.md) |
