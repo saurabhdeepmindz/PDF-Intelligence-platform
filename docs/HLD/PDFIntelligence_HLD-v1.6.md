@@ -2269,6 +2269,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-132 | 14 Dec 2026 | S14 = US-IDN01-010 fine-grained permissions (API-ACC-08) opens Release R8; no redeploy | Product owner | Release plan, IDN |
 | DEC-135 | 14 Dec 2026 | S15 = US-IDN01-011 map host roles (API-ACC-13, 14) closes Release R8; no redeploy; owner also asked for the list of what remains | Product owner | Release plan, IDN |
 | DEC-138 | 14 Dec 2026 | S16 = US-IDN01-008 user identity federation (API-ACC-15, 16, 18) opens Release R9; no redeploy; owner asked to continue with other stories until input is needed | Product owner | Release plan, IDN |
+| DEC-141 | 14 Dec 2026 | S17 = US-IDN01-012 encryption platform rules (no route) in Release R9; no redeploy; continuing with other stories as the owner asked | Product owner | Release plan, IDN |
 
 **Decisions pending or suggested (opened 14 Dec 2026)**
 
@@ -2304,11 +2305,13 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-133 | Suggested | {blue}Permissions list answer: right, resource, action, standard_roles, can_give (caller holds the right); a platform administrator has no own tenant and is refused{/blue} | Product owner |
 | DEC-136 | Suggested | {blue}Host role map design: whole map replaced in one write; body {entries:[{host_role, role_ids}]}; an unmapped host role gets no rights (the defined minimum) and is audited; same-name host roles in another letter case are one; 50 entries, 5 roles each; table host_role_mappings{/blue} | KCHSL |
 | DEC-139 | Suggested | {blue}Sign-in settings and token check design: OIDC with RS256 first; fields sso_method, issuer, audience, jwks_uri, access_token_minutes 5 to 60 (15), session_max_hours 1 to 24 (8); outside addresses must be https and public; 60 seconds of clock slack; new right session:read; table security_settings{/blue} | KCHSL |
+| DEC-142 | Suggested | {blue}Encryption design: AES-256-GCM with a 32-byte key, a label of tenant and purpose bound into the seal, one active key and earlier keys that still open, rotation by sealing again, one plain failure when opening fails{/blue} | Product owner |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |
 | DEC-137 | Pending | The host role map is applied at sign-in only when the federation story (US-IDN01-008) calls resolve | Product owner |
 | DEC-140 | Pending | Identity token check has no route: the session story must call IdentityTokenService, the host role map resolve and open the session; real key-set fetch with a time limit and allow list; SAML | Product owner |
+| DEC-143 | Pending | The storing modules must call DataEncryptor for documents, outputs and records; the real key store and rotation schedule come with deployment; isSecureTransport is called by no route yet | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

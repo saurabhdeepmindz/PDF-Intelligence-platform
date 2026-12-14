@@ -14,7 +14,7 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
 .btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Decisions pending</h1><p>PDF-Intelligence-platform</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#design-decisions'>Design decisions</a></li><li><a href='#assumptions'>Assumptions</a></li><li><a href='#confirmations-needed-from-the-client'>Confirmations needed from the client</a></li><li><a href='#other-open-points'>Other open points</a></li></ul></nav><div class='wrap'><h1 id="decisions-pending-pdf-intelligence-platform">Decisions pending - PDF-Intelligence-platform</h1>
-<p>Made from <code>ToDo/decisions.json</code>. Pending = open, no answer yet. <span class="blue">Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.</span> 59 rows (32 pending, 27 suggested).</p>
+<p>Made from <code>ToDo/decisions.json</code>. Pending = open, no answer yet. <span class="blue">Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.</span> 61 rows (33 pending, 28 suggested).</p>
 <h2 id="design-decisions">Design decisions</h2>
 <table>
 <thead>
@@ -248,6 +248,16 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td></td>
 <td>G1-09</td>
 <td>KCHSL</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-142</td>
+<td><span class="blue">Encryption design: AES-256-GCM with a 32-byte key, a label of tenant and purpose bound into the seal, one active key and earlier keys that still open, rotation by sealing again, one plain failure when opening fails</span></td>
+<td>Suggested</td>
+<td></td>
+<td></td>
+<td>G1-09</td>
+<td>Product owner</td>
 <td></td>
 </tr>
 </tbody>
@@ -664,6 +674,16 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <tr>
 <td>DEC-140</td>
 <td>Identity token check has no route: the session story must call IdentityTokenService, the host role map resolve and open the session; real key-set fetch with a time limit and allow list; SAML</td>
+<td>Pending</td>
+<td></td>
+<td></td>
+<td>G1-09</td>
+<td>Product owner</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-143</td>
+<td>The storing modules must call DataEncryptor for documents, outputs and records; the real key store and rotation schedule come with deployment; isSecureTransport is called by no route yet</td>
 <td>Pending</td>
 <td></td>
 <td></td>

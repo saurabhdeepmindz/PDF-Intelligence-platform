@@ -44,3 +44,5 @@ export type { SecuritySettingsRepository } from './repositories/security-setting
 export { DEFAULT_SETTINGS } from './security-settings-rules';
 export type { SecuritySettings } from './security-settings-rules';
 export type { IdentityClaims, Jwk } from './identity-token-rules';
+export { DataEncryptor, KeyRing, SecretKey, keyFromBase64, isSecureTransport } from './services/encryption.rules';
+export type { TransportCall } from './services/encryption.rules';

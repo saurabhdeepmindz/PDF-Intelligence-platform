@@ -1960,6 +1960,48 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-141",
+   "kind": "decision",
+   "title": "S17 = US-IDN01-012 encryption platform rules (no route) in Release R9; no redeploy; continuing with other stories as the owner asked",
+   "detail": "Owner asked to continue with other stories until input is needed",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "Release plan, IDN",
+   "owner": "",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-142",
+   "kind": "decision",
+   "title": "Encryption design: AES-256-GCM with a 32-byte key, a label of tenant and purpose bound into the seal, one active key and earlier keys that still open, rotation by sealing again, one plain failure when opening fails",
+   "detail": "The HLD names no algorithm; choices are ours",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-164, IDN, DOC",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-143",
+   "kind": "open",
+   "title": "The storing modules must call DataEncryptor for documents, outputs and records; the real key store and rotation schedule come with deployment; isSecureTransport is called by no route yet",
+   "detail": "Library only",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "IDN, DOC, OPX",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

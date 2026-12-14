@@ -793,3 +793,12 @@ Story US-IDN01-008 (user identity federation, server rules; API-ACC-15, 16, 18) 
 | SecuritySettingsService, CurrentUserService | Settings read and change (audited, idempotent, one transaction, platform administrator refused); `whoAmI` (own roles and rights; no record means Tenant Admin; platform administrator has no tenant roles) | Contract API-ACC-15, 16, 18 |
 | Controller and routes | `GET /api/v1/access/me` (`session:read`), `GET` and `PUT /api/v1/access/security-settings` (`access:read`, `access:manage`) | The contract names no body fields |
 | Not built here | Real key fetch, SAML, the route that opens a session from a token, 429 | Later stories and CQ-01 |
+
+### 13.6 Release R9, Sprint S17; 14 Dec 2026
+
+Story US-IDN01-012 (encryption, platform rules) was built. The skeleton `encryption.rules.ts` was replaced by the built code (before-copy in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| `encryption.rules.ts` | `SecretKey`, `KeyRing`, `DataEncryptor` (AES-256-GCM, label bound as authenticated data, `pdfenc1` format, one plain failure), `isSecureTransport` (test mode allowed; otherwise encrypted or reported https) | AC-IDN-15, 16, 17 |
+| Not built here | Real key store and schedule, calls from the storing modules, TLS at the front door | Deployment and later modules |
