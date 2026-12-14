@@ -14,7 +14,7 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
 .btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Decisions pending</h1><p>PDF-Intelligence-platform</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#design-decisions'>Design decisions</a></li><li><a href='#assumptions'>Assumptions</a></li><li><a href='#confirmations-needed-from-the-client'>Confirmations needed from the client</a></li><li><a href='#other-open-points'>Other open points</a></li></ul></nav><div class='wrap'><h1 id="decisions-pending-pdf-intelligence-platform">Decisions pending - PDF-Intelligence-platform</h1>
-<p>Made from <code>ToDo/decisions.json</code>. Pending = open, no answer yet. <span class="blue">Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.</span> 68 rows (34 pending, 34 suggested).</p>
+<p>Made from <code>ToDo/decisions.json</code>. Pending = open, no answer yet. <span class="blue">Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.</span> 70 rows (35 pending, 35 suggested).</p>
 <h2 id="design-decisions">Design decisions</h2>
 <table>
 <thead>
@@ -313,6 +313,16 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <tr>
 <td>DEC-166</td>
 <td><span class="blue">Prompt library design: a version per change (draft), approving makes it the only active version of its task and document type and retires the previous one; switching back is approving an earlier version; the platform administrator keeps platform prompts and a tenant administrator keeps overrides for its own tenant; a tenant sees only active platform prompts; at most 500 versions per scope</span></td>
+<td>Suggested</td>
+<td></td>
+<td></td>
+<td>G1-09</td>
+<td>KCHSL</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-168</td>
+<td><span class="blue">Structured output: a built-in structure for each of the five tasks, one JSON object per answer, extra fields refused, at most 2 repairs then failed with no value, repair notes name fields and never repeat the answer</span></td>
 <td>Suggested</td>
 <td></td>
 <td></td>
@@ -759,6 +769,16 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td></td>
 <td>G1-09</td>
 <td>KCHSL</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-169</td>
+<td>Structures of the tasks are built in; whether the platform administrator should edit them through the API (needs a table and routes)</td>
+<td>Pending</td>
+<td></td>
+<td></td>
+<td>G1-09</td>
+<td>Product owner</td>
 <td></td>
 </tr>
 </tbody>

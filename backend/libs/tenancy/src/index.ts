@@ -62,3 +62,9 @@ export { PromptLibraryVersioningService } from './services/prompt-library-versio
 export type { PromptView, PromptPageView, ResolvedPrompt, PromptTenantFlags } from './services/prompt-library-versioning.service';
 export { PROMPT_FIELD_RULES, PROMPT_STATES, MAX_PROMPT_VERSIONS, PLATFORM_SCOPE, slotOf, checkPromptBody } from './prompt-rules';
 export type { PromptState, PromptInput, PromptQuery } from './prompt-rules';
+export { StructuredOutputEnforcementRules } from './services/structured-output-enforcement.rules';
+export type { EnforcementRequest, Enforced, AskModel } from './services/structured-output-enforcement.rules';
+export { StructuredOutputEnforcementPolicy } from './policies/structured-output-enforcement.policy';
+export type { Verdict, NextStep } from './policies/structured-output-enforcement.policy';
+export { TASK_STRUCTURES, MAX_REPAIRS, MAX_ANSWER_LENGTH, parseAnswer, checkStructure } from './structured-output-rules';
+export type { FieldSpec, StructureSpec, StructureProblem, ParsedAnswer } from './structured-output-rules';

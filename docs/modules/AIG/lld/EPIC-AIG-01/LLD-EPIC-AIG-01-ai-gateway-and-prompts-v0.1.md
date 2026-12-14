@@ -696,3 +696,14 @@ Story US-AIG01-007 (prompt library and versioning, server rules) was built. The 
 | `resolveActivePrompt` | Tenant override, else platform prompt for the document type, else platform prompt for the task; returns the version so a result can record it | AC-AIG-08 |
 | Routes and rights | `GET` and `POST /api/v1/ai/prompts`, `POST /api/v1/ai/prompts/{prompt_id}/approve`; rights prompts:read and prompts:write for both administrators | API-AIG-08 to 10 |
 | Not built here | The gateway that uses the prompt and records its version on each result | Gateway story |
+
+### 13.5 Release R14, Sprint S25; 14 Dec 2026
+
+Story US-AIG01-008 (structured output enforcement, platform rules) was built. The skeleton files for the rules and the policy were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| `structured-output-rules.ts` | A small structure language, a structure for each of the five tasks, a reader that accepts one JSON object (one fenced block allowed), and a checker whose problems name the path and the rule, never the value | AC-AIG-09 |
+| StructuredOutputEnforcementPolicy | Judges an answer, decides accept, repair or fail from the repairs done and the limit, and writes the repair note from paths and rules only | AC-AIG-09, AC-AIG-10 |
+| StructuredOutputEnforcementRules | Loop: ask, check, repair up to the limit; a failed model call counts as a wrong answer; a failed result has no value; audits `ai.structure_repaired` and `ai.structure_failed` without the answer | AC-AIG-10, AC-AIG-11 |
+| Not built here | Python gateway step, structures editable by the platform administrator | Gateway story |

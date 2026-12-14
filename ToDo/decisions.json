@@ -2338,6 +2338,34 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-168",
+   "kind": "decision",
+   "title": "Structured output: a built-in structure for each of the five tasks, one JSON object per answer, extra fields refused, at most 2 repairs then failed with no value, repair notes name fields and never repeat the answer",
+   "detail": "The story says an agreed number of repairs; the number and the structures are ours",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-171, AIG, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-169",
+   "kind": "open",
+   "title": "Structures of the tasks are built in; whether the platform administrator should edit them through the API (needs a table and routes)",
+   "detail": "Not in the story",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "AIG",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
