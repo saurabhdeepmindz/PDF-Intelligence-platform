@@ -2618,6 +2618,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-188",
+   "kind": "decision",
+   "title": "S39 = US-PIP01-013 security pack of epic PIP-01 opens Release R21; no product code changed; no redeploy; continuing as the owner asked",
+   "detail": "Owner asked to continue with other stories until input is needed",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "Release plan, PIP",
+   "owner": "",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

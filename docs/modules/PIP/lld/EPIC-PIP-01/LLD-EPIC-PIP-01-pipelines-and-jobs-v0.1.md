@@ -746,3 +746,13 @@ Story US-PIP01-012 (processing logs) was built. The skeleton files for the servi
 | ProcessingLogsService | `listLogs` (own tenant, support any, reason from a fixed list), `record` (never stops the work), `purgeExpired` (audited); retry, rerun and cancel write their lines through an optional port | AC-PIP-24, 25, 26, AC-SEC-PIP-01, 02, 04 |
 | Route | `GET /api/v1/jobs/{job_id}/logs` (200); right jobs:read | API-JOB-04 |
 | Not built here | Worker lines, tenant keeping-time setting, scheduled purge, support role | Worker and settings stories |
+
+### 13.9 Release R21, Sprint S39; 14 Dec 2026
+
+Story US-PIP01-013 (the epic security pack) was built as tests only. The skeleton in the pseudo-code mirror is kept as the design; the built pack is in the repository `tests/` folder as `test_pip_security.py`.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| `tests/security/pip/test_pip_security.py` | One parametrised sweep over 12 operations for each caller type plus input, limit, log, key-repeat, size and error-shape cases and one journey | AC-SEC-PIP-01 to 04 |
+| Skipped cases | 429 and audit read-back, each with a named owner | Pending since the TEN pack |
+| Not built here | Processing profiles (API-PIP-06), workers, queue, tenant settings | Product owner; worker stories |

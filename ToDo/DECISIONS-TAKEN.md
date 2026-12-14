@@ -1,6 +1,6 @@
 # Decisions taken - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 100 rows.
+Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 101 rows.
 
 ## Taken
 
@@ -106,3 +106,4 @@ Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Status
 | DEC-161 | Owner agreed all recommendations and assumptions of 14 Dec 2026 (go/no-go table, incident owner, Railway Pro, Mumbai demo region); S22 = US-AIG01-005 private models; no redeploy | Owner message 14 Dec 2026 | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-163 | The shared request validator refuses a field sent as null (422 naming the field); an optional field is left out instead | Found while testing the new setting: null passed the check and was stored as a value | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-178 | S30 = US-AIG01-013 security pack of epic AIG-01 closes Release R16; no product code changed; no redeploy; continuing as the owner asked | Owner asked to continue with other stories until input is needed | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-188 | S39 = US-PIP01-013 security pack of epic PIP-01 opens Release R21; no product code changed; no redeploy; continuing as the owner asked | Owner asked to continue with other stories until input is needed | Product owner | 14 Dec 2026 | G1-09 | Taken |  |

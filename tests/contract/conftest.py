@@ -86,6 +86,10 @@ def api():
     migrate = subprocess.run([npm, "exec", "--", "prisma", "migrate", "deploy"], cwd=BACKEND, env=env, capture_output=True, text=True)
     if migrate.returncode != 0:
         pytest.fail("could not reach the test database; start it with: docker compose -f backend/docker-compose.test.yml up -d\n" + migrate.stderr[-400:])
+    # Platform-wide golden sets cannot be deleted through the API and the platform keeps at most 100, so a long-lived test database fills up and later runs fail with 422.
+    # The throwaway test database (its name contains "test") is cleaned of them before each session.
+    if "test" in db_url.rsplit("/", 1)[-1]:
+        subprocess.run([npm, "exec", "--", "prisma", "db", "execute", "--stdin"], cwd=BACKEND, env=env, input="DELETE FROM golden_sets WHERE scope_key = 'platform';", capture_output=True, text=True)
     # The API writes one log line per security event. A pipe nobody reads fills up and stops the API, so the output goes to a file.
     log = tempfile.NamedTemporaryFile(prefix="pdfi-api-", suffix=".log", delete=False)
     proc = subprocess.Popen([npm, "run", "start:test"], cwd=BACKEND, env=env, stdout=log, stderr=subprocess.STDOUT, text=True)
