@@ -9,7 +9,7 @@ Legend: ✔ done, ◐ in progress (waiting for confirmation), ○ planned, ● i
 | S38 | 0 | setup-project-docs | v1.2 | ✔ Done | ✔ |  |
 | S01 | A | frd-from-transcript-v2 | v2.5 | ✔ Done | ✔ |  |
 | S02 | A | screen-mockups | v1.4.0 | ✔ Done | ✔ |  |
-| S03 | A | create-hld | v2.5 | ✔ Done | ✔ |  |
+| S03 | A | create-hld | v2.6 | ✔ Done | ✔ |  |
 | S04 | A | create-project-structure | v1.7 | ✔ Done | ✔ |  |
 | S39 | A | create-coding-standard | v1.1 | ✔ Done | ⏸ | ⏸ |
 | S40 | A | create-openapi-contract | v1.0 | ✔ Done | ⏸ | ⏸ |

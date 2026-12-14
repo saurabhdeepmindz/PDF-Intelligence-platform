@@ -16,7 +16,7 @@ import { RequestValidator, StateGuard } from '@pdf/security';
 import { AuditWriter } from '@pdf/audit-analytics';
 import type { AuditRecord, AuditStore } from '@pdf/audit-analytics';
 import { InMemoryTenantRepository } from '../../../../../libs/tenancy/src/testing/in-memory-tenant-repository';
-import { TenantOnboardingService } from '@pdf/tenancy';
+import { DataIsolationRules, TenantOnboardingService } from '@pdf/tenancy';
 import { AccessGuard } from '../../guards/access.guard';
 import type { RightsLookup, SecurityLogEvent, Session, SessionVerifierPort } from '../../guards/access.guard';
 import { IdempotencyInterceptor } from '../../interceptors/idempotency.interceptor';
@@ -47,9 +47,9 @@ function build() {
   };
   const keys = new Map<string, IdempotencyRecord>();
   const idem: IdempotencyStore = { begin: async (k) => { const e = keys.get(k); if (!e) keys.set(k, { state: 'running' }); return e; }, finish: async (k, r) => { keys.set(k, { state: 'done', result: r }); }, forget: async (k) => { keys.delete(k); } };
-  const service = new TenantOnboardingService(repo, new RequestValidator(),
-    new AuditWriter(store, { raise: async () => undefined }, { retentionDays: 365, failureThreshold: 5, windowSeconds: 300, alertOwner: 'o' }),
-    new IdempotencyInterceptor(idem), new StateGuard(), { availableRegions: ['in-mumbai'], availableTiers: ['shared'], deletionWaitDays: 30 });
+  const audit = new AuditWriter(store, { raise: async () => undefined }, { retentionDays: 365, failureThreshold: 5, windowSeconds: 300, alertOwner: 'o' });
+  const service = new TenantOnboardingService(repo, new RequestValidator(), audit,
+    new IdempotencyInterceptor(idem), new StateGuard(), new DataIsolationRules(audit), { availableRegions: ['in-mumbai'], availableTiers: ['shared'], deletionWaitDays: 30 });
   const controller = new TenantOnboardingController(guard, service);
   const call = (over: Partial<ApiCall>): ApiCall => ({ method: 'GET', path: '/api/v1/tenants', credential: 'tok-admin', requestId: 'req-1', ...over });
   return { controller, repo, securityLog, auditRows, call };

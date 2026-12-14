@@ -18,6 +18,7 @@ import type { AuditRecord, AuditStore } from '@pdf/audit-analytics';
 import { IdempotencyInterceptor } from '../../../../apps/platform-api/src/interceptors/idempotency.interceptor';
 import type { IdempotencyRecord, IdempotencyStore } from '../../../../apps/platform-api/src/interceptors/idempotency.interceptor';
 import { InMemoryTenantRepository } from '../testing/in-memory-tenant-repository';
+import { DataIsolationRules } from './data-isolation.rules';
 import { TenantOnboardingService } from './tenant-onboarding.service';
 
 const DAY = 86_400_000;
@@ -47,7 +48,7 @@ function build(opts: { auditDown?: boolean; now?: number } = {}) {
     finish: async (k, r) => { keys.set(k, { state: 'done', result: r }); },
     forget: async (k) => { keys.delete(k); },
   };
-  const service = new TenantOnboardingService(repo, new RequestValidator(), audit, new IdempotencyInterceptor(idem), new StateGuard(),
+  const service = new TenantOnboardingService(repo, new RequestValidator(), audit, new IdempotencyInterceptor(idem), new StateGuard(), new DataIsolationRules(audit),
     { availableRegions: ['in-mumbai', 'in-hyderabad'], availableTiers: ['shared', 'dedicated_db'], deletionWaitDays: 30 }, () => clock);
   return { service, repo, rows, tick: (ms: number) => { clock += ms; } };
 }
@@ -135,6 +136,13 @@ describe('TenantOnboardingService', () => {
       expect((await b.service.listTenants(own, {})).items.map((t) => t.id)).toEqual([mine.id]);
       expect((await b.service.getTenant(own, { tenant_id: mine.id })).id).toBe(mine.id);
       await expect(b.service.getTenant(own, { tenant_id: other.id })).rejects.toThrow('NOT_FOUND');
+    });
+    it('AC-TEN-04 and AC-TEN-06: another tenant\'s row looks missing and the attempt is written to the audit trail', async () => {
+      const b = build();
+      const mine = await created(b);
+      const other = await created(b, { name: 'Other', shortCode: 'OTH' });
+      await expect(b.service.getTenant({ ...TENANT_ADMIN, tenantId: mine.id }, { tenant_id: other.id })).rejects.toThrow('NOT_FOUND');
+      expect(b.rows.at(-1)).toMatchObject({ action: 'isolation.cross_tenant_refused', result: 'refused', actorId: 'u-ta', targetId: other.id });
     });
     it('an unknown id is not found and a bad id is a validation error', async () => {
       const b = build();

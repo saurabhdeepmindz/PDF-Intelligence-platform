@@ -22,3 +22,5 @@ date,story,file,lld_version,result
 2026-12-14,US-TEN01-004,backend/libs/tenancy/src/repositories/tenant-onboarding/database.ts,v0.1,copied
 2026-12-14,US-TEN01-004,backend/libs/tenancy/src/repositories/tenant-onboarding/index.ts,v0.1,copied
 2026-12-14,US-TEN01-004,backend/libs/tenancy/src/services/tenant-onboarding.service.ts,v0.1,copied
+2026-12-14,US-TEN01-005,backend/libs/tenancy/src/policies/data-isolation.policy.ts,v0.1,copied
+2026-12-14,US-TEN01-005,backend/libs/tenancy/src/services/data-isolation.rules.ts,v0.1,copied

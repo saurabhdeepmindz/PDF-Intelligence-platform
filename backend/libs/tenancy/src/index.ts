@@ -14,5 +14,8 @@
 export * from './repositories/tenant-onboarding';
 export { TenantOnboardingService } from './services/tenant-onboarding.service';
 export { TENANT_TRANSITIONS } from './services/tenant-onboarding.types';
-export type { Caller, AuditPort, IdempotencyPort, OnboardingSettings, JobReference } from './services/tenant-onboarding.types';
+export { DataIsolationPolicy } from './policies/data-isolation.policy';
+export type { StorageScope, IsolationDecision } from './policies/data-isolation.policy';
+export { DataIsolationRules } from './services/data-isolation.rules';
+export type { Caller, AuditPort, IdempotencyPort, IsolationPort, OnboardingSettings, JobReference } from './services/tenant-onboarding.types';
 export { TENANT_FIELD_RULES } from './tenant-field-rules';

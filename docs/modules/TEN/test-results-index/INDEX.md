@@ -5,3 +5,4 @@ Map only; the results live with the sprint and the release. One row per story: r
 | Release | Sprint | Story | Result |
 |---|---|---|---|
 | R2 | S04 | US-TEN01-004 | [Sprint S04 summary (contract tests over HTTP), 14 Dec 2026](../../../releases/R2/sprints/S04/test-results/summary.md); unit and database tests: [Sprint S03 summary](../../../releases/R2/sprints/S03/test-results/summary.md) |
+| R3 | S05 | US-TEN01-005 | [Sprint S05 summary, 14 Dec 2026](../../../releases/R3/sprints/S05/test-results/summary.md) |

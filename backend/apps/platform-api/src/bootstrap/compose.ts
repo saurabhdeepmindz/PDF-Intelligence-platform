@@ -18,7 +18,7 @@
 import { AuditWriter } from '@pdf/audit-analytics';
 import type { PrismaClient } from '@pdf/db';
 import { RequestValidator, StateGuard } from '@pdf/security';
-import { PrismaTenantOnboardingRepository, TenantOnboardingService } from '@pdf/tenancy';
+import { DataIsolationRules, PrismaTenantOnboardingRepository, TenantOnboardingService } from '@pdf/tenancy';
 import type { OnboardingSettings } from '@pdf/tenancy';
 import { TenantOnboardingController } from '../controllers/tenancy/tenant-onboarding.controller';
 import { AccessGuard } from '../guards/access.guard';
@@ -41,7 +41,7 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   const log = new ConsoleSecurityLog();
   const audit = new AuditWriter(new InMemoryAuditStore(), log, AUDIT_SETTINGS);
   const service = new TenantOnboardingService(new PrismaTenantOnboardingRepository(input.db), new RequestValidator(), audit,
-    new IdempotencyInterceptor(new InMemoryIdempotencyStore()), new StateGuard(), TEST_SETTINGS);
+    new IdempotencyInterceptor(new InMemoryIdempotencyStore()), new StateGuard(), new DataIsolationRules(audit), TEST_SETTINGS);
   const guard = new AccessGuard(sessions, sessions, log, []);
   return new HttpRouter(new TenantOnboardingController(guard, service), input.environment);
 }

@@ -26,7 +26,7 @@ import type { TenantOnboardingRepository, TenantRecord, TenantToSave } from '../
 import { checkCreate } from './tenant-create-check';
 import { cancelDeletionPlan, deletionPlan, reactivatePlan, repositoryRefusal, suspendPlan } from './tenant-life-cycle';
 import { DEFAULT_LIMIT, PLATFORM_ADMIN, TENANT_TRANSITIONS } from './tenant-onboarding.types';
-import type { AuditPort, Caller, IdempotencyPort, JobReference, OnboardingSettings, Plan } from './tenant-onboarding.types';
+import type { AuditPort, Caller, IdempotencyPort, IsolationPort, JobReference, OnboardingSettings, Plan } from './tenant-onboarding.types';
 /**
  * TenantOnboardingService
  * Holds the business rules of the story.
@@ -49,6 +49,7 @@ export class TenantOnboardingService {
     private readonly audit: AuditPort,
     private readonly idempotency: IdempotencyPort,
     private readonly states: StateGuard,
+    private readonly isolation: IsolationPort,
     private readonly settings: OnboardingSettings,
     private readonly now: () => number = Date.now,
   ) {}
@@ -112,7 +113,7 @@ export class TenantOnboardingService {
    */
   async getTenant(caller: Caller, params: unknown): Promise<TenantRecord> {
     const { tenant_id: id } = this.validator.validate(Dto.idOnly, params) as { tenant_id: string };
-    if (!this.seesAll(caller) && id !== caller.tenantId) throw new Error('NOT_FOUND');
+    await this.isolation.checkFR153_2(caller, id).catch((e: Error) => { throw e.message === 'CROSS_TENANT_REFUSED' ? new Error('NOT_FOUND') : e; });
     const found = await this.repo.find(id);
     if (!found) throw new Error('NOT_FOUND');
     return found;

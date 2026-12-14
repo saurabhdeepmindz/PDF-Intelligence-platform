@@ -172,3 +172,17 @@ def test_TC_TEN01_004_P02_a_deleted_tenant_keeps_its_data_during_the_waiting_per
 @pytest.mark.skip(reason="RATE_LIMITED (429): the RateLimiter is not wired to the routes yet; planned with the application wiring task")
 def test_TC_TEN01_004_C01_to_C08_rate_limit_answers_429(api):
     raise AssertionError("not built")
+
+
+def test_TC_TEN01_005_P02_every_request_is_tied_to_one_tenant_and_another_tenant_is_refused(api):
+    mine, other = api.make_tenant(), api.make_tenant()
+    own = api.as_tenant(mine["id"], "GET", f"/api/v1/tenants/{mine['id']}")
+    assert own.status_code == 200 and own.json()["data"]["id"] == mine["id"]
+    # the identifier of another tenant in the address: refused, and nothing about that tenant is shown
+    r = api.as_tenant(mine["id"], "GET", f"/api/v1/tenants/{other['id']}")
+    assert_error(r, 403, "OUT_OF_SCOPE")
+    assert other["name"] not in r.text
+    # the list holds only the caller's own tenant
+    assert [t["id"] for t in api.as_tenant(mine["id"], "GET", "/api/v1/tenants").json()["data"]] == [mine["id"]]
+    # a credential that names no tenant is not a sign-in at all
+    assert_error(api.call("GET", f"/api/v1/tenants/{mine['id']}", f"{api.tenant}"), 401, "UNAUTHENTICATED")
