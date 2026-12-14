@@ -82,6 +82,11 @@ export { cacheKey, DEFAULT_CACHE_HOURS, MAX_CACHE_HOURS, MAX_RESULT_BYTES } from
 export type { CacheRequest } from './ai-cache-rules';
 export * from './repositories/evaluation-quality-benchmarks';
 export * from './repositories/guardrails';
+export * from './repositories/predefined-pipelines';
+export { PredefinedPipelinesService } from './services/predefined-pipelines.service';
+export type { PipelineView, PipelineRunView, DocumentLookupPort, JobQueuePort } from './services/predefined-pipelines.service';
+export { STEP_CODES, READY_MADE, MAX_STEPS, MAX_DOCUMENTS_PER_RUN, PIPELINE_RULES, stepProblems, checkRun } from './pipeline-rules';
+export type { StepCode, ReadyMadePipeline } from './pipeline-rules';
 export { GuardrailsService } from './services/guardrails.service';
 export type { GuardrailsView, TextCheck } from './services/guardrails.service';
 export { GuardrailsPolicy, MAX_TEXT_LENGTH } from './policies/guardrails.policy';

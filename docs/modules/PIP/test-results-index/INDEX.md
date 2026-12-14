@@ -1,0 +1,7 @@
+# Test results index - module PIP
+
+Map only; the results live with the sprint and the release. One row per story: release, sprint, story, link to the sprint summary.
+
+| Release | Sprint | Story | Result |
+|---|---|---|---|
+| R17 | S31 | US-PIP01-005 | [Sprint S31 summary, 14 Dec 2026](../../../releases/R17/sprints/S31/test-results/summary.md) |

@@ -2492,6 +2492,34 @@
    "owner": "",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-179",
+   "kind": "decision",
+   "title": "Pipeline design: four ready-made pipelines (standard, scanned, reviewed, scanned-reviewed) over six steps with order rules; a job keeps the pipeline version it started on; a run takes 1 to 50 documents and makes one job per document; a platform administrator cannot run (no tenant)",
+   "detail": "The list of ready-made pipelines is not in the source; the contract names the platform administrator for the run",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-135, PIP, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-180",
+   "kind": "open",
+   "title": "Document check at run time and the queue: until the document modules and the queue exist any valid document identifier is accepted and the jobs wait queued",
+   "detail": "Cross-tenant document identifiers cannot be refused until the document lookup exists",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "PIP, ING, DOC",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

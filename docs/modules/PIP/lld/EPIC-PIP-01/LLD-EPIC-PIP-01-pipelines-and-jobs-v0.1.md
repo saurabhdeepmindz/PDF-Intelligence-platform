@@ -645,3 +645,20 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+
+## 13. Differences found while building
+
+Each built story adds a section here: what was added or decided that the design above did not fix, and what was not built. Built on stand-ins: the document modules (any valid document identifier is accepted for now) and the queue and workers (jobs are written as queued and wait).
+
+### 13.1 Release R17, Sprint S31; 14 Dec 2026
+
+Story US-PIP01-005 (predefined pipelines, server rules) was built. The skeleton files for the service, controller, DTO and repository were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Tables `pipelines`, `jobs`, `job_steps` | New migration: pipelines of the platform or of one tenant (unique name per owner, ready-made only for the platform, 1 to 12 steps, version), jobs with the pipeline version, steps per job; the four ready-made pipelines as seed rows | AC-PIP-01, 02, 03 |
+| `pipeline-rules.ts` | Steps, order rules, run request (1 to 50 different documents), the ready-made list | AC-PIP-01, AC-SEC-PADM-13-03 |
+| PredefinedPipelinesService | List (ready-made first, then own, paged), get (visible only), run (one job and steps per document in one transaction, audited, idempotent, queue after commit) | AC-PIP-01, 02, 03, AC-SEC-PADM-13-01, 02, 04, 05 |
+| Routes and rights | `GET /api/v1/pipelines`, `GET /api/v1/pipelines/{pipeline_id}`, `POST /api/v1/pipelines/{pipeline_id}/runs` (202); rights pipelines:read and pipelines:run | API-PIP-01, 02, 05 |
+| Documentation | `docs/modules/PIP/ready-made-pipelines.md`, checked by a test against the list in code | AC-PIP-02 |
+| Not built here | Document check, queue and workers, copy and change, job routes, the Python step | Document module, PIP stories 006 to 012 |

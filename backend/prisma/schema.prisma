@@ -38,6 +38,8 @@ model Tenant {
   settings            TenantSettings?
   aiRouting           AiRouting?
   guardrailSetting    GuardrailSetting?
+  pipelines           Pipeline[]
+  jobs                Job[]
   prompts             Prompt[]
   aiCalls             AiCall[]
   aiCache             AiCache[]
@@ -420,4 +422,62 @@ model GoldenRun {
 
   @@index([goldenSetId, createdAt])
   @@map("golden_runs")
+}
+
+// Pipelines (API-PIP-01, 02, 05). The ready-made ones belong to the platform (`scope_key` = platform, `predefined` = true) and cannot be changed by a tenant;
+// a tenant works on its own copy. `steps` is the ordered list of step codes; `version` goes up with every change, so a running job keeps the version it started on.
+model Pipeline {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  scopeKey    String   @map("scope_key")
+  tenantId    String?  @map("tenant_id") @db.Uuid
+  name        String
+  description String
+  steps       Json
+  predefined  Boolean  @default(false)
+  version     Int      @default(1)
+  copyOf      String?  @map("copy_of") @db.Uuid
+  createdBy   String?  @map("created_by") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedBy   String?  @map("updated_by") @db.Uuid
+  updatedAt   DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  tenant      Tenant?  @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  jobs        Job[]
+
+  @@unique([scopeKey, name])
+  @@map("pipelines")
+}
+
+// One job runs one pipeline on one document. `pipeline_version` and the rows of `job_steps` are a snapshot of the pipeline at the time of the run.
+// `document_id` has no foreign key yet: the document tables come with the document modules.
+model Job {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId        String    @map("tenant_id") @db.Uuid
+  pipelineId      String    @map("pipeline_id") @db.Uuid
+  pipelineVersion Int       @map("pipeline_version")
+  documentId      String    @map("document_id") @db.Uuid
+  state           String    @default("queued")
+  requestedBy     String    @map("requested_by") @db.Uuid
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  startedAt       DateTime? @map("started_at") @db.Timestamptz(6)
+  finishedAt      DateTime? @map("finished_at") @db.Timestamptz(6)
+  tenant          Tenant    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  pipeline        Pipeline  @relation(fields: [pipelineId], references: [id], onDelete: Restrict)
+  steps           JobStep[]
+
+  @@index([tenantId, createdAt])
+  @@map("jobs")
+}
+
+model JobStep {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  jobId      String    @map("job_id") @db.Uuid
+  position   Int
+  step       String
+  state      String    @default("queued")
+  startedAt  DateTime? @map("started_at") @db.Timestamptz(6)
+  finishedAt DateTime? @map("finished_at") @db.Timestamptz(6)
+  job        Job       @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@unique([jobId, position])
+  @@map("job_steps")
 }
