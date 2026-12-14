@@ -86,3 +86,9 @@ export class InMemoryTokenIssuer {
     return { accessToken };
   }
 }
+
+/** Stand-in of the session-end port: the test tokens carry no session records, so there is nothing to end; the calls are kept for inspection. */
+export class InMemoryUserSessions {
+  readonly ended: { tenantId: string; userId: string; actorId: string }[] = [];
+  async endAll(tenantId: string, userId: string, actorId: string): Promise<void> { this.ended.push({ tenantId, userId, actorId }); }
+}

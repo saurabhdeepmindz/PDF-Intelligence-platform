@@ -1,6 +1,6 @@
 # Decisions taken - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 77 rows.
+Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 78 rows.
 
 ## Taken
 
@@ -83,3 +83,4 @@ Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Status
 | DEC-120 | Sprint S10 = US-TEN01-010 data residency in Release R5; no redeploy | Owner said go ahead with S10, no redeploy | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-123 | Sprint S11 = US-TEN01-011 security pack in Release R6; no redeploy | Owner said go ahead with S11, no redeploy | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-125 | Next epic after TEN is IDN (module order 3); server-side stories first; S12 = US-IDN01-007 application authentication in Release R7; no redeploy | Owner said go ahead with the next epic's API stories, no redeploy | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-129 | S13 = US-IDN01-009 role-based access control (API-ACC-01 to 07) in Release R7; R7 now full; no redeploy | Owner said go ahead with S13, no redeploy | Product owner | 14 Dec 2026 | G1-09 | Taken |  |

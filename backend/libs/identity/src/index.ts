@@ -22,3 +22,8 @@ export type { TenantStatusPort, TokenIssuerPort, ApplicationAuditPort, TokenGran
 export { TOKEN_FIELD_RULES, TOKEN_LIFETIME_SECONDS, GRANT_TYPE, hashSecret, secretMatches, requestedScopes } from './application-authentication-rules';
 export { PrismaApplicationKeysRepository } from './repositories/application-authentication';
 export type { ApplicationKeyRecord, ApplicationKeyToSave, ApplicationKeysRepository } from './repositories/application-authentication';
+export { RoleBasedAccessControlService } from './services/role-based-access-control.service';
+export type { Caller as IdentityCaller, RbacAuditPort, RbacIdempotencyPort, TenantStatusLookup, UserSessionsPort } from './services/rbac-context';
+export { RIGHTS_CATALOGUE, STANDARD_ROLES, TENANT_ADMIN_ROLE_ID, RBAC_FIELD_RULES } from './rbac-rules';
+export { PrismaRoleBasedAccessControlRepository } from './repositories/role-based-access-control';
+export type { RoleBasedAccessControlRepository, RoleRecord, UserRecord, UserPage } from './repositories/role-based-access-control';

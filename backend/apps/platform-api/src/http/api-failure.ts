@@ -48,6 +48,9 @@ const KNOWN: Record<string, { status: number; code: string; message: string; fie
   KEY_EXPIRED: { status: 401, code: 'KEY_EXPIRED', message: 'This key has expired.' },
   TENANT_UNAVAILABLE: { status: 403, code: 'TENANT_UNAVAILABLE', message: 'The tenant of this key is not open.' },
   SCOPE_NOT_ALLOWED: { status: 403, code: 'SCOPE_NOT_ALLOWED', message: 'The key does not allow a right that was asked for.', field: { name: 'scope', message: 'not allowed for this key' } },
+  ROLE_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The role was not found.' },
+  USER_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The user was not found.' },
+  STANDARD_ROLE_FIXED: { status: 422, code: 'STANDARD_ROLE_FIXED', message: 'A standard role cannot be changed or deleted.', field: { name: 'role_id', message: 'is a standard role' } },
   CURSOR_INVALID: { status: 422, code: 'VALIDATION_FAILED', message: 'A field is not valid.', field: { name: 'cursor', message: 'not valid' } },
   IDEMPOTENT_REQUEST_IN_PROGRESS: { status: 409, code: 'REQUEST_IN_PROGRESS', message: 'The same request is still running. Try again shortly.' },
 };

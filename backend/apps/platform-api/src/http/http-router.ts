@@ -22,6 +22,7 @@ import type { ApiAnswer, ApiCall } from './api-failure';
 import type { BringYourOwnKeysModelsController } from '../controllers/tenancy/bring-your-own-keys-models.controller';
 import type { DataResidencyController } from '../controllers/tenancy/data-residency.controller';
 import type { ApplicationAuthenticationController } from '../controllers/identity/application-authentication.controller';
+import type { RoleBasedAccessControlController } from '../controllers/identity/role-based-access-control.controller';
 import type { IsolationTiersController } from '../controllers/tenancy/isolation-tiers.controller';
 import type { SubTenantsWorkspacesController } from '../controllers/tenancy/sub-tenants-workspaces.controller';
 import type { TenantLevelConfigurationController } from '../controllers/tenancy/tenant-level-configuration.controller';
@@ -33,12 +34,20 @@ const ID = '([^/]+)';
 type OnboardingTarget = 'create' | 'list' | 'get' | 'suspend' | 'reactivate' | 'requestDeletion' | 'cancelDeletion';
 type ConfigurationTarget = 'getCurrentTenant' | 'updateCurrentTenant' | 'createTenantExport' | 'updateTenant';
 type WorkspaceTarget = 'listWorkspaces' | 'createWorkspace' | 'updateWorkspace' | 'deleteWorkspace';
-type Target = OnboardingTarget | ConfigurationTarget | WorkspaceTarget | 'setIsolationTier' | 'setTenantKeys' | 'setTenantRegion' | 'exchangeCredentials';
+type RbacTarget = 'listRoles' | 'createRole' | 'updateRole' | 'deleteRole' | 'listUsers' | 'getUser' | 'setUserRoles';
+type Target = OnboardingTarget | ConfigurationTarget | WorkspaceTarget | 'setIsolationTier' | 'setTenantKeys' | 'setTenantRegion' | 'exchangeCredentials' | RbacTarget;
 /** The calls the router can reach: the two tenant controllers, side by side. */
-export type TenantCalls = Pick<TenantOnboardingController, OnboardingTarget> & Pick<TenantLevelConfigurationController, ConfigurationTarget> & Pick<SubTenantsWorkspacesController, WorkspaceTarget> & Pick<IsolationTiersController, 'setIsolationTier'> & Pick<BringYourOwnKeysModelsController, 'setTenantKeys'> & Pick<DataResidencyController, 'setTenantRegion'> & Pick<ApplicationAuthenticationController, 'exchangeCredentials'>;
+export type TenantCalls = Pick<TenantOnboardingController, OnboardingTarget> & Pick<TenantLevelConfigurationController, ConfigurationTarget> & Pick<SubTenantsWorkspacesController, WorkspaceTarget> & Pick<IsolationTiersController, 'setIsolationTier'> & Pick<BringYourOwnKeysModelsController, 'setTenantKeys'> & Pick<DataResidencyController, 'setTenantRegion'> & Pick<ApplicationAuthenticationController, 'exchangeCredentials'> & Pick<RoleBasedAccessControlController, RbacTarget>;
 const ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: Target; param?: string }> = [
   // The fixed address /tenants/current comes before /tenants/{id}, so "current" is never read as an identifier.
   { method: 'POST', pattern: /^\/api\/v1\/access\/token$/, target: 'exchangeCredentials' },
+  { method: 'GET', pattern: /^\/api\/v1\/access\/roles$/, target: 'listRoles' },
+  { method: 'POST', pattern: /^\/api\/v1\/access\/roles$/, target: 'createRole' },
+  { method: 'PUT', pattern: new RegExp(`^/api/v1/access/roles/${ID}$`), target: 'updateRole', param: 'role_id' },
+  { method: 'DELETE', pattern: new RegExp(`^/api/v1/access/roles/${ID}$`), target: 'deleteRole', param: 'role_id' },
+  { method: 'GET', pattern: /^\/api\/v1\/access\/users$/, target: 'listUsers' },
+  { method: 'GET', pattern: new RegExp(`^/api/v1/access/users/${ID}$`), target: 'getUser', param: 'user_id' },
+  { method: 'PUT', pattern: new RegExp(`^/api/v1/access/users/${ID}/roles$`), target: 'setUserRoles', param: 'user_id' },
   { method: 'GET', pattern: /^\/api\/v1\/tenants\/current$/, target: 'getCurrentTenant' },
   { method: 'PATCH', pattern: /^\/api\/v1\/tenants\/current$/, target: 'updateCurrentTenant' },
   { method: 'POST', pattern: /^\/api\/v1\/tenants\/current\/exports$/, target: 'createTenantExport' },

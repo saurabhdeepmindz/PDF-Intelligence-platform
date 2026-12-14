@@ -1792,6 +1792,48 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-129",
+   "kind": "decision",
+   "title": "S13 = US-IDN01-009 role-based access control (API-ACC-01 to 07) in Release R7; R7 now full; no redeploy",
+   "detail": "Owner said go ahead with S13, no redeploy",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "Release plan, IDN",
+   "owner": "",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-130",
+   "kind": "decision",
+   "title": "Access control design: catalogue of 15 rights, rights of the six standard roles, join table user_roles instead of a JSON list, rights access:read and access:manage, nobody gives rights they do not hold, a tenant keeps one active Tenant Admin, Platform Admin role not assignable by tenant administrators",
+   "detail": "Suggestions pending KCHSL (CQ-03 exact rights of the standard roles)",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "IDN, HLD data dictionary, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-131",
+   "kind": "open",
+   "title": "Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009",
+   "detail": "Session port and seeded test users stand in until the session and federation stories",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "IDN, DEV",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

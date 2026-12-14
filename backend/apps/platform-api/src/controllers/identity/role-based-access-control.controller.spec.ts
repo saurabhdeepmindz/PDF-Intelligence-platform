@@ -1,0 +1,93 @@
+/**
+ * @file    role-based-access-control.controller.spec.ts
+ * @module  EPIC-IDN-01 Sign-in, users, roles, keys and security settings
+ *
+ * @description
+ * Tests of the user and role controller. In plain words: these tests prove the status codes, the standard error shape and that the right to call is checked first.
+ *
+ * @author  Deepmindz presales
+ * @version 0.1.0
+ * @since   2026-12-14
+ *
+ * @tc       TC-IDN01-009-S01, J01
+ * @story    US-IDN01-009
+ * @ac       AC-IDN-06, AC-IDN-07, AC-SEC-PADM-07-01
+ * @contract API-ACC-01, API-ACC-02, API-ACC-03, API-ACC-04, API-ACC-05, API-ACC-06, API-ACC-07
+ * @subtask  ST-IDN01-009-BE-01
+ */
+
+import { RoleBasedAccessControlService, STANDARD_ROLES } from '@pdf/identity';
+import { RequestValidator } from '@pdf/security';
+import { InMemoryRbacRepository, InMemoryUserSessions } from '../../../../../libs/identity/src/testing/in-memory-rbac';
+import { AccessGuard } from '../../guards/access.guard';
+import type { RightsLookup, Session, SessionVerifierPort } from '../../guards/access.guard';
+import type { ApiCall } from '../../http/api-failure';
+import { RoleBasedAccessControlController } from './role-based-access-control.controller';
+
+const T1 = '00000000-0000-4000-8000-000000000001';
+const ADMIN: Session = { userId: 'u-admin', tenantId: 'platform', sessionId: 's1', role: 'A3' };
+const TA: Session = { userId: 'u-ta', tenantId: T1, sessionId: 's2', role: 'A4' };
+const LOW: Session = { userId: 'u-low', tenantId: T1, sessionId: 's3', role: 'A4' };
+type Body = { data?: Record<string, unknown> | Record<string, unknown>[]; meta?: { next_cursor: string | null }; error?: { code: string; request_id: string; fields: { name: string }[] } };
+
+async function build() {
+  const sessions: Record<string, Session> = { 'tok-admin': ADMIN, 'tok-ta': TA, 'tok-low': LOW };
+  const rights: Record<string, string[]> = { 'u-admin': ['tenant:read'], 'u-ta': ['access:read', 'access:manage'], 'u-low': ['access:read'] };
+  const verifier: SessionVerifierPort = { verify: async (c) => (c && sessions[c] ? { ok: true, session: sessions[c] } : { ok: false, reason: 'NO_SESSION' }) };
+  const lookup: RightsLookup = { rightsOf: async (u) => rights[u] ?? [] };
+  const guard = new AccessGuard(verifier, lookup, { record: async () => undefined }, []);
+  const repo = new InMemoryRbacRepository();
+  const ann = await repo.saveUser({ tenantId: T1, email: 'ann@a.test', actorId: 'x' });
+  const audit = { write: async () => undefined };
+  const idem = { intercept: async <T>(_t: string, _k: string | undefined, run: () => Promise<T>) => run() };
+  const service = new RoleBasedAccessControlService(repo, { statusOf: async () => 'active' }, new InMemoryUserSessions(), new RequestValidator(), audit as never, idem);
+  const controller = new RoleBasedAccessControlController(guard, service);
+  const call = (over: Partial<ApiCall>): ApiCall => ({ method: 'GET', path: '/api/v1/access/roles', credential: 'tok-ta', requestId: 'req-1', ...over });
+  return { controller, call, ann };
+}
+
+describe('RoleBasedAccessControlController', () => {
+  it('API-ACC-04 / 05 / 06 / 07: list 200, create 201, change 200, delete 204', async () => {
+    const b = await build();
+    const list = await b.controller.listRoles(b.call({}));
+    expect(list.status).toBe(200);
+    expect(((list.body as Body).data as unknown[]).length).toBe(6);
+    const made = await b.controller.createRole(b.call({ method: 'POST', body: { name: 'Auditor', rights: ['audit:read'] } }));
+    expect(made.status).toBe(201);
+    const id = String(((made.body as Body).data as Record<string, unknown>).id);
+    const changed = await b.controller.updateRole(b.call({ method: 'PUT', params: { role_id: id }, body: { name: 'Audit reader' } }));
+    expect(changed.status).toBe(200);
+    expect(((changed.body as Body).data as Record<string, unknown>).name).toBe('Audit reader');
+    const gone = await b.controller.deleteRole(b.call({ method: 'DELETE', params: { role_id: id } }));
+    expect(gone.status).toBe(204);
+  });
+  it('API-ACC-01 / 02 / 03: users list with a cursor, one user, roles given', async () => {
+    const b = await build();
+    const page = await b.controller.listUsers(b.call({ path: '/api/v1/access/users', query: { limit: '1' } }));
+    expect(page.status).toBe(200);
+    expect((page.body as Body).meta).toEqual({ next_cursor: null });
+    const one = await b.controller.getUser(b.call({ params: { user_id: b.ann.id } }));
+    expect(((one.body as Body).data as Record<string, unknown>).email).toBe('ann@a.test');
+    const set = await b.controller.setUserRoles(b.call({ method: 'PUT', params: { user_id: b.ann.id }, body: { role_ids: [STANDARD_ROLES[4].id] } }));
+    expect(((set.body as Body).data as Record<string, unknown>).role_ids).toEqual([STANDARD_ROLES[4].id]);
+  });
+  it('422 names the field; 404 for an unknown role or user; 422 STANDARD_ROLE_FIXED', async () => {
+    const b = await build();
+    const bad = await b.controller.createRole(b.call({ method: 'POST', body: { name: 'Auditor', rights: ['sky:fall'] } }));
+    expect(bad.status).toBe(422);
+    expect((bad.body as Body).error).toMatchObject({ code: 'VALIDATION_FAILED', request_id: 'req-1' });
+    expect((bad.body as Body).error?.fields.map((f) => f.name)).toEqual(['rights']);
+    expect((await b.controller.getUser(b.call({ params: { user_id: '00000000-0000-4000-8000-0000000009ff' } }))).status).toBe(404);
+    expect((await b.controller.deleteRole(b.call({ method: 'DELETE', params: { role_id: '00000000-0000-4000-8000-0000000009ff' } }))).status).toBe(404);
+    const fixed = await b.controller.deleteRole(b.call({ method: 'DELETE', params: { role_id: STANDARD_ROLES[4].id } }));
+    expect(fixed.status).toBe(422);
+    expect((fixed.body as Body).error?.code).toBe('STANDARD_ROLE_FIXED');
+  });
+  it('S01: 401 without sign-in; 403 without the right to manage; a platform administrator has no own tenant', async () => {
+    const b = await build();
+    expect((await b.controller.listRoles(b.call({ credential: undefined }))).status).toBe(401);
+    expect((await b.controller.createRole(b.call({ method: 'POST', credential: 'tok-low', body: { name: 'Auditor', rights: ['audit:read'] } }))).status).toBe(403);
+    expect((await b.controller.listRoles(b.call({ credential: 'tok-low' }))).status).toBe(200);
+    expect((await b.controller.listRoles(b.call({ credential: 'tok-admin' }))).status).toBe(403);
+  });
+});

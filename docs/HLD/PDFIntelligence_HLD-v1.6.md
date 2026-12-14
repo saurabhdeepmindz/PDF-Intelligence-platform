@@ -2265,6 +2265,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-120 | 14 Dec 2026 | Sprint S10 = US-TEN01-010 data residency in Release R5; no redeploy | Product owner | Release plan |
 | DEC-123 | 14 Dec 2026 | Sprint S11 = US-TEN01-011 security pack in Release R6; no redeploy | Product owner | Release plan |
 | DEC-125 | 14 Dec 2026 | Next epic after TEN is IDN (module order 3); server-side stories first; S12 = US-IDN01-007 application authentication in Release R7; no redeploy | Product owner | Release plan, module order |
+| DEC-129 | 14 Dec 2026 | S13 = US-IDN01-009 role-based access control (API-ACC-01 to 07) in Release R7; R7 now full; no redeploy | Product owner | Release plan, IDN |
 
 **Decisions pending or suggested (opened 14 Dec 2026)**
 
@@ -2296,7 +2297,9 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-124 | Pending | Wire the rate limiter to the routes (429 and rate-limit headers) and add an audit and security-log read operation, so the last two skipped tests of the security pack can run | Product owner |
 | DEC-126 | Suggested | {blue}Token call design: public POST /access/token; secret only in the body and never logged, audited or returned; wrong secret and unknown key give one answer; reasons named only after the secret is proved; token life 900 seconds; secret kept as a salted scrypt hash; a stopped tenant gets no token; Idempotency-Key not applied{/blue} | Product owner |
 | DEC-127 | Suggested | {blue}application_keys table columns (key_id, name, secret_hash, allowed_operations, expires_at, revoked_at, last_used_at) and test-mode stand-in key test-client-<tenant id>{/blue} | Product owner |
+| DEC-130 | Suggested | {blue}Access control design: catalogue of 15 rights, rights of the six standard roles, join table user_roles instead of a JSON list, rights access:read and access:manage, nobody gives rights they do not hold, a tenant keeps one active Tenant Admin, Platform Admin role not assignable by tenant administrators{/blue} | KCHSL |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
+| DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

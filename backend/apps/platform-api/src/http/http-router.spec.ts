@@ -18,12 +18,12 @@ import { HttpRouter } from './http-router';
 import type { ApiAnswer, ApiCall } from './api-failure';
 
 const ID = '11111111-1111-4111-8111-111111111111';
-type Method = 'create' | 'list' | 'get' | 'suspend' | 'reactivate' | 'requestDeletion' | 'cancelDeletion' | 'getCurrentTenant' | 'updateCurrentTenant' | 'createTenantExport' | 'updateTenant' | 'setIsolationTier' | 'setTenantKeys' | 'setTenantRegion' | 'exchangeCredentials' | 'listWorkspaces' | 'createWorkspace' | 'updateWorkspace' | 'deleteWorkspace';
+type Method = 'create' | 'list' | 'get' | 'suspend' | 'reactivate' | 'requestDeletion' | 'cancelDeletion' | 'getCurrentTenant' | 'updateCurrentTenant' | 'createTenantExport' | 'updateTenant' | 'setIsolationTier' | 'setTenantKeys' | 'setTenantRegion' | 'exchangeCredentials' | 'listRoles' | 'createRole' | 'updateRole' | 'deleteRole' | 'listUsers' | 'getUser' | 'setUserRoles' | 'listWorkspaces' | 'createWorkspace' | 'updateWorkspace' | 'deleteWorkspace';
 
 function build(environment = 'test') {
   const calls: Array<{ method: Method; call: ApiCall }> = [];
   const answer = (): ApiAnswer => ({ status: 200, body: { data: 'ok' } });
-  const controller = Object.fromEntries((['create', 'list', 'get', 'suspend', 'reactivate', 'requestDeletion', 'cancelDeletion', 'getCurrentTenant', 'updateCurrentTenant', 'createTenantExport', 'updateTenant', 'setIsolationTier', 'setTenantKeys', 'setTenantRegion', 'exchangeCredentials', 'listWorkspaces', 'createWorkspace', 'updateWorkspace', 'deleteWorkspace'] as Method[])
+  const controller = Object.fromEntries((['create', 'list', 'get', 'suspend', 'reactivate', 'requestDeletion', 'cancelDeletion', 'getCurrentTenant', 'updateCurrentTenant', 'createTenantExport', 'updateTenant', 'setIsolationTier', 'setTenantKeys', 'setTenantRegion', 'exchangeCredentials', 'listRoles', 'createRole', 'updateRole', 'deleteRole', 'listUsers', 'getUser', 'setUserRoles', 'listWorkspaces', 'createWorkspace', 'updateWorkspace', 'deleteWorkspace'] as Method[])
     .map((m) => [m, async (call: ApiCall) => { calls.push({ method: m, call }); return answer(); }])) as unknown as ConstructorParameters<typeof HttpRouter>[0];
   const router = new HttpRouter(controller, environment);
   const server = http.createServer((q, r) => { void router.handle(q, r); });
@@ -59,6 +59,13 @@ describe('HttpRouter', () => {
     ['PUT', `/api/v1/tenants/${ID}/encryption-keys`, 'setTenantKeys'],
     ['PUT', `/api/v1/tenants/${ID}/region`, 'setTenantRegion'],
     ['POST', '/api/v1/access/token', 'exchangeCredentials'],
+    ['GET', '/api/v1/access/roles', 'listRoles'],
+    ['POST', '/api/v1/access/roles', 'createRole'],
+    ['PUT', `/api/v1/access/roles/${ID}`, 'updateRole'],
+    ['DELETE', `/api/v1/access/roles/${ID}`, 'deleteRole'],
+    ['GET', '/api/v1/access/users', 'listUsers'],
+    ['GET', `/api/v1/access/users/${ID}`, 'getUser'],
+    ['PUT', `/api/v1/access/users/${ID}/roles`, 'setUserRoles'],
     ['GET', '/api/v1/tenants/current/workspaces', 'listWorkspaces'],
     ['POST', '/api/v1/tenants/current/workspaces', 'createWorkspace'],
     ['PATCH', `/api/v1/tenants/current/workspaces/${ID}`, 'updateWorkspace'],

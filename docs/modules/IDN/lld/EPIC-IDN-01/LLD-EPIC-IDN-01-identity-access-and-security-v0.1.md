@@ -743,3 +743,17 @@ Story US-IDN01-007 (application authentication, server rules) was built. The pse
 | Test mode | `TestModeApplicationKeys`: `test-client-<tenant id>` (suffix `.expired`, `.revoked` or `.scoped`) is a working key; the secret is `TEST_MODE_CLIENT_SECRET`, made fresh by the test run; only built when the environment is `test`. The token issuer is an in-memory stand-in | Keys cannot be made through the API until US-IDN01-009 |
 | Errors | New codes: `INVALID_CREDENTIALS` (401), `KEY_REVOKED` (401), `KEY_EXPIRED` (401), `TENANT_UNAVAILABLE` (403), `SCOPE_NOT_ALLOWED` (403, field `scope`) | Standard error answers of the contract |
 | Not built here | Making, listing and revoking keys (US-IDN01-009); real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failures | Later stories |
+
+### 13.2 Release R7, Sprint S13; 14 Dec 2026
+
+Story US-IDN01-009 (role-based access control, server rules; API-ACC-01 to 07) was built. Eight pseudo-code files were replaced by the built code (before-copies in `archive/`). Correction to the Sprint S12 note above: making, listing, rotating and revoking application keys (API-ACC-09 to 12) are owned by epic DEV-01, not by US-IDN01-009.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Tables (Sprint S13) | New migration `users_roles`: `users` (email unique per tenant, ignoring case), `roles` (tenant optional, `standard`, `scope` platform or tenant, `rights` list; name unique per owner), `user_roles` (join table, removed with the user or role). Seeds six standard roles with fixed ids (Platform Admin, Tenant Admin, Reviewer, Publisher, Viewer, Contributor) | The data dictionary names `users` and `roles`; a join table lets the database keep links true instead of a JSON list of role ids |
+| `rbac-rules.ts` | Catalogue of 15 `resource:action` rights, the standard roles, field rules, list checks (`listProblems`), `rightsAbove` | Shared by service and DTO; the catalogue and the standard roles' rights are suggestions pending CQ-03 |
+| RoleBasedAccessControlService and RbacContext | list, make, change and delete roles; list and read users; set a user's roles. Nobody gives rights they do not hold; a platform-scope role is never assignable by a tenant administrator; a tenant keeps one active Tenant Admin; standard roles are fixed; sessions of holders are ended after the commit through `UserSessionsPort`; change and audit row in one transaction; refusals audited with field names only | AC-IDN-07 and the story's safeguards |
+| Controller and routes | `GET/POST /api/v1/access/roles`, `PUT/DELETE /api/v1/access/roles/{role_id}`, `GET /api/v1/access/users`, `GET /api/v1/access/users/{user_id}`, `PUT /api/v1/access/users/{user_id}/roles`; rights `access:read` and `access:manage`; 201 on create, 204 on delete | Contract API-ACC-01 to 07 |
+| Test mode | `TestModeUsers` seeds three users per tenant (admin, reviewer, viewer @tenant.test) on the first users list; the session port is an in-memory stand-in; A4 test sessions carry the two access rights, A3 none | Users are made by the federation story, not here |
+| Errors | New codes: `ROLE_NOT_FOUND` (404), `USER_NOT_FOUND` (404), `STANDARD_ROLE_FIXED` (422) | Standard error answers of the contract |
+| Not built here | Making users; real session ending; 429; the permissions list (US-IDN01-010); screens | Later stories |

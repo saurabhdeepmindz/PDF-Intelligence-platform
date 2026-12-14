@@ -1,4 +1,4 @@
-<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>LLD EPIC-IDN-01 Sign-in, users, roles, keys and security settings</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>LLD EPIC-IDN-01 Identity, access and security</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
 *{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
 .wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
@@ -13,7 +13,7 @@ nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 1
 nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
-.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-IDN-01 Sign-in, users, roles, keys and security settings</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-idn01-001-lgn-01-screen-frontend'>6.1 US-IDN01-001 - LGN-01 screen (Frontend)</a></li><li><a href='#62-us-idn01-002-users-and-roles-screen-frontend'>6.2 US-IDN01-002 - Users and Roles screen (Frontend)</a></li><li><a href='#63-us-idn01-003-sign-in-and-application-keys-screen-frontend'>6.3 US-IDN01-003 - Sign-in and Application Keys screen (Frontend)</a></li><li><a href='#64-us-idn01-004-security-settings-screen-frontend'>6.4 US-IDN01-004 - Security Settings screen (Frontend)</a></li><li><a href='#65-us-idn01-005-users-and-roles-screen-frontend'>6.5 US-IDN01-005 - Users and Roles screen (Frontend)</a></li><li><a href='#66-us-idn01-006-sign-in-and-application-keys-screen-frontend'>6.6 US-IDN01-006 - Sign-in and Application Keys screen (Frontend)</a></li><li><a href='#67-us-idn01-007-application-authentication-server-rules-backend'>6.7 US-IDN01-007 - Application authentication: server rules (Backend)</a></li><li><a href='#68-us-idn01-008-user-identity-federation-server-rules-backend'>6.8 US-IDN01-008 - User identity federation: server rules (Backend)</a></li><li><a href='#69-us-idn01-009-role-based-access-control-server-rules-backend'>6.9 US-IDN01-009 - Role-based access control: server rules (Backend)</a></li><li><a href='#610-us-idn01-010-fine-grained-permissions-server-rules-backend'>6.10 US-IDN01-010 - Fine-grained permissions: server rules (Backend)</a></li><li><a href='#611-us-idn01-011-map-host-roles-server-rules-backend'>6.11 US-IDN01-011 - Map host roles: server rules (Backend)</a></li><li><a href='#612-us-idn01-012-encryption-platform-rules-backend'>6.12 US-IDN01-012 - Encryption: platform rules (Backend)</a></li><li><a href='#613-us-idn01-013-secure-links-server-rules-backend'>6.13 US-IDN01-013 - Secure links: server rules (Backend)</a></li><li><a href='#614-us-idn01-014-ip-allow-listing-network-controls-platform-rules-backend'>6.14 US-IDN01-014 - IP allow-listing &amp; network controls: platform rules (Backend)</a></li><li><a href='#615-us-idn01-015-check-access-input-limits-and-audit-of-sign-in-users-roles-keys-and-security-settings-end-to-end-integration'>6.15 US-IDN01-015 - Check access, input limits and audit of sign-in, users, roles, keys and security settings end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a></li><li><a href='#13-differences-found-while-building-release-r7-sprint-s12-14-dec-2026'>13. Differences found while building (Release R7, Sprint S12; 14 Dec 2026)</a></li></ul></nav><div class='wrap'><h1 id="lld-epic-idn-01-sign-in-users-roles-keys-and-security-settings">LLD - EPIC-IDN-01 Sign-in, users, roles, keys and security settings</h1>
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-IDN-01 Identity, access and security</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-idn01-001-lgn-01-screen-frontend'>6.1 US-IDN01-001 - LGN-01 screen (Frontend)</a></li><li><a href='#62-us-idn01-002-users-and-roles-screen-frontend'>6.2 US-IDN01-002 - Users and Roles screen (Frontend)</a></li><li><a href='#63-us-idn01-003-sign-in-and-application-keys-screen-frontend'>6.3 US-IDN01-003 - Sign-in and Application Keys screen (Frontend)</a></li><li><a href='#64-us-idn01-004-security-settings-screen-frontend'>6.4 US-IDN01-004 - Security Settings screen (Frontend)</a></li><li><a href='#65-us-idn01-005-users-and-roles-screen-frontend'>6.5 US-IDN01-005 - Users and Roles screen (Frontend)</a></li><li><a href='#66-us-idn01-006-sign-in-and-application-keys-screen-frontend'>6.6 US-IDN01-006 - Sign-in and Application Keys screen (Frontend)</a></li><li><a href='#67-us-idn01-007-application-authentication-server-rules-backend'>6.7 US-IDN01-007 - Application authentication: server rules (Backend)</a></li><li><a href='#68-us-idn01-008-user-identity-federation-server-rules-backend'>6.8 US-IDN01-008 - User identity federation: server rules (Backend)</a></li><li><a href='#69-us-idn01-009-role-based-access-control-server-rules-backend'>6.9 US-IDN01-009 - Role-based access control: server rules (Backend)</a></li><li><a href='#610-us-idn01-010-fine-grained-permissions-server-rules-backend'>6.10 US-IDN01-010 - Fine-grained permissions: server rules (Backend)</a></li><li><a href='#611-us-idn01-011-map-host-roles-server-rules-backend'>6.11 US-IDN01-011 - Map host roles: server rules (Backend)</a></li><li><a href='#612-us-idn01-012-encryption-platform-rules-backend'>6.12 US-IDN01-012 - Encryption: platform rules (Backend)</a></li><li><a href='#613-us-idn01-013-secure-links-server-rules-backend'>6.13 US-IDN01-013 - Secure links: server rules (Backend)</a></li><li><a href='#614-us-idn01-014-ip-allow-listing-network-controls-platform-rules-backend'>6.14 US-IDN01-014 - IP allow-listing &amp; network controls: platform rules (Backend)</a></li><li><a href='#615-us-idn01-015-check-access-input-limits-and-audit-of-sign-in-users-roles-keys-and-security-settings-end-to-end-integration'>6.15 US-IDN01-015 - Check access, input limits and audit of sign-in, users, roles, keys and security settings end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a></li><li><a href='#13-differences-found-while-building-release-r7-sprint-s12-14-dec-2026'>13. Differences found while building (Release R7, Sprint S12; 14 Dec 2026)</a><ul><li><a href='#132-release-r7-sprint-s13-14-dec-2026'>13.2 Release R7, Sprint S13; 14 Dec 2026</a></li></ul></li></ul></nav><div class='wrap'><h1 id="lld-epic-idn-01-sign-in-users-roles-keys-and-security-settings">LLD - EPIC-IDN-01 Sign-in, users, roles, keys and security settings</h1>
 <p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
 <h2 id="1-purpose-scope-and-status">1. Purpose, scope and status</h2>
 <p>This design turns the user stories of <strong>EPIC-IDN-01</strong> into classes, methods and files, so that sub-tasks can be written without a new design discussion. It does not repeat the stories or the contracts; it names them.</p>
@@ -2360,6 +2360,54 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <tr>
 <td>Not built here</td>
 <td>Making, listing and revoking keys (US-IDN01-009); real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failures</td>
+<td>Later stories</td>
+</tr>
+</tbody>
+</table>
+<h3 id="132-release-r7-sprint-s13-14-dec-2026">13.2 Release R7, Sprint S13; 14 Dec 2026</h3>
+<p>Story US-IDN01-009 (role-based access control, server rules; API-ACC-01 to 07) was built. Eight pseudo-code files were replaced by the built code (before-copies in <code>archive/</code>). Correction to the Sprint S12 note above: making, listing, rotating and revoking application keys (API-ACC-09 to 12) are owned by epic DEV-01, not by US-IDN01-009.</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Added or decided</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tables (Sprint S13)</td>
+<td>New migration <code>users_roles</code>: <code>users</code> (email unique per tenant, ignoring case), <code>roles</code> (tenant optional, <code>standard</code>, <code>scope</code> platform or tenant, <code>rights</code> list; name unique per owner), <code>user_roles</code> (join table, removed with the user or role). Seeds six standard roles with fixed ids (Platform Admin, Tenant Admin, Reviewer, Publisher, Viewer, Contributor)</td>
+<td>The data dictionary names <code>users</code> and <code>roles</code>; a join table lets the database keep links true instead of a JSON list of role ids</td>
+</tr>
+<tr>
+<td><code>rbac-rules.ts</code></td>
+<td>Catalogue of 15 <code>resource:action</code> rights, the standard roles, field rules, list checks (<code>listProblems</code>), <code>rightsAbove</code></td>
+<td>Shared by service and DTO; the catalogue and the standard roles' rights are suggestions pending CQ-03</td>
+</tr>
+<tr>
+<td>RoleBasedAccessControlService and RbacContext</td>
+<td>list, make, change and delete roles; list and read users; set a user's roles. Nobody gives rights they do not hold; a platform-scope role is never assignable by a tenant administrator; a tenant keeps one active Tenant Admin; standard roles are fixed; sessions of holders are ended after the commit through <code>UserSessionsPort</code>; change and audit row in one transaction; refusals audited with field names only</td>
+<td>AC-IDN-07 and the story's safeguards</td>
+</tr>
+<tr>
+<td>Controller and routes</td>
+<td><code>GET/POST /api/v1/access/roles</code>, <code>PUT/DELETE /api/v1/access/roles/{role_id}</code>, <code>GET /api/v1/access/users</code>, <code>GET /api/v1/access/users/{user_id}</code>, <code>PUT /api/v1/access/users/{user_id}/roles</code>; rights <code>access:read</code> and <code>access:manage</code>; 201 on create, 204 on delete</td>
+<td>Contract API-ACC-01 to 07</td>
+</tr>
+<tr>
+<td>Test mode</td>
+<td><code>TestModeUsers</code> seeds three users per tenant (admin, reviewer, viewer @tenant.test) on the first users list; the session port is an in-memory stand-in; A4 test sessions carry the two access rights, A3 none</td>
+<td>Users are made by the federation story, not here</td>
+</tr>
+<tr>
+<td>Errors</td>
+<td>New codes: <code>ROLE_NOT_FOUND</code> (404), <code>USER_NOT_FOUND</code> (404), <code>STANDARD_ROLE_FIXED</code> (422)</td>
+<td>Standard error answers of the contract</td>
+</tr>
+<tr>
+<td>Not built here</td>
+<td>Making users; real session ending; 429; the permissions list (US-IDN01-010); screens</td>
 <td>Later stories</td>
 </tr>
 </tbody>

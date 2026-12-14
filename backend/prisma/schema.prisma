@@ -39,6 +39,8 @@ model Tenant {
   workspaces          Workspace[]
   keys                TenantKey[]
   applicationKeys     ApplicationKey[]
+  users               User[]
+  roles               Role[]
 
   @@index([createdAt, id])
   @@map("tenants")
@@ -126,4 +128,58 @@ model ApplicationKey {
 
   @@index([tenantId, createdAt, id])
   @@map("application_keys")
+}
+
+// People known to the platform (HLD A.M2). Made when a person first signs in (federation story); here they are read and given roles.
+// `role_ids` of the HLD data dictionary is held as the table `user_roles` (a join), so a role cannot be given twice or outlive its row.
+model User {
+  id              String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId        String     @map("tenant_id") @db.Uuid
+  email           String
+  displayName     String?    @map("display_name")
+  identitySubject String?    @map("identity_subject")
+  status          String
+  lastSignInAt    DateTime?  @map("last_sign_in_at") @db.Timestamptz(6)
+  createdAt       DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdBy       String     @map("created_by") @db.Uuid
+  updatedAt       DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedBy       String     @map("updated_by") @db.Uuid
+  tenant          Tenant     @relation(fields: [tenantId], references: [id])
+  roles           UserRole[]
+
+  @@index([tenantId, createdAt, id])
+  @@map("users")
+}
+
+// Standard roles (tenant_id empty, `standard` true) are shared by every tenant; a custom role belongs to one tenant.
+// `scope` is `platform` for the Platform Admin role, which no tenant administrator may give. `rights` is a list of text `resource:action`.
+model Role {
+  id        String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId  String?    @map("tenant_id") @db.Uuid
+  name      String
+  standard  Boolean    @default(false)
+  scope     String
+  rights    Json
+  createdAt DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdBy String     @map("created_by") @db.Uuid
+  updatedAt DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedBy String     @map("updated_by") @db.Uuid
+  tenant    Tenant?    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  users     UserRole[]
+
+  @@index([tenantId, createdAt, id])
+  @@map("roles")
+}
+
+model UserRole {
+  userId    String   @map("user_id") @db.Uuid
+  roleId    String   @map("role_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdBy String   @map("created_by") @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      Role     @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+  @@index([roleId])
+  @@map("user_roles")
 }

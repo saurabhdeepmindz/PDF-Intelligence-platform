@@ -3,103 +3,55 @@
  * @module  EPIC-IDN-01 Sign-in, users, roles, keys and security settings
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * The contract of the user and role records. In plain words: what the user and role calls need to read and write, always inside one tenant.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md
  * @lld-file      docs/modules/IDN/lld/EPIC-IDN-01/LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md
  * @pseudo-source docs/modules/IDN/lld/EPIC-IDN-01/pseudo-code/backend/libs/identity/src/repositories/role-based-access-control/contract.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-IDN01-009
- * @subtask ST-IDN01-009-BE-03
- */
-
-/**
- * RoleBasedAccessControlRepository
- * The only code that touches PostgreSQL for these records.
- * In plain words: this reads and saves the records and nothing else does.
- *
- * @rtm      epic EPIC-IDN-01; stories US-IDN01-009; workflows W24, W25; frd FR-161.1, FR-161.2, FR-161.3, FR-161.4, FR-161.5; contracts none
  * @story    US-IDN01-009
- * @contract none
- * @ac       AC-IDN-06, AC-IDN-07, AC-IDN-08, AC-SEC-PADM-07-01, AC-SEC-PADM-07-02, AC-SEC-PADM-07-03, AC-SEC-PADM-07-04, AC-SEC-PADM-07-05, AC-SEC-TADM-07-01, AC-SEC-TADM-07-02, AC-SEC-TADM-07-03, AC-SEC-TADM-07-04
+ * @ac       AC-IDN-06, AC-IDN-07, AC-IDN-08, AC-SEC-IDN-05, AC-SEC-PADM-07-01, AC-SEC-PADM-07-02, AC-SEC-PADM-07-03, AC-SEC-PADM-07-04
+ * @contract API-ACC-01, API-ACC-02, API-ACC-03, API-ACC-04, API-ACC-05, API-ACC-06, API-ACC-07
+ * @subtask  ST-IDN01-009-BE-03
  */
-export class RoleBasedAccessControlRepository {
-  /**
-   * Find.
-   * In plain words: this reads and saves the records and nothing else does; this step is "find".
-   *
-   * @story    US-IDN01-009
-   * @subtask  ST-IDN01-009-BE-03
-   * @contract none
-   * @ac       AC-IDN-06, AC-IDN-07, AC-IDN-08
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  find(input: unknown): unknown {
-    // TODO: Read one row; the tenant filter is added by the base repository
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * List.
-   * In plain words: this reads and saves the records and nothing else does; this step is "list".
-   *
-   * @story    US-IDN01-009
-   * @subtask  ST-IDN01-009-BE-03
-   * @contract API-ACC-08
-   * @ac       AC-IDN-06, AC-IDN-07, AC-IDN-08
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  list(input: unknown): unknown {
-    // TODO: Read a page of rows of this tenant only; stable order; cursor
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+/** A handle on one open database transaction; only the repository looks inside it. */
+export interface IdentityTx { readonly kind: 'identity-tx' }
 
-  /**
-   * Save.
-   * In plain words: this reads and saves the records and nothing else does; this step is "save".
-   *
-   * @story    US-IDN01-009
-   * @subtask  ST-IDN01-009-BE-03
-   * @contract none
-   * @ac       AC-IDN-06, AC-IDN-07, AC-IDN-08
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  save(input: unknown): unknown {
-    // TODO: Write the row inside the caller's transaction; return the saved row
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+export interface RoleRecord { id: string; tenantId?: string; name: string; standard: boolean; scope: 'platform' | 'tenant'; rights: string[]; createdAt: Date; updatedAt: Date }
+export interface RoleToSave { id?: string; tenantId: string; name?: string; rights?: string[]; actorId: string }
+export interface UserRecord {
+  id: string; tenantId: string; email: string; displayName?: string; status: 'active' | 'disabled';
+  roleIds: string[]; lastSignInAt?: Date; createdAt: Date;
+}
+export interface UserToSave { tenantId: string; email: string; displayName?: string; identitySubject?: string; status?: 'active' | 'disabled'; actorId: string }
+export interface UserListOptions { tenantId: string; limit: number; cursor?: string; status?: 'active' | 'disabled' }
+export interface UserPage { items: UserRecord[]; nextCursor?: string }
 
-  /**
-   * Remove.
-   * In plain words: this reads and saves the records and nothing else does; this step is "remove".
-   *
-   * @story    US-IDN01-009
-   * @subtask  ST-IDN01-009-BE-03
-   * @contract none
-   * @ac       AC-IDN-06, AC-IDN-07, AC-IDN-08
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  remove(input: unknown): unknown {
-    // TODO: Mark the row removed (soft delete) in the caller's transaction
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
-
+export interface RoleBasedAccessControlRepository {
+  inTransaction<T>(work: (tx: IdentityTx) => Promise<T>): Promise<T>;
+  /** The standard roles and this tenant's custom roles, standard first. */
+  listRoles(tenantId: string, tx?: IdentityTx): Promise<RoleRecord[]>;
+  /** One role the tenant can see (standard, or custom of this tenant); undefined otherwise. */
+  findRole(tenantId: string, id: string, tx?: IdentityTx): Promise<RoleRecord | undefined>;
+  /** Make or change a custom role; throws ROLE_NAME_TAKEN or ROLE_NOT_FOUND. */
+  saveRole(tx: IdentityTx, input: RoleToSave): Promise<RoleRecord>;
+  /** Delete a custom role of this tenant and return the ids of the users who held it; throws ROLE_NOT_FOUND. */
+  removeRole(tx: IdentityTx, tenantId: string, id: string): Promise<string[]>;
+  /** Ids of this tenant's users who hold the role. */
+  usersWithRole(tenantId: string, roleId: string, tx?: IdentityTx): Promise<string[]>;
+  findUser(tenantId: string, id: string, tx?: IdentityTx): Promise<UserRecord | undefined>;
+  listUsers(options: UserListOptions): Promise<UserPage>;
+  /** Replace the roles of one user of this tenant; throws USER_NOT_FOUND. */
+  setUserRoles(tx: IdentityTx, tenantId: string, userId: string, roleIds: string[], actorId: string): Promise<UserRecord>;
+  /** How many active users of this tenant hold the role, not counting `exceptUserId`. */
+  countActiveHolders(tenantId: string, roleId: string, exceptUserId: string, tx?: IdentityTx): Promise<number>;
+  /** Make a user (used by the sign-in story and the tests). */
+  saveUser(input: UserToSave): Promise<UserRecord>;
 }
