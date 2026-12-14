@@ -662,3 +662,16 @@ Story US-PIP01-005 (predefined pipelines, server rules) was built. The skeleton 
 | Routes and rights | `GET /api/v1/pipelines`, `GET /api/v1/pipelines/{pipeline_id}`, `POST /api/v1/pipelines/{pipeline_id}/runs` (202); rights pipelines:read and pipelines:run | API-PIP-01, 02, 05 |
 | Documentation | `docs/modules/PIP/ready-made-pipelines.md`, checked by a test against the list in code | AC-PIP-02 |
 | Not built here | Document check, queue and workers, copy and change, job routes, the Python step | Document module, PIP stories 006 to 012 |
+
+### 13.2 Release R17, Sprint S32; 14 Dec 2026
+
+Story US-PIP01-006 (configurable pipelines, server rules) was built. The skeleton files for the service, controller, DTO and repository were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Steps as settings | Migration: each step of a pipeline is `{step, enabled, options}`, the list order is the run order; the ready-made pipelines were converted; the database checks that a step is an object | AC-PIP-04, 05 |
+| `pipeline-rules.ts` | Options of each step (suggested), `checkConfigure` (switches, options, order rules on the steps that are on, reasons told), `checkCopy`, `sameSettings` | AC-PIP-04, 05, AC-SEC-PIP-02 |
+| ConfigurablePipelinesService | Copy (own copy, version 1, source remembered, name unique per tenant without regard to capitals, up to 50), configure (own pipelines only, ready-made read-only, new version when the steps change, no silent overwrite), audited and idempotent | AC-PIP-04, 05, 06, AC-SEC-PIP-01, 02, 04 |
+| Routes and rights | `PUT /api/v1/pipelines/{pipeline_id}` (200), `POST /api/v1/pipelines/{pipeline_id}/copy` (201); right pipelines:configure | API-PIP-04, 03 |
+| Jobs | Only the enabled steps become the steps of a job; the job keeps the version | AC-PIP-05 |
+| Not built here | Routing rules, profiles, the Python step | PIP stories 011 and later |

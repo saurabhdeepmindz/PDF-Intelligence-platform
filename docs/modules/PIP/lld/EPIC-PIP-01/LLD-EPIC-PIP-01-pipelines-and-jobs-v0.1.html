@@ -13,7 +13,7 @@ nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 1
 nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
-.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-PIP-01 Pipelines, profiles, jobs and processing logs</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-pip01-001-pipelines-and-profiles-screen-frontend'>6.1 US-PIP01-001 - Pipelines and Profiles screen (Frontend)</a></li><li><a href='#62-us-pip01-002-jobs-and-logs-screen-frontend'>6.2 US-PIP01-002 - Jobs and Logs screen (Frontend)</a></li><li><a href='#63-us-pip01-003-pipelines-and-profiles-screen-frontend'>6.3 US-PIP01-003 - Pipelines and Profiles screen (Frontend)</a></li><li><a href='#64-us-pip01-004-jobs-and-logs-screen-frontend'>6.4 US-PIP01-004 - Jobs and Logs screen (Frontend)</a></li><li><a href='#65-us-pip01-005-predefined-pipelines-server-rules-backend'>6.5 US-PIP01-005 - Predefined pipelines: server rules (Backend)</a></li><li><a href='#66-us-pip01-006-configurable-pipelines-server-rules-backend'>6.6 US-PIP01-006 - Configurable pipelines: server rules (Backend)</a></li><li><a href='#67-us-pip01-007-asynchronous-job-processing-server-rules-backend'>6.7 US-PIP01-007 - Asynchronous job processing: server rules (Backend)</a></li><li><a href='#68-us-pip01-008-error-handling-retry-server-rules-backend'>6.8 US-PIP01-008 - Error handling &amp; retry: server rules (Backend)</a></li><li><a href='#69-us-pip01-009-priority-scheduling-server-rules-backend'>6.9 US-PIP01-009 - Priority &amp; scheduling: server rules (Backend)</a></li><li><a href='#610-us-pip01-010-custom-steps-plug-ins-platform-rules-backend'>6.10 US-PIP01-010 - Custom steps / plug-ins: platform rules (Backend)</a></li><li><a href='#611-us-pip01-011-conditional-routing-server-rules-backend'>6.11 US-PIP01-011 - Conditional routing: server rules (Backend)</a></li><li><a href='#612-us-pip01-012-processing-logs-server-rules-backend'>6.12 US-PIP01-012 - Processing logs: server rules (Backend)</a></li><li><a href='#613-us-pip01-013-check-access-input-limits-and-audit-of-pipelines-profiles-jobs-and-processing-logs-end-to-end-integration'>6.13 US-PIP01-013 - Check access, input limits and audit of pipelines, profiles, jobs and processing logs end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a></li><li><a href='#13-differences-found-while-building'>13. Differences found while building</a><ul><li><a href='#131-release-r17-sprint-s31-14-dec-2026'>13.1 Release R17, Sprint S31; 14 Dec 2026</a></li></ul></li></ul></nav><div class='wrap'><h1 id="lld-epic-pip-01-pipelines-profiles-jobs-and-processing-logs">LLD - EPIC-PIP-01 Pipelines, profiles, jobs and processing logs</h1>
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-PIP-01 Pipelines, profiles, jobs and processing logs</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-pip01-001-pipelines-and-profiles-screen-frontend'>6.1 US-PIP01-001 - Pipelines and Profiles screen (Frontend)</a></li><li><a href='#62-us-pip01-002-jobs-and-logs-screen-frontend'>6.2 US-PIP01-002 - Jobs and Logs screen (Frontend)</a></li><li><a href='#63-us-pip01-003-pipelines-and-profiles-screen-frontend'>6.3 US-PIP01-003 - Pipelines and Profiles screen (Frontend)</a></li><li><a href='#64-us-pip01-004-jobs-and-logs-screen-frontend'>6.4 US-PIP01-004 - Jobs and Logs screen (Frontend)</a></li><li><a href='#65-us-pip01-005-predefined-pipelines-server-rules-backend'>6.5 US-PIP01-005 - Predefined pipelines: server rules (Backend)</a></li><li><a href='#66-us-pip01-006-configurable-pipelines-server-rules-backend'>6.6 US-PIP01-006 - Configurable pipelines: server rules (Backend)</a></li><li><a href='#67-us-pip01-007-asynchronous-job-processing-server-rules-backend'>6.7 US-PIP01-007 - Asynchronous job processing: server rules (Backend)</a></li><li><a href='#68-us-pip01-008-error-handling-retry-server-rules-backend'>6.8 US-PIP01-008 - Error handling &amp; retry: server rules (Backend)</a></li><li><a href='#69-us-pip01-009-priority-scheduling-server-rules-backend'>6.9 US-PIP01-009 - Priority &amp; scheduling: server rules (Backend)</a></li><li><a href='#610-us-pip01-010-custom-steps-plug-ins-platform-rules-backend'>6.10 US-PIP01-010 - Custom steps / plug-ins: platform rules (Backend)</a></li><li><a href='#611-us-pip01-011-conditional-routing-server-rules-backend'>6.11 US-PIP01-011 - Conditional routing: server rules (Backend)</a></li><li><a href='#612-us-pip01-012-processing-logs-server-rules-backend'>6.12 US-PIP01-012 - Processing logs: server rules (Backend)</a></li><li><a href='#613-us-pip01-013-check-access-input-limits-and-audit-of-pipelines-profiles-jobs-and-processing-logs-end-to-end-integration'>6.13 US-PIP01-013 - Check access, input limits and audit of pipelines, profiles, jobs and processing logs end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a></li><li><a href='#13-differences-found-while-building'>13. Differences found while building</a><ul><li><a href='#131-release-r17-sprint-s31-14-dec-2026'>13.1 Release R17, Sprint S31; 14 Dec 2026</a></li><li><a href='#132-release-r17-sprint-s32-14-dec-2026'>13.2 Release R17, Sprint S32; 14 Dec 2026</a></li></ul></li></ul></nav><div class='wrap'><h1 id="lld-epic-pip-01-pipelines-profiles-jobs-and-processing-logs">LLD - EPIC-PIP-01 Pipelines, profiles, jobs and processing logs</h1>
 <p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
 <h2 id="1-purpose-scope-and-status">1. Purpose, scope and status</h2>
 <p>This design turns the user stories of <strong>EPIC-PIP-01</strong> into classes, methods and files, so that sub-tasks can be written without a new design discussion. It does not repeat the stories or the contracts; it names them.</p>
@@ -2009,6 +2009,49 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>Not built here</td>
 <td>Document check, queue and workers, copy and change, job routes, the Python step</td>
 <td>Document module, PIP stories 006 to 012</td>
+</tr>
+</tbody>
+</table>
+<h3 id="132-release-r17-sprint-s32-14-dec-2026">13.2 Release R17, Sprint S32; 14 Dec 2026</h3>
+<p>Story US-PIP01-006 (configurable pipelines, server rules) was built. The skeleton files for the service, controller, DTO and repository were replaced by the built code (before-copies in <code>archive/</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Added or decided</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steps as settings</td>
+<td>Migration: each step of a pipeline is <code>{step, enabled, options}</code>, the list order is the run order; the ready-made pipelines were converted; the database checks that a step is an object</td>
+<td>AC-PIP-04, 05</td>
+</tr>
+<tr>
+<td><code>pipeline-rules.ts</code></td>
+<td>Options of each step (suggested), <code>checkConfigure</code> (switches, options, order rules on the steps that are on, reasons told), <code>checkCopy</code>, <code>sameSettings</code></td>
+<td>AC-PIP-04, 05, AC-SEC-PIP-02</td>
+</tr>
+<tr>
+<td>ConfigurablePipelinesService</td>
+<td>Copy (own copy, version 1, source remembered, name unique per tenant without regard to capitals, up to 50), configure (own pipelines only, ready-made read-only, new version when the steps change, no silent overwrite), audited and idempotent</td>
+<td>AC-PIP-04, 05, 06, AC-SEC-PIP-01, 02, 04</td>
+</tr>
+<tr>
+<td>Routes and rights</td>
+<td><code>PUT /api/v1/pipelines/{pipeline_id}</code> (200), <code>POST /api/v1/pipelines/{pipeline_id}/copy</code> (201); right pipelines:configure</td>
+<td>API-PIP-04, 03</td>
+</tr>
+<tr>
+<td>Jobs</td>
+<td>Only the enabled steps become the steps of a job; the job keeps the version</td>
+<td>AC-PIP-05</td>
+</tr>
+<tr>
+<td>Not built here</td>
+<td>Routing rules, profiles, the Python step</td>
+<td>PIP stories 011 and later</td>
 </tr>
 </tbody>
 </table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>

@@ -3,103 +3,39 @@
  * @module  EPIC-PIP-01 Pipelines, profiles, jobs and processing logs
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * The contract of the tenant pipelines. In plain words: what the service may ask of the database to make and change a tenant pipeline, and nothing more.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-PIP-01-pipelines-and-jobs-v0.1.md
  * @lld-file      docs/modules/PIP/lld/EPIC-PIP-01/LLD-EPIC-PIP-01-pipelines-and-jobs-v0.1.md
  * @pseudo-source docs/modules/PIP/lld/EPIC-PIP-01/pseudo-code/backend/libs/tenancy/src/repositories/configurable-pipelines/contract.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-PIP01-006
- * @subtask ST-PIP01-006-BE-03
- */
-
-/**
- * ConfigurablePipelinesRepository
- * The only code that touches PostgreSQL for these records.
- * In plain words: this reads and saves the records and nothing else does.
- *
- * @rtm      epic EPIC-PIP-01; stories US-PIP01-006; workflows W19, W20; frd FR-136.1, FR-136.2, FR-136.3, FR-136.4, FR-136.5; contracts none
  * @story    US-PIP01-006
- * @contract none
  * @ac       AC-PIP-04, AC-PIP-05, AC-PIP-06, AC-SEC-PIP-01, AC-SEC-PIP-02, AC-SEC-PIP-03, AC-SEC-PIP-04
+ * @contract API-PIP-04, API-PIP-03
+ * @subtask  ST-PIP01-006-BE-03
  */
-export class ConfigurablePipelinesRepository {
-  /**
-   * Find.
-   * In plain words: this reads and saves the records and nothing else does; this step is "find".
-   *
-   * @story    US-PIP01-006
-   * @subtask  ST-PIP01-006-BE-03
-   * @contract none
-   * @ac       AC-PIP-04, AC-PIP-05, AC-PIP-06
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  find(input: unknown): unknown {
-    // TODO: Read one row; the tenant filter is added by the base repository
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * List.
-   * In plain words: this reads and saves the records and nothing else does; this step is "list".
-   *
-   * @story    US-PIP01-006
-   * @subtask  ST-PIP01-006-BE-03
-   * @contract API-JOB-01
-   * @ac       AC-PIP-04, AC-PIP-05, AC-PIP-06
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  list(input: unknown): unknown {
-    // TODO: Read a page of rows of this tenant only; stable order; cursor
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * Save.
-   * In plain words: this reads and saves the records and nothing else does; this step is "save".
-   *
-   * @story    US-PIP01-006
-   * @subtask  ST-PIP01-006-BE-03
-   * @contract none
-   * @ac       AC-PIP-04, AC-PIP-05, AC-PIP-06
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  save(input: unknown): unknown {
-    // TODO: Write the row inside the caller's transaction; return the saved row
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+import type { StepSetting } from '../../pipeline-rules';
+import type { PipelineRecord } from '../predefined-pipelines';
 
-  /**
-   * Remove.
-   * In plain words: this reads and saves the records and nothing else does; this step is "remove".
-   *
-   * @story    US-PIP01-006
-   * @subtask  ST-PIP01-006-BE-03
-   * @contract none
-   * @ac       AC-PIP-04, AC-PIP-05, AC-PIP-06
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  remove(input: unknown): unknown {
-    // TODO: Mark the row removed (soft delete) in the caller's transaction
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+export interface ConfigurableTx { readonly kind: 'configurable-tx' }
+export interface PipelineToCreate { tenantId: string; name: string; description: string; steps: StepSetting[]; copyOf?: string; actorId: string }
+export interface PipelineChange { name?: string; description?: string; steps?: StepSetting[]; version: number; actorId: string }
 
+export interface ConfigurablePipelinesRepository {
+  inTransaction<T>(work: (tx: ConfigurableTx) => Promise<T>): Promise<T>;
+  find(id: string, tx?: ConfigurableTx): Promise<PipelineRecord | undefined>;
+  /** Is the name used by another pipeline of the owner (capital letters do not matter)? */
+  nameTaken(scopeKey: string, name: string, exceptId?: string, tx?: ConfigurableTx): Promise<boolean>;
+  countOwn(scopeKey: string, tx?: ConfigurableTx): Promise<number>;
+  create(tx: ConfigurableTx, input: PipelineToCreate): Promise<PipelineRecord>;
+  /** Change a tenant pipeline that is still at `expectedVersion`; `undefined` when it has moved on or is ready-made. */
+  update(tx: ConfigurableTx, id: string, expectedVersion: number, change: PipelineChange): Promise<PipelineRecord | undefined>;
 }

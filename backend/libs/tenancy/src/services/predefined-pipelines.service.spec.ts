@@ -18,7 +18,7 @@
 
 
 import { RequestValidator } from '@pdf/security';
-import { READY_MADE } from '../pipeline-rules';
+import { READY_MADE, plain } from '../pipeline-rules';
 import { InMemoryPipelines } from '../testing/in-memory-pipelines';
 import { PredefinedPipelinesService } from './predefined-pipelines.service';
 
@@ -34,7 +34,7 @@ const THEIRS = '00000000-0000-4000-9000-0000000000c2';
 
 function build(opts: { status?: string; missing?: string[]; auditFails?: boolean; queueFails?: boolean } = {}) {
   const repo = new InMemoryPipelines();
-  const own = (id: string, tenant: string, name: string) => repo.pipelines.set(id, { id, scopeKey: tenant, name, description: 'A copy.', steps: ['validate', 'extract'], predefined: false, version: 3, copyOf: READY, updatedAt: new Date() });
+  const own = (id: string, tenant: string, name: string) => repo.pipelines.set(id, { id, scopeKey: tenant, name, description: 'A copy.', steps: plain(['validate', 'extract']), predefined: false, version: 3, copyOf: READY, updatedAt: new Date() });
   own(MINE, T1.tenantId, 'mine'); own(THEIRS, T2.tenantId, 'theirs');
   const rows: Record<string, unknown>[] = [];
   const queued: { jobId: string }[] = [];
@@ -75,7 +75,7 @@ describe('PredefinedPipelinesService list and get', () => {
   });
   it('gets a ready-made pipeline with its steps in order, and its own', async () => {
     const s = build();
-    expect(await s.service.getPipeline(T1, idOf(READY))).toMatchObject({ name: 'scanned', steps: ['validate', 'ocr', 'extract', 'structure'], predefined: true });
+    expect(await s.service.getPipeline(T1, idOf(READY))).toMatchObject({ name: 'scanned', steps: plain(['validate', 'ocr', 'extract', 'structure']), predefined: true });
     expect((await s.service.getPipeline(T1, idOf(MINE))).name).toBe('mine');
   });
   it('another tenant pipeline, a platform administrator asking for a tenant pipeline and an unknown identifier are all not found, and the refusal is audited', async () => {
@@ -112,7 +112,7 @@ describe('PredefinedPipelinesService run', () => {
     const s = build();
     await s.service.runPipeline(T1, idOf(MINE), { document_ids: [D(1)] });
     const p = s.repo.pipelines.get(MINE);
-    if (p) { p.version = 4; p.steps = ['validate', 'ocr', 'extract']; }
+    if (p) { p.version = 4; p.steps = plain(['validate', 'ocr', 'extract']); }
     expect(s.repo.jobs[0]).toMatchObject({ pipelineVersion: 3, steps: [{ step: 'validate' }, { step: 'extract' }] });
     expect((await s.service.runPipeline(T1, idOf(MINE), { document_ids: [D(2)] })).pipelineVersion).toBe(4);
   });

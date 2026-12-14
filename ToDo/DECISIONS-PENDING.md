@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 80 rows (40 pending, 40 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 81 rows (40 pending, 41 suggested).
 
 ## Design decisions
 
@@ -41,6 +41,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-174 | {blue}Golden set design: sets owned by the platform or one tenant (the tenant keeps its own), test text only, 1 to 100 documents; a run is queued once at a time and finished by the AI gateway; accuracy is the average share of expected values found, in thousandths; a document is worse when it scores lower than in the last finished run{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-176 | {blue}Guardrail design: the platform sets a floor, a tenant can only make it stricter (block beats flag); four kinds of content and four kinds of personal detail; hidden instructions flag the document by default; masking and the instruction search apply to text going to the AI, filters both ways; the audit trail holds kinds and counts, never the text{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-179 | {blue}Pipeline design: four ready-made pipelines (standard, scanned, reviewed, scanned-reviewed) over six steps with order rules; a job keeps the pipeline version it started on; a run takes 1 to 50 documents and makes one job per document; a platform administrator cannot run (no tenant){/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-181 | {blue}Configuration design: only a tenant copies and changes pipelines (a platform administrator has no tenant, ready-made pipelines change with a release); steps are saved as settings (step, enabled, options) in run order; a change of the steps is a new version, a rename is not; a small list of step options{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 

@@ -33,7 +33,7 @@ import type { PipelineView, PipelineRunView } from '@pdf/tenancy';
  */
 export class PredefinedPipelinesDto {
   static toResponse(p: PipelineView): Record<string, unknown> {
-    return { id: p.id, name: p.name, description: p.description, steps: p.steps, predefined: p.predefined, version: p.version, scope: p.scope, copy_of: p.copyOf ?? null, updated_at: p.updatedAt.toISOString() };
+    return { id: p.id, name: p.name, description: p.description, steps: p.steps.map((s) => ({ step: s.step, enabled: s.enabled, options: s.options })), predefined: p.predefined, version: p.version, scope: p.scope, copy_of: p.copyOf ?? null, updated_at: p.updatedAt.toISOString() };
   }
 
   static toRunResponse(r: PipelineRunView): Record<string, unknown> {

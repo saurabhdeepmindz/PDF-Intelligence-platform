@@ -23,7 +23,7 @@
 
 
 import type { Prisma, PrismaClient } from '@pdf/db';
-import type { StepCode } from '../../pipeline-rules';
+import type { StepCode, StepSetting } from '../../pipeline-rules';
 import type { JobRecord, JobsToCreate, PipelinePage, PipelineRecord, PipelineTx, PredefinedPipelinesRepository } from './contract';
 
 interface Handle extends PipelineTx { client: Prisma.TransactionClient }
@@ -66,7 +66,7 @@ export class PrismaPredefinedPipelinesRepository implements PredefinedPipelinesR
     const made: JobRecord[] = [];
     for (const documentId of i.documentIds) {
       const row = await client.job.create({
-        data: { tenantId: i.tenantId, pipelineId: i.pipeline.id, pipelineVersion: i.pipeline.version, documentId, requestedBy: i.actorId, steps: { create: i.pipeline.steps.map((step, position) => ({ position, step })) } },
+        data: { tenantId: i.tenantId, pipelineId: i.pipeline.id, pipelineVersion: i.pipeline.version, documentId, requestedBy: i.actorId, steps: { create: i.pipeline.steps.filter((s) => s.enabled).map((s, position) => ({ position, step: s.step })) } },
         include: { steps: { orderBy: { position: 'asc' } } },
       });
       made.push(this.toJob(row));
@@ -75,7 +75,7 @@ export class PrismaPredefinedPipelinesRepository implements PredefinedPipelinesR
   }
 
   private toRecord(r: Row): PipelineRecord {
-    return { id: r.id, scopeKey: r.scopeKey, name: r.name, description: r.description, steps: r.steps as unknown as StepCode[], predefined: r.predefined, version: r.version, copyOf: r.copyOf ?? undefined, updatedAt: r.updatedAt };
+    return { id: r.id, scopeKey: r.scopeKey, name: r.name, description: r.description, steps: r.steps as unknown as StepSetting[], predefined: r.predefined, version: r.version, copyOf: r.copyOf ?? undefined, updatedAt: r.updatedAt };
   }
 
   private toJob(r: JobRow): JobRecord {

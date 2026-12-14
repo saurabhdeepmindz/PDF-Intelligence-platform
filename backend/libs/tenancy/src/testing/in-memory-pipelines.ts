@@ -16,11 +16,11 @@
  */
 
 
-import { READY_MADE } from '../pipeline-rules';
+import { READY_MADE, plain } from '../pipeline-rules';
 import type { JobRecord, JobsToCreate, PipelinePage, PipelineRecord, PipelineTx, PredefinedPipelinesRepository } from '../repositories/predefined-pipelines';
 
 export class InMemoryPipelines implements PredefinedPipelinesRepository {
-  pipelines = new Map<string, PipelineRecord>(READY_MADE.map((p) => [p.id, { id: p.id, scopeKey: 'platform', name: p.name, description: p.description, steps: [...p.steps], predefined: true, version: 1, updatedAt: new Date() }]));
+  pipelines = new Map<string, PipelineRecord>(READY_MADE.map((p) => [p.id, { id: p.id, scopeKey: 'platform', name: p.name, description: p.description, steps: plain(p.steps), predefined: true, version: 1, updatedAt: new Date() }]));
   jobs: JobRecord[] = [];
   private counter = 0;
   async inTransaction<T>(work: (tx: PipelineTx) => Promise<T>): Promise<T> {
@@ -38,7 +38,7 @@ export class InMemoryPipelines implements PredefinedPipelinesRepository {
   async createJobs(_tx: PipelineTx, i: JobsToCreate): Promise<JobRecord[]> {
     const made = i.documentIds.map((documentId): JobRecord => ({
       id: `00000000-0000-4000-9100-${String(++this.counter).padStart(12, '0')}`, tenantId: i.tenantId, pipelineId: i.pipeline.id, pipelineVersion: i.pipeline.version, documentId, state: 'queued',
-      steps: i.pipeline.steps.map((step, position) => ({ position, step, state: 'queued' })), createdAt: new Date(),
+      steps: i.pipeline.steps.filter((s) => s.enabled).map((s, position) => ({ position, step: s.step, state: 'queued' })), createdAt: new Date(),
     }));
     this.jobs.push(...made);
     return made;

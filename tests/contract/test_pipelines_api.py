@@ -28,7 +28,7 @@ def test_TC_PIP01_005_C01_a_tenant_and_the_platform_see_the_four_ready_made_pipe
     t = api.make_tenant()["id"]
     for who in (api.as_admin, lambda m, p, b=None: api.as_tenant(t, m, p, b)):
         got = by_name(api, who)
-        assert {n: got[n]["steps"] for n in READY} == READY
+        assert {n: [s["step"] for s in got[n]["steps"]] for n in READY} == READY
         assert all(got[n]["predefined"] is True and got[n]["scope"] == "platform" and got[n]["description"] for n in READY)
     first = api.as_tenant(t, "GET", PIPES + "?limit=100").json()["data"]
     assert [p["name"] for p in first[:4]] == ["reviewed", "scanned", "scanned-reviewed", "standard"]
@@ -48,7 +48,7 @@ def test_TC_PIP01_005_C03_one_pipeline_is_read_by_its_identifier(api):
     t = api.make_tenant()["id"]
     pid = by_name(api, lambda m, p, b=None: api.as_tenant(t, m, p, b))["scanned"]["id"]
     r = api.as_tenant(t, "GET", f"{PIPES}/{pid}")
-    assert r.status_code == 200 and r.json()["data"]["steps"] == READY["scanned"] and r.json()["data"]["version"] == 1
+    assert r.status_code == 200 and [s["step"] for s in r.json()["data"]["steps"]] == READY["scanned"] and r.json()["data"]["version"] == 1
     assert_error(api.as_tenant(t, "GET", f"{PIPES}/{UNKNOWN_ID}"), 404, "NOT_FOUND")
     assert_error(api.as_tenant(t, "GET", f"{PIPES}/not-an-id"), 422, "VALIDATION_FAILED")
 

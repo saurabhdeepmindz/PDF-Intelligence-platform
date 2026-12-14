@@ -20,7 +20,7 @@
 import { createDatabaseClient } from '@pdf/db';
 import type { PrismaClient } from '@pdf/db';
 import { describeWithDatabase, TEST_DATABASE_URL } from '../../../../db/src/test-database';
-import { READY_MADE } from '../../pipeline-rules';
+import { READY_MADE, plain } from '../../pipeline-rules';
 import { PrismaTenantOnboardingRepository } from '../tenant-onboarding';
 import { PrismaPredefinedPipelinesRepository } from './database';
 
@@ -50,12 +50,12 @@ describeWithDatabase('PrismaPredefinedPipelinesRepository', () => {
 
   it('the four ready-made pipelines are in the database as the rules file says', async () => {
     const rows = await db.pipeline.findMany({ where: { predefined: true }, orderBy: { name: 'asc' } });
-    expect(rows.map((r) => ({ id: r.id, name: r.name, steps: r.steps, scope: r.scopeKey }))).toEqual([...READY_MADE].sort((a, b) => a.name.localeCompare(b.name)).map((p) => ({ id: p.id, name: p.name, steps: p.steps, scope: 'platform' })));
+    expect(rows.map((r) => ({ id: r.id, name: r.name, steps: r.steps, scope: r.scopeKey }))).toEqual([...READY_MADE].sort((a, b) => a.name.localeCompare(b.name)).map((p) => ({ id: p.id, name: p.name, steps: plain(p.steps), scope: 'platform' })));
   });
 
   it('lists the ready-made pipelines first and then the tenant own, and nobody else\'s', async () => {
-    const mine = await db.pipeline.create({ data: { scopeKey: t1, tenantId: t1, name: 'mine', description: 'A copy.', steps: ['validate', 'extract'], createdBy: actor } });
-    await db.pipeline.create({ data: { scopeKey: t2, tenantId: t2, name: 'theirs', description: 'A copy.', steps: ['validate', 'extract'], createdBy: actor } });
+    const mine = await db.pipeline.create({ data: { scopeKey: t1, tenantId: t1, name: 'mine', description: 'A copy.', steps: plain(['validate', 'extract']) as never, createdBy: actor } });
+    await db.pipeline.create({ data: { scopeKey: t2, tenantId: t2, name: 'theirs', description: 'A copy.', steps: plain(['validate', 'extract']) as never, createdBy: actor } });
     const page = await repo.list({ tenantId: t1, limit: 100 });
     const names = page.items.map((p) => p.name);
     expect(names.slice(0, 4)).toEqual(['reviewed', 'scanned', 'scanned-reviewed', 'standard']);
@@ -89,7 +89,7 @@ describeWithDatabase('PrismaPredefinedPipelinesRepository', () => {
   });
 
   it('the database refuses a ready-made pipeline of a tenant, a scope that does not match its tenant, an empty chain, a bad job state and a repeated pipeline name', async () => {
-    const base = { description: 'x', steps: ['validate'] };
+    const base = { description: 'x', steps: plain(['validate']) as never };
     await expect(db.pipeline.create({ data: { ...base, scopeKey: t1, tenantId: t1, name: 'fake-ready', predefined: true } })).rejects.toThrow();
     await expect(db.pipeline.create({ data: { ...base, scopeKey: 'someone', tenantId: t1, name: 'odd' } })).rejects.toThrow();
     await expect(db.pipeline.create({ data: { ...base, steps: [], scopeKey: t1, tenantId: t1, name: 'empty' } })).rejects.toThrow();

@@ -24,7 +24,7 @@
 
 import type { FieldProblem, RequestValidator } from '@pdf/security';
 import { DEFAULT_LIMIT, PIPELINE_RULES, checkRun } from '../pipeline-rules';
-import type { StepCode } from '../pipeline-rules';
+import type { StepSetting } from '../pipeline-rules';
 import type { JobRecord, PipelineRecord, PredefinedPipelinesRepository } from '../repositories/predefined-pipelines';
 import type { TenantFlags } from './model-routing-fallback.service';
 import { PLATFORM_ADMIN } from './tenant-onboarding.types';
@@ -34,12 +34,12 @@ import type { AuditPort, Caller, IdempotencyPort } from './tenant-onboarding.typ
 export interface DocumentLookupPort { exists(tenantId: string, documentId: string): Promise<boolean> }
 /** The queue: hands the new jobs to the workers. A failure leaves the jobs queued in the database. */
 export interface JobQueuePort { enqueue(jobs: { jobId: string; tenantId: string }[]): Promise<void> }
-export interface PipelineView { id: string; name: string; description: string; steps: StepCode[]; predefined: boolean; version: number; scope: 'platform' | 'tenant'; copyOf?: string; updatedAt: Date }
+export interface PipelineView { id: string; name: string; description: string; steps: StepSetting[]; predefined: boolean; version: number; scope: 'platform' | 'tenant'; copyOf?: string; updatedAt: Date }
 export interface PipelineRunView { pipelineId: string; pipelineVersion: number; jobs: { jobId: string; documentId: string; state: string; steps: { position: number; step: string; state: string }[] }[] }
 const ROLES = new Set(['A1', 'A2', 'A3', 'A4']);
 const CLOSED = new Set(['deleting', 'removed']);
 
-const view = (p: PipelineRecord): PipelineView => ({ id: p.id, name: p.name, description: p.description, steps: p.steps, predefined: p.predefined, version: p.version, scope: p.scopeKey === 'platform' ? 'platform' : 'tenant', copyOf: p.copyOf, updatedAt: p.updatedAt });
+export const pipelineView = (p: PipelineRecord): PipelineView => ({ id: p.id, name: p.name, description: p.description, steps: p.steps, predefined: p.predefined, version: p.version, scope: p.scopeKey === 'platform' ? 'platform' : 'tenant', copyOf: p.copyOf, updatedAt: p.updatedAt });
 
 /**
  * PredefinedPipelinesService
@@ -79,7 +79,7 @@ export class PredefinedPipelinesService {
     this.known(caller);
     const q = await this.checked(caller, () => this.validator.validate(PIPELINE_RULES.list, query) as { limit?: number; cursor?: string });
     const page = await this.repo.list({ tenantId: this.tenantOf(caller), limit: q.limit ?? DEFAULT_LIMIT, cursor: q.cursor });
-    return { items: page.items.map(view), nextCursor: page.nextCursor };
+    return { items: page.items.map(pipelineView), nextCursor: page.nextCursor };
   }
 
   /**
@@ -91,7 +91,7 @@ export class PredefinedPipelinesService {
    */
   async getPipeline(caller: Caller, params: unknown): Promise<PipelineView> {
     this.known(caller);
-    return view(await this.visible(caller, await this.pipelineId(caller, params)));
+    return pipelineView(await this.visible(caller, await this.pipelineId(caller, params)));
   }
 
   /**

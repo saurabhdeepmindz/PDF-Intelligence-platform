@@ -38,6 +38,10 @@ export interface ApiAnswer { status: number; body: unknown }
 const KNOWN: Record<string, { status: number; code: string; message: string; field?: { name: string; message: string } }> = {
   NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The tenant was not found.' },
   NETWORK_NOT_ALLOWED: { status: 403, code: 'NETWORK_NOT_ALLOWED', message: 'This network is not allowed to reach this tenant.' },
+  PIPELINE_READ_ONLY: { status: 403, code: 'FORBIDDEN', message: 'A ready-made pipeline cannot be changed. Copy it and change the copy.' },
+  PIPELINE_NAME_TAKEN: { status: 422, code: 'PIPELINE_NAME_TAKEN', message: 'Another pipeline of yours already has this name.', field: { name: 'name', message: 'is already used' } },
+  PIPELINE_LIMIT_REACHED: { status: 422, code: 'PIPELINE_LIMIT_REACHED', message: 'You already keep the most pipelines allowed.', field: { name: 'name', message: 'the limit of pipelines is reached' } },
+  PIPELINE_CHANGED: { status: 409, code: 'CONFLICT', message: 'The pipeline was changed by someone else. Read it again and try again.' },
   PIPELINE_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The pipeline was not found.' },
   GOLDEN_SET_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The golden set was not found.' },
   GOLDEN_NAME_TAKEN: { status: 422, code: 'GOLDEN_NAME_TAKEN', message: 'Another golden set already has this name.', field: { name: 'name', message: 'is already used' } },

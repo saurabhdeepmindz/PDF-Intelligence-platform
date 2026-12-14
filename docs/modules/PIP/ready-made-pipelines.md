@@ -31,3 +31,14 @@ A pipeline is an ordered chain of steps that the platform runs on a document. Th
 1. `GET /api/v1/pipelines` lists the ready-made pipelines and the caller's own, with their steps in order.
 2. `GET /api/v1/pipelines/{pipeline_id}` reads one.
 3. `POST /api/v1/pipelines/{pipeline_id}/runs` with `{"document_ids": [...]}` (1 to 50 documents) starts one job for each document and answers 202. Each job carries its steps and the version of the pipeline it started on, and finishes on that version even if the pipeline is changed later.
+4. `POST /api/v1/pipelines/{pipeline_id}/copy` with `{"name": "..."}` makes a copy that belongs to the tenant (a ready-made pipeline or one of its own can be copied). The copy starts at version 1 and remembers what it was copied from.
+5. `PUT /api/v1/pipelines/{pipeline_id}` changes a copy: its name, its description and the whole list of steps. Each step can be switched on or off, the order is the order of the list, and each step may carry options. A ready-made pipeline cannot be changed (answer 403). The platform refuses steps that cannot work together and says why (for example, a publish step before extraction). Each change of the steps makes a new version; a job that is already running finishes on the version it started on.
+
+### Options of the steps {blue}(suggested){/blue}
+
+| Step | Option | Values |
+|---|---|---|
+| `validate` | `max_pages` | a whole number from 1 to 2000 |
+| `validate` | `max_size_mb` | a whole number from 1 to 200 |
+| `ocr` | `language` | `en`, `hi` or `mixed` |
+| `extract` | `include_tables` | `true` or `false` |

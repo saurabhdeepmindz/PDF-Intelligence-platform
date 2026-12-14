@@ -19,7 +19,7 @@ import { randomBytes } from 'node:crypto';
 import { AuditWriter } from '@pdf/audit-analytics';
 import type { PrismaClient } from '@pdf/db';
 import { RequestValidator, StateGuard } from '@pdf/security';
-import { EvaluationQualityBenchmarksService, GuardrailsService, PrismaGuardrailsRepository, PredefinedPipelinesService, PrismaPredefinedPipelinesRepository, PrismaEvaluationQualityBenchmarksRepository, TokenCostTrackingService, PrismaTokenCostTrackingRepository, PromptLibraryVersioningService, PrismaPromptLibraryVersioningRepository, ModelRoutingFallbackService, OnPremisePrivateModelsRules, PrismaModelRoutingFallbackRepository, MultiProviderSupportService, PrismaMultiProviderSupportRepository, BringYourOwnKeysModelsService, DataIsolationRules, DataResidencyService, IsolationTiersService, PrismaTenantKeysRepository, PrismaTenantOnboardingRepository, PrismaSubTenantsWorkspacesRepository, PrismaTenantSettingsRepository, SubTenantsWorkspacesService, TenantLevelConfigurationService, TenantOnboardingService } from '@pdf/tenancy';
+import { EvaluationQualityBenchmarksService, GuardrailsService, PrismaGuardrailsRepository, PredefinedPipelinesService, PrismaPredefinedPipelinesRepository, ConfigurablePipelinesService, PrismaConfigurablePipelinesRepository, PrismaEvaluationQualityBenchmarksRepository, TokenCostTrackingService, PrismaTokenCostTrackingRepository, PromptLibraryVersioningService, PrismaPromptLibraryVersioningRepository, ModelRoutingFallbackService, OnPremisePrivateModelsRules, PrismaModelRoutingFallbackRepository, MultiProviderSupportService, PrismaMultiProviderSupportRepository, BringYourOwnKeysModelsService, DataIsolationRules, DataResidencyService, IsolationTiersService, PrismaTenantKeysRepository, PrismaTenantOnboardingRepository, PrismaSubTenantsWorkspacesRepository, PrismaTenantSettingsRepository, SubTenantsWorkspacesService, TenantLevelConfigurationService, TenantOnboardingService } from '@pdf/tenancy';
 import { ApplicationAuthenticationService, FineGrainedPermissionsService, CurrentUserService, HostRoleMapService, KeyRing, SecretKey, SecureLinksService, PrismaSecureLinksRepository, NetworkAccessService, PrismaApplicationKeysRepository, PrismaSecuritySettingsRepository, SecuritySettingsService, PrismaHostRoleMapRepository, PrismaRoleBasedAccessControlRepository, RoleBasedAccessControlService } from '@pdf/identity';
 import type { OnboardingSettings } from '@pdf/tenancy';
 import { BringYourOwnKeysModelsController } from '../controllers/tenancy/bring-your-own-keys-models.controller';
@@ -31,6 +31,7 @@ import { EvaluationQualityBenchmarksController } from '../controllers/tenancy/ev
 import { TokenCostTrackingController } from '../controllers/tenancy/token-cost-tracking.controller';
 import { PromptLibraryVersioningController } from '../controllers/tenancy/prompt-library-versioning.controller';
 import { GuardrailsController } from '../controllers/tenancy/guardrails.controller';
+import { ConfigurablePipelinesController } from '../controllers/tenancy/configurable-pipelines.controller';
 import { PredefinedPipelinesController } from '../controllers/tenancy/predefined-pipelines.controller';
 import { ModelRoutingFallbackController } from '../controllers/tenancy/model-routing-fallback.controller';
 import { MultiProviderSupportController } from '../controllers/tenancy/multi-provider-support.controller';
@@ -117,6 +118,8 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   // The document modules and the queue are not built yet: until they are, any valid document identifier is accepted and the queued jobs wait in the database.
   const pipelinesService = new PredefinedPipelinesService(new PrismaPredefinedPipelinesRepository(input.db), { exists: async () => true }, { enqueue: async () => undefined }, { statusOf: tenantStatus.statusOf }, new RequestValidator(), audit, idempotency);
   const nineteenth = new PredefinedPipelinesController(guard, pipelinesService);
+  const configurableService = new ConfigurablePipelinesService(new PrismaConfigurablePipelinesRepository(input.db), { statusOf: tenantStatus.statusOf }, new RequestValidator(), audit, idempotency);
+  const twentieth = new ConfigurablePipelinesController(guard, configurableService);
   return new HttpRouter({
     create: (c) => first.create(c), list: (c) => first.list(c), get: (c) => first.get(c), suspend: (c) => first.suspend(c), reactivate: (c) => first.reactivate(c),
     requestDeletion: (c) => first.requestDeletion(c), cancelDeletion: (c) => first.cancelDeletion(c),
@@ -126,6 +129,7 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
     listRoles: (c) => eighth.listRoles(c), createRole: (c) => eighth.createRole(c), updateRole: (c) => eighth.updateRole(c), deleteRole: (c) => eighth.deleteRole(c),
     getAiCost: (c) => sixteenth.getAiCost(c),
     listPipelines: (c) => nineteenth.listPipelines(c), getPipeline: (c) => nineteenth.getPipeline(c), runPipeline: (c) => nineteenth.runPipeline(c),
+    configurePipeline: (c) => twentieth.configurePipeline(c), copyPipeline: (c) => twentieth.copyPipeline(c),
     getGuardrails: (c) => eighteenth.getGuardrails(c), setGuardrails: (c) => eighteenth.setGuardrails(c),
     listGoldenSets: (c) => seventeenth.listGoldenSets(c), createGoldenSet: (c) => seventeenth.createGoldenSet(c), runEvaluation: (c) => seventeenth.runEvaluation(c),
     listPrompts: (c) => fifteenth.listPrompts(c), createPromptVersion: (c) => fifteenth.createPromptVersion(c), approvePromptVersion: (c) => fifteenth.approvePromptVersion(c),

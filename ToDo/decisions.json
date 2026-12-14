@@ -2520,6 +2520,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-181",
+   "kind": "decision",
+   "title": "Configuration design: only a tenant copies and changes pipelines (a platform administrator has no tenant, ready-made pipelines change with a release); steps are saved as settings (step, enabled, options) in run order; a change of the steps is a new version, a rename is not; a small list of step options",
+   "detail": "The contract names the platform administrator too; the options are ours",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-136, PIP, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
