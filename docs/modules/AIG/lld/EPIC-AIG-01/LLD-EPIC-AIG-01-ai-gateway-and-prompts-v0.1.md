@@ -683,3 +683,16 @@ Story US-AIG01-006 (model routing and fall-back, server rules) was built. The sk
 | `ModelRouter` | Library: resolves the usable chain (forbidden, disabled and, for private-only tenants, cloud providers are skipped with no call), tries each within the limit, falls back on a failure or a delay, records the answering provider and model | AC-AIG-04, 06 |
 | Routes and rights | `GET` and `PUT /api/v1/ai/routing`; rights routing:read and routing:write for both administrators | API-AIG-06, 07 |
 | Not built here | The gateway service that uses the router, the model catalogue | Gateway and catalogue stories |
+
+### 13.4 Release R13, Sprint S24; 14 Dec 2026
+
+Story US-AIG01-007 (prompt library and versioning, server rules) was built. The skeleton files for the service, controller, DTO and repository were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Table `prompts` | New migration: one row per version with scope key, slot (task and document type), version, state, unique active slot, with checks on state, version, scope and text length | AC-AIG-08 |
+| `prompt-rules.ts` | Task from the routing list, optional document type, text 10 to 20,000 characters with no control characters, unknown or null fields refused with exact field names | AC-SEC-AIG-02 |
+| PromptLibraryVersioningService | New version = next number of the slot as draft; approving makes it active and retires the previous one in one transaction; an earlier version approved again is the switch back; tenant scope only; audited without the text; idempotent | AC-AIG-08, AC-SEC-AIG-01, 04 |
+| `resolveActivePrompt` | Tenant override, else platform prompt for the document type, else platform prompt for the task; returns the version so a result can record it | AC-AIG-08 |
+| Routes and rights | `GET` and `POST /api/v1/ai/prompts`, `POST /api/v1/ai/prompts/{prompt_id}/approve`; rights prompts:read and prompts:write for both administrators | API-AIG-08 to 10 |
+| Not built here | The gateway that uses the prompt and records its version on each result | Gateway story |

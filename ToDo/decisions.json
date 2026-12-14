@@ -2310,6 +2310,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-166",
+   "kind": "decision",
+   "title": "Prompt library design: a version per change (draft), approving makes it the only active version of its task and document type and retires the previous one; switching back is approving an earlier version; the platform administrator keeps platform prompts and a tenant administrator keeps overrides for its own tenant; a tenant sees only active platform prompts; at most 500 versions per scope",
+   "detail": "The story says one step to switch back and a tenant override; the approval and visibility details are ours",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-170, AIG, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-167",
+   "kind": "open",
+   "title": "Whether a second person must approve a prompt version before it becomes active (table has an `approved` state ready)",
+   "detail": "Not in the story; one approver assumed",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "AIG",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

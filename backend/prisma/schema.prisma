@@ -37,6 +37,7 @@ model Tenant {
   plan                Plan              @relation(fields: [planId], references: [id])
   settings            TenantSettings?
   aiRouting           AiRouting?
+  prompts             Prompt[]
   workspaces          Workspace[]
   keys                TenantKey[]
   applicationKeys     ApplicationKey[]
@@ -272,4 +273,28 @@ model AiRouting {
   tenant               Tenant?  @relation(fields: [tenantId], references: [id], onDelete: Restrict)
 
   @@map("ai_routing")
+}
+
+// Prompt versions (API-AIG-08 to 10). `scope_key` is `platform` or the tenant (an override); `slot` is task plus document type;
+// `active_slot` is set only on the one active version of a slot in a scope, so the database allows at most one.
+model Prompt {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  scopeKey     String    @map("scope_key")
+  tenantId     String?   @map("tenant_id") @db.Uuid
+  task         String
+  documentType String?   @map("document_type")
+  slot         String
+  version      Int
+  text         String
+  state        String
+  activeSlot   String?   @unique @map("active_slot")
+  createdBy    String    @map("created_by") @db.Uuid
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  approvedBy   String?   @map("approved_by") @db.Uuid
+  approvedAt   DateTime? @map("approved_at") @db.Timestamptz(6)
+  tenant       Tenant?   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@unique([scopeKey, slot, version])
+  @@index([scopeKey, createdAt])
+  @@map("prompts")
 }

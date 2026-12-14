@@ -18,12 +18,12 @@ import { HttpRouter } from './http-router';
 import type { ApiAnswer, ApiCall } from './api-failure';
 
 const ID = '11111111-1111-4111-8111-111111111111';
-type Method = 'create' | 'list' | 'get' | 'suspend' | 'reactivate' | 'requestDeletion' | 'cancelDeletion' | 'getCurrentTenant' | 'updateCurrentTenant' | 'createTenantExport' | 'updateTenant' | 'setIsolationTier' | 'setTenantKeys' | 'setTenantRegion' | 'exchangeCredentials' | 'listRoles' | 'listPermissions' | 'getHostRoleMap' | 'setHostRoleMap' | 'createSignedLink' | 'downloadByLink' | 'getCurrentUser' | 'getSecuritySettings' | 'setSecuritySettings' | 'createRole' | 'updateRole' | 'deleteRole' | 'listUsers' | 'getUser' | 'setUserRoles' | 'listWorkspaces' | 'createWorkspace' | 'updateWorkspace' | 'deleteWorkspace' | 'listAiProviders' | 'registerAiProvider' | 'updateAiProvider' | 'deleteAiProvider' | 'testAiProvider' | 'getAiRouting' | 'setAiRouting';
+type Method = 'create' | 'list' | 'get' | 'suspend' | 'reactivate' | 'requestDeletion' | 'cancelDeletion' | 'getCurrentTenant' | 'updateCurrentTenant' | 'createTenantExport' | 'updateTenant' | 'setIsolationTier' | 'setTenantKeys' | 'setTenantRegion' | 'exchangeCredentials' | 'listRoles' | 'listPermissions' | 'getHostRoleMap' | 'setHostRoleMap' | 'createSignedLink' | 'downloadByLink' | 'getCurrentUser' | 'getSecuritySettings' | 'setSecuritySettings' | 'createRole' | 'updateRole' | 'deleteRole' | 'listUsers' | 'getUser' | 'setUserRoles' | 'listWorkspaces' | 'createWorkspace' | 'updateWorkspace' | 'deleteWorkspace' | 'listAiProviders' | 'registerAiProvider' | 'updateAiProvider' | 'deleteAiProvider' | 'testAiProvider' | 'getAiRouting' | 'setAiRouting' | 'listPrompts' | 'createPromptVersion' | 'approvePromptVersion';
 
 function build(environment = 'test') {
   const calls: Array<{ method: Method; call: ApiCall }> = [];
   const answer = (): ApiAnswer => ({ status: 200, body: { data: 'ok' } });
-  const controller = Object.fromEntries((['create', 'list', 'get', 'suspend', 'reactivate', 'requestDeletion', 'cancelDeletion', 'getCurrentTenant', 'updateCurrentTenant', 'createTenantExport', 'updateTenant', 'setIsolationTier', 'setTenantKeys', 'setTenantRegion', 'exchangeCredentials', 'listRoles', 'listPermissions', 'getHostRoleMap', 'setHostRoleMap', 'createSignedLink', 'downloadByLink', 'getCurrentUser', 'getSecuritySettings', 'setSecuritySettings', 'createRole', 'updateRole', 'deleteRole', 'listUsers', 'getUser', 'setUserRoles', 'listWorkspaces', 'createWorkspace', 'updateWorkspace', 'deleteWorkspace', 'listAiProviders', 'registerAiProvider', 'updateAiProvider', 'deleteAiProvider', 'testAiProvider', 'getAiRouting', 'setAiRouting'] as Method[])
+  const controller = Object.fromEntries((['create', 'list', 'get', 'suspend', 'reactivate', 'requestDeletion', 'cancelDeletion', 'getCurrentTenant', 'updateCurrentTenant', 'createTenantExport', 'updateTenant', 'setIsolationTier', 'setTenantKeys', 'setTenantRegion', 'exchangeCredentials', 'listRoles', 'listPermissions', 'getHostRoleMap', 'setHostRoleMap', 'createSignedLink', 'downloadByLink', 'getCurrentUser', 'getSecuritySettings', 'setSecuritySettings', 'createRole', 'updateRole', 'deleteRole', 'listUsers', 'getUser', 'setUserRoles', 'listWorkspaces', 'createWorkspace', 'updateWorkspace', 'deleteWorkspace', 'listAiProviders', 'registerAiProvider', 'updateAiProvider', 'deleteAiProvider', 'testAiProvider', 'getAiRouting', 'setAiRouting', 'listPrompts', 'createPromptVersion', 'approvePromptVersion'] as Method[])
     .map((m) => [m, async (call: ApiCall) => { calls.push({ method: m, call }); return answer(); }])) as unknown as ConstructorParameters<typeof HttpRouter>[0];
   const router = new HttpRouter(controller, environment);
   const server = http.createServer((q, r) => { void router.handle(q, r); });
@@ -62,6 +62,9 @@ describe('HttpRouter', () => {
     ['GET', '/api/v1/access/permissions', 'listPermissions'],
     ['GET', '/api/v1/ai/routing', 'getAiRouting'],
     ['PUT', '/api/v1/ai/routing', 'setAiRouting'],
+    ['GET', '/api/v1/ai/prompts', 'listPrompts'],
+    ['POST', '/api/v1/ai/prompts', 'createPromptVersion'],
+    ['POST', '/api/v1/ai/prompts/00000000-0000-4000-a000-000000000001/approve', 'approvePromptVersion'],
     ['GET', '/api/v1/ai/providers', 'listAiProviders'],
     ['POST', '/api/v1/ai/providers', 'registerAiProvider'],
     ['PATCH', `/api/v1/ai/providers/${ID}`, 'updateAiProvider'],

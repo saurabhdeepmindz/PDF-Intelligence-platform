@@ -38,6 +38,9 @@ export interface ApiAnswer { status: number; body: unknown }
 const KNOWN: Record<string, { status: number; code: string; message: string; field?: { name: string; message: string } }> = {
   NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The tenant was not found.' },
   NETWORK_NOT_ALLOWED: { status: 403, code: 'NETWORK_NOT_ALLOWED', message: 'This network is not allowed to reach this tenant.' },
+  PROMPT_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The prompt was not found.' },
+  PROMPT_STATE_NOT_ALLOWED: { status: 422, code: 'PROMPT_STATE_NOT_ALLOWED', message: 'This prompt version is already the active one.' },
+  PROMPT_LIMIT_REACHED: { status: 422, code: 'PROMPT_LIMIT_REACHED', message: 'The library already holds the most prompt versions it allows.', field: { name: 'text', message: 'the limit of prompt versions is reached' } },
   PROVIDER_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The AI provider was not found.' },
   PROVIDER_NAME_TAKEN: { status: 422, code: 'PROVIDER_NAME_TAKEN', message: 'Another AI provider already has this name.', field: { name: 'name', message: 'is already used' } },
   PROVIDER_LIMIT_REACHED: { status: 422, code: 'PROVIDER_LIMIT_REACHED', message: 'The platform already holds the most AI providers it allows.', field: { name: 'name', message: 'the limit of providers is reached' } },

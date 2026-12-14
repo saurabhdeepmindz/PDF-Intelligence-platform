@@ -57,3 +57,8 @@ export { ModelRouter } from './services/model-router';
 export type { RoutedRequest, Routed, Attempt } from './services/model-router';
 export { ROUTING_TASKS, COST_TIERS, MAX_RULES, MAX_CHAIN, MAX_FORBIDDEN, DEFAULT_TIMEOUT_SECONDS, checkPlatformRouting, checkTenantRouting } from './ai-routing-rules';
 export type { RoutingTask, CostTier, ChainStep, RoutingRule } from './ai-routing-rules';
+export * from './repositories/prompt-library-versioning';
+export { PromptLibraryVersioningService } from './services/prompt-library-versioning.service';
+export type { PromptView, PromptPageView, ResolvedPrompt, PromptTenantFlags } from './services/prompt-library-versioning.service';
+export { PROMPT_FIELD_RULES, PROMPT_STATES, MAX_PROMPT_VERSIONS, PLATFORM_SCOPE, slotOf, checkPromptBody } from './prompt-rules';
+export type { PromptState, PromptInput, PromptQuery } from './prompt-rules';

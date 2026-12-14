@@ -3,103 +3,46 @@
  * @module  EPIC-AIG-01 AI providers, routing, prompts, cost and quality
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * The contract of the prompt records. In plain words: what the service may ask of the database and nothing more.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-AIG-01-ai-gateway-and-prompts-v0.1.md
  * @lld-file      docs/modules/AIG/lld/EPIC-AIG-01/LLD-EPIC-AIG-01-ai-gateway-and-prompts-v0.1.md
  * @pseudo-source docs/modules/AIG/lld/EPIC-AIG-01/pseudo-code/backend/libs/tenancy/src/repositories/prompt-library-versioning/contract.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-AIG01-007
- * @subtask ST-AIG01-007-BE-03
- */
-
-/**
- * PromptLibraryVersioningRepository
- * The only code that touches PostgreSQL for these records.
- * In plain words: this reads and saves the records and nothing else does.
- *
- * @rtm      epic EPIC-AIG-01; stories US-AIG01-007; workflows W26, W27, W34; frd FR-170.1, FR-170.2, FR-170.3, FR-170.4, FR-170.5; contracts none
  * @story    US-AIG01-007
- * @contract none
- * @ac       AC-AIG-08, AC-SEC-PADM-11-01, AC-SEC-PADM-11-02, AC-SEC-PADM-11-03, AC-SEC-PADM-11-04, AC-SEC-PADM-11-05
+ * @ac       AC-AIG-08, AC-SEC-AIG-01, AC-SEC-AIG-02, AC-SEC-AIG-03, AC-SEC-AIG-04
+ * @contract API-AIG-08, API-AIG-09, API-AIG-10
+ * @subtask  ST-AIG01-007-BE-03
  */
-export class PromptLibraryVersioningRepository {
-  /**
-   * Find.
-   * In plain words: this reads and saves the records and nothing else does; this step is "find".
-   *
-   * @story    US-AIG01-007
-   * @subtask  ST-AIG01-007-BE-03
-   * @contract none
-   * @ac       AC-AIG-08
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  find(input: unknown): unknown {
-    // TODO: Read one row; the tenant filter is added by the base repository
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * List.
-   * In plain words: this reads and saves the records and nothing else does; this step is "list".
-   *
-   * @story    US-AIG01-007
-   * @subtask  ST-AIG01-007-BE-03
-   * @contract API-AIG-12
-   * @ac       AC-AIG-08
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  list(input: unknown): unknown {
-    // TODO: Read a page of rows of this tenant only; stable order; cursor
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * Save.
-   * In plain words: this reads and saves the records and nothing else does; this step is "save".
-   *
-   * @story    US-AIG01-007
-   * @subtask  ST-AIG01-007-BE-03
-   * @contract none
-   * @ac       AC-AIG-08
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  save(input: unknown): unknown {
-    // TODO: Write the row inside the caller's transaction; return the saved row
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+import type { PromptState } from '../../prompt-rules';
 
-  /**
-   * Remove.
-   * In plain words: this reads and saves the records and nothing else does; this step is "remove".
-   *
-   * @story    US-AIG01-007
-   * @subtask  ST-AIG01-007-BE-03
-   * @contract API-AIG-04
-   * @ac       AC-AIG-08
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  remove(input: unknown): unknown {
-    // TODO: Mark the row removed (soft delete) in the caller's transaction
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+export interface PromptTx { readonly kind: 'prompt-tx' }
+export interface PromptRecord {
+  id: string; scopeKey: string; tenantId?: string; task: string; documentType?: string; slot: string; version: number; text: string; state: PromptState;
+  createdBy: string; createdAt: Date; approvedBy?: string; approvedAt?: Date;
+}
+export interface PromptToCreate { scopeKey: string; tenantId?: string; task: string; documentType?: string; text: string; actorId: string }
+/** Which rows a list reads: every version of one scope, or only the active versions of another. */
+export interface PromptScopeRead { scopeKey: string; onlyActive: boolean }
+export interface PromptListOptions { scopes: PromptScopeRead[]; task?: string; documentType?: string; state?: PromptState; limit: number; cursor?: string }
+export interface PromptPage { items: PromptRecord[]; nextCursor?: string }
 
+export interface PromptLibraryVersioningRepository {
+  inTransaction<T>(work: (tx: PromptTx) => Promise<T>): Promise<T>;
+  find(id: string, tx?: PromptTx): Promise<PromptRecord | undefined>;
+  findActive(scopeKey: string, slot: string): Promise<PromptRecord | undefined>;
+  count(scopeKey: string, tx?: PromptTx): Promise<number>;
+  list(options: PromptListOptions): Promise<PromptPage>;
+  /** Save the next version of the slot as a draft; the version number is the highest so far plus one. */
+  create(tx: PromptTx, input: PromptToCreate): Promise<PromptRecord>;
+  /** Make the version the active one of its slot and retire the one that was active; both in the caller's transaction. */
+  activate(tx: PromptTx, id: string, actorId: string): Promise<PromptRecord>;
 }
