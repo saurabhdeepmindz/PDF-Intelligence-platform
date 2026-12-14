@@ -2263,6 +2263,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-115 | 14 Dec 2026 | Sprint S08 = US-TEN01-008 isolation tiers in Release R4; no redeploy | Product owner | Release plan |
 | DEC-116 | 14 Dec 2026 | Sprint S09 = US-TEN01-009 bring-your-own keys in Release R5; no redeploy | Product owner | Release plan |
 | DEC-120 | 14 Dec 2026 | Sprint S10 = US-TEN01-010 data residency in Release R5; no redeploy | Product owner | Release plan |
+| DEC-123 | 14 Dec 2026 | Sprint S11 = US-TEN01-011 security pack in Release R6; no redeploy | Product owner | Release plan |
 
 **Decisions pending or suggested (opened 14 Dec 2026)**
 
@@ -2291,6 +2292,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-119 | Pending | Real key service (KMS), live check of a provider key, re-encryption after a key change, tenant-administrator self-service for keys; and whether customer keys are in the first release (HLD says later) | Product owner; KCHSL for first release |
 | DEC-121 | Suggested | {blue}Region API design: platform administrator pins a tenant (right tenant:region); only an installation-offered region or on-premise; storage, processing and AI services share one place; change allowed only while the tenant is onboarding, audited with old and new value{/blue} | Product owner |
 | DEC-122 | Pending | Moving a tenant that already holds data to another region, who approves it; and making storage, processing and AI services obey the pin (AC-TEN-17); the real list of regions for KCHSL | Product owner; KCHSL for the region list |
+| DEC-124 | Pending | Wire the rate limiter to the routes (429 and rate-limit headers) and add an audit and security-log read operation, so the last two skipped tests of the security pack can run | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

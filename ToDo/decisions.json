@@ -1708,6 +1708,34 @@
    "owner": "Product owner; KCHSL for the region list",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-123",
+   "kind": "decision",
+   "title": "Sprint S11 = US-TEN01-011 security pack in Release R6; no redeploy",
+   "detail": "Owner said go ahead with S11, no redeploy",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "Release plan",
+   "owner": "",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-124",
+   "kind": "open",
+   "title": "Wire the rate limiter to the routes (429 and rate-limit headers) and add an audit and security-log read operation, so the last two skipped tests of the security pack can run",
+   "detail": "Two skipped tests in tests/security/ten",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "AC-SEC-TEN-03, AC-SEC-TEN-04",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

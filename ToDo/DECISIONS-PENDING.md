@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 47 rows (26 pending, 21 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 48 rows (27 pending, 21 suggested).
 
 ## Design decisions
 
@@ -68,4 +68,5 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-114 | How a tenant that already holds data moves to another isolation tier (planned, tested move with no loss of data, AC-TEN-13), who approves it, and proof that features behave the same in every tier (AC-TEN-14) | Pending |  |  | G1-09 | Product owner |  |
 | DEC-119 | Real key service (KMS), live check of a provider key, re-encryption after a key change, tenant-administrator self-service for keys; and whether customer keys are in the first release (HLD says later) | Pending |  |  | G1-09 | Product owner; KCHSL for first release |  |
 | DEC-122 | Moving a tenant that already holds data to another region, who approves it; and making storage, processing and AI services obey the pin (AC-TEN-17); the real list of regions for KCHSL | Pending |  |  | G1-09 | Product owner; KCHSL for the region list |  |
+| DEC-124 | Wire the rate limiter to the routes (429 and rate-limit headers) and add an audit and security-log read operation, so the last two skipped tests of the security pack can run | Pending |  |  | G1-09 | Product owner |  |
 
