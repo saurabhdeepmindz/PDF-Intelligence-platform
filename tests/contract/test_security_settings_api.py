@@ -25,7 +25,7 @@ def test_TC_IDN01_008_C01_me_shows_the_caller(api):
 
 def test_TC_IDN01_008_C02_C03_settings_default_then_changed_and_read_back(api):
     t = api.make_tenant()
-    assert api.as_tenant(t["id"], "GET", SETTINGS).json()["data"] == {"sso_method": "none", "issuer": None, "audience": None, "jwks_uri": None, "access_token_minutes": 15, "session_max_hours": 8}
+    assert api.as_tenant(t["id"], "GET", SETTINGS).json()["data"] == {"sso_method": "none", "issuer": None, "audience": None, "jwks_uri": None, "access_token_minutes": 15, "session_max_hours": 8, "allowed_networks": []}
     r = api.as_tenant(t["id"], "PUT", SETTINGS, ON)
     assert r.status_code == 200, r.text
     r2 = api.as_tenant(t["id"], "PUT", SETTINGS, {"session_max_hours": 4})
@@ -63,6 +63,41 @@ def test_TC_IDN01_008_S05_the_same_change_sent_twice_has_one_effect(api):
     first = api.as_tenant(t["id"], "PUT", SETTINGS, ON, headers=h)
     second = api.as_tenant(t["id"], "PUT", SETTINGS, {"session_max_hours": 2}, headers=h)
     assert first.status_code == second.status_code == 200 and first.json() == second.json()
+
+
+LOCAL = ["127.0.0.1", "::1"]
+ELSEWHERE = ["203.0.113.0/24"]
+
+
+def test_TC_IDN01_014_C01_a_list_that_includes_the_callers_address_keeps_working(api):
+    t = api.make_tenant()
+    r = api.as_tenant(t["id"], "PUT", SETTINGS, {"allowed_networks": LOCAL})
+    assert r.status_code == 200, r.text
+    assert r.json()["data"]["allowed_networks"] == LOCAL
+    assert api.as_tenant(t["id"], "GET", SETTINGS).json()["data"]["allowed_networks"] == LOCAL
+
+
+def test_TC_IDN01_014_S01_saving_a_list_that_blocks_the_caller_is_warned_first_then_blocks_them(api):
+    t = api.make_tenant()
+    err = assert_error(api.as_tenant(t["id"], "PUT", SETTINGS, {"allowed_networks": ELSEWHERE}), 422, "VALIDATION_FAILED")
+    assert [f["name"] for f in err["fields"]] == ["allowed_networks"]
+    assert api.as_tenant(t["id"], "GET", SETTINGS).json()["data"]["allowed_networks"] == []
+    assert api.as_tenant(t["id"], "PUT", SETTINGS, {"allowed_networks": ELSEWHERE, "confirm_lockout": True}).status_code == 200
+    # the sign-in proof is valid, but the address is not allowed: every tenant call is refused
+    assert_error(api.as_tenant(t["id"], "GET", SETTINGS), 403, "NETWORK_NOT_ALLOWED")
+    assert_error(api.as_tenant(t["id"], "GET", "/api/v1/access/roles"), 403, "NETWORK_NOT_ALLOWED")
+    # another tenant and the platform administrator are not affected
+    other = api.make_tenant()
+    assert api.as_tenant(other["id"], "GET", SETTINGS).status_code == 200
+    assert api.as_admin("GET", f"/api/v1/tenants/{t['id']}").status_code == 200
+
+
+def test_TC_IDN01_014_S03_bad_networks_are_refused(api):
+    t = api.make_tenant()
+    for bad in (["not a network"], ["10.0.0.1/8"], ["1.2.3.4/33"], "10.0.0.0/8", [f"10.0.{i}.0/24" for i in range(51)], ["x'; DROP TABLE security_settings;--"]):
+        err = assert_error(api.as_tenant(t["id"], "PUT", SETTINGS, {"allowed_networks": bad, "confirm_lockout": True}), 422, "VALIDATION_FAILED")
+        assert [f["name"] for f in err["fields"]] == ["allowed_networks"], bad
+    assert api.as_tenant(t["id"], "GET", SETTINGS).json()["data"]["allowed_networks"] == []
 
 
 def test_TC_IDN01_008_C04_rate_limit_answers_429(api):

@@ -30,8 +30,10 @@ export interface SecuritySettings {
   jwksUri?: string;
   accessTokenMinutes: number;
   sessionMaxHours: number;
+  /** Networks allowed to reach the platform; empty means no restriction (US-IDN01-014). */
+  allowedNetworks: string[];
 }
-export const DEFAULT_SETTINGS: SecuritySettings = { ssoMethod: 'none', accessTokenMinutes: 15, sessionMaxHours: 8 };
+export const DEFAULT_SETTINGS: SecuritySettings = { ssoMethod: 'none', accessTokenMinutes: 15, sessionMaxHours: 8, allowedNetworks: [] };
 
 const SECURE_URL = /^https:\/\/[A-Za-z0-9][A-Za-z0-9.-]{0,150}(\/[A-Za-z0-9._~%!$&'()*+,;=:@/-]{0,200})?$/;
 const INSIDE_NAME = /(^|\.)(localhost|local|internal|intranet|lan|home|corp)$/i;
@@ -45,6 +47,7 @@ export const SETTINGS_FIELD_RULES: Readonly<Record<string, FieldRule>> = {
   jwks_uri: { type: 'string', min: 12, max: 200, pattern: SECURE_URL, optional: true },
   access_token_minutes: { type: 'int', min: 5, max: 60, optional: true },
   session_max_hours: { type: 'int', min: 1, max: 24, optional: true },
+  confirm_lockout: { type: 'bool', optional: true },
 };
 
 /** An outside address must be secure (https), name a public host (no machine address, no inside name) and carry no password or port. */

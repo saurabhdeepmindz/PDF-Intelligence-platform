@@ -4,7 +4,7 @@ Built 2026-12-14 by `build_rtm.py` v1.1 (skill maintain-rtm). Do not edit by han
 
 ## Summary
 
-**61 rows: 25 Done - no workflow test, 36 In progress · open defects: 4 S3, 1 S4.** LLD used: `LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md`.
+**61 rows: 29 Done - no workflow test, 32 In progress · open defects: 4 S3, 1 S4.** LLD used: `LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md`.
 
 ## How to read
 
@@ -70,11 +70,11 @@ One row per FRD requirement and story. Status: Done, Done - no workflow test, In
 | FR-165.4 |  |  | EPIC-IDN-01 | W24, W25 |  | US-IDN01-013 | BE | IDN01-013-A01, IDN01-013-A02, IDN01-013-A03, IDN01-013-A04, IDN01-013-A05, IDN01-013-A06, IDN01-013-A07 | A01, A03, A04, A09 | LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md | v0.1 | ST-IDN01-010-BE-01, ST-IDN01-010-BE-02, ST-IDN01-013-BE-01, ST-IDN01-013-BE-02, ST-IDN01-013-BE-03, ST-IDN01-013-BE-04, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-IDN01-013-C34, TC-IDN01-013-C35, TC-IDN01-013-P01, TC-IDN01-013-P02, TC-IDN01-013-P03 | TC-IDN01-013-S01, TC-IDN01-013-S02, TC-IDN01-013-S03, TC-IDN01-013-S04 |  |  |  |  |  |  |  | In progress |
 | FR-165.5 |  |  | EPIC-IDN-01 | W24, W25 |  | US-IDN01-013 | BE | IDN01-013-A01, IDN01-013-A02, IDN01-013-A03, IDN01-013-A04, IDN01-013-A05, IDN01-013-A06, IDN01-013-A07 | A01, A03, A04, A09 | LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md | v0.1 | ST-IDN01-010-BE-01, ST-IDN01-010-BE-02, ST-IDN01-013-BE-01, ST-IDN01-013-BE-02, ST-IDN01-013-BE-03, ST-IDN01-013-BE-04, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-IDN01-013-C34, TC-IDN01-013-C35, TC-IDN01-013-P01, TC-IDN01-013-P02, TC-IDN01-013-P03 | TC-IDN01-013-S01, TC-IDN01-013-S02, TC-IDN01-013-S03, TC-IDN01-013-S04 |  |  |  |  |  |  |  | In progress |
 | FR-166.1 |  |  | EPIC-IDN-01 | W24, W25 | PADM-09 | US-IDN01-004 | FE | IDN01-004-A01, IDN01-004-A02, IDN01-004-A03, IDN01-004-A04, IDN01-004-A05, IDN01-004-A06, IDN01-004-A07, IDN01-004-A08, IDN01-004-A09, IDN01-004-A10, IDN01-004-A11 | A01, A02, A07 | LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md | v0.1 | ST-IDN01-004-FE-01, ST-IDN01-004-FE-02, ST-IDN01-004-FE-03, ST-IDN01-004-FE-04, ST-IDN01-012-BE-01 | TC-IDN01-004-C15, TC-IDN01-004-C16, TC-IDN01-004-E01, TC-IDN01-004-E02, TC-IDN01-004-E03, TC-IDN01-004-E04, TC-IDN01-004-E05, TC-IDN01-004-E06, TC-IDN01-004-E07 | TC-IDN01-004-S01, TC-IDN01-004-S02, TC-IDN01-004-S03, TC-IDN01-004-S04 |  |  |  |  |  |  |  | In progress |
-| FR-166.1 |  |  | EPIC-IDN-01 | W24, W25 |  | US-IDN01-014 | BE | IDN01-014-A01, IDN01-014-A02, IDN01-014-A03 | - | LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md | v0.1 | ST-IDN01-014-BE-01, ST-IDN01-014-BE-02, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-IDN01-014-P01, TC-IDN01-014-P02, TC-IDN01-014-P03 |  |  |  |  |  |  |  |  | In progress |
-| FR-166.2 |  |  | EPIC-IDN-01 | W24, W25 |  | US-IDN01-014 | BE | IDN01-014-A01, IDN01-014-A02, IDN01-014-A03 | - | LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md | v0.1 | ST-IDN01-014-BE-01, ST-IDN01-014-BE-02, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-IDN01-014-P01, TC-IDN01-014-P02, TC-IDN01-014-P03 |  |  |  |  |  |  |  |  | In progress |
+| FR-166.1 |  |  | EPIC-IDN-01 | W24, W25 |  | US-IDN01-014 | BE | IDN01-014-A01, IDN01-014-A02, IDN01-014-A03 | - | LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md | v0.1 | ST-IDN01-014-BE-01, ST-IDN01-014-BE-02, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-IDN01-014-P01, TC-IDN01-014-P02, TC-IDN01-014-P03 |  |  |  | R10 | S18 | ../../../releases/R10/sprints/S18/test-results/summary.md |  |  | Done - no workflow test |
+| FR-166.2 |  |  | EPIC-IDN-01 | W24, W25 |  | US-IDN01-014 | BE | IDN01-014-A01, IDN01-014-A02, IDN01-014-A03 | - | LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md | v0.1 | ST-IDN01-014-BE-01, ST-IDN01-014-BE-02, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-IDN01-014-P01, TC-IDN01-014-P02, TC-IDN01-014-P03 |  |  |  | R10 | S18 | ../../../releases/R10/sprints/S18/test-results/summary.md |  |  | Done - no workflow test |
 | FR-166.3 |  |  | EPIC-IDN-01 | W24, W25 | PADM-09 | US-IDN01-004 | FE | IDN01-004-A01, IDN01-004-A02, IDN01-004-A03, IDN01-004-A04, IDN01-004-A05, IDN01-004-A06, IDN01-004-A07, IDN01-004-A08, IDN01-004-A09, IDN01-004-A10, IDN01-004-A11 | A01, A02, A07 | LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md | v0.1 | ST-IDN01-004-FE-01, ST-IDN01-004-FE-02, ST-IDN01-004-FE-03, ST-IDN01-004-FE-04, ST-IDN01-012-BE-01 | TC-IDN01-004-C15, TC-IDN01-004-C16, TC-IDN01-004-E01, TC-IDN01-004-E02, TC-IDN01-004-E03, TC-IDN01-004-E04, TC-IDN01-004-E05, TC-IDN01-004-E06, TC-IDN01-004-E07 | TC-IDN01-004-S01, TC-IDN01-004-S02, TC-IDN01-004-S03, TC-IDN01-004-S04 |  |  |  |  |  |  |  | In progress |
-| FR-166.3 |  |  | EPIC-IDN-01 | W24, W25 |  | US-IDN01-014 | BE | IDN01-014-A01, IDN01-014-A02, IDN01-014-A03 | - | LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md | v0.1 | ST-IDN01-014-BE-01, ST-IDN01-014-BE-02, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-IDN01-014-P01, TC-IDN01-014-P02, TC-IDN01-014-P03 |  |  |  |  |  |  |  |  | In progress |
-| FR-166.4 |  |  | EPIC-IDN-01 | W24, W25 |  | US-IDN01-014 | BE | IDN01-014-A01, IDN01-014-A02, IDN01-014-A03 | - | LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md | v0.1 | ST-IDN01-014-BE-01, ST-IDN01-014-BE-02, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-IDN01-014-P01, TC-IDN01-014-P02, TC-IDN01-014-P03 |  |  |  |  |  |  |  |  | In progress |
+| FR-166.3 |  |  | EPIC-IDN-01 | W24, W25 |  | US-IDN01-014 | BE | IDN01-014-A01, IDN01-014-A02, IDN01-014-A03 | - | LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md | v0.1 | ST-IDN01-014-BE-01, ST-IDN01-014-BE-02, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-IDN01-014-P01, TC-IDN01-014-P02, TC-IDN01-014-P03 |  |  |  | R10 | S18 | ../../../releases/R10/sprints/S18/test-results/summary.md |  |  | Done - no workflow test |
+| FR-166.4 |  |  | EPIC-IDN-01 | W24, W25 |  | US-IDN01-014 | BE | IDN01-014-A01, IDN01-014-A02, IDN01-014-A03 | - | LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md | v0.1 | ST-IDN01-014-BE-01, ST-IDN01-014-BE-02, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-IDN01-014-P01, TC-IDN01-014-P02, TC-IDN01-014-P03 |  |  |  | R10 | S18 | ../../../releases/R10/sprints/S18/test-results/summary.md |  |  | Done - no workflow test |
 
 ## Gaps
 
@@ -120,10 +120,6 @@ One row per FRD requirement and story. Status: Done, Done - no workflow test, In
 - FR-165.4 / US-IDN01-013: no sprint, result
 - FR-165.5 / US-IDN01-013: no sprint, result
 - US-IDN01-013: no workflow test (WF-/IT- tag) for workflow W24, W25
-- FR-166.1 / US-IDN01-014: no sprint, result
-- FR-166.2 / US-IDN01-014: no sprint, result
-- FR-166.3 / US-IDN01-014: no sprint, result
-- FR-166.4 / US-IDN01-014: no sprint, result
 - US-IDN01-014: no workflow test (WF-/IT- tag) for workflow W24, W25
 - FR-159.1 / US-IDN01-015: no sprint, result
 - FR-159.2 / US-IDN01-015: no sprint, result

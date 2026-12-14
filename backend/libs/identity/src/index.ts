@@ -34,6 +34,8 @@ export { PrismaHostRoleMapRepository } from './repositories/host-role-map';
 export type { HostRoleMapRepository } from './repositories/host-role-map';
 export { resolveHostRoles } from './host-role-map-rules';
 export type { HostRoleEntry } from './host-role-map-rules';
+export { NetworkAccessService } from './services/network-access.service';
+export { addressAllowed } from './services/ip-allow-listing-network-controls.rules';
 export { SecuritySettingsService } from './services/security-settings.service';
 export { CurrentUserService } from './services/current-user.service';
 export type { CurrentUser } from './services/current-user.service';

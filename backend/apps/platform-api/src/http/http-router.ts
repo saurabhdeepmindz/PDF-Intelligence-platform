@@ -22,6 +22,7 @@ import type { ApiAnswer, ApiCall } from './api-failure';
 import type { BringYourOwnKeysModelsController } from '../controllers/tenancy/bring-your-own-keys-models.controller';
 import type { DataResidencyController } from '../controllers/tenancy/data-residency.controller';
 import type { ApplicationAuthenticationController } from '../controllers/identity/application-authentication.controller';
+import { runWithAddress } from './request-context';
 import type { FineGrainedPermissionsController } from '../controllers/identity/fine-grained-permissions.controller';
 import type { HostRoleMapController } from '../controllers/identity/host-role-map.controller';
 import type { UserIdentityFederationController } from '../controllers/identity/user-identity-federation.controller';
@@ -109,8 +110,9 @@ export class HttpRouter {
         credential: this.bearer(req), idempotencyKey: this.one(req.headers['idempotency-key']),
         params: route.id ? { [route.param ?? 'tenant_id']: decodeURIComponent(route.id) } : undefined,
         query: Object.fromEntries(url.searchParams.entries()),
+        clientAddress: req.socket.remoteAddress,
       };
-      this.send(res, await this.controller[route.target](call));
+      this.send(res, await runWithAddress(call.clientAddress, () => this.controller[route.target](call)));
     } catch (e) {
       if (e instanceof BodyProblem) {
         const fields = e.field ? [e.field] : [];

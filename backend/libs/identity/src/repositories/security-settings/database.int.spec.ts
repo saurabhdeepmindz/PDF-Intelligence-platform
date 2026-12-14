@@ -28,7 +28,7 @@ describeWithDatabase('PrismaSecuritySettingsRepository', () => {
   let t2: string;
   const planId = '00000000-0000-4000-8000-000000000003';
   const actor = '00000000-0000-4000-8000-0000000000b1';
-  const on = { ssoMethod: 'oidc' as const, issuer: 'https://idp.example.org', audience: 'pdf', jwksUri: 'https://idp.example.org/keys', accessTokenMinutes: 20, sessionMaxHours: 6 };
+  const on = { ssoMethod: 'oidc' as const, issuer: 'https://idp.example.org', audience: 'pdf', jwksUri: 'https://idp.example.org/keys', accessTokenMinutes: 20, sessionMaxHours: 6, allowedNetworks: [] };
 
   beforeAll(async () => {
     db = createDatabaseClient(TEST_DATABASE_URL as string);
@@ -45,17 +45,18 @@ describeWithDatabase('PrismaSecuritySettingsRepository', () => {
   });
 
   it('gives the defaults when nothing is saved, then saves and updates one row per tenant', async () => {
-    expect(await repo.read(t1)).toEqual({ ssoMethod: 'none', accessTokenMinutes: 15, sessionMaxHours: 8 });
+    expect(await repo.read(t1)).toEqual({ ssoMethod: 'none', accessTokenMinutes: 15, sessionMaxHours: 8, allowedNetworks: [] });
     expect(await repo.inTransaction((tx) => repo.save(tx, t1, on, actor))).toEqual(on);
     expect(await repo.inTransaction((tx) => repo.save(tx, t1, { ...on, sessionMaxHours: 2 }, actor))).toMatchObject({ sessionMaxHours: 2 });
+    expect(await repo.inTransaction((tx) => repo.save(tx, t1, { ...on, allowedNetworks: ['10.0.0.0/8', '2001:db8::/32'] }, actor))).toMatchObject({ allowedNetworks: ['10.0.0.0/8', '2001:db8::/32'] });
     expect((await repo.read(t2)).ssoMethod).toBe('none');
     expect(await db.securitySetting.count({ where: { tenantId: t1 } })).toBe(1);
   });
 
   it('the database refuses a half set sign-in, values out of range and an unknown tenant', async () => {
-    await expect(repo.inTransaction((tx) => repo.save(tx, t2, { ssoMethod: 'oidc', accessTokenMinutes: 15, sessionMaxHours: 8 }, actor))).rejects.toThrow();
-    await expect(repo.inTransaction((tx) => repo.save(tx, t2, { ssoMethod: 'none', accessTokenMinutes: 999, sessionMaxHours: 8 }, actor))).rejects.toThrow();
-    await expect(repo.inTransaction((tx) => repo.save(tx, '00000000-0000-4000-8000-0000000009dd', { ssoMethod: 'none', accessTokenMinutes: 15, sessionMaxHours: 8 }, actor))).rejects.toThrow();
+    await expect(repo.inTransaction((tx) => repo.save(tx, t2, { ssoMethod: 'oidc', accessTokenMinutes: 15, sessionMaxHours: 8, allowedNetworks: [] }, actor))).rejects.toThrow();
+    await expect(repo.inTransaction((tx) => repo.save(tx, t2, { ssoMethod: 'none', accessTokenMinutes: 999, sessionMaxHours: 8, allowedNetworks: [] }, actor))).rejects.toThrow();
+    await expect(repo.inTransaction((tx) => repo.save(tx, '00000000-0000-4000-8000-0000000009dd', { ssoMethod: 'none', accessTokenMinutes: 15, sessionMaxHours: 8, allowedNetworks: [] }, actor))).rejects.toThrow();
     expect((await repo.read(t2)).ssoMethod).toBe('none');
   });
 });

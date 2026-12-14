@@ -802,3 +802,16 @@ Story US-IDN01-012 (encryption, platform rules) was built. The skeleton `encrypt
 |---|---|---|
 | `encryption.rules.ts` | `SecretKey`, `KeyRing`, `DataEncryptor` (AES-256-GCM, label bound as authenticated data, `pdfenc1` format, one plain failure), `isSecureTransport` (test mode allowed; otherwise encrypted or reported https) | AC-IDN-15, 16, 17 |
 | Not built here | Real key store and schedule, calls from the storing modules, TLS at the front door | Deployment and later modules |
+
+### 13.7 Release R10, Sprint S18; 14 Dec 2026
+
+Story US-IDN01-014 (IP allow-listing and network controls, platform rules) was built. The skeleton `ip-allow-listing-network-controls.rules.ts` was replaced by the built code (before-copy in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Column `security_settings.allowed_networks` | New migration: a JSON list of networks, 50 at most, empty means no restriction | Stored with the other sign-in settings; the table was built in Sprint S16 |
+| `ip-allow-listing-network-controls.rules.ts` | Reads `1.2.3.4`, `10.0.0.0/8`, `2001:db8::/32` (a range must start at its first address), `addressAllowed` (both families kept apart, mapped addresses read as IPv4, empty list allows all, unreadable address refused when a list exists), `wouldBlockAddress` | AC-IDN-21, 22 |
+| NetworkAccessService and NetworkAwareGuard | The gate after the sign-in proof for tenant people; a platform administrator is not limited; fails closed when the list cannot be read; audits `network.refused` with address and person; request address held by `request-context.ts` | AC-IDN-21, 23 |
+| SecuritySettingsService | `allowed_networks` (each entry checked, 50 at most) and `confirm_lockout`; a list excluding the caller's own address is refused with 422 on `allowed_networks` unless confirmed | AC-IDN-22 |
+| Errors | New code `NETWORK_NOT_ALLOWED` (403) | Standard error answer |
+| Not built here | Forwarded address behind a proxy, lock-out recovery tool | Deployment |

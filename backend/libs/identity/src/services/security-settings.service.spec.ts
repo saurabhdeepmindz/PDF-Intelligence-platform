@@ -83,4 +83,22 @@ describe('SecuritySettingsService', () => {
     expect(await code(down.service.updateSettings(TA1, ON))).toBe('AUDIT_DOWN');
     expect((await down.repo.read(T1)).ssoMethod).toBe('none');
   });
+  it('allowed networks: saved, checked entry by entry, capped, and a list that blocks the saver needs a confirmation (AC-IDN-22)', async () => {
+    const { service, rows } = build();
+    const mine = '10.1.2.3';
+    expect((await service.updateSettings(TA1, { allowed_networks: ['10.0.0.0/8'] }, undefined, mine)).allowedNetworks).toEqual(['10.0.0.0/8']);
+    expect(await fields(service.updateSettings(TA1, { allowed_networks: ['192.0.2.0/24'] }, undefined, mine))).toEqual(['allowed_networks']);
+    expect(await fields(service.updateSettings(TA1, { allowed_networks: ['192.0.2.0/24'] }))).toEqual(['allowed_networks']);
+    expect((await service.getSettings(TA1)).allowedNetworks).toEqual(['10.0.0.0/8']);
+    const sure = await service.updateSettings(TA1, { allowed_networks: ['192.0.2.0/24'], confirm_lockout: true }, undefined, mine);
+    expect(sure.allowedNetworks).toEqual(['192.0.2.0/24']);
+    expect(rows.at(-1)).toMatchObject({ detail: { fields: ['allowed_networks'], lockoutConfirmed: true } });
+    expect((await service.updateSettings(TA1, { allowed_networks: [] }, undefined, mine)).allowedNetworks).toEqual([]);
+    for (const bad of [['not a network'], ['10.0.0.1/8'], Array.from({ length: 51 }, (_, i) => `10.0.${i}.0/24`), 'text', ['10.0.0.0/8', '10.0.0.0/8']]) {
+      expect(await fields(service.updateSettings(TA1, { allowed_networks: bad }, undefined, mine))).toEqual(['allowed_networks']);
+    }
+    expect(await fields(service.updateSettings(TA1, { confirm_lockout: true }))).toEqual(['(body)']);
+    expect(await fields(service.updateSettings(TA1, { confirm_lockout: 'yes' }))).toEqual(['confirm_lockout']);
+  });
 });
+

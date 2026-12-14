@@ -53,7 +53,7 @@ export class UserIdentityFederationController {
 
   /** PUT /api/v1/access/security-settings (API-ACC-16), right access:manage. */
   setSecuritySettings(call: ApiCall): Promise<ApiAnswer> {
-    return this.run(call, 'access:manage', async (who) => ({ status: 200, body: { data: Dto.settingsToResponse(await this.settings.updateSettings(who, call.body, call.idempotencyKey)) } }));
+    return this.run(call, 'access:manage', async (who) => ({ status: 200, body: { data: Dto.settingsToResponse(await this.settings.updateSettings(who, call.body, call.idempotencyKey, call.clientAddress)) } }));
   }
 
   private async run(call: ApiCall, permission: string, act: (who: IdentityCaller) => Promise<ApiAnswer>): Promise<ApiAnswer> {

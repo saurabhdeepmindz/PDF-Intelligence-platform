@@ -37,7 +37,7 @@ function token(payload: Record<string, unknown>, opts: { key?: typeof pair; alg?
 
 async function build(configured = true) {
   const settings = new InMemorySecuritySettings();
-  if (configured) await settings.inTransaction((tx) => settings.save(tx, T1, { ssoMethod: 'oidc', issuer: ISS, audience: AUD, jwksUri: `${ISS}/keys`, accessTokenMinutes: 15, sessionMaxHours: 8 }, 'x'));
+  if (configured) await settings.inTransaction((tx) => settings.save(tx, T1, { ssoMethod: 'oidc', issuer: ISS, audience: AUD, jwksUri: `${ISS}/keys`, accessTokenMinutes: 15, sessionMaxHours: 8, allowedNetworks: [] }, 'x'));
   const rows: Record<string, unknown>[] = [];
   const keys = { find: async (_u: string, kid?: string) => (kid === 'k1' ? jwk(pair) : undefined) };
   return { rows, service: new IdentityTokenService(settings, keys, { write: async (e) => { rows.push(e as never); } }, () => NOW) };
@@ -79,13 +79,13 @@ describe('IdentityTokenService', () => {
     const { service } = await build();
     expect(await code(service.accept(T1, token({ exp: NOW - 30 })))).toBe('OK');
     const settings = new InMemorySecuritySettings();
-    await settings.inTransaction((tx) => settings.save(tx, T1, { ssoMethod: 'oidc', issuer: ISS, audience: AUD, jwksUri: `${ISS}/keys`, accessTokenMinutes: 15, sessionMaxHours: 8 }, 'x'));
+    await settings.inTransaction((tx) => settings.save(tx, T1, { ssoMethod: 'oidc', issuer: ISS, audience: AUD, jwksUri: `${ISS}/keys`, accessTokenMinutes: 15, sessionMaxHours: 8, allowedNetworks: [] }, 'x'));
     const broken = new IdentityTokenService(settings, { find: async () => { throw new Error('NETWORK'); } }, { write: async () => undefined }, () => NOW);
     expect(await code(broken.accept(T1, token({})))).toBe('INVALID_IDENTITY_TOKEN');
   });
   it('a non-RSA key never matches', async () => {
     const settings = new InMemorySecuritySettings();
-    await settings.inTransaction((tx) => settings.save(tx, T1, { ssoMethod: 'oidc', issuer: ISS, audience: AUD, jwksUri: `${ISS}/keys`, accessTokenMinutes: 15, sessionMaxHours: 8 }, 'x'));
+    await settings.inTransaction((tx) => settings.save(tx, T1, { ssoMethod: 'oidc', issuer: ISS, audience: AUD, jwksUri: `${ISS}/keys`, accessTokenMinutes: 15, sessionMaxHours: 8, allowedNetworks: [] }, 'x'));
     const svc = new IdentityTokenService(settings, { find: async () => ({ kty: 'oct', kid: 'k1' }) }, { write: async () => undefined }, () => NOW);
     expect(await code(svc.accept(T1, token({})))).toBe('INVALID_IDENTITY_TOKEN');
   });

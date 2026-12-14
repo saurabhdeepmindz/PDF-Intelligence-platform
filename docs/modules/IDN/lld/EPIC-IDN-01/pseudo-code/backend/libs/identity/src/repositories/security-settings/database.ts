@@ -45,11 +45,11 @@ export class PrismaSecuritySettingsRepository implements SecuritySettingsReposit
   async read(tenantId: string, tx?: SettingsTx): Promise<SecuritySettings> {
     const r = await (tx ? (tx as Handle).client : this.db).securitySetting.findUnique({ where: { tenantId } });
     if (!r) return { ...DEFAULT_SETTINGS };
-    return { ssoMethod: r.ssoMethod as 'none' | 'oidc', issuer: r.issuer ?? undefined, audience: r.audience ?? undefined, jwksUri: r.jwksUri ?? undefined, accessTokenMinutes: r.accessTokenMinutes, sessionMaxHours: r.sessionMaxHours };
+    return { ssoMethod: r.ssoMethod as 'none' | 'oidc', issuer: r.issuer ?? undefined, audience: r.audience ?? undefined, jwksUri: r.jwksUri ?? undefined, accessTokenMinutes: r.accessTokenMinutes, sessionMaxHours: r.sessionMaxHours, allowedNetworks: (r.allowedNetworks as unknown as string[]) ?? [] };
   }
 
   async save(tx: SettingsTx, tenantId: string, s: SecuritySettings, actorId: string): Promise<SecuritySettings> {
-    const data = { ssoMethod: s.ssoMethod, issuer: s.issuer ?? null, audience: s.audience ?? null, jwksUri: s.jwksUri ?? null, accessTokenMinutes: s.accessTokenMinutes, sessionMaxHours: s.sessionMaxHours };
+    const data = { ssoMethod: s.ssoMethod, issuer: s.issuer ?? null, audience: s.audience ?? null, jwksUri: s.jwksUri ?? null, accessTokenMinutes: s.accessTokenMinutes, sessionMaxHours: s.sessionMaxHours, allowedNetworks: s.allowedNetworks };
     await (tx as Handle).client.securitySetting.upsert({ where: { tenantId }, create: { tenantId, ...data, createdBy: actorId, updatedBy: actorId }, update: { ...data, updatedBy: actorId, updatedAt: new Date() } });
     return this.read(tenantId, tx);
   }

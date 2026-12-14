@@ -32,7 +32,7 @@ import type { CurrentUser, SecuritySettings } from '@pdf/identity';
  */
 export class UserIdentityFederationDto {
   static settingsToResponse(s: SecuritySettings): Record<string, unknown> {
-    return { sso_method: s.ssoMethod, issuer: s.issuer ?? null, audience: s.audience ?? null, jwks_uri: s.jwksUri ?? null, access_token_minutes: s.accessTokenMinutes, session_max_hours: s.sessionMaxHours };
+    return { sso_method: s.ssoMethod, issuer: s.issuer ?? null, audience: s.audience ?? null, jwks_uri: s.jwksUri ?? null, access_token_minutes: s.accessTokenMinutes, session_max_hours: s.sessionMaxHours, allowed_networks: s.allowedNetworks };
   }
 
   static userToResponse(u: CurrentUser): Record<string, unknown> {

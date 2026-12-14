@@ -22,12 +22,13 @@
  */
 
 import { SETTINGS_FIELD_RULES, addressProblem, consistencyProblems } from '../security-settings-rules';
+import { MAX_NETWORKS, networkProblem, wouldBlockAddress } from './ip-allow-listing-network-controls.rules';
 import type { SecuritySettings } from '../security-settings-rules';
 import type { SecuritySettingsRepository } from '../repositories/security-settings';
 import { RbacContext } from './rbac-context';
 import type { Caller, RbacAuditPort, RbacIdempotencyPort, TenantStatusLookup } from './rbac-context';
 
-type Body = { sso_method?: 'none' | 'oidc'; issuer?: string; audience?: string; jwks_uri?: string; access_token_minutes?: number; session_max_hours?: number };
+type Body = { sso_method?: 'none' | 'oidc'; issuer?: string; audience?: string; jwks_uri?: string; access_token_minutes?: number; session_max_hours?: number; allowed_networks?: string[]; confirm_lockout?: boolean };
 
 /**
  * SecuritySettingsService
@@ -58,22 +59,25 @@ export class SecuritySettingsService {
   }
 
   /** API-ACC-16. Change the settings; only the fields sent change; the result must be complete. */
-  async updateSettings(caller: Caller, input: unknown, key?: string): Promise<SecuritySettings> {
+  async updateSettings(caller: Caller, input: unknown, key?: string, clientAddress?: string): Promise<SecuritySettings> {
     const tenantId = await this.ctx.ownTenantId(caller, 'security_settings.changed');
-    const body = await this.ctx.checkBody<Body>(caller, 'security_settings.changed', tenantId, SETTINGS_FIELD_RULES, input, {});
-    if (Object.keys(body).length === 0) await this.ctx.refuse(caller, 'security_settings.changed', tenantId, undefined, 'VALIDATION_FAILED', [{ field: '(body)', problem: 'holds no field to change' }]);
+    const body = await this.ctx.checkBody<Body>(caller, 'security_settings.changed', tenantId, SETTINGS_FIELD_RULES, input, { allowed_networks: { item: networkProblem, min: 0, max: MAX_NETWORKS, optional: true } });
+    if (Object.keys(body).filter((k) => k !== 'confirm_lockout').length === 0) await this.ctx.refuse(caller, 'security_settings.changed', tenantId, undefined, 'VALIDATION_FAILED', [{ field: '(body)', problem: 'holds no field to change' }]);
     const addresses = (['issuer', 'jwks_uri'] as const).flatMap((f) => { const p = body[f] === undefined ? undefined : addressProblem(body[f] as string); return p ? [{ field: f, problem: p }] : []; });
     if (addresses.length > 0) await this.ctx.refuse(caller, 'security_settings.changed', tenantId, undefined, 'VALIDATION_FAILED', addresses);
     return this.ctx.once(caller, 'settings', key, () => this.repo.inTransaction(async (tx) => {
       await this.ctx.requireOpenTenant(caller, 'security_settings.changed', tenantId);
       const before = await this.repo.read(tenantId, tx);
       const after: SecuritySettings = { ...before, ...(body.sso_method ? { ssoMethod: body.sso_method } : {}), ...(body.issuer ? { issuer: body.issuer } : {}), ...(body.audience ? { audience: body.audience } : {}),
-        ...(body.jwks_uri ? { jwksUri: body.jwks_uri } : {}), ...(body.access_token_minutes ? { accessTokenMinutes: body.access_token_minutes } : {}), ...(body.session_max_hours ? { sessionMaxHours: body.session_max_hours } : {}) };
+        ...(body.jwks_uri ? { jwksUri: body.jwks_uri } : {}), ...(body.access_token_minutes ? { accessTokenMinutes: body.access_token_minutes } : {}), ...(body.session_max_hours ? { sessionMaxHours: body.session_max_hours } : {}), ...(body.allowed_networks ? { allowedNetworks: [...body.allowed_networks] } : {}) };
       const gaps = consistencyProblems(after);
       if (gaps.length > 0) await this.ctx.refuse(caller, 'security_settings.changed', tenantId, undefined, 'VALIDATION_FAILED', gaps);
       if (JSON.stringify(before) === JSON.stringify(after)) return before;
+      if (body.allowed_networks && wouldBlockAddress(after.allowedNetworks, clientAddress) && body.confirm_lockout !== true) {
+        await this.ctx.refuse(caller, 'security_settings.changed', tenantId, undefined, 'VALIDATION_FAILED', [{ field: 'allowed_networks', problem: 'would block your own current address; send confirm_lockout true to save anyway' }]);
+      }
       const saved = await this.repo.save(tx, tenantId, after, caller.userId);
-      await this.ctx.record(caller, 'security_settings.changed', tenantId, undefined, 'success', { fields: Object.keys(body), method: { old: before.ssoMethod, new: saved.ssoMethod } });
+      await this.ctx.record(caller, 'security_settings.changed', tenantId, undefined, 'success', { fields: Object.keys(body).filter((k) => k !== 'confirm_lockout'), lockoutConfirmed: body.confirm_lockout === true, method: { old: before.ssoMethod, new: saved.ssoMethod } });
       return saved;
     }));
   }
