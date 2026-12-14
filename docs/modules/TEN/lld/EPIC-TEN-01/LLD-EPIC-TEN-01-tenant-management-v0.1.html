@@ -1847,9 +1847,19 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>AC-SEC-PADM-04-01 and 02</td>
 </tr>
 <tr>
+<td>HTTP and start-up (Sprint S04, 14 Dec 2026)</td>
+<td>New: <code>backend/apps/platform-api/src/http/http-router.ts</code> (Node <code>http</code>; body limit 64 KB; security headers on every answer), <code>bootstrap/compose.ts</code>, <code>main.ts</code>, <code>backend/config/environment.ts</code>, <code>test-mode/</code> (sign-in stand-in and in-memory audit, idempotency and security-log stores). The Nest 10 HTTP adapters were tried and removed because they carry high and critical advisories (DEF-PLT-005); routes move into Nest controllers after the Nest 12 decision</td>
+<td>The routes had to be reachable to run the contract tests</td>
+</tr>
+<tr>
+<td>Test mode</td>
+<td>The stand-in accepts two fixed tokens from settings and exists only when <code>APP_ENV=test</code>; any other environment refuses to start (<code>PLATFORM_API_NOT_WIRED</code>) until sign-in (IDN) and the audit table exist</td>
+<td>Sign-in is not built; the stand-in must not become a way in</td>
+</tr>
+<tr>
 <td>Not built here</td>
-<td>The removal job that runs after the waiting period (a later story); rate limiting on the routes (429 comes with the wiring of RateLimiter to the application); the tests TC-TEN01-004-C01 to C08 and P01, P02 (pytest against a running API); the notices of a suspension or deletion</td>
-<td>Need the running API, pytest or later stories</td>
+<td>The removal job that runs after the waiting period (a later story); rate limiting on the routes (429 comes with the wiring of RateLimiter; the contract tests carry one skipped case for it); persistent audit and idempotency stores (in memory in test mode); the notices of a suspension or deletion</td>
+<td>Later stories</td>
 </tr>
 <tr>
 <td>S06 and S07</td>

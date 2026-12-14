@@ -1,0 +1,53 @@
+/**
+ * @file    in-memory-stores.ts
+ * @module  Platform API test mode
+ *
+ * @description
+ * Stores that live in the memory of the running API, for test mode only: the audit lines, the idempotency keys and the security
+ * log. In plain words: they stand in for the audit table (module T5 stories) and Redis until those exist. Nothing is kept after a restart.
+ *
+ * @author  Deepmindz presales
+ * @version 0.1.0
+ * @since   2026-12-14
+ *
+ * @story   US-TEN01-004
+ * @subtask ST-TEN01-004-BE-02
+ * @status  built
+ */
+import type { AlertSink, AuditRecord, AuditStore } from '@pdf/audit-analytics';
+import type { SecurityLog, SecurityLogEvent } from '../guards/access.guard';
+import type { IdempotencyRecord, IdempotencyStore } from '../interceptors/idempotency.interceptor';
+
+export class InMemoryAuditStore implements AuditStore {
+  readonly rows: AuditRecord[] = [];
+  private last(tenantId: string): AuditRecord | undefined { return [...this.rows].reverse().find((r) => r.tenantId === tenantId); }
+  async tail(tenantId: string): Promise<string | undefined> { return this.last(tenantId)?.hash; }
+  async append(record: AuditRecord, expectedPrevHash: string | undefined): Promise<boolean> {
+    if (this.last(record.tenantId)?.hash !== expectedPrevHash) return false;
+    this.rows.push(record);
+    return true;
+  }
+  async countRecentFailures(tenantId: string, actorId: string, sinceMs: number): Promise<number> {
+    return this.rows.filter((r) => r.tenantId === tenantId && r.actorId === actorId && r.result !== 'success' && r.at >= sinceMs).length;
+  }
+}
+
+export class InMemoryIdempotencyStore implements IdempotencyStore {
+  private readonly keys = new Map<string, IdempotencyRecord>();
+  async begin(key: string): Promise<IdempotencyRecord | undefined> {
+    const existing = this.keys.get(key);
+    if (!existing) this.keys.set(key, { state: 'running' });
+    return existing;
+  }
+  async finish(key: string, result: unknown): Promise<void> { this.keys.set(key, { state: 'done', result }); }
+  async forget(key: string): Promise<void> { this.keys.delete(key); }
+}
+
+/** Writes one JSON line per event to the output; the event holds reasons and identifiers only, never a credential. */
+export class ConsoleSecurityLog implements SecurityLog, AlertSink {
+  constructor(private readonly write: (line: string) => void = (l) => process.stdout.write(`${l}\n`)) {}
+  async record(event: SecurityLogEvent): Promise<void> { this.write(JSON.stringify({ kind: 'security', ...event })); }
+  async raise(alert: { owner: string; tenantId: string; actorId: string; failures: number; windowSeconds: number }): Promise<void> {
+    this.write(JSON.stringify({ kind: 'alert', ...alert }));
+  }
+}

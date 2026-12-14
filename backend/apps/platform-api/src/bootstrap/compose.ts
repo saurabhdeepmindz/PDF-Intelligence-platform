@@ -1,0 +1,47 @@
+/**
+ * @file    compose.ts
+ * @module  Platform API
+ *
+ * @description
+ * The one place that builds the running API from its parts. In plain words: it makes the database repository, the audit writer,
+ * the guard, the service and the controller, and returns the HTTP router. Until sign-in and the audit table are built it can only
+ * be made in the test environment, with the sign-in stand-in and in-memory audit and idempotency stores; anything else is refused.
+ *
+ * @author  Deepmindz presales
+ * @version 0.1.0
+ * @since   2026-12-14
+ *
+ * @story   US-TEN01-004
+ * @subtask ST-TEN01-004-BE-01
+ * @status  built
+ */
+import { AuditWriter } from '@pdf/audit-analytics';
+import type { PrismaClient } from '@pdf/db';
+import { RequestValidator, StateGuard } from '@pdf/security';
+import { PrismaTenantOnboardingRepository, TenantOnboardingService } from '@pdf/tenancy';
+import type { OnboardingSettings } from '@pdf/tenancy';
+import { TenantOnboardingController } from '../controllers/tenancy/tenant-onboarding.controller';
+import { AccessGuard } from '../guards/access.guard';
+import { HttpRouter } from '../http/http-router';
+import { IdempotencyInterceptor } from '../interceptors/idempotency.interceptor';
+import { ConsoleSecurityLog, InMemoryAuditStore, InMemoryIdempotencyStore } from '../test-mode/in-memory-stores';
+import { TestModeSessions } from '../test-mode/test-session-verifier';
+import type { TestTokens } from '../test-mode/test-session-verifier';
+
+/** The plan the test environment offers (HLD test data set T4). */
+export const TEST_PLAN_ID = '11111111-1111-4111-8111-111111111111';
+const TEST_SETTINGS: OnboardingSettings = { availableRegions: ['in-mumbai', 'in-hyderabad'], availableTiers: ['shared', 'dedicated_db'], deletionWaitDays: 30 };
+const AUDIT_SETTINGS = { retentionDays: 365, failureThreshold: 5, windowSeconds: 300, alertOwner: 'security-owner' };
+
+export interface ComposeInput { environment: string; db: PrismaClient; tokens: TestTokens }
+
+export function composePlatformApi(input: ComposeInput): HttpRouter {
+  if (input.environment !== 'test') throw new Error('PLATFORM_API_NOT_WIRED: sign-in and the audit table are not built yet; start with APP_ENV=test');
+  const sessions = new TestModeSessions(input.environment, input.tokens);
+  const log = new ConsoleSecurityLog();
+  const audit = new AuditWriter(new InMemoryAuditStore(), log, AUDIT_SETTINGS);
+  const service = new TenantOnboardingService(new PrismaTenantOnboardingRepository(input.db), new RequestValidator(), audit,
+    new IdempotencyInterceptor(new InMemoryIdempotencyStore()), new StateGuard(), TEST_SETTINGS);
+  const guard = new AccessGuard(sessions, sessions, log, []);
+  return new HttpRouter(new TenantOnboardingController(guard, service), input.environment);
+}

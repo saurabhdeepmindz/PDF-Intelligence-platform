@@ -10,7 +10,7 @@ Status counts: Done 36, In progress 2, Not started 11
 | S01 | FRD, information architecture, workflows and wireframe data (from transcripts or source documents) | frd-from-transcript-v2 | Done | 2.5 | 2.5 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\FRD-Template\frd-from-transcript-v2\SKILL.md` |
 | S02 | Role-wise wireframes and clickable screen mock-ups with customer queries | screen-mockups | Done | 1.4.0 | 1.4.0 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\screen-mockups\SKILL.md` |
 | S03 | High-Level Design (Markdown, Word, HTML site) | create-hld | Done | 2.4 | 2.5 | Re-run advised (ran v2.4, latest v2.5) | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-hld\SKILL.md` |
-| S04 | Project structure document and checker profile | create-project-structure | Done | 1.5 | 1.6 | Re-run advised (ran v1.5, latest v1.6) | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-project-structure\SKILL.md` |
+| S04 | Project structure document and checker profile | create-project-structure | Done | 1.5 | 1.7 | Re-run advised (ran v1.5, latest v1.7) | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-project-structure\SKILL.md` |
 | S39 | Coding and documentation standard (placeholder skill, content to be defined) | create-coding-standard | Done | 1.0 | 1.1 | Re-run advised (ran v1.0, latest v1.1) | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-coding-standard\SKILL.md` |
 | S40 | API contract (OpenAPI) and contract versioning (placeholder skill, content to be defined) | create-openapi-contract | Done | 1.0 | 1.0 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-openapi-contract\SKILL.md` |
 | S05 | Publish the review site to the customer (hosting step, not a skill) | (manual) | Done | - | - | - | `-` |
@@ -23,7 +23,7 @@ Status counts: Done 36, In progress 2, Not started 11
 | S11 | Team answers to the review documents received | (manual) | Done | - | - | - | `-` |
 | S12 | High-fidelity mock-ups, Phase B: HF build per IA | create-high-fidelity-mockups | Done | 1.0 | 1.0 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-high-fidelity-mockups\SKILL.md` |
 | S13 | Secure-coding baseline | create-secure-coding-baseline | Done | 1.0 | 1.0 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-secure-coding-baseline\SKILL.md` |
-| S14 | Scaffold the repository from the structure profile | create-project-structure | Done | 1.6 | 1.6 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-project-structure\SKILL.md` |
+| S14 | Scaffold the repository from the structure profile | create-project-structure | Done | 1.6 | 1.7 | Re-run advised (ran v1.6, latest v1.7) | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-project-structure\SKILL.md` |
 | S41 | Project wiring: CLAUDE.md, project commands (/prd /dev /test /merge-fix), make check gate (placeholder skill, content to be defined) | create-project-wiring | Done | 1.0 | 1.0 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-project-wiring\SKILL.md` |
 | S42 | CI/CD, environments, containers, deploy and start/stop scripts, secret scan (placeholder skill, content to be defined) | create-ci-cd | Done | 1.0 | 1.0 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-ci-cd\SKILL.md` |
 | S15 | Test data | create-test-data | Done | 1.1 | 1.1 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-test-data\SKILL.md` |

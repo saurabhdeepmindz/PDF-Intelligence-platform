@@ -1,0 +1,118 @@
+/**
+ * @file    http-router.ts
+ * @module  Platform API
+ *
+ * @description
+ * The HTTP adapter of the platform API. In plain words: it reads one request (address, method, headers, body of at most 64 KB),
+ * hands it to the right tenant call as an `ApiCall`, and writes the answer with the security headers. It holds no rule.
+ * It uses Node's own `http` module: the Nest 10 HTTP adapters carry high advisories that only a Nest 12 upgrade removes
+ * (DEF-PLT-001/002, owner decision). When that upgrade is decided, these routes move into Nest controllers.
+ *
+ * @author  Deepmindz presales
+ * @version 0.1.0
+ * @since   2026-12-14
+ *
+ * @story   US-TEN01-004
+ * @subtask ST-TEN01-004-BE-01
+ * @status  built
+ */
+import { randomUUID } from 'node:crypto';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import type { ApiAnswer, ApiCall, TenantOnboardingController } from '../controllers/tenancy/tenant-onboarding.controller';
+import { SecurityHeaders } from '../interceptors/security-headers.interceptor';
+
+const MAX_BODY_BYTES = 64 * 1024;
+const ID = '([^/]+)';
+type Target = 'create' | 'list' | 'get' | 'suspend' | 'reactivate' | 'requestDeletion' | 'cancelDeletion';
+const ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: Target }> = [
+  { method: 'POST', pattern: /^\/api\/v1\/tenants$/, target: 'create' },
+  { method: 'GET', pattern: /^\/api\/v1\/tenants$/, target: 'list' },
+  { method: 'GET', pattern: new RegExp(`^/api/v1/tenants/${ID}$`), target: 'get' },
+  { method: 'DELETE', pattern: new RegExp(`^/api/v1/tenants/${ID}$`), target: 'requestDeletion' },
+  { method: 'POST', pattern: new RegExp(`^/api/v1/tenants/${ID}/suspend$`), target: 'suspend' },
+  { method: 'POST', pattern: new RegExp(`^/api/v1/tenants/${ID}/reactivate$`), target: 'reactivate' },
+  { method: 'POST', pattern: new RegExp(`^/api/v1/tenants/${ID}/cancel-deletion$`), target: 'cancelDeletion' },
+];
+
+class BodyProblem extends Error {
+  constructor(readonly status: number, readonly code: string, readonly field?: { name: string; message: string }) { super(code); }
+}
+
+/**
+ * HttpRouter
+ * Supports the story.
+ * In plain words: turns an HTTP request into a tenant call and the answer back into an HTTP response.
+ *
+ * @story    US-TEN01-004
+ * @contract API-TEN-01, API-TEN-02, API-TEN-03, API-TEN-05, API-TEN-06, API-TEN-07, API-TEN-08
+ * @ac       AC-SEC-PLT-26, AC-SEC-PLT-28
+ */
+export class HttpRouter {
+  private readonly headers = new SecurityHeaders();
+
+  constructor(private readonly controller: Pick<TenantOnboardingController, Target>, private readonly environment: string) {}
+
+  /** Handle one request; never throws. */
+  async handle(req: IncomingMessage, res: ServerResponse): Promise<void> {
+    const requestId = randomUUID();
+    try {
+      const url = new URL(req.url ?? '/', 'http://local');
+      const method = (req.method ?? 'GET').toUpperCase();
+      const route = this.headers.isBlockedPath(url.pathname, this.environment) ? undefined : this.find(method, url.pathname);
+      if (!route) return this.send(res, { status: 404, body: this.failure('NOT_FOUND', 'The address was not found.', requestId) });
+      const body = method === 'GET' ? undefined : await this.readBody(req);
+      const call: ApiCall = {
+        method, path: url.pathname, requestId, body,
+        credential: this.bearer(req), idempotencyKey: this.one(req.headers['idempotency-key']),
+        params: route.id ? { tenant_id: decodeURIComponent(route.id) } : undefined,
+        query: Object.fromEntries(url.searchParams.entries()),
+      };
+      this.send(res, await this.controller[route.target](call));
+    } catch (e) {
+      if (e instanceof BodyProblem) {
+        const fields = e.field ? [e.field] : [];
+        return this.send(res, { status: e.status, body: this.failure(e.code, e.status === 413 ? 'The request is too large.' : 'One or more fields are not valid.', requestId, fields) }, e.status === 413);
+      }
+      this.send(res, { status: 500, body: this.failure('INTERNAL', 'Something went wrong. Try again later.', requestId) });
+    }
+  }
+
+  private find(method: string, path: string): { target: Target; id?: string } | undefined {
+    for (const r of ROUTES) {
+      const m = r.method === method ? r.pattern.exec(path) : null;
+      if (m) return { target: r.target, id: m[1] };
+    }
+    return undefined;
+  }
+
+  private bearer(req: IncomingMessage): string | undefined {
+    const h = this.one(req.headers.authorization);
+    return h?.startsWith('Bearer ') ? h.slice(7).trim() || undefined : undefined;
+  }
+
+  private one(v: string | string[] | undefined): string | undefined { return Array.isArray(v) ? v[0] : v; }
+
+  private async readBody(req: IncomingMessage): Promise<unknown> {
+    if (Number(req.headers['content-length'] ?? 0) > MAX_BODY_BYTES) throw new BodyProblem(413, 'PAYLOAD_TOO_LARGE');
+    const chunks: Buffer[] = [];
+    let size = 0;
+    for await (const chunk of req) {
+      size += (chunk as Buffer).length;
+      if (size > MAX_BODY_BYTES) throw new BodyProblem(413, 'PAYLOAD_TOO_LARGE');
+      chunks.push(chunk as Buffer);
+    }
+    const text = Buffer.concat(chunks).toString('utf8').trim();
+    if (!text) return {};
+    try { return JSON.parse(text); } catch { throw new BodyProblem(422, 'VALIDATION_FAILED', { name: '(body)', message: 'is not valid JSON' }); }
+  }
+
+  private failure(code: string, message: string, requestId: string, fields: unknown[] = []): unknown {
+    return { error: { code, message, request_id: requestId, fields } };
+  }
+
+  private send(res: ServerResponse, answer: ApiAnswer, close = false): void {
+    const headers = this.headers.apply({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...(close ? { Connection: 'close' } : {}) });
+    res.writeHead(answer.status, headers);
+    res.end(JSON.stringify(answer.body));
+  }
+}

@@ -10,7 +10,7 @@ Legend: ✔ done, ◐ in progress (waiting for confirmation), ○ planned, ● i
 | S01 | A | frd-from-transcript-v2 | v2.5 | ✔ Done | ✔ |  |
 | S02 | A | screen-mockups | v1.4.0 | ✔ Done | ✔ |  |
 | S03 | A | create-hld | v2.5 | ✔ Done | ✔ |  |
-| S04 | A | create-project-structure | v1.6 | ✔ Done | ✔ |  |
+| S04 | A | create-project-structure | v1.7 | ✔ Done | ✔ |  |
 | S39 | A | create-coding-standard | v1.1 | ✔ Done | ⏸ | ⏸ |
 | S40 | A | create-openapi-contract | v1.0 | ✔ Done | ⏸ | ⏸ |
 | S05 | A | (manual) | - | ✔ Done | ✔ |  |
@@ -23,7 +23,7 @@ Legend: ✔ done, ◐ in progress (waiting for confirmation), ○ planned, ● i
 | S11 | C | (manual) | - | ✔ Done |  | ✔ |
 | S12 | C | create-high-fidelity-mockups | v1.0 | ✔ Done |  | ✔ |
 | S13 | D | create-secure-coding-baseline | v1.0 | ✔ Done |  |  |
-| S14 | D | create-project-structure | v1.6 | ✔ Done |  |  |
+| S14 | D | create-project-structure | v1.7 | ✔ Done |  |  |
 | S41 | D | create-project-wiring | v1.0 | ✔ Done |  |  |
 | S42 | D | create-ci-cd | v1.0 | ✔ Done |  |  |
 | S15 | D | create-test-data | v1.1 | ✔ Done |  |  |

@@ -317,7 +317,7 @@
     "frd-from-transcript-v2": "2.5",
     "screen-mockups": "1.4.0",
     "create-hld": "2.5",
-    "create-project-structure": "1.6",
+    "create-project-structure": "1.7",
     "create-coding-standard": "1.1",
     "create-openapi-contract": "1.0",
     "estimation": "2.3.2",

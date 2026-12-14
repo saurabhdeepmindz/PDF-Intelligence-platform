@@ -1,0 +1,121 @@
+/**
+ * @file    http-router.spec.ts
+ * @module  Platform API
+ *
+ * @description
+ * Tests of the HTTP adapter. In plain words: these tests prove each address and method reaches the right tenant call with the
+ * right values, a bad body or an unknown address is refused in the standard way, and every answer carries the security headers.
+ *
+ * @tc       TC-TEN01-004-S01, TC-TEN01-004-S02 (supporting), TC-TEN01-004-V01
+ * @story    US-TEN01-004
+ * @ac       AC-SEC-PADM-04-03, AC-SEC-PLT-26, AC-SEC-PLT-28
+ * @contract API-TEN-01, API-TEN-02, API-TEN-03, API-TEN-05, API-TEN-06, API-TEN-07, API-TEN-08
+ * @subtask  ST-TEN01-004-BE-01
+ */
+import * as http from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { HttpRouter } from './http-router';
+import type { ApiAnswer, ApiCall } from '../controllers/tenancy/tenant-onboarding.controller';
+
+const ID = '11111111-1111-4111-8111-111111111111';
+type Method = 'create' | 'list' | 'get' | 'suspend' | 'reactivate' | 'requestDeletion' | 'cancelDeletion';
+
+function build(environment = 'test') {
+  const calls: Array<{ method: Method; call: ApiCall }> = [];
+  const answer = (): ApiAnswer => ({ status: 200, body: { data: 'ok' } });
+  const controller = Object.fromEntries((['create', 'list', 'get', 'suspend', 'reactivate', 'requestDeletion', 'cancelDeletion'] as Method[])
+    .map((m) => [m, async (call: ApiCall) => { calls.push({ method: m, call }); return answer(); }])) as unknown as ConstructorParameters<typeof HttpRouter>[0];
+  const router = new HttpRouter(controller, environment);
+  const server = http.createServer((q, r) => { void router.handle(q, r); });
+  return { calls, server };
+}
+
+async function send(server: http.Server, method: string, path: string, opts: { body?: string; headers?: Record<string, string> } = {}) {
+  if (!server.listening) await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+  const port = (server.address() as AddressInfo).port;
+  const res = await fetch(`http://127.0.0.1:${port}${path}`, { method, body: opts.body, headers: opts.headers });
+  const text = await res.text();
+  return { status: res.status, headers: res.headers, json: text ? JSON.parse(text) : undefined };
+}
+
+describe('HttpRouter', () => {
+  let ctx: ReturnType<typeof build>;
+  beforeEach(() => { ctx = build(); });
+  afterEach(() => new Promise<void>((r) => ctx.server.close(() => r())));
+
+  it.each([
+    ['POST', '/api/v1/tenants', 'create'],
+    ['GET', '/api/v1/tenants', 'list'],
+    ['GET', `/api/v1/tenants/${ID}`, 'get'],
+    ['DELETE', `/api/v1/tenants/${ID}`, 'requestDeletion'],
+    ['POST', `/api/v1/tenants/${ID}/suspend`, 'suspend'],
+    ['POST', `/api/v1/tenants/${ID}/reactivate`, 'reactivate'],
+    ['POST', `/api/v1/tenants/${ID}/cancel-deletion`, 'cancelDeletion'],
+  ])('%s %s reaches %s', async (method, path, target) => {
+    const r = await send(ctx.server, method, path, { body: method === 'GET' ? undefined : '{}' });
+    expect(r.status).toBe(200);
+    expect(ctx.calls.map((c) => c.method)).toEqual([target]);
+  });
+
+  it('hands over the credential, the idempotency key, the path id, the query text and the parsed body', async () => {
+    await send(ctx.server, 'POST', `/api/v1/tenants/${ID}/suspend?x=1`, { body: '{"reason":"Unpaid"}', headers: { Authorization: 'Bearer tok-1', 'Idempotency-Key': 'key-9', 'Content-Type': 'application/json' } });
+    expect(ctx.calls[0].call).toMatchObject({ method: 'POST', path: `/api/v1/tenants/${ID}/suspend`, credential: 'tok-1', idempotencyKey: 'key-9', params: { tenant_id: ID }, query: { x: '1' }, body: { reason: 'Unpaid' } });
+    expect(ctx.calls[0].call.requestId).toMatch(/^[0-9a-f-]{36}$/);
+  });
+
+  it('reads the list query as text and an empty body of a write as an empty object', async () => {
+    await send(ctx.server, 'GET', '/api/v1/tenants?limit=2&cursor=abc');
+    await send(ctx.server, 'POST', `/api/v1/tenants/${ID}/reactivate`);
+    expect(ctx.calls[0].call.query).toEqual({ limit: '2', cursor: 'abc' });
+    expect(ctx.calls[1].call.body).toEqual({});
+  });
+
+  it('refuses a body that is not valid JSON with 422 and the field named, without calling the controller', async () => {
+    const r = await send(ctx.server, 'POST', '/api/v1/tenants', { body: '{"name": ' });
+    expect(r.status).toBe(422);
+    expect(r.json.error).toMatchObject({ code: 'VALIDATION_FAILED', fields: [{ name: '(body)', message: 'is not valid JSON' }] });
+    expect(ctx.calls).toHaveLength(0);
+  });
+
+  it('refuses a body over the size limit with 413', async () => {
+    const r = await send(ctx.server, 'POST', '/api/v1/tenants', { body: JSON.stringify({ name: 'a'.repeat(70_000) }) });
+    expect(r.status).toBe(413);
+    expect(r.json.error.code).toBe('PAYLOAD_TOO_LARGE');
+    expect(ctx.calls).toHaveLength(0);
+  });
+
+  it('gives 404 for an unknown address or method and never calls the controller', async () => {
+    expect((await send(ctx.server, 'GET', '/api/v1/nothing')).status).toBe(404);
+    expect((await send(ctx.server, 'PUT', '/api/v1/tenants')).status).toBe(404);
+    expect((await send(ctx.server, 'GET', `/api/v1/tenants/${ID}/suspend`)).status).toBe(404);
+    expect(ctx.calls).toHaveLength(0);
+  });
+
+  it('sets the security headers on every answer and names no server software', async () => {
+    for (const r of [await send(ctx.server, 'GET', '/api/v1/tenants'), await send(ctx.server, 'GET', '/nothing')]) {
+      expect(r.headers.get('x-content-type-options')).toBe('nosniff');
+      expect(r.headers.get('content-security-policy')).toContain("default-src 'none'");
+      expect(r.headers.get('x-powered-by')).toBeNull();
+      expect(r.headers.get('content-type')).toContain('application/json');
+      expect(r.headers.get('cache-control')).toBe('no-store');
+    }
+  });
+
+  it('a failure inside the controller becomes a 500 with no detail', async () => {
+    const bad = new HttpRouter({ list: async () => { throw new Error('boom 10.0.0.5 password=x'); } } as never, 'test');
+    const server = http.createServer((q, r) => { void bad.handle(q, r); });
+    const r = await send(server, 'GET', '/api/v1/tenants');
+    await new Promise<void>((done) => server.close(() => done()));
+    expect(r.status).toBe(500);
+    expect(JSON.stringify(r.json)).not.toMatch(/10\.0\.0\.5|password/);
+  });
+});
+
+describe('HttpRouter in production', () => {
+  it('hides documentation and debug addresses (404)', async () => {
+    const ctx = build('production');
+    const r = await send(ctx.server, 'GET', '/swagger');
+    await new Promise<void>((done) => ctx.server.close(() => done()));
+    expect(r.status).toBe(404);
+  });
+});

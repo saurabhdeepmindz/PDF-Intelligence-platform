@@ -1,0 +1,104 @@
+"""
+@file    conftest.py
+@module  Contract tests of the platform API
+@description Starts the platform API in test mode for the contract tests (or uses one that is already running) and gives each test
+             a small client. Needs the throwaway test database (docker compose -f backend/docker-compose.test.yml up -d).
+             Settings: API_BASE_URL (use a running API; then also TEST_MODE_TOKEN_ADMIN and TEST_MODE_TOKEN_TENANT),
+             TEST_DATABASE_URL (default: the test database of backend/docker-compose.test.yml). The test tokens are made fresh for each run;
+             nothing is stored.
+"""
+import os
+import secrets
+import shutil
+import socket
+import subprocess
+import time
+from pathlib import Path
+
+import pytest
+import requests
+
+ROOT = Path(__file__).resolve().parents[2]
+BACKEND = ROOT / "backend"
+DEFAULT_TEST_DB = "postgresql://test:test-only@127.0.0.1:55432/pdf_test"
+PLAN_ID = "11111111-1111-4111-8111-111111111111"   # the plan the test environment offers (test data set T4)
+
+
+class Api:
+    """One client for the running API. `as_admin` and `as_tenant(id)` send the matching test token."""
+
+    def __init__(self, base: str, admin: str, tenant: str):
+        self.base, self.admin, self.tenant = base, admin, tenant
+
+    def call(self, method: str, path: str, token: str | None = None, body=None, headers=None, raw: str | None = None):
+        h = dict(headers or {})
+        if token:
+            h["Authorization"] = f"Bearer {token}"
+        kwargs = {"data": raw, "headers": {**h, "Content-Type": "application/json"}} if raw is not None else ({"json": body, "headers": h} if body is not None else {"headers": h})
+        return requests.request(method, self.base + path, timeout=15, **kwargs)
+
+    def as_admin(self, method, path, body=None, headers=None):
+        return self.call(method, path, self.admin, body, headers)
+
+    def as_tenant(self, tenant_id: str, method, path, body=None, headers=None):
+        return self.call(method, path, f"{self.tenant}.{tenant_id}", body, headers)
+
+    def new_tenant_body(self, **over):
+        n = secrets.token_hex(4).upper()
+        return {"name": f"Contract Tenant {n}", "shortCode": f"C{n}", "isolationTier": "shared", "region": "in-mumbai", "planId": PLAN_ID, **over}
+
+    def make_tenant(self, **over) -> dict:
+        r = self.as_admin("POST", "/api/v1/tenants", self.new_tenant_body(**over))
+        assert r.status_code == 201, r.text
+        return r.json()["data"]
+
+
+def _free_port() -> int:
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+def _stop(proc: subprocess.Popen) -> None:
+    """Stop the API this fixture started, with its child processes (npm starts node)."""
+    if proc.poll() is not None:
+        return
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
+    else:
+        proc.terminate()
+
+
+@pytest.fixture(scope="session")
+def api():
+    base = os.environ.get("API_BASE_URL")
+    if base:
+        yield Api(base, os.environ["TEST_MODE_TOKEN_ADMIN"], os.environ["TEST_MODE_TOKEN_TENANT"])
+        return
+    npm = shutil.which("npm")
+    if not npm:
+        pytest.skip("npm is not on the PATH; cannot start the API")
+    db_url = os.environ.get("TEST_DATABASE_URL", DEFAULT_TEST_DB)
+    port = _free_port()
+    admin, tenant = secrets.token_urlsafe(24), secrets.token_urlsafe(24)
+    env = {**os.environ, "APP_ENV": "test", "PORT": str(port), "DATABASE_URL": db_url, "TEST_MODE_TOKEN_ADMIN": admin, "TEST_MODE_TOKEN_TENANT": tenant}
+    migrate = subprocess.run([npm, "exec", "--", "prisma", "migrate", "deploy"], cwd=BACKEND, env=env, capture_output=True, text=True)
+    if migrate.returncode != 0:
+        pytest.fail("could not reach the test database; start it with: docker compose -f backend/docker-compose.test.yml up -d\n" + migrate.stderr[-400:])
+    proc = subprocess.Popen([npm, "run", "start:test"], cwd=BACKEND, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    url = f"http://127.0.0.1:{port}"
+    try:
+        for _ in range(120):
+            if proc.poll() is not None:
+                pytest.fail("the API stopped while starting:\n" + (proc.stdout.read() or "")[-800:])
+            try:
+                if requests.get(url + "/api/v1/tenants", timeout=1).status_code == 401:
+                    break
+            except requests.ConnectionError:
+                pass
+            time.sleep(0.5)
+        else:
+            pytest.fail("the API did not answer within 60 seconds")
+        yield Api(url, admin, tenant)
+    finally:
+        _stop(proc)
