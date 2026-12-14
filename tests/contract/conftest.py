@@ -28,8 +28,8 @@ PLAN_ID = "11111111-1111-4111-8111-111111111111"   # the plan the test environme
 class Api:
     """One client for the running API. `as_admin` and `as_tenant(id)` send the matching test token."""
 
-    def __init__(self, base: str, admin: str, tenant: str):
-        self.base, self.admin, self.tenant = base, admin, tenant
+    def __init__(self, base: str, admin: str, tenant: str, client_secret: str = ""):
+        self.base, self.admin, self.tenant, self.client_secret = base, admin, tenant, client_secret
 
     def call(self, method: str, path: str, token: str | None = None, body=None, headers=None, raw: str | None = None):
         h = dict(headers or {})
@@ -74,15 +74,15 @@ def _stop(proc: subprocess.Popen) -> None:
 def api():
     base = os.environ.get("API_BASE_URL")
     if base:
-        yield Api(base, os.environ["TEST_MODE_TOKEN_ADMIN"], os.environ["TEST_MODE_TOKEN_TENANT"])
+        yield Api(base, os.environ["TEST_MODE_TOKEN_ADMIN"], os.environ["TEST_MODE_TOKEN_TENANT"], os.environ.get("TEST_MODE_CLIENT_SECRET", ""))
         return
     npm = shutil.which("npm")
     if not npm:
         pytest.skip("npm is not on the PATH; cannot start the API")
     db_url = os.environ.get("TEST_DATABASE_URL", DEFAULT_TEST_DB)
     port = _free_port()
-    admin, tenant = secrets.token_urlsafe(24), secrets.token_urlsafe(24)
-    env = {**os.environ, "APP_ENV": "test", "PORT": str(port), "DATABASE_URL": db_url, "TEST_MODE_TOKEN_ADMIN": admin, "TEST_MODE_TOKEN_TENANT": tenant}
+    admin, tenant, client_secret = secrets.token_urlsafe(24), secrets.token_urlsafe(24), secrets.token_urlsafe(24)
+    env = {**os.environ, "APP_ENV": "test", "PORT": str(port), "DATABASE_URL": db_url, "TEST_MODE_TOKEN_ADMIN": admin, "TEST_MODE_TOKEN_TENANT": tenant, "TEST_MODE_CLIENT_SECRET": client_secret}
     migrate = subprocess.run([npm, "exec", "--", "prisma", "migrate", "deploy"], cwd=BACKEND, env=env, capture_output=True, text=True)
     if migrate.returncode != 0:
         pytest.fail("could not reach the test database; start it with: docker compose -f backend/docker-compose.test.yml up -d\n" + migrate.stderr[-400:])
@@ -103,6 +103,6 @@ def api():
             time.sleep(0.5)
         else:
             pytest.fail("the API did not answer within 60 seconds")
-        yield Api(url, admin, tenant)
+        yield Api(url, admin, tenant, client_secret)
     finally:
         _stop(proc)

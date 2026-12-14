@@ -729,3 +729,17 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
 | 0.1 | 13 Dec 2026 | Session-end change (no version change): AC-SEC-IDN-05, AC-PADM-07-08 and AC-TADM-07-05 added; sub-tasks ST-IDN01-009-BE-05, ST-IDN01-002-FE-05 and ST-IDN01-005-FE-05; method rows of 6.9 and 6.2 and 6.5 changed; one row in 7a and one in section 8; no file added to the pseudo-code |
+
+## 13. Differences found while building (Release R7, Sprint S12; 14 Dec 2026)
+
+Story US-IDN01-007 (application authentication, server rules) was built. The pseudo-code files of its controller, DTO and repository were replaced by the built code (before-copies in `archive/`). The code differs from the slices of section 6 as follows.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Table `application_keys` (Sprint S12) | New migration `application_keys`: `key_id` (public identifier, unique), `name`, `secret_hash` (a check forces the `scrypt$...` form), `allowed_operations` (empty means no narrowing), `expires_at`, `revoked_at`, `last_used_at`, who and when. The HLD data dictionary names the table; the columns follow the rules of the story | The token call must read keys; US-IDN01-009 makes and revokes them |
+| `application-authentication-rules.ts` | New: field rules of the body (`grant_type`, `client_id`, `client_secret`, `scope`), `hashSecret` and `secretMatches` (scrypt, salted, constant-time compare, a broken stored value never matches), `requestedScopes` | The rules are shared by service and DTO without importing from the application layer |
+| ApplicationAuthenticationService | `exchangeCredentials(input)`: validate, find the key, compare the secret (a dummy hash is used for an unknown key so both refusals take the same work), then name revoked, expired, stopped tenant and scope refusals; issue the token; audit; note the use. Ports: `ApplicationKeysRepository`, `TenantStatusPort`, `TokenIssuerPort`, an audit port and an injected clock | Wrong secret and unknown key must look the same to a stranger; reasons are named only after the secret is proved |
+| Controller and route | Public: no guard, because key and secret in the body are the proof of identity. `POST /api/v1/access/token`, 200 with `access_token`, `token_type`, `expires_in` (900), `scope`; answers already carry `Cache-Control: no-store`. The `Idempotency-Key` header is not applied | A repeat must issue a new token, not replay one |
+| Test mode | `TestModeApplicationKeys`: `test-client-<tenant id>` (suffix `.expired`, `.revoked` or `.scoped`) is a working key; the secret is `TEST_MODE_CLIENT_SECRET`, made fresh by the test run; only built when the environment is `test`. The token issuer is an in-memory stand-in | Keys cannot be made through the API until US-IDN01-009 |
+| Errors | New codes: `INVALID_CREDENTIALS` (401), `KEY_REVOKED` (401), `KEY_EXPIRED` (401), `TENANT_UNAVAILABLE` (403), `SCOPE_NOT_ALLOWED` (403, field `scope`) | Standard error answers of the contract |
+| Not built here | Making, listing and revoking keys (US-IDN01-009); real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failures | Later stories |

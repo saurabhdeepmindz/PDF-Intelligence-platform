@@ -17,3 +17,8 @@ export { RefreshTokenConsumer } from './services/refresh-token-consumer.service'
 export type { RefreshRecord, RefreshTokenStore, ClaimResult, ConsumeResult } from './services/refresh-token-consumer.service';
 export { SessionVerifier } from './services/session-verifier.service';
 export type { VerifyResult, SessionRecord, AccessClaims, VerifierSettings } from './services/session-verifier.service';
+export { ApplicationAuthenticationService } from './services/application-authentication.service';
+export type { TenantStatusPort, TokenIssuerPort, ApplicationAuditPort, TokenGrant } from './services/application-authentication.service';
+export { TOKEN_FIELD_RULES, TOKEN_LIFETIME_SECONDS, GRANT_TYPE, hashSecret, secretMatches, requestedScopes } from './application-authentication-rules';
+export { PrismaApplicationKeysRepository } from './repositories/application-authentication';
+export type { ApplicationKeyRecord, ApplicationKeyToSave, ApplicationKeysRepository } from './repositories/application-authentication';

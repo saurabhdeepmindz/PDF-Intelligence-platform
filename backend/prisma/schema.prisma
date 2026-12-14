@@ -38,6 +38,7 @@ model Tenant {
   settings            TenantSettings?
   workspaces          Workspace[]
   keys                TenantKey[]
+  applicationKeys     ApplicationKey[]
 
   @@index([createdAt, id])
   @@map("tenants")
@@ -102,4 +103,27 @@ model TenantKey {
   tenant    Tenant    @relation(fields: [tenantId], references: [id])
 
   @@map("tenant_keys")
+}
+
+// Keys a calling application uses to get a token (HLD A.M2, `application_keys`). Only a salted hash of the secret is stored; the secret is
+// shown once, when a key is made (US-IDN01-009 makes and revokes keys; US-IDN01-007 reads them to exchange a secret for a token).
+// `key_id` is the public identifier the application sends as client_id. `allowed_operations` empty means no narrowing.
+model ApplicationKey {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId          String    @map("tenant_id") @db.Uuid
+  keyId             String    @unique @map("key_id")
+  name              String
+  secretHash        String    @map("secret_hash")
+  allowedOperations String[]  @default([]) @map("allowed_operations")
+  expiresAt         DateTime? @map("expires_at") @db.Timestamptz(6)
+  revokedAt         DateTime? @map("revoked_at") @db.Timestamptz(6)
+  lastUsedAt        DateTime? @map("last_used_at") @db.Timestamptz(6)
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdBy         String    @map("created_by") @db.Uuid
+  updatedAt         DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedBy         String    @map("updated_by") @db.Uuid
+  tenant            Tenant    @relation(fields: [tenantId], references: [id])
+
+  @@index([tenantId, createdAt, id])
+  @@map("application_keys")
 }

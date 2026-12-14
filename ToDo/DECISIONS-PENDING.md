@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 48 rows (27 pending, 21 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 51 rows (28 pending, 23 suggested).
 
 ## Design decisions
 
@@ -22,6 +22,8 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-117 | {blue}Keys API design: platform administrator sets or withdraws a tenant's keys (right tenant:keys); body purpose, action, provider, key; test check is form only (data key = base64 of 32 bytes, provider key 20+ characters); keys shown only masked{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-118 | {blue}tenant_keys table holds references only plus a provider column (one key per AI provider); key material goes to a key service{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-121 | {blue}Region API design: platform administrator pins a tenant (right tenant:region); only an installation-offered region or on-premise; storage, processing and AI services share one place; change allowed only while the tenant is onboarding, audited with old and new value{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-126 | {blue}Token call design: public POST /access/token; secret only in the body and never logged, audited or returned; wrong secret and unknown key give one answer; reasons named only after the secret is proved; token life 900 seconds; secret kept as a salted scrypt hash; a stopped tenant gets no token; Idempotency-Key not applied{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-127 | {blue}application_keys table columns (key_id, name, secret_hash, allowed_operations, expires_at, revoked_at, last_used_at) and test-mode stand-in key test-client-<tenant id>{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 
@@ -69,4 +71,5 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-119 | Real key service (KMS), live check of a provider key, re-encryption after a key change, tenant-administrator self-service for keys; and whether customer keys are in the first release (HLD says later) | Pending |  |  | G1-09 | Product owner; KCHSL for first release |  |
 | DEC-122 | Moving a tenant that already holds data to another region, who approves it; and making storage, processing and AI services obey the pin (AC-TEN-17); the real list of regions for KCHSL | Pending |  |  | G1-09 | Product owner; KCHSL for the region list |  |
 | DEC-124 | Wire the rate limiter to the routes (429 and rate-limit headers) and add an audit and security-log read operation, so the last two skipped tests of the security pack can run | Pending |  |  | G1-09 | Product owner |  |
+| DEC-128 | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Pending |  |  | G1-09 | Product owner |  |
 

@@ -14,6 +14,7 @@
  * @subtask ST-TEN01-004-BE-02
  * @status  built
  */
+import { randomBytes } from 'node:crypto';
 import type { AlertSink, AuditRecord, AuditStore } from '@pdf/audit-analytics';
 import type { ExportPort, KeyServicePort } from '@pdf/tenancy';
 import type { SecurityLog, SecurityLogEvent } from '../guards/access.guard';
@@ -74,4 +75,14 @@ export class InMemoryKeyService implements KeyServicePort {
     return { keyRef };
   }
   async withdraw(keyRef: string): Promise<void> { this.material.delete(keyRef); }
+}
+
+/** Stand-in of the token issuer: random opaque tokens held in this process only; real signing comes with the sign-in story. */
+export class InMemoryTokenIssuer {
+  private readonly issued = new Map<string, { clientId: string; tenantId: string; scopes: string[] }>();
+  async issue(claims: { clientId: string; tenantId: string; scopes: string[]; lifetimeSeconds: number }): Promise<{ accessToken: string }> {
+    const accessToken = `tk_${randomBytes(24).toString('base64url')}`;
+    this.issued.set(accessToken, { clientId: claims.clientId, tenantId: claims.tenantId, scopes: claims.scopes });
+    return { accessToken };
+  }
 }

@@ -19,9 +19,12 @@ import { AuditWriter } from '@pdf/audit-analytics';
 import type { PrismaClient } from '@pdf/db';
 import { RequestValidator, StateGuard } from '@pdf/security';
 import { BringYourOwnKeysModelsService, DataIsolationRules, DataResidencyService, IsolationTiersService, PrismaTenantKeysRepository, PrismaTenantOnboardingRepository, PrismaSubTenantsWorkspacesRepository, PrismaTenantSettingsRepository, SubTenantsWorkspacesService, TenantLevelConfigurationService, TenantOnboardingService } from '@pdf/tenancy';
+import { ApplicationAuthenticationService, PrismaApplicationKeysRepository } from '@pdf/identity';
 import type { OnboardingSettings } from '@pdf/tenancy';
 import { BringYourOwnKeysModelsController } from '../controllers/tenancy/bring-your-own-keys-models.controller';
 import { DataResidencyController } from '../controllers/tenancy/data-residency.controller';
+import { ApplicationAuthenticationController } from '../controllers/identity/application-authentication.controller';
+import { TestModeApplicationKeys } from '../test-mode/test-application-keys';
 import { IsolationTiersController } from '../controllers/tenancy/isolation-tiers.controller';
 import { SubTenantsWorkspacesController } from '../controllers/tenancy/sub-tenants-workspaces.controller';
 import { TenantLevelConfigurationController } from '../controllers/tenancy/tenant-level-configuration.controller';
@@ -29,7 +32,7 @@ import { TenantOnboardingController } from '../controllers/tenancy/tenant-onboar
 import { AccessGuard } from '../guards/access.guard';
 import { HttpRouter } from '../http/http-router';
 import { IdempotencyInterceptor } from '../interceptors/idempotency.interceptor';
-import { ConsoleSecurityLog, InMemoryAuditStore, InMemoryExportQueue, InMemoryIdempotencyStore, InMemoryKeyService } from '../test-mode/in-memory-stores';
+import { ConsoleSecurityLog, InMemoryAuditStore, InMemoryExportQueue, InMemoryIdempotencyStore, InMemoryKeyService, InMemoryTokenIssuer } from '../test-mode/in-memory-stores';
 import { TestModeSessions } from '../test-mode/test-session-verifier';
 import type { TestTokens } from '../test-mode/test-session-verifier';
 
@@ -38,7 +41,7 @@ export const TEST_PLAN_ID = '11111111-1111-4111-8111-111111111111';
 const TEST_SETTINGS: OnboardingSettings = { availableRegions: ['in-mumbai', 'in-hyderabad', 'on-premise'], availableTiers: ['shared', 'dedicated_db'], deletionWaitDays: 30 };
 const AUDIT_SETTINGS = { retentionDays: 365, failureThreshold: 5, windowSeconds: 300, alertOwner: 'security-owner' };
 
-export interface ComposeInput { environment: string; db: PrismaClient; tokens: TestTokens }
+export interface ComposeInput { environment: string; db: PrismaClient; tokens: TestTokens; testClientSecret?: string }
 
 export function composePlatformApi(input: ComposeInput): HttpRouter {
   if (input.environment !== 'test') throw new Error('PLATFORM_API_NOT_WIRED: sign-in and the audit table are not built yet; start with APP_ENV=test');
@@ -54,6 +57,9 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   const tiers = new IsolationTiersService(tenants, new RequestValidator(), audit, idempotency, TEST_SETTINGS);
   const keysService = new BringYourOwnKeysModelsService(tenants, new PrismaTenantKeysRepository(input.db), new InMemoryKeyService(), new RequestValidator(), audit, idempotency);
   const residency = new DataResidencyService(tenants, new RequestValidator(), audit, idempotency, TEST_SETTINGS);
+  const applicationKeys = new TestModeApplicationKeys(input.environment, input.testClientSecret ?? '', new PrismaApplicationKeysRepository(input.db));
+  const tenantStatus = { statusOf: async (id: string) => (await tenants.find(id))?.status };
+  const applicationAuth = new ApplicationAuthenticationService(applicationKeys, tenantStatus, new InMemoryTokenIssuer(), new RequestValidator(), audit);
   const guard = new AccessGuard(sessions, sessions, log, []);
   const first = new TenantOnboardingController(guard, onboarding);
   const second = new TenantLevelConfigurationController(guard, configuration);
@@ -61,12 +67,13 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   const fourth = new IsolationTiersController(guard, tiers);
   const fifth = new BringYourOwnKeysModelsController(guard, keysService);
   const sixth = new DataResidencyController(guard, residency);
+  const seventh = new ApplicationAuthenticationController(applicationAuth);
   return new HttpRouter({
     create: (c) => first.create(c), list: (c) => first.list(c), get: (c) => first.get(c), suspend: (c) => first.suspend(c), reactivate: (c) => first.reactivate(c),
     requestDeletion: (c) => first.requestDeletion(c), cancelDeletion: (c) => first.cancelDeletion(c),
     getCurrentTenant: (c) => second.getCurrentTenant(c), updateCurrentTenant: (c) => second.updateCurrentTenant(c),
     createTenantExport: (c) => second.createTenantExport(c), updateTenant: (c) => second.updateTenant(c),
-    setIsolationTier: (c) => fourth.setIsolationTier(c), setTenantKeys: (c) => fifth.setTenantKeys(c), setTenantRegion: (c) => sixth.setTenantRegion(c),
+    setIsolationTier: (c) => fourth.setIsolationTier(c), setTenantKeys: (c) => fifth.setTenantKeys(c), setTenantRegion: (c) => sixth.setTenantRegion(c), exchangeCredentials: (c) => seventh.exchangeCredentials(c),
     listWorkspaces: (c) => third.listWorkspaces(c), createWorkspace: (c) => third.createWorkspace(c),
     updateWorkspace: (c) => third.updateWorkspace(c), deleteWorkspace: (c) => third.deleteWorkspace(c),
   }, input.environment);

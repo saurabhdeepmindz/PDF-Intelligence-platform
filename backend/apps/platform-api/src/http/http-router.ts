@@ -21,6 +21,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { ApiAnswer, ApiCall } from './api-failure';
 import type { BringYourOwnKeysModelsController } from '../controllers/tenancy/bring-your-own-keys-models.controller';
 import type { DataResidencyController } from '../controllers/tenancy/data-residency.controller';
+import type { ApplicationAuthenticationController } from '../controllers/identity/application-authentication.controller';
 import type { IsolationTiersController } from '../controllers/tenancy/isolation-tiers.controller';
 import type { SubTenantsWorkspacesController } from '../controllers/tenancy/sub-tenants-workspaces.controller';
 import type { TenantLevelConfigurationController } from '../controllers/tenancy/tenant-level-configuration.controller';
@@ -32,11 +33,12 @@ const ID = '([^/]+)';
 type OnboardingTarget = 'create' | 'list' | 'get' | 'suspend' | 'reactivate' | 'requestDeletion' | 'cancelDeletion';
 type ConfigurationTarget = 'getCurrentTenant' | 'updateCurrentTenant' | 'createTenantExport' | 'updateTenant';
 type WorkspaceTarget = 'listWorkspaces' | 'createWorkspace' | 'updateWorkspace' | 'deleteWorkspace';
-type Target = OnboardingTarget | ConfigurationTarget | WorkspaceTarget | 'setIsolationTier' | 'setTenantKeys' | 'setTenantRegion';
+type Target = OnboardingTarget | ConfigurationTarget | WorkspaceTarget | 'setIsolationTier' | 'setTenantKeys' | 'setTenantRegion' | 'exchangeCredentials';
 /** The calls the router can reach: the two tenant controllers, side by side. */
-export type TenantCalls = Pick<TenantOnboardingController, OnboardingTarget> & Pick<TenantLevelConfigurationController, ConfigurationTarget> & Pick<SubTenantsWorkspacesController, WorkspaceTarget> & Pick<IsolationTiersController, 'setIsolationTier'> & Pick<BringYourOwnKeysModelsController, 'setTenantKeys'> & Pick<DataResidencyController, 'setTenantRegion'>;
+export type TenantCalls = Pick<TenantOnboardingController, OnboardingTarget> & Pick<TenantLevelConfigurationController, ConfigurationTarget> & Pick<SubTenantsWorkspacesController, WorkspaceTarget> & Pick<IsolationTiersController, 'setIsolationTier'> & Pick<BringYourOwnKeysModelsController, 'setTenantKeys'> & Pick<DataResidencyController, 'setTenantRegion'> & Pick<ApplicationAuthenticationController, 'exchangeCredentials'>;
 const ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: Target; param?: string }> = [
   // The fixed address /tenants/current comes before /tenants/{id}, so "current" is never read as an identifier.
+  { method: 'POST', pattern: /^\/api\/v1\/access\/token$/, target: 'exchangeCredentials' },
   { method: 'GET', pattern: /^\/api\/v1\/tenants\/current$/, target: 'getCurrentTenant' },
   { method: 'PATCH', pattern: /^\/api\/v1\/tenants\/current$/, target: 'updateCurrentTenant' },
   { method: 'POST', pattern: /^\/api\/v1\/tenants\/current\/exports$/, target: 'createTenantExport' },
@@ -67,7 +69,7 @@ class BodyProblem extends Error {
  * In plain words: turns an HTTP request into a tenant call and the answer back into an HTTP response.
  *
  * @story    US-TEN01-004
- * @contract API-TEN-01 to API-TEN-10, API-TEN-12, API-TEN-13, API-TEN-14 to API-TEN-18
+ * @contract API-TEN-01 to API-TEN-10, API-TEN-12, API-TEN-13, API-TEN-14 to API-TEN-18, API-ACC-17
  * @ac       AC-SEC-PLT-26, AC-SEC-PLT-28
  */
 export class HttpRouter {

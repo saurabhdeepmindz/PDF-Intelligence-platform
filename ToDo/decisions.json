@@ -1736,6 +1736,62 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-125",
+   "kind": "decision",
+   "title": "Next epic after TEN is IDN (module order 3); server-side stories first; S12 = US-IDN01-007 application authentication in Release R7; no redeploy",
+   "detail": "Owner said go ahead with the next epic's API stories, no redeploy",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "Release plan, module order",
+   "owner": "",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-126",
+   "kind": "decision",
+   "title": "Token call design: public POST /access/token; secret only in the body and never logged, audited or returned; wrong secret and unknown key give one answer; reasons named only after the secret is proved; token life 900 seconds; secret kept as a salted scrypt hash; a stopped tenant gets no token; Idempotency-Key not applied",
+   "detail": "Contract names no body fields; values and error codes are ours",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-159, API-ACC-17",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-127",
+   "kind": "decision",
+   "title": "application_keys table columns (key_id, name, secret_hash, allowed_operations, expires_at, revoked_at, last_used_at) and test-mode stand-in key test-client-<tenant id>",
+   "detail": "Table is named in the HLD; columns follow the story rules",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "HLD data dictionary A.M2, LLD IDN",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-128",
+   "kind": "open",
+   "title": "Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts",
+   "detail": "Token is an opaque stand-in; nothing accepts it yet",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-159, session and sign-in stories",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

@@ -38,7 +38,7 @@ describeWithDatabase('the whole stack over HTTP (test mode)', () => {
 
   beforeAll(async () => {
     await db.plan.upsert({ where: { id: TEST_PLAN_ID }, update: {}, create: { id: TEST_PLAN_ID, code: 'test-plan-http', name: 'Test plan (HTTP)' } });
-    const router = composePlatformApi({ environment: 'test', db, tokens: TOKENS });
+    const router = composePlatformApi({ environment: 'test', db, tokens: TOKENS, testClientSecret: 'client-secret-0123456789' });
     server.on('request', (q, r) => { void router.handle(q, r); });
     await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
     base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;

@@ -43,6 +43,11 @@ const KNOWN: Record<string, { status: number; code: string; message: string; fie
   REGION_MOVE_NOT_ALLOWED: { status: 422, code: 'REGION_MOVE_NOT_ALLOWED', message: 'A tenant that is already in use cannot change its data region here; a planned move is needed.', field: { name: 'region', message: 'cannot change while the tenant is in use' } },
   TIER_MOVE_NOT_ALLOWED: { status: 422, code: 'TIER_MOVE_NOT_ALLOWED', message: 'A tenant that is already in use cannot change its isolation tier here; a planned move is needed.', field: { name: 'isolation_tier', message: 'cannot change while the tenant is in use' } },
   KEY_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The tenant holds no key of this kind.' },
+  INVALID_CREDENTIALS: { status: 401, code: 'INVALID_CREDENTIALS', message: 'The key or the secret is not valid.' },
+  KEY_REVOKED: { status: 401, code: 'KEY_REVOKED', message: 'This key has been revoked.' },
+  KEY_EXPIRED: { status: 401, code: 'KEY_EXPIRED', message: 'This key has expired.' },
+  TENANT_UNAVAILABLE: { status: 403, code: 'TENANT_UNAVAILABLE', message: 'The tenant of this key is not open.' },
+  SCOPE_NOT_ALLOWED: { status: 403, code: 'SCOPE_NOT_ALLOWED', message: 'The key does not allow a right that was asked for.', field: { name: 'scope', message: 'not allowed for this key' } },
   CURSOR_INVALID: { status: 422, code: 'VALIDATION_FAILED', message: 'A field is not valid.', field: { name: 'cursor', message: 'not valid' } },
   IDEMPOTENT_REQUEST_IN_PROGRESS: { status: 409, code: 'REQUEST_IN_PROGRESS', message: 'The same request is still running. Try again shortly.' },
 };

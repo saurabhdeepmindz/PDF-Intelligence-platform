@@ -2264,6 +2264,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-116 | 14 Dec 2026 | Sprint S09 = US-TEN01-009 bring-your-own keys in Release R5; no redeploy | Product owner | Release plan |
 | DEC-120 | 14 Dec 2026 | Sprint S10 = US-TEN01-010 data residency in Release R5; no redeploy | Product owner | Release plan |
 | DEC-123 | 14 Dec 2026 | Sprint S11 = US-TEN01-011 security pack in Release R6; no redeploy | Product owner | Release plan |
+| DEC-125 | 14 Dec 2026 | Next epic after TEN is IDN (module order 3); server-side stories first; S12 = US-IDN01-007 application authentication in Release R7; no redeploy | Product owner | Release plan, module order |
 
 **Decisions pending or suggested (opened 14 Dec 2026)**
 
@@ -2293,6 +2294,9 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-121 | Suggested | {blue}Region API design: platform administrator pins a tenant (right tenant:region); only an installation-offered region or on-premise; storage, processing and AI services share one place; change allowed only while the tenant is onboarding, audited with old and new value{/blue} | Product owner |
 | DEC-122 | Pending | Moving a tenant that already holds data to another region, who approves it; and making storage, processing and AI services obey the pin (AC-TEN-17); the real list of regions for KCHSL | Product owner; KCHSL for the region list |
 | DEC-124 | Pending | Wire the rate limiter to the routes (429 and rate-limit headers) and add an audit and security-log read operation, so the last two skipped tests of the security pack can run | Product owner |
+| DEC-126 | Suggested | {blue}Token call design: public POST /access/token; secret only in the body and never logged, audited or returned; wrong secret and unknown key give one answer; reasons named only after the secret is proved; token life 900 seconds; secret kept as a salted scrypt hash; a stopped tenant gets no token; Idempotency-Key not applied{/blue} | Product owner |
+| DEC-127 | Suggested | {blue}application_keys table columns (key_id, name, secret_hash, allowed_operations, expires_at, revoked_at, last_used_at) and test-mode stand-in key test-client-<tenant id>{/blue} | Product owner |
+| DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

@@ -24,7 +24,7 @@ const BASE_RULES: SettingRule[] = [
   { name: 'PORT', kind: 'int', min: 1, max: 65535 },
   { name: 'DATABASE_URL', kind: 'url' },
 ];
-const TEST_RULES: SettingRule[] = [{ name: 'TEST_MODE_TOKEN_ADMIN', kind: 'string' }, { name: 'TEST_MODE_TOKEN_TENANT', kind: 'string' }];
+const TEST_RULES: SettingRule[] = [{ name: 'TEST_MODE_TOKEN_ADMIN', kind: 'string' }, { name: 'TEST_MODE_TOKEN_TENANT', kind: 'string' }, { name: 'TEST_MODE_CLIENT_SECRET', kind: 'string' }];
 
 async function main(): Promise<void> {
   const env = readEnvironment();
@@ -36,6 +36,7 @@ async function main(): Promise<void> {
   }
   const router = composePlatformApi({
     environment: String(settings.APP_ENV), db,
+    testClientSecret: String(settings.TEST_MODE_CLIENT_SECRET ?? ''),
     tokens: { admin: String(settings.TEST_MODE_TOKEN_ADMIN ?? ''), tenant: String(settings.TEST_MODE_TOKEN_TENANT ?? '') },
   });
   const server = http.createServer((req, res) => { void router.handle(req, res); });
