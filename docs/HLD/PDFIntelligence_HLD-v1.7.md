@@ -2281,6 +2281,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-155 | 14 Dec 2026 | AI provider keys (OpenAI, Claude) are kept only in the git-ignored .env and in Railway variables; the owner supplies real keys when real model calls are built; AIG is built first on stand-ins | Product owner | AIG, DEC-83, .env.example |
 | DEC-156 | 14 Dec 2026 | Sprint S21 starts epic AIG-01 (module 4, AI gateway and prompts), server-side stories first, on stand-ins; no redeploy | Product owner | Release plan, AIG |
 | DEC-157 | 14 Dec 2026 | HLD v1.7 is built locally (Markdown, Word, HTML, site folder); the Vercel site is not redeployed until the owner approves | Product owner | HLD, Vercel site |
+| DEC-163 | 14 Dec 2026 | The shared request validator refuses a field sent as null (422 naming the field); an optional field is left out instead | Product owner | All request bodies, PLT validator |
 
 **Decisions pending or suggested (opened 14 Dec 2026)**
 
@@ -2318,6 +2319,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-145 | Suggested | {blue}Network allow-list design: allowed_networks in the sign-in settings (50 at most, empty means off), a list excluding the saver needs confirm_lockout, platform administrator not limited, refusals audited with the address, the gate fails closed{/blue} | KCHSL |
 | DEC-148 | Suggested | {blue}Secure link design: signed text v1.key.payload.signature (HMAC-SHA-256), 15 minute default and 1440 minute limit, purposes download and preview, a refused link names its reason (altered 404, expired 410, cancelled 410), each use counted and audited without the link text{/blue} | KCHSL |
 | DEC-159 | Suggested | {blue}AI provider design: platform-wide providers managed by the platform administrator; connectors openai, anthropic, openai_compatible; 50 providers at most; cloud address https on a public host; local address may be private; key kept only as a reference; test reports ok, unreachable or refused within 10 seconds{/blue} | KCHSL |
+| DEC-162 | Suggested | {blue}Private models design: tenant setting ai_private_models_only (default no, set by the tenant or the platform administrator); a private-only tenant uses local models only; unreadable setting means private-only; refusals audited; four capability notes for a private model{/blue} | KCHSL |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |

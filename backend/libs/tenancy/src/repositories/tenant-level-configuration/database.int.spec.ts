@@ -84,4 +84,13 @@ describeWithDatabase('PrismaTenantSettingsRepository', () => {
   it('refuses a row for a tenant that does not exist', async () => {
     await expect(tenants.inTransaction((tx) => repo.save(tx, { tenantId: '00000000-0000-4000-8000-00000000fff1', values: PLATFORM_DEFAULTS, chosen: [], actorId: actor }))).rejects.toThrow();
   });
+
+  it('keeps the private models setting, and a row saved without it reads as no', async () => {
+    const t = await newTenant();
+    const saved = await tenants.inTransaction((tx) => repo.save(tx, { tenantId: t.id, values: { ...PLATFORM_DEFAULTS, ai_private_models_only: true }, chosen: ['ai_private_models_only'], actorId: actor }));
+    expect(saved.values.ai_private_models_only).toBe(true);
+    expect((await repo.find(t.id))?.values.ai_private_models_only).toBe(true);
+    await db.tenantSettings.update({ where: { tenantId: t.id }, data: { limits: { max_console_users: 5, max_documents_per_month: 5 } } });
+    expect((await repo.find(t.id))?.values.ai_private_models_only).toBe(false);
+  });
 });

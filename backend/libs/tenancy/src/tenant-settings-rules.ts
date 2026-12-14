@@ -24,7 +24,7 @@ import { TENANT_FIELD_RULES } from './tenant-field-rules';
 
 export const SETTING_NAMES = [
   'enabled_modules', 'max_console_users', 'max_documents_per_month', 'document_retention_years',
-  'audit_retention_years', 'restore_window_days', 'product_name', 'main_colour', 'time_zone',
+  'audit_retention_years', 'restore_window_days', 'product_name', 'main_colour', 'time_zone', 'ai_private_models_only',
 ] as const;
 export type SettingName = (typeof SETTING_NAMES)[number];
 export interface SettingValues {
@@ -37,6 +37,8 @@ export interface SettingValues {
   product_name: string;
   main_colour: string;
   time_zone: string;
+  /** When true the platform makes no outside network call for this tenant: only private (local) models are used. */
+  ai_private_models_only: boolean;
 }
 
 export const KNOWN_MODULES = ['documents', 'search', 'ai', 'comparison', 'workflows', 'analytics'] as const;
@@ -52,6 +54,7 @@ export const PLATFORM_DEFAULTS: Readonly<SettingValues> = Object.freeze({
   product_name: 'PDF Intelligence',
   main_colour: '#00646B',
   time_zone: 'Asia/Kolkata',
+  ai_private_models_only: false,
 });
 
 const SCALARS: Readonly<Record<string, FieldRule>> = {
@@ -63,6 +66,7 @@ const SCALARS: Readonly<Record<string, FieldRule>> = {
   product_name: { type: 'string', min: 2, max: 60, pattern: /^[\p{L}\p{N} .,&()'-]+$/u, optional: true },
   main_colour: { type: 'string', min: 7, max: 7, pattern: /^#[0-9A-Fa-f]{6}$/, optional: true },
   time_zone: { type: 'string', min: 3, max: 40, pattern: /^[A-Za-z]+(\/[A-Za-z0-9_+-]+){0,2}$/, optional: true },
+  ai_private_models_only: { type: 'bool', optional: true },
 };
 /** API-TEN-10 body (own tenant) and API-TEN-04 body (any tenant, adds `name`). Lists are checked by hand: the validator reads scalars. */
 export const SETTINGS_FIELD_RULES = { patch: SCALARS, patchWithName: { ...SCALARS, name: { ...TENANT_FIELD_RULES.create.name, optional: true } } as Readonly<Record<string, FieldRule>> };

@@ -42,6 +42,11 @@ describe('RequestValidator', () => {
   it('TC-PLT00-002-S01 accepts good input and returns only the known fields', () => {
     expect(v.validate(SCHEMA, { name: 'Asha K.', age: 30, kind: 'a' })).toEqual({ name: 'Asha K.', age: 30, kind: 'a' });
   });
+  it('TC-PLT00-002-S01 a field sent as null is refused, whether or not it is optional, and never passes through as a value', () => {
+    for (const bad of [{ name: 'Asha K.', age: null }, { name: null }]) {
+      try { v.validate(SCHEMA, bad); throw new Error('accepted'); } catch (e) { expect((e as Error).message).toBe('VALIDATION_FAILED'); }
+    }
+  });
   it('TC-PLT00-002-S01 refuses wrong type, length, format, range, unknown field, and names every field', () => {
     expect(() => v.validate(SCHEMA, { name: 'x', age: '30', kind: 'a' })).toThrow('VALIDATION_FAILED');
     expect(fieldsOf(() => v.validate(SCHEMA, { name: '', age: 200, kind: 'z', extra: 1 })).map((f) => f.field).sort()).toEqual(['age', 'extra', 'kind', 'name']);

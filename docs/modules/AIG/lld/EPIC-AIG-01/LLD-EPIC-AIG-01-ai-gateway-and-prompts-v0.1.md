@@ -658,3 +658,15 @@ Story US-AIG01-004 (multi-provider support, server rules) was built. The skeleto
 | MultiProviderSupportService | Platform administrator only; key stored in the key service and only its reference saved; a failed save withdraws the new key; a replaced or removed key is withdrawn after the save; idempotent and audited; the test asks the gateway port within a time limit and reports ok, unreachable or refused | AC-AIG-02, 03, AC-SEC-PADM-10-03, 04 |
 | Routes and errors | `/api/v1/ai/providers` (GET, POST), `/{provider_id}` (PATCH, DELETE), `/{provider_id}/test` (POST); rights ai:read and ai:manage; PROVIDER_NOT_FOUND 404, PROVIDER_NAME_TAKEN 422, PROVIDER_LIMIT_REACHED 422 | API-AIG-01 to 05 |
 | Not built here | Real provider call, tenant-held providers, routing protection | Gateway and routing stories |
+
+### 13.2 Release R12, Sprint S22; 14 Dec 2026
+
+Story US-AIG01-005 (on-premise and private models, platform rules) was built. The skeleton rules and policy files were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Setting `ai_private_models_only` | New tenant setting (yes or no, default no), kept with the limits of the settings row (no migration); shown as `settings.ai.private_models_only`; set and reset with the existing settings calls | AC-AIG-04 |
+| `on-premise-private-models.policy.ts` | `decide` (a cloud provider is refused for a private-only tenant, a disabled one never allowed), `usable`, `lessCapable` (pictures, long documents, fixed result format, other languages) | AC-AIG-04, 05 |
+| `on-premise-private-models.rules.ts` | Reads the setting each time, refuses with PRIVATE_MODELS_ONLY before any call, writes `ai.outside_call_refused`, fails closed on an unreadable setting or bad tenant id | AC-AIG-04, AC-SEC-PADM-10-01, 03 |
+| Shared request validator | A field sent as null is refused with the field named (it used to pass through on optional fields) | AC-SEC-PLT-13 |
+| Not built here | Callers of the gate, real model capabilities | Routing and gateway stories |

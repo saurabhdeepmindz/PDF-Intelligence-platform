@@ -53,7 +53,7 @@ export class PrismaTenantSettingsRepository implements TenantSettingsRepository 
     const chosen = new Set<SettingName>(input.chosen);
     const data = {
       enabledModules: v.enabled_modules,
-      limits: { max_console_users: v.max_console_users, max_documents_per_month: v.max_documents_per_month },
+      limits: { max_console_users: v.max_console_users, max_documents_per_month: v.max_documents_per_month, ai_private_models_only: v.ai_private_models_only },
       retention: { document_years: v.document_retention_years, audit_years: v.audit_retention_years, restore_window_days: v.restore_window_days },
       branding: chosen.has('product_name') || chosen.has('main_colour') ? { product_name: v.product_name, main_colour: v.main_colour } : Prisma.DbNull,
       timeZone: v.time_zone,
@@ -65,13 +65,13 @@ export class PrismaTenantSettingsRepository implements TenantSettingsRepository 
   }
 
   private toRecord(r: Row): SettingsRecord {
-    const limits = r.limits as { max_console_users: number; max_documents_per_month: number };
+    const limits = r.limits as { max_console_users: number; max_documents_per_month: number; ai_private_models_only?: boolean };
     const ret = r.retention as { document_years: number; audit_years: number; restore_window_days: number };
     const brand = (r.branding ?? {}) as { product_name?: string; main_colour?: string };
     const values: SettingValues = {
       enabled_modules: r.enabledModules as string[], max_console_users: limits.max_console_users, max_documents_per_month: limits.max_documents_per_month,
       document_retention_years: ret.document_years, audit_retention_years: ret.audit_years, restore_window_days: ret.restore_window_days,
-      product_name: brand.product_name ?? '', main_colour: brand.main_colour ?? '', time_zone: r.timeZone,
+      product_name: brand.product_name ?? '', main_colour: brand.main_colour ?? '', time_zone: r.timeZone, ai_private_models_only: limits.ai_private_models_only ?? false,
     };
     const sources = r.settingSources as Record<string, string>;
     return { tenantId: r.tenantId, values, chosen: SETTING_NAMES.filter((n) => sources[n] === 'tenant'), updatedAt: r.updatedAt, updatedBy: r.updatedBy };

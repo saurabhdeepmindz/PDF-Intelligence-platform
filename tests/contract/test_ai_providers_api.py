@@ -34,7 +34,7 @@ def new_body(**over):
 
 
 def make(api, **over):
-    r = api.as_admin("POST", PATH, new_body(**over))
+    r = api.as_admin("POST", PATH, {k: v for k, v in new_body(**over).items() if v is not None})
     assert r.status_code == 201, r.text
     return r.json()["data"]
 

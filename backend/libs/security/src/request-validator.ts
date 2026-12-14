@@ -112,7 +112,8 @@ export class RequestValidator {
   }
 
   private fieldProblem(value: unknown, rule: FieldRule): string | undefined {
-    if (value === undefined || value === null) return rule.optional ? undefined : 'is required';
+    if (value === null) return 'must not be empty (null)';
+    if (value === undefined) return rule.optional ? undefined : 'is required';
     switch (rule.type) {
       case 'string': return this.stringProblem(value, rule);
       case 'int': return Number.isInteger(value) ? this.rangeProblem(value as number, rule) : 'must be a whole number';

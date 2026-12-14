@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 66 rows (35 pending, 31 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 64 rows (32 pending, 32 suggested).
 
 ## Design decisions
 
@@ -32,6 +32,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-145 | {blue}Network allow-list design: allowed_networks in the sign-in settings (50 at most, empty means off), a list excluding the saver needs confirm_lockout, platform administrator not limited, refusals audited with the address, the gate fails closed{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-148 | {blue}Secure link design: signed text v1.key.payload.signature (HMAC-SHA-256), 15 minute default and 1440 minute limit, purposes download and preview, a refused link names its reason (altered 404, expired 410, cancelled 410), each use counted and audited without the link text{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-159 | {blue}AI provider design: platform-wide providers managed by the platform administrator; connectors openai, anthropic, openai_compatible; 50 providers at most; cloud address https on a public host; local address may be private; key kept only as a reference; test reports ok, unreachable or refused within 10 seconds{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-162 | {blue}Private models design: tenant setting ai_private_models_only (default no, set by the tenant or the platform administrator); a private-only tenant uses local models only; unreadable setting means private-only; refusals audited; four capability notes for a private model{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 
@@ -65,7 +66,6 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 |---|---|---|---|---|---|---|---|
 | DEC-80 | Accuracy benchmarks: left open; need an accuracy target and a golden set from KCHSL (FRD Q-010, risk R1); no target will be invented | Pending |  |  | PERF-ACC | KCHSL |  |
 | DEC-95 | Mark steps S28 (prd-from-lld) and S29 (dev-from-lld) Done or keep them In progress | Pending |  |  | ICR-03 | Product owner |  |
-| DEC-97 | Go / no-go for releases R1, R2 and R3 | Pending |  |  | ICR-03 | Product owner |  |
 | DEC-99 | Railway plan, size and cost; OpenSearch size | Pending |  |  | ICR-03 | Product owner |  |
 | DEC-103 | A search or document result that holds a record of another tenant: refuse the whole result, or filter it out | Pending |  |  | ICR-03 | Product owner |  |
 | DEC-104 | Remove the test-mode sign-in stand-in when the identity library is built | Pending |  |  | ICR-03 | Product owner |  |
@@ -85,6 +85,4 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-143 | The storing modules must call DataEncryptor for documents, outputs and records; the real key store and rotation schedule come with deployment; isSecureTransport is called by no route yet | Pending |  |  | G1-09 | Product owner |  |
 | DEC-146 | Network allow-list needs a trusted proxy setting to read the real address behind Railway or AWS, and an operator recovery for a tenant that locked itself out | Pending |  |  | G1-09 | Product owner |  |
 | DEC-149 | Secure links: the contract has no route to cancel a link, the document lookup is a test-mode stand-in until the DOC module, and the signing key is made at start-up (links die on restart) until the key store decision | Pending |  |  | G1-09 | Product owner |  |
-| DEC-158 | Go / no-go for releases R1 to R11: table with a recommendation and a reason per release sent to the owner on 14 Dec 2026 | Pending |  |  | G1-09 | Product owner |  |
-| DEC-160 | AI providers: may a tenant register its own provider (the data dictionary allows tenant or platform scope), and which models and prices go with each provider | Pending |  |  | G1-09 | Product owner |  |
 

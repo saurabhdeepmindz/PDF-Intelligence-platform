@@ -60,4 +60,8 @@ describe('checkSettingsPatch', () => {
     expect(fieldsOf({ reset: ['nothing'] })).toEqual(['reset']);
     expect(fieldsOf({ reset: ['product_name'], product_name: 'Alpha' })).toEqual(['product_name']);
   });
+  it('the private models setting is a yes or no value', () => {
+    expect(checkSettingsPatch(v, { ai_private_models_only: true }, false).values).toEqual({ ai_private_models_only: true });
+    expect(fieldsOf({ ai_private_models_only: 'yes' })).toEqual(['ai_private_models_only']);
+  });
 });

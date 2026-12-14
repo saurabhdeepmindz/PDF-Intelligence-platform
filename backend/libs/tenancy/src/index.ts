@@ -47,3 +47,6 @@ export type { ProviderProbePort, ProviderView, ProviderTestResult } from './serv
 export { PROVIDER_FIELD_RULES, PROVIDER_KINDS, PROVIDER_ADAPTERS, MAX_PROVIDERS, endpointProblem, checkProviderBody, maskKeyRef } from './ai-provider-rules';
 export type { ProviderKind, ProviderAdapter, ProviderInput } from './ai-provider-rules';
 export type { KeyServicePort } from './services/tenant-onboarding.types';
+export { OnPremisePrivateModelsRules } from './services/on-premise-private-models.rules';
+export { OnPremisePrivateModelsPolicy, LONG_DOCUMENT_TOKENS } from './policies/on-premise-private-models.policy';
+export type { ProviderFacts, OutsideCallDecision, ModelProfile, FeatureNote } from './policies/on-premise-private-models.policy';

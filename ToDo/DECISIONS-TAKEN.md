@@ -1,6 +1,6 @@
 # Decisions taken - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 94 rows.
+Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 99 rows.
 
 ## Taken
 
@@ -77,6 +77,7 @@ Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Status
 | DEC-93 | All source code goes in one source-code/ folder in future projects; this project keeps its code at the root | create-project-structure skill v1.7 (--source-root, default source-code). Other skills that write code paths are not updated yet | Product owner | 14 Dec 2026 | ICR-03 | Taken |  |
 | DEC-94 | No redeploy and nothing pushed to GitHub for releases R2 and R3 sprints S03 to S06 | Work stays in local commits; each deploy or push needs the product owner's approval | Product owner | 14 Dec 2026 | ICR-03 | Taken |  |
 | DEC-96 | Owner of the incident plan (AC-SEC-PLT-52) and reviewer of docs/foundation/THREAT-NOTES-v0.1.md | Test TC-PLT00-004-S05 stays pending until named / Closed: Closed for the demo: product owner is incident plan owner (DEC-154); change with the customer | Product owner | 14 Dec 2026 | ICR-03 | Taken |  |
+| DEC-97 | Go / no-go for releases R1, R2 and R3 | Release notes are written; the decision is the product owner's / Closed: Superseded by DEC-158; owner agreed the recommendations on 14 Dec 2026 | Product owner | 14 Dec 2026 | ICR-03 | Taken |  |
 | DEC-98 | GitHub push: repository visibility, whether the customer requirement document may be pushed, commit author name and e-mail | Nothing is pushed; local commits use a placeholder author / Closed: Closed: pushed 14 Dec 2026 (DEC-151); owner to check repository visibility on GitHub | Product owner | 14 Dec 2026 | ICR-03 | Taken |  |
 | DEC-109 | Own-tenant calls belong to the tenant administrator (A4); a platform administrator has no own tenant (403) and uses API-TEN-04 with a tenant id | Rights tenant:update (A3), tenant:settings and tenant:export (A4); built in sprint S06; confirm with the access matrix when IDN is built | Product owner | 14 Dec 2026 | C-26 | Taken |  |
 | DEC-112 | Next story after S06 goes into Release R4 (S07 = US-TEN01-007 workspaces); no redeploy | Release R3 holds S05 and S06; the owner said go ahead with the next story in R4 | Product owner | 14 Dec 2026 | C-26 | Taken |  |
@@ -100,3 +101,7 @@ Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Status
 | DEC-155 | AI provider keys (OpenAI, Claude) are kept only in the git-ignored .env and in Railway variables; the owner supplies real keys when real model calls are built; AIG is built first on stand-ins | Owner said go ahead with AIG on stand-ins, no redeploy | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-156 | Sprint S21 starts epic AIG-01 (module 4, AI gateway and prompts), server-side stories first, on stand-ins; no redeploy | Owner said go ahead with AIG on stand-ins, no redeploy | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-157 | HLD v1.7 is built locally (Markdown, Word, HTML, site folder); the Vercel site is not redeployed until the owner approves | Owner said go ahead with the HLD rebuild | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-158 | Go / no-go for releases R1 to R11: table with a recommendation and a reason per release sent to the owner on 14 Dec 2026 | Replaces the earlier items for R1 to R3 (DEC-97) / Closed: Owner agreed all recommendations (go for demo, no-go for production of R9 and R10 until the gaps close) on 14 Dec 2026 | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-160 | AI providers: may a tenant register its own provider (the data dictionary allows tenant or platform scope), and which models and prices go with each provider | Providers are platform-wide in this build / Closed: Owner decided: a tenant cannot register its own AI provider; providers are platform-wide, managed by the platform administrator | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-161 | Owner agreed all recommendations and assumptions of 14 Dec 2026 (go/no-go table, incident owner, Railway Pro, Mumbai demo region); S22 = US-AIG01-005 private models; no redeploy | Owner message 14 Dec 2026 | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-163 | The shared request validator refuses a field sent as null (422 naming the field); an optional field is left out instead | Found while testing the new setting: null passed the check and was stored as a value | Product owner | 14 Dec 2026 | G1-09 | Taken |  |

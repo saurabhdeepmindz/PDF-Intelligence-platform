@@ -14,7 +14,7 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
 .btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Decisions taken</h1><p>PDF-Intelligence-platform</p></div></header><div class='layout nomenu'><div class='wrap'><h1 id="decisions-taken-pdf-intelligence-platform">Decisions taken - PDF-Intelligence-platform</h1>
-<p>Made from <code>ToDo/decisions.json</code>. Do not edit by hand: use <code>decisions.py</code>. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 94 rows.</p>
+<p>Made from <code>ToDo/decisions.json</code>. Do not edit by hand: use <code>decisions.py</code>. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 99 rows.</p>
 <h2 id="taken">Taken</h2>
 <table>
 <thead>
@@ -741,6 +741,16 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td></td>
 </tr>
 <tr>
+<td>DEC-97</td>
+<td>Go / no-go for releases R1, R2 and R3</td>
+<td>Release notes are written; the decision is the product owner's / Closed: Superseded by DEC-158; owner agreed the recommendations on 14 Dec 2026</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>ICR-03</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
 <td>DEC-98</td>
 <td>GitHub push: repository visibility, whether the customer requirement document may be pushed, commit author name and e-mail</td>
 <td>Nothing is pushed; local commits use a placeholder author / Closed: Closed: pushed 14 Dec 2026 (DEC-151); owner to check repository visibility on GitHub</td>
@@ -964,6 +974,46 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>DEC-157</td>
 <td>HLD v1.7 is built locally (Markdown, Word, HTML, site folder); the Vercel site is not redeployed until the owner approves</td>
 <td>Owner said go ahead with the HLD rebuild</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>G1-09</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-158</td>
+<td>Go / no-go for releases R1 to R11: table with a recommendation and a reason per release sent to the owner on 14 Dec 2026</td>
+<td>Replaces the earlier items for R1 to R3 (DEC-97) / Closed: Owner agreed all recommendations (go for demo, no-go for production of R9 and R10 until the gaps close) on 14 Dec 2026</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>G1-09</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-160</td>
+<td>AI providers: may a tenant register its own provider (the data dictionary allows tenant or platform scope), and which models and prices go with each provider</td>
+<td>Providers are platform-wide in this build / Closed: Owner decided: a tenant cannot register its own AI provider; providers are platform-wide, managed by the platform administrator</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>G1-09</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-161</td>
+<td>Owner agreed all recommendations and assumptions of 14 Dec 2026 (go/no-go table, incident owner, Railway Pro, Mumbai demo region); S22 = US-AIG01-005 private models; no redeploy</td>
+<td>Owner message 14 Dec 2026</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>G1-09</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-163</td>
+<td>The shared request validator refuses a field sent as null (422 naming the field); an optional field is left out instead</td>
+<td>Found while testing the new setting: null passed the check and was stored as a value</td>
 <td>Product owner</td>
 <td>14 Dec 2026</td>
 <td>G1-09</td>
