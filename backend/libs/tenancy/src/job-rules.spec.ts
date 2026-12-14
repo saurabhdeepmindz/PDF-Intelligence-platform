@@ -18,7 +18,7 @@
 
 
 import { RequestValidator } from '@pdf/security';
-import { DEFAULT_STEP_LIMITS, JOB_RULES, limitFor, progressOf, resumePoint, timedOut } from './job-rules';
+import { BACKOFF_MAX_SECONDS, DEFAULT_RETRIES, DEFAULT_STEP_LIMITS, ERROR_CODES, JOB_RULES, afterFailure, backoffSeconds, limitFor, progressOf, reasonFor, resumePoint, retriesFor, timedOut } from './job-rules';
 
 const v = new RequestValidator();
 const S = (...states: string[]) => states.map((state, i) => ({ step: ['validate', 'ocr', 'extract', 'structure'][i], state }));
@@ -66,5 +66,32 @@ describe('list questions', () => {
   it('lets only the platform list narrow to a tenant', () => {
     expect(v.validate(JOB_RULES.listAll, { tenant_id: U })).toMatchObject({ tenant_id: U });
     expect(() => v.validate(JOB_RULES.id, { job_id: 'x' })).toThrow();
+  });
+});
+
+describe('retry rules (FR-138)', () => {
+  it('waits longer after each failed try, up to a ceiling', () => {
+    expect([1, 2, 3, 4, 5].map(backoffSeconds)).toEqual([30, 60, 120, 240, 480]);
+    expect(backoffSeconds(6)).toBe(BACKOFF_MAX_SECONDS);
+    expect(backoffSeconds(60)).toBe(BACKOFF_MAX_SECONDS);
+    expect(backoffSeconds(0)).toBe(30);
+  });
+  it('retries while retries are left, then fails for good', () => {
+    expect(afterFailure(1, 2)).toEqual({ action: 'retry', waitSeconds: 30 });
+    expect(afterFailure(2, 2)).toEqual({ action: 'retry', waitSeconds: 60 });
+    expect(afterFailure(3, 2)).toEqual({ action: 'fail' });
+    expect(afterFailure(1, 0)).toEqual({ action: 'fail' });
+  });
+  it('uses the tenant number of retries when it is a whole number from 0 to 10, otherwise the default', () => {
+    expect(retriesFor('ocr')).toBe(DEFAULT_RETRIES.ocr);
+    expect(retriesFor('ocr', { ocr: 0 })).toBe(0);
+    expect(retriesFor('ocr', { ocr: 10 })).toBe(10);
+    for (const bad of [-1, 11, 1.5, Number.NaN]) expect(retriesFor('ocr', { ocr: bad })).toBe(DEFAULT_RETRIES.ocr);
+    expect(retriesFor('review')).toBe(0);
+  });
+  it('gives a plain reason for a known code and a general one for any other, never echoing the code text', () => {
+    for (const c of ERROR_CODES) expect(reasonFor(c)).toMatch(/\.$/);
+    expect(reasonFor('SOMETHING_ELSE')).toBe('The step failed.');
+    expect(reasonFor(undefined)).toBeUndefined();
   });
 });

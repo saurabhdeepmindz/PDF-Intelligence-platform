@@ -2548,6 +2548,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-183",
+   "kind": "decision",
+   "title": "Retry design: suggested retries per step, waits 30 s doubling to 15 min, reasons from a short list, a platform administrator may also run a failed job again, run again resets the same job",
+   "detail": "The numbers and the admin right are ours",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-138, PIP, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

@@ -687,3 +687,14 @@ Story US-PIP01-007 (asynchronous job processing, reading side) was built. The sk
 | AsynchronousJobProcessingService | List and get; tenant sees only its own, platform administrator all (read only); other tenant's job is not found; refusals audited without values | AC-SEC-PADM-14-01 to 03, AC-SEC-TADM-14-01 to 03 |
 | Routes and rights | `GET /api/v1/jobs`, `GET /api/v1/jobs/{job_id}`; right jobs:read | API-JOB-01, 02 |
 | Not built here | Queue, workers, retry, rerun, cancel, priority, logs | PIP stories 008 and later |
+
+### 13.4 Release R18, Sprint S34; 14 Dec 2026
+
+Story US-PIP01-008 (error handling and retry) was built. The skeleton files for the service, controller, DTO and repository were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Retry rules | `job-rules.ts`: retries per step (tenant value 0 to 10 or default), waits 30 s doubling up to 15 min, decision, reasons from a short list of codes | AC-PIP-10, 12 |
+| ErrorHandlingRetryService | `recordStepFailure` counts the try, retries or fails step and job together, raises the failed event once, audits; `rerunJob` restarts a failed job from the failed step, owner tenant or platform administrator, idempotent | AC-PIP-10, 11, 12, AC-SEC-PIP-01, 02, 04 |
+| Route and right | `POST /api/v1/jobs/{job_id}/rerun` (202); right jobs:rerun; JOB_NOT_RERUNNABLE 409 | API-JOB-03 |
+| Not built here | Workers, event channel, tenant retry setting, logs | PIP stories 009 and later |

@@ -19,7 +19,7 @@ import { randomBytes } from 'node:crypto';
 import { AuditWriter } from '@pdf/audit-analytics';
 import type { PrismaClient } from '@pdf/db';
 import { RequestValidator, StateGuard } from '@pdf/security';
-import { EvaluationQualityBenchmarksService, GuardrailsService, PrismaGuardrailsRepository, PredefinedPipelinesService, PrismaPredefinedPipelinesRepository, ConfigurablePipelinesService, PrismaConfigurablePipelinesRepository, AsynchronousJobProcessingService, PrismaAsynchronousJobProcessingRepository, PrismaEvaluationQualityBenchmarksRepository, TokenCostTrackingService, PrismaTokenCostTrackingRepository, PromptLibraryVersioningService, PrismaPromptLibraryVersioningRepository, ModelRoutingFallbackService, OnPremisePrivateModelsRules, PrismaModelRoutingFallbackRepository, MultiProviderSupportService, PrismaMultiProviderSupportRepository, BringYourOwnKeysModelsService, DataIsolationRules, DataResidencyService, IsolationTiersService, PrismaTenantKeysRepository, PrismaTenantOnboardingRepository, PrismaSubTenantsWorkspacesRepository, PrismaTenantSettingsRepository, SubTenantsWorkspacesService, TenantLevelConfigurationService, TenantOnboardingService } from '@pdf/tenancy';
+import { EvaluationQualityBenchmarksService, GuardrailsService, PrismaGuardrailsRepository, PredefinedPipelinesService, PrismaPredefinedPipelinesRepository, ConfigurablePipelinesService, PrismaConfigurablePipelinesRepository, AsynchronousJobProcessingService, PrismaAsynchronousJobProcessingRepository, ErrorHandlingRetryService, PrismaErrorHandlingRetryRepository, PrismaEvaluationQualityBenchmarksRepository, TokenCostTrackingService, PrismaTokenCostTrackingRepository, PromptLibraryVersioningService, PrismaPromptLibraryVersioningRepository, ModelRoutingFallbackService, OnPremisePrivateModelsRules, PrismaModelRoutingFallbackRepository, MultiProviderSupportService, PrismaMultiProviderSupportRepository, BringYourOwnKeysModelsService, DataIsolationRules, DataResidencyService, IsolationTiersService, PrismaTenantKeysRepository, PrismaTenantOnboardingRepository, PrismaSubTenantsWorkspacesRepository, PrismaTenantSettingsRepository, SubTenantsWorkspacesService, TenantLevelConfigurationService, TenantOnboardingService } from '@pdf/tenancy';
 import { ApplicationAuthenticationService, FineGrainedPermissionsService, CurrentUserService, HostRoleMapService, KeyRing, SecretKey, SecureLinksService, PrismaSecureLinksRepository, NetworkAccessService, PrismaApplicationKeysRepository, PrismaSecuritySettingsRepository, SecuritySettingsService, PrismaHostRoleMapRepository, PrismaRoleBasedAccessControlRepository, RoleBasedAccessControlService } from '@pdf/identity';
 import type { OnboardingSettings } from '@pdf/tenancy';
 import { BringYourOwnKeysModelsController } from '../controllers/tenancy/bring-your-own-keys-models.controller';
@@ -32,6 +32,7 @@ import { TokenCostTrackingController } from '../controllers/tenancy/token-cost-t
 import { PromptLibraryVersioningController } from '../controllers/tenancy/prompt-library-versioning.controller';
 import { GuardrailsController } from '../controllers/tenancy/guardrails.controller';
 import { AsynchronousJobProcessingController } from '../controllers/tenancy/asynchronous-job-processing.controller';
+import { ErrorHandlingRetryController } from '../controllers/tenancy/error-handling-retry.controller';
 import { ConfigurablePipelinesController } from '../controllers/tenancy/configurable-pipelines.controller';
 import { PredefinedPipelinesController } from '../controllers/tenancy/predefined-pipelines.controller';
 import { ModelRoutingFallbackController } from '../controllers/tenancy/model-routing-fallback.controller';
@@ -124,6 +125,9 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   // The tenant setting for step time limits is not built yet: the defaults apply.
   const jobsService = new AsynchronousJobProcessingService(new PrismaAsynchronousJobProcessingRepository(input.db), { overrides: async () => ({}) }, new RequestValidator(), audit);
   const twentyFirst = new AsynchronousJobProcessingController(guard, jobsService);
+  // The tenant setting for retries and the event channel are not built yet: the defaults apply and the failed event goes nowhere.
+  const retryService = new ErrorHandlingRetryService(new PrismaErrorHandlingRetryRepository(input.db), { overrides: async () => ({}) }, { enqueue: async () => undefined }, { raise: async () => undefined }, { statusOf: tenantStatus.statusOf }, new RequestValidator(), audit, idempotency);
+  const twentySecond = new ErrorHandlingRetryController(guard, retryService);
   return new HttpRouter({
     create: (c) => first.create(c), list: (c) => first.list(c), get: (c) => first.get(c), suspend: (c) => first.suspend(c), reactivate: (c) => first.reactivate(c),
     requestDeletion: (c) => first.requestDeletion(c), cancelDeletion: (c) => first.cancelDeletion(c),
@@ -134,7 +138,7 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
     getAiCost: (c) => sixteenth.getAiCost(c),
     listPipelines: (c) => nineteenth.listPipelines(c), getPipeline: (c) => nineteenth.getPipeline(c), runPipeline: (c) => nineteenth.runPipeline(c),
     configurePipeline: (c) => twentieth.configurePipeline(c), copyPipeline: (c) => twentieth.copyPipeline(c),
-    listJobs: (c) => twentyFirst.listJobs(c), getJob: (c) => twentyFirst.getJob(c),
+    listJobs: (c) => twentyFirst.listJobs(c), getJob: (c) => twentyFirst.getJob(c), rerunJob: (c) => twentySecond.rerunJob(c),
     getGuardrails: (c) => eighteenth.getGuardrails(c), setGuardrails: (c) => eighteenth.setGuardrails(c),
     listGoldenSets: (c) => seventeenth.listGoldenSets(c), createGoldenSet: (c) => seventeenth.createGoldenSet(c), runEvaluation: (c) => seventeenth.runEvaluation(c),
     listPrompts: (c) => fifteenth.listPrompts(c), createPromptVersion: (c) => fifteenth.createPromptVersion(c), approvePromptVersion: (c) => fifteenth.approvePromptVersion(c),

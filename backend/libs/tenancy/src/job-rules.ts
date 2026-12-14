@@ -11,7 +11,7 @@
  *
  * @story    US-PIP01-007
  * @ac       AC-PIP-07, AC-PIP-08, AC-PIP-09, AC-SEC-PADM-14-01, AC-SEC-PADM-14-02, AC-SEC-PADM-14-03, AC-SEC-TADM-14-01, AC-SEC-TADM-14-02, AC-SEC-TADM-14-03
- * @contract API-JOB-01, API-JOB-02
+ * @contract API-JOB-01, API-JOB-02, API-JOB-03
  * @subtask  ST-PIP01-007-BE-04
  */
 
@@ -66,3 +66,40 @@ export const JOB_RULES: Readonly<Record<string, Readonly<Record<string, FieldRul
   listAll: { ...COMMON, tenant_id: { type: 'string', min: 36, max: 36, pattern: UUID, optional: true } },
   id: { job_id: { type: 'string', min: 36, max: 36, pattern: UUID } },
 };
+
+/** {blue}Suggested number of automatic retries per step after the first try. The tenant may set its own (0 to 10).{/blue} */
+export const DEFAULT_RETRIES: Readonly<Record<StepCode, number>> = { validate: 2, ocr: 3, extract: 3, structure: 2, review: 0, publish: 3 };
+export const MAX_RETRIES = 10;
+export const BACKOFF_FIRST_SECONDS = 30;
+export const BACKOFF_MAX_SECONDS = 900;
+
+/** FR-138.4: the retries a step may use for a tenant: its own whole number from 0 to 10, otherwise the default. */
+export function retriesFor(step: StepCode, own?: Partial<Record<StepCode, number>>): number {
+  const v = own?.[step];
+  return typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= MAX_RETRIES ? v : DEFAULT_RETRIES[step];
+}
+
+/** FR-138.1: the wait before try number `attempt + 1`, longer after each failed try: 30 s, 60 s, 120 s ... up to 15 minutes. */
+export function backoffSeconds(failedAttempts: number): number {
+  return Math.min(BACKOFF_FIRST_SECONDS * 2 ** Math.max(0, failedAttempts - 1), BACKOFF_MAX_SECONDS);
+}
+
+export type AfterFailure = { action: 'retry'; waitSeconds: number } | { action: 'fail' };
+/** FR-138.1 and FR-138.2: after a failed try, retry (waiting longer each time) while retries are left, otherwise the job is finally failed. */
+export function afterFailure(failedAttempts: number, retries: number): AfterFailure {
+  return failedAttempts <= retries ? { action: 'retry', waitSeconds: backoffSeconds(failedAttempts) } : { action: 'fail' };
+}
+
+/** FR-138.2: the reason shown for a failed step; a code the platform does not know is shown as a general failure. Never the text of the document. */
+const REASONS: Readonly<Record<string, string>> = {
+  STEP_TIMEOUT: 'The step ran longer than its time limit.',
+  STEP_ERROR: 'The step stopped with an error.',
+  DOCUMENT_UNREADABLE: 'The document could not be read.',
+  DOCUMENT_REJECTED: 'The document was refused by the checks.',
+  PROVIDER_UNAVAILABLE: 'The model service could not be reached.',
+  OUTPUT_INVALID: 'The result did not match the expected shape.',
+};
+export const ERROR_CODES: readonly string[] = Object.keys(REASONS);
+export const reasonFor = (code: string | undefined): string | undefined => (code === undefined ? undefined : REASONS[code] ?? 'The step failed.');
+
+export const RERUN_RULES: Readonly<Record<string, Readonly<Record<string, FieldRule>>>> = { id: JOB_RULES.id };

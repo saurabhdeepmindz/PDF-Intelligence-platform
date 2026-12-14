@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 82 rows (40 pending, 42 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 83 rows (40 pending, 43 suggested).
 
 ## Design decisions
 
@@ -43,6 +43,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-179 | {blue}Pipeline design: four ready-made pipelines (standard, scanned, reviewed, scanned-reviewed) over six steps with order rules; a job keeps the pipeline version it started on; a run takes 1 to 50 documents and makes one job per document; a platform administrator cannot run (no tenant){/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-181 | {blue}Configuration design: only a tenant copies and changes pipelines (a platform administrator has no tenant, ready-made pipelines change with a release); steps are saved as settings (step, enabled, options) in run order; a change of the steps is a new version, a rename is not; a small list of step options{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-182 | {blue}Job reading design: progress is the share of steps done, suggested default time limit per step, a platform administrator reads all tenants' jobs (read only){/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-183 | {blue}Retry design: suggested retries per step, waits 30 s doubling to 15 min, reasons from a short list, a platform administrator may also run a failed job again, run again resets the same job{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 
