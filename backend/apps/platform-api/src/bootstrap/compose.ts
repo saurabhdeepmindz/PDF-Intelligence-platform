@@ -19,7 +19,7 @@ import { randomBytes } from 'node:crypto';
 import { AuditWriter } from '@pdf/audit-analytics';
 import type { PrismaClient } from '@pdf/db';
 import { RequestValidator, StateGuard } from '@pdf/security';
-import { MultiProviderSupportService, PrismaMultiProviderSupportRepository, BringYourOwnKeysModelsService, DataIsolationRules, DataResidencyService, IsolationTiersService, PrismaTenantKeysRepository, PrismaTenantOnboardingRepository, PrismaSubTenantsWorkspacesRepository, PrismaTenantSettingsRepository, SubTenantsWorkspacesService, TenantLevelConfigurationService, TenantOnboardingService } from '@pdf/tenancy';
+import { ModelRoutingFallbackService, OnPremisePrivateModelsRules, PrismaModelRoutingFallbackRepository, MultiProviderSupportService, PrismaMultiProviderSupportRepository, BringYourOwnKeysModelsService, DataIsolationRules, DataResidencyService, IsolationTiersService, PrismaTenantKeysRepository, PrismaTenantOnboardingRepository, PrismaSubTenantsWorkspacesRepository, PrismaTenantSettingsRepository, SubTenantsWorkspacesService, TenantLevelConfigurationService, TenantOnboardingService } from '@pdf/tenancy';
 import { ApplicationAuthenticationService, FineGrainedPermissionsService, CurrentUserService, HostRoleMapService, KeyRing, SecretKey, SecureLinksService, PrismaSecureLinksRepository, NetworkAccessService, PrismaApplicationKeysRepository, PrismaSecuritySettingsRepository, SecuritySettingsService, PrismaHostRoleMapRepository, PrismaRoleBasedAccessControlRepository, RoleBasedAccessControlService } from '@pdf/identity';
 import type { OnboardingSettings } from '@pdf/tenancy';
 import { BringYourOwnKeysModelsController } from '../controllers/tenancy/bring-your-own-keys-models.controller';
@@ -27,6 +27,7 @@ import { DataResidencyController } from '../controllers/tenancy/data-residency.c
 import { ApplicationAuthenticationController } from '../controllers/identity/application-authentication.controller';
 import { FineGrainedPermissionsController } from '../controllers/identity/fine-grained-permissions.controller';
 import { HostRoleMapController } from '../controllers/identity/host-role-map.controller';
+import { ModelRoutingFallbackController } from '../controllers/tenancy/model-routing-fallback.controller';
 import { MultiProviderSupportController } from '../controllers/tenancy/multi-provider-support.controller';
 import { SecureLinksController } from '../controllers/identity/secure-links.controller';
 import { TestModeProviderProbe } from '../test-mode/test-provider-probe';
@@ -95,6 +96,10 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   const twelfth = new SecureLinksController(guard, secureLinks);
   const providersService = new MultiProviderSupportService(new PrismaMultiProviderSupportRepository(input.db), new InMemoryKeyService(), new TestModeProviderProbe(), new RequestValidator(), audit, idempotency);
   const thirteenth = new MultiProviderSupportController(guard, providersService);
+  const providerRepo = new PrismaMultiProviderSupportRepository(input.db);
+  const privateModels = new OnPremisePrivateModelsRules(new PrismaTenantSettingsRepository(input.db), audit);
+  const routingService = new ModelRoutingFallbackService(new PrismaModelRoutingFallbackRepository(input.db), providerRepo, { privateOnly: (id) => privateModels.privateOnly(id), statusOf: tenantStatus.statusOf }, new RequestValidator(), audit, idempotency);
+  const fourteenth = new ModelRoutingFallbackController(guard, routingService);
   return new HttpRouter({
     create: (c) => first.create(c), list: (c) => first.list(c), get: (c) => first.get(c), suspend: (c) => first.suspend(c), reactivate: (c) => first.reactivate(c),
     requestDeletion: (c) => first.requestDeletion(c), cancelDeletion: (c) => first.cancelDeletion(c),
@@ -102,6 +107,7 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
     createTenantExport: (c) => second.createTenantExport(c), updateTenant: (c) => second.updateTenant(c),
     setIsolationTier: (c) => fourth.setIsolationTier(c), setTenantKeys: (c) => fifth.setTenantKeys(c), setTenantRegion: (c) => sixth.setTenantRegion(c), exchangeCredentials: (c) => seventh.exchangeCredentials(c),
     listRoles: (c) => eighth.listRoles(c), createRole: (c) => eighth.createRole(c), updateRole: (c) => eighth.updateRole(c), deleteRole: (c) => eighth.deleteRole(c),
+    getAiRouting: (c) => fourteenth.getAiRouting(c), setAiRouting: (c) => fourteenth.setAiRouting(c),
     listAiProviders: (c) => thirteenth.listAiProviders(c), registerAiProvider: (c) => thirteenth.registerAiProvider(c), updateAiProvider: (c) => thirteenth.updateAiProvider(c), deleteAiProvider: (c) => thirteenth.deleteAiProvider(c), testAiProvider: (c) => thirteenth.testAiProvider(c),
     listPermissions: (c) => ninth.listPermissions(c), createSignedLink: (c) => twelfth.createSignedLink(c), downloadByLink: (c) => twelfth.downloadByLink(c), getCurrentUser: (c) => eleventh.getCurrentUser(c), getSecuritySettings: (c) => eleventh.getSecuritySettings(c), setSecuritySettings: (c) => eleventh.setSecuritySettings(c), getHostRoleMap: (c) => tenth.getHostRoleMap(c), setHostRoleMap: (c) => tenth.setHostRoleMap(c), listUsers: (c) => eighth.listUsers(c), getUser: (c) => eighth.getUser(c), setUserRoles: (c) => eighth.setUserRoles(c),
     listWorkspaces: (c) => third.listWorkspaces(c), createWorkspace: (c) => third.createWorkspace(c),

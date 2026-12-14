@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 64 rows (32 pending, 32 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 66 rows (33 pending, 33 suggested).
 
 ## Design decisions
 
@@ -33,6 +33,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-148 | {blue}Secure link design: signed text v1.key.payload.signature (HMAC-SHA-256), 15 minute default and 1440 minute limit, purposes download and preview, a refused link names its reason (altered 404, expired 410, cancelled 410), each use counted and audited without the link text{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-159 | {blue}AI provider design: platform-wide providers managed by the platform administrator; connectors openai, anthropic, openai_compatible; 50 providers at most; cloud address https on a public host; local address may be private; key kept only as a reference; test reports ok, unreachable or refused within 10 seconds{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-162 | {blue}Private models design: tenant setting ai_private_models_only (default no, set by the tenant or the platform administrator); a private-only tenant uses local models only; unreadable setting means private-only; refusals audited; four capability notes for a private model{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-164 | {blue}Routing design: rules by task (structure, summarise, extract, classify, answer) and cost tier (economy, standard, premium) with a chain of up to 4 providers and a time limit (5 to 120 s, 30 default); the platform administrator owns the rules, a tenant administrator owns only its list of forbidden providers; every answer is recorded with provider and model{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 
@@ -85,4 +86,5 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-143 | The storing modules must call DataEncryptor for documents, outputs and records; the real key store and rotation schedule come with deployment; isSecureTransport is called by no route yet | Pending |  |  | G1-09 | Product owner |  |
 | DEC-146 | Network allow-list needs a trusted proxy setting to read the real address behind Railway or AWS, and an operator recovery for a tenant that locked itself out | Pending |  |  | G1-09 | Product owner |  |
 | DEC-149 | Secure links: the contract has no route to cancel a link, the document lookup is a test-mode stand-in until the DOC module, and the signing key is made at start-up (links die on restart) until the key store decision | Pending |  |  | G1-09 | Product owner |  |
+| DEC-165 | Routing points at providers with an optional model name until the model catalogue (models, capabilities, cost tier, rank) is built; then rules should point at models | Pending |  |  | G1-09 | Product owner |  |
 

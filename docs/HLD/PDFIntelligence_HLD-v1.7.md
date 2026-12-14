@@ -2320,6 +2320,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-148 | Suggested | {blue}Secure link design: signed text v1.key.payload.signature (HMAC-SHA-256), 15 minute default and 1440 minute limit, purposes download and preview, a refused link names its reason (altered 404, expired 410, cancelled 410), each use counted and audited without the link text{/blue} | KCHSL |
 | DEC-159 | Suggested | {blue}AI provider design: platform-wide providers managed by the platform administrator; connectors openai, anthropic, openai_compatible; 50 providers at most; cloud address https on a public host; local address may be private; key kept only as a reference; test reports ok, unreachable or refused within 10 seconds{/blue} | KCHSL |
 | DEC-162 | Suggested | {blue}Private models design: tenant setting ai_private_models_only (default no, set by the tenant or the platform administrator); a private-only tenant uses local models only; unreadable setting means private-only; refusals audited; four capability notes for a private model{/blue} | KCHSL |
+| DEC-164 | Suggested | {blue}Routing design: rules by task (structure, summarise, extract, classify, answer) and cost tier (economy, standard, premium) with a chain of up to 4 providers and a time limit (5 to 120 s, 30 default); the platform administrator owns the rules, a tenant administrator owns only its list of forbidden providers; every answer is recorded with provider and model{/blue} | KCHSL |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |
@@ -2330,6 +2331,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-149 | Pending | Secure links: the contract has no route to cancel a link, the document lookup is a test-mode stand-in until the DOC module, and the signing key is made at start-up (links die on restart) until the key store decision | Product owner |
 | DEC-158 | Pending | Go / no-go for releases R1 to R11: table with a recommendation and a reason per release sent to the owner on 14 Dec 2026 | Product owner |
 | DEC-160 | Pending | AI providers: may a tenant register its own provider (the data dictionary allows tenant or platform scope), and which models and prices go with each provider | Product owner |
+| DEC-165 | Pending | Routing points at providers with an optional model name until the model catalogue (models, capabilities, cost tier, rank) is built; then rules should point at models | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

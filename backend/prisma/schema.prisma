@@ -36,6 +36,7 @@ model Tenant {
   updatedBy           String            @map("updated_by") @db.Uuid
   plan                Plan              @relation(fields: [planId], references: [id])
   settings            TenantSettings?
+  aiRouting           AiRouting?
   workspaces          Workspace[]
   keys                TenantKey[]
   applicationKeys     ApplicationKey[]
@@ -256,4 +257,19 @@ model AiProvider {
   updatedAt       DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
 
   @@map("ai_providers")
+}
+
+// Model routing (API-AIG-06, API-AIG-07): one row for the platform (rules and time limit) and one row per tenant (providers it forbids).
+model AiRouting {
+  id                   String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  scopeKey             String   @unique @map("scope_key")
+  tenantId             String?  @unique @map("tenant_id") @db.Uuid
+  rules                Json
+  timeoutSeconds       Int      @default(30) @map("timeout_seconds")
+  forbiddenProviderIds Json     @map("forbidden_provider_ids")
+  updatedBy            String   @map("updated_by") @db.Uuid
+  updatedAt            DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  tenant               Tenant?  @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@map("ai_routing")
 }

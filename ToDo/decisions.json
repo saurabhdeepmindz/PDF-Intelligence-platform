@@ -2282,6 +2282,34 @@
    "owner": "",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-164",
+   "kind": "decision",
+   "title": "Routing design: rules by task (structure, summarise, extract, classify, answer) and cost tier (economy, standard, premium) with a chain of up to 4 providers and a time limit (5 to 120 s, 30 default); the platform administrator owns the rules, a tenant administrator owns only its list of forbidden providers; every answer is recorded with provider and model",
+   "detail": "The story names the platform administrator, the criterion on forbidding names the tenant; the split is ours",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-169, AIG, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-165",
+   "kind": "open",
+   "title": "Routing points at providers with an optional model name until the model catalogue (models, capabilities, cost tier, rank) is built; then rules should point at models",
+   "detail": "ai_models table not built",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "AIG",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

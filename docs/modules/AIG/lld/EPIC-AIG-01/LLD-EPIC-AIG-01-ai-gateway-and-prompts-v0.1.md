@@ -670,3 +670,16 @@ Story US-AIG01-005 (on-premise and private models, platform rules) was built. Th
 | `on-premise-private-models.rules.ts` | Reads the setting each time, refuses with PRIVATE_MODELS_ONLY before any call, writes `ai.outside_call_refused`, fails closed on an unreadable setting or bad tenant id | AC-AIG-04, AC-SEC-PADM-10-01, 03 |
 | Shared request validator | A field sent as null is refused with the field named (it used to pass through on optional fields) | AC-SEC-PLT-13 |
 | Not built here | Callers of the gate, real model capabilities | Routing and gateway stories |
+
+### 13.3 Release R13, Sprint S23; 14 Dec 2026
+
+Story US-AIG01-006 (model routing and fall-back, server rules) was built. The skeleton files for the service, controller, DTO and repository were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Table `ai_routing` | New migration: scope key (`platform` or the tenant), rules, time limit (5 to 120), forbidden providers, with checks on the scope, the limit and the list forms | AC-AIG-06, 07 |
+| `ai-routing-rules.ts` | Rules by task and cost tier (each once), chain of 1 to 4 distinct providers with an optional model, 20 rules, a tenant list of 50; every problem names its exact field such as `rules[0].chain[1].provider_id` | AC-SEC-AIG-02 |
+| ModelRoutingFallbackService | Platform administrator replaces the rules and the limit; tenant administrator replaces its forbidden list; every provider named must exist; the tenant view marks usable steps and rules with none; audited and idempotent | AC-AIG-07, AC-SEC-AIG-01, 04 |
+| `ModelRouter` | Library: resolves the usable chain (forbidden, disabled and, for private-only tenants, cloud providers are skipped with no call), tries each within the limit, falls back on a failure or a delay, records the answering provider and model | AC-AIG-04, 06 |
+| Routes and rights | `GET` and `PUT /api/v1/ai/routing`; rights routing:read and routing:write for both administrators | API-AIG-06, 07 |
+| Not built here | The gateway service that uses the router, the model catalogue | Gateway and catalogue stories |

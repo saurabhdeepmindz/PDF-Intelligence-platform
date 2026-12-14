@@ -25,6 +25,7 @@ import type { ApplicationAuthenticationController } from '../controllers/identit
 import { runWithAddress } from './request-context';
 import type { FineGrainedPermissionsController } from '../controllers/identity/fine-grained-permissions.controller';
 import type { HostRoleMapController } from '../controllers/identity/host-role-map.controller';
+import type { ModelRoutingFallbackController } from '../controllers/tenancy/model-routing-fallback.controller';
 import type { MultiProviderSupportController } from '../controllers/tenancy/multi-provider-support.controller';
 import type { SecureLinksController } from '../controllers/identity/secure-links.controller';
 import type { UserIdentityFederationController } from '../controllers/identity/user-identity-federation.controller';
@@ -42,9 +43,9 @@ type ConfigurationTarget = 'getCurrentTenant' | 'updateCurrentTenant' | 'createT
 type WorkspaceTarget = 'listWorkspaces' | 'createWorkspace' | 'updateWorkspace' | 'deleteWorkspace';
 type RbacTarget = 'listRoles' | 'createRole' | 'updateRole' | 'deleteRole' | 'listUsers' | 'getUser' | 'setUserRoles';
 type ProviderTarget = 'listAiProviders' | 'registerAiProvider' | 'updateAiProvider' | 'deleteAiProvider' | 'testAiProvider';
-type Target = OnboardingTarget | ConfigurationTarget | WorkspaceTarget | 'setIsolationTier' | 'setTenantKeys' | 'setTenantRegion' | 'exchangeCredentials' | RbacTarget | 'listPermissions' | 'getHostRoleMap' | 'setHostRoleMap' | 'getCurrentUser' | 'getSecuritySettings' | 'setSecuritySettings' | 'createSignedLink' | 'downloadByLink' | ProviderTarget;
+type Target = OnboardingTarget | ConfigurationTarget | WorkspaceTarget | 'setIsolationTier' | 'setTenantKeys' | 'setTenantRegion' | 'exchangeCredentials' | RbacTarget | 'listPermissions' | 'getHostRoleMap' | 'setHostRoleMap' | 'getCurrentUser' | 'getSecuritySettings' | 'setSecuritySettings' | 'createSignedLink' | 'downloadByLink' | ProviderTarget | 'getAiRouting' | 'setAiRouting';
 /** The calls the router can reach: the two tenant controllers, side by side. */
-export type TenantCalls = Pick<TenantOnboardingController, OnboardingTarget> & Pick<TenantLevelConfigurationController, ConfigurationTarget> & Pick<SubTenantsWorkspacesController, WorkspaceTarget> & Pick<IsolationTiersController, 'setIsolationTier'> & Pick<BringYourOwnKeysModelsController, 'setTenantKeys'> & Pick<DataResidencyController, 'setTenantRegion'> & Pick<ApplicationAuthenticationController, 'exchangeCredentials'> & Pick<RoleBasedAccessControlController, RbacTarget> & Pick<FineGrainedPermissionsController, 'listPermissions'> & Pick<HostRoleMapController, 'getHostRoleMap' | 'setHostRoleMap'> & Pick<UserIdentityFederationController, 'getCurrentUser' | 'getSecuritySettings' | 'setSecuritySettings'> & Pick<SecureLinksController, 'createSignedLink' | 'downloadByLink'> & Pick<MultiProviderSupportController, ProviderTarget>;
+export type TenantCalls = Pick<TenantOnboardingController, OnboardingTarget> & Pick<TenantLevelConfigurationController, ConfigurationTarget> & Pick<SubTenantsWorkspacesController, WorkspaceTarget> & Pick<IsolationTiersController, 'setIsolationTier'> & Pick<BringYourOwnKeysModelsController, 'setTenantKeys'> & Pick<DataResidencyController, 'setTenantRegion'> & Pick<ApplicationAuthenticationController, 'exchangeCredentials'> & Pick<RoleBasedAccessControlController, RbacTarget> & Pick<FineGrainedPermissionsController, 'listPermissions'> & Pick<HostRoleMapController, 'getHostRoleMap' | 'setHostRoleMap'> & Pick<UserIdentityFederationController, 'getCurrentUser' | 'getSecuritySettings' | 'setSecuritySettings'> & Pick<SecureLinksController, 'createSignedLink' | 'downloadByLink'> & Pick<MultiProviderSupportController, ProviderTarget> & Pick<ModelRoutingFallbackController, 'getAiRouting' | 'setAiRouting'>;
 const ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: Target; param?: string }> = [
   // The fixed address /tenants/current comes before /tenants/{id}, so "current" is never read as an identifier.
   { method: 'POST', pattern: /^\/api\/v1\/access\/token$/, target: 'exchangeCredentials' },
@@ -53,6 +54,8 @@ const ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: Target; p
   { method: 'PUT', pattern: /^\/api\/v1\/access\/host-role-map$/, target: 'setHostRoleMap' },
   { method: 'POST', pattern: new RegExp(`^/api/v1/documents/${ID}/links$`), target: 'createSignedLink', param: 'document_id' },
   { method: 'GET', pattern: /^\/api\/v1\/links\/([A-Za-z0-9_.-]{20,700})$/, target: 'downloadByLink', param: 'link_token' },
+  { method: 'GET', pattern: /^\/api\/v1\/ai\/routing$/, target: 'getAiRouting' },
+  { method: 'PUT', pattern: /^\/api\/v1\/ai\/routing$/, target: 'setAiRouting' },
   { method: 'GET', pattern: /^\/api\/v1\/ai\/providers$/, target: 'listAiProviders' },
   { method: 'POST', pattern: /^\/api\/v1\/ai\/providers$/, target: 'registerAiProvider' },
   { method: 'PATCH', pattern: new RegExp(`^/api/v1/ai/providers/${ID}$`), target: 'updateAiProvider', param: 'provider_id' },

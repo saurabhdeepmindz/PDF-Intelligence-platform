@@ -14,7 +14,7 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
 .btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Decisions pending</h1><p>PDF-Intelligence-platform</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#design-decisions'>Design decisions</a></li><li><a href='#assumptions'>Assumptions</a></li><li><a href='#confirmations-needed-from-the-client'>Confirmations needed from the client</a></li><li><a href='#other-open-points'>Other open points</a></li></ul></nav><div class='wrap'><h1 id="decisions-pending-pdf-intelligence-platform">Decisions pending - PDF-Intelligence-platform</h1>
-<p>Made from <code>ToDo/decisions.json</code>. Pending = open, no answer yet. <span class="blue">Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.</span> 64 rows (32 pending, 32 suggested).</p>
+<p>Made from <code>ToDo/decisions.json</code>. Pending = open, no answer yet. <span class="blue">Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.</span> 66 rows (33 pending, 33 suggested).</p>
 <h2 id="design-decisions">Design decisions</h2>
 <table>
 <thead>
@@ -293,6 +293,16 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <tr>
 <td>DEC-162</td>
 <td><span class="blue">Private models design: tenant setting ai_private_models_only (default no, set by the tenant or the platform administrator); a private-only tenant uses local models only; unreadable setting means private-only; refusals audited; four capability notes for a private model</span></td>
+<td>Suggested</td>
+<td></td>
+<td></td>
+<td>G1-09</td>
+<td>KCHSL</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-164</td>
+<td><span class="blue">Routing design: rules by task (structure, summarise, extract, classify, answer) and cost tier (economy, standard, premium) with a chain of up to 4 providers and a time limit (5 to 120 s, 30 default); the platform administrator owns the rules, a tenant administrator owns only its list of forbidden providers; every answer is recorded with provider and model</span></td>
 <td>Suggested</td>
 <td></td>
 <td></td>
@@ -714,6 +724,16 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <tr>
 <td>DEC-149</td>
 <td>Secure links: the contract has no route to cancel a link, the document lookup is a test-mode stand-in until the DOC module, and the signing key is made at start-up (links die on restart) until the key store decision</td>
+<td>Pending</td>
+<td></td>
+<td></td>
+<td>G1-09</td>
+<td>Product owner</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-165</td>
+<td>Routing points at providers with an optional model name until the model catalogue (models, capabilities, cost tier, rank) is built; then rules should point at models</td>
 <td>Pending</td>
 <td></td>
 <td></td>

@@ -3,103 +3,68 @@
  * @module  EPIC-AIG-01 AI providers, routing, prompts, cost and quality
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * The database side of the routing records. In plain words: the only code that touches PostgreSQL for routing.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-AIG-01-ai-gateway-and-prompts-v0.1.md
  * @lld-file      docs/modules/AIG/lld/EPIC-AIG-01/LLD-EPIC-AIG-01-ai-gateway-and-prompts-v0.1.md
  * @pseudo-source docs/modules/AIG/lld/EPIC-AIG-01/pseudo-code/backend/libs/tenancy/src/repositories/model-routing-fallback/database.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-AIG01-006
- * @subtask ST-AIG01-006-BE-03
+ * @story    US-AIG01-006
+ * @ac       AC-AIG-06, AC-AIG-07, AC-SEC-AIG-01, AC-SEC-AIG-02, AC-SEC-AIG-03, AC-SEC-AIG-04
+ * @contract API-AIG-06, API-AIG-07
+ * @subtask  ST-AIG01-006-BE-03
  */
+
+
+import type { Prisma, PrismaClient } from '@pdf/db';
+import { DEFAULT_TIMEOUT_SECONDS } from '../../ai-routing-rules';
+import type { RoutingRule } from '../../ai-routing-rules';
+import type { ModelRoutingFallbackRepository, RoutingRecord, RoutingToSave, RoutingTx } from './contract';
+
+interface Handle extends RoutingTx { client: Prisma.TransactionClient }
+type Row = Awaited<ReturnType<PrismaClient['aiRouting']['findUniqueOrThrow']>>;
 
 /**
- * ModelRoutingFallbackRepository
- * The only code that touches PostgreSQL for these records.
- * In plain words: this reads and saves the records and nothing else does.
+ * PrismaModelRoutingFallbackRepository
+ * In plain words: one row for the platform and one per tenant; a change touches only the fields it names.
  *
- * @rtm      epic EPIC-AIG-01; stories US-AIG01-006; workflows W26, W27, W34; frd FR-169.1, FR-169.2, FR-169.3, FR-169.4; contracts none
  * @story    US-AIG01-006
- * @contract none
- * @ac       AC-AIG-06, AC-AIG-07, AC-SEC-AIG-01, AC-SEC-AIG-02, AC-SEC-AIG-03, AC-SEC-AIG-04
+ * @subtask  ST-AIG01-006-BE-03
  */
-export class ModelRoutingFallbackRepository {
-  /**
-   * Find.
-   * In plain words: this reads and saves the records and nothing else does; this step is "find".
-   *
-   * @story    US-AIG01-006
-   * @subtask  ST-AIG01-006-BE-03
-   * @contract none
-   * @ac       AC-AIG-06, AC-AIG-07
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  find(input: unknown): unknown {
-    // TODO: Read one row; the tenant filter is added by the base repository
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+export class PrismaModelRoutingFallbackRepository implements ModelRoutingFallbackRepository {
+  constructor(private readonly db: PrismaClient) {}
+
+  async inTransaction<T>(work: (tx: RoutingTx) => Promise<T>): Promise<T> {
+    return this.db.$transaction(async (client) => work({ kind: 'routing-tx', client } as Handle));
   }
 
-  /**
-   * List.
-   * In plain words: this reads and saves the records and nothing else does; this step is "list".
-   *
-   * @story    US-AIG01-006
-   * @subtask  ST-AIG01-006-BE-03
-   * @contract API-AIG-12
-   * @ac       AC-AIG-06, AC-AIG-07
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  list(input: unknown): unknown {
-    // TODO: Read a page of rows of this tenant only; stable order; cursor
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+  async find(scopeKey: string, tx?: RoutingTx): Promise<RoutingRecord | undefined> {
+    const row = await (tx ? (tx as Handle).client : this.db).aiRouting.findUnique({ where: { scopeKey } });
+    return row ? this.toRecord(row) : undefined;
   }
 
-  /**
-   * Save.
-   * In plain words: this reads and saves the records and nothing else does; this step is "save".
-   *
-   * @story    US-AIG01-006
-   * @subtask  ST-AIG01-006-BE-03
-   * @contract none
-   * @ac       AC-AIG-06, AC-AIG-07
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  save(input: unknown): unknown {
-    // TODO: Write the row inside the caller's transaction; return the saved row
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+  async save(tx: RoutingTx, i: RoutingToSave): Promise<RoutingRecord> {
+    const client = (tx as Handle).client;
+    const change = {
+      ...(i.rules !== undefined ? { rules: i.rules as unknown as Prisma.InputJsonValue } : {}),
+      ...(i.timeoutSeconds !== undefined ? { timeoutSeconds: i.timeoutSeconds } : {}),
+      ...(i.forbiddenProviderIds !== undefined ? { forbiddenProviderIds: i.forbiddenProviderIds } : {}),
+      updatedBy: i.actorId, updatedAt: new Date(),
+    };
+    const row = await client.aiRouting.upsert({
+      where: { scopeKey: i.scopeKey }, update: change,
+      create: { scopeKey: i.scopeKey, tenantId: i.tenantId ?? null, rules: [], timeoutSeconds: DEFAULT_TIMEOUT_SECONDS, forbiddenProviderIds: [], ...change },
+    });
+    return this.toRecord(row);
   }
 
-  /**
-   * Remove.
-   * In plain words: this reads and saves the records and nothing else does; this step is "remove".
-   *
-   * @story    US-AIG01-006
-   * @subtask  ST-AIG01-006-BE-03
-   * @contract API-AIG-04
-   * @ac       AC-AIG-06, AC-AIG-07
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  remove(input: unknown): unknown {
-    // TODO: Mark the row removed (soft delete) in the caller's transaction
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+  private toRecord(r: Row): RoutingRecord {
+    return { scopeKey: r.scopeKey, rules: r.rules as unknown as RoutingRule[], timeoutSeconds: r.timeoutSeconds, forbiddenProviderIds: r.forbiddenProviderIds as string[], updatedAt: r.updatedAt, updatedBy: r.updatedBy };
   }
-
 }
