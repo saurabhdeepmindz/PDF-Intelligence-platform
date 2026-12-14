@@ -2632,6 +2632,20 @@
    "owner": "",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-189",
+   "kind": "decision",
+   "title": "Health design: alert at 500 waiting jobs, 15 minutes oldest wait, 20 percent failures (from 10 jobs); 7 days of history; the tenant view shows only own counts; queue and worker state unknown until built",
+   "detail": "The alert lines are ours; the platform operator role A7 is read like the platform administrator",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-180, ADM, KCHSL",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

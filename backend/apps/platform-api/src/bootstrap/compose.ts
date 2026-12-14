@@ -36,6 +36,8 @@ import { ErrorHandlingRetryController } from '../controllers/tenancy/error-handl
 import { PrioritySchedulingController } from '../controllers/tenancy/priority-scheduling.controller';
 import { ConditionalRoutingController } from '../controllers/tenancy/conditional-routing.controller';
 import { ProcessingLogsController } from '../controllers/tenancy/processing-logs.controller';
+import { HealthStatusViewController } from '../controllers/admin-console-api/health-status-view.controller';
+import { HealthStatusViewService, PrismaHealthStatusViewRepository } from '@pdf/admin-console-api';
 import { ConfigurablePipelinesController } from '../controllers/tenancy/configurable-pipelines.controller';
 import { PredefinedPipelinesController } from '../controllers/tenancy/predefined-pipelines.controller';
 import { ModelRoutingFallbackController } from '../controllers/tenancy/model-routing-fallback.controller';
@@ -136,6 +138,8 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   const twentyThird = new PrioritySchedulingController(guard, new PrioritySchedulingService(new PrismaPrioritySchedulingRepository(input.db), new RequestValidator(), audit, idempotency, () => new Date(), logsService));
   const twentyFourth = new ConditionalRoutingController(guard, new ConditionalRoutingService(new PrismaConditionalRoutingRepository(input.db), { statusOf: tenantStatus.statusOf }, new RequestValidator(), audit, idempotency));
   const twentyFifth = new ProcessingLogsController(guard, logsService);
+  // The notification channel is not built yet: alerts go nowhere until it is.
+  const twentySixth = new HealthStatusViewController(guard, new HealthStatusViewService(new PrismaHealthStatusViewRepository(input.db), new RequestValidator(), audit, { raise: async () => undefined }));
   return new HttpRouter({
     create: (c) => first.create(c), list: (c) => first.list(c), get: (c) => first.get(c), suspend: (c) => first.suspend(c), reactivate: (c) => first.reactivate(c),
     requestDeletion: (c) => first.requestDeletion(c), cancelDeletion: (c) => first.cancelDeletion(c),
@@ -146,7 +150,7 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
     getAiCost: (c) => sixteenth.getAiCost(c),
     listPipelines: (c) => nineteenth.listPipelines(c), getPipeline: (c) => nineteenth.getPipeline(c), runPipeline: (c) => nineteenth.runPipeline(c),
     configurePipeline: (c) => twentieth.configurePipeline(c), copyPipeline: (c) => twentieth.copyPipeline(c),
-    listJobs: (c) => twentyFirst.listJobs(c), getJob: (c) => twentyFirst.getJob(c), rerunJob: (c) => twentySecond.rerunJob(c), cancelJob: (c) => twentyThird.cancelJob(c), listJobLogs: (c) => twentyFifth.listJobLogs(c), getRoutingRules: (c) => twentyFourth.getRoutingRules(c), setRoutingRules: (c) => twentyFourth.setRoutingRules(c),
+    listJobs: (c) => twentyFirst.listJobs(c), getJob: (c) => twentyFirst.getJob(c), rerunJob: (c) => twentySecond.rerunJob(c), cancelJob: (c) => twentyThird.cancelJob(c), listJobLogs: (c) => twentyFifth.listJobLogs(c), getPlatformHealth: (c) => twentySixth.getPlatformHealth(c), getRoutingRules: (c) => twentyFourth.getRoutingRules(c), setRoutingRules: (c) => twentyFourth.setRoutingRules(c),
     getGuardrails: (c) => eighteenth.getGuardrails(c), setGuardrails: (c) => eighteenth.setGuardrails(c),
     listGoldenSets: (c) => seventeenth.listGoldenSets(c), createGoldenSet: (c) => seventeenth.createGoldenSet(c), runEvaluation: (c) => seventeenth.runEvaluation(c),
     listPrompts: (c) => fifteenth.listPrompts(c), createPromptVersion: (c) => fifteenth.createPromptVersion(c), approvePromptVersion: (c) => fifteenth.approvePromptVersion(c),

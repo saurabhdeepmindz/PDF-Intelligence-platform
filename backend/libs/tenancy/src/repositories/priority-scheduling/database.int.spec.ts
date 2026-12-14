@@ -59,8 +59,8 @@ describeWithDatabase('PrismaPrioritySchedulingRepository', () => {
 
   it('a scheduled job is not ready before its time and is ready after it', async () => {
     const mine = (js: { id: string }[]) => js.map((j) => j.id).filter((i) => ids.includes(i));
-    expect(mine(await repo.ready(new Date(), 500))).toEqual([ids[0], ids[1]]);
-    expect(mine(await repo.ready(new Date(later.getTime() + 1000), 500))).toEqual(ids);
+    expect(mine(await repo.ready(new Date(), 100000))).toEqual([ids[0], ids[1]]);
+    expect(mine(await repo.ready(new Date(later.getTime() + 1000), 100000))).toEqual(ids);
   });
 
   it('cancels a queued job with its open steps in one write and leaves a finished step as it was', async () => {
@@ -69,7 +69,7 @@ describeWithDatabase('PrismaPrioritySchedulingRepository', () => {
     expect(done).toMatchObject({ state: 'cancelled' });
     expect(done?.finishedAt).toBeInstanceOf(Date);
     expect(done?.steps.map((s) => s.state)).toEqual(['succeeded', 'cancelled', 'cancelled']);
-    expect((await repo.ready(new Date(), 500)).map((j) => j.id)).not.toContain(ids[0]);
+    expect((await repo.ready(new Date(), 100000)).map((j) => j.id)).not.toContain(ids[0]);
   });
 
   it('a cancelled or unknown job cannot be cancelled again', async () => {

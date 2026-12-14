@@ -518,3 +518,18 @@ model JobLog {
   @@index([tenantId, createdAt])
   @@map("job_logs")
 }
+
+model HealthSnapshot {
+  id                String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  takenAt           DateTime @default(now()) @map("taken_at") @db.Timestamptz(6)
+  tenantId          String?  @map("tenant_id") @db.Uuid
+  queued            Int
+  running           Int
+  completed1h       Int      @map("completed_1h")
+  failed1h          Int      @map("failed_1h")
+  oldestWaitSeconds Int      @default(0) @map("oldest_wait_seconds")
+  alerts            Json     @default("[]")
+
+  @@index([tenantId, takenAt])
+  @@map("health_snapshots")
+}

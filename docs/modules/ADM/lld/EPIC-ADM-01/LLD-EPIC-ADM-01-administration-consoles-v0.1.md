@@ -494,3 +494,17 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+
+## 13. Differences found while building
+
+### 13.1 Release R21, Sprint S40; 14 Dec 2026
+
+Story US-ADM01-009 (health and status view, server rules) was built. The skeleton files for the service, controller, DTO and repository were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Health records | Migration: `health_snapshots` (counts, oldest wait, alerts) with checks; one platform row and one row per tenant with work | AC-ADM-12, AC-SEC-PADM-17-03 |
+| `health-rules.ts` | Alert lines, status roll-up, failure rate, rate per minute, 7 days of history | AC-ADM-12 |
+| HealthStatusViewService | `getPlatformHealth` (platform side sees all, tenant only its own, refusals audited without values), `recordSnapshot` (points, alerts, purge) | AC-ADM-12, AC-SEC-PADM-17-01 to 05 |
+| Route | `GET /api/v1/audit/health` (200); right health:read | API-AUD-06 |
+| Not built here | Scheduler, alert channel, queue and worker probes, screens | Worker, notification and screen stories |

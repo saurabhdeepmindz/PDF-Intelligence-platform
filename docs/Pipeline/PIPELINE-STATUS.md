@@ -1,6 +1,6 @@
 # Pipeline status - PDF Intelligence Platform
 
-Made 2026-12-14. Done 36 of 49 steps; planned or in progress 2. Next step: -.
+Made 2026-12-15. Done 36 of 49 steps; planned or in progress 2. Next step: -.
 
 Legend: ✔ done, ◐ in progress (waiting for confirmation), ○ planned, ● in that run (not done yet), ⏸ deferred, n/a not applicable, – not in any run yet.
 
