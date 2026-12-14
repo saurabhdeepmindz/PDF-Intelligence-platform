@@ -2576,6 +2576,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-185",
+   "kind": "decision",
+   "title": "Plug-in design: code form custom.<name>, registry of up to 50, default limit 300 s and 2 retries, all tenants of the registering project may use its plug-ins",
+   "detail": "The form and defaults are ours",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-140, PIP, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

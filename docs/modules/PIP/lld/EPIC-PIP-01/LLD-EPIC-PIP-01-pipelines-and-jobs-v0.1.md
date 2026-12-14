@@ -711,3 +711,14 @@ Story US-PIP01-009 (priority, scheduling and cancel) was built. The skeleton fil
 | Run request | Optional `run_at` and `off_peak`; wrong values refused naming the field | AC-PIP-14 |
 | Route and right | `POST /api/v1/jobs/{job_id}/cancel` (200); right jobs:cancel; JOB_NOT_CANCELLABLE 409 | API-JOB-05 |
 | Not built here | Workers, plan table, tenant lane and off-peak settings | PIP stories 010 and later |
+
+### 13.6 Release R19, Sprint S36; 14 Dec 2026
+
+Story US-PIP01-010 (custom steps, platform rules) was built. No skeleton file existed for it; the contract lives in `step-plugin.ts`.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| `step-plugin.ts` | Code form `custom.<name>`, registry (one code once, up to 50), data door that refuses another tenant, run guard with time limit that turns every failure into a short code | AC-PIP-17, 19, 20 |
+| `pipeline-rules.ts` | A registered custom code is accepted in a pipeline with its own options; an unregistered code is refused naming the field | AC-PIP-18 |
+| `job-rules.ts` | Limit and retries work for any step; custom default 300 s and 2 | AC-PIP-19 |
+| Not built here | Loading plug-ins, workers, tenant limits for custom steps | Worker stories |

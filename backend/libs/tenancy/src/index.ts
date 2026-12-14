@@ -115,3 +115,6 @@ export { EvaluationQualityBenchmarksService } from './services/evaluation-qualit
 export type { GoldenSetView, GoldenSetPageView, RunView } from './services/evaluation-quality-benchmarks.service';
 export { GOLDEN_RULES, MAX_SETS, MAX_ITEMS, checkGoldenSet, checkRunTarget, scoreItem, scoreRun } from './evaluation-rules';
 export type { GoldenItem, ItemResult, RunScore, RunTarget, Change } from './evaluation-rules';
+export { CUSTOM_STEP, MAX_CUSTOM_STEPS, CUSTOM_LIMIT_SECONDS, CUSTOM_RETRIES, StepRegistry, scopedData, runCustomStep } from './step-plugin';
+export type { StepPlugin, StepContext, StepResult, StepOutcome, TenantData } from './step-plugin';
+export type { CustomOptionRules } from './pipeline-rules';

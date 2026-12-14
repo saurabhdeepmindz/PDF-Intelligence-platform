@@ -42,9 +42,9 @@ export function resumePoint<T extends StepProgress>(steps: readonly T[]): T | un
 }
 
 /** FR-137.4: the time limit of a step for a tenant: the tenant's own value when it has one, otherwise the default. */
-export function limitFor(step: StepCode, own?: Partial<Record<StepCode, number>>): number {
+export function limitFor(step: string, own?: Partial<Record<string, number>>): number {
   const v = own?.[step];
-  return typeof v === 'number' && Number.isInteger(v) && v >= 5 && v <= 7200 ? v : DEFAULT_STEP_LIMITS[step];
+  return typeof v === 'number' && Number.isInteger(v) && v >= 5 && v <= 7200 ? v : (DEFAULT_STEP_LIMITS as Record<string, number>)[step] ?? 300;
 }
 
 /** FR-137.3: has a step run beyond its limit? A limit of 0 never runs out. */
@@ -74,9 +74,9 @@ export const BACKOFF_FIRST_SECONDS = 30;
 export const BACKOFF_MAX_SECONDS = 900;
 
 /** FR-138.4: the retries a step may use for a tenant: its own whole number from 0 to 10, otherwise the default. */
-export function retriesFor(step: StepCode, own?: Partial<Record<StepCode, number>>): number {
+export function retriesFor(step: string, own?: Partial<Record<string, number>>): number {
   const v = own?.[step];
-  return typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= MAX_RETRIES ? v : DEFAULT_RETRIES[step];
+  return typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= MAX_RETRIES ? v : (DEFAULT_RETRIES as Record<string, number>)[step] ?? 2;
 }
 
 /** FR-138.1: the wait before try number `attempt + 1`, longer after each failed try: 30 s, 60 s, 120 s ... up to 15 minutes. */

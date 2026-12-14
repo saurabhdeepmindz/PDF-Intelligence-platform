@@ -24,6 +24,7 @@
 
 import type { FieldProblem, RequestValidator } from '@pdf/security';
 import { MAX_DESCRIPTION, MAX_PIPELINES_PER_TENANT, PIPELINE_RULES, checkConfigure, checkCopy, sameSettings } from '../pipeline-rules';
+import type { CustomOptionRules } from '../pipeline-rules';
 import type { PipelineRecord } from '../repositories/predefined-pipelines';
 import type { ConfigurablePipelinesRepository } from '../repositories/configurable-pipelines';
 import type { TenantFlags } from './model-routing-fallback.service';
@@ -57,6 +58,8 @@ export class ConfigurablePipelinesService {
     private readonly validator: RequestValidator,
     private readonly audit: AuditPort,
     private readonly idempotency: IdempotencyPort,
+    /** The option rules of the custom steps the project registered (FR-140.2); none until a plug-in is registered. */
+    private readonly custom: () => CustomOptionRules = () => ({}),
   ) {}
 
   /**
@@ -70,7 +73,7 @@ export class ConfigurablePipelinesService {
     const id = await this.begin(caller, params);
     const current = await this.own(caller, id);
     if (current.predefined) await this.refuse(caller, id, 'PIPELINE_READ_ONLY');
-    const req = await this.checked(caller, () => checkConfigure(this.validator, input));
+    const req = await this.checked(caller, () => checkConfigure(this.validator, input, this.custom()));
     return this.once(caller, `change:${id}`, key, async () => {
       if (req.name && (await this.repo.nameTaken(caller.tenantId, req.name, id))) await this.refuse(caller, id, 'PIPELINE_NAME_TAKEN');
       const stepsChanged = req.steps !== undefined && !sameSettings(req.steps, current.steps);

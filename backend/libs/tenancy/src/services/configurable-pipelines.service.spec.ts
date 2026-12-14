@@ -19,6 +19,7 @@
 
 import { RequestValidator } from '@pdf/security';
 import { READY_MADE, MAX_PIPELINES_PER_TENANT, plain } from '../pipeline-rules';
+import type { CustomOptionRules } from '../pipeline-rules';
 import { InMemoryConfigurablePipelines } from '../testing/in-memory-configurable-pipelines';
 import { InMemoryPipelines } from '../testing/in-memory-pipelines';
 import { ConfigurablePipelinesService } from './configurable-pipelines.service';
@@ -30,14 +31,14 @@ const OTHER = { userId: 'u', tenantId: T1.tenantId, role: 'A5' };
 const READY = READY_MADE[1].id;
 const STEPS = [{ step: 'validate' }, { step: 'ocr', options: { language: 'hi' } }, { step: 'extract' }];
 
-function build(opts: { status?: string; auditFails?: boolean } = {}) {
+function build(opts: { status?: string; auditFails?: boolean; custom?: boolean } = {}) {
   const shared = new InMemoryPipelines();
   const repo = new InMemoryConfigurablePipelines(shared);
   const rows: Record<string, unknown>[] = [];
   const kv = new Map<string, unknown>();
   const idem = { intercept: async <T>(t: string, k: string | undefined, run: () => Promise<T>): Promise<T> => { const id = `${t}:${k}`; if (kv.has(id)) return kv.get(id) as T; const r = await run(); kv.set(id, r); return r; } };
   const audit = { write: async (e: unknown) => { if (opts.auditFails && (e as { action: string }).action === 'pipeline.copied') throw new Error('AUDIT_DOWN'); rows.push(e as Record<string, unknown>); } };
-  const service = new ConfigurablePipelinesService(repo, { statusOf: async () => opts.status ?? 'active' }, new RequestValidator(), audit, idem);
+  const service = new ConfigurablePipelinesService(repo, { statusOf: async () => opts.status ?? 'active' }, new RequestValidator(), audit, idem, (): CustomOptionRules => (opts.custom ? { 'custom.stamp': { stamp: { type: 'string', min: 1, max: 20, optional: true } } } : {}));
   return { service, shared, rows };
 }
 const code = (p: Promise<unknown>) => p.then(() => 'OK', (e: Error) => e.message);
@@ -166,5 +167,17 @@ describe('ConfigurablePipelinesService two people at once', () => {
     expect(await code(service.configurePipeline(T1, { pipeline_id: c.id }, { steps: STEPS }))).toBe('PIPELINE_CHANGED');
     expect(rows.some((r) => r.action === 'pipeline.changed')).toBe(false);
     expect(rows.at(-1)).toMatchObject({ action: 'pipeline.refused', detail: { code: 'PIPELINE_CHANGED' } });
+  });
+
+  it('a registered custom step is placed like any other and saved with the pipeline (FR-140.2); an unregistered one is refused naming the field', async () => {
+    const s = build({ custom: true });
+    const mine = await s.service.copyPipeline(T1, id(READY), { name: 'with stamp' });
+    const body = { steps: [{ step: 'validate' }, { step: 'custom.stamp', options: { stamp: 'seen' } }, { step: 'extract' }, { step: 'structure' }] };
+    const saved = await s.service.configurePipeline(T1, id(mine.id), body);
+    expect(saved.steps.map((x) => x.step)).toEqual(['validate', 'custom.stamp', 'extract', 'structure']);
+    expect(saved.version).toBe(2);
+    const none = build();
+    const other = await none.service.copyPipeline(T1, id(READY), { name: 'no stamp' });
+    expect(await fields(none.service.configurePipeline(T1, id(other.id), body))).toEqual(['steps[1].step']);
   });
 });

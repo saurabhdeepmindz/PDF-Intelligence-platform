@@ -39,7 +39,7 @@ export const STEP_OPTIONS: Readonly<Record<StepCode, Readonly<Record<string, Fie
 };
 export type OptionValue = string | number | boolean;
 /** One step of a pipeline as saved: it may be switched off and may carry options. The order of the list is the order the steps run in. */
-export interface StepSetting { step: StepCode; enabled: boolean; options: Record<string, OptionValue> }
+export interface StepSetting { step: StepCode | `custom.${string}`; enabled: boolean; options: Record<string, OptionValue> }
 export const plain = (steps: readonly StepCode[]): StepSetting[] => steps.map((step) => ({ step, enabled: true, options: {} }));
 export const MAX_NAME = 60;
 export const MAX_DESCRIPTION = 300;
@@ -63,10 +63,10 @@ const fail = (problems: FieldProblem[]): never => { throw Object.assign(new Erro
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
 /** Can these steps work together? Returns the reasons, in plain words, or an empty list. Used when a pipeline is saved; only steps that are switched on take part in the order rules. */
-export function stepProblems(steps: readonly string[]): string[] {
+export function stepProblems(steps: readonly string[], custom: readonly string[] = []): string[] {
   const out: string[] = [];
   if (steps.length < 1 || steps.length > MAX_STEPS) out.push(`needs 1 to ${MAX_STEPS} steps`);
-  const unknown = steps.filter((s) => !(STEP_CODES as readonly string[]).includes(s));
+  const unknown = steps.filter((s) => !(STEP_CODES as readonly string[]).includes(s) && !custom.includes(s));
   if (unknown.length) out.push('names a step that does not exist');
   if (new Set(steps).size !== steps.length) out.push('names a step more than once');
   if (out.length) return out;
@@ -103,25 +103,28 @@ function inner(validator: RequestValidator, schema: Readonly<Record<string, Fiel
   try { return validator.validate(schema, value); } catch (e) { for (const f of (e as { fields?: FieldProblem[] }).fields ?? []) out.push({ field: f.field === '(body)' ? path : `${path}.${f.field}`, problem: f.problem }); return {}; }
 }
 
-function checkSettings(validator: RequestValidator, list: unknown, problems: FieldProblem[]): StepSetting[] | undefined {
+/** The option rules of the custom steps a project registered, by code. */
+export type CustomOptionRules = Readonly<Record<string, Readonly<Record<string, FieldRule>>>>;
+
+function checkSettings(validator: RequestValidator, list: unknown, problems: FieldProblem[], custom: CustomOptionRules): StepSetting[] | undefined {
   if (!Array.isArray(list) || list.length < 1 || list.length > MAX_STEPS) { problems.push({ field: 'steps', problem: `must list 1 to ${MAX_STEPS} steps` }); return undefined; }
   const mine: FieldProblem[] = [];
   const settings = list.map((raw, i): StepSetting => {
     const path = `steps[${i}]`;
     if (!isObject(raw)) { mine.push({ field: path, problem: 'must be an object' }); return undefined as never; }
     const { options, ...head } = raw;
-    const h = inner(validator, SETTING_HEAD, head, path, mine) as { step?: StepCode; enabled?: boolean };
+    const h = inner(validator, { ...SETTING_HEAD, step: { type: 'enum', values: [...STEP_CODES, ...Object.keys(custom)] } }, head, path, mine) as { step?: StepCode; enabled?: boolean };
     let opts: Record<string, OptionValue> = {};
     if (options !== undefined) {
       if (!isObject(options) || !h.step) { if (h.step) mine.push({ field: `${path}.options`, problem: 'must be an object of name and value pairs' }); }
-      else opts = inner(validator, STEP_OPTIONS[h.step], options, `${path}.options`, mine) as Record<string, OptionValue>;
+      else opts = inner(validator, (STEP_OPTIONS as Record<string, Readonly<Record<string, FieldRule>>>)[h.step] ?? custom[h.step] ?? {}, options, `${path}.options`, mine) as Record<string, OptionValue>;
     }
     return { step: h.step as StepCode, enabled: h.enabled ?? true, options: Object.fromEntries(Object.entries(opts).filter(([, v]) => v !== undefined)) };
   });
   problems.push(...mine);
   if (mine.length) return undefined;
   const on = settings.filter((s) => s.enabled).map((s) => s.step);
-  const reasons = on.length ? stepProblems(on) : [];
+  const reasons = on.length ? stepProblems(on, Object.keys(custom)) : [];
   const dupes = settings.length !== new Set(settings.map((s) => s.step)).size;
   if (dupes) reasons.push('names a step more than once');
   if (!settings.some((s) => s.enabled)) reasons.push('needs at least one step that is switched on');
@@ -130,13 +133,13 @@ function checkSettings(validator: RequestValidator, list: unknown, problems: Fie
 }
 
 /** The body of API-PIP-04: any of the name, the description and the whole list of steps (the list replaces the old one). */
-export function checkConfigure(validator: RequestValidator, input: unknown): ConfigureInput {
+export function checkConfigure(validator: RequestValidator, input: unknown, custom: CustomOptionRules = {}): ConfigureInput {
   if (!isObject(input)) return validator.validate(NAME_OPTIONAL, input) as never;
   const { steps, ...rest } = input;
   const problems: FieldProblem[] = [];
   const head = inner(validator, NAME_OPTIONAL, rest, '(body)', problems) as { name?: string; description?: string };
   const out: ConfigureInput = { name: head.name, description: head.description };
-  if (steps !== undefined) out.steps = checkSettings(validator, steps, problems);
+  if (steps !== undefined) out.steps = checkSettings(validator, steps, problems, custom);
   if (!problems.length && out.name === undefined && out.description === undefined && out.steps === undefined) problems.push({ field: '(body)', problem: 'nothing to change' });
   return problems.length ? fail(problems.map((p) => (p.field.startsWith('(body).') ? { ...p, field: p.field.slice(7) } : p))) : out;
 }
