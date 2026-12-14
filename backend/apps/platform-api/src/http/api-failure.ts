@@ -42,6 +42,7 @@ const KNOWN: Record<string, { status: number; code: string; message: string; fie
   PIPELINE_NAME_TAKEN: { status: 422, code: 'PIPELINE_NAME_TAKEN', message: 'Another pipeline of yours already has this name.', field: { name: 'name', message: 'is already used' } },
   PIPELINE_LIMIT_REACHED: { status: 422, code: 'PIPELINE_LIMIT_REACHED', message: 'You already keep the most pipelines allowed.', field: { name: 'name', message: 'the limit of pipelines is reached' } },
   PIPELINE_CHANGED: { status: 409, code: 'CONFLICT', message: 'The pipeline was changed by someone else. Read it again and try again.' },
+  JOB_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The job was not found.' },
   PIPELINE_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The pipeline was not found.' },
   GOLDEN_SET_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The golden set was not found.' },
   GOLDEN_NAME_TAKEN: { status: 422, code: 'GOLDEN_NAME_TAKEN', message: 'Another golden set already has this name.', field: { name: 'name', message: 'is already used' } },

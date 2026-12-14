@@ -3,103 +3,64 @@
  * @module  EPIC-PIP-01 Pipelines, profiles, jobs and processing logs
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * The database side of the job records. In plain words: the only code that reads jobs and their steps from PostgreSQL.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-PIP-01-pipelines-and-jobs-v0.1.md
  * @lld-file      docs/modules/PIP/lld/EPIC-PIP-01/LLD-EPIC-PIP-01-pipelines-and-jobs-v0.1.md
  * @pseudo-source docs/modules/PIP/lld/EPIC-PIP-01/pseudo-code/backend/libs/tenancy/src/repositories/asynchronous-job-processing/database.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-PIP01-007
- * @subtask ST-PIP01-007-BE-03
+ * @story    US-PIP01-007
+ * @ac       AC-PIP-07, AC-PIP-08, AC-PIP-09, AC-SEC-PADM-14-01, AC-SEC-PADM-14-02, AC-SEC-PADM-14-03, AC-SEC-TADM-14-01, AC-SEC-TADM-14-02, AC-SEC-TADM-14-03
+ * @contract API-JOB-01, API-JOB-02
+ * @subtask  ST-PIP01-007-BE-03
  */
+
+
+import type { Prisma, PrismaClient } from '@pdf/db';
+import type { AsynchronousJobProcessingRepository, JobDetail, JobFilter, JobPage } from './contract';
+
+const INCLUDE = { steps: { orderBy: { position: 'asc' as const } }, pipeline: { select: { name: true } } };
+type Row = Prisma.JobGetPayload<{ include: typeof INCLUDE }>;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 /**
- * AsynchronousJobProcessingRepository
- * The only code that touches PostgreSQL for these records.
- * In plain words: this reads and saves the records and nothing else does.
+ * PrismaAsynchronousJobProcessingRepository
+ * In plain words: reads jobs newest first, one tenant or all, with their steps; it never changes a job.
  *
- * @rtm      epic EPIC-PIP-01; stories US-PIP01-007; workflows W19, W20; frd FR-137.1, FR-137.2, FR-137.3, FR-137.4, FR-137.5; contracts none
  * @story    US-PIP01-007
- * @contract none
- * @ac       AC-PIP-07, AC-PIP-08, AC-PIP-09, AC-SEC-PADM-14-01, AC-SEC-PADM-14-02, AC-SEC-PADM-14-03, AC-SEC-TADM-14-01, AC-SEC-TADM-14-02, AC-SEC-TADM-14-03
+ * @subtask  ST-PIP01-007-BE-03
  */
-export class AsynchronousJobProcessingRepository {
-  /**
-   * Find.
-   * In plain words: this reads and saves the records and nothing else does; this step is "find".
-   *
-   * @story    US-PIP01-007
-   * @subtask  ST-PIP01-007-BE-03
-   * @contract none
-   * @ac       AC-PIP-07, AC-PIP-08, AC-PIP-09
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  find(input: unknown): unknown {
-    // TODO: Read one row; the tenant filter is added by the base repository
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+export class PrismaAsynchronousJobProcessingRepository implements AsynchronousJobProcessingRepository {
+  constructor(private readonly db: PrismaClient) {}
+
+  async list(o: { filter: JobFilter; limit: number; cursor?: string }): Promise<JobPage> {
+    let after: string | undefined;
+    if (o.cursor) { after = Buffer.from(o.cursor, 'base64url').toString('utf8'); if (!UUID.test(after)) throw new Error('CURSOR_INVALID'); }
+    const f = o.filter;
+    const rows = await this.db.job.findMany({
+      where: { ...(f.tenantId ? { tenantId: f.tenantId } : {}), ...(f.state ? { state: f.state } : {}), ...(f.pipelineId ? { pipelineId: f.pipelineId } : {}), ...(f.documentId ? { documentId: f.documentId } : {}) },
+      include: INCLUDE, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take: o.limit + 1, ...(after ? { cursor: { id: after }, skip: 1 } : {}),
+    });
+    const items = rows.slice(0, o.limit).map((r) => this.toDetail(r));
+    return { items, nextCursor: rows.length > o.limit ? Buffer.from(items[items.length - 1].id).toString('base64url') : undefined };
   }
 
-  /**
-   * List.
-   * In plain words: this reads and saves the records and nothing else does; this step is "list".
-   *
-   * @story    US-PIP01-007
-   * @subtask  ST-PIP01-007-BE-03
-   * @contract API-JOB-01
-   * @ac       AC-PIP-07, AC-PIP-08, AC-PIP-09
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  list(input: unknown): unknown {
-    // TODO: Read a page of rows of this tenant only; stable order; cursor
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+  async find(id: string): Promise<JobDetail | undefined> {
+    const row = await this.db.job.findUnique({ where: { id }, include: INCLUDE });
+    return row ? this.toDetail(row) : undefined;
   }
 
-  /**
-   * Save.
-   * In plain words: this reads and saves the records and nothing else does; this step is "save".
-   *
-   * @story    US-PIP01-007
-   * @subtask  ST-PIP01-007-BE-03
-   * @contract none
-   * @ac       AC-PIP-07, AC-PIP-08, AC-PIP-09
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  save(input: unknown): unknown {
-    // TODO: Write the row inside the caller's transaction; return the saved row
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+  private toDetail(r: Row): JobDetail {
+    return {
+      id: r.id, tenantId: r.tenantId, pipelineId: r.pipelineId, pipelineName: r.pipeline.name, pipelineVersion: r.pipelineVersion, documentId: r.documentId, state: r.state,
+      steps: r.steps.map((s) => ({ position: s.position, step: s.step, state: s.state, attempts: s.attempts, errorCode: s.errorCode ?? undefined, startedAt: s.startedAt ?? undefined, finishedAt: s.finishedAt ?? undefined })),
+      createdAt: r.createdAt, startedAt: r.startedAt ?? undefined, finishedAt: r.finishedAt ?? undefined,
+    };
   }
-
-  /**
-   * Remove.
-   * In plain words: this reads and saves the records and nothing else does; this step is "remove".
-   *
-   * @story    US-PIP01-007
-   * @subtask  ST-PIP01-007-BE-03
-   * @contract none
-   * @ac       AC-PIP-07, AC-PIP-08, AC-PIP-09
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  remove(input: unknown): unknown {
-    // TODO: Mark the row removed (soft delete) in the caller's transaction
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
-
 }

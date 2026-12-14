@@ -2534,6 +2534,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-182",
+   "kind": "decision",
+   "title": "Job reading design: progress is the share of steps done, suggested default time limit per step, a platform administrator reads all tenants' jobs (read only)",
+   "detail": "The limits and the admin view are ours",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-137, PIP, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

@@ -675,3 +675,15 @@ Story US-PIP01-006 (configurable pipelines, server rules) was built. The skeleto
 | Routes and rights | `PUT /api/v1/pipelines/{pipeline_id}` (200), `POST /api/v1/pipelines/{pipeline_id}/copy` (201); right pipelines:configure | API-PIP-04, 03 |
 | Jobs | Only the enabled steps become the steps of a job; the job keeps the version | AC-PIP-05 |
 | Not built here | Routing rules, profiles, the Python step | PIP stories 011 and later |
+
+### 13.3 Release R18, Sprint S33; 14 Dec 2026
+
+Story US-PIP01-007 (asynchronous job processing, reading side) was built. The skeleton files for the service, controller, DTO and repository were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Job steps | Migration: tries and error code per step, the database refuses a negative count | AC-PIP-07, 09 |
+| `job-rules.ts` | States, progress, restart point (first step not done), time limits with suggested defaults, list questions | AC-PIP-07, 08, 09 |
+| AsynchronousJobProcessingService | List and get; tenant sees only its own, platform administrator all (read only); other tenant's job is not found; refusals audited without values | AC-SEC-PADM-14-01 to 03, AC-SEC-TADM-14-01 to 03 |
+| Routes and rights | `GET /api/v1/jobs`, `GET /api/v1/jobs/{job_id}`; right jobs:read | API-JOB-01, 02 |
+| Not built here | Queue, workers, retry, rerun, cancel, priority, logs | PIP stories 008 and later |

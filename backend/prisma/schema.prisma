@@ -474,6 +474,8 @@ model JobStep {
   position   Int
   step       String
   state      String    @default("queued")
+  attempts   Int       @default(0)
+  errorCode  String?   @map("error_code")
   startedAt  DateTime? @map("started_at") @db.Timestamptz(6)
   finishedAt DateTime? @map("finished_at") @db.Timestamptz(6)
   job        Job       @relation(fields: [jobId], references: [id], onDelete: Cascade)
