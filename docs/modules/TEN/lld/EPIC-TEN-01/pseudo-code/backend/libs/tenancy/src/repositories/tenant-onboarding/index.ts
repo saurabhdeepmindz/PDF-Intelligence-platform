@@ -13,11 +13,11 @@
  * @lld-file      docs/modules/TEN/lld/EPIC-TEN-01/LLD-EPIC-TEN-01-tenant-management-v0.1.md
  * @pseudo-source docs/modules/TEN/lld/EPIC-TEN-01/pseudo-code/backend/libs/tenancy/src/repositories/tenant-onboarding/index.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
  * @story   US-TEN01-004
  * @subtask ST-TEN01-004-BE-03
  */
 
 export * from './contract';
-export * from './database';
+export { PrismaTenantOnboardingRepository } from './database';

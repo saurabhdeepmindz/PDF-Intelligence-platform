@@ -14,7 +14,9 @@
       "@pdf/security": ["libs/security/src/index.ts"],
       "@pdf/identity": ["libs/identity/src/index.ts"],
       "@pdf/audit-analytics": ["libs/audit-analytics/src/index.ts"],
-      "@pdf/common": ["libs/common/src/index.ts"]
+      "@pdf/common": ["libs/common/src/index.ts"],
+      "@pdf/db": ["libs/db/src/index.ts"],
+      "@pdf/tenancy": ["libs/tenancy/src/index.ts"]
     },
     "types": ["jest", "node"]
   },

@@ -1,14 +1,22 @@
 /**
  * @file    index.ts
- * @module  Db
+ * @module  Database layer
  *
  * @description
- * Public exports of the db library. In plain words: the only file other code imports from.
+ * The one door of the database library. Repositories of the other libraries get their database client here and nowhere else.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
- * @status  skeleton
+ * @status  built
  */
-export {};
+
+import { PrismaClient } from '@prisma/client';
+
+export { Prisma, PrismaClient } from '@prisma/client';
+
+/** Makes a database client for the given address. The address comes from config/, never from source. */
+export function createDatabaseClient(url: string): PrismaClient {
+  return new PrismaClient({ datasources: { db: { url } } });
+}

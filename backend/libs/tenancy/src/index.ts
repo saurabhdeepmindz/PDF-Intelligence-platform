@@ -11,4 +11,8 @@
  *
  * @status  skeleton
  */
-export {};
+export * from './repositories/tenant-onboarding';
+export { TenantOnboardingService } from './services/tenant-onboarding.service';
+export { TENANT_TRANSITIONS } from './services/tenant-onboarding.types';
+export type { Caller, AuditPort, IdempotencyPort, OnboardingSettings, JobReference } from './services/tenant-onboarding.types';
+export { TENANT_FIELD_RULES } from './tenant-field-rules';

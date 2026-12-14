@@ -1,4 +1,4 @@
-<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>To-do</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Master to-do</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
 *{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
 .wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
@@ -13,7 +13,7 @@ nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 1
 nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
-.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>To-do</h1><p>PDF Intelligence Platform</p></div></header><div class='layout nomenu'><div class='wrap'><h1 id="master-to-do-pdf-intelligence-platform">Master to-do - PDF Intelligence Platform</h1>
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Master to-do</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout nomenu'><div class='wrap'><h1 id="master-to-do-pdf-intelligence-platform">Master to-do - PDF Intelligence Platform</h1>
 <table>
 <thead>
 <tr>
@@ -46,7 +46,7 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <ul>
 <li>[ ] UX-TAB Tablet size is not in the UX fidelity comparison (desktop 1440x900 and mobile 390x844 only). Add it only if KCHSL asks.</li>
 <li>[ ] DEC-CONFIRM 24 rows still open in <code>ToDo/DECISIONS-PENDING.html</code> (9 pending, 15 suggested). 11 service-level rows (group C) wait for KCHSL; DEC-01, 06, 29, 77, 78, 80 wait for KCHSL; DEC-05 waits for legal (list ready); DEC-11 to 15 are deferred to their streams.</li>
-<li>[ ] CODE-START Release R1 (Sprints S01 and S02, epic PLT) is built and tested locally, 14 Dec 2026: 86 Jest and 9 Python tests pass, 6 pending with owners. Decide: mark S28 and S29 Done; Nest 12 upgrade or accept DEF-PLT-001/002; owner of the incident plan (AC-SEC-PLT-52); review <code>docs/foundation/THREAT-NOTES-v0.1.md</code>; R1 go / no-go. Next stories: sign-in (IDN), then the console and API stories. Railway data services PostgreSQL (pgvector), Redis and RabbitMQ are online since 14 Dec 2026 (OpenSearch and the application services not yet); they cost money on the plan you choose (DEC-86).</li>
+<li>[ ] CODE-START Release R1 (Sprints S01 and S02, epic PLT) is built and tested locally, 14 Dec 2026: 86 Jest and 9 Python tests pass, 6 pending with owners. Decide: mark S28 and S29 Done; Nest 12 upgrade or accept DEF-PLT-001/002; owner of the incident plan (AC-SEC-PLT-52); review <code>docs/foundation/THREAT-NOTES-v0.1.md</code>; R1 go / no-go. Release R2 Sprint S03 (tenant onboarding server rules, US-TEN01-004) is built and tested locally on 14 Dec 2026 (155 Jest tests pass in total); its contract tests need pytest and the routes attached to the application; the product owner should confirm the three extra <code>tenants</code> columns and the role and right names. Next stories: sign-in (IDN), then the other console and API stories. Railway data services PostgreSQL (pgvector), Redis and RabbitMQ are online since 14 Dec 2026 (OpenSearch and the application services not yet); they cost money on the plan you choose (DEC-86).</li>
 </ul>
 <p>Closed on 12 Dec 2026 (kept for the record):</p>
 <ul>

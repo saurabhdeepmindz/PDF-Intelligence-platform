@@ -13,11 +13,17 @@
  * @lld-file      docs/modules/TEN/lld/EPIC-TEN-01/LLD-EPIC-TEN-01-tenant-management-v0.1.md
  * @pseudo-source docs/modules/TEN/lld/EPIC-TEN-01/pseudo-code/backend/apps/platform-api/src/dtos/tenancy/tenant-onboarding.dto.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
  * @story   US-TEN01-004
  * @subtask ST-TEN01-004-BE-04
  */
+
+import type { FieldRule } from '@pdf/security';
+import { TENANT_FIELD_RULES } from '@pdf/tenancy';
+import type { TenantRecord } from '@pdf/tenancy';
+
+type Schema = Readonly<Record<string, FieldRule>>;
 
 /**
  * TenantOnboardingDto
@@ -30,20 +36,16 @@
  * @ac       AC-TEN-01, AC-TEN-02, AC-SEC-PADM-04-01, AC-SEC-PADM-04-02, AC-SEC-PADM-04-03, AC-SEC-PADM-04-04, AC-SEC-PADM-04-05, AC-SEC-PADM-04-06, AC-SEC-PADM-04-07
  */
 export class TenantOnboardingDto {
-    // TODO: fields of the tenant onboarding dto: one per field of the contract request and response
-    // TODO: API-TEN-01 field Idempotency-Key (string (header)); required: No
-    // TODO: API-TEN-01 field body (object); required: Yes
-    // TODO: API-TEN-02 field limit (integer (query)); required: No
-    // TODO: API-TEN-02 field cursor (string (query)); required: No
-    // TODO: API-TEN-03 field tenant_id (string (identifier)); required: Yes
-    // TODO: API-TEN-07 field tenant_id (string (identifier)); required: Yes
-    // TODO: API-TEN-08 field tenant_id (string (identifier)); required: Yes
-    // TODO: API-TEN-08 field Idempotency-Key (string (header)); required: No
-    // TODO: API-TEN-08 field body (object); required: Yes
-    // TODO: API-TEN-06 field tenant_id (string (identifier)); required: Yes
-    // TODO: API-TEN-06 field Idempotency-Key (string (header)); required: No
-    // TODO: API-TEN-06 field body (object); required: Yes
-    // TODO: API-TEN-05 field tenant_id (string (identifier)); required: Yes
-    // TODO: API-TEN-05 field Idempotency-Key (string (header)); required: No
-    // TODO: API-TEN-05 field body (object); required: Yes
+  static readonly create: Schema = TENANT_FIELD_RULES.create;
+  static readonly list: Schema = TENANT_FIELD_RULES.list;
+  static readonly idOnly: Schema = TENANT_FIELD_RULES.idOnly;
+  static readonly reason: Schema = TENANT_FIELD_RULES.reason;
+
+  /** Contract names for one tenant; nothing internal (creator, previous state) leaves the server. */
+  static toResponse(t: TenantRecord): Record<string, unknown> {
+    return {
+      id: t.id, name: t.name, short_code: t.shortCode, status: t.status, isolation_tier: t.isolationTier, region: t.region, plan_id: t.planId,
+      deletion_due_at: t.deletionDueAt?.toISOString() ?? null, created_at: t.createdAt.toISOString(), updated_at: t.updatedAt.toISOString(),
+    };
+  }
 }

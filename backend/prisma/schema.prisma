@@ -1,0 +1,41 @@
+// Back-end database model. The tenants table follows the HLD data dictionary (A.M1); the plans table holds only what tenants point to
+// until the plans story (module M024) adds its own columns. Check constraints live in the migration SQL.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Plan {
+  id        String   @id @db.Uuid
+  code      String   @unique
+  name      String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  tenants   Tenant[]
+
+  @@map("plans")
+}
+
+model Tenant {
+  id                  String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                String    @unique
+  shortCode           String    @unique @map("short_code")
+  status              String
+  isolationTier       String    @map("isolation_tier")
+  region              String
+  planId              String    @map("plan_id") @db.Uuid
+  previousStatus      String?   @map("previous_status")
+  deletionRequestedAt DateTime? @map("deletion_requested_at") @db.Timestamptz(6)
+  deletionDueAt       DateTime? @map("deletion_due_at") @db.Timestamptz(6)
+  createdAt           DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdBy           String    @map("created_by") @db.Uuid
+  updatedAt           DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedBy           String    @map("updated_by") @db.Uuid
+  plan                Plan      @relation(fields: [planId], references: [id])
+
+  @@index([createdAt, id])
+  @@map("tenants")
+}

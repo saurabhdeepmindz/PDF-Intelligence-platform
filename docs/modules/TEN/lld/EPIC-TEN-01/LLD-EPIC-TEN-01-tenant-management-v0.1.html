@@ -1,4 +1,4 @@
-<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>LLD - EPIC-TEN-01</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>LLD - EPIC-TEN-01 Tenant management, isolation and regions</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
 *{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
 .wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
@@ -13,7 +13,7 @@ nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 1
 nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
-.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD - EPIC-TEN-01</h1><p>PDF Intelligence Platform</p><a class='btn' href='../../../lld-index.html'>Back</a></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-ten01-001-tenants-screen-frontend'>6.1 US-TEN01-001 - Tenants screen (Frontend)</a></li><li><a href='#62-us-ten01-002-tenant-configuration-screen-frontend'>6.2 US-TEN01-002 - Tenant Configuration screen (Frontend)</a></li><li><a href='#63-us-ten01-003-isolation-keys-and-region-screen-frontend'>6.3 US-TEN01-003 - Isolation, Keys and Region screen (Frontend)</a></li><li><a href='#64-us-ten01-004-tenant-onboarding-server-rules-backend'>6.4 US-TEN01-004 - Tenant onboarding: server rules (Backend)</a></li><li><a href='#65-us-ten01-005-data-isolation-platform-rules-backend'>6.5 US-TEN01-005 - Data isolation: platform rules (Backend)</a></li><li><a href='#66-us-ten01-006-tenant-level-configuration-server-rules-backend'>6.6 US-TEN01-006 - Tenant-level configuration: server rules (Backend)</a></li><li><a href='#67-us-ten01-007-sub-tenants-workspaces-server-rules-backend'>6.7 US-TEN01-007 - Sub-tenants / workspaces: server rules (Backend)</a></li><li><a href='#68-us-ten01-008-isolation-tiers-server-rules-backend'>6.8 US-TEN01-008 - Isolation tiers: server rules (Backend)</a></li><li><a href='#69-us-ten01-009-bring-your-own-keys-models-server-rules-backend'>6.9 US-TEN01-009 - Bring-your-own keys &amp; models: server rules (Backend)</a></li><li><a href='#610-us-ten01-010-data-residency-server-rules-backend'>6.10 US-TEN01-010 - Data residency: server rules (Backend)</a></li><li><a href='#611-us-ten01-011-check-access-input-limits-and-audit-of-tenant-management-isolation-and-regions-end-to-end-integration'>6.11 US-TEN01-011 - Check access, input limits and audit of tenant management, isolation and regions end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a></li></ul></nav><div class='wrap'><h1 id="lld-epic-ten-01-tenant-management-isolation-and-regions">LLD - EPIC-TEN-01 Tenant management, isolation and regions</h1>
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD - EPIC-TEN-01 Tenant management, isolation and regions</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-ten01-001-tenants-screen-frontend'>6.1 US-TEN01-001 - Tenants screen (Frontend)</a></li><li><a href='#62-us-ten01-002-tenant-configuration-screen-frontend'>6.2 US-TEN01-002 - Tenant Configuration screen (Frontend)</a></li><li><a href='#63-us-ten01-003-isolation-keys-and-region-screen-frontend'>6.3 US-TEN01-003 - Isolation, Keys and Region screen (Frontend)</a></li><li><a href='#64-us-ten01-004-tenant-onboarding-server-rules-backend'>6.4 US-TEN01-004 - Tenant onboarding: server rules (Backend)</a></li><li><a href='#65-us-ten01-005-data-isolation-platform-rules-backend'>6.5 US-TEN01-005 - Data isolation: platform rules (Backend)</a></li><li><a href='#66-us-ten01-006-tenant-level-configuration-server-rules-backend'>6.6 US-TEN01-006 - Tenant-level configuration: server rules (Backend)</a></li><li><a href='#67-us-ten01-007-sub-tenants-workspaces-server-rules-backend'>6.7 US-TEN01-007 - Sub-tenants / workspaces: server rules (Backend)</a></li><li><a href='#68-us-ten01-008-isolation-tiers-server-rules-backend'>6.8 US-TEN01-008 - Isolation tiers: server rules (Backend)</a></li><li><a href='#69-us-ten01-009-bring-your-own-keys-models-server-rules-backend'>6.9 US-TEN01-009 - Bring-your-own keys &amp; models: server rules (Backend)</a></li><li><a href='#610-us-ten01-010-data-residency-server-rules-backend'>6.10 US-TEN01-010 - Data residency: server rules (Backend)</a></li><li><a href='#611-us-ten01-011-check-access-input-limits-and-audit-of-tenant-management-isolation-and-regions-end-to-end-integration'>6.11 US-TEN01-011 - Check access, input limits and audit of tenant management, isolation and regions end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a></li><li><a href='#13-differences-found-while-building-release-r2-sprint-s03-14-dec-2026'>13. Differences found while building (Release R2, Sprint S03, 14 Dec 2026)</a></li></ul></nav><div class='wrap'><h1 id="lld-epic-ten-01-tenant-management-isolation-and-regions">LLD - EPIC-TEN-01 Tenant management, isolation and regions</h1>
 <p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
 <h2 id="1-purpose-scope-and-status">1. Purpose, scope and status</h2>
 <p>This design turns the user stories of <strong>EPIC-TEN-01</strong> into classes, methods and files, so that sub-tasks can be written without a new design discussion. It does not repeat the stories or the contracts; it names them.</p>
@@ -1798,8 +1798,67 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>11 Dec 2026</td>
 <td>First draft generated from the epic, the stories and the contract draft; for review</td>
 </tr>
+<tr>
+<td>0.1 (built)</td>
+<td>14 Dec 2026</td>
+<td>Section 13 added after the build of US-TEN01-004 (Release R2, Sprint S03). The version stays 0.1 to match the Security Baseline LLD; the product owner may raise it</td>
+</tr>
 </tbody>
-</table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+</table>
+<h2 id="13-differences-found-while-building-release-r2-sprint-s03-14-dec-2026">13. Differences found while building (Release R2, Sprint S03, 14 Dec 2026)</h2>
+<p>Story US-TEN01-004 (tenant onboarding, server rules) was built test first. The six pseudo-code files were replaced by the built code (before-copies in <code>archive/</code>). The code differs from the slices of section 6 as follows.</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Added or decided</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Database layer</td>
+<td>New: <code>backend/prisma/schema.prisma</code> and the migration <code>tenants</code>, <code>backend/libs/db/src/</code> (the one door to the database client), <code>backend/docker-compose.test.yml</code> (throwaway test database on port 55432). No sub-task of this LLD named it</td>
+<td>No database layer existed; the repository needs one</td>
+</tr>
+<tr>
+<td><code>tenants</code> table</td>
+<td>Columns of the HLD data dictionary (A.M1) plus <code>previous_status</code>, <code>deletion_requested_at</code>, <code>deletion_due_at</code>. A minimal <code>plans</code> table (id, code, name) holds what <code>plan_id</code> points to until the plans story (module M024) adds its columns. Check constraints on <code>status</code>, <code>isolation_tier</code> and <code>previous_status</code> are in the migration SQL</td>
+<td>The life cycle needs the state to return to and the date the waiting period ends; the data dictionary has neither</td>
+</tr>
+<tr>
+<td>TenantOnboardingRepository</td>
+<td><code>contract.ts</code> holds the interface and the row types; <code>database.ts</code> holds <code>PrismaTenantOnboardingRepository</code>. The LLD gave both files the same class name, which cannot be exported twice. Methods: <code>inTransaction</code>, <code>find</code>, <code>list</code> (stable order, opaque cursor), <code>save</code> (create or change), <code>remove</code> (soft delete). Database refusals become named errors (TENANT_NAME_TAKEN, TENANT_SHORT_CODE_TAKEN, PLAN_NOT_FOUND, TENANT_NOT_FOUND, CURSOR_INVALID)</td>
+<td>One class name per file; the service needs to tell which field was wrong</td>
+</tr>
+<tr>
+<td>TenantOnboardingDto</td>
+<td>Holds the field rules (<code>create</code>, <code>list</code>, <code>idOnly</code>, <code>reason</code>) and <code>toResponse</code>. The rules live in <code>libs/tenancy/src/tenant-field-rules.ts</code> so the service can use them without importing from the application layer</td>
+<td>Dependencies run downward</td>
+</tr>
+<tr>
+<td>TenantOnboardingService</td>
+<td>Takes seven ports: repository, request validator, audit writer, idempotency, state guard, settings (available regions and tiers, waiting days), clock. The audit entry is written inside the transaction before it ends, so a change is never left without a record (the audit store is a separate store: if the commit itself fails after the audit write, one audit line may exist for a change that did not happen; this order was chosen as the safer of the two); a refusal also writes a "refused" entry (field names only, never values). Life-cycle steps follow HLD section 18.2 through StateGuard (<code>TENANT_TRANSITIONS</code>). Delete sets the waiting period (<span class="blue">30 days, per setting; KCHSL to confirm, HLD C-27</span>); cancel is refused after the period. The idempotency key is optional as the contract says; with a key the second call returns the first answer</td>
+<td>AC-SEC-PADM-04-04 and 05</td>
+</tr>
+<tr>
+<td>TenantOnboardingController</td>
+<td>A plain class with one method per route taking an <code>ApiCall</code> and returning <code>{status, body}</code>; it is not yet attached to Nest routes. The guard is called with the right of the route; a caller who is not a platform administrator is checked a second time against the tenant of the address, so another tenant's identifier gives 403 OUT_OF_SCOPE and a security-log entry. Errors become the contract's error body with a request id; an unknown failure gives 500 without detail</td>
+<td>AC-SEC-PADM-04-01 and 02</td>
+</tr>
+<tr>
+<td>Not built here</td>
+<td>The removal job that runs after the waiting period (a later story); rate limiting on the routes (429 comes with the wiring of RateLimiter to the application); the tests TC-TEN01-004-C01 to C08 and P01, P02 (pytest against a running API); the notices of a suspension or deletion</td>
+<td>Need the running API, pytest or later stories</td>
+</tr>
+<tr>
+<td>S06 and S07</td>
+<td>This story has no file upload and no outside address, so the two tests prove that a file or address field is refused as an unknown field</td>
+<td>The criteria are generic to every screen</td>
+</tr>
+</tbody>
+</table>
+<p>Role names in the code: <code>A3</code> platform administrator (all tenants), <code>A4</code> tenant administrator (own tenant, read only). Rights used: <code>tenant:create</code>, <code>tenant:read</code>, <code>tenant:suspend</code>, <code>tenant:reactivate</code>, <code>tenant:delete</code>. <span class="blue">These names are suggestions until the rights table of the identity module exists.</span></p></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
 <script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
 var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
 function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
