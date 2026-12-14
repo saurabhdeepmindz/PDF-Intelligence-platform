@@ -41,6 +41,7 @@ const KNOWN: Record<string, { status: number; code: string; message: string; fie
   WORKSPACE_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The workspace was not found.' },
   WORKSPACE_NOT_EMPTY: { status: 422, code: 'WORKSPACE_NOT_EMPTY', message: 'The workspace still has workspaces below it.', field: { name: 'workspace_id', message: 'has workspaces below it' } },
   TIER_MOVE_NOT_ALLOWED: { status: 422, code: 'TIER_MOVE_NOT_ALLOWED', message: 'A tenant that is already in use cannot change its isolation tier here; a planned move is needed.', field: { name: 'isolation_tier', message: 'cannot change while the tenant is in use' } },
+  KEY_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The tenant holds no key of this kind.' },
   CURSOR_INVALID: { status: 422, code: 'VALIDATION_FAILED', message: 'A field is not valid.', field: { name: 'cursor', message: 'not valid' } },
   IDEMPOTENT_REQUEST_IN_PROGRESS: { status: 409, code: 'REQUEST_IN_PROGRESS', message: 'The same request is still running. Try again shortly.' },
 };

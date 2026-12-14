@@ -37,6 +37,7 @@ model Tenant {
   plan                Plan      @relation(fields: [planId], references: [id])
   settings            TenantSettings?
   workspaces          Workspace[]
+  keys                TenantKey[]
 
   @@index([createdAt, id])
   @@map("tenants")
@@ -80,4 +81,25 @@ model Workspace {
 
   @@index([tenantId, createdAt, id])
   @@map("workspaces")
+}
+
+// References to keys a tenant supplied (HLD A.M1). No key material is ever stored here: `key_ref` points into the key service.
+// A row exists only for a key the customer holds; withdrawing the key deletes the row and the tenant falls back to platform-held keys.
+// `provider` (not in the first data dictionary; added here) names the AI provider of a provider key and is empty for a data key.
+// One key per tenant, purpose and provider: a unique index in the migration SQL (it uses coalesce, which this file cannot express).
+model TenantKey {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId  String    @map("tenant_id") @db.Uuid
+  keyRef    String    @map("key_ref")
+  purpose   String
+  origin    String
+  provider  String?
+  rotatedAt DateTime? @map("rotated_at") @db.Timestamptz(6)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdBy String    @map("created_by") @db.Uuid
+  updatedAt DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedBy String    @map("updated_by") @db.Uuid
+  tenant    Tenant    @relation(fields: [tenantId], references: [id])
+
+  @@map("tenant_keys")
 }

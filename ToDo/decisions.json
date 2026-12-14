@@ -1610,6 +1610,62 @@
    "owner": "",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-116",
+   "kind": "decision",
+   "title": "Sprint S09 = US-TEN01-009 bring-your-own keys in Release R5; no redeploy",
+   "detail": "Owner said go ahead with S09, no redeploy",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "Release plan",
+   "owner": "",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-117",
+   "kind": "decision",
+   "title": "Keys API design: platform administrator sets or withdraws a tenant's keys (right tenant:keys); body purpose, action, provider, key; test check is form only (data key = base64 of 32 bytes, provider key 20+ characters); keys shown only masked",
+   "detail": "Contract names no body fields; wording and formats are ours",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-157.1 to FR-157.4, API-TEN-13",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-118",
+   "kind": "decision",
+   "title": "tenant_keys table holds references only plus a provider column (one key per AI provider); key material goes to a key service",
+   "detail": "Extra provider column is an addition to the LLD table",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "LLD 6.9, HLD data model",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-119",
+   "kind": "open",
+   "title": "Real key service (KMS), live check of a provider key, re-encryption after a key change, tenant-administrator self-service for keys; and whether customer keys are in the first release (HLD says later)",
+   "detail": "In test mode the key lives in memory only",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-157, HLD security",
+   "owner": "Product owner; KCHSL for first release",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

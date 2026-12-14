@@ -15,7 +15,7 @@
  * @status  built
  */
 import type { AlertSink, AuditRecord, AuditStore } from '@pdf/audit-analytics';
-import type { ExportPort } from '@pdf/tenancy';
+import type { ExportPort, KeyServicePort } from '@pdf/tenancy';
 import type { SecurityLog, SecurityLogEvent } from '../guards/access.guard';
 import type { IdempotencyRecord, IdempotencyStore } from '../interceptors/idempotency.interceptor';
 
@@ -61,4 +61,17 @@ export class InMemoryExportQueue implements ExportPort {
     this.requests.push({ jobId, tenantId, requestedBy, scope });
     return { jobId };
   }
+}
+
+/** Stand-in of the key service: keeps key material in this process only and never prints it. The real key service is a later story. */
+export class InMemoryKeyService implements KeyServicePort {
+  private readonly material = new Map<string, string>();
+  private n = 0;
+  async store(tenantId: string, _purpose: 'data' | 'provider', material: string): Promise<{ keyRef: string }> {
+    this.n += 1;
+    const keyRef = `kms-${tenantId.slice(-4)}-${String(this.n).padStart(6, '0')}`;
+    this.material.set(keyRef, material);
+    return { keyRef };
+  }
+  async withdraw(keyRef: string): Promise<void> { this.material.delete(keyRef); }
 }

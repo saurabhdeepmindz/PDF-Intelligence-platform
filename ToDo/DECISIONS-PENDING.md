@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 42 rows (24 pending, 18 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 45 rows (25 pending, 20 suggested).
 
 ## Design decisions
 
@@ -19,6 +19,8 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-107 | {blue}{blue}Platform default values and ranges of tenant settings: 50 console users, 5,000 documents a month, retention 7 and 7 years, restore window 30 days, time zone Asia/Kolkata, modules documents, search and AI; retention 1 to 10 years, restore window 1 to 90 days{/blue}{/blue} | Suggested | Product owner | 14 Dec 2026 | C-26 | KCHSL |  |
 | DEC-110 | {blue}{blue}Workspace hierarchy: organisation, then department directly under it, then project directly under a department; rename only, no move; delete only when empty{/blue}{/blue} | Suggested | Product owner | 14 Dec 2026 | C-26 | Product owner |  |
 | DEC-113 | {blue}{blue}Isolation tier is set by the platform administrator; changing it is allowed only while the tenant is being set up; descriptions of the three tiers as written in the API{/blue}{/blue} | Suggested | Product owner | 14 Dec 2026 | G1-09 | Product owner |  |
+| DEC-117 | {blue}Keys API design: platform administrator sets or withdraws a tenant's keys (right tenant:keys); body purpose, action, provider, key; test check is form only (data key = base64 of 32 bytes, provider key 20+ characters); keys shown only masked{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-118 | {blue}tenant_keys table holds references only plus a provider column (one key per AI provider); key material goes to a key service{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 
@@ -63,4 +65,5 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-108 | Tenant settings left out of S06: pipelines and AI models (FR-154.1) and plan limits as a ceiling on tenant limits | Pending |  |  | C-26 | Product owner |  |
 | DEC-111 | Workspace content rules left open: documents and members in one place (AC-TEN-09), settings inherited and overridden (AC-TEN-10), usage per level (AC-TEN-11), moving a workspace, and a limit on workspaces per tenant | Pending |  |  | C-26 | Product owner |  |
 | DEC-114 | How a tenant that already holds data moves to another isolation tier (planned, tested move with no loss of data, AC-TEN-13), who approves it, and proof that features behave the same in every tier (AC-TEN-14) | Pending |  |  | G1-09 | Product owner |  |
+| DEC-119 | Real key service (KMS), live check of a provider key, re-encryption after a key change, tenant-administrator self-service for keys; and whether customer keys are in the first release (HLD says later) | Pending |  |  | G1-09 | Product owner; KCHSL for first release |  |
 

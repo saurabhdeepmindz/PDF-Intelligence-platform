@@ -33,3 +33,9 @@ export { WORKSPACE_FIELD_RULES, WORKSPACE_KINDS, PARENT_KIND, placementProblem }
 export type { WorkspaceKind } from './workspace-rules';
 export { IsolationTiersService } from './services/isolation-tiers.service';
 export { ISOLATION_TIERS, TIER_DESCRIPTIONS, ISOLATION_TIER_FIELD_RULES } from './isolation-tier-rules';
+export * from './repositories/bring-your-own-keys-models';
+export { BringYourOwnKeysModelsService } from './services/bring-your-own-keys-models.service';
+export type { KeyView } from './services/bring-your-own-keys-models.service';
+export { KEY_FIELD_RULES, checkKeyRequest, keyProblem, maskRef, withdrawalImpact } from './key-rules';
+export type { KeyPurpose, KeyAction, KeyRequest } from './key-rules';
+export type { KeyServicePort } from './services/tenant-onboarding.types';

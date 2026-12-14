@@ -2261,6 +2261,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-109 | 14 Dec 2026 | Own-tenant calls belong to the tenant administrator (A4); a platform administrator has no own tenant (403) and uses API-TEN-04 with a tenant id | Product owner | API-TEN-04, 09, 10, 18, access matrix |
 | DEC-112 | 14 Dec 2026 | Next story after S06 goes into Release R4 (S07 = US-TEN01-007 workspaces); no redeploy | Product owner | Release plan |
 | DEC-115 | 14 Dec 2026 | Sprint S08 = US-TEN01-008 isolation tiers in Release R4; no redeploy | Product owner | Release plan |
+| DEC-116 | 14 Dec 2026 | Sprint S09 = US-TEN01-009 bring-your-own keys in Release R5; no redeploy | Product owner | Release plan |
 
 **Decisions pending or suggested (opened 14 Dec 2026)**
 
@@ -2284,6 +2285,9 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-111 | Pending | Workspace content rules left open: documents and members in one place (AC-TEN-09), settings inherited and overridden (AC-TEN-10), usage per level (AC-TEN-11), moving a workspace, and a limit on workspaces per tenant | Product owner |
 | DEC-113 | Suggested | {blue}Isolation tier is set by the platform administrator; changing it is allowed only while the tenant is being set up; descriptions of the three tiers as written in the API{/blue} | Product owner |
 | DEC-114 | Pending | How a tenant that already holds data moves to another isolation tier (planned, tested move with no loss of data, AC-TEN-13), who approves it, and proof that features behave the same in every tier (AC-TEN-14) | Product owner |
+| DEC-117 | Suggested | {blue}Keys API design: platform administrator sets or withdraws a tenant's keys (right tenant:keys); body purpose, action, provider, key; test check is form only (data key = base64 of 32 bytes, provider key 20+ characters); keys shown only masked{/blue} | Product owner |
+| DEC-118 | Suggested | {blue}tenant_keys table holds references only plus a provider column (one key per AI provider); key material goes to a key service{/blue} | Product owner |
+| DEC-119 | Pending | Real key service (KMS), live check of a provider key, re-encryption after a key change, tenant-administrator self-service for keys; and whether customer keys are in the first release (HLD says later) | Product owner; KCHSL for first release |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

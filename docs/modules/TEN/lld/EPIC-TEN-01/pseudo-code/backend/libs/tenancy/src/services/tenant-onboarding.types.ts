@@ -31,6 +31,11 @@ export interface IdempotencyPort { intercept<T>(tenantId: string, key: string | 
 /** The data isolation rules (DataIsolationRules.checkFR153_2): the tenant a request is tied to; throws CROSS_TENANT_REFUSED and records the attempt. */
 export interface IsolationPort { checkFR153_2(caller: Caller, requestedTenantId: string | undefined): Promise<string> }
 export interface ExportPort { enqueue(tenantId: string, requestedBy: string, scope: string): Promise<{ jobId: string }> }
+/** The key service: keeps key material outside the platform database and hands back a reference. Withdrawing an unknown reference is not an error. */
+export interface KeyServicePort {
+  store(tenantId: string, purpose: 'data' | 'provider', material: string): Promise<{ keyRef: string }>;
+  withdraw(keyRef: string): Promise<void>;
+}
 export interface OnboardingSettings {
   availableRegions: readonly string[];
   availableTiers: readonly IsolationTier[];

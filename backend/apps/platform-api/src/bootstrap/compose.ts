@@ -18,8 +18,9 @@
 import { AuditWriter } from '@pdf/audit-analytics';
 import type { PrismaClient } from '@pdf/db';
 import { RequestValidator, StateGuard } from '@pdf/security';
-import { DataIsolationRules, IsolationTiersService, PrismaTenantOnboardingRepository, PrismaSubTenantsWorkspacesRepository, PrismaTenantSettingsRepository, SubTenantsWorkspacesService, TenantLevelConfigurationService, TenantOnboardingService } from '@pdf/tenancy';
+import { BringYourOwnKeysModelsService, DataIsolationRules, IsolationTiersService, PrismaTenantKeysRepository, PrismaTenantOnboardingRepository, PrismaSubTenantsWorkspacesRepository, PrismaTenantSettingsRepository, SubTenantsWorkspacesService, TenantLevelConfigurationService, TenantOnboardingService } from '@pdf/tenancy';
 import type { OnboardingSettings } from '@pdf/tenancy';
+import { BringYourOwnKeysModelsController } from '../controllers/tenancy/bring-your-own-keys-models.controller';
 import { IsolationTiersController } from '../controllers/tenancy/isolation-tiers.controller';
 import { SubTenantsWorkspacesController } from '../controllers/tenancy/sub-tenants-workspaces.controller';
 import { TenantLevelConfigurationController } from '../controllers/tenancy/tenant-level-configuration.controller';
@@ -27,7 +28,7 @@ import { TenantOnboardingController } from '../controllers/tenancy/tenant-onboar
 import { AccessGuard } from '../guards/access.guard';
 import { HttpRouter } from '../http/http-router';
 import { IdempotencyInterceptor } from '../interceptors/idempotency.interceptor';
-import { ConsoleSecurityLog, InMemoryAuditStore, InMemoryExportQueue, InMemoryIdempotencyStore } from '../test-mode/in-memory-stores';
+import { ConsoleSecurityLog, InMemoryAuditStore, InMemoryExportQueue, InMemoryIdempotencyStore, InMemoryKeyService } from '../test-mode/in-memory-stores';
 import { TestModeSessions } from '../test-mode/test-session-verifier';
 import type { TestTokens } from '../test-mode/test-session-verifier';
 
@@ -50,17 +51,19 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   const configuration = new TenantLevelConfigurationService(tenants, new PrismaTenantSettingsRepository(input.db), new RequestValidator(), audit, idempotency, isolation, new InMemoryExportQueue());
   const workspaces = new SubTenantsWorkspacesService(new PrismaSubTenantsWorkspacesRepository(input.db), tenants, new RequestValidator(), audit, idempotency, isolation);
   const tiers = new IsolationTiersService(tenants, new RequestValidator(), audit, idempotency, TEST_SETTINGS);
+  const keysService = new BringYourOwnKeysModelsService(tenants, new PrismaTenantKeysRepository(input.db), new InMemoryKeyService(), new RequestValidator(), audit, idempotency);
   const guard = new AccessGuard(sessions, sessions, log, []);
   const first = new TenantOnboardingController(guard, onboarding);
   const second = new TenantLevelConfigurationController(guard, configuration);
   const third = new SubTenantsWorkspacesController(guard, workspaces);
   const fourth = new IsolationTiersController(guard, tiers);
+  const fifth = new BringYourOwnKeysModelsController(guard, keysService);
   return new HttpRouter({
     create: (c) => first.create(c), list: (c) => first.list(c), get: (c) => first.get(c), suspend: (c) => first.suspend(c), reactivate: (c) => first.reactivate(c),
     requestDeletion: (c) => first.requestDeletion(c), cancelDeletion: (c) => first.cancelDeletion(c),
     getCurrentTenant: (c) => second.getCurrentTenant(c), updateCurrentTenant: (c) => second.updateCurrentTenant(c),
     createTenantExport: (c) => second.createTenantExport(c), updateTenant: (c) => second.updateTenant(c),
-    setIsolationTier: (c) => fourth.setIsolationTier(c),
+    setIsolationTier: (c) => fourth.setIsolationTier(c), setTenantKeys: (c) => fifth.setTenantKeys(c),
     listWorkspaces: (c) => third.listWorkspaces(c), createWorkspace: (c) => third.createWorkspace(c),
     updateWorkspace: (c) => third.updateWorkspace(c), deleteWorkspace: (c) => third.deleteWorkspace(c),
   }, input.environment);
