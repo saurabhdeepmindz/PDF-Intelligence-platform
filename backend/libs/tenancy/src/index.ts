@@ -80,3 +80,8 @@ export { CachingPolicy } from './policies/caching.policy';
 export type { ReuseDecision } from './policies/caching.policy';
 export { cacheKey, DEFAULT_CACHE_HOURS, MAX_CACHE_HOURS, MAX_RESULT_BYTES } from './ai-cache-rules';
 export type { CacheRequest } from './ai-cache-rules';
+export * from './repositories/evaluation-quality-benchmarks';
+export { EvaluationQualityBenchmarksService } from './services/evaluation-quality-benchmarks.service';
+export type { GoldenSetView, GoldenSetPageView, RunView } from './services/evaluation-quality-benchmarks.service';
+export { GOLDEN_RULES, MAX_SETS, MAX_ITEMS, checkGoldenSet, checkRunTarget, scoreItem, scoreRun } from './evaluation-rules';
+export type { GoldenItem, ItemResult, RunScore, RunTarget, Change } from './evaluation-rules';

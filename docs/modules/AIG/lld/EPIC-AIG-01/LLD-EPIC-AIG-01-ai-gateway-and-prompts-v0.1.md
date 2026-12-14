@@ -732,3 +732,15 @@ Story US-AIG01-010 (caching, platform rules) was built. The skeleton files for t
 | CachingPolicy | Reuse only for the same tenant, while alive and while reuse is on; limits the period; stores only a non-empty result up to 1 MB | AC-AIG-14, 15 |
 | CachingRules | Look up, compute and keep, mark reused results `cached`; expired entries removed when met; an unreadable setting switches reuse off; `purgeExpired` | AC-AIG-14, 15, 16 |
 | Not built here | Python gateway step, scheduled purge | Gateway and OPX |
+
+### 13.8 Release R15, Sprint S28; 14 Dec 2026
+
+Story US-AIG01-011 (evaluation and quality benchmarks, server rules) was built. The skeleton files for the service, controller, DTO and repository were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Tables `golden_sets`, `golden_runs` | New migration: sets by owner with unique names, items and the last-run summary; runs with state (queued, completed, failed), accuracy in thousandths, per-document results; checks on scope, state, accuracy and target | AC-AIG-17, 19 |
+| `evaluation-rules.ts` | Set body with 1 to 100 test documents, run target (a prompt version, or a provider with a model), scoring of expected values by path in whole thousandths, comparison with the earlier run | AC-AIG-17, 18, AC-SEC-AIG-02 |
+| EvaluationQualityBenchmarksService | List, create (limits, unique name, idempotent, audited), run (owner only, one open run, prompt and provider checked, private-only gate), `completeRun` and `failRun` for the gateway; outcome and set summary saved in one transaction | AC-AIG-17, 18, 19, AC-SEC-AIG-01, 04 |
+| Routes and rights | `GET` and `POST /api/v1/ai/golden-sets`, `POST /api/v1/ai/golden-sets/{golden_set_id}/runs` (202); rights golden:read and golden:write | API-AIG-12 to 14 |
+| Not built here | The gateway that runs the documents, the job route, the Python step | Gateway and PIP |

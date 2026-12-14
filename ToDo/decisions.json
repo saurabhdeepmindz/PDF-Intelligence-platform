@@ -2422,6 +2422,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-174",
+   "kind": "decision",
+   "title": "Golden set design: sets owned by the platform or one tenant (the tenant keeps its own), test text only, 1 to 100 documents; a run is queued once at a time and finished by the AI gateway; accuracy is the average share of expected values found, in thousandths; a document is worse when it scores lower than in the last finished run",
+   "detail": "The story names the platform administrator and the worse flag; the owner split and the scoring are ours",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-174, AIG, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-175",
+   "kind": "open",
+   "title": "How a run is followed and executed: the gateway must call completeRun with the answers; no route follows a run",
+   "detail": "Job route belongs to the pipeline module",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "AIG, PIP",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

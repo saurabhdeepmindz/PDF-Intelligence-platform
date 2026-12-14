@@ -38,6 +38,12 @@ export interface ApiAnswer { status: number; body: unknown }
 const KNOWN: Record<string, { status: number; code: string; message: string; field?: { name: string; message: string } }> = {
   NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The tenant was not found.' },
   NETWORK_NOT_ALLOWED: { status: 403, code: 'NETWORK_NOT_ALLOWED', message: 'This network is not allowed to reach this tenant.' },
+  GOLDEN_SET_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The golden set was not found.' },
+  GOLDEN_NAME_TAKEN: { status: 422, code: 'GOLDEN_NAME_TAKEN', message: 'Another golden set already has this name.', field: { name: 'name', message: 'is already used' } },
+  GOLDEN_LIMIT_REACHED: { status: 422, code: 'GOLDEN_LIMIT_REACHED', message: 'The most golden sets allowed are already kept.', field: { name: 'name', message: 'the limit of golden sets is reached' } },
+  RUN_IN_PROGRESS: { status: 422, code: 'RUN_IN_PROGRESS', message: 'This golden set is already being evaluated.', field: { name: 'golden_set_id', message: 'a run is still open' } },
+  PRIVATE_MODELS_ONLY: { status: 422, code: 'PRIVATE_MODELS_ONLY', message: 'This tenant uses private models only.', field: { name: 'provider_id', message: 'is a cloud provider' } },
+  PROVIDER_DISABLED: { status: 422, code: 'PROVIDER_DISABLED', message: 'The AI provider is switched off.', field: { name: 'provider_id', message: 'is switched off' } },
   PROMPT_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The prompt was not found.' },
   PROMPT_STATE_NOT_ALLOWED: { status: 422, code: 'PROMPT_STATE_NOT_ALLOWED', message: 'This prompt version is already the active one.' },
   PROMPT_LIMIT_REACHED: { status: 422, code: 'PROMPT_LIMIT_REACHED', message: 'The library already holds the most prompt versions it allows.', field: { name: 'text', message: 'the limit of prompt versions is reached' } },
