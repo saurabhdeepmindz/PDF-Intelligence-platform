@@ -55,7 +55,7 @@ export class TestModeSessions implements SessionVerifierPort, RightsLookup {
 
   async rightsOf(userId: string, _tenantId?: string): Promise<readonly string[]> {
     if (userId === ADMIN_USER) return [...ADMIN_RIGHTS];
-    if (userId === TENANT_USER) return ['tenant:read', 'tenant:settings', 'tenant:export', 'workspace:read', 'workspace:create', 'workspace:update', 'workspace:delete', 'access:read', 'access:manage', 'session:read'];
+    if (userId === TENANT_USER) return ['tenant:read', 'tenant:settings', 'tenant:export', 'workspace:read', 'workspace:create', 'workspace:update', 'workspace:delete', 'access:read', 'access:manage', 'session:read', 'links:create'];
     return [];
   }
 }

@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 63 rows (34 pending, 29 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 65 rows (35 pending, 30 suggested).
 
 ## Design decisions
 
@@ -30,6 +30,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-139 | {blue}Sign-in settings and token check design: OIDC with RS256 first; fields sso_method, issuer, audience, jwks_uri, access_token_minutes 5 to 60 (15), session_max_hours 1 to 24 (8); outside addresses must be https and public; 60 seconds of clock slack; new right session:read; table security_settings{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-142 | {blue}Encryption design: AES-256-GCM with a 32-byte key, a label of tenant and purpose bound into the seal, one active key and earlier keys that still open, rotation by sealing again, one plain failure when opening fails{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-145 | {blue}Network allow-list design: allowed_networks in the sign-in settings (50 at most, empty means off), a list excluding the saver needs confirm_lockout, platform administrator not limited, refusals audited with the address, the gate fails closed{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-148 | {blue}Secure link design: signed text v1.key.payload.signature (HMAC-SHA-256), 15 minute default and 1440 minute limit, purposes download and preview, a refused link names its reason (altered 404, expired 410, cancelled 410), each use counted and audited without the link text{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 
@@ -84,4 +85,5 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-140 | Identity token check has no route: the session story must call IdentityTokenService, the host role map resolve and open the session; real key-set fetch with a time limit and allow list; SAML | Pending |  |  | G1-09 | Product owner |  |
 | DEC-143 | The storing modules must call DataEncryptor for documents, outputs and records; the real key store and rotation schedule come with deployment; isSecureTransport is called by no route yet | Pending |  |  | G1-09 | Product owner |  |
 | DEC-146 | Network allow-list needs a trusted proxy setting to read the real address behind Railway or AWS, and an operator recovery for a tenant that locked itself out | Pending |  |  | G1-09 | Product owner |  |
+| DEC-149 | Secure links: the contract has no route to cancel a link, the document lookup is a test-mode stand-in until the DOC module, and the signing key is made at start-up (links die on restart) until the key store decision | Pending |  |  | G1-09 | Product owner |  |
 

@@ -3,73 +3,60 @@
  * @module  EPIC-IDN-01 Sign-in, users, roles, keys and security settings
  *
  * @description
- * Receives the calls of this epic and hands each to its service. In plain words: this is the front door of the operation: it takes the request and passes it on.
+ * The entry of the secure link calls. In plain words: making a link checks the right to call; fetching through a link needs no sign-in because the signed link is the proof.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md
  * @lld-file      docs/modules/IDN/lld/EPIC-IDN-01/LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md
  * @pseudo-source docs/modules/IDN/lld/EPIC-IDN-01/pseudo-code/backend/apps/platform-api/src/controllers/identity/secure-links.controller.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-IDN01-013
- * @subtask ST-IDN01-013-BE-01
+ * @story    US-IDN01-013
+ * @ac       AC-IDN-18, AC-IDN-19, AC-IDN-20, AC-SEC-IDN-01
+ * @contract API-DOC-34, API-DOC-35
+ * @subtask  ST-IDN01-013-BE-01
  */
+
+import type { IdentityCaller, SecureLinksService } from '@pdf/identity';
+import type { Session } from '../../guards/access.guard';
+import { SecureLinksDto as Dto } from '../../dtos/identity/secure-links.dto';
+import { failureAnswer } from '../../http/api-failure';
+import type { ApiAnswer, ApiCall } from '../../http/api-failure';
+import type { GuardPort } from '../tenancy/tenant-level-configuration.controller';
 
 /**
  * SecureLinksController
- * Receives the calls of this epic and hands each to its service.
- * In plain words: this is the front door of the operation: it takes the request and passes it on.
+ * Receives the calls of the story and answers in the standard shape.
+ * In plain words: one method per contract; the tenant is the session's (or the signed link's), never a value the caller can choose.
  *
- * @rtm      epic EPIC-IDN-01; stories US-IDN01-013; workflows W24, W25; frd FR-165.1, FR-165.2, FR-165.3, FR-165.4, FR-165.5; contracts API-DOC-34, API-DOC-35
+ * @rtm      epic EPIC-IDN-01; stories US-IDN01-013; workflows W24, W25; frd FR-165; contracts API-DOC-34, API-DOC-35
  * @story    US-IDN01-013
  * @contract API-DOC-34, API-DOC-35
- * @ac       AC-IDN-18, AC-IDN-19, AC-IDN-20, AC-SEC-IDN-01, AC-SEC-IDN-02, AC-SEC-IDN-03, AC-SEC-IDN-04
+ * @ac       AC-IDN-18, AC-IDN-19, AC-IDN-20, AC-SEC-IDN-01
  */
 export class SecureLinksController {
-  /**
-   * Create signed link.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "create signed link".
-   *
-   * @story    US-IDN01-013
-   * @subtask  ST-IDN01-013-BE-01
-   * @contract API-DOC-34
-   * @ac       AC-IDN-18, AC-IDN-19, AC-IDN-20
-   * @dependencies SecureLinksService.createSignedLink
-   * @route    POST /api/v1/documents/{document_id}/links
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  createSignedLink(input: unknown): unknown {
-    // TODO: Route and guards come from POST /api/v1/documents/{document_id}/links (API-DOC-34)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `createSignedLink` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  constructor(private readonly guard: GuardPort, private readonly service: SecureLinksService) {}
+
+  /** POST /api/v1/documents/{document_id}/links (API-DOC-34), right links:create. */
+  async createSignedLink(call: ApiCall): Promise<ApiAnswer> {
+    try {
+      const who = (await this.guard.canActivate({ method: call.method, path: call.path, credential: call.credential, permission: 'links:create' })) as Session;
+      return { status: 201, body: { data: Dto.createdToResponse(await this.service.createSignedLink(who as IdentityCaller, call.params, call.body, call.idempotencyKey)) } };
+    } catch (e) {
+      return failureAnswer(e, call.requestId);
+    }
   }
 
-  /**
-   * Download by link.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "download by link".
-   *
-   * @story    US-IDN01-013
-   * @subtask  ST-IDN01-013-BE-01
-   * @contract API-DOC-35
-   * @ac       AC-IDN-18, AC-IDN-19, AC-IDN-20
-   * @dependencies SecureLinksService.downloadByLink
-   * @route    GET /api/v1/links/{link_token}
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  downloadByLink(input: unknown): unknown {
-    // TODO: Route and guards come from GET /api/v1/links/{link_token} (API-DOC-35)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `downloadByLink` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  /** GET /api/v1/links/{link_token} (API-DOC-35). Public: the signed link is the proof; no sign-in. */
+  async downloadByLink(call: ApiCall): Promise<ApiAnswer> {
+    try {
+      return { status: 200, body: { data: Dto.linkedToResponse(await this.service.downloadByLink(call.params?.link_token)) } };
+    } catch (e) {
+      return failureAnswer(e, call.requestId);
+    }
   }
-
 }

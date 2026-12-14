@@ -815,3 +815,15 @@ Story US-IDN01-014 (IP allow-listing and network controls, platform rules) was b
 | SecuritySettingsService | `allowed_networks` (each entry checked, 50 at most) and `confirm_lockout`; a list excluding the caller's own address is refused with 422 on `allowed_networks` unless confirmed | AC-IDN-22 |
 | Errors | New code `NETWORK_NOT_ALLOWED` (403) | Standard error answer |
 | Not built here | Forwarded address behind a proxy, lock-out recovery tool | Deployment |
+
+### 13.8 Release R10, Sprint S19; 14 Dec 2026
+
+Story US-IDN01-013 (secure links, server rules) was built. The skeleton files for the service, controller, DTO and repository were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Table `secure_links` | New migration: tenant, document, purpose, end time, cancelled time, use count, creator | AC-IDN-18, 20 |
+| `secure-link-rules.ts` | Link form `v1.<key id>.<payload>.<signature>`, signed with HMAC-SHA-256 by a key of the key ring; the payload holds link, tenant, document, purpose and end time; any change, unknown key or wrong content reads as ALTERED | AC-IDN-19, AC-SEC-IDN-01 |
+| SecureLinksService | Making checks the document exists for the caller's tenant, ends the link after 15 minutes unless asked (1 to 1440), is idempotent and audited first; opening checks form, then the stored record (tenant kept), then cancelled, then end time, counts the use and audits it | AC-IDN-18 to 20 |
+| Routes and errors | `POST /documents/{id}/links` needs `links:create`; `GET /links/{token}` is public; LINK_ALTERED 404, LINK_EXPIRED 410, LINK_CANCELLED 410 | API-DOC-34, 35 |
+| Not built here | Cancel route, real document lookup, key storage | Contract and later modules |

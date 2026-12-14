@@ -43,6 +43,7 @@ model Tenant {
   roles               Role[]
   hostRoleMappings    HostRoleMapping[]
   securitySetting     SecuritySetting?
+  secureLinks         SecureLink[]
 
   @@index([createdAt, id])
   @@map("tenants")
@@ -219,4 +220,22 @@ model SecuritySetting {
   tenant             Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
 
   @@map("security_settings")
+}
+
+// A signed, time-limited link to one document (API-DOC-34, API-DOC-35). The document table belongs to the document module, so the document identifier has no foreign key yet.
+model SecureLink {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId    String    @map("tenant_id") @db.Uuid
+  documentId  String    @map("document_id") @db.Uuid
+  purpose     String
+  expiresAt   DateTime  @map("expires_at") @db.Timestamptz(6)
+  cancelledAt DateTime? @map("cancelled_at") @db.Timestamptz(6)
+  useCount    Int       @default(0) @map("use_count")
+  lastUsedAt  DateTime? @map("last_used_at") @db.Timestamptz(6)
+  createdBy   String    @map("created_by") @db.Uuid
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  tenant      Tenant    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@index([tenantId, documentId])
+  @@map("secure_links")
 }

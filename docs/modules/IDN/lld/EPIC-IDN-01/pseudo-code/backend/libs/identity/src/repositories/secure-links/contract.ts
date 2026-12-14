@@ -3,103 +3,37 @@
  * @module  EPIC-IDN-01 Sign-in, users, roles, keys and security settings
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * The contract of the secure link record. In plain words: what the link calls need to read and write, always inside one tenant.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md
  * @lld-file      docs/modules/IDN/lld/EPIC-IDN-01/LLD-EPIC-IDN-01-identity-access-and-security-v0.1.md
  * @pseudo-source docs/modules/IDN/lld/EPIC-IDN-01/pseudo-code/backend/libs/identity/src/repositories/secure-links/contract.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-IDN01-013
- * @subtask ST-IDN01-013-BE-03
- */
-
-/**
- * SecureLinksRepository
- * The only code that touches PostgreSQL for these records.
- * In plain words: this reads and saves the records and nothing else does.
- *
- * @rtm      epic EPIC-IDN-01; stories US-IDN01-013; workflows W24, W25; frd FR-165.1, FR-165.2, FR-165.3, FR-165.4, FR-165.5; contracts none
  * @story    US-IDN01-013
- * @contract none
- * @ac       AC-IDN-18, AC-IDN-19, AC-IDN-20, AC-SEC-IDN-01, AC-SEC-IDN-02, AC-SEC-IDN-03, AC-SEC-IDN-04
+ * @ac       AC-IDN-18, AC-IDN-19, AC-IDN-20
+ * @contract API-DOC-34, API-DOC-35
+ * @subtask  ST-IDN01-013-BE-03
  */
-export class SecureLinksRepository {
-  /**
-   * Find.
-   * In plain words: this reads and saves the records and nothing else does; this step is "find".
-   *
-   * @story    US-IDN01-013
-   * @subtask  ST-IDN01-013-BE-03
-   * @contract none
-   * @ac       AC-IDN-18, AC-IDN-19, AC-IDN-20
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  find(input: unknown): unknown {
-    // TODO: Read one row; the tenant filter is added by the base repository
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * List.
-   * In plain words: this reads and saves the records and nothing else does; this step is "list".
-   *
-   * @story    US-IDN01-013
-   * @subtask  ST-IDN01-013-BE-03
-   * @contract API-ACC-08
-   * @ac       AC-IDN-18, AC-IDN-19, AC-IDN-20
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  list(input: unknown): unknown {
-    // TODO: Read a page of rows of this tenant only; stable order; cursor
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+import type { LinkPurpose } from '../../secure-link-rules';
 
-  /**
-   * Save.
-   * In plain words: this reads and saves the records and nothing else does; this step is "save".
-   *
-   * @story    US-IDN01-013
-   * @subtask  ST-IDN01-013-BE-03
-   * @contract none
-   * @ac       AC-IDN-18, AC-IDN-19, AC-IDN-20
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  save(input: unknown): unknown {
-    // TODO: Write the row inside the caller's transaction; return the saved row
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+export interface LinkTx { readonly kind: 'link-tx' }
+export interface SecureLinkRecord { id: string; tenantId: string; documentId: string; purpose: LinkPurpose; expiresAt: Date; cancelledAt?: Date; useCount: number; createdBy: string; createdAt: Date }
+export interface SecureLinkToSave { tenantId: string; documentId: string; purpose: LinkPurpose; expiresAt: Date; createdBy: string }
 
-  /**
-   * Remove.
-   * In plain words: this reads and saves the records and nothing else does; this step is "remove".
-   *
-   * @story    US-IDN01-013
-   * @subtask  ST-IDN01-013-BE-03
-   * @contract none
-   * @ac       AC-IDN-18, AC-IDN-19, AC-IDN-20
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  remove(input: unknown): unknown {
-    // TODO: Mark the row removed (soft delete) in the caller's transaction
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
-
+export interface SecureLinksRepository {
+  inTransaction<T>(work: (tx: LinkTx) => Promise<T>): Promise<T>;
+  save(tx: LinkTx, input: SecureLinkToSave): Promise<SecureLinkRecord>;
+  /** One link of this tenant; another tenant's link does not exist. */
+  find(tenantId: string, id: string, tx?: LinkTx): Promise<SecureLinkRecord | undefined>;
+  /** Note one use (count and time). */
+  noteUse(tx: LinkTx, tenantId: string, id: string, at: Date): Promise<void>;
+  /** Cancel a link of this tenant; false when it does not exist or is already cancelled. */
+  cancel(tx: LinkTx, tenantId: string, id: string, at: Date): Promise<boolean>;
 }

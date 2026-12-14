@@ -38,6 +38,9 @@ export interface ApiAnswer { status: number; body: unknown }
 const KNOWN: Record<string, { status: number; code: string; message: string; field?: { name: string; message: string } }> = {
   NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The tenant was not found.' },
   NETWORK_NOT_ALLOWED: { status: 403, code: 'NETWORK_NOT_ALLOWED', message: 'This network is not allowed to reach this tenant.' },
+  LINK_ALTERED: { status: 404, code: 'LINK_ALTERED', message: 'This link is not valid.' },
+  LINK_EXPIRED: { status: 410, code: 'LINK_EXPIRED', message: 'This link has expired.' },
+  LINK_CANCELLED: { status: 410, code: 'LINK_CANCELLED', message: 'This link was cancelled.' },
   FORBIDDEN: { status: 403, code: 'FORBIDDEN', message: 'You are not allowed to do this.' },
   TRANSITION_REFUSED: { status: 422, code: 'STATE_NOT_ALLOWED', message: 'This step is not allowed from the current state.', field: { name: 'status', message: 'not allowed from the current state' } },
   WAITING_PERIOD_OVER: { status: 422, code: 'WAITING_PERIOD_OVER', message: 'The waiting period is over, so the deletion cannot be cancelled.', field: { name: 'status', message: 'waiting period is over' } },
