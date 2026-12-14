@@ -1,0 +1,18 @@
+# Python tools the team installs on a developer machine:  python -m pip install -r requirements-dev.txt
+# Only the tools this project's checks and tests use. No secrets here. Versions are the ones tested on 14 Dec 2026 (Python 3.12).
+# The Python services under ai/ keep their own requirements files when they are written.
+# Node packages are installed from backend/package.json and frontend/package.json (npm ci), not from this file.
+# Also needed on the machine, not installable with pip: Node 20+, Docker (test database), Git.
+
+# API contract tests (TC-...-C and -P cases): run with  python -m pytest
+pytest==9.2.0
+requests==2.34.2
+
+# Static analysis used by the security checks:  semgrep --config p/typescript --config p/security-audit --metrics=off
+semgrep==1.187.0
+
+# Document and pipeline scripts of the skills folder
+Markdown==3.11.3
+openpyxl==3.1.5
+PyYAML==6.0.4
+jsonschema==4.25.1
