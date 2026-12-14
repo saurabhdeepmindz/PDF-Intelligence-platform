@@ -35,7 +35,28 @@ model Tenant {
   updatedAt           DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
   updatedBy           String    @map("updated_by") @db.Uuid
   plan                Plan      @relation(fields: [planId], references: [id])
+  settings            TenantSettings?
 
   @@index([createdAt, id])
   @@map("tenants")
+}
+
+// Settings of one tenant (HLD A.M1): one row per tenant, made at the first change. The stored values are the effective values at the
+// last save; `setting_sources` says which settings the tenant chose (the others follow the platform default when read).
+model TenantSettings {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId       String   @unique @map("tenant_id") @db.Uuid
+  enabledModules Json     @map("enabled_modules")
+  limits         Json
+  retention      Json
+  branding       Json?
+  timeZone       String   @default("Asia/Kolkata") @map("time_zone")
+  settingSources Json     @map("setting_sources")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdBy      String   @map("created_by") @db.Uuid
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedBy      String   @map("updated_by") @db.Uuid
+  tenant         Tenant   @relation(fields: [tenantId], references: [id])
+
+  @@map("tenant_settings")
 }

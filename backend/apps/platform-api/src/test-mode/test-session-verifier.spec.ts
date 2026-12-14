@@ -41,12 +41,12 @@ describe('TestModeSessions (the sign-in stand-in)', () => {
     }
   });
 
-  it('gives the administrator all tenant rights and the tenant administrator only reading', async () => {
+  it('gives the administrator all tenant rights and the tenant administrator reading, settings and export of their own tenant', async () => {
     const s = new TestModeSessions('test', TOKENS);
     const a = (await s.verify(TOKENS.admin)) as { session: { userId: string; tenantId: string } };
     const t = (await s.verify(`${TOKENS.tenant}.${TENANT}`)) as { session: { userId: string; tenantId: string } };
-    expect(await s.rightsOf(a.session.userId, a.session.tenantId)).toEqual(['tenant:create', 'tenant:read', 'tenant:suspend', 'tenant:reactivate', 'tenant:delete']);
-    expect(await s.rightsOf(t.session.userId, t.session.tenantId)).toEqual(['tenant:read']);
+    expect(await s.rightsOf(a.session.userId, a.session.tenantId)).toEqual(['tenant:create', 'tenant:read', 'tenant:suspend', 'tenant:reactivate', 'tenant:delete', 'tenant:update']);
+    expect(await s.rightsOf(t.session.userId, t.session.tenantId)).toEqual(['tenant:read', 'tenant:settings', 'tenant:export']);
     expect(await s.rightsOf('someone-else', TENANT)).toEqual([]);
   });
 });

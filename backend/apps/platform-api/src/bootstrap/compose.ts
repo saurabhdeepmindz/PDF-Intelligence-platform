@@ -18,13 +18,14 @@
 import { AuditWriter } from '@pdf/audit-analytics';
 import type { PrismaClient } from '@pdf/db';
 import { RequestValidator, StateGuard } from '@pdf/security';
-import { DataIsolationRules, PrismaTenantOnboardingRepository, TenantOnboardingService } from '@pdf/tenancy';
+import { DataIsolationRules, PrismaTenantOnboardingRepository, PrismaTenantSettingsRepository, TenantLevelConfigurationService, TenantOnboardingService } from '@pdf/tenancy';
 import type { OnboardingSettings } from '@pdf/tenancy';
+import { TenantLevelConfigurationController } from '../controllers/tenancy/tenant-level-configuration.controller';
 import { TenantOnboardingController } from '../controllers/tenancy/tenant-onboarding.controller';
 import { AccessGuard } from '../guards/access.guard';
 import { HttpRouter } from '../http/http-router';
 import { IdempotencyInterceptor } from '../interceptors/idempotency.interceptor';
-import { ConsoleSecurityLog, InMemoryAuditStore, InMemoryIdempotencyStore } from '../test-mode/in-memory-stores';
+import { ConsoleSecurityLog, InMemoryAuditStore, InMemoryExportQueue, InMemoryIdempotencyStore } from '../test-mode/in-memory-stores';
 import { TestModeSessions } from '../test-mode/test-session-verifier';
 import type { TestTokens } from '../test-mode/test-session-verifier';
 
@@ -40,8 +41,18 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   const sessions = new TestModeSessions(input.environment, input.tokens);
   const log = new ConsoleSecurityLog();
   const audit = new AuditWriter(new InMemoryAuditStore(), log, AUDIT_SETTINGS);
-  const service = new TenantOnboardingService(new PrismaTenantOnboardingRepository(input.db), new RequestValidator(), audit,
-    new IdempotencyInterceptor(new InMemoryIdempotencyStore()), new StateGuard(), new DataIsolationRules(audit), TEST_SETTINGS);
+  const idempotency = new IdempotencyInterceptor(new InMemoryIdempotencyStore());
+  const isolation = new DataIsolationRules(audit);
+  const tenants = new PrismaTenantOnboardingRepository(input.db);
+  const onboarding = new TenantOnboardingService(tenants, new RequestValidator(), audit, idempotency, new StateGuard(), isolation, TEST_SETTINGS);
+  const configuration = new TenantLevelConfigurationService(tenants, new PrismaTenantSettingsRepository(input.db), new RequestValidator(), audit, idempotency, isolation, new InMemoryExportQueue());
   const guard = new AccessGuard(sessions, sessions, log, []);
-  return new HttpRouter(new TenantOnboardingController(guard, service), input.environment);
+  const first = new TenantOnboardingController(guard, onboarding);
+  const second = new TenantLevelConfigurationController(guard, configuration);
+  return new HttpRouter({
+    create: (c) => first.create(c), list: (c) => first.list(c), get: (c) => first.get(c), suspend: (c) => first.suspend(c), reactivate: (c) => first.reactivate(c),
+    requestDeletion: (c) => first.requestDeletion(c), cancelDeletion: (c) => first.cancelDeletion(c),
+    getCurrentTenant: (c) => second.getCurrentTenant(c), updateCurrentTenant: (c) => second.updateCurrentTenant(c),
+    createTenantExport: (c) => second.createTenantExport(c), updateTenant: (c) => second.updateTenant(c),
+  }, input.environment);
 }

@@ -19,3 +19,11 @@ export type { StorageScope, IsolationDecision } from './policies/data-isolation.
 export { DataIsolationRules } from './services/data-isolation.rules';
 export type { Caller, AuditPort, IdempotencyPort, IsolationPort, OnboardingSettings, JobReference } from './services/tenant-onboarding.types';
 export { TENANT_FIELD_RULES } from './tenant-field-rules';
+export * from './repositories/tenant-level-configuration';
+export { TenantLevelConfigurationService } from './services/tenant-level-configuration.service';
+export type { TenantConfiguration } from './services/tenant-level-configuration.service';
+export { effectiveSettings, applySettingsPatch } from './services/tenant-settings.merge';
+export type { EffectiveSettings, SettingChange, SettingSource } from './services/tenant-settings.merge';
+export { SETTING_NAMES, PLATFORM_DEFAULTS, KNOWN_MODULES, SETTINGS_FIELD_RULES, EXPORT_FIELD_RULES, checkSettingsPatch } from './tenant-settings-rules';
+export type { SettingName, SettingValues, SettingsPatch } from './tenant-settings-rules';
+export type { ExportPort } from './services/tenant-onboarding.types';

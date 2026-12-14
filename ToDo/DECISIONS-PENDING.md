@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 24 rows (9 pending, 15 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 38 rows (22 pending, 16 suggested).
 
 ## Design decisions
 
@@ -16,6 +16,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-15 | Reviewer, viewer and feedback screens (OI-004) | Pending |  |  | G1-15 | Deepmindz presales | Start of stream 3 |
 | DEC-77 | {blue}Performance thresholds with no HLD target accepted: gateway overhead under 100 ms, search under 1 s, file check 5 s for 5 MB and 60 s for 1,000 pages, security overhead under 20 ms, rate-limit refusal under 100 ms{/blue} | Suggested | Product owner | 13 Dec 2026 | PERF-THR | KCHSL |  |
 | DEC-78 | {blue}Launch workload for performance tests: 5 tenants, 50 console users, 20 requests per second, 100 documents a day{/blue} | Suggested | Product owner | 13 Dec 2026 | PERF-WRK | KCHSL |  |
+| DEC-107 | {blue}{blue}Platform default values and ranges of tenant settings: 50 console users, 5,000 documents a month, retention 7 and 7 years, restore window 30 days, time zone Asia/Kolkata, modules documents, search and AI; retention 1 to 10 years, restore window 1 to 90 days{/blue}{/blue} | Suggested | Product owner | 14 Dec 2026 | C-26 | KCHSL |  |
 
 ## Assumptions
 
@@ -39,10 +40,23 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-61 | {blue}Who bears AI provider cost: Charged through the tenant's plan from recorded usage{/blue} | Suggested |  |  | C-16 | Client |  |
 | DEC-62 | {blue}Message channels: E-mail and in-app first; cost of other channels to the tenant{/blue} | Suggested |  |  | C-17 | Client |  |
 | DEC-66 | {blue}Support model: Business-hours support after go-live; no 24x7 desk{/blue} | Suggested |  |  | C-21 | Client |  |
+| DEC-100 | Confirm the three extra tenants columns (previous_status, deletion_requested_at, deletion_due_at) and the plans stub table | Pending |  |  | ICR-03 | Product owner |  |
+| DEC-101 | Confirm role names A3 and A4 and the rights tenant:create, read, suspend, reactivate, delete | Pending |  |  | ICR-03 | Product owner |  |
+| DEC-102 | Waiting period of 30 days before a deleted tenant's data is removed (HLD C-27) | Pending |  |  | ICR-03 | KCHSL |  |
 
 ## Other open points
 
 | ID | Item | Status | Suggested or decided by | Date | Source | Owner | Needed by |
 |---|---|---|---|---|---|---|---|
 | DEC-80 | Accuracy benchmarks: left open; need an accuracy target and a golden set from KCHSL (FRD Q-010, risk R1); no target will be invented | Pending |  |  | PERF-ACC | KCHSL |  |
+| DEC-95 | Mark steps S28 (prd-from-lld) and S29 (dev-from-lld) Done or keep them In progress | Pending |  |  | ICR-03 | Product owner |  |
+| DEC-96 | Owner of the incident plan (AC-SEC-PLT-52) and reviewer of docs/foundation/THREAT-NOTES-v0.1.md | Pending |  |  | ICR-03 | Product owner |  |
+| DEC-97 | Go / no-go for releases R1, R2 and R3 | Pending |  |  | ICR-03 | Product owner |  |
+| DEC-98 | GitHub push: repository visibility, whether the customer requirement document may be pushed, commit author name and e-mail | Pending |  |  | ICR-03 | Product owner |  |
+| DEC-99 | Railway plan, size and cost; OpenSearch size | Pending |  |  | ICR-03 | Product owner |  |
+| DEC-103 | A search or document result that holds a record of another tenant: refuse the whole result, or filter it out | Pending |  |  | ICR-03 | Product owner |  |
+| DEC-104 | Remove the test-mode sign-in stand-in when the identity library is built | Pending |  |  | ICR-03 | Product owner |  |
+| DEC-105 | Update the skills copy_pseudo, create-project-wiring, create-ci-cd and dev/prd-from-lld for the source-code/ folder | Pending |  |  | ICR-03 | Product owner |  |
+| DEC-106 | Two gaps have no epic: GAP-001 (SDK stream) and GAP-002 (CI/CD step) | Pending |  |  | ICR-03 | Product owner |  |
+| DEC-108 | Tenant settings left out of S06: pipelines and AI models (FR-154.1) and plan limits as a ceiling on tenant limits | Pending |  |  | C-26 | Product owner |  |
 

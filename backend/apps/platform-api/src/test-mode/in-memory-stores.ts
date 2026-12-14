@@ -15,6 +15,7 @@
  * @status  built
  */
 import type { AlertSink, AuditRecord, AuditStore } from '@pdf/audit-analytics';
+import type { ExportPort } from '@pdf/tenancy';
 import type { SecurityLog, SecurityLogEvent } from '../guards/access.guard';
 import type { IdempotencyRecord, IdempotencyStore } from '../interceptors/idempotency.interceptor';
 
@@ -49,5 +50,15 @@ export class ConsoleSecurityLog implements SecurityLog, AlertSink {
   async record(event: SecurityLogEvent): Promise<void> { this.write(JSON.stringify({ kind: 'security', ...event })); }
   async raise(alert: { owner: string; tenantId: string; actorId: string; failures: number; windowSeconds: number }): Promise<void> {
     this.write(JSON.stringify({ kind: 'alert', ...alert }));
+  }
+}
+
+/** Stand-in of the export queue: remembers the request and returns a job number. The event worker that makes the file is not built yet. */
+export class InMemoryExportQueue implements ExportPort {
+  readonly requests: { jobId: string; tenantId: string; requestedBy: string; scope: string }[] = [];
+  async enqueue(tenantId: string, requestedBy: string, scope: string): Promise<{ jobId: string }> {
+    const jobId = `export-${this.requests.length + 1}`;
+    this.requests.push({ jobId, tenantId, requestedBy, scope });
+    return { jobId };
   }
 }

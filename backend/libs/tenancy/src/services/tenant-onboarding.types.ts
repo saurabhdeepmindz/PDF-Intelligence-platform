@@ -30,6 +30,7 @@ export interface AuditPort { write(entry: AuditEntryInput): Promise<void> }
 export interface IdempotencyPort { intercept<T>(tenantId: string, key: string | undefined, run: () => Promise<T>): Promise<T> }
 /** The data isolation rules (DataIsolationRules.checkFR153_2): the tenant a request is tied to; throws CROSS_TENANT_REFUSED and records the attempt. */
 export interface IsolationPort { checkFR153_2(caller: Caller, requestedTenantId: string | undefined): Promise<string> }
+export interface ExportPort { enqueue(tenantId: string, requestedBy: string, scope: string): Promise<{ jobId: string }> }
 export interface OnboardingSettings {
   availableRegions: readonly string[];
   availableTiers: readonly IsolationTier[];

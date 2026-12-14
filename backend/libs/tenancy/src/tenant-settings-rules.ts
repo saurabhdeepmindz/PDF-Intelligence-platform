@@ -1,0 +1,107 @@
+/**
+ * @file    tenant-settings-rules.ts
+ * @module  EPIC-TEN-01 Tenant management, isolation and regions
+ *
+ * @description
+ * The names, defaults and field rules of tenant settings. In plain words: which settings a tenant may choose, what each may hold, and the value each takes when the tenant has not chosen one (FR-154.1, FR-154.2). {blue}The default values are suggestions; KCHSL to confirm.{/blue}
+ *
+ * @author  Deepmindz presales
+ * @version 0.1.0
+ * @since   2026-12-14
+ *
+ * @lld           LLD-EPIC-TEN-01-tenant-management-v0.1.md
+ * @lld-file      docs/modules/TEN/lld/EPIC-TEN-01/LLD-EPIC-TEN-01-tenant-management-v0.1.md
+ * @pseudo-source docs/modules/TEN/lld/EPIC-TEN-01/pseudo-code/backend/libs/tenancy/src/tenant-settings-rules.ts
+ * @lld-synced    v0.1
+ * @status        built
+ *
+ * @story   US-TEN01-006
+ * @subtask ST-TEN01-006-BE-04
+ */
+
+import type { FieldProblem, FieldRule, RequestValidator } from '@pdf/security';
+import { TENANT_FIELD_RULES } from './tenant-field-rules';
+
+export const SETTING_NAMES = [
+  'enabled_modules', 'max_console_users', 'max_documents_per_month', 'document_retention_years',
+  'audit_retention_years', 'restore_window_days', 'product_name', 'main_colour', 'time_zone',
+] as const;
+export type SettingName = (typeof SETTING_NAMES)[number];
+export interface SettingValues {
+  enabled_modules: string[];
+  max_console_users: number;
+  max_documents_per_month: number;
+  document_retention_years: number;
+  audit_retention_years: number;
+  restore_window_days: number;
+  product_name: string;
+  main_colour: string;
+  time_zone: string;
+}
+
+export const KNOWN_MODULES = ['documents', 'search', 'ai', 'comparison', 'workflows', 'analytics'] as const;
+
+/** Platform defaults. {blue}Suggested values (HLD C-09 for retention); KCHSL to confirm.{/blue} */
+export const PLATFORM_DEFAULTS: Readonly<SettingValues> = Object.freeze({
+  enabled_modules: ['documents', 'search', 'ai'],
+  max_console_users: 50,
+  max_documents_per_month: 5000,
+  document_retention_years: 7,
+  audit_retention_years: 7,
+  restore_window_days: 30,
+  product_name: 'PDF Intelligence',
+  main_colour: '#00646B',
+  time_zone: 'Asia/Kolkata',
+});
+
+const SCALARS: Readonly<Record<string, FieldRule>> = {
+  max_console_users: { type: 'int', min: 1, max: 10000, optional: true },
+  max_documents_per_month: { type: 'int', min: 1, max: 10_000_000, optional: true },
+  document_retention_years: { type: 'int', min: 1, max: 10, optional: true },
+  audit_retention_years: { type: 'int', min: 1, max: 10, optional: true },
+  restore_window_days: { type: 'int', min: 1, max: 90, optional: true },
+  product_name: { type: 'string', min: 2, max: 60, pattern: /^[\p{L}\p{N} .,&()'-]+$/u, optional: true },
+  main_colour: { type: 'string', min: 7, max: 7, pattern: /^#[0-9A-Fa-f]{6}$/, optional: true },
+  time_zone: { type: 'string', min: 3, max: 40, pattern: /^[A-Za-z]+(\/[A-Za-z0-9_+-]+){0,2}$/, optional: true },
+};
+/** API-TEN-10 body (own tenant) and API-TEN-04 body (any tenant, adds `name`). Lists are checked by hand: the validator reads scalars. */
+export const SETTINGS_FIELD_RULES = { patch: SCALARS, patchWithName: { ...SCALARS, name: { ...TENANT_FIELD_RULES.create.name, optional: true } } as Readonly<Record<string, FieldRule>> };
+/** API-TEN-18 body. */
+export const EXPORT_FIELD_RULES: Readonly<Record<string, FieldRule>> = { scope: { type: 'enum', values: ['settings', 'documents', 'audit', 'all'] } };
+
+export interface SettingsPatch { values: Partial<SettingValues>; reset: SettingName[]; name?: string }
+
+function validTimeZone(zone: string): boolean {
+  try { new Intl.DateTimeFormat('en', { timeZone: zone }); return true; } catch { return false; }
+}
+
+function listProblems(raw: Record<string, unknown>): FieldProblem[] {
+  const out: FieldProblem[] = [];
+  const mods = raw.enabled_modules;
+  if (mods !== undefined) {
+    if (!Array.isArray(mods) || mods.length < 1 || mods.length > KNOWN_MODULES.length) out.push({ field: 'enabled_modules', problem: 'must be a list of one or more modules' });
+    else if (mods.some((m) => typeof m !== 'string' || !(KNOWN_MODULES as readonly string[]).includes(m)) || new Set(mods).size !== mods.length) out.push({ field: 'enabled_modules', problem: 'holds an unknown or repeated module' });
+  }
+  const reset = raw.reset;
+  if (reset !== undefined) {
+    if (!Array.isArray(reset) || reset.length < 1 || reset.some((r) => typeof r !== 'string' || !(SETTING_NAMES as readonly string[]).includes(r)) || new Set(reset).size !== reset.length) out.push({ field: 'reset', problem: 'must list known setting names once each' });
+    else for (const r of reset as string[]) if (raw[r] !== undefined) out.push({ field: r, problem: 'cannot be set and reset together' });
+  }
+  return out;
+}
+
+/** Check a settings change; throws VALIDATION_FAILED with every problem named, and refuses an empty change. */
+export function checkSettingsPatch(validator: RequestValidator, input: unknown, withName: boolean): SettingsPatch {
+  const schema = withName ? SETTINGS_FIELD_RULES.patchWithName : SETTINGS_FIELD_RULES.patch;
+  if (typeof input !== 'object' || input === null || Array.isArray(input)) { validator.validate(schema, input); }
+  const { enabled_modules: modules, reset, ...scalars } = input as Record<string, unknown>;
+  const problems = listProblems({ ...scalars, enabled_modules: modules, reset });
+  let values: Record<string, unknown> = {};
+  try { values = validator.validate(schema, scalars); } catch (e) { problems.push(...((e as { fields?: FieldProblem[] }).fields ?? [])); }
+  if (typeof values.time_zone === 'string' && !validTimeZone(values.time_zone)) problems.push({ field: 'time_zone', problem: 'is not a known time zone' });
+  const { name, ...rest } = values;
+  if (modules !== undefined) rest.enabled_modules = modules;
+  if (!problems.length && Object.keys(rest).length === 0 && reset === undefined && name === undefined) problems.push({ field: '(body)', problem: 'nothing to change' });
+  if (problems.length) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: problems });
+  return { values: rest as Partial<SettingValues>, reset: (reset as SettingName[] | undefined) ?? [], ...(name !== undefined ? { name: name as string } : {}) };
+}

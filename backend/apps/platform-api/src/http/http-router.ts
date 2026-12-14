@@ -18,13 +18,24 @@
  */
 import { randomUUID } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import type { ApiAnswer, ApiCall, TenantOnboardingController } from '../controllers/tenancy/tenant-onboarding.controller';
+import type { ApiAnswer, ApiCall } from './api-failure';
+import type { TenantLevelConfigurationController } from '../controllers/tenancy/tenant-level-configuration.controller';
+import type { TenantOnboardingController } from '../controllers/tenancy/tenant-onboarding.controller';
 import { SecurityHeaders } from '../interceptors/security-headers.interceptor';
 
 const MAX_BODY_BYTES = 64 * 1024;
 const ID = '([^/]+)';
-type Target = 'create' | 'list' | 'get' | 'suspend' | 'reactivate' | 'requestDeletion' | 'cancelDeletion';
+type OnboardingTarget = 'create' | 'list' | 'get' | 'suspend' | 'reactivate' | 'requestDeletion' | 'cancelDeletion';
+type ConfigurationTarget = 'getCurrentTenant' | 'updateCurrentTenant' | 'createTenantExport' | 'updateTenant';
+type Target = OnboardingTarget | ConfigurationTarget;
+/** The calls the router can reach: the two tenant controllers, side by side. */
+export type TenantCalls = Pick<TenantOnboardingController, OnboardingTarget> & Pick<TenantLevelConfigurationController, ConfigurationTarget>;
 const ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: Target }> = [
+  // The fixed address /tenants/current comes before /tenants/{id}, so "current" is never read as an identifier.
+  { method: 'GET', pattern: /^\/api\/v1\/tenants\/current$/, target: 'getCurrentTenant' },
+  { method: 'PATCH', pattern: /^\/api\/v1\/tenants\/current$/, target: 'updateCurrentTenant' },
+  { method: 'POST', pattern: /^\/api\/v1\/tenants\/current\/exports$/, target: 'createTenantExport' },
+  { method: 'PATCH', pattern: new RegExp(`^/api/v1/tenants/${ID}$`), target: 'updateTenant' },
   { method: 'POST', pattern: /^\/api\/v1\/tenants$/, target: 'create' },
   { method: 'GET', pattern: /^\/api\/v1\/tenants$/, target: 'list' },
   { method: 'GET', pattern: new RegExp(`^/api/v1/tenants/${ID}$`), target: 'get' },
@@ -44,13 +55,13 @@ class BodyProblem extends Error {
  * In plain words: turns an HTTP request into a tenant call and the answer back into an HTTP response.
  *
  * @story    US-TEN01-004
- * @contract API-TEN-01, API-TEN-02, API-TEN-03, API-TEN-05, API-TEN-06, API-TEN-07, API-TEN-08
+ * @contract API-TEN-01 to API-TEN-10, API-TEN-18
  * @ac       AC-SEC-PLT-26, AC-SEC-PLT-28
  */
 export class HttpRouter {
   private readonly headers = new SecurityHeaders();
 
-  constructor(private readonly controller: Pick<TenantOnboardingController, Target>, private readonly environment: string) {}
+  constructor(private readonly controller: TenantCalls, private readonly environment: string) {}
 
   /** Handle one request; never throws. */
   async handle(req: IncomingMessage, res: ServerResponse): Promise<void> {

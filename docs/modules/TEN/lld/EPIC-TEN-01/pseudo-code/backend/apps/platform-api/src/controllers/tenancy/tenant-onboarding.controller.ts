@@ -19,37 +19,18 @@
  * @subtask ST-TEN01-004-BE-01
  */
 
-import { HttpException } from '@nestjs/common';
 import type { TenantOnboardingService, Caller } from '@pdf/tenancy';
 import type { AccessGranted, AccessRequest, Session } from '../../guards/access.guard';
+import { failureAnswer } from '../../http/api-failure';
+import type { ApiAnswer, ApiCall } from '../../http/api-failure';
 import { TenantOnboardingDto as Dto } from '../../dtos/tenancy/tenant-onboarding.dto';
 
 /** One call as the HTTP layer hands it over: the credential, the path values, the query text and the body. */
-export interface ApiCall {
-  method: string;
-  path: string;
-  credential?: string;
-  params?: Record<string, string>;
-  query?: Record<string, string>;
-  body?: unknown;
-  idempotencyKey?: string;
-  requestId: string;
-}
-export interface ApiAnswer { status: number; body: unknown }
+export type { ApiAnswer, ApiCall };
 /** The access guard of this API; only `canActivate` is used. */
 export interface GuardPort { canActivate(input: AccessRequest): Promise<AccessGranted> }
 
 const PLATFORM_ADMIN = 'A3';
-/** Error codes the service throws, with the status and fixed plain message of each; nothing else leaves the server. */
-const KNOWN: Record<string, { status: number; code: string; message: string; field?: { name: string; message: string } }> = {
-  NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The tenant was not found.' },
-  FORBIDDEN: { status: 403, code: 'FORBIDDEN', message: 'You are not allowed to do this.' },
-  TRANSITION_REFUSED: { status: 422, code: 'STATE_NOT_ALLOWED', message: 'This step is not allowed from the current state.', field: { name: 'status', message: 'not allowed from the current state' } },
-  WAITING_PERIOD_OVER: { status: 422, code: 'WAITING_PERIOD_OVER', message: 'The waiting period is over, so the deletion cannot be cancelled.', field: { name: 'status', message: 'waiting period is over' } },
-  CURSOR_INVALID: { status: 422, code: 'VALIDATION_FAILED', message: 'A field is not valid.', field: { name: 'cursor', message: 'not valid' } },
-  IDEMPOTENT_REQUEST_IN_PROGRESS: { status: 409, code: 'REQUEST_IN_PROGRESS', message: 'The same request is still running. Try again shortly.' },
-};
-
 /**
  * TenantOnboardingController
  * Receives the calls of this epic and hands each to its service.
@@ -111,7 +92,7 @@ export class TenantOnboardingController {
       const who = await this.admit(call, permission, targetId);
       return await act(who);
     } catch (e) {
-      return this.failure(e, call.requestId);
+      return failureAnswer(e, call.requestId);
     }
   }
 
@@ -126,18 +107,4 @@ export class TenantOnboardingController {
     return granted;
   }
 
-  private failure(e: unknown, requestId: string): ApiAnswer {
-    if (e instanceof HttpException) {
-      const inner = (e.getResponse() as { error?: { code: string; message: string } }).error;
-      return { status: e.getStatus(), body: { error: { code: inner?.code ?? 'FORBIDDEN', message: inner?.message ?? 'You are not allowed to do this.', request_id: requestId, fields: [] } } };
-    }
-    const code = (e as Error)?.message;
-    const fields = (e as { fields?: { field: string; problem: string }[] }).fields;
-    if (code === 'VALIDATION_FAILED' && fields) {
-      return { status: 422, body: { error: { code, message: 'One or more fields are not valid.', request_id: requestId, fields: fields.map((f) => ({ name: f.field, message: f.problem })) } } };
-    }
-    const known = KNOWN[code];
-    if (known) return { status: known.status, body: { error: { code: known.code, message: known.message, request_id: requestId, fields: known.field ? [known.field] : [] } } };
-    return { status: 500, body: { error: { code: 'INTERNAL', message: 'Something went wrong. Try again later.', request_id: requestId, fields: [] } } };
-  }
 }

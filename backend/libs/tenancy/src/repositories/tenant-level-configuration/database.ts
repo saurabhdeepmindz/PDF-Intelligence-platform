@@ -1,0 +1,79 @@
+/**
+ * @file    database.ts
+ * @module  EPIC-TEN-01 Tenant management, isolation and regions
+ *
+ * @description
+ * The PostgreSQL class of the tenant settings records. In plain words: the only code that reads and writes the settings table; every query uses bound values.
+ *
+ * @author  Deepmindz presales
+ * @version 0.1.0
+ * @since   2026-12-14
+ *
+ * @lld           LLD-EPIC-TEN-01-tenant-management-v0.1.md
+ * @lld-file      docs/modules/TEN/lld/EPIC-TEN-01/LLD-EPIC-TEN-01-tenant-management-v0.1.md
+ * @pseudo-source docs/modules/TEN/lld/EPIC-TEN-01/pseudo-code/backend/libs/tenancy/src/repositories/tenant-level-configuration/database.ts
+ * @lld-synced    v0.1
+ * @status        built
+ *
+ * @story   US-TEN01-006
+ * @subtask ST-TEN01-006-BE-03
+ */
+
+import { Prisma } from '@pdf/db';
+import type { PrismaClient } from '@pdf/db';
+import type { TenantTx } from '../tenant-onboarding';
+import { SETTING_NAMES } from '../../tenant-settings-rules';
+import type { SettingName, SettingValues } from '../../tenant-settings-rules';
+import type { SettingsRecord, SettingsToSave, TenantSettingsRepository } from './contract';
+
+interface Handle extends TenantTx { client: Prisma.TransactionClient }
+type Row = Awaited<ReturnType<PrismaClient['tenantSettings']['findUniqueOrThrow']>>;
+
+/**
+ * PrismaTenantSettingsRepository
+ * The only code that touches PostgreSQL for the settings of a tenant.
+ * In plain words: reads and saves one row per tenant, in the transaction the tenant repository started.
+ *
+ * @story    US-TEN01-006
+ * @subtask  ST-TEN01-006-BE-03
+ * @ac       AC-TEN-07, AC-SEC-PADM-05-03
+ */
+export class PrismaTenantSettingsRepository implements TenantSettingsRepository {
+  constructor(private readonly db: PrismaClient) {}
+
+  async find(tenantId: string, tx?: TenantTx): Promise<SettingsRecord | undefined> {
+    const client = tx ? (tx as Handle).client : this.db;
+    const row = await client.tenantSettings.findUnique({ where: { tenantId } });
+    return row ? this.toRecord(row) : undefined;
+  }
+
+  async save(tx: TenantTx, input: SettingsToSave): Promise<SettingsRecord> {
+    const client = (tx as Handle).client;
+    const v = input.values;
+    const chosen = new Set<SettingName>(input.chosen);
+    const data = {
+      enabledModules: v.enabled_modules,
+      limits: { max_console_users: v.max_console_users, max_documents_per_month: v.max_documents_per_month },
+      retention: { document_years: v.document_retention_years, audit_years: v.audit_retention_years, restore_window_days: v.restore_window_days },
+      branding: chosen.has('product_name') || chosen.has('main_colour') ? { product_name: v.product_name, main_colour: v.main_colour } : Prisma.DbNull,
+      timeZone: v.time_zone,
+      settingSources: Object.fromEntries(input.chosen.map((n) => [n, 'tenant'])),
+      updatedBy: input.actorId, updatedAt: new Date(),
+    };
+    const row = await client.tenantSettings.upsert({ where: { tenantId: input.tenantId }, update: data, create: { ...data, tenantId: input.tenantId, createdBy: input.actorId } });
+    return this.toRecord(row);
+  }
+
+  private toRecord(r: Row): SettingsRecord {
+    const limits = r.limits as { max_console_users: number; max_documents_per_month: number };
+    const ret = r.retention as { document_years: number; audit_years: number; restore_window_days: number };
+    const brand = (r.branding ?? {}) as { product_name?: string; main_colour?: string };
+    const values: SettingValues = {
+      enabled_modules: r.enabledModules as string[], max_console_users: limits.max_console_users, max_documents_per_month: limits.max_documents_per_month,
+      document_retention_years: ret.document_years, audit_retention_years: ret.audit_years, restore_window_days: ret.restore_window_days,
+      product_name: brand.product_name ?? '', main_colour: brand.main_colour ?? '', time_zone: r.timeZone,
+    };
+    const sources = r.settingSources as Record<string, string>;
+    return { tenantId: r.tenantId, values, chosen: SETTING_NAMES.filter((n) => sources[n] === 'tenant'), updatedAt: r.updatedAt, updatedBy: r.updatedBy };
+  }
+}

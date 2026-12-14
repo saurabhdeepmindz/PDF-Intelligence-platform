@@ -18,11 +18,14 @@ export class InMemoryTenantRepository implements TenantOnboardingRepository {
   rows = new Map<string, TenantRecord>();
   planIds = new Set<string>(['11111111-1111-4111-8111-111111111111']);
   private counter = 0;
+  /** Other in-memory stores that join this transaction: each returns the function that undoes its writes. */
+  participants: Array<() => () => void> = [];
   constructor(private readonly clock: () => number = Date.now) {}
 
   async inTransaction<T>(work: (tx: TenantTx) => Promise<T>): Promise<T> {
     const before = new Map(this.rows);
-    try { return await work({ kind: 'tenant-tx' }); } catch (e) { this.rows = before; throw e; }
+    const restores = this.participants.map((snapshot) => snapshot());
+    try { return await work({ kind: 'tenant-tx' }); } catch (e) { this.rows = before; restores.forEach((restore) => restore()); throw e; }
   }
 
   async find(id: string): Promise<TenantRecord | undefined> { return this.rows.get(id); }
@@ -51,6 +54,7 @@ export class InMemoryTenantRepository implements TenantOnboardingRepository {
     }
     const old = this.rows.get(id);
     if (!old) throw new Error('TENANT_NOT_FOUND');
+    for (const t of this.rows.values()) if (t.id !== id && fields.name !== undefined && t.name === fields.name) throw new Error('TENANT_NAME_TAKEN');
     const next: TenantRecord = { ...old, updatedAt: now, updatedBy: actorId };
     for (const [k, v] of Object.entries(fields)) (next as unknown as Record<string, unknown>)[k] = v === null ? undefined : v;
     this.rows.set(id, next);

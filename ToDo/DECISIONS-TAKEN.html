@@ -14,7 +14,7 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
 .btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Decisions taken</h1><p>PDF-Intelligence-platform</p></div></header><div class='layout nomenu'><div class='wrap'><h1 id="decisions-taken-pdf-intelligence-platform">Decisions taken - PDF-Intelligence-platform</h1>
-<p>Made from <code>ToDo/decisions.json</code>. Do not edit by hand: use <code>decisions.py</code>. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 63 rows.</p>
+<p>Made from <code>ToDo/decisions.json</code>. Do not edit by hand: use <code>decisions.py</code>. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 71 rows.</p>
 <h2 id="taken">Taken</h2>
 <table>
 <thead>
@@ -657,6 +657,86 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>Product owner</td>
 <td>13 Dec 2026</td>
 <td>ICR-03</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-88</td>
+<td>Install pytest; the team installs tools from requirements-dev.txt</td>
+<td>pytest 9.2.0 and the other Python tools are listed in requirements-dev.txt at the project root; pytest.ini limits test collection</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>ICR-03</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-89</td>
+<td>Tests use a local Docker PostgreSQL; the demo runs on Railway</td>
+<td>Throwaway container pdfi-test-postgres (port 55432) for database tests; Railway only for the demo (S03 recommendation accepted)</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>ICR-03</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-90</td>
+<td>Build the test-mode sign-in stand-in and the HTTP wiring (APP_ENV=test only)</td>
+<td>Thin Node http adapter, in-memory audit and idempotency stores; the API refuses to start outside test mode until the identity library exists. Remove the stand-in when sign-in is built</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>ICR-03</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-91</td>
+<td>Keep NestJS 10 and the thin Node http adapter in this project</td>
+<td>Advisories DEF-PLT-001, 002 and 005 are Deferred; review again before any production release</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>ICR-03</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-92</td>
+<td>NestJS 12 or later is the default for future projects</td>
+<td>create-hld skill v2.6 states it in the Backend row of the technology defaults</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>ICR-03</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-93</td>
+<td>All source code goes in one source-code/ folder in future projects; this project keeps its code at the root</td>
+<td>create-project-structure skill v1.7 (--source-root, default source-code). Other skills that write code paths are not updated yet</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>ICR-03</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-94</td>
+<td>No redeploy and nothing pushed to GitHub for releases R2 and R3 sprints S03 to S06</td>
+<td>Work stays in local commits; each deploy or push needs the product owner's approval</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>ICR-03</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-109</td>
+<td>Own-tenant calls belong to the tenant administrator (A4); a platform administrator has no own tenant (403) and uses API-TEN-04 with a tenant id</td>
+<td>Rights tenant:update (A3), tenant:settings and tenant:export (A4); built in sprint S06; confirm with the access matrix when IDN is built</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>C-26</td>
 <td>Taken</td>
 <td></td>
 </tr>

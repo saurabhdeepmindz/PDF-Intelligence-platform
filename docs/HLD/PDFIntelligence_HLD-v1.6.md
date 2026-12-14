@@ -81,6 +81,7 @@ engagement: discovery
 | 1.4 | 11 Dec 2026 | Deepmindz presales | Data store changed from MongoDB to PostgreSQL 17 (the "MERN" wording had implied MongoDB; the product owner chose PostgreSQL unless MongoDB is mandatory): stack in §2, §9, §17; hosting and backup in §7; data architecture in §19; data dictionary in Appendix A now lists tables, columns and PostgreSQL types; ODM replaced by Prisma; Node core named as NestJS (not Express). No change to scope, services or estimate drivers; estimate effect to be checked |
 | 1.5 | 11 Dec 2026 | Deepmindz presales | Project Structure v1.1 carried: Python services are a separate checked tree and do not touch the database (records go through platform-api; diagram 5.1 and the §5.3 service table changed); new back-end library `mail`; §17.1, §17.2 and §17.4 updated. No change to scope, services or estimate drivers; the extra internal call is a design cost to check at the pipeline LLD |
 | 1.6 | 13 Dec 2026 | Deepmindz presales | Decisions of 12 and 13 Dec 2026 carried: a demonstration form on Railway with all functionality tested there, production on AWS (§7.6.3, §7.7, §7.9, diagram B09); tool choices decided (RabbitMQ, OpenSearch, Jenkins, Amazon RDS, EKS) in §9 and G.1; platform-side second factor for platform administrators (§11); refresh-token records in the platform database with a new table `refresh_tokens` (§11, §19, Appendix A.M2); library licence review list prepared (§9.1). No change to scope, modules, estimate drivers or the wording shown to the first tenant for hosting. v1.5 in archive/v1.5 |
+| 1.6 (log) | 14 Dec 2026 | Deepmindz presales | Section G.6 added: decision log of the build phase (decisions taken and opened on 14 Dec 2026; the register `ToDo/decisions.json` is the full list). Technology choice for this project unchanged: NestJS 10 with a thin Node http adapter (DEC-91); NestJS 12 or later is the default for future projects (DEC-92). No other change |
 
 **References**
 
@@ -2241,6 +2242,44 @@ No HLD or code exists for this product, so there is no earlier team work to comp
 | C-28 | §14 | Suspended tenant | Tenant administrator can sign in while suspended; no new documents or jobs; viewing, restore, removal and audit stay | Console review P-D8; decided by the product owner 10 Dec 2026 | IBW6 steps move to the platform administrator if sign-in is refused |
 | C-29 | §20 | Tenant analytics | [S] Through the API now; console screen in release 2 | Console review T-D11; HLD 20.1; decided by the product owner 10 Dec 2026; KCHSL to confirm | One new screen and a re-estimate |
 | C-30 | §20 | Document Details | [S] Side panel on Documents; lifecycle state read-only; access view later | Console review T-D3, T-D4, T-D5; decided by the product owner 10 Dec 2026; KCHSL to confirm | A full page adds about ten states of work |
+
+### G.6 Decision log (build phase, 14 Dec 2026)
+
+The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `ToDo/DECISIONS-PENDING`); this log carries the decisions taken while building releases R2 and R3 so the HLD shows them. None of them changes scope, services or estimate drivers.
+
+**Decisions taken**
+
+| ID | Date | Decision | Decided by | Affects |
+|---|---|---|---|---|
+| DEC-88 | 14 Dec 2026 | Install pytest; the team installs tools from requirements-dev.txt | Product owner | Team set-up, contract tests |
+| DEC-89 | 14 Dec 2026 | Tests use a local Docker PostgreSQL; the demo runs on Railway | Product owner | Test set-up, DEC-86 |
+| DEC-90 | 14 Dec 2026 | Build the test-mode sign-in stand-in and the HTTP wiring (APP_ENV=test only) | Product owner | Release R2 sprint S04, contract tests |
+| DEC-91 | 14 Dec 2026 | Keep NestJS 10 and the thin Node http adapter in this project | Product owner | Defect register, backend dependencies |
+| DEC-92 | 14 Dec 2026 | NestJS 12 or later is the default for future projects | Product owner | Future HLDs |
+| DEC-93 | 14 Dec 2026 | All source code goes in one source-code/ folder in future projects; this project keeps its code at the root | Product owner | Future projects, skills folder |
+| DEC-94 | 14 Dec 2026 | No redeploy and nothing pushed to GitHub for releases R2 and R3 sprints S03 to S06 | Product owner | Vercel site, GitHub repository |
+| DEC-109 | 14 Dec 2026 | Own-tenant calls belong to the tenant administrator (A4); a platform administrator has no own tenant (403) and uses API-TEN-04 with a tenant id | Product owner | API-TEN-04, 09, 10, 18, access matrix |
+
+**Decisions pending or suggested (opened 14 Dec 2026)**
+
+| ID | Status | Item | Owner |
+|---|---|---|---|
+| DEC-95 | Pending | Mark steps S28 (prd-from-lld) and S29 (dev-from-lld) Done or keep them In progress | Product owner |
+| DEC-96 | Pending | Owner of the incident plan (AC-SEC-PLT-52) and reviewer of docs/foundation/THREAT-NOTES-v0.1.md | Product owner |
+| DEC-97 | Pending | Go / no-go for releases R1, R2 and R3 | Product owner |
+| DEC-98 | Pending | GitHub push: repository visibility, whether the customer requirement document may be pushed, commit author name and e-mail | Product owner |
+| DEC-99 | Pending | Railway plan, size and cost; OpenSearch size | Product owner |
+| DEC-100 | Pending | Confirm the three extra tenants columns (previous_status, deletion_requested_at, deletion_due_at) and the plans stub table | Product owner |
+| DEC-101 | Pending | Confirm role names A3 and A4 and the rights tenant:create, read, suspend, reactivate, delete | Product owner |
+| DEC-102 | Pending | Waiting period of 30 days before a deleted tenant's data is removed (HLD C-27) | KCHSL |
+| DEC-103 | Pending | A search or document result that holds a record of another tenant: refuse the whole result, or filter it out | Product owner |
+| DEC-104 | Pending | Remove the test-mode sign-in stand-in when the identity library is built | Product owner |
+| DEC-105 | Pending | Update the skills copy_pseudo, create-project-wiring, create-ci-cd and dev/prd-from-lld for the source-code/ folder | Product owner |
+| DEC-106 | Pending | Two gaps have no epic: GAP-001 (SDK stream) and GAP-002 (CI/CD step) | Product owner |
+| DEC-107 | Suggested | {blue}Platform default values and ranges of tenant settings: 50 console users, 5,000 documents a month, retention 7 and 7 years, restore window 30 days, time zone Asia/Kolkata, modules documents, search and AI; retention 1 to 10 years, restore window 1 to 90 days{/blue} | KCHSL |
+| DEC-108 | Pending | Tenant settings left out of S06: pipelines and AI models (FR-154.1) and plan limits as a ceiling on tenant limits | Product owner |
+
+Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 
 ## Appendix A. Data dictionary
 
