@@ -744,3 +744,16 @@ Story US-AIG01-011 (evaluation and quality benchmarks, server rules) was built. 
 | EvaluationQualityBenchmarksService | List, create (limits, unique name, idempotent, audited), run (owner only, one open run, prompt and provider checked, private-only gate), `completeRun` and `failRun` for the gateway; outcome and set summary saved in one transaction | AC-AIG-17, 18, 19, AC-SEC-AIG-01, 04 |
 | Routes and rights | `GET` and `POST /api/v1/ai/golden-sets`, `POST /api/v1/ai/golden-sets/{golden_set_id}/runs` (202); rights golden:read and golden:write | API-AIG-12 to 14 |
 | Not built here | The gateway that runs the documents, the job route, the Python step | Gateway and PIP |
+
+### 13.9 Release R16, Sprint S29; 14 Dec 2026
+
+Story US-AIG01-012 (guardrails, server rules) was built. The skeleton files for the service, controller, DTO and repository were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Table `guardrail_settings` | New migration: one row for the platform and one per tenant; filter rules, masking switch and kinds, action for hidden instructions; checks on scope, action and list shape | AC-AIG-20, 21 |
+| `guardrail-rules.ts` | Body checks, replace-what-is-named change, masking on needs a kind, the platform floor combined with a tenant (block beats flag) | AC-AIG-20, 21, AC-SEC-AIG-02 |
+| GuardrailsPolicy | Masks phone, e-mail, card (check digit) and national identity numbers; finds hidden-instruction sentences; filters four kinds; decides allowed, masked, flagged or blocked; no text on a block | AC-AIG-20, 21, 22 |
+| GuardrailsService | Get and set (floor or tenant, idempotent, audited, all or nothing), `checkText` for the gateway with an audit entry of kinds and counts only | AC-AIG-20, 21, 22, AC-SEC-AIG-01, 04 |
+| Routes and rights | `GET` and `PUT /api/v1/ai/guardrails`; rights guardrails:read and guardrails:write | API-AIG-15, 16 |
+| Not built here | The gateway that calls `checkText`, the Python step, the review queue | Gateway and REV |

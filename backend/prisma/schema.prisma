@@ -37,6 +37,7 @@ model Tenant {
   plan                Plan              @relation(fields: [planId], references: [id])
   settings            TenantSettings?
   aiRouting           AiRouting?
+  guardrailSetting    GuardrailSetting?
   prompts             Prompt[]
   aiCalls             AiCall[]
   aiCache             AiCache[]
@@ -277,6 +278,22 @@ model AiRouting {
   tenant               Tenant?  @relation(fields: [tenantId], references: [id], onDelete: Restrict)
 
   @@map("ai_routing")
+}
+
+// Guardrails (API-AIG-15, API-AIG-16): one row for the platform (the floor) and one per tenant (stricter settings on top).
+model GuardrailSetting {
+  id                       String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  scopeKey                 String   @unique @map("scope_key")
+  tenantId                 String?  @unique @map("tenant_id") @db.Uuid
+  filterRules              Json     @map("filter_rules")
+  maskingOn                Boolean  @default(false) @map("masking_on")
+  maskedFields             Json     @map("masked_fields")
+  hiddenInstructionsAction String   @default("flag") @map("hidden_instructions_action")
+  updatedBy                String   @map("updated_by") @db.Uuid
+  updatedAt                DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  tenant                   Tenant?  @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@map("guardrail_settings")
 }
 
 // Prompt versions (API-AIG-08 to 10). `scope_key` is `platform` or the tenant (an override); `slot` is task plus document type;

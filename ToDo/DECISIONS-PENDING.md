@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 76 rows (38 pending, 38 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 78 rows (39 pending, 39 suggested).
 
 ## Design decisions
 
@@ -39,6 +39,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-170 | {blue}Cost design: each call recorded once per tenant and request with tokens and cost in whole micro-rupees from the price valid on the day of the call; a call with no price is marked unpriced; reused results cost nothing; rupee only; the platform administrator alone reads the figures; at most a 366-day range{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-172 | {blue}Caching design: key from tenant, task, prompt version, model and input; reuse period per tenant (default 24 hours, 0 to 720, 0 = off); only valid, non-empty results up to 1 MB are kept; the entry holds the result, not the input{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-174 | {blue}Golden set design: sets owned by the platform or one tenant (the tenant keeps its own), test text only, 1 to 100 documents; a run is queued once at a time and finished by the AI gateway; accuracy is the average share of expected values found, in thousandths; a document is worse when it scores lower than in the last finished run{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-176 | {blue}Guardrail design: the platform sets a floor, a tenant can only make it stricter (block beats flag); four kinds of content and four kinds of personal detail; hidden instructions flag the document by default; masking and the instruction search apply to text going to the AI, filters both ways; the audit trail holds kinds and counts, never the text{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 
@@ -97,4 +98,5 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-171 | How prices are maintained: the contract has no route to add a price (HLD names GET /api/v1/ai/prices, not in the register); a library method exists | Pending |  |  | G1-09 | Product owner |  |
 | DEC-173 | Whether a result given by a fall-back model may be reused for a request that would first go to another model | Pending |  |  | G1-09 | Product owner |  |
 | DEC-175 | How a run is followed and executed: the gateway must call completeRun with the answers; no route follows a run | Pending |  |  | G1-09 | Product owner |  |
+| DEC-177 | Which kinds of personal data must be masked and for which tenants (FRD query), and the review queue that shows flagged documents | Pending |  |  | G1-09 | KCHSL |  |
 

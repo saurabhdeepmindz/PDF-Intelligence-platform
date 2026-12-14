@@ -2326,6 +2326,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-170 | Suggested | {blue}Cost design: each call recorded once per tenant and request with tokens and cost in whole micro-rupees from the price valid on the day of the call; a call with no price is marked unpriced; reused results cost nothing; rupee only; the platform administrator alone reads the figures; at most a 366-day range{/blue} | KCHSL |
 | DEC-172 | Suggested | {blue}Caching design: key from tenant, task, prompt version, model and input; reuse period per tenant (default 24 hours, 0 to 720, 0 = off); only valid, non-empty results up to 1 MB are kept; the entry holds the result, not the input{/blue} | KCHSL |
 | DEC-174 | Suggested | {blue}Golden set design: sets owned by the platform or one tenant (the tenant keeps its own), test text only, 1 to 100 documents; a run is queued once at a time and finished by the AI gateway; accuracy is the average share of expected values found, in thousandths; a document is worse when it scores lower than in the last finished run{/blue} | KCHSL |
+| DEC-176 | Suggested | {blue}Guardrail design: the platform sets a floor, a tenant can only make it stricter (block beats flag); four kinds of content and four kinds of personal detail; hidden instructions flag the document by default; masking and the instruction search apply to text going to the AI, filters both ways; the audit trail holds kinds and counts, never the text{/blue} | KCHSL |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |
@@ -2342,6 +2343,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-171 | Pending | How prices are maintained: the contract has no route to add a price (HLD names GET /api/v1/ai/prices, not in the register); a library method exists | Product owner |
 | DEC-173 | Pending | Whether a result given by a fall-back model may be reused for a request that would first go to another model | Product owner |
 | DEC-175 | Pending | How a run is followed and executed: the gateway must call completeRun with the answers; no route follows a run | Product owner |
+| DEC-177 | Pending | Which kinds of personal data must be masked and for which tenants (FRD query), and the review queue that shows flagged documents | KCHSL |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

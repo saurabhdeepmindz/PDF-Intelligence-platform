@@ -2450,6 +2450,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-176",
+   "kind": "decision",
+   "title": "Guardrail design: the platform sets a floor, a tenant can only make it stricter (block beats flag); four kinds of content and four kinds of personal detail; hidden instructions flag the document by default; masking and the instruction search apply to text going to the AI, filters both ways; the audit trail holds kinds and counts, never the text",
+   "detail": "The story names the platform administrator and the kinds are not stated in the source; the tenant layer, the kinds and the defaults are ours",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-175, AIG, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-177",
+   "kind": "open",
+   "title": "Which kinds of personal data must be masked and for which tenants (FRD query), and the review queue that shows flagged documents",
+   "detail": "Kinds are suggested; the review queue belongs to the review module",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "AIG, REV, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
