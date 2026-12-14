@@ -707,3 +707,15 @@ Story US-AIG01-008 (structured output enforcement, platform rules) was built. Th
 | StructuredOutputEnforcementPolicy | Judges an answer, decides accept, repair or fail from the repairs done and the limit, and writes the repair note from paths and rules only | AC-AIG-09, AC-AIG-10 |
 | StructuredOutputEnforcementRules | Loop: ask, check, repair up to the limit; a failed model call counts as a wrong answer; a failed result has no value; audits `ai.structure_repaired` and `ai.structure_failed` without the answer | AC-AIG-10, AC-AIG-11 |
 | Not built here | Python gateway step, structures editable by the platform administrator | Gateway story |
+
+### 13.6 Release R14, Sprint S26; 14 Dec 2026
+
+Story US-AIG01-009 (token and cost tracking, server rules) was built. The skeleton files for the service, controller, DTO and repository were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Tables `price_tables`, `ai_calls` | New migration: a price with its start date per provider and model; one call per tenant and request with tokens, cost in micro-units, priced and cached marks; checks on prices, tokens and cost | AC-AIG-12 |
+| `ai-cost-rules.ts` | Cost in whole numbers (BigInt, half up), query with real calendar days and a range of at most a year, call and price records checked, amounts shown as text with six decimals | AC-SEC-PADM-12-03 |
+| TokenCostTrackingService | `getAiCost` (platform administrator only; totals and groups or calls), `recordCall` (price at the call time, once per request, cost to usage metering, a metering failure keeps the record), `addPrice` (history kept, provider must exist, audited) | AC-AIG-12, 13, AC-SEC-PADM-12-01, 04 |
+| Route and rights | `GET /api/v1/ai/cost`; right ai:read | API-AIG-11 |
+| Not built here | The gateway that records calls, the usage module, a route to maintain prices | Gateway and USG stories |

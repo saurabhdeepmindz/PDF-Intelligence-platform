@@ -2366,6 +2366,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-170",
+   "kind": "decision",
+   "title": "Cost design: each call recorded once per tenant and request with tokens and cost in whole micro-rupees from the price valid on the day of the call; a call with no price is marked unpriced; reused results cost nothing; rupee only; the platform administrator alone reads the figures; at most a 366-day range",
+   "detail": "The story names the platform administrator and the price table with start dates; the rest is ours",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-172, AIG, USG, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-171",
+   "kind": "open",
+   "title": "How prices are maintained: the contract has no route to add a price (HLD names GET /api/v1/ai/prices, not in the register); a library method exists",
+   "detail": "Needs a contract decision",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "AIG",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

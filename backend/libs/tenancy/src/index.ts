@@ -68,3 +68,8 @@ export { StructuredOutputEnforcementPolicy } from './policies/structured-output-
 export type { Verdict, NextStep } from './policies/structured-output-enforcement.policy';
 export { TASK_STRUCTURES, MAX_REPAIRS, MAX_ANSWER_LENGTH, parseAnswer, checkStructure } from './structured-output-rules';
 export type { FieldSpec, StructureSpec, StructureProblem, ParsedAnswer } from './structured-output-rules';
+export * from './repositories/token-cost-tracking';
+export { TokenCostTrackingService } from './services/token-cost-tracking.service';
+export type { UsageMeteringPort, CostView, CallEntry, RecordedCall } from './services/token-cost-tracking.service';
+export { GROUPS, CURRENCY, MAX_GROUPS, costMicro, formatCost, checkCostQuery } from './ai-cost-rules';
+export type { CostGroupBy, CostQuery } from './ai-cost-rules';

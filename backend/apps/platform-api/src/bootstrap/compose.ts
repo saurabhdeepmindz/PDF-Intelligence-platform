@@ -19,7 +19,7 @@ import { randomBytes } from 'node:crypto';
 import { AuditWriter } from '@pdf/audit-analytics';
 import type { PrismaClient } from '@pdf/db';
 import { RequestValidator, StateGuard } from '@pdf/security';
-import { PromptLibraryVersioningService, PrismaPromptLibraryVersioningRepository, ModelRoutingFallbackService, OnPremisePrivateModelsRules, PrismaModelRoutingFallbackRepository, MultiProviderSupportService, PrismaMultiProviderSupportRepository, BringYourOwnKeysModelsService, DataIsolationRules, DataResidencyService, IsolationTiersService, PrismaTenantKeysRepository, PrismaTenantOnboardingRepository, PrismaSubTenantsWorkspacesRepository, PrismaTenantSettingsRepository, SubTenantsWorkspacesService, TenantLevelConfigurationService, TenantOnboardingService } from '@pdf/tenancy';
+import { TokenCostTrackingService, PrismaTokenCostTrackingRepository, PromptLibraryVersioningService, PrismaPromptLibraryVersioningRepository, ModelRoutingFallbackService, OnPremisePrivateModelsRules, PrismaModelRoutingFallbackRepository, MultiProviderSupportService, PrismaMultiProviderSupportRepository, BringYourOwnKeysModelsService, DataIsolationRules, DataResidencyService, IsolationTiersService, PrismaTenantKeysRepository, PrismaTenantOnboardingRepository, PrismaSubTenantsWorkspacesRepository, PrismaTenantSettingsRepository, SubTenantsWorkspacesService, TenantLevelConfigurationService, TenantOnboardingService } from '@pdf/tenancy';
 import { ApplicationAuthenticationService, FineGrainedPermissionsService, CurrentUserService, HostRoleMapService, KeyRing, SecretKey, SecureLinksService, PrismaSecureLinksRepository, NetworkAccessService, PrismaApplicationKeysRepository, PrismaSecuritySettingsRepository, SecuritySettingsService, PrismaHostRoleMapRepository, PrismaRoleBasedAccessControlRepository, RoleBasedAccessControlService } from '@pdf/identity';
 import type { OnboardingSettings } from '@pdf/tenancy';
 import { BringYourOwnKeysModelsController } from '../controllers/tenancy/bring-your-own-keys-models.controller';
@@ -27,6 +27,7 @@ import { DataResidencyController } from '../controllers/tenancy/data-residency.c
 import { ApplicationAuthenticationController } from '../controllers/identity/application-authentication.controller';
 import { FineGrainedPermissionsController } from '../controllers/identity/fine-grained-permissions.controller';
 import { HostRoleMapController } from '../controllers/identity/host-role-map.controller';
+import { TokenCostTrackingController } from '../controllers/tenancy/token-cost-tracking.controller';
 import { PromptLibraryVersioningController } from '../controllers/tenancy/prompt-library-versioning.controller';
 import { ModelRoutingFallbackController } from '../controllers/tenancy/model-routing-fallback.controller';
 import { MultiProviderSupportController } from '../controllers/tenancy/multi-provider-support.controller';
@@ -103,6 +104,9 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   const fourteenth = new ModelRoutingFallbackController(guard, routingService);
   const promptService = new PromptLibraryVersioningService(new PrismaPromptLibraryVersioningRepository(input.db), { statusOf: tenantStatus.statusOf }, new RequestValidator(), audit, idempotency);
   const fifteenth = new PromptLibraryVersioningController(guard, promptService);
+  // Usage metering is not built yet (module USG): until it is, the cost stays in the call records and nothing is passed on.
+  const costService = new TokenCostTrackingService(new PrismaTokenCostTrackingRepository(input.db), providerRepo, { addAiUsage: async () => undefined }, new RequestValidator(), audit);
+  const sixteenth = new TokenCostTrackingController(guard, costService);
   return new HttpRouter({
     create: (c) => first.create(c), list: (c) => first.list(c), get: (c) => first.get(c), suspend: (c) => first.suspend(c), reactivate: (c) => first.reactivate(c),
     requestDeletion: (c) => first.requestDeletion(c), cancelDeletion: (c) => first.cancelDeletion(c),
@@ -110,6 +114,7 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
     createTenantExport: (c) => second.createTenantExport(c), updateTenant: (c) => second.updateTenant(c),
     setIsolationTier: (c) => fourth.setIsolationTier(c), setTenantKeys: (c) => fifth.setTenantKeys(c), setTenantRegion: (c) => sixth.setTenantRegion(c), exchangeCredentials: (c) => seventh.exchangeCredentials(c),
     listRoles: (c) => eighth.listRoles(c), createRole: (c) => eighth.createRole(c), updateRole: (c) => eighth.updateRole(c), deleteRole: (c) => eighth.deleteRole(c),
+    getAiCost: (c) => sixteenth.getAiCost(c),
     listPrompts: (c) => fifteenth.listPrompts(c), createPromptVersion: (c) => fifteenth.createPromptVersion(c), approvePromptVersion: (c) => fifteenth.approvePromptVersion(c),
     getAiRouting: (c) => fourteenth.getAiRouting(c), setAiRouting: (c) => fourteenth.setAiRouting(c),
     listAiProviders: (c) => thirteenth.listAiProviders(c), registerAiProvider: (c) => thirteenth.registerAiProvider(c), updateAiProvider: (c) => thirteenth.updateAiProvider(c), deleteAiProvider: (c) => thirteenth.deleteAiProvider(c), testAiProvider: (c) => thirteenth.testAiProvider(c),

@@ -2323,6 +2323,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-164 | Suggested | {blue}Routing design: rules by task (structure, summarise, extract, classify, answer) and cost tier (economy, standard, premium) with a chain of up to 4 providers and a time limit (5 to 120 s, 30 default); the platform administrator owns the rules, a tenant administrator owns only its list of forbidden providers; every answer is recorded with provider and model{/blue} | KCHSL |
 | DEC-166 | Suggested | {blue}Prompt library design: a version per change (draft), approving makes it the only active version of its task and document type and retires the previous one; switching back is approving an earlier version; the platform administrator keeps platform prompts and a tenant administrator keeps overrides for its own tenant; a tenant sees only active platform prompts; at most 500 versions per scope{/blue} | KCHSL |
 | DEC-168 | Suggested | {blue}Structured output: a built-in structure for each of the five tasks, one JSON object per answer, extra fields refused, at most 2 repairs then failed with no value, repair notes name fields and never repeat the answer{/blue} | KCHSL |
+| DEC-170 | Suggested | {blue}Cost design: each call recorded once per tenant and request with tokens and cost in whole micro-rupees from the price valid on the day of the call; a call with no price is marked unpriced; reused results cost nothing; rupee only; the platform administrator alone reads the figures; at most a 366-day range{/blue} | KCHSL |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |
@@ -2336,6 +2337,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-165 | Pending | Routing points at providers with an optional model name until the model catalogue (models, capabilities, cost tier, rank) is built; then rules should point at models | Product owner |
 | DEC-167 | Pending | Whether a second person must approve a prompt version before it becomes active (table has an `approved` state ready) | KCHSL |
 | DEC-169 | Pending | Structures of the tasks are built in; whether the platform administrator should edit them through the API (needs a table and routes) | Product owner |
+| DEC-171 | Pending | How prices are maintained: the contract has no route to add a price (HLD names GET /api/v1/ai/prices, not in the register); a library method exists | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

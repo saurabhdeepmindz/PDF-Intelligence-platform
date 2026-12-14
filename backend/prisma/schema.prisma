@@ -38,6 +38,7 @@ model Tenant {
   settings            TenantSettings?
   aiRouting           AiRouting?
   prompts             Prompt[]
+  aiCalls             AiCall[]
   workspaces          Workspace[]
   keys                TenantKey[]
   applicationKeys     ApplicationKey[]
@@ -243,19 +244,20 @@ model SecureLink {
 }
 
 model AiProvider {
-  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name            String    @unique
+  prices          PriceTable[]
+  id              String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name            String       @unique
   kind            String
   adapter         String
-  baseUrl         String?   @map("base_url")
-  keyRef          String?   @map("key_ref")
-  enabled         Boolean   @default(true)
+  baseUrl         String?      @map("base_url")
+  keyRef          String?      @map("key_ref")
+  enabled         Boolean      @default(true)
   health          String?
-  healthCheckedAt DateTime? @map("health_checked_at") @db.Timestamptz(6)
-  createdBy       String    @map("created_by") @db.Uuid
-  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedBy       String    @map("updated_by") @db.Uuid
-  updatedAt       DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+  healthCheckedAt DateTime?    @map("health_checked_at") @db.Timestamptz(6)
+  createdBy       String       @map("created_by") @db.Uuid
+  createdAt       DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedBy       String       @map("updated_by") @db.Uuid
+  updatedAt       DateTime     @default(now()) @map("updated_at") @db.Timestamptz(6)
 
   @@map("ai_providers")
 }
@@ -297,4 +299,48 @@ model Prompt {
   @@unique([scopeKey, slot, version])
   @@index([scopeKey, createdAt])
   @@map("prompts")
+}
+
+// Price of a model (FR-172.3). Prices are whole micro-units of the currency per one million tokens; a new price is a new row with its start date.
+model PriceTable {
+  id               String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  providerId       String     @map("provider_id") @db.Uuid
+  model            String
+  inputPriceMicro  BigInt     @map("input_price_micro")
+  outputPriceMicro BigInt     @map("output_price_micro")
+  currency         String     @default("INR")
+  validFrom        DateTime   @map("valid_from") @db.Timestamptz(6)
+  createdBy        String     @map("created_by") @db.Uuid
+  createdAt        DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  provider         AiProvider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, model, validFrom])
+  @@map("price_tables")
+}
+
+// One AI call with its tokens and cost (FR-172.1). Counted once per tenant and request. Cost is in micro-units of the currency.
+model AiCall {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId      String   @map("tenant_id") @db.Uuid
+  requestId     String   @map("request_id")
+  documentId    String?  @map("document_id") @db.Uuid
+  feature       String
+  task          String
+  providerId    String   @map("provider_id") @db.Uuid
+  model         String
+  promptId      String?  @map("prompt_id") @db.Uuid
+  promptVersion Int?     @map("prompt_version")
+  inputTokens   Int      @map("input_tokens")
+  outputTokens  Int      @map("output_tokens")
+  costMicro     BigInt   @map("cost_micro")
+  currency      String   @default("INR")
+  priced        Boolean
+  cached        Boolean  @default(false)
+  occurredAt    DateTime @map("occurred_at") @db.Timestamptz(6)
+  tenant        Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@unique([tenantId, requestId])
+  @@index([occurredAt])
+  @@index([tenantId, occurredAt])
+  @@map("ai_calls")
 }
