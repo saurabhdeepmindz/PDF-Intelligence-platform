@@ -3,103 +3,36 @@
  * @module  EPIC-PIP-01 Pipelines, profiles, jobs and processing logs
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * The contract of the log records. In plain words: what the service may ask of the database to add a line, read the lines of a job in order and remove lines past their keeping time.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-PIP-01-pipelines-and-jobs-v0.1.md
  * @lld-file      docs/modules/PIP/lld/EPIC-PIP-01/LLD-EPIC-PIP-01-pipelines-and-jobs-v0.1.md
  * @pseudo-source docs/modules/PIP/lld/EPIC-PIP-01/pseudo-code/backend/libs/tenancy/src/repositories/processing-logs/contract.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-PIP01-012
- * @subtask ST-PIP01-012-BE-03
- */
-
-/**
- * ProcessingLogsRepository
- * The only code that touches PostgreSQL for these records.
- * In plain words: this reads and saves the records and nothing else does.
- *
- * @rtm      epic EPIC-PIP-01; stories US-PIP01-012; workflows W19, W20; frd FR-142.1, FR-142.2, FR-142.3, FR-142.4; contracts none
  * @story    US-PIP01-012
- * @contract none
  * @ac       AC-PIP-24, AC-PIP-25, AC-PIP-26, AC-SEC-PIP-01, AC-SEC-PIP-02, AC-SEC-PIP-03, AC-SEC-PIP-04
+ * @contract API-JOB-04
+ * @subtask  ST-PIP01-012-BE-03
  */
-export class ProcessingLogsRepository {
-  /**
-   * Find.
-   * In plain words: this reads and saves the records and nothing else does; this step is "find".
-   *
-   * @story    US-PIP01-012
-   * @subtask  ST-PIP01-012-BE-03
-   * @contract none
-   * @ac       AC-PIP-24, AC-PIP-25, AC-PIP-26
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  find(input: unknown): unknown {
-    // TODO: Read one row; the tenant filter is added by the base repository
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * List.
-   * In plain words: this reads and saves the records and nothing else does; this step is "list".
-   *
-   * @story    US-PIP01-012
-   * @subtask  ST-PIP01-012-BE-03
-   * @contract API-JOB-01
-   * @ac       AC-PIP-24, AC-PIP-25, AC-PIP-26
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  list(input: unknown): unknown {
-    // TODO: Read a page of rows of this tenant only; stable order; cursor
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * Save.
-   * In plain words: this reads and saves the records and nothing else does; this step is "save".
-   *
-   * @story    US-PIP01-012
-   * @subtask  ST-PIP01-012-BE-03
-   * @contract none
-   * @ac       AC-PIP-24, AC-PIP-25, AC-PIP-26
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  save(input: unknown): unknown {
-    // TODO: Write the row inside the caller's transaction; return the saved row
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+export interface LogLine {
+  id: string; jobId: string; tenantId: string; position?: number; step?: string; event: string; result: string; errorCode?: string; attempt?: number;
+  startedAt?: Date; finishedAt?: Date; createdAt: Date;
+}
+export type NewLogLine = Omit<LogLine, 'id' | 'createdAt'>;
+export interface LogPage { items: LogLine[]; nextCursor?: string }
 
-  /**
-   * Remove.
-   * In plain words: this reads and saves the records and nothing else does; this step is "remove".
-   *
-   * @story    US-PIP01-012
-   * @subtask  ST-PIP01-012-BE-03
-   * @contract none
-   * @ac       AC-PIP-24, AC-PIP-25, AC-PIP-26
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  remove(input: unknown): unknown {
-    // TODO: Mark the row removed (soft delete) in the caller's transaction
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
-
+export interface ProcessingLogsRepository {
+  add(line: NewLogLine): Promise<LogLine>;
+  /** The lines of one job, oldest first. */
+  list(o: { jobId: string; step?: string; result?: string; limit: number; cursor?: string }): Promise<LogPage>;
+  /** Removes the lines of a tenant written before `before`; returns how many. */
+  purge(o: { tenantId: string; before: Date }): Promise<number>;
 }

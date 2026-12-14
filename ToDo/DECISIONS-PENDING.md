@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 86 rows (40 pending, 46 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 87 rows (40 pending, 47 suggested).
 
 ## Design decisions
 
@@ -47,6 +47,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-184 | {blue}Scheduling design: lanes by plan (enterprise high, standard normal, trial low), a waiting job gains a rank every 10 minutes, off-peak 20:00 to 06:00 UTC until set, run_at and off_peak added to the run request, a platform administrator may cancel any job{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-185 | {blue}Plug-in design: code form custom.<name>, registry of up to 50, default limit 300 s and 2 retries, all tenants of the registering project may use its plug-ins{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-186 | {blue}Routing design: rule fields (type, language, confidence, page count), actions (send to review, skip a step, reject), low confidence below 0.6 goes to review, up to 20 rules with the first fit deciding, only tenant administrators change rules, `if_version` and `dry_run` added to the change{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-187 | {blue}Log design: keeping time 90 days by default (7 to 3650), platform support is the platform administrator role, lines carry a short code and a plain reason, never document text{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 

@@ -2604,6 +2604,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-187",
+   "kind": "decision",
+   "title": "Log design: keeping time 90 days by default (7 to 3650), platform support is the platform administrator role, lines carry a short code and a plain reason, never document text",
+   "detail": "The default time and the support role are ours",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-142, PIP, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

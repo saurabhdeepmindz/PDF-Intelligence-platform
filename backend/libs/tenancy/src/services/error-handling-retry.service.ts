@@ -28,6 +28,7 @@ import type { AfterFailure } from '../job-rules';
 import { resumePoint } from '../job-rules';
 import type { StepCode } from '../pipeline-rules';
 import type { ErrorHandlingRetryRepository } from '../repositories/error-handling-retry';
+import type { JobLogPort } from './processing-logs.service';
 import type { JobQueuePort } from './predefined-pipelines.service';
 import type { TenantFlags } from './model-routing-fallback.service';
 import { PLATFORM_ADMIN } from './tenant-onboarding.types';
@@ -66,6 +67,8 @@ export class ErrorHandlingRetryService {
     private readonly validator: RequestValidator,
     private readonly audit: AuditPort,
     private readonly idempotency: IdempotencyPort,
+    /** Writes the lines of the processing log; none when not given. */
+    private readonly logs?: JobLogPort,
   ) {}
 
   /**
@@ -85,6 +88,9 @@ export class ErrorHandlingRetryService {
     const decision = afterFailure(attempts, retries);
     const reason = reasonFor(errorCode) as string;
     await this.repo.settle({ jobId: job.id, position: step.position, outcome: decision.action === 'retry' ? 'retry' : 'failed' });
+    const retry = decision.action === 'retry';
+    await this.logs?.record({ jobId: job.id, tenantId: job.tenantId, position: step.position, step: step.step, event: retry ? 'step.retry_scheduled' : 'step.failed', result: retry ? 'retry' : 'failed', errorCode, attempt: attempts, finishedAt: new Date() });
+    if (!retry) await this.logs?.record({ jobId: job.id, tenantId: job.tenantId, event: 'job.failed', result: 'failed', errorCode });
     await this.audit.write({ actorId: 'system', action: decision.action === 'retry' ? 'job.step_retry_scheduled' : 'job.failed', tenantId: job.tenantId, targetId: job.id, result: decision.action === 'retry' ? 'success' : 'refused',
       detail: { step: step.step, attempts, error_code: errorCode, ...(decision.action === 'retry' ? { wait_seconds: decision.waitSeconds } : {}) } });
     if (decision.action === 'fail') await this.events.raise('job.failed', { jobId: job.id, tenantId: job.tenantId, step: step.step, errorCode, reason }).catch(() => undefined);
@@ -109,6 +115,7 @@ export class ErrorHandlingRetryService {
       const again = await this.repo.resetForRerun(id);
       if (!again) return this.refuse(caller, id, 'JOB_NOT_RERUNNABLE');
       await this.audit.write({ actorId: caller.userId, action: 'job.rerun_requested', tenantId: again.tenantId, targetId: id, result: 'success', detail: { resume_from_step: resumePoint(again.steps)?.step } });
+      await this.logs?.record({ jobId: id, tenantId: again.tenantId, step: resumePoint(again.steps)?.step, event: 'job.rerun', result: 'info' });
       await this.queue.enqueue([{ jobId: id, tenantId: again.tenantId }]).catch(() => undefined);
       return { jobId: id, state: again.state, resumeFromStep: resumePoint(again.steps)?.step };
     });

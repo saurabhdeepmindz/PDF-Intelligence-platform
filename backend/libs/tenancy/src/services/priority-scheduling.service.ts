@@ -26,6 +26,7 @@ import type { FieldProblem, RequestValidator } from '@pdf/security';
 import { RERUN_RULES } from '../job-rules';
 import type { PrioritySchedulingRepository } from '../repositories/priority-scheduling';
 import { dispatchOrder } from '../scheduling-rules';
+import type { JobLogPort } from './processing-logs.service';
 import { PLATFORM_ADMIN } from './tenant-onboarding.types';
 import type { AuditPort, Caller, IdempotencyPort } from './tenant-onboarding.types';
 
@@ -55,6 +56,8 @@ export class PrioritySchedulingService {
     private readonly audit: AuditPort,
     private readonly idempotency: IdempotencyPort,
     private readonly clock: () => Date = () => new Date(),
+    /** Writes the lines of the processing log; none when not given. */
+    private readonly logs?: JobLogPort,
   ) {}
 
   /**
@@ -87,6 +90,7 @@ export class PrioritySchedulingService {
       const done = await this.repo.cancel(id);
       if (!done) return this.refuse(caller, id, 'JOB_NOT_CANCELLABLE');
       await this.audit.write({ actorId: caller.userId, action: 'job.cancelled', tenantId: done.tenantId, targetId: id, result: 'success', detail: { was } });
+      await this.logs?.record({ jobId: id, tenantId: done.tenantId, event: 'job.cancelled', result: 'info' });
       return { jobId: id, state: done.state };
     });
   }

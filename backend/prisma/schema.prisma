@@ -466,6 +466,7 @@ model Job {
   tenant          Tenant    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
   pipeline        Pipeline  @relation(fields: [pipelineId], references: [id], onDelete: Restrict)
   steps           JobStep[]
+  logs            JobLog[]
 
   @@index([tenantId, createdAt])
   @@map("jobs")
@@ -496,4 +497,24 @@ model PipelineRoutingRules {
   pipeline   Pipeline @relation(fields: [pipelineId], references: [id], onDelete: Cascade)
 
   @@map("pipeline_routing_rules")
+}
+
+model JobLog {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  jobId      String    @map("job_id") @db.Uuid
+  tenantId   String    @map("tenant_id") @db.Uuid
+  position   Int?
+  step       String?
+  event      String
+  result     String
+  errorCode  String?   @map("error_code")
+  attempt    Int?
+  startedAt  DateTime? @map("started_at") @db.Timestamptz(6)
+  finishedAt DateTime? @map("finished_at") @db.Timestamptz(6)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  job        Job       @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId, createdAt, id])
+  @@index([tenantId, createdAt])
+  @@map("job_logs")
 }

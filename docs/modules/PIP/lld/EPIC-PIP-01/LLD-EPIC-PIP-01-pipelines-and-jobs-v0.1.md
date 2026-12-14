@@ -734,3 +734,15 @@ Story US-PIP01-011 (conditional routing, server rules) was built. The skeleton f
 | ConditionalRoutingService | Read and replace rules of own or ready-made pipelines (ready-made read-only), `if_version` for safe change, `dry_run` with a sample, all or none with the audit entry, `routeFor` for workers writes the route and reason to the audit trail | AC-PIP-21, 22, 23, AC-SEC-PIP-01, 02, 04 |
 | Routes | `GET` and `PUT /api/v1/pipelines/{pipeline_id}/routing-rules` (200); rights pipelines:read and pipelines:configure | API-PIP-07, 08 |
 | Not built here | Workers, the route on the document record, logs | PIP story 012 and the worker stories |
+
+### 13.8 Release R20, Sprint S38; 14 Dec 2026
+
+Story US-PIP01-012 (processing logs) was built. The skeleton files for the service, controller, DTO and repository were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Log records | Migration: `job_logs` with checks on event, result and attempt; lines are removed with the job | AC-PIP-24, 26 |
+| `log-rules.ts` | Events and results, keeping time of a tenant (default 90 days, 7 to 3650), list questions (limit up to 200, step, result) | AC-PIP-24, 26 |
+| ProcessingLogsService | `listLogs` (own tenant, support any, reason from a fixed list), `record` (never stops the work), `purgeExpired` (audited); retry, rerun and cancel write their lines through an optional port | AC-PIP-24, 25, 26, AC-SEC-PIP-01, 02, 04 |
+| Route | `GET /api/v1/jobs/{job_id}/logs` (200); right jobs:read | API-JOB-04 |
+| Not built here | Worker lines, tenant keeping-time setting, scheduled purge, support role | Worker and settings stories |
