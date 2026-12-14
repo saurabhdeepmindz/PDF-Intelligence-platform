@@ -1,6 +1,6 @@
 # Decisions taken - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 84 rows.
+Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 85 rows.
 
 ## Taken
 
@@ -90,3 +90,4 @@ Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Status
 | DEC-141 | S17 = US-IDN01-012 encryption platform rules (no route) in Release R9; no redeploy; continuing with other stories as the owner asked | Owner asked to continue with other stories until input is needed | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-144 | S18 = US-IDN01-014 IP allow-listing (platform rules) opens Release R10; no redeploy; continuing with other stories as the owner asked | Owner asked to continue with other stories until input is needed | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-147 | S19 = US-IDN01-013 secure links (API-DOC-34, 35) completes Release R10 code; no redeploy; continuing with other stories as the owner asked | Owner asked to continue with other stories until input is needed | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-150 | S20 = US-IDN01-015 security pack of epic IDN-01 opens Release R11; no product code changed; no redeploy; continuing as the owner asked | Owner asked to continue with other stories until input is needed | Product owner | 14 Dec 2026 | G1-09 | Taken |  |

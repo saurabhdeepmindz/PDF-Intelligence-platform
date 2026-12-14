@@ -2272,6 +2272,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-141 | 14 Dec 2026 | S17 = US-IDN01-012 encryption platform rules (no route) in Release R9; no redeploy; continuing with other stories as the owner asked | Product owner | Release plan, IDN |
 | DEC-144 | 14 Dec 2026 | S18 = US-IDN01-014 IP allow-listing (platform rules) opens Release R10; no redeploy; continuing with other stories as the owner asked | Product owner | Release plan, IDN |
 | DEC-147 | 14 Dec 2026 | S19 = US-IDN01-013 secure links (API-DOC-34, 35) completes Release R10 code; no redeploy; continuing with other stories as the owner asked | Product owner | Release plan, IDN |
+| DEC-150 | 14 Dec 2026 | S20 = US-IDN01-015 security pack of epic IDN-01 opens Release R11; no product code changed; no redeploy; continuing as the owner asked | Product owner | Release plan, IDN |
 
 **Decisions pending or suggested (opened 14 Dec 2026)**
 

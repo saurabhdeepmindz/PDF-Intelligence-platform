@@ -827,3 +827,13 @@ Story US-IDN01-013 (secure links, server rules) was built. The skeleton files fo
 | SecureLinksService | Making checks the document exists for the caller's tenant, ends the link after 15 minutes unless asked (1 to 1440), is idempotent and audited first; opening checks form, then the stored record (tenant kept), then cancelled, then end time, counts the use and audits it | AC-IDN-18 to 20 |
 | Routes and errors | `POST /documents/{id}/links` needs `links:create`; `GET /links/{token}` is public; LINK_ALTERED 404, LINK_EXPIRED 410, LINK_CANCELLED 410 | API-DOC-34, 35 |
 | Not built here | Cancel route, real document lookup, key storage | Contract and later modules |
+
+### 13.9 Release R11, Sprint S20; 14 Dec 2026
+
+Story US-IDN01-015 (the epic security pack) was built as tests only. The skeleton `tests/security/idn/test_idn_security.py` in the pseudo-code mirror is kept as the design; the built pack is in the repository `tests/` folder.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| `tests/security/idn/test_idn_security.py` | One parametrised sweep over 14 operations for each caller type plus input, size and error-shape cases and one journey | AC-SEC-IDN-01 to 04 |
+| Skipped cases | 429 and audit read-back, each with a named owner | Pending since the TEN pack |
+| Not built here | Key endpoints API-ACC-09 to 12 | Epic DEV-01 |
