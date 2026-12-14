@@ -1568,6 +1568,48 @@
    "owner": "",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-113",
+   "kind": "decision",
+   "title": "{blue}Isolation tier is set by the platform administrator; changing it is allowed only while the tenant is being set up; descriptions of the three tiers as written in the API{/blue}",
+   "detail": "Built in release R4 sprint S08 (US-TEN01-008); contract names no body field (isolation_tier)",
+   "status": "Suggested",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "API-TEN-12, tenants.isolation_tier, console",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-114",
+   "kind": "open",
+   "title": "How a tenant that already holds data moves to another isolation tier (planned, tested move with no loss of data, AC-TEN-13), who approves it, and proof that features behave the same in every tier (AC-TEN-14)",
+   "detail": "Needs a move job, the dedicated database and deployment set-up, and the features; until then the API refuses the change with TIER_MOVE_NOT_ALLOWED",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-156.3, FR-156.4, HLD section 14",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-115",
+   "kind": "decision",
+   "title": "Sprint S08 = US-TEN01-008 isolation tiers in Release R4; no redeploy",
+   "detail": "Owner said go ahead with S08, no redeploy",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "Release plan",
+   "owner": "",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

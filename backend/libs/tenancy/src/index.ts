@@ -31,3 +31,5 @@ export * from './repositories/sub-tenants-workspaces';
 export { SubTenantsWorkspacesService } from './services/sub-tenants-workspaces.service';
 export { WORKSPACE_FIELD_RULES, WORKSPACE_KINDS, PARENT_KIND, placementProblem } from './workspace-rules';
 export type { WorkspaceKind } from './workspace-rules';
+export { IsolationTiersService } from './services/isolation-tiers.service';
+export { ISOLATION_TIERS, TIER_DESCRIPTIONS, ISOLATION_TIER_FIELD_RULES } from './isolation-tier-rules';

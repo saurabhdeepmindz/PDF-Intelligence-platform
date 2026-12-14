@@ -87,9 +87,11 @@ describeWithDatabase('PrismaTenantOnboardingRepository', () => {
       cursor = page.nextCursor;
     } while (cursor);
     expect(new Set(seen).size).toBe(seen.length);
-    const total = await db.tenant.count();
-    expect(seen.length).toBe(total);
-  });
+    // Other test files add tenants to the same database while this one pages, so the check is: the five made here are all seen, once each.
+    const mine = await db.tenant.findMany({ where: { name: { startsWith: tag } }, select: { id: true } });
+    expect(mine).toHaveLength(5);
+    for (const m of mine) expect(seen).toContain(m.id);
+  }, 60_000); // the shared test database grows with every contract-test run, and this test pages through all of it two rows at a time
 
   it('onlyId limits the read to one tenant (what a tenant administrator sees)', async () => {
     const a = await repo.inTransaction((tx) => repo.save(tx, fresh()));
