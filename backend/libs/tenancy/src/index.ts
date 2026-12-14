@@ -38,7 +38,12 @@ export { BringYourOwnKeysModelsService } from './services/bring-your-own-keys-mo
 export type { KeyView } from './services/bring-your-own-keys-models.service';
 export { KEY_FIELD_RULES, checkKeyRequest, keyProblem, maskRef, withdrawalImpact } from './key-rules';
 export type { KeyPurpose, KeyAction, KeyRequest } from './key-rules';
-export type { KeyServicePort } from './services/tenant-onboarding.types';
 export { DataResidencyService } from './services/data-residency.service';
 export { ON_PREMISE, residencyOf, REGION_FIELD_RULES } from './region-rules';
 export type { ResidencyView } from './region-rules';
+export * from './repositories/multi-provider-support';
+export { MultiProviderSupportService } from './services/multi-provider-support.service';
+export type { ProviderProbePort, ProviderView, ProviderTestResult } from './services/multi-provider-support.service';
+export { PROVIDER_FIELD_RULES, PROVIDER_KINDS, PROVIDER_ADAPTERS, MAX_PROVIDERS, endpointProblem, checkProviderBody, maskKeyRef } from './ai-provider-rules';
+export type { ProviderKind, ProviderAdapter, ProviderInput } from './ai-provider-rules';
+export type { KeyServicePort } from './services/tenant-onboarding.types';

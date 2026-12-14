@@ -2212,6 +2212,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-159",
+   "kind": "decision",
+   "title": "AI provider design: platform-wide providers managed by the platform administrator; connectors openai, anthropic, openai_compatible; 50 providers at most; cloud address https on a public host; local address may be private; key kept only as a reference; test reports ok, unreachable or refused within 10 seconds",
+   "detail": "The story does not fix these values; ours. Built on stand-ins",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-167, AIG, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-160",
+   "kind": "open",
+   "title": "AI providers: may a tenant register its own provider (the data dictionary allows tenant or platform scope), and which models and prices go with each provider",
+   "detail": "Providers are platform-wide in this build",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "AIG, TEN",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

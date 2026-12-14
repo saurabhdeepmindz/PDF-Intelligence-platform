@@ -23,7 +23,7 @@ export interface TestTokens { admin: string; tenant: string }
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const ADMIN_USER = '00000000-0000-4000-8000-0000000000a3';
 const TENANT_USER = '00000000-0000-4000-8000-0000000000a4';
-const ADMIN_RIGHTS = ['tenant:create', 'tenant:read', 'tenant:suspend', 'tenant:reactivate', 'tenant:delete', 'tenant:update', 'tenant:isolation', 'tenant:keys', 'tenant:region', 'session:read'] as const;
+const ADMIN_RIGHTS = ['tenant:create', 'tenant:read', 'tenant:suspend', 'tenant:reactivate', 'tenant:delete', 'tenant:update', 'tenant:isolation', 'tenant:keys', 'tenant:region', 'session:read', 'ai:read', 'ai:manage'] as const;
 const sameText = (a: string, b: string): boolean => timingSafeEqual(createHash('sha256').update(a).digest(), createHash('sha256').update(b).digest());
 
 /**

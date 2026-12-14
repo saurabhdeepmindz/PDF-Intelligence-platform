@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 64 rows (34 pending, 30 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 66 rows (35 pending, 31 suggested).
 
 ## Design decisions
 
@@ -31,6 +31,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-142 | {blue}Encryption design: AES-256-GCM with a 32-byte key, a label of tenant and purpose bound into the seal, one active key and earlier keys that still open, rotation by sealing again, one plain failure when opening fails{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-145 | {blue}Network allow-list design: allowed_networks in the sign-in settings (50 at most, empty means off), a list excluding the saver needs confirm_lockout, platform administrator not limited, refusals audited with the address, the gate fails closed{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-148 | {blue}Secure link design: signed text v1.key.payload.signature (HMAC-SHA-256), 15 minute default and 1440 minute limit, purposes download and preview, a refused link names its reason (altered 404, expired 410, cancelled 410), each use counted and audited without the link text{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-159 | {blue}AI provider design: platform-wide providers managed by the platform administrator; connectors openai, anthropic, openai_compatible; 50 providers at most; cloud address https on a public host; local address may be private; key kept only as a reference; test reports ok, unreachable or refused within 10 seconds{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 
@@ -85,4 +86,5 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-146 | Network allow-list needs a trusted proxy setting to read the real address behind Railway or AWS, and an operator recovery for a tenant that locked itself out | Pending |  |  | G1-09 | Product owner |  |
 | DEC-149 | Secure links: the contract has no route to cancel a link, the document lookup is a test-mode stand-in until the DOC module, and the signing key is made at start-up (links die on restart) until the key store decision | Pending |  |  | G1-09 | Product owner |  |
 | DEC-158 | Go / no-go for releases R1 to R11: table with a recommendation and a reason per release sent to the owner on 14 Dec 2026 | Pending |  |  | G1-09 | Product owner |  |
+| DEC-160 | AI providers: may a tenant register its own provider (the data dictionary allows tenant or platform scope), and which models and prices go with each provider | Pending |  |  | G1-09 | Product owner |  |
 

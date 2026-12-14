@@ -18,12 +18,12 @@ import { HttpRouter } from './http-router';
 import type { ApiAnswer, ApiCall } from './api-failure';
 
 const ID = '11111111-1111-4111-8111-111111111111';
-type Method = 'create' | 'list' | 'get' | 'suspend' | 'reactivate' | 'requestDeletion' | 'cancelDeletion' | 'getCurrentTenant' | 'updateCurrentTenant' | 'createTenantExport' | 'updateTenant' | 'setIsolationTier' | 'setTenantKeys' | 'setTenantRegion' | 'exchangeCredentials' | 'listRoles' | 'listPermissions' | 'getHostRoleMap' | 'setHostRoleMap' | 'createSignedLink' | 'downloadByLink' | 'getCurrentUser' | 'getSecuritySettings' | 'setSecuritySettings' | 'createRole' | 'updateRole' | 'deleteRole' | 'listUsers' | 'getUser' | 'setUserRoles' | 'listWorkspaces' | 'createWorkspace' | 'updateWorkspace' | 'deleteWorkspace';
+type Method = 'create' | 'list' | 'get' | 'suspend' | 'reactivate' | 'requestDeletion' | 'cancelDeletion' | 'getCurrentTenant' | 'updateCurrentTenant' | 'createTenantExport' | 'updateTenant' | 'setIsolationTier' | 'setTenantKeys' | 'setTenantRegion' | 'exchangeCredentials' | 'listRoles' | 'listPermissions' | 'getHostRoleMap' | 'setHostRoleMap' | 'createSignedLink' | 'downloadByLink' | 'getCurrentUser' | 'getSecuritySettings' | 'setSecuritySettings' | 'createRole' | 'updateRole' | 'deleteRole' | 'listUsers' | 'getUser' | 'setUserRoles' | 'listWorkspaces' | 'createWorkspace' | 'updateWorkspace' | 'deleteWorkspace' | 'listAiProviders' | 'registerAiProvider' | 'updateAiProvider' | 'deleteAiProvider' | 'testAiProvider';
 
 function build(environment = 'test') {
   const calls: Array<{ method: Method; call: ApiCall }> = [];
   const answer = (): ApiAnswer => ({ status: 200, body: { data: 'ok' } });
-  const controller = Object.fromEntries((['create', 'list', 'get', 'suspend', 'reactivate', 'requestDeletion', 'cancelDeletion', 'getCurrentTenant', 'updateCurrentTenant', 'createTenantExport', 'updateTenant', 'setIsolationTier', 'setTenantKeys', 'setTenantRegion', 'exchangeCredentials', 'listRoles', 'listPermissions', 'getHostRoleMap', 'setHostRoleMap', 'createSignedLink', 'downloadByLink', 'getCurrentUser', 'getSecuritySettings', 'setSecuritySettings', 'createRole', 'updateRole', 'deleteRole', 'listUsers', 'getUser', 'setUserRoles', 'listWorkspaces', 'createWorkspace', 'updateWorkspace', 'deleteWorkspace'] as Method[])
+  const controller = Object.fromEntries((['create', 'list', 'get', 'suspend', 'reactivate', 'requestDeletion', 'cancelDeletion', 'getCurrentTenant', 'updateCurrentTenant', 'createTenantExport', 'updateTenant', 'setIsolationTier', 'setTenantKeys', 'setTenantRegion', 'exchangeCredentials', 'listRoles', 'listPermissions', 'getHostRoleMap', 'setHostRoleMap', 'createSignedLink', 'downloadByLink', 'getCurrentUser', 'getSecuritySettings', 'setSecuritySettings', 'createRole', 'updateRole', 'deleteRole', 'listUsers', 'getUser', 'setUserRoles', 'listWorkspaces', 'createWorkspace', 'updateWorkspace', 'deleteWorkspace', 'listAiProviders', 'registerAiProvider', 'updateAiProvider', 'deleteAiProvider', 'testAiProvider'] as Method[])
     .map((m) => [m, async (call: ApiCall) => { calls.push({ method: m, call }); return answer(); }])) as unknown as ConstructorParameters<typeof HttpRouter>[0];
   const router = new HttpRouter(controller, environment);
   const server = http.createServer((q, r) => { void router.handle(q, r); });
@@ -60,6 +60,11 @@ describe('HttpRouter', () => {
     ['PUT', `/api/v1/tenants/${ID}/region`, 'setTenantRegion'],
     ['POST', '/api/v1/access/token', 'exchangeCredentials'],
     ['GET', '/api/v1/access/permissions', 'listPermissions'],
+    ['GET', '/api/v1/ai/providers', 'listAiProviders'],
+    ['POST', '/api/v1/ai/providers', 'registerAiProvider'],
+    ['PATCH', `/api/v1/ai/providers/${ID}`, 'updateAiProvider'],
+    ['DELETE', `/api/v1/ai/providers/${ID}`, 'deleteAiProvider'],
+    ['POST', `/api/v1/ai/providers/${ID}/test`, 'testAiProvider'],
     ['GET', '/api/v1/access/me', 'getCurrentUser'],
     ['GET', '/api/v1/access/security-settings', 'getSecuritySettings'],
     ['PUT', '/api/v1/access/security-settings', 'setSecuritySettings'],

@@ -26,7 +26,7 @@ describeWithDatabase('tenants table (migration)', () => {
   beforeAll(async () => {
     db = createDatabaseClient(TEST_DATABASE_URL as string);
     await db.$connect();
-    await db.plan.upsert({ where: { id: planId }, update: {}, create: { id: planId, code: 'test-plan', name: 'Test plan' } });
+    await db.plan.upsert({ where: { id: planId }, update: {}, create: { id: planId, code: 'migration-plan', name: 'Migration plan' } });
   });
   afterAll(async () => { await db.tenant.deleteMany({ where: { createdBy: planId } }); await db.$disconnect(); });
 

@@ -643,3 +643,18 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+## 13. Differences found while building
+
+Each built story adds a section here: what was added or decided that the design above did not fix, and what was not built. Built on stand-ins: no real call to a model provider is made, and no real provider key is used.
+
+### 13.1 Release R12, Sprint S21; 14 Dec 2026
+
+Story US-AIG01-004 (multi-provider support, server rules) was built. The skeleton files for the service, controller, DTO and repository were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Table `ai_providers` | New migration: name (unique), kind (cloud or local), connector, address, key reference, enabled, health and time, with database checks for kind, connector and a local address | AC-AIG-01, 03 |
+| `ai-provider-rules.ts` | Connectors openai, anthropic, openai_compatible (more by plug-in); cloud needs a key and a public https address; local needs an address and may be private but not the machine itself or the metadata address; 50 providers at most | AC-AIG-01, AC-SEC-PADM-10-05 |
+| MultiProviderSupportService | Platform administrator only; key stored in the key service and only its reference saved; a failed save withdraws the new key; a replaced or removed key is withdrawn after the save; idempotent and audited; the test asks the gateway port within a time limit and reports ok, unreachable or refused | AC-AIG-02, 03, AC-SEC-PADM-10-03, 04 |
+| Routes and errors | `/api/v1/ai/providers` (GET, POST), `/{provider_id}` (PATCH, DELETE), `/{provider_id}/test` (POST); rights ai:read and ai:manage; PROVIDER_NOT_FOUND 404, PROVIDER_NAME_TAKEN 422, PROVIDER_LIMIT_REACHED 422 | API-AIG-01 to 05 |
+| Not built here | Real provider call, tenant-held providers, routing protection | Gateway and routing stories |

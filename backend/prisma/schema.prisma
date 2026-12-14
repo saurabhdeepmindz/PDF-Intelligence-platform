@@ -239,3 +239,21 @@ model SecureLink {
   @@index([tenantId, documentId])
   @@map("secure_links")
 }
+
+model AiProvider {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name            String    @unique
+  kind            String
+  adapter         String
+  baseUrl         String?   @map("base_url")
+  keyRef          String?   @map("key_ref")
+  enabled         Boolean   @default(true)
+  health          String?
+  healthCheckedAt DateTime? @map("health_checked_at") @db.Timestamptz(6)
+  createdBy       String    @map("created_by") @db.Uuid
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedBy       String    @map("updated_by") @db.Uuid
+  updatedAt       DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  @@map("ai_providers")
+}
