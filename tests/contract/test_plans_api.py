@@ -2,6 +2,7 @@
 @file    test_plans_api.py
 @module  EPIC-USG-01 Usage metering, plans, quotas and billing export
 @description Contract tests of plans and entitlements (API-USG-01, API-USG-02, API-USG-03) against the running API in test mode.
+             The cap of 50 plans is raised in test mode (the test database keeps every plan its runs made); the cap itself is proven in the service tests.
 @story   US-USG01-006
 @ac      AC-USG-05, AC-SEC-PADM-15-01, AC-SEC-PADM-15-02, AC-SEC-PADM-15-03, AC-SEC-PADM-15-04
 """

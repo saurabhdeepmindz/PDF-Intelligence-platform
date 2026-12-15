@@ -96,6 +96,17 @@ describe('setTenantQuota (API-USG-05)', () => {
   });
 });
 
+describe('use shown in the quota', () => {
+  it('fills in the use of this month where the measure is counted, and leaves the rest empty', async () => {
+    const s = build({ documents_per_month: 100, storage_gb: 10, api_requests_per_minute: 60 });
+    const svc = new QuotasLimitsService(s.repo, { limitsOf: async () => ({ documents_per_month: 100, storage_gb: 10, api_requests_per_minute: 60 }) }, new RequestValidator(), { write: async () => undefined }, idem, { warn: async () => undefined },
+      { totals: async () => ({ documents: 42, storage_mb: 1500 }) }, () => new Date('2026-12-14T10:00:00Z'));
+    const q = await svc.getTenantQuota(ADMIN, { tenant_id: T1.tenantId });
+    expect(Object.fromEntries(q.limits.map((l) => [l.key, l.used]))).toEqual({ documents_per_month: 42, storage_gb: 2, api_requests_per_minute: null });
+    expect((await svc.limitsFor(T1.tenantId)).every((l) => !('used' in l))).toBe(true);
+  });
+});
+
 describe('checkUse', () => {
   it('lets use below the limits go on without a warning', async () => {
     const s = build();

@@ -2,7 +2,7 @@
 @file    test_quota_api.py
 @module  EPIC-USG-01 Usage metering, plans, quotas and billing export
 @description Contract tests of quotas and limits (API-USG-04, API-USG-05) against the running API in test mode.
-             The use so far is empty until metering is built, so the limits are checked here without use.
+             Nothing counts yet (the workers and the intake are not built), so the use is zero.
 @story   US-USG01-005
 @ac      AC-USG-03, AC-USG-04, AC-SEC-USG-01, AC-SEC-USG-02, AC-SEC-USG-04
 """
@@ -33,7 +33,7 @@ def test_TC_USG01_005_C01_the_limits_of_the_plan_are_shown_with_a_default_soft_l
     assert set(d) == {"tenant_id", "limits", "updated_at"} and d["tenant_id"] == t and d["updated_at"] is None
     by = {x["limit"]: x for x in d["limits"]}
     assert set(by["storage_gb"]) == LINE
-    assert (by["storage_gb"]["hard"], by["storage_gb"]["soft"], by["storage_gb"]["hard_source"], by["storage_gb"]["used"]) == (10, 8, "plan", None)
+    assert (by["storage_gb"]["hard"], by["storage_gb"]["soft"], by["storage_gb"]["hard_source"], by["storage_gb"]["used"]) == (10, 8, "plan", 0)
 
 
 def test_TC_USG01_005_C02_limits_set_for_one_tenant_win_over_the_plan_and_can_be_cleared(api):

@@ -62,6 +62,8 @@ export class PlansEntitlementsService implements EntitlementPort {
     private readonly audit: AuditPort,
     private readonly idempotency: IdempotencyPort,
     private readonly clock: () => Date = () => new Date(),
+    /** The most plans the platform keeps; only the test environment, whose database keeps every plan its tests made, raises it. */
+    private readonly maxPlans: number = MAX_PLANS,
   ) {}
 
   /**
@@ -98,7 +100,7 @@ export class PlansEntitlementsService implements EntitlementPort {
     return this.once(caller, 'create', key, async () => {
       const made = await this.repo.inTransaction(async (tx) => {
         if (await this.repo.codeTaken(req.code, tx)) await this.refuse(caller, 'PLAN_CODE_TAKEN');
-        if ((await this.repo.count(tx)) >= MAX_PLANS) await this.refuse(caller, 'PLAN_LIMIT_REACHED');
+        if ((await this.repo.count(tx)) >= this.maxPlans) await this.refuse(caller, 'PLAN_LIMIT_REACHED');
         const plan = await this.repo.create(tx, { code: req.code, name: req.name, features: req.features, limits: req.limits, actorId: caller.userId });
         await this.record(caller, 'plan.created', { plan_id: plan.id, code: plan.code });
         return plan;

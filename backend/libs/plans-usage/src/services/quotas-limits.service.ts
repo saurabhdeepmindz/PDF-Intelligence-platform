@@ -27,6 +27,8 @@ import type { AuditPort, Caller, IdempotencyPort } from '@pdf/tenancy';
 import { decideUse, effectiveLimits, overrideProblems, checkQuotaBody } from '../quota-rules';
 import type { EffectiveLimit, UseDecision } from '../quota-rules';
 import type { LimitKey, Limits } from '../plan-rules';
+import { LIMIT_OF, periodOf } from '../metering-rules';
+import type { UsageTotalsPort } from '../metering-rules';
 import type { QuotasLimitsRepository } from '../repositories/quotas-limits';
 
 export interface QuotaView { tenantId: string; limits: (EffectiveLimit & { used: number | null })[]; updatedAt?: Date }
@@ -63,6 +65,9 @@ export class QuotasLimitsService {
     private readonly audit: AuditPort,
     private readonly idempotency: IdempotencyPort,
     private readonly alerts: QuotaAlertPort,
+    /** The records of the metering; without them the use is not shown. */
+    private readonly usage?: UsageTotalsPort,
+    private readonly clock: () => Date = () => new Date(),
   ) {}
 
   /**
@@ -129,9 +134,20 @@ export class QuotasLimitsService {
     return this.repo.tenantExists(id);
   }
 
+  /** The limits that count for a tenant, with the use of this month where the measure is counted. */
+  async limitsFor(tenantId: string): Promise<EffectiveLimit[]> {
+    return (await this.viewOf(tenantId)).limits.map(({ used: _used, ...limit }) => limit);
+  }
+
   private async viewOf(tenantId: string): Promise<QuotaView> {
     const [plan, row] = await Promise.all([this.plans.limitsOf(tenantId), this.repo.find(tenantId)]);
-    return { tenantId, limits: effectiveLimits(plan, row?.overrides ?? {}).map((l) => ({ ...l, used: null })), updatedAt: row?.updatedAt };
+    const period = periodOf(undefined, this.clock());
+    const totals = this.usage ? await this.usage.totals({ tenantId, from: period.from, to: period.to }) : undefined;
+    const usedOf = (key: LimitKey): number | null => {
+      const metric = (Object.entries(LIMIT_OF) as [keyof typeof LIMIT_OF, { key: LimitKey; perUnit: number }][]).find(([, m]) => m.key === key);
+      return totals && metric ? Math.ceil((totals[metric[0]] ?? 0) / metric[1].perUnit) : null;
+    };
+    return { tenantId, limits: effectiveLimits(plan, row?.overrides ?? {}).map((l) => ({ ...l, used: usedOf(l.key) })), updatedAt: row?.updatedAt };
   }
 
   private async refuse(caller: Caller, code: string, tenantId?: string): Promise<never> {

@@ -48,6 +48,7 @@ model Tenant {
   pipelines           Pipeline[]
   jobs                Job[]
   quota               TenantQuota?
+  usageRecords        UsageRecord[]
   prompts             Prompt[]
   aiCalls             AiCall[]
   aiCache             AiCache[]
@@ -550,4 +551,20 @@ model TenantQuota {
   tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   @@map("tenant_quotas")
+}
+
+model UsageRecord {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId   String   @map("tenant_id") @db.Uuid
+  metric     String
+  quantity   Int
+  sourceType String   @map("source_type")
+  sourceId   String   @map("source_id")
+  occurredAt DateTime @map("occurred_at") @db.Timestamptz(6)
+  recordedAt DateTime @default(now()) @map("recorded_at") @db.Timestamptz(6)
+  tenant     Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@unique([tenantId, metric, sourceType, sourceId])
+  @@index([tenantId, occurredAt])
+  @@map("usage_records")
 }

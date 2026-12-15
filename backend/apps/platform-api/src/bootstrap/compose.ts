@@ -38,7 +38,8 @@ import { ConditionalRoutingController } from '../controllers/tenancy/conditional
 import { ProcessingLogsController } from '../controllers/tenancy/processing-logs.controller';
 import { HealthStatusViewController } from '../controllers/admin-console-api/health-status-view.controller';
 import { HealthStatusViewService, PrismaHealthStatusViewRepository } from '@pdf/admin-console-api';
-import { PlansEntitlementsService, PrismaPlansEntitlementsRepository, PrismaQuotasLimitsRepository, QuotasLimitsService } from '@pdf/plans-usage';
+import { PlansEntitlementsService, PrismaPlansEntitlementsRepository, PrismaQuotasLimitsRepository, QuotasLimitsService, PrismaUsageMeteringRepository, UsageMeteringService } from '@pdf/plans-usage';
+import { UsageMeteringController } from '../controllers/plans-usage/usage-metering.controller';
 import { QuotasLimitsController } from '../controllers/plans-usage/quotas-limits.controller';
 import { PlansEntitlementsController } from '../controllers/plans-usage/plans-entitlements.controller';
 import { ConfigurablePipelinesController } from '../controllers/tenancy/configurable-pipelines.controller';
@@ -143,10 +144,14 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   const twentyFifth = new ProcessingLogsController(guard, logsService);
   // The notification channel is not built yet: alerts go nowhere until it is.
   const twentySixth = new HealthStatusViewController(guard, new HealthStatusViewService(new PrismaHealthStatusViewRepository(input.db), new RequestValidator(), audit, { raise: async () => undefined }));
-  const plansService = new PlansEntitlementsService(new PrismaPlansEntitlementsRepository(input.db), new RequestValidator(), audit, idempotency);
+  const plansService = new PlansEntitlementsService(new PrismaPlansEntitlementsRepository(input.db), new RequestValidator(), audit, idempotency, () => new Date(), input.environment === 'test' ? 100_000 : undefined);
   const twentySeventh = new PlansEntitlementsController(guard, plansService);
   // Warnings need the notification channel, which is not built yet: they go nowhere until it is.
-  const twentyEighth = new QuotasLimitsController(guard, new QuotasLimitsService(new PrismaQuotasLimitsRepository(input.db), plansService, new RequestValidator(), audit, idempotency, { warn: async () => undefined }));
+  const usageRecords = new PrismaUsageMeteringRepository(input.db);
+  const quotasService = new QuotasLimitsService(new PrismaQuotasLimitsRepository(input.db), plansService, new RequestValidator(), audit, idempotency, { warn: async () => undefined }, usageRecords);
+  const twentyEighth = new QuotasLimitsController(guard, quotasService);
+  // Nothing counts yet: the workers and the intake call `record` of this service when they are built.
+  const twentyNinth = new UsageMeteringController(guard, new UsageMeteringService(usageRecords, quotasService, new RequestValidator(), audit));
   return new HttpRouter({
     create: (c) => first.create(c), list: (c) => first.list(c), get: (c) => first.get(c), suspend: (c) => first.suspend(c), reactivate: (c) => first.reactivate(c),
     requestDeletion: (c) => first.requestDeletion(c), cancelDeletion: (c) => first.cancelDeletion(c),
@@ -157,7 +162,7 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
     getAiCost: (c) => sixteenth.getAiCost(c),
     listPipelines: (c) => nineteenth.listPipelines(c), getPipeline: (c) => nineteenth.getPipeline(c), runPipeline: (c) => nineteenth.runPipeline(c),
     configurePipeline: (c) => twentieth.configurePipeline(c), copyPipeline: (c) => twentieth.copyPipeline(c),
-    listJobs: (c) => twentyFirst.listJobs(c), getJob: (c) => twentyFirst.getJob(c), rerunJob: (c) => twentySecond.rerunJob(c), cancelJob: (c) => twentyThird.cancelJob(c), listJobLogs: (c) => twentyFifth.listJobLogs(c), getPlatformHealth: (c) => twentySixth.getPlatformHealth(c), listPlans: (c) => twentySeventh.listPlans(c), createPlan: (c) => twentySeventh.createPlan(c), changePlan: (c) => twentySeventh.changePlan(c), getTenantQuota: (c) => twentyEighth.getTenantQuota(c), setTenantQuota: (c) => twentyEighth.setTenantQuota(c), getRoutingRules: (c) => twentyFourth.getRoutingRules(c), setRoutingRules: (c) => twentyFourth.setRoutingRules(c),
+    listJobs: (c) => twentyFirst.listJobs(c), getJob: (c) => twentyFirst.getJob(c), rerunJob: (c) => twentySecond.rerunJob(c), cancelJob: (c) => twentyThird.cancelJob(c), listJobLogs: (c) => twentyFifth.listJobLogs(c), getPlatformHealth: (c) => twentySixth.getPlatformHealth(c), listPlans: (c) => twentySeventh.listPlans(c), createPlan: (c) => twentySeventh.createPlan(c), changePlan: (c) => twentySeventh.changePlan(c), getTenantQuota: (c) => twentyEighth.getTenantQuota(c), setTenantQuota: (c) => twentyEighth.setTenantQuota(c), getUsageSummary: (c) => twentyNinth.getUsageSummary(c), getRoutingRules: (c) => twentyFourth.getRoutingRules(c), setRoutingRules: (c) => twentyFourth.setRoutingRules(c),
     getGuardrails: (c) => eighteenth.getGuardrails(c), setGuardrails: (c) => eighteenth.setGuardrails(c),
     listGoldenSets: (c) => seventeenth.listGoldenSets(c), createGoldenSet: (c) => seventeenth.createGoldenSet(c), runEvaluation: (c) => seventeenth.runEvaluation(c),
     listPrompts: (c) => fifteenth.listPrompts(c), createPromptVersion: (c) => fifteenth.createPromptVersion(c), approvePromptVersion: (c) => fifteenth.approvePromptVersion(c),

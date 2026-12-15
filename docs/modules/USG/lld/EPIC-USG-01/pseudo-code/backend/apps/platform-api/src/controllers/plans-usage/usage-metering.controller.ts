@@ -3,52 +3,52 @@
  * @module  EPIC-USG-01 Usage metering, plans, quotas and billing export
  *
  * @description
- * Receives the calls of this epic and hands each to its service. In plain words: this is the front door of the operation: it takes the request and passes it on.
+ * Receives the usage call and answers in the standard shape. In plain words: the front door of usage metering; it only passes the call on.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-USG-01-usage-quotas-and-billing-v0.1.md
  * @lld-file      docs/modules/USG/lld/EPIC-USG-01/LLD-EPIC-USG-01-usage-quotas-and-billing-v0.1.md
  * @pseudo-source docs/modules/USG/lld/EPIC-USG-01/pseudo-code/backend/apps/platform-api/src/controllers/plans-usage/usage-metering.controller.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-USG01-004
- * @subtask ST-USG01-004-BE-01
+ * @story    US-USG01-004
+ * @ac       AC-SEC-PADM-16-01, AC-SEC-PADM-16-02, AC-SEC-PADM-16-03, AC-SEC-PADM-16-04, AC-SEC-TADM-16-01, AC-SEC-TADM-16-02
+ * @contract API-USG-06
+ * @subtask  ST-USG01-004-BE-01
  */
+
+
+import type { UsageMeteringService } from '@pdf/plans-usage';
+import type { Caller } from '@pdf/tenancy';
+import type { Session } from '../../guards/access.guard';
+import { UsageMeteringDto as Dto } from '../../dtos/plans-usage/usage-metering.dto';
+import { failureAnswer } from '../../http/api-failure';
+import type { ApiAnswer, ApiCall } from '../../http/api-failure';
+import type { GuardPort } from '../tenancy/tenant-level-configuration.controller';
 
 /**
  * UsageMeteringController
- * Receives the calls of this epic and hands each to its service.
- * In plain words: this is the front door of the operation: it takes the request and passes it on.
+ * Receives the call of the story and answers in the standard shape.
  *
- * @rtm      epic EPIC-USG-01; stories US-USG01-004; workflows W29, W30; frd FR-181.1, FR-181.2, FR-181.3, FR-181.4; contracts API-USG-06
+ * @rtm      epic EPIC-USG-01; stories US-USG01-004; workflows W29, W30; frd FR-181; contracts API-USG-06
  * @story    US-USG01-004
  * @contract API-USG-06
- * @ac       AC-USG-01, AC-USG-02, AC-SEC-PADM-16-01, AC-SEC-PADM-16-02, AC-SEC-PADM-16-03, AC-SEC-PADM-16-04, AC-SEC-PADM-16-05, AC-SEC-PADM-16-07, AC-SEC-TADM-16-01, AC-SEC-TADM-16-02, AC-SEC-TADM-16-03, AC-SEC-TADM-16-04
+ * @ac       AC-SEC-PADM-16-01, AC-SEC-TADM-16-01
  */
 export class UsageMeteringController {
-  /**
-   * Get usage summary.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "get usage summary".
-   *
-   * @story    US-USG01-004
-   * @subtask  ST-USG01-004-BE-01
-   * @contract API-USG-06
-   * @ac       AC-USG-01, AC-USG-02
-   * @dependencies UsageMeteringService.getUsageSummary
-   * @route    GET /api/v1/usage/summary
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  getUsageSummary(input: unknown): unknown {
-    // TODO: Route and guards come from GET /api/v1/usage/summary (API-USG-06)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `getUsageSummary` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
-  }
+  constructor(private readonly guard: GuardPort, private readonly service: UsageMeteringService) {}
 
+  /** GET /api/v1/usage/summary (API-USG-06), right usage:read. */
+  async getUsageSummary(call: ApiCall): Promise<ApiAnswer> {
+    try {
+      const who = (await this.guard.canActivate({ method: call.method, path: call.path, credential: call.credential, permission: 'usage:read' })) as Session as Caller;
+      return { status: 200, body: { data: Dto.toResponse(await this.service.getUsageSummary(who, call.query ?? {})) } };
+    } catch (e) {
+      return failureAnswer(e, call.requestId);
+    }
+  }
 }

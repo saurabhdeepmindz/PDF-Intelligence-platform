@@ -60,10 +60,12 @@ describe('createPlan (API-USG-02)', () => {
     expect(b.id).toBe(a.id);
     expect(s.repo.plans.size).toBe(1);
   });
-  it('stops at the most plans allowed', async () => {
+  it('stops at the most plans allowed, and a service made with a higher limit goes on', async () => {
     const s = build();
     for (let i = 0; i < 50; i++) await s.service.createPlan(ADMIN, { code: `p${i}`, name: `Plan ${i}` });
     expect(await code(s.service.createPlan(ADMIN, { code: 'one-more', name: 'One more' }))).toBe('PLAN_LIMIT_REACHED');
+    const roomy = new PlansEntitlementsService(s.repo, new RequestValidator(), { write: async () => undefined }, idem, () => now, 51);
+    expect((await roomy.createPlan(ADMIN, { code: 'one-more', name: 'One more' })).code).toBe('one-more');
   });
 });
 
