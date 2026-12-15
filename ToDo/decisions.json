@@ -2660,6 +2660,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-191",
+   "kind": "decision",
+   "title": "Quota design: hard and soft limit per measure, soft default 80 percent of hard, the tenant value wins over the plan, only the platform administrator writes, a tenant administrator reads its own, a hard limit stops new use only",
+   "detail": "The soft default and who may write are ours",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-182, USG, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

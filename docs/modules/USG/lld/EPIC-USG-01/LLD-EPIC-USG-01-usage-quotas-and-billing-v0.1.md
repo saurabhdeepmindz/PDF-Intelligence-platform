@@ -506,3 +506,15 @@ Story US-USG01-006 (plans and entitlements, server rules) was built. The skeleto
 | PlansEntitlementsService | `listPlans`, `createPlan`, `changePlan` (audited, repeat-safe), `requireFeature` and `limitsOf` for other modules | AC-USG-05, AC-SEC-PADM-15-01 to 04 |
 | Routes | `GET` and `POST /api/v1/usage/plans`, `PATCH /api/v1/usage/plans/{plan_id}`; rights plans:read, plans:write | API-USG-01, 02, 03 |
 | Not built here | Moving a tenant to a plan, calls of the check from other modules, screens | Tenant, module and screen stories |
+
+### 13.2 Release R22, Sprint S42; 14 Dec 2026
+
+Story US-USG01-005 (quotas and limits, server rules) was built. The skeleton files for the service, controller, DTO and repository were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Quota records | Migration: `tenant_quotas` (one row per tenant, own limits, removed with the tenant) | AC-USG-03, AC-SEC-USG-04 |
+| `quota-rules.ts` | Body check, tenant value over plan value, soft limit 80 percent by default, judging a new request | AC-USG-03, 04 |
+| QuotasLimitsService | `getTenantQuota`, `setTenantQuota` (one transaction, audited, repeat-safe), `checkUse` (refuses past the hard limit with the way to raise it, warns at the soft limit) | AC-USG-03, 04, AC-SEC-USG-01 to 04 |
+| Routes | `GET` and `PUT /api/v1/usage/tenants/{tenant_id}/quota`; rights quota:read, quota:write | API-USG-04, 05 |
+| Not built here | Use counting, calls of the check from intake, warning channel, screens | Metering, intake and screen stories |

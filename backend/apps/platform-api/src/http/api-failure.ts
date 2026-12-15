@@ -82,6 +82,7 @@ const KNOWN: Record<string, { status: number; code: string; message: string; fie
   PLAN_CODE_TAKEN: { status: 422, code: 'PLAN_CODE_TAKEN', message: 'Another plan already uses this code.', field: { name: 'code', message: 'is already used' } },
   PLAN_LIMIT_REACHED: { status: 422, code: 'PLAN_LIMIT_REACHED', message: 'The platform already holds the most plans it allows.', field: { name: 'code', message: 'the limit of plans is reached' } },
   PLAN_IN_USE: { status: 409, code: 'CONFLICT', message: 'Tenants still stand on this plan, so it cannot be retired. Move them to another plan first.' },
+  LIMIT_REACHED: { status: 403, code: 'LIMIT_REACHED', message: 'A limit of your plan is reached.' },
   FEATURE_NOT_IN_PLAN: { status: 403, code: 'FEATURE_NOT_IN_PLAN', message: 'This feature is not in the plan of your tenant.' },
   IDEMPOTENT_REQUEST_IN_PROGRESS: { status: 409, code: 'REQUEST_IN_PROGRESS', message: 'The same request is still running. Try again shortly.' },
 };

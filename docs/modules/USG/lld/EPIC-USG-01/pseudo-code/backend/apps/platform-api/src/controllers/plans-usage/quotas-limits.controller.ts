@@ -3,73 +3,61 @@
  * @module  EPIC-USG-01 Usage metering, plans, quotas and billing export
  *
  * @description
- * Receives the calls of this epic and hands each to its service. In plain words: this is the front door of the operation: it takes the request and passes it on.
+ * Receives the quota calls and answers in the standard shape. In plain words: the front door of quotas; it only passes the call on.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-USG-01-usage-quotas-and-billing-v0.1.md
  * @lld-file      docs/modules/USG/lld/EPIC-USG-01/LLD-EPIC-USG-01-usage-quotas-and-billing-v0.1.md
  * @pseudo-source docs/modules/USG/lld/EPIC-USG-01/pseudo-code/backend/apps/platform-api/src/controllers/plans-usage/quotas-limits.controller.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-USG01-005
- * @subtask ST-USG01-005-BE-01
+ * @story    US-USG01-005
+ * @ac       AC-USG-03, AC-USG-04, AC-SEC-USG-01, AC-SEC-USG-02, AC-SEC-USG-03, AC-SEC-USG-04
+ * @contract API-USG-04, API-USG-05
+ * @subtask  ST-USG01-005-BE-01
  */
+
+
+import type { QuotasLimitsService } from '@pdf/plans-usage';
+import type { Caller } from '@pdf/tenancy';
+import type { Session } from '../../guards/access.guard';
+import { QuotasLimitsDto as Dto } from '../../dtos/plans-usage/quotas-limits.dto';
+import { failureAnswer } from '../../http/api-failure';
+import type { ApiAnswer, ApiCall } from '../../http/api-failure';
+import type { GuardPort } from '../tenancy/tenant-level-configuration.controller';
 
 /**
  * QuotasLimitsController
- * Receives the calls of this epic and hands each to its service.
- * In plain words: this is the front door of the operation: it takes the request and passes it on.
+ * Receives the calls of the story and answers in the standard shape.
  *
- * @rtm      epic EPIC-USG-01; stories US-USG01-005; workflows W29, W30; frd FR-182.1, FR-182.2, FR-182.3, FR-182.4; contracts API-USG-04, API-USG-05
+ * @rtm      epic EPIC-USG-01; stories US-USG01-005; workflows W29, W30; frd FR-182; contracts API-USG-04, API-USG-05
  * @story    US-USG01-005
  * @contract API-USG-04, API-USG-05
- * @ac       AC-USG-03, AC-USG-04, AC-SEC-USG-01, AC-SEC-USG-02, AC-SEC-USG-03, AC-SEC-USG-04
+ * @ac       AC-USG-03, AC-SEC-USG-01
  */
 export class QuotasLimitsController {
-  /**
-   * Get tenant quota.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "get tenant quota".
-   *
-   * @story    US-USG01-005
-   * @subtask  ST-USG01-005-BE-01
-   * @contract API-USG-04
-   * @ac       AC-USG-03, AC-USG-04
-   * @dependencies QuotasLimitsService.getTenantQuota
-   * @route    GET /api/v1/usage/tenants/{tenant_id}/quota
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  getTenantQuota(input: unknown): unknown {
-    // TODO: Route and guards come from GET /api/v1/usage/tenants/{tenant_id}/quota (API-USG-04)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `getTenantQuota` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  constructor(private readonly guard: GuardPort, private readonly service: QuotasLimitsService) {}
+
+  /** GET /api/v1/usage/tenants/{tenant_id}/quota (API-USG-04), right quota:read. */
+  getTenantQuota(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'quota:read', async (who) => ({ status: 200, body: { data: Dto.toResponse(await this.service.getTenantQuota(who, call.params)) } }));
   }
 
-  /**
-   * Set tenant quota.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "set tenant quota".
-   *
-   * @story    US-USG01-005
-   * @subtask  ST-USG01-005-BE-01
-   * @contract API-USG-05
-   * @ac       AC-USG-03, AC-USG-04
-   * @dependencies QuotasLimitsService.setTenantQuota
-   * @route    PUT /api/v1/usage/tenants/{tenant_id}/quota
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  setTenantQuota(input: unknown): unknown {
-    // TODO: Route and guards come from PUT /api/v1/usage/tenants/{tenant_id}/quota (API-USG-05)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `setTenantQuota` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  /** PUT /api/v1/usage/tenants/{tenant_id}/quota (API-USG-05), right quota:write. */
+  setTenantQuota(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'quota:write', async (who) => ({ status: 200, body: { data: Dto.toResponse(await this.service.setTenantQuota(who, call.params, call.body, call.idempotencyKey)) } }));
   }
 
+  private async run(call: ApiCall, permission: string, act: (who: Caller) => Promise<ApiAnswer>): Promise<ApiAnswer> {
+    try {
+      const granted = (await this.guard.canActivate({ method: call.method, path: call.path, credential: call.credential, permission })) as Session;
+      return await act(granted);
+    } catch (e) {
+      return failureAnswer(e, call.requestId);
+    }
+  }
 }

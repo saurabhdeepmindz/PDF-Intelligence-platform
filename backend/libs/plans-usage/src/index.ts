@@ -22,3 +22,9 @@ export { PrismaPlansEntitlementsRepository } from './repositories/plans-entitlem
 export type { PlansEntitlementsRepository, PlanRecord } from './repositories/plans-entitlements';
 export { FEATURES, LIMIT_KEYS, MAX_PLANS, PLAN_RULES, checkCreate, checkChange, effectiveOf, planNeededFor, startOfNextPeriod } from './plan-rules';
 export type { Feature, LimitKey, Limits, PlanSettings } from './plan-rules';
+export { QuotasLimitsService, LimitReached } from './services/quotas-limits.service';
+export type { QuotaView, PlanLimitsPort, QuotaAlertPort } from './services/quotas-limits.service';
+export { PrismaQuotasLimitsRepository } from './repositories/quotas-limits';
+export type { QuotasLimitsRepository } from './repositories/quotas-limits';
+export { DEFAULT_SOFT_RATIO, checkQuotaBody, effectiveLimits, decideUse } from './quota-rules';
+export type { Override, Overrides, EffectiveLimit, UseDecision, UseState } from './quota-rules';

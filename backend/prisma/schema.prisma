@@ -47,6 +47,7 @@ model Tenant {
   guardrailSetting    GuardrailSetting?
   pipelines           Pipeline[]
   jobs                Job[]
+  quota               TenantQuota?
   prompts             Prompt[]
   aiCalls             AiCall[]
   aiCache             AiCache[]
@@ -539,4 +540,14 @@ model HealthSnapshot {
 
   @@index([tenantId, takenAt])
   @@map("health_snapshots")
+}
+
+model TenantQuota {
+  tenantId  String   @id @map("tenant_id") @db.Uuid
+  overrides Json     @default("{}")
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  updatedBy String?  @map("updated_by") @db.Uuid
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@map("tenant_quotas")
 }

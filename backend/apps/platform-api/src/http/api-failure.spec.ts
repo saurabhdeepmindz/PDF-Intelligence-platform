@@ -16,7 +16,7 @@
  */
 
 
-import { FeatureNotInPlan } from '@pdf/plans-usage';
+import { FeatureNotInPlan, LimitReached } from '@pdf/plans-usage';
 import { failureAnswer } from './api-failure';
 
 describe('failureAnswer', () => {
@@ -24,6 +24,11 @@ describe('failureAnswer', () => {
     const a = failureAnswer(new FeatureNotInPlan('This needs the Large plan.'), 'req-1');
     expect(a.status).toBe(403);
     expect(a.body).toEqual({ error: { code: 'FEATURE_NOT_IN_PLAN', message: 'This feature is not in the plan of your tenant. This needs the Large plan.', request_id: 'req-1', fields: [] } });
+  });
+  it('adds how to raise the limit to the message of a limit that is reached', () => {
+    const a = failureAnswer(new LimitReached('The limit "storage_gb" (10) is reached. Ask your administrator to raise it.'), 'req-3');
+    expect(a.status).toBe(403);
+    expect(JSON.stringify(a.body)).toContain('storage_gb');
   });
   it('answers an unknown error with no detail', () => {
     const a = failureAnswer(new Error('secret detail'), 'req-2');
