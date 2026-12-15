@@ -492,3 +492,17 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+
+## 13. Differences found while building
+
+### 13.1 Release R22, Sprint S41; 14 Dec 2026
+
+Story US-USG01-006 (plans and entitlements, server rules) was built. The skeleton files for the service, controller, DTO and repository were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Plan records | Migration: features, limits, status, one waiting change with its day on `plans`, with checks | AC-USG-05, AC-SEC-PADM-15-03 |
+| `plan-rules.ts` | Feature list, limit names, body checks, start of next period, effect of a waiting change, plan needed for a feature | AC-USG-05 |
+| PlansEntitlementsService | `listPlans`, `createPlan`, `changePlan` (audited, repeat-safe), `requireFeature` and `limitsOf` for other modules | AC-USG-05, AC-SEC-PADM-15-01 to 04 |
+| Routes | `GET` and `POST /api/v1/usage/plans`, `PATCH /api/v1/usage/plans/{plan_id}`; rights plans:read, plans:write | API-USG-01, 02, 03 |
+| Not built here | Moving a tenant to a plan, calls of the check from other modules, screens | Tenant, module and screen stories |

@@ -23,7 +23,7 @@ export interface TestTokens { admin: string; tenant: string }
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const ADMIN_USER = '00000000-0000-4000-8000-0000000000a3';
 const TENANT_USER = '00000000-0000-4000-8000-0000000000a4';
-const ADMIN_RIGHTS = ['tenant:create', 'tenant:read', 'tenant:suspend', 'tenant:reactivate', 'tenant:delete', 'tenant:update', 'tenant:isolation', 'tenant:keys', 'tenant:region', 'session:read', 'ai:read', 'ai:manage', 'routing:read', 'routing:write', 'prompts:read', 'prompts:write', 'golden:read', 'golden:write', 'guardrails:read', 'guardrails:write', 'pipelines:read', 'pipelines:run', 'pipelines:configure', 'jobs:read', 'jobs:rerun', 'jobs:cancel', 'health:read'] as const;
+const ADMIN_RIGHTS = ['tenant:create', 'tenant:read', 'tenant:suspend', 'tenant:reactivate', 'tenant:delete', 'tenant:update', 'tenant:isolation', 'tenant:keys', 'tenant:region', 'session:read', 'ai:read', 'ai:manage', 'routing:read', 'routing:write', 'prompts:read', 'prompts:write', 'golden:read', 'golden:write', 'guardrails:read', 'guardrails:write', 'pipelines:read', 'pipelines:run', 'pipelines:configure', 'jobs:read', 'jobs:rerun', 'jobs:cancel', 'health:read', 'plans:read', 'plans:write'] as const;
 const sameText = (a: string, b: string): boolean => timingSafeEqual(createHash('sha256').update(a).digest(), createHash('sha256').update(b).digest());
 
 /**
@@ -55,7 +55,7 @@ export class TestModeSessions implements SessionVerifierPort, RightsLookup {
 
   async rightsOf(userId: string, _tenantId?: string): Promise<readonly string[]> {
     if (userId === ADMIN_USER) return [...ADMIN_RIGHTS];
-    if (userId === TENANT_USER) return ['tenant:read', 'tenant:settings', 'tenant:export', 'workspace:read', 'workspace:create', 'workspace:update', 'workspace:delete', 'access:read', 'access:manage', 'session:read', 'links:create', 'routing:read', 'routing:write', 'prompts:read', 'prompts:write', 'golden:read', 'golden:write', 'guardrails:read', 'guardrails:write', 'pipelines:read', 'pipelines:run', 'pipelines:configure', 'jobs:read', 'jobs:rerun', 'jobs:cancel', 'health:read'];
+    if (userId === TENANT_USER) return ['tenant:read', 'tenant:settings', 'tenant:export', 'workspace:read', 'workspace:create', 'workspace:update', 'workspace:delete', 'access:read', 'access:manage', 'session:read', 'links:create', 'routing:read', 'routing:write', 'prompts:read', 'prompts:write', 'golden:read', 'golden:write', 'guardrails:read', 'guardrails:write', 'pipelines:read', 'pipelines:run', 'pipelines:configure', 'jobs:read', 'jobs:rerun', 'jobs:cancel', 'health:read', 'plans:read'];
     return [];
   }
 }

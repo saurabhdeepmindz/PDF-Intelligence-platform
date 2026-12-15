@@ -78,6 +78,11 @@ const KNOWN: Record<string, { status: number; code: string; message: string; fie
   USER_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The user was not found.' },
   STANDARD_ROLE_FIXED: { status: 422, code: 'STANDARD_ROLE_FIXED', message: 'A standard role cannot be changed or deleted.', field: { name: 'role_id', message: 'is a standard role' } },
   CURSOR_INVALID: { status: 422, code: 'VALIDATION_FAILED', message: 'A field is not valid.', field: { name: 'cursor', message: 'not valid' } },
+  PLAN_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The plan was not found.' },
+  PLAN_CODE_TAKEN: { status: 422, code: 'PLAN_CODE_TAKEN', message: 'Another plan already uses this code.', field: { name: 'code', message: 'is already used' } },
+  PLAN_LIMIT_REACHED: { status: 422, code: 'PLAN_LIMIT_REACHED', message: 'The platform already holds the most plans it allows.', field: { name: 'code', message: 'the limit of plans is reached' } },
+  PLAN_IN_USE: { status: 409, code: 'CONFLICT', message: 'Tenants still stand on this plan, so it cannot be retired. Move them to another plan first.' },
+  FEATURE_NOT_IN_PLAN: { status: 403, code: 'FEATURE_NOT_IN_PLAN', message: 'This feature is not in the plan of your tenant.' },
   IDEMPOTENT_REQUEST_IN_PROGRESS: { status: 409, code: 'REQUEST_IN_PROGRESS', message: 'The same request is still running. Try again shortly.' },
 };
 
@@ -92,6 +97,7 @@ export function failureAnswer(e: unknown, requestId: string): ApiAnswer {
     return { status: 422, body: { error: { code, message: 'One or more fields are not valid.', request_id: requestId, fields: fields.map((f) => ({ name: f.field, message: f.problem })) } } };
   }
   const known = KNOWN[code];
-  if (known) return { status: known.status, body: { error: { code: known.code, message: known.message, request_id: requestId, fields: known.field ? [known.field] : [] } } };
+  const hint = (e as { hint?: string }).hint;
+  if (known) return { status: known.status, body: { error: { code: known.code, message: hint ? `${known.message} ${hint}` : known.message, request_id: requestId, fields: known.field ? [known.field] : [] } } };
   return { status: 500, body: { error: { code: 'INTERNAL', message: 'Something went wrong. Try again later.', request_id: requestId, fields: [] } } };
 }

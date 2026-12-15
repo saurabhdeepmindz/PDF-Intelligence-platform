@@ -10,11 +10,18 @@ datasource db {
 }
 
 model Plan {
-  id        String   @id @db.Uuid
-  code      String   @unique
-  name      String
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  tenants   Tenant[]
+  id          String    @id @db.Uuid
+  code        String    @unique
+  name        String
+  features    Json      @default("[]")
+  limits      Json      @default("{}")
+  status      String    @default("active")
+  pending     Json?
+  pendingFrom DateTime? @map("pending_from") @db.Timestamptz(6)
+  updatedAt   DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+  updatedBy   String?   @map("updated_by") @db.Uuid
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  tenants     Tenant[]
 
   @@map("plans")
 }

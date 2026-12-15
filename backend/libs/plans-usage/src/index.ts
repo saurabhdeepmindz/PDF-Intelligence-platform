@@ -1,14 +1,24 @@
 /**
  * @file    index.ts
- * @module  PlansUsage
+ * @module  EPIC-USG-01 Usage metering, plans, quotas and billing export
  *
  * @description
  * Public exports of the plans-usage library. In plain words: the only file other code imports from.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
- * @status  skeleton
+ * @story    US-USG01-006
+ * @ac       AC-USG-05, AC-SEC-PADM-15-01, AC-SEC-PADM-15-02, AC-SEC-PADM-15-03, AC-SEC-PADM-15-04
+ * @contract API-USG-01, API-USG-02, API-USG-03
+ * @subtask  ST-USG01-006-BE-02
  */
-export {};
+
+
+export { PlansEntitlementsService, FeatureNotInPlan } from './services/plans-entitlements.service';
+export type { PlanView, EntitlementPort } from './services/plans-entitlements.service';
+export { PrismaPlansEntitlementsRepository } from './repositories/plans-entitlements';
+export type { PlansEntitlementsRepository, PlanRecord } from './repositories/plans-entitlements';
+export { FEATURES, LIMIT_KEYS, MAX_PLANS, PLAN_RULES, checkCreate, checkChange, effectiveOf, planNeededFor, startOfNextPeriod } from './plan-rules';
+export type { Feature, LimitKey, Limits, PlanSettings } from './plan-rules';

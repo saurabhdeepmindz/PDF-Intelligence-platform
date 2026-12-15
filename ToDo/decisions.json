@@ -2646,6 +2646,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-190",
+   "kind": "decision",
+   "title": "Plan design: 10 features and 4 default limits, up to 50 plans, a change can wait for the first of next month, a plan with tenants cannot be retired, a tenant administrator reads only its own plan",
+   "detail": "The feature list and limit names are ours; KCHSL has not named its plans",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-183, USG, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

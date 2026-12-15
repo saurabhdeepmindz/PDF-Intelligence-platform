@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 88 rows (40 pending, 48 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 89 rows (40 pending, 49 suggested).
 
 ## Design decisions
 
@@ -49,6 +49,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-186 | {blue}Routing design: rule fields (type, language, confidence, page count), actions (send to review, skip a step, reject), low confidence below 0.6 goes to review, up to 20 rules with the first fit deciding, only tenant administrators change rules, `if_version` and `dry_run` added to the change{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-187 | {blue}Log design: keeping time 90 days by default (7 to 3650), platform support is the platform administrator role, lines carry a short code and a plain reason, never document text{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-189 | {blue}Health design: alert at 500 waiting jobs, 15 minutes oldest wait, 20 percent failures (from 10 jobs); 7 days of history; the tenant view shows only own counts; queue and worker state unknown until built{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-190 | {blue}Plan design: 10 features and 4 default limits, up to 50 plans, a change can wait for the first of next month, a plan with tenants cannot be retired, a tenant administrator reads only its own plan{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 

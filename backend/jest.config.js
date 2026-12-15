@@ -9,6 +9,7 @@ module.exports = {
     '^@pdf/identity$': '<rootDir>/libs/identity/src/index.ts',
     '^@pdf/audit-analytics$': '<rootDir>/libs/audit-analytics/src/index.ts',
     '^@pdf/admin-console-api$': '<rootDir>/libs/admin-console-api/src/index.ts',
+    '^@pdf/plans-usage$': '<rootDir>/libs/plans-usage/src/index.ts',
     '^@pdf/common$': '<rootDir>/libs/common/src/index.ts',
     '^@pdf/db$': '<rootDir>/libs/db/src/index.ts',
     '^@pdf/tenancy$': '<rootDir>/libs/tenancy/src/index.ts',

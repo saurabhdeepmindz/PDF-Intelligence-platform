@@ -3,94 +3,70 @@
  * @module  EPIC-USG-01 Usage metering, plans, quotas and billing export
  *
  * @description
- * Receives the calls of this epic and hands each to its service. In plain words: this is the front door of the operation: it takes the request and passes it on.
+ * Receives the plan calls and answers in the standard shape. In plain words: the front door of plans; it only passes the call on.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-USG-01-usage-quotas-and-billing-v0.1.md
  * @lld-file      docs/modules/USG/lld/EPIC-USG-01/LLD-EPIC-USG-01-usage-quotas-and-billing-v0.1.md
  * @pseudo-source docs/modules/USG/lld/EPIC-USG-01/pseudo-code/backend/apps/platform-api/src/controllers/plans-usage/plans-entitlements.controller.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-USG01-006
- * @subtask ST-USG01-006-BE-01
+ * @story    US-USG01-006
+ * @ac       AC-USG-05, AC-SEC-PADM-15-01, AC-SEC-PADM-15-02, AC-SEC-PADM-15-03, AC-SEC-PADM-15-04
+ * @contract API-USG-01, API-USG-02, API-USG-03
+ * @subtask  ST-USG01-006-BE-01
  */
+
+
+import type { PlansEntitlementsService } from '@pdf/plans-usage';
+import type { Caller } from '@pdf/tenancy';
+import type { Session } from '../../guards/access.guard';
+import { PlansEntitlementsDto as Dto } from '../../dtos/plans-usage/plans-entitlements.dto';
+import { failureAnswer } from '../../http/api-failure';
+import type { ApiAnswer, ApiCall } from '../../http/api-failure';
+import type { GuardPort } from '../tenancy/tenant-level-configuration.controller';
 
 /**
  * PlansEntitlementsController
- * Receives the calls of this epic and hands each to its service.
- * In plain words: this is the front door of the operation: it takes the request and passes it on.
+ * Receives the calls of the story and answers in the standard shape.
  *
- * @rtm      epic EPIC-USG-01; stories US-USG01-006; workflows W29, W30; frd FR-183.1, FR-183.2, FR-183.3, FR-183.4; contracts API-USG-01, API-USG-02, API-USG-03
+ * @rtm      epic EPIC-USG-01; stories US-USG01-006; workflows W29, W30; frd FR-183; contracts API-USG-01, API-USG-02, API-USG-03
  * @story    US-USG01-006
  * @contract API-USG-01, API-USG-02, API-USG-03
- * @ac       AC-USG-05, AC-SEC-PADM-15-01, AC-SEC-PADM-15-02, AC-SEC-PADM-15-03, AC-SEC-PADM-15-04
+ * @ac       AC-USG-05, AC-SEC-PADM-15-01
  */
 export class PlansEntitlementsController {
-  /**
-   * List plans.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "list plans".
-   *
-   * @story    US-USG01-006
-   * @subtask  ST-USG01-006-BE-01
-   * @contract API-USG-01
-   * @ac       AC-USG-05
-   * @dependencies PlansEntitlementsService.listPlans
-   * @route    GET /api/v1/usage/plans
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  listPlans(input: unknown): unknown {
-    // TODO: Route and guards come from GET /api/v1/usage/plans (API-USG-01)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `listPlans` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  constructor(private readonly guard: GuardPort, private readonly service: PlansEntitlementsService) {}
+
+  /** GET /api/v1/usage/plans (API-USG-01), right plans:read. */
+  listPlans(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'plans:read', async (who) => {
+      const q = call.query ?? {};
+      const page = await this.service.listPlans(who, { ...q, ...(q.limit !== undefined && /^\d+$/.test(q.limit) ? { limit: Number(q.limit) } : {}) });
+      return { status: 200, body: { data: page.items.map((p) => Dto.toResponse(p)), meta: { next_cursor: page.nextCursor ?? null } } };
+    });
   }
 
-  /**
-   * Create plan.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "create plan".
-   *
-   * @story    US-USG01-006
-   * @subtask  ST-USG01-006-BE-01
-   * @contract API-USG-02
-   * @ac       AC-USG-05
-   * @dependencies PlansEntitlementsService.createPlan
-   * @route    POST /api/v1/usage/plans
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  createPlan(input: unknown): unknown {
-    // TODO: Route and guards come from POST /api/v1/usage/plans (API-USG-02)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `createPlan` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  /** POST /api/v1/usage/plans (API-USG-02), right plans:write. Answers 201 with the plan. */
+  createPlan(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'plans:write', async (who) => ({ status: 201, body: { data: Dto.toResponse(await this.service.createPlan(who, call.body, call.idempotencyKey)) } }));
   }
 
-  /**
-   * Update plan.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "update plan".
-   *
-   * @story    US-USG01-006
-   * @subtask  ST-USG01-006-BE-01
-   * @contract API-USG-03
-   * @ac       AC-USG-05
-   * @dependencies PlansEntitlementsService.updatePlan
-   * @route    PATCH /api/v1/usage/plans/{plan_id}
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  updatePlan(input: unknown): unknown {
-    // TODO: Route and guards come from PATCH /api/v1/usage/plans/{plan_id} (API-USG-03)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `updatePlan` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  /** PATCH /api/v1/usage/plans/{plan_id} (API-USG-03), right plans:write. */
+  changePlan(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'plans:write', async (who) => ({ status: 200, body: { data: Dto.toResponse(await this.service.changePlan(who, call.params, call.body, call.idempotencyKey)) } }));
   }
 
+  private async run(call: ApiCall, permission: string, act: (who: Caller) => Promise<ApiAnswer>): Promise<ApiAnswer> {
+    try {
+      const granted = (await this.guard.canActivate({ method: call.method, path: call.path, credential: call.credential, permission })) as Session;
+      return await act(granted);
+    } catch (e) {
+      return failureAnswer(e, call.requestId);
+    }
+  }
 }
