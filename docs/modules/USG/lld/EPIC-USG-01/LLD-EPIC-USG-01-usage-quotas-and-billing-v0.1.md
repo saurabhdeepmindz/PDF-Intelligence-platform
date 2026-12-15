@@ -555,3 +555,13 @@ Story US-USG01-007 (usage reports and export, server rules) was built. The skele
 | UsageReportsExportService | `listStatements`, `createUsageExport`, `buildExport`, `issueStatements`, `addAdjustment` | AC-USG-06, 07, AC-SEC-USG-01 to 04 |
 | Routes | `GET /api/v1/usage/statements`, `POST /api/v1/usage/statements/exports`; rights statements:read, statements:export | API-USG-07, 08 |
 | Not built here | Scheduler, export worker, adjustment route, screens | Scheduler, worker and screen stories |
+
+### 13.6 Release R24, Sprint S46; 14 Dec 2026
+
+Story US-USG01-009 (the epic security pack) was built as tests only. The skeleton in the pseudo-code mirror is kept as the design; the built pack is in `tests/security/usg/`.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| `tests/security/usg/test_usg_security.py` | One parametrised sweep over 10 operations for each caller type plus input, limit, licence key, key-repeat, size and error-shape cases and one journey | AC-SEC-USG-01 to 04 |
+| Skipped cases | 429 and audit read-back, each with a named owner | Pending since the TEN pack |
+| Not built here | Workers that count use, scheduler for statements, screens | Intake, scheduler and screen stories |

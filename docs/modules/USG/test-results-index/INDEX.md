@@ -9,3 +9,4 @@ Map only; the results live with the sprint and the release. One row per story: r
 | R23 | S43 | US-USG01-004 | [Sprint S43 summary, 14 Dec 2026](../../../releases/R23/sprints/S43/test-results/summary.md) |
 | R23 | S44 | US-USG01-008 | [Sprint S44 summary, 14 Dec 2026](../../../releases/R23/sprints/S44/test-results/summary.md) |
 | R24 | S45 | US-USG01-007 | [Sprint S45 summary, 14 Dec 2026](../../../releases/R24/sprints/S45/test-results/summary.md) |
+| R24 | S46 | US-USG01-009 | [Sprint S46 summary, 14 Dec 2026](../../../releases/R24/sprints/S46/test-results/summary.md) |

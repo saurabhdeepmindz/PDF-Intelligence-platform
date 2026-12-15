@@ -2284,6 +2284,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-163 | 14 Dec 2026 | The shared request validator refuses a field sent as null (422 naming the field); an optional field is left out instead | Product owner | All request bodies, PLT validator |
 | DEC-178 | 14 Dec 2026 | S30 = US-AIG01-013 security pack of epic AIG-01 closes Release R16; no product code changed; no redeploy; continuing as the owner asked | Product owner | Release plan, AIG |
 | DEC-188 | 14 Dec 2026 | S39 = US-PIP01-013 security pack of epic PIP-01 opens Release R21; no product code changed; no redeploy; continuing as the owner asked | Product owner | Release plan, PIP |
+| DEC-195 | 14 Dec 2026 | S46 = US-USG01-009 security pack of epic USG-01 closes Release R24; no product code changed; no redeploy; continuing as the owner asked | Product owner | Release plan, USG |
 
 **Decisions pending or suggested (opened 14 Dec 2026)**
 
