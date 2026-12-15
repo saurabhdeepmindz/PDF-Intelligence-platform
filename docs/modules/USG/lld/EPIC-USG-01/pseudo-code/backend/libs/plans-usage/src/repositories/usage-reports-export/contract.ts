@@ -3,103 +3,41 @@
  * @module  EPIC-USG-01 Usage metering, plans, quotas and billing export
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * Contract of the statement records. In plain words: what the statement service asks of the data, with no word of the database in them.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-USG-01-usage-quotas-and-billing-v0.1.md
  * @lld-file      docs/modules/USG/lld/EPIC-USG-01/LLD-EPIC-USG-01-usage-quotas-and-billing-v0.1.md
  * @pseudo-source docs/modules/USG/lld/EPIC-USG-01/pseudo-code/backend/libs/plans-usage/src/repositories/usage-reports-export/contract.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-USG01-007
- * @subtask ST-USG01-007-BE-03
- */
-
-/**
- * UsageReportsExportRepository
- * The only code that touches PostgreSQL for these records.
- * In plain words: this reads and saves the records and nothing else does.
- *
- * @rtm      epic EPIC-USG-01; stories US-USG01-007; workflows W29, W30; frd FR-184.1, FR-184.2, FR-184.3, FR-184.4; contracts none
  * @story    US-USG01-007
- * @contract none
  * @ac       AC-USG-06, AC-USG-07, AC-SEC-USG-01, AC-SEC-USG-02, AC-SEC-USG-03, AC-SEC-USG-04
+ * @contract API-USG-07, API-USG-08
+ * @subtask  ST-USG01-007-BE-03
  */
-export class UsageReportsExportRepository {
-  /**
-   * Find.
-   * In plain words: this reads and saves the records and nothing else does; this step is "find".
-   *
-   * @story    US-USG01-007
-   * @subtask  ST-USG01-007-BE-03
-   * @contract none
-   * @ac       AC-USG-06, AC-USG-07
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  find(input: unknown): unknown {
-    // TODO: Read one row; the tenant filter is added by the base repository
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * List.
-   * In plain words: this reads and saves the records and nothing else does; this step is "list".
-   *
-   * @story    US-USG01-007
-   * @subtask  ST-USG01-007-BE-03
-   * @contract API-USG-09
-   * @ac       AC-USG-06, AC-USG-07
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  list(input: unknown): unknown {
-    // TODO: Read a page of rows of this tenant only; stable order; cursor
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * Save.
-   * In plain words: this reads and saves the records and nothing else does; this step is "save".
-   *
-   * @story    US-USG01-007
-   * @subtask  ST-USG01-007-BE-03
-   * @contract none
-   * @ac       AC-USG-06, AC-USG-07
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  save(input: unknown): unknown {
-    // TODO: Write the row inside the caller's transaction; return the saved row
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+import type { AdjustmentLine, StatementLine } from '../../statement-rules';
 
-  /**
-   * Remove.
-   * In plain words: this reads and saves the records and nothing else does; this step is "remove".
-   *
-   * @story    US-USG01-007
-   * @subtask  ST-USG01-007-BE-03
-   * @contract none
-   * @ac       AC-USG-06, AC-USG-07
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  remove(input: unknown): unknown {
-    // TODO: Mark the row removed (soft delete) in the caller's transaction
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+export interface StatementsTx { readonly kind: 'statements-tx' }
+export interface AdjustmentRecord { id: string; statementId: string; lines: AdjustmentLine[]; reason: string; issuedAt: Date }
+export interface StatementRecord { id: string; tenantId: string; period: string; lines: StatementLine[]; issuedAt: Date; adjustments: AdjustmentRecord[] }
+export interface StatementPage { items: StatementRecord[]; nextCursor?: string }
 
+export interface UsageReportsExportRepository {
+  inTransaction<T>(work: (tx: StatementsTx) => Promise<T>): Promise<T>;
+  /** Makes the statement of a tenant for a month; returns undefined when it exists already (an issued statement is never replaced). */
+  issue(tx: StatementsTx, s: { tenantId: string; period: string; lines: StatementLine[]; actorId: string }): Promise<StatementRecord | undefined>;
+  find(id: string, tx?: StatementsTx): Promise<StatementRecord | undefined>;
+  addAdjustment(tx: StatementsTx, a: { statementId: string; lines: AdjustmentLine[]; reason: string; actorId: string }): Promise<AdjustmentRecord>;
+  /** Newest month first; one tenant, or all when `tenantId` is empty. */
+  list(o: { tenantId?: string; period?: string; limit: number; cursor?: string }): Promise<StatementPage>;
+  /** All statements of a month, with their adjustments, for an export. */
+  forExport(o: { tenantId?: string; period: string }): Promise<StatementRecord[]>;
+  tenantExists(tenantId: string): Promise<boolean>;
 }

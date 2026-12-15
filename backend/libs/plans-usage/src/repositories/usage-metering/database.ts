@@ -24,7 +24,7 @@
 
 import type { PrismaClient } from '@pdf/db';
 import { METRICS, PEAK_METRICS } from '../../metering-rules';
-import type { Metric, Totals } from '../../metering-rules';
+import type { Metric, SourceType, Totals } from '../../metering-rules';
 import type { UsageEntry, UsageMeteringRepository } from './contract';
 
 /**
@@ -51,6 +51,20 @@ export class PrismaUsageMeteringRepository implements UsageMeteringRepository {
       if (METRICS.includes(m)) out[m] = (out[m] ?? 0) + ((PEAK_METRICS.includes(m) ? r._max.quantity : r._sum.quantity) ?? 0);
     }
     return out;
+  }
+
+  async breakdown(o: { tenantId: string; from: Date; to: Date }): Promise<Partial<Record<Metric, Partial<Record<SourceType, number>>>>> {
+    const rows = await this.db.usageRecord.groupBy({ by: ['metric', 'sourceType'], where: { tenantId: o.tenantId, occurredAt: { gte: o.from, lt: o.to } }, _sum: { quantity: true } });
+    const out: Partial<Record<Metric, Partial<Record<SourceType, number>>>> = {};
+    for (const r of rows) {
+      const m = r.metric as Metric;
+      if (METRICS.includes(m) && !PEAK_METRICS.includes(m)) out[m] = { ...(out[m] ?? {}), [r.sourceType as SourceType]: r._sum.quantity ?? 0 };
+    }
+    return out;
+  }
+
+  async tenantsWithRecords(o: { from: Date; to: Date }): Promise<string[]> {
+    return (await this.db.usageRecord.findMany({ where: { occurredAt: { gte: o.from, lt: o.to } }, distinct: ['tenantId'], select: { tenantId: true }, orderBy: { tenantId: 'asc' } })).map((r) => r.tenantId);
   }
 
   async tenantExists(tenantId: string): Promise<boolean> {

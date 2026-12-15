@@ -543,3 +543,15 @@ Story US-USG01-008 (licence management, server rules) was built. The skeleton fi
 | LicenceManagementOnPremiseService | `listLicences`, `activateLicence` (offline check, replace, one key one record, audited without the key, repeat-safe), `currentMode`, `checkExpiry` | AC-USG-08 to 10, AC-SEC-USG-01 to 04 |
 | Routes | `GET /api/v1/usage/licences`, `PUT /api/v1/usage/licences/{licence_id}`; rights licence:read, licence:write; setting `LICENCE_PUBLIC_KEY` | API-USG-09, 10 |
 | Not built here | Refusing new work in read-only mode, scheduler and warning channel, plan link, screens | Intake, notification and screen stories |
+
+### 13.5 Release R24, Sprint S45; 14 Dec 2026
+
+Story US-USG01-007 (usage reports and export, server rules) was built. The skeleton files were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Statement records | Migration: `usage_statements` (one per tenant and month) and `usage_adjustments`; triggers refuse any update | FR-184.1, AC-SEC-USG-04 |
+| `statement-rules.ts` | Closed month, lines, adjustment checks, net, csv and json files | AC-USG-06, 07 |
+| UsageReportsExportService | `listStatements`, `createUsageExport`, `buildExport`, `issueStatements`, `addAdjustment` | AC-USG-06, 07, AC-SEC-USG-01 to 04 |
+| Routes | `GET /api/v1/usage/statements`, `POST /api/v1/usage/statements/exports`; rights statements:read, statements:export | API-USG-07, 08 |
+| Not built here | Scheduler, export worker, adjustment route, screens | Scheduler, worker and screen stories |

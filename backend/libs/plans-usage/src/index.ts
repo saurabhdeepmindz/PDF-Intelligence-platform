@@ -40,3 +40,9 @@ export { PrismaLicenceManagementRepository } from './repositories/licence-manage
 export type { LicenceManagementRepository } from './repositories/licence-management-on-premise';
 export { WARN_DAYS, KEY_PREFIX, checkKey, digestOf, stateOf, modeOf } from './licence-rules';
 export type { LicenceState, LicenceMode, LicencePayload } from './licence-rules';
+export { UsageReportsExportService } from './services/usage-reports-export.service';
+export type { StatementView, AdjustmentView, UsageExportView } from './services/usage-reports-export.service';
+export { PrismaUsageReportsExportRepository } from './repositories/usage-reports-export';
+export type { UsageReportsExportRepository, StatementRecord } from './repositories/usage-reports-export';
+export { EXPORT_FORMATS, isClosed, linesOf, checkAdjustmentLines, netOf, renderCsv, renderJson } from './statement-rules';
+export type { StatementLine, AdjustmentLine, ExportFormat, ExportRow } from './statement-rules';

@@ -2702,6 +2702,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-194",
+   "kind": "decision",
+   "title": "Usage statements: one fixed statement for each tenant and closed month, corrections as separate adjustments, export as csv or json through a job",
+   "detail": "The lines, sources and file columns are ours; KCHSL has not named its billing format",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-184, USG, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

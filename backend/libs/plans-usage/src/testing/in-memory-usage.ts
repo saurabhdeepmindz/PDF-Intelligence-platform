@@ -17,7 +17,7 @@
 
 
 import { PEAK_METRICS } from '../metering-rules';
-import type { Metric, Totals } from '../metering-rules';
+import type { Metric, SourceType, Totals } from '../metering-rules';
 import type { UsageEntry, UsageMeteringRepository } from '../repositories/usage-metering';
 
 export class InMemoryUsage implements UsageMeteringRepository {
@@ -38,6 +38,17 @@ export class InMemoryUsage implements UsageMeteringRepository {
     const out: Totals = {};
     for (const [k, n] of per) { const m = k.split('|')[1] as Metric; out[m] = (out[m] ?? 0) + n; }
     return out;
+  }
+  async breakdown(o: { tenantId: string; from: Date; to: Date }): Promise<Partial<Record<Metric, Partial<Record<SourceType, number>>>>> {
+    const out: Partial<Record<Metric, Partial<Record<SourceType, number>>>> = {};
+    for (const r of this.records) {
+      if (r.tenantId !== o.tenantId || r.occurredAt < o.from || r.occurredAt >= o.to || PEAK_METRICS.includes(r.metric)) continue;
+      out[r.metric] = { ...(out[r.metric] ?? {}), [r.sourceType]: (out[r.metric]?.[r.sourceType] ?? 0) + r.quantity };
+    }
+    return out;
+  }
+  async tenantsWithRecords(o: { from: Date; to: Date }): Promise<string[]> {
+    return [...new Set(this.records.filter((r) => r.occurredAt >= o.from && r.occurredAt < o.to).map((r) => r.tenantId))].sort();
   }
   async tenantExists(tenantId: string): Promise<boolean> { return this.tenants.has(tenantId); }
   async countRecords(o: { tenantId: string; from: Date; to: Date }): Promise<number> { return this.records.filter((r) => r.tenantId === o.tenantId && r.occurredAt >= o.from && r.occurredAt < o.to).length; }

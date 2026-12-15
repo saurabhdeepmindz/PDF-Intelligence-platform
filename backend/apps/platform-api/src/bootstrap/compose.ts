@@ -38,7 +38,8 @@ import { ConditionalRoutingController } from '../controllers/tenancy/conditional
 import { ProcessingLogsController } from '../controllers/tenancy/processing-logs.controller';
 import { HealthStatusViewController } from '../controllers/admin-console-api/health-status-view.controller';
 import { HealthStatusViewService, PrismaHealthStatusViewRepository } from '@pdf/admin-console-api';
-import { PlansEntitlementsService, PrismaPlansEntitlementsRepository, PrismaQuotasLimitsRepository, QuotasLimitsService, PrismaUsageMeteringRepository, UsageMeteringService, LicenceManagementOnPremiseService, PrismaLicenceManagementRepository } from '@pdf/plans-usage';
+import { PlansEntitlementsService, PrismaPlansEntitlementsRepository, PrismaQuotasLimitsRepository, QuotasLimitsService, PrismaUsageMeteringRepository, UsageMeteringService, LicenceManagementOnPremiseService, PrismaLicenceManagementRepository, UsageReportsExportService, PrismaUsageReportsExportRepository } from '@pdf/plans-usage';
+import { UsageReportsExportController } from '../controllers/plans-usage/usage-reports-export.controller';
 import { LicenceManagementOnPremiseController } from '../controllers/plans-usage/licence-management-on-premise.controller';
 import { UsageMeteringController } from '../controllers/plans-usage/usage-metering.controller';
 import { QuotasLimitsController } from '../controllers/plans-usage/quotas-limits.controller';
@@ -155,6 +156,8 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   const twentyNinth = new UsageMeteringController(guard, new UsageMeteringService(usageRecords, quotasService, new RequestValidator(), audit));
   // Expiry warnings need the notification channel, which is not built yet: they go nowhere until it is.
   const thirtieth = new LicenceManagementOnPremiseController(guard, new LicenceManagementOnPremiseService(new PrismaLicenceManagementRepository(input.db), input.licencePublicKey, new RequestValidator(), audit, idempotency, { warn: async () => undefined }));
+  // The export file is made by a worker that is not built yet; the job is queued on the stand-in queue.
+  const thirtyFirst = new UsageReportsExportController(guard, new UsageReportsExportService(new PrismaUsageReportsExportRepository(input.db), usageRecords, new InMemoryExportQueue(), new RequestValidator(), audit, idempotency));
   return new HttpRouter({
     create: (c) => first.create(c), list: (c) => first.list(c), get: (c) => first.get(c), suspend: (c) => first.suspend(c), reactivate: (c) => first.reactivate(c),
     requestDeletion: (c) => first.requestDeletion(c), cancelDeletion: (c) => first.cancelDeletion(c),
@@ -165,7 +168,7 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
     getAiCost: (c) => sixteenth.getAiCost(c),
     listPipelines: (c) => nineteenth.listPipelines(c), getPipeline: (c) => nineteenth.getPipeline(c), runPipeline: (c) => nineteenth.runPipeline(c),
     configurePipeline: (c) => twentieth.configurePipeline(c), copyPipeline: (c) => twentieth.copyPipeline(c),
-    listJobs: (c) => twentyFirst.listJobs(c), getJob: (c) => twentyFirst.getJob(c), rerunJob: (c) => twentySecond.rerunJob(c), cancelJob: (c) => twentyThird.cancelJob(c), listJobLogs: (c) => twentyFifth.listJobLogs(c), getPlatformHealth: (c) => twentySixth.getPlatformHealth(c), listPlans: (c) => twentySeventh.listPlans(c), createPlan: (c) => twentySeventh.createPlan(c), changePlan: (c) => twentySeventh.changePlan(c), getTenantQuota: (c) => twentyEighth.getTenantQuota(c), setTenantQuota: (c) => twentyEighth.setTenantQuota(c), getUsageSummary: (c) => twentyNinth.getUsageSummary(c), listLicences: (c) => thirtieth.listLicences(c), activateLicence: (c) => thirtieth.activateLicence(c), getRoutingRules: (c) => twentyFourth.getRoutingRules(c), setRoutingRules: (c) => twentyFourth.setRoutingRules(c),
+    listJobs: (c) => twentyFirst.listJobs(c), getJob: (c) => twentyFirst.getJob(c), rerunJob: (c) => twentySecond.rerunJob(c), cancelJob: (c) => twentyThird.cancelJob(c), listJobLogs: (c) => twentyFifth.listJobLogs(c), getPlatformHealth: (c) => twentySixth.getPlatformHealth(c), listPlans: (c) => twentySeventh.listPlans(c), createPlan: (c) => twentySeventh.createPlan(c), changePlan: (c) => twentySeventh.changePlan(c), getTenantQuota: (c) => twentyEighth.getTenantQuota(c), setTenantQuota: (c) => twentyEighth.setTenantQuota(c), getUsageSummary: (c) => twentyNinth.getUsageSummary(c), listLicences: (c) => thirtieth.listLicences(c), activateLicence: (c) => thirtieth.activateLicence(c), listStatements: (c) => thirtyFirst.listStatements(c), createUsageExport: (c) => thirtyFirst.createUsageExport(c), getRoutingRules: (c) => twentyFourth.getRoutingRules(c), setRoutingRules: (c) => twentyFourth.setRoutingRules(c),
     getGuardrails: (c) => eighteenth.getGuardrails(c), setGuardrails: (c) => eighteenth.setGuardrails(c),
     listGoldenSets: (c) => seventeenth.listGoldenSets(c), createGoldenSet: (c) => seventeenth.createGoldenSet(c), runEvaluation: (c) => seventeenth.runEvaluation(c),
     listPrompts: (c) => fifteenth.listPrompts(c), createPromptVersion: (c) => fifteenth.createPromptVersion(c), approvePromptVersion: (c) => fifteenth.approvePromptVersion(c),

@@ -31,6 +31,10 @@ export interface UsageMeteringRepository {
   add(entry: UsageEntry): Promise<boolean>;
   /** Added-up use of the period (the peak for storage), for one tenant or for the whole platform. */
   totals(o: { tenantId?: string; from: Date; to: Date }): Promise<Totals>;
+  /** Added-up use of the period by the kind of its source (documents from jobs or from uploads, and so on); storage is a level and is not broken down. */
+  breakdown(o: { tenantId: string; from: Date; to: Date }): Promise<Partial<Record<Metric, Partial<Record<SourceType, number>>>>>;
+  /** The tenants that have at least one record in the period. */
+  tenantsWithRecords(o: { from: Date; to: Date }): Promise<string[]>;
   tenantExists(tenantId: string): Promise<boolean>;
   /** How many records a tenant has in a period. */
   countRecords(o: { tenantId: string; from: Date; to: Date }): Promise<number>;
