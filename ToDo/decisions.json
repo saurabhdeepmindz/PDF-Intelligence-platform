@@ -2674,6 +2674,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-192",
+   "kind": "decision",
+   "title": "Metering design: six measures, each count names its source and a source is counted once, storage shows the monthly peak, a tenant administrator reads only its own tenant",
+   "detail": "The measure names and the peak rule for storage are ours; the contract draft names no parameters",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-181, USG, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

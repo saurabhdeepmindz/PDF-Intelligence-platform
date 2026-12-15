@@ -518,3 +518,16 @@ Story US-USG01-005 (quotas and limits, server rules) was built. The skeleton fil
 | QuotasLimitsService | `getTenantQuota`, `setTenantQuota` (one transaction, audited, repeat-safe), `checkUse` (refuses past the hard limit with the way to raise it, warns at the soft limit) | AC-USG-03, 04, AC-SEC-USG-01 to 04 |
 | Routes | `GET` and `PUT /api/v1/usage/tenants/{tenant_id}/quota`; rights quota:read, quota:write | API-USG-04, 05 |
 | Not built here | Use counting, calls of the check from intake, warning channel, screens | Metering, intake and screen stories |
+
+### 13.3 Release R23, Sprint S43; 14 Dec 2026
+
+Story US-USG01-004 (usage metering, server rules) was built. The skeleton files for the service, controller, DTO and repository were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Usage records | Migration: `usage_records` (measure, whole quantity, source kind and name, when it happened) with checks and one row for each source and measure | FR-181.1 to 181.3 |
+| `metering-rules.ts` | Measures, source kinds, month of a label, peak for storage, limit of a measure, state of the use | FR-181.1 |
+| UsageMeteringService | `record` (counts a source once), `getUsageSummary` (tenant, platform, earlier month; own tenant only for a tenant administrator) | AC-SEC-PADM-16-01 to 04, AC-SEC-TADM-16-01, 02 |
+| Quota service | Shows the use of the month in the quota of a tenant through a port | FR-182 |
+| Route | `GET /api/v1/usage/summary`; right usage:read | API-USG-06 |
+| Not built here | The callers that count, list of records, statements, screens | Worker, intake, statements and screen stories |
