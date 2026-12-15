@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 91 rows (40 pending, 51 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 92 rows (40 pending, 52 suggested).
 
 ## Design decisions
 
@@ -52,6 +52,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-190 | {blue}Plan design: 10 features and 4 default limits, up to 50 plans, a change can wait for the first of next month, a plan with tenants cannot be retired, a tenant administrator reads only its own plan{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-191 | {blue}Quota design: hard and soft limit per measure, soft default 80 percent of hard, the tenant value wins over the plan, only the platform administrator writes, a tenant administrator reads its own, a hard limit stops new use only{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-192 | {blue}Metering design: six measures, each count names its source and a source is counted once, storage shows the monthly peak, a tenant administrator reads only its own tenant{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-193 | {blue}Licence design: a signed key checked offline with the public key of the solution provider, only a digest kept, warning from 30 days, read-only after the last date, PUT with a caller-chosen identifier creates or replaces{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 

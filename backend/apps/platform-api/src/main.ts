@@ -37,6 +37,7 @@ async function main(): Promise<void> {
   const router = composePlatformApi({
     environment: String(settings.APP_ENV), db,
     testClientSecret: String(settings.TEST_MODE_CLIENT_SECRET ?? ''),
+    licencePublicKey: env.LICENCE_PUBLIC_KEY ? env.LICENCE_PUBLIC_KEY.replace(/\\n/g, '\n') : undefined,
     tokens: { admin: String(settings.TEST_MODE_TOKEN_ADMIN ?? ''), tenant: String(settings.TEST_MODE_TOKEN_TENANT ?? '') },
   });
   const server = http.createServer((req, res) => { void router.handle(req, res); });

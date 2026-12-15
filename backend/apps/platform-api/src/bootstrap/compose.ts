@@ -38,7 +38,8 @@ import { ConditionalRoutingController } from '../controllers/tenancy/conditional
 import { ProcessingLogsController } from '../controllers/tenancy/processing-logs.controller';
 import { HealthStatusViewController } from '../controllers/admin-console-api/health-status-view.controller';
 import { HealthStatusViewService, PrismaHealthStatusViewRepository } from '@pdf/admin-console-api';
-import { PlansEntitlementsService, PrismaPlansEntitlementsRepository, PrismaQuotasLimitsRepository, QuotasLimitsService, PrismaUsageMeteringRepository, UsageMeteringService } from '@pdf/plans-usage';
+import { PlansEntitlementsService, PrismaPlansEntitlementsRepository, PrismaQuotasLimitsRepository, QuotasLimitsService, PrismaUsageMeteringRepository, UsageMeteringService, LicenceManagementOnPremiseService, PrismaLicenceManagementRepository } from '@pdf/plans-usage';
+import { LicenceManagementOnPremiseController } from '../controllers/plans-usage/licence-management-on-premise.controller';
 import { UsageMeteringController } from '../controllers/plans-usage/usage-metering.controller';
 import { QuotasLimitsController } from '../controllers/plans-usage/quotas-limits.controller';
 import { PlansEntitlementsController } from '../controllers/plans-usage/plans-entitlements.controller';
@@ -70,7 +71,7 @@ export const TEST_PLAN_ID = '11111111-1111-4111-8111-111111111111';
 const TEST_SETTINGS: OnboardingSettings = { availableRegions: ['in-mumbai', 'in-hyderabad', 'on-premise'], availableTiers: ['shared', 'dedicated_db'], deletionWaitDays: 30 };
 const AUDIT_SETTINGS = { retentionDays: 365, failureThreshold: 5, windowSeconds: 300, alertOwner: 'security-owner' };
 
-export interface ComposeInput { environment: string; db: PrismaClient; tokens: TestTokens; testClientSecret?: string }
+export interface ComposeInput { environment: string; db: PrismaClient; tokens: TestTokens; testClientSecret?: string; /** The public key of the solution provider that checks licence keys (not a secret). */ licencePublicKey?: string }
 
 export function composePlatformApi(input: ComposeInput): HttpRouter {
   if (input.environment !== 'test') throw new Error('PLATFORM_API_NOT_WIRED: sign-in and the audit table are not built yet; start with APP_ENV=test');
@@ -152,6 +153,8 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   const twentyEighth = new QuotasLimitsController(guard, quotasService);
   // Nothing counts yet: the workers and the intake call `record` of this service when they are built.
   const twentyNinth = new UsageMeteringController(guard, new UsageMeteringService(usageRecords, quotasService, new RequestValidator(), audit));
+  // Expiry warnings need the notification channel, which is not built yet: they go nowhere until it is.
+  const thirtieth = new LicenceManagementOnPremiseController(guard, new LicenceManagementOnPremiseService(new PrismaLicenceManagementRepository(input.db), input.licencePublicKey, new RequestValidator(), audit, idempotency, { warn: async () => undefined }));
   return new HttpRouter({
     create: (c) => first.create(c), list: (c) => first.list(c), get: (c) => first.get(c), suspend: (c) => first.suspend(c), reactivate: (c) => first.reactivate(c),
     requestDeletion: (c) => first.requestDeletion(c), cancelDeletion: (c) => first.cancelDeletion(c),
@@ -162,7 +165,7 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
     getAiCost: (c) => sixteenth.getAiCost(c),
     listPipelines: (c) => nineteenth.listPipelines(c), getPipeline: (c) => nineteenth.getPipeline(c), runPipeline: (c) => nineteenth.runPipeline(c),
     configurePipeline: (c) => twentieth.configurePipeline(c), copyPipeline: (c) => twentieth.copyPipeline(c),
-    listJobs: (c) => twentyFirst.listJobs(c), getJob: (c) => twentyFirst.getJob(c), rerunJob: (c) => twentySecond.rerunJob(c), cancelJob: (c) => twentyThird.cancelJob(c), listJobLogs: (c) => twentyFifth.listJobLogs(c), getPlatformHealth: (c) => twentySixth.getPlatformHealth(c), listPlans: (c) => twentySeventh.listPlans(c), createPlan: (c) => twentySeventh.createPlan(c), changePlan: (c) => twentySeventh.changePlan(c), getTenantQuota: (c) => twentyEighth.getTenantQuota(c), setTenantQuota: (c) => twentyEighth.setTenantQuota(c), getUsageSummary: (c) => twentyNinth.getUsageSummary(c), getRoutingRules: (c) => twentyFourth.getRoutingRules(c), setRoutingRules: (c) => twentyFourth.setRoutingRules(c),
+    listJobs: (c) => twentyFirst.listJobs(c), getJob: (c) => twentyFirst.getJob(c), rerunJob: (c) => twentySecond.rerunJob(c), cancelJob: (c) => twentyThird.cancelJob(c), listJobLogs: (c) => twentyFifth.listJobLogs(c), getPlatformHealth: (c) => twentySixth.getPlatformHealth(c), listPlans: (c) => twentySeventh.listPlans(c), createPlan: (c) => twentySeventh.createPlan(c), changePlan: (c) => twentySeventh.changePlan(c), getTenantQuota: (c) => twentyEighth.getTenantQuota(c), setTenantQuota: (c) => twentyEighth.setTenantQuota(c), getUsageSummary: (c) => twentyNinth.getUsageSummary(c), listLicences: (c) => thirtieth.listLicences(c), activateLicence: (c) => thirtieth.activateLicence(c), getRoutingRules: (c) => twentyFourth.getRoutingRules(c), setRoutingRules: (c) => twentyFourth.setRoutingRules(c),
     getGuardrails: (c) => eighteenth.getGuardrails(c), setGuardrails: (c) => eighteenth.setGuardrails(c),
     listGoldenSets: (c) => seventeenth.listGoldenSets(c), createGoldenSet: (c) => seventeenth.createGoldenSet(c), runEvaluation: (c) => seventeenth.runEvaluation(c),
     listPrompts: (c) => fifteenth.listPrompts(c), createPromptVersion: (c) => fifteenth.createPromptVersion(c), approvePromptVersion: (c) => fifteenth.approvePromptVersion(c),

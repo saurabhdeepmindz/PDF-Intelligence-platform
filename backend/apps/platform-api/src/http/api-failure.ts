@@ -83,6 +83,10 @@ const KNOWN: Record<string, { status: number; code: string; message: string; fie
   PLAN_LIMIT_REACHED: { status: 422, code: 'PLAN_LIMIT_REACHED', message: 'The platform already holds the most plans it allows.', field: { name: 'code', message: 'the limit of plans is reached' } },
   PLAN_IN_USE: { status: 409, code: 'CONFLICT', message: 'Tenants still stand on this plan, so it cannot be retired. Move them to another plan first.' },
   LIMIT_REACHED: { status: 403, code: 'LIMIT_REACHED', message: 'A limit of your plan is reached.' },
+  LICENCE_INVALID: { status: 422, code: 'LICENCE_INVALID', message: 'The licence key is not valid.', field: { name: 'licence_key', message: 'is not a valid licence key' } },
+  LICENCE_EXPIRED: { status: 422, code: 'LICENCE_EXPIRED', message: 'The licence key has already expired.', field: { name: 'licence_key', message: 'has already expired' } },
+  LICENCE_IN_USE: { status: 422, code: 'LICENCE_IN_USE', message: 'This licence key is already kept under another licence.', field: { name: 'licence_key', message: 'is already in use' } },
+  LICENCE_UNAVAILABLE: { status: 503, code: 'LICENCE_UNAVAILABLE', message: 'Licence keys cannot be checked on this installation yet.' },
   FEATURE_NOT_IN_PLAN: { status: 403, code: 'FEATURE_NOT_IN_PLAN', message: 'This feature is not in the plan of your tenant.' },
   IDEMPOTENT_REQUEST_IN_PROGRESS: { status: 409, code: 'REQUEST_IN_PROGRESS', message: 'The same request is still running. Try again shortly.' },
 };

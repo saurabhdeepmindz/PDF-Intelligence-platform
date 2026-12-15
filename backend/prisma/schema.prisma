@@ -568,3 +568,18 @@ model UsageRecord {
   @@index([tenantId, occurredAt])
   @@map("usage_records")
 }
+
+model Licence {
+  id          String   @id @db.Uuid
+  keyDigest   String   @unique @map("key_digest")
+  customer    String
+  features    Json     @default("[]")
+  limits      Json     @default("{}")
+  issuedAt    DateTime @map("issued_at") @db.Timestamptz(6)
+  expiresAt   DateTime @map("expires_at") @db.Timestamptz(6)
+  activatedAt DateTime @default(now()) @map("activated_at") @db.Timestamptz(6)
+  activatedBy String?  @map("activated_by") @db.Uuid
+  version     Int      @default(1)
+
+  @@map("licences")
+}

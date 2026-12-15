@@ -2688,6 +2688,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-193",
+   "kind": "decision",
+   "title": "Licence design: a signed key checked offline with the public key of the solution provider, only a digest kept, warning from 30 days, read-only after the last date, PUT with a caller-chosen identifier creates or replaces",
+   "detail": "The key format, the signature method and the warning days are ours; how KCHSL will receive licences is not agreed",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-185, USG, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

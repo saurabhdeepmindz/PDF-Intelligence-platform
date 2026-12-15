@@ -531,3 +531,15 @@ Story US-USG01-004 (usage metering, server rules) was built. The skeleton files 
 | Quota service | Shows the use of the month in the quota of a tenant through a port | FR-182 |
 | Route | `GET /api/v1/usage/summary`; right usage:read | API-USG-06 |
 | Not built here | The callers that count, list of records, statements, screens | Worker, intake, statements and screen stories |
+
+### 13.4 Release R23, Sprint S44; 14 Dec 2026
+
+Story US-USG01-008 (licence management, server rules) was built. The skeleton files for the service, controller, DTO and repository were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Licence records | Migration: `licences` (digest of the key, customer, features, limits, dates, version) with checks; the key itself is not kept | FR-185.1, AC-SEC-USG-04 |
+| `licence-rules.ts` | Key format and offline signature check, content checks, state (valid, expiring, expired), mode of the installation | AC-USG-08, 09, 10 |
+| LicenceManagementOnPremiseService | `listLicences`, `activateLicence` (offline check, replace, one key one record, audited without the key, repeat-safe), `currentMode`, `checkExpiry` | AC-USG-08 to 10, AC-SEC-USG-01 to 04 |
+| Routes | `GET /api/v1/usage/licences`, `PUT /api/v1/usage/licences/{licence_id}`; rights licence:read, licence:write; setting `LICENCE_PUBLIC_KEY` | API-USG-09, 10 |
+| Not built here | Refusing new work in read-only mode, scheduler and warning channel, plan link, screens | Intake, notification and screen stories |
