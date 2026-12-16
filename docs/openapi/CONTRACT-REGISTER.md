@@ -179,6 +179,7 @@ Generated from `platform-api.v1.json` (version 1.0.0-draft.1) by `check_contract
 | API-USG-08 | createUsageExport | Plans and usage | POST | /api/v1/usage/statements/exports | draft | draft |  |
 | API-USG-09 | listLicences | Plans and usage | GET | /api/v1/usage/licences | draft | draft |  |
 | API-USG-10 | activateLicence | Plans and usage | PUT | /api/v1/usage/licences/{licence_id} | draft | draft |  |
+| API-USG-11 | createUsageAdjustment | Plans and usage | POST | /api/v1/usage/statements/{statement_id}/adjustments | draft | draft |  |
 | API-WHK-01 | registerWebhook | Events and webhooks | POST | /api/v1/webhooks | draft | draft |  |
 | API-WHK-02 | listWebhooks | Events and webhooks | GET | /api/v1/webhooks | draft | draft |  |
 | API-WHK-03 | getWebhook | Events and webhooks | GET | /api/v1/webhooks/{webhook_id} | draft | draft |  |

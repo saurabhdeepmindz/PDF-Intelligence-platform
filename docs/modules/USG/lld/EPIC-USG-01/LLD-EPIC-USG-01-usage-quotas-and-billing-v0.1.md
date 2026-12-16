@@ -371,6 +371,21 @@ sequenceDiagram
   T-->>Q: results
 ```
 
+### 6.10 US-USG01-010 - Usage statement corrections: server rules (Backend)
+
+Contracts: owns API-USG-11; uses none. Screens: none. The route and the use case are added to the files of US-USG01-007 (same statement records); this story adds only the correction.
+
+| File | Class and methods | Story | Contract | Sub-task |
+|---|---|---|---|---|
+| backend/apps/platform-api/src/controllers/plans-usage/usage-reports-export.controller.ts | `UsageReportsExportController`: addAdjustment() | US-USG01-010 | API-USG-11 | ST-USG01-010-BE-01 |
+| backend/libs/plans-usage/src/services/usage-reports-export.service.ts | `UsageReportsExportService`: addAdjustment() | US-USG01-010 | API-USG-11 | ST-USG01-010-BE-02 |
+| backend/libs/plans-usage/src/repositories/usage-reports-export/contract.ts, database.ts, index.ts | `UsageReportsExportRepository`: find(), addAdjustment() (the only code that touches PostgreSQL, rule B5) | US-USG01-010 | - | ST-USG01-010-BE-03 |
+| backend/apps/platform-api/src/dtos/plans-usage/usage-reports-export.dto.ts | `UsageReportsExportDto`: the adjustment response shape | US-USG01-010 | API-USG-11 | ST-USG01-010-BE-04 |
+
+| Method | Steps (control steps named) | Depends on |
+|---|---|---|
+| UsageReportsExportService.addAdjustment | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, UsageReportsExportRepository.addAdjustment, AuditWriter.write |
+
 ## 7. Contract ownership
 
 | Contract | Operation | Method and path | Owner story | Used by |
@@ -382,6 +397,7 @@ sequenceDiagram
 | API-USG-03 | updatePlan | PATCH /api/v1/usage/plans/{plan_id} | US-USG01-006 | US-USG01-001 |
 | API-USG-07 | listUsageStatements | GET /api/v1/usage/statements | US-USG01-007 | US-USG01-002, US-USG01-003 |
 | API-USG-08 | createUsageExport | POST /api/v1/usage/statements/exports | US-USG01-007 | US-USG01-002, US-USG01-003 |
+| API-USG-11 | createUsageAdjustment | POST /api/v1/usage/statements/{statement_id}/adjustments | US-USG01-010 | none (internal until a screen uses it) |
 | API-USG-06 | getUsageSummary | GET /api/v1/usage/summary | US-USG01-004 | US-USG01-002, US-USG01-003 |
 | API-USG-04 | getTenantQuota | GET /api/v1/usage/tenants/{tenant_id}/quota | US-USG01-005 | US-USG01-001 |
 | API-USG-05 | setTenantQuota | PUT /api/v1/usage/tenants/{tenant_id}/quota | US-USG01-005 | US-USG01-001 |

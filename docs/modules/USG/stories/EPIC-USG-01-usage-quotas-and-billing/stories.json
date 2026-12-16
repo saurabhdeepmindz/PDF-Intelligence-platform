@@ -497,6 +497,62 @@
     ]
    ],
    "notes": "Contract draft v1.0.0-draft.1; release R2."
+  },
+  {
+   "id": "API-USG-11",
+   "method": "POST",
+   "path": "/api/v1/usage/statements/{statement_id}/adjustments",
+   "purpose": "Add an adjustment to a usage statement",
+   "owner": "US-USG01-010",
+   "request": [
+    [
+     "statement_id",
+     "string (path)",
+     "Yes",
+     "Identifier of the statement."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{blue}lines (measure and a whole plus or minus amount, one line for each measure) and reason (3 to 500 characters).{/blue}"
+    ]
+   ],
+   "response": "201 Created. Body: the standard envelope with the statement, its adjustments and the net.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The statement does not exist"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Added 16 Dec 2026 on the product owner approval (additive to the contract draft); release R2. No screen calls it yet; a console screen may use it later.",
+   "internal": true
   }
  ],
  "stories": [
@@ -1845,6 +1901,115 @@
    },
    "cls": "Test pack under `tests/` (the LLD names files); no production class.",
    "id": "US-USG01-009"
+  },
+  {
+   "key": "BFR-184a",
+   "name": "Usage statement corrections: server rules",
+   "type": "BE",
+   "status": "CONFIRMED",
+   "basis": "Mixed",
+   "size": "Low",
+   "frd": [
+    "FR-184.3"
+   ],
+   "workflow": "W29",
+   "wf_steps": "W29 server-side steps",
+   "screens": [],
+   "pictures": [],
+   "owns": [
+    "API-USG-11"
+   ],
+   "uses": [],
+   "platform": false,
+   "goal": "As a platform administrator, I want to correct an issued usage statement by a separate adjustment (BIL-04), so that a wrong count can be put right without changing the statement.",
+   "actor": "Platform administrator",
+   "trigger": "A screen or a consuming application calls the operations of Usage reports & export.",
+   "flow": [
+    "POST /api/v1/usage/statements/{statement_id}/adjustments: Add an adjustment to a usage statement (API-USG-11)."
+   ],
+   "alt": [
+    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
+    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
+    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
+    "The tenant asks for a feature that is not in its plan: the request is refused with a message that names the plan needed.",
+    "A hard limit is reached: new requests are refused with the limit named and how to raise it, but work already accepted finishes."
+   ],
+   "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
+   "fields": [],
+   "entities": [
+    "`usage_statements` (HLD data dictionary)",
+    "`usage_adjustments` (HLD data dictionary)"
+   ],
+   "rules": [
+    "A statement, once issued, must not change, and any correction must appear as a separate adjustment (BIL-04).",
+    "An adjustment names the measures it corrects, with a plus or minus amount for each, and a reason; it is recorded with who made it and when.",
+    "Only the platform administrator may add an adjustment; a tenant administrator may read it on the statement.",
+    "Prevention: when the operation writes more than one row, all rows are written in one transaction; a failure leaves none (rollback test)."
+   ],
+   "vals": [
+    [
+     "Every field",
+     "Type, length, format and range of the contract",
+     "422 VALIDATION_FAILED naming the field"
+    ]
+   ],
+   "integ": [
+    "Usage reports & export (INTERNAL-CONFIRMED; US-USG01-007): the statement an adjustment is added to",
+    "Security Baseline epic (INTERNAL-CONFIRMED; EPIC-PLT-00): Guards, rate limiter",
+    "Uses the platform guard, validator, rate limiter and audit writer of EPIC-PLT-00; this story tests the behaviour and does not rebuild them."
+   ],
+   "algo": [
+    "The platform guard checks the caller's role and the tenant (EPIC-PLT-00); a failure answers 401 or 403 and writes a security-log entry.",
+    "The validator checks every parameter against the contract; a failure answers 422 naming the field.",
+    "Apply the business rules above to the request, in the order of the requirement numbers.",
+    "Write the change in one transaction on the tables named in section 9; a repeat with the same idempotency key returns the first result.",
+    "Write the audit entry (who, what, when, tenant, result) through the audit writer.",
+    "Return the standard envelope, or the standard error of the contract."
+   ],
+   "errors": [],
+   "ac": [
+    [
+     "USG01-010-A01",
+     "AC-USG-10",
+     "Given an issued usage statement and a platform administrator; when the administrator adds an adjustment with measures, plus or minus amounts and a reason, then the statement stays as it was, the adjustment is kept next to it with who and when, and the statement shows the net."
+    ],
+    [
+     "USG01-010-A02",
+     "AC-SEC-USG-01",
+     "Given a caller without the permission for an operation of this epic, when it calls the operation, then the server refuses with the standard error and writes a security-log entry; no operation is open unless it is on the public list."
+    ],
+    [
+     "USG01-010-A03",
+     "AC-SEC-USG-02",
+     "{blue}Given any request body or query of this epic, when it contains a field outside the contract (type, length, format, unknown name), then the server answers 422 with the standard error and nothing is stored."
+    ],
+    [
+     "USG01-010-A04",
+     "AC-SEC-USG-03",
+     "Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit is reached, then the request is refused with 429 or 413 and the rate-limit headers."
+    ],
+    [
+     "USG01-010-A05",
+     "AC-SEC-USG-04",
+     "Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail records who, what, when, tenant and result."
+    ]
+   ],
+   "owasp": {
+    "AC-SEC-USG-01": [
+     "A01"
+    ],
+    "AC-SEC-USG-02": [
+     "A03"
+    ],
+    "AC-SEC-USG-03": [
+     "A04"
+    ],
+    "AC-SEC-USG-04": [
+     "A09"
+    ]
+   },
+   "cls": "backend/libs/plans-usage/src/services/usage-reports-export.service.ts; backend/apps/platform-api/src/controllers/plans-usage/usage-reports-export.controller.ts (the route is added to the controller of US-USG01-007)",
+   "id": "US-USG01-010"
   }
  ]
 }

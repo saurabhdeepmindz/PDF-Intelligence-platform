@@ -11365,6 +11365,72 @@
           }
         }
       }
+    },
+    "/api/v1/usage/statements/{statement_id}/adjustments": {
+      "post": {
+        "operationId": "createUsageAdjustment",
+        "tags": [
+          "Plans and usage"
+        ],
+        "summary": "Add an adjustment to a usage statement",
+        "description": "In plain words: correct an issued usage statement with a separate adjustment. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "x-contract-id": "API-USG-11",
+        "x-frd": [
+          "FR-184"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-screens": [
+          "WF-16"
+        ],
+        "x-actors": [
+          "A3"
+        ],
+        "parameters": [
+          {
+            "name": "statement_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          },
+          "201": {
+            "description": "Created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobAccepted"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
     }
   },
   "webhooks": {
