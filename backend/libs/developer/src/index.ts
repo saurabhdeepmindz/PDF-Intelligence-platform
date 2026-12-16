@@ -25,3 +25,9 @@ export type { RateLimitsView, RequestLimitPort, TenantExistsPort } from './servi
 export { API_VERSIONS, DEPRECATION_NOTICE_MONTHS, noticeOf, viewOf, pageOf } from './version-rules';
 export type { VersionView, ApiVersion } from './version-rules';
 export { IDEMPOTENCY_WINDOW_HOURS, WINDOW_SECONDS, RATE_HEADERS } from './limit-rules';
+export { DeveloperPortalDocsService } from './services/developer-portal-docs.service';
+export type { PageView } from './services/developer-portal-docs.service';
+export { PrismaDeveloperPortalDocsRepository } from './repositories/developer-portal-docs';
+export type { DeveloperPortalDocsRepository, PageRow } from './repositories/developer-portal-docs';
+export { InMemoryPortalPages } from './testing/in-memory-portal-pages';
+export { PORTAL_RULES, PORTAL_SECTIONS, checkVersion } from './portal-rules';

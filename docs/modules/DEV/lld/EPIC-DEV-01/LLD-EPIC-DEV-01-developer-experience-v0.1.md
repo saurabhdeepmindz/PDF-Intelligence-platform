@@ -592,3 +592,14 @@ Stories US-DEV01-009 and US-DEV01-011 were built as two small services without t
 | IdempotencyRateLimitHeadersService | Show request limit of the plan, window, headers, repeat window | AC-DEV-31 to AC-DEV-33 |
 | Routes | GET /developer/versions, GET /developer/limits; right developer:read | API-DEV-01, API-DEV-02 |
 | Not built here | Applying the limit, repeat store, screens | Later |
+
+### 13.3 Release R28, Sprint S53; 14 Dec 2026
+
+Story US-DEV01-008 (developer portal pages) was built on a new table.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| DeveloperPortalDocsService | List pages; change a page (platform administrator), version check, repeat-safe, audit | AC-DEV-24, AC-SEC-PADM-20-04, AC-SEC-PADM-20-05 |
+| Table portal_pages | Pages shared by every tenant; five first pages by migration | AC-DEV-24 |
+| Routes | GET and PUT /developer/portal/content; rights portal:read, portal:write | API-DEV-03, API-DEV-04 |
+| Not built here | Screens, sandbox, generated reference | Later |

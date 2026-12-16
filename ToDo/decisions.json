@@ -2814,6 +2814,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-202",
+   "kind": "decision",
+   "title": "S53 = US-DEV01-008: only the platform administrator edits the developer portal pages; five first pages are made by the migration",
+   "detail": "Taken as safe default; KCHSL to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "DEV",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

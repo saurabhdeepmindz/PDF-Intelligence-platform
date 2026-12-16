@@ -650,3 +650,16 @@ model OauthClient {
   @@index([tenantId, createdAt, id])
   @@map("oauth_clients")
 }
+
+model PortalPage {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  pageId           String   @unique @map("page_id")
+  section          String
+  title            String
+  body             String
+  appliesToVersion String   @map("applies_to_version")
+  updatedAt        DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  updatedBy        String?  @map("updated_by") @db.Uuid
+
+  @@map("portal_pages")
+}

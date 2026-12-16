@@ -2350,6 +2350,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-197 | Suggested | {blue}Processing analytics: rates over ended work only, usage counts taken from metering, grouping by step and day, platform administrator only, quality and engagement analytics held back until their source modules exist{/blue} | KCHSL |
 | DEC-200 | Suggested | {blue}S51 = US-DEV01-007: credential limits (20 keys, 20 OAuth clients per tenant, key life up to 730 days) and seven OAuth scopes are Suggested values{/blue} | KCHSL |
 | DEC-201 | Suggested | {blue}S52 = US-DEV01-009 and US-DEV01-011: notice period 12 months, repeat window 24 hours, per-minute window 60 seconds are Suggested values{/blue} | KCHSL |
+| DEC-202 | Suggested | {blue}S53 = US-DEV01-008: only the platform administrator edits the developer portal pages; five first pages are made by the migration{/blue} | KCHSL |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |

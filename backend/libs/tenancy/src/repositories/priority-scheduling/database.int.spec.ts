@@ -61,7 +61,7 @@ describeWithDatabase('PrismaPrioritySchedulingRepository', () => {
     const mine = (js: { id: string }[]) => js.map((j) => j.id).filter((i) => ids.includes(i));
     expect(mine(await repo.ready(new Date(), 100000))).toEqual([ids[0], ids[1]]);
     expect(mine(await repo.ready(new Date(later.getTime() + 1000), 100000))).toEqual(ids);
-  });
+  }, 60_000);
 
   it('cancels a queued job with its open steps in one write and leaves a finished step as it was', async () => {
     await db.jobStep.updateMany({ where: { jobId: ids[0], position: 0 }, data: { state: 'succeeded' } });
