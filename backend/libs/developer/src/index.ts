@@ -19,3 +19,9 @@ export { PrismaCredentialsRepository } from './repositories/api-keys-oauth-clien
 export type { CredentialsRepository } from './repositories/api-keys-oauth-clients';
 export { InMemoryCredentials } from './testing/in-memory-credentials';
 export { CREDENTIAL_RULES, OAUTH_SCOPES, MAX_KEYS_PER_TENANT, MAX_CLIENTS_PER_TENANT, checkExpiry, checkOperations, checkRedirects, checkScopes, newKeyId, newClientId, newSecret, statusOf } from './credential-rules';
+export { ApiVersioningBackwardCompatibilityService } from './services/api-versioning-backward-compatibility.service';
+export { IdempotencyRateLimitHeadersService } from './services/idempotency-rate-limit-headers.service';
+export type { RateLimitsView, RequestLimitPort, TenantExistsPort } from './services/idempotency-rate-limit-headers.service';
+export { API_VERSIONS, DEPRECATION_NOTICE_MONTHS, noticeOf, viewOf, pageOf } from './version-rules';
+export type { VersionView, ApiVersion } from './version-rules';
+export { IDEMPOTENCY_WINDOW_HOURS, WINDOW_SECONDS, RATE_HEADERS } from './limit-rules';

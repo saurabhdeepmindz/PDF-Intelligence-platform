@@ -3,52 +3,63 @@
  * @module  EPIC-DEV-01 Developer portal, API versions, limits and OAuth clients
  *
  * @description
- * Receives the calls of this epic and hands each to its service. In plain words: this is the front door of the operation: it takes the request and passes it on.
+ * Receives the version list call. In plain words: checks the right, hands over to the service, answers in the standard shape.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
- *
+ * @since   2026-12-14
  * @lld           LLD-EPIC-DEV-01-developer-experience-v0.1.md
  * @lld-file      docs/modules/DEV/lld/EPIC-DEV-01/LLD-EPIC-DEV-01-developer-experience-v0.1.md
  * @pseudo-source docs/modules/DEV/lld/EPIC-DEV-01/pseudo-code/backend/apps/platform-api/src/controllers/developer/api-versioning-backward-compatibility.controller.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-DEV01-009
- * @subtask ST-DEV01-009-BE-01
+ * @story    US-DEV01-009
+ * @ac       AC-DEV-25, AC-DEV-26, AC-SEC-PADM-21-01, AC-SEC-PADM-21-02, AC-SEC-PADM-21-03
+ * @contract API-DEV-01
+ * @subtask  ST-DEV01-009-BE-01
  */
+
+
+import type { ApiVersioningBackwardCompatibilityService } from '@pdf/developer';
+
+import type { Caller } from '@pdf/tenancy';
+import type { Session } from '../../guards/access.guard';
+import { failureAnswer } from '../../http/api-failure';
+import type { ApiAnswer, ApiCall } from '../../http/api-failure';
+import type { GuardPort } from '../tenancy/tenant-level-configuration.controller';
+import { ApiVersioningBackwardCompatibilityDto as Dto } from '../../dtos/developer/api-versioning-backward-compatibility.dto';
 
 /**
- * APIVersioningBackwardCompatibilityController
- * Receives the calls of this epic and hands each to its service.
- * In plain words: this is the front door of the operation: it takes the request and passes it on.
+ * ApiVersioningBackwardCompatibilityController
+ * Receives the call of the story and answers in the standard shape.
  *
- * @rtm      epic EPIC-DEV-01; stories US-DEV01-009; workflows W21, W33; frd FR-149.1, FR-149.2, FR-149.3, FR-149.4, FR-149.5; contracts API-DEV-01
+ * @rtm      epic EPIC-DEV-01; stories US-DEV01-009; workflows W21, W33; frd FR-149; contracts API-DEV-01
  * @story    US-DEV01-009
  * @contract API-DEV-01
- * @ac       AC-DEV-25, AC-DEV-26, AC-SEC-PADM-21-01, AC-SEC-PADM-21-02, AC-SEC-PADM-21-03, AC-SEC-PADM-21-04, AC-SEC-PADM-21-05
+ * @ac       AC-SEC-PADM-21-01
  */
-export class APIVersioningBackwardCompatibilityController {
-  /**
-   * List api versions.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "list api versions".
-   *
-   * @story    US-DEV01-009
-   * @subtask  ST-DEV01-009-BE-01
-   * @contract API-DEV-01
-   * @ac       AC-DEV-25, AC-DEV-26
-   * @dependencies APIVersioningBackwardCompatibilityService.listApiVersions
-   * @route    GET /api/v1/developer/versions
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  listApiVersions(input: unknown): unknown {
-    // TODO: Route and guards come from GET /api/v1/developer/versions (API-DEV-01)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `listApiVersions` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+export class ApiVersioningBackwardCompatibilityController {
+  constructor(private readonly guard: GuardPort, private readonly service: ApiVersioningBackwardCompatibilityService) {}
+
+  /** GET /api/v1/developer/versions (API-DEV-01), right developer:read. */
+  listApiVersions(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, async (who) => {
+      const page = await this.service.listApiVersions(who, this.query(call));
+      return { status: 200, body: { data: page.items.map((v) => Dto.toVersion(v)), meta: { next_cursor: page.nextCursor ?? null, deprecation_notice_months: page.noticeMonths } } };
+    });
+  }
+  private query(call: ApiCall): Record<string, unknown> {
+    const q = call.query ?? {};
+    return { ...q, ...(q.limit !== undefined && /^\d+$/.test(q.limit) ? { limit: Number(q.limit) } : {}) };
   }
 
+  private async run(call: ApiCall, act: (who: Caller) => Promise<ApiAnswer>): Promise<ApiAnswer> {
+    try {
+      const granted = (await this.guard.canActivate({ method: call.method, path: call.path, credential: call.credential, permission: 'developer:read' })) as Session;
+      return await act(granted);
+    } catch (e) {
+      return failureAnswer(e, call.requestId);
+    }
+  }
 }

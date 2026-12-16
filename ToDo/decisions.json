@@ -2800,6 +2800,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-201",
+   "kind": "decision",
+   "title": "S52 = US-DEV01-009 and US-DEV01-011: notice period 12 months, repeat window 24 hours, per-minute window 60 seconds are Suggested values",
+   "detail": "Taken as safe defaults; KCHSL to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "DEV",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

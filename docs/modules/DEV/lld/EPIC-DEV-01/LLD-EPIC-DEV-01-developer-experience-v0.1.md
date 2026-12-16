@@ -581,3 +581,14 @@ Story US-DEV01-007 (application keys and OAuth clients) was built as the first c
 | Table oauth_clients | Clients per tenant; secret hash only | AC-SEC-DEV-01 |
 | Routes | Seven routes under /access/keys and /developer/oauth-clients | API-ACC-09 to 12, API-DEV-05 to 07 |
 | Not built here | Screens, OAuth token flow | Screen stories |
+
+### 13.2 Release R27, Sprint S52; 14 Dec 2026
+
+Stories US-DEV01-009 and US-DEV01-011 were built as two small services without tables.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| ApiVersioningBackwardCompatibilityService | List versions with notice and change log | AC-DEV-25, AC-DEV-26 |
+| IdempotencyRateLimitHeadersService | Show request limit of the plan, window, headers, repeat window | AC-DEV-31 to AC-DEV-33 |
+| Routes | GET /developer/versions, GET /developer/limits; right developer:read | API-DEV-01, API-DEV-02 |
+| Not built here | Applying the limit, repeat store, screens | Later |
