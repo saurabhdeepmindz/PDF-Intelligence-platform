@@ -603,3 +603,13 @@ Story US-DEV01-008 (developer portal pages) was built on a new table.
 | Table portal_pages | Pages shared by every tenant; five first pages by migration | AC-DEV-24 |
 | Routes | GET and PUT /developer/portal/content; rights portal:read, portal:write | API-DEV-03, API-DEV-04 |
 | Not built here | Screens, sandbox, generated reference | Later |
+
+### 13.4 Release R28, Sprint S54; 14 Dec 2026
+
+Story US-DEV01-012 (the epic security pack) was built as tests only. The skeleton in the pseudo-code mirror is kept as the design; the built pack is in `tests/security/dev/`.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| `tests/security/dev/test_dev_security.py` | One parametrised sweep over 11 operations for each caller type plus isolation, input, secret-once, repeat-safe, size, recording and error-shape cases and one journey | AC-SEC-DEV-01 to 04, AC-SEC-PADM-20-01 to 05, AC-SEC-PADM-21-01 to 05 |
+| Skipped cases | 429, with a named owner | Pending since the TEN pack |
+| Not built here | Screens, SDKs, command line (platform stories) | Later |

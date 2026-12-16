@@ -4,7 +4,7 @@ Built 2026-12-16 by `build_rtm.py` v1.1 (skill maintain-rtm). Do not edit by han
 
 ## Summary
 
-**54 rows: 15 Done - no workflow test, 39 In progress · open defects: 4 S3, 1 S4.** LLD used: `LLD-EPIC-DEV-01-developer-experience-v0.1.md`.
+**54 rows: 18 Done - no workflow test, 36 In progress · open defects: 4 S3, 1 S4.** LLD used: `LLD-EPIC-DEV-01-developer-experience-v0.1.md`.
 
 ## How to read
 
@@ -15,11 +15,11 @@ One row per FRD requirement and story. Status: Done, Done - no workflow test, In
 | FRD ID | Requirement | Black/Blue | Epic | IA workflow | Screen | Story | Type | Acceptance criteria | OWASP | LLD file | LLD version | Sub-task | Test case | Security test | Workflow test | Performance test | Release | Sprint | Test result | Open defects | CR-baseline | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | FR-143.1 |  |  | EPIC-DEV-01 | W21, W33 |  | US-DEV01-003 | BE | DEV01-003-A01, DEV01-003-A02, DEV01-003-A03, DEV01-003-A04, DEV01-003-A05 | - | LLD-EPIC-DEV-01-developer-experience-v0.1.md | v0.1 | ST-DEV01-003-BE-01, ST-DEV01-003-BE-02, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-DEV01-003-P01, TC-DEV01-003-P02, TC-DEV01-003-P03, TC-DEV01-003-P04, TC-DEV01-003-P05 |  |  |  |  |  |  |  |  | In progress |
-| FR-143.1 |  |  | EPIC-DEV-01 | W21, W33 |  | US-DEV01-012 | INT | DEV01-012-A01, DEV01-012-A02, DEV01-012-A03, DEV01-012-A04 | A01, A03, A04, A09 | LLD-EPIC-DEV-01-developer-experience-v0.1.md | v0.1 | ST-DEV01-007-BE-01, ST-DEV01-007-BE-02, ST-DEV01-012-IN-01 |  | TC-DEV01-012-S01, TC-DEV01-012-S02, TC-DEV01-012-S03, TC-DEV01-012-S04 |  |  |  |  |  |  |  | In progress |
+| FR-143.1 |  |  | EPIC-DEV-01 | W21, W33 |  | US-DEV01-012 | INT | DEV01-012-A01, DEV01-012-A02, DEV01-012-A03, DEV01-012-A04 | A01, A03, A04, A09 | LLD-EPIC-DEV-01-developer-experience-v0.1.md | v0.1 | ST-DEV01-007-BE-01, ST-DEV01-007-BE-02, ST-DEV01-012-IN-01 |  | TC-DEV01-012-S01, TC-DEV01-012-S02, TC-DEV01-012-S03, TC-DEV01-012-S04 |  |  | R28 | S54 | ../../../releases/R28/sprints/S54/test-results/summary.md |  |  | Done - no workflow test |
 | FR-143.2 |  |  | EPIC-DEV-01 | W21, W33 |  | US-DEV01-003 | BE | DEV01-003-A01, DEV01-003-A02, DEV01-003-A03, DEV01-003-A04, DEV01-003-A05 | - | LLD-EPIC-DEV-01-developer-experience-v0.1.md | v0.1 | ST-DEV01-003-BE-01, ST-DEV01-003-BE-02, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-DEV01-003-P01, TC-DEV01-003-P02, TC-DEV01-003-P03, TC-DEV01-003-P04, TC-DEV01-003-P05 |  |  |  |  |  |  |  |  | In progress |
-| FR-143.2 |  |  | EPIC-DEV-01 | W21, W33 |  | US-DEV01-012 | INT | DEV01-012-A01, DEV01-012-A02, DEV01-012-A03, DEV01-012-A04 | A01, A03, A04, A09 | LLD-EPIC-DEV-01-developer-experience-v0.1.md | v0.1 | ST-DEV01-007-BE-01, ST-DEV01-007-BE-02, ST-DEV01-012-IN-01 |  | TC-DEV01-012-S01, TC-DEV01-012-S02, TC-DEV01-012-S03, TC-DEV01-012-S04 |  |  |  |  |  |  |  | In progress |
+| FR-143.2 |  |  | EPIC-DEV-01 | W21, W33 |  | US-DEV01-012 | INT | DEV01-012-A01, DEV01-012-A02, DEV01-012-A03, DEV01-012-A04 | A01, A03, A04, A09 | LLD-EPIC-DEV-01-developer-experience-v0.1.md | v0.1 | ST-DEV01-007-BE-01, ST-DEV01-007-BE-02, ST-DEV01-012-IN-01 |  | TC-DEV01-012-S01, TC-DEV01-012-S02, TC-DEV01-012-S03, TC-DEV01-012-S04 |  |  | R28 | S54 | ../../../releases/R28/sprints/S54/test-results/summary.md |  |  | Done - no workflow test |
 | FR-143.3 |  |  | EPIC-DEV-01 | W21, W33 |  | US-DEV01-003 | BE | DEV01-003-A01, DEV01-003-A02, DEV01-003-A03, DEV01-003-A04, DEV01-003-A05 | - | LLD-EPIC-DEV-01-developer-experience-v0.1.md | v0.1 | ST-DEV01-003-BE-01, ST-DEV01-003-BE-02, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-DEV01-003-P01, TC-DEV01-003-P02, TC-DEV01-003-P03, TC-DEV01-003-P04, TC-DEV01-003-P05 |  |  |  |  |  |  |  |  | In progress |
-| FR-143.3 |  |  | EPIC-DEV-01 | W21, W33 |  | US-DEV01-012 | INT | DEV01-012-A01, DEV01-012-A02, DEV01-012-A03, DEV01-012-A04 | A01, A03, A04, A09 | LLD-EPIC-DEV-01-developer-experience-v0.1.md | v0.1 | ST-DEV01-007-BE-01, ST-DEV01-007-BE-02, ST-DEV01-012-IN-01 |  | TC-DEV01-012-S01, TC-DEV01-012-S02, TC-DEV01-012-S03, TC-DEV01-012-S04 |  |  |  |  |  |  |  | In progress |
+| FR-143.3 |  |  | EPIC-DEV-01 | W21, W33 |  | US-DEV01-012 | INT | DEV01-012-A01, DEV01-012-A02, DEV01-012-A03, DEV01-012-A04 | A01, A03, A04, A09 | LLD-EPIC-DEV-01-developer-experience-v0.1.md | v0.1 | ST-DEV01-007-BE-01, ST-DEV01-007-BE-02, ST-DEV01-012-IN-01 |  | TC-DEV01-012-S01, TC-DEV01-012-S02, TC-DEV01-012-S03, TC-DEV01-012-S04 |  |  | R28 | S54 | ../../../releases/R28/sprints/S54/test-results/summary.md |  |  | Done - no workflow test |
 | FR-143.4 |  |  | EPIC-DEV-01 | W21, W33 |  | US-DEV01-003 | BE | DEV01-003-A01, DEV01-003-A02, DEV01-003-A03, DEV01-003-A04, DEV01-003-A05 | - | LLD-EPIC-DEV-01-developer-experience-v0.1.md | v0.1 | ST-DEV01-003-BE-01, ST-DEV01-003-BE-02, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-DEV01-003-P01, TC-DEV01-003-P02, TC-DEV01-003-P03, TC-DEV01-003-P04, TC-DEV01-003-P05 |  |  |  |  |  |  |  |  | In progress |
 | FR-143.5 |  |  | EPIC-DEV-01 | W21, W33 |  | US-DEV01-003 | BE | DEV01-003-A01, DEV01-003-A02, DEV01-003-A03, DEV01-003-A04, DEV01-003-A05 | - | LLD-EPIC-DEV-01-developer-experience-v0.1.md | v0.1 | ST-DEV01-003-BE-01, ST-DEV01-003-BE-02, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-DEV01-003-P01, TC-DEV01-003-P02, TC-DEV01-003-P03, TC-DEV01-003-P04, TC-DEV01-003-P05 |  |  |  |  |  |  |  |  | In progress |
 | FR-144.1 |  |  | EPIC-DEV-01 | W21, W33 |  | US-DEV01-004 | BE | DEV01-004-A01, DEV01-004-A02, DEV01-004-A03, DEV01-004-A04, DEV01-004-A05 | - | LLD-EPIC-DEV-01-developer-experience-v0.1.md | v0.1 | ST-DEV01-004-BE-01, ST-DEV01-004-BE-02, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-DEV01-004-P01, TC-DEV01-004-P02, TC-DEV01-004-P03, TC-DEV01-004-P04, TC-DEV01-004-P05 |  |  |  |  |  |  |  |  | In progress |
@@ -118,9 +118,6 @@ One row per FRD requirement and story. Status: Done, Done - no workflow test, In
 - FR-151.4 / US-DEV01-011: no sprint, result
 - FR-151.5 / US-DEV01-011: no sprint, result
 - US-DEV01-011: no workflow test (WF-/IT- tag) for workflow W21, W33
-- FR-143.1 / US-DEV01-012: no sprint, result
-- FR-143.2 / US-DEV01-012: no sprint, result
-- FR-143.3 / US-DEV01-012: no sprint, result
 - US-DEV01-012: no workflow test (WF-/IT- tag) for workflow W21, W33
 
 ## CR-baseline items
