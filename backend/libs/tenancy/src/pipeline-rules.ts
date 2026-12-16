@@ -51,6 +51,8 @@ export const READY_MADE: readonly ReadyMadePipeline[] = [
   { id: '00000000-0000-4000-8100-000000000002', name: 'scanned', description: 'Scanned documents: check the file, recognise the text, read the fields, give the result a fixed structure.', steps: ['validate', 'ocr', 'extract', 'structure'] },
   { id: '00000000-0000-4000-8100-000000000003', name: 'reviewed', description: 'Digital documents with a person checking the result before it is published.', steps: ['validate', 'extract', 'structure', 'review', 'publish'] },
   { id: '00000000-0000-4000-8100-000000000004', name: 'scanned-reviewed', description: 'Scanned documents with a person checking the result before it is published.', steps: ['validate', 'ocr', 'extract', 'structure', 'review', 'publish'] },
+  { id: '00000000-0000-4000-8100-000000000005', name: 'extract-only', description: 'Digital documents: check the file and read the text, tables and fields; no fixed structure is made.', steps: ['validate', 'extract'] },
+  { id: '00000000-0000-4000-8100-000000000006', name: 'scanned-extract-only', description: 'Scanned documents: check the file, recognise the text and read the fields; no fixed structure is made.', steps: ['validate', 'ocr', 'extract'] },
 ];
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;

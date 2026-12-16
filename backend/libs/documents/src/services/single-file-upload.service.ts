@@ -25,9 +25,9 @@
 import { randomUUID } from 'node:crypto';
 import type { FieldProblem, RequestValidator } from '@pdf/security';
 import type { AuditPort, Caller, IdempotencyPort } from '@pdf/tenancy';
-import { checkFields, checkFile, safeName, sha256 } from '../document-rules';
-import type { DocumentFields, UploadedFile } from '../document-rules';
-import type { DocumentStoragePort, JobStartPort, TenantStatusPort } from '../document-ports';
+import { checkFields, checkFile, resolveProfile, safeName, sha256 } from '../document-rules';
+import type { DocumentFields, IngestionSettings, UploadedFile } from '../document-rules';
+import type { DocumentStoragePort, IngestionSettingsPort, JobStartPort, TenantStatusPort } from '../document-ports';
 import type { DocumentRow, SingleFileUploadRepository } from '../repositories/single-file-upload';
 
 export interface UploadInput { fields: Record<string, unknown>; file?: UploadedFile }
@@ -58,13 +58,15 @@ export class SingleFileUploadService {
     private readonly validator: RequestValidator,
     private readonly audit: AuditPort,
     private readonly idempotency: IdempotencyPort,
+    private readonly settings: IngestionSettingsPort,
   ) {}
 
   /** @contract API-DOC-01 @ac AC-ING-01, AC-ING-02, AC-ING-05, AC-SEC-ING-04 */
   async createDocument(caller: Caller, input: UploadInput, key?: string): Promise<UploadResult> {
     if (!ROLES.has(caller.role)) await this.refuse(caller, 'FORBIDDEN');
     if (CLOSED.has((await this.tenants.statusOf(caller.tenantId)) ?? 'removed')) await this.refuse(caller, 'TRANSITION_REFUSED');
-    const ok = await this.checked(caller, () => this.check(input));
+    const own = await this.settings.of(caller.tenantId);
+    const ok = await this.checked(caller, () => this.check(input, own));
     const run = async (): Promise<UploadResult> => {
       const id = randomUUID();
       const storageKey = await this.storage.put(caller.tenantId, id, ok.file.bytes);
@@ -90,11 +92,11 @@ export class SingleFileUploadService {
   }
 
   /** Every field is checked and all problems are returned together; a file over the size limit is a separate refusal (413). */
-  private check(input: UploadInput): DocumentFields & { file: UploadedFile } {
+  private check(input: UploadInput, own: IngestionSettings): DocumentFields & { profile: string; file: UploadedFile } {
     const problems: FieldProblem[] = [];
     let fields: DocumentFields | undefined;
     let file: UploadedFile | undefined;
-    for (const run of [() => { fields = checkFields(this.validator, input.fields).fields; }, () => { file = checkFile(input.file); }]) {
+    for (const run of [() => { const f = checkFields(this.validator, input.fields).fields; fields = { ...f, profile: resolveProfile(f.profile, own) }; }, () => { file = checkFile(input.file, own.maxUploadBytes); }]) {
       try { run(); } catch (e) {
         const f = (e as { fields?: FieldProblem[] }).fields;
         if (!f) throw e;
@@ -102,7 +104,7 @@ export class SingleFileUploadService {
       }
     }
     if (problems.length || !fields || !file) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: problems });
-    return { ...(fields as DocumentFields), file };
+    return { ...(fields as DocumentFields & { profile: string }), file };
   }
 
   private async refuse(caller: Caller, code: string): Promise<never> {

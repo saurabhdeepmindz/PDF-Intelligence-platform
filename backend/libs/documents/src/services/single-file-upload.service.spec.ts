@@ -29,14 +29,14 @@ const GOOD = { fields: { title: 'Q3 report', description: 'Quarterly numbers', t
 const code = (p: Promise<unknown>) => p.then(() => 'OK', (e: Error) => e.message);
 const fieldsOf = (p: Promise<unknown>) => p.then(() => [], (e: { fields?: { field: string }[] }) => (e.fields ?? []).map((f) => f.field));
 
-function build(status = 'active') {
+function build(status = 'active', modules: string[] = ['documents', 'workflows'], maxBytes = 25 * 1024 * 1024, defaultProfile = 'extract_and_structure') {
   const repo = new InMemoryDocuments();
   const storage = new InMemoryStorage();
   const jobs = new FakeJobStart();
   const written: Record<string, unknown>[] = [];
   const seen = new Map<string, unknown>();
   const idempotency = { intercept: async <T>(_t: string, k: string, run: () => Promise<T>): Promise<T> => { if (!seen.has(k)) seen.set(k, await run()); return seen.get(k) as T; } };
-  const service = new SingleFileUploadService(repo, storage, jobs, { statusOf: async () => status }, new RequestValidator(), { write: async (e) => { written.push(e as unknown as Record<string, unknown>); } }, idempotency as never);
+  const service = new SingleFileUploadService(repo, storage, jobs, { statusOf: async () => status }, new RequestValidator(), { write: async (e) => { written.push(e as unknown as Record<string, unknown>); } }, idempotency as never, { of: async () => ({ defaultProfile, maxUploadBytes: maxBytes, enabledModules: modules }) });
   return { repo, storage, jobs, written, service };
 }
 
@@ -44,15 +44,15 @@ describe('createDocument (API-DOC-01)', () => {
   it('keeps the file, queues a job and answers with the document number and the job', async () => {
     const s = build();
     const r = await s.service.createDocument(TA, GOOD);
-    expect(r.document).toMatchObject({ tenantId: T1, title: 'Q3 report', status: 'Queued', profile: 'standard', originalName: 'report.pdf', sizeBytes: PDF.length, tags: ['finance'], metadata: { customer_ref: 'C-1' }, jobId: r.jobId });
+    expect(r.document).toMatchObject({ tenantId: T1, title: 'Q3 report', status: 'Queued', profile: 'extract_and_structure', originalName: 'report.pdf', sizeBytes: PDF.length, tags: ['finance'], metadata: { customer_ref: 'C-1' }, jobId: r.jobId });
     expect(r.document.id).toMatch(/^[0-9a-f-]{36}$/);
     expect(s.storage.files.get(r.document.storageKey)).toEqual(PDF);
-    expect(s.jobs.started).toEqual([{ documentId: r.document.id, profile: 'standard' }]);
+    expect(s.jobs.started).toEqual([{ documentId: r.document.id, profile: 'extract_and_structure' }]);
     expect(s.written.at(-1)).toMatchObject({ action: 'document.uploaded', result: 'success', tenantId: T1, targetId: r.document.id });
   });
   it('keeps the profile the caller names and refuses one that does not exist', async () => {
     const s = build();
-    expect((await s.service.createDocument(TA, { ...GOOD, fields: { ...GOOD.fields, profile: 'scanned' } })).document.profile).toBe('scanned');
+    expect((await s.service.createDocument(TA, { ...GOOD, fields: { ...GOOD.fields, profile: 'scanned_extract_only' } })).document.profile).toBe('scanned_extract_only');
     expect(await fieldsOf(s.service.createDocument(TA, { ...GOOD, fields: { ...GOOD.fields, profile: 'secret' } }))).toEqual(['profile']);
   });
   it('keeps the reference and owner and refuses ones that are too long', async () => {
@@ -98,5 +98,25 @@ describe('createDocument (API-DOC-01)', () => {
     expect(await code(s.service.createDocument(TA, GOOD))).toBe('QUEUE_DOWN');
     expect(s.repo.rows[0].status).toBe('Uploaded');
     expect(s.written.at(-1)).toMatchObject({ action: 'document.queue_failed', result: 'failure' });
+  });
+});
+
+describe('processing profile and tenant limits (API-PIP-06, tenant settings)', () => {
+  it('uses the tenant default profile when none is named', async () => {
+    const s = build('active', ['documents'], 25 * 1024 * 1024, 'extract_only');
+    expect((await s.service.createDocument(TA, GOOD)).document.profile).toBe('extract_only');
+  });
+  it('refuses a profile that needs the workflows module when the tenant has not switched it on', async () => {
+    const s = build('active', ['documents']);
+    expect(await fieldsOf(s.service.createDocument(TA, { ...GOOD, fields: { ...GOOD.fields, profile: 'reviewed' } }))).toEqual(['profile']);
+    expect(s.jobs.started).toEqual([]);
+  });
+  it('refuses a tenant default that the tenant may not use', async () => {
+    const s = build('active', ['documents'], 25 * 1024 * 1024, 'scanned_reviewed');
+    expect(await fieldsOf(s.service.createDocument(TA, GOOD))).toEqual(['profile']);
+  });
+  it('applies the size limit of the tenant when it is lower than the platform limit', async () => {
+    const s = build('active', ['documents'], 10);
+    expect(await code(s.service.createDocument(TA, GOOD))).toBe('PAYLOAD_TOO_LARGE');
   });
 });

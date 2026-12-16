@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 101 rows (40 pending, 61 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 102 rows (40 pending, 62 suggested).
 
 ## Design decisions
 
@@ -62,6 +62,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-204 | {blue}S55 = US-ING01-001: single upload limit 25 MB, 20 tags, 20 metadata entries; files kept in a folder behind a storage port until object storage is built{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-205 | {blue}S56 = US-ING01-009 and US-ING01-006: status read from the job; metadata merged key by key with the same limits for every tenant{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-206 | {blue}S57 = US-ING01-003: platform maximum 500 MB, parts 256 KB to 8 MB, upload open 24 hours, 20 open uploads per tenant{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-207 | {blue}S58 = US-ING01-007: six processing profiles, default extract and AI structure, tenant size limit default 100 MB (1 to 500), review profiles need the workflows module{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 

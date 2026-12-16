@@ -127,3 +127,5 @@ export type { GoldenItem, ItemResult, RunScore, RunTarget, Change } from './eval
 export { CUSTOM_STEP, MAX_CUSTOM_STEPS, CUSTOM_LIMIT_SECONDS, CUSTOM_RETRIES, StepRegistry, scopedData, runCustomStep } from './step-plugin';
 export type { StepPlugin, StepContext, StepResult, StepOutcome, TenantData } from './step-plugin';
 export type { CustomOptionRules } from './pipeline-rules';
+export { PROFILES, PROFILE_CODES, DEFAULT_PROFILE_CODE, profileOf, pipelineOfProfile, profileAllowed } from './profile-rules';
+export type { ProcessingProfile } from './profile-rules';

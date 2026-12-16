@@ -17,6 +17,7 @@
 
 
 import type { Caller } from '@pdf/tenancy';
+import type { IngestionSettings } from './document-rules';
 
 /** Where the bytes of a document are kept. Object storage replaces the stand-in on the production environment. */
 export interface DocumentStoragePort {
@@ -30,8 +31,8 @@ export interface DocumentStoragePort {
   removeMany(keys: string[]): Promise<void>;
 }
 
-/** The largest file this tenant may send; the platform maximum is the ceiling. */
-export interface UploadLimitPort { maxFileBytes(tenantId: string): Promise<number> }
+/** What the tenant settings say about uploads: default profile, largest file (the platform maximum is the ceiling) and the modules switched on. */
+export interface IngestionSettingsPort { of(tenantId: string): Promise<IngestionSettings> }
 
 /** Starts the processing job of a document with the pipeline its profile names. */
 export interface JobStartPort {

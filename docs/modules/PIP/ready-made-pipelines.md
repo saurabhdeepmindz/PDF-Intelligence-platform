@@ -2,7 +2,7 @@
 
 **Version 0.1 · 14 Dec 2026 · Draft for review.** PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.
 
-A pipeline is an ordered chain of steps that the platform runs on a document. The platform offers four ready-made pipelines. They belong to the platform, every tenant can use them, and no tenant can change them; a tenant that needs a different chain works on a copy.
+A pipeline is an ordered chain of steps that the platform runs on a document. The platform offers six ready-made pipelines. They belong to the platform, every tenant can use them, and no tenant can change them; a tenant that needs a different chain works on a copy.
 
 {blue}The list of ready-made pipelines is a suggestion; KCHSL is asked to confirm it (query in the FRD).{/blue}
 
@@ -25,6 +25,8 @@ A pipeline is an ordered chain of steps that the platform runs on a document. Th
 | `scanned` | validate, ocr, extract, structure | Scanned documents. |
 | `reviewed` | validate, extract, structure, review, publish | Digital documents that a person checks before publishing. |
 | `scanned-reviewed` | validate, ocr, extract, structure, review, publish | Scanned documents that a person checks before publishing. |
+| `extract-only` | validate, extract | Digital documents read without a fixed structure (processing profile "extract only"). |
+| `scanned-extract-only` | validate, ocr, extract | Scanned documents read without a fixed structure. |
 
 ## How to use them
 

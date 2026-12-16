@@ -25,8 +25,8 @@
 import { randomUUID } from 'node:crypto';
 import type { FieldProblem, RequestValidator } from '@pdf/security';
 import type { AuditPort, Caller, IdempotencyPort } from '@pdf/tenancy';
-import type { DocumentStoragePort, JobStartPort, TenantStatusPort, UploadLimitPort } from '../document-ports';
-import { checkFields, isPdf, safeName, sha256 } from '../document-rules';
+import type { DocumentStoragePort, IngestionSettingsPort, JobStartPort, TenantStatusPort } from '../document-ports';
+import { checkFields, isPdf, resolveProfile, safeName, sha256 } from '../document-rules';
 import type { DocumentFields } from '../document-rules';
 import type { LargeFileResumableUploadRepository, UploadRow } from '../repositories/large-file-resumable-upload';
 import type { DocumentRow, SingleFileUploadRepository } from '../repositories/single-file-upload';
@@ -59,7 +59,7 @@ export class LargeFileResumableUploadService {
     private readonly documents: SingleFileUploadRepository,
     private readonly storage: DocumentStoragePort,
     private readonly jobs: JobStartPort,
-    private readonly limits: UploadLimitPort,
+    private readonly limits: IngestionSettingsPort,
     private readonly tenants: TenantStatusPort,
     private readonly validator: RequestValidator,
     private readonly audit: AuditPort,
@@ -83,9 +83,10 @@ export class LargeFileResumableUploadService {
         }
       };
       const own = attempt(() => this.validator.validate(FILE_RULES, { file_name, size_bytes, part_size_bytes, sha256 }) as { file_name: string; size_bytes: number; part_size_bytes?: number; sha256?: string });
-      const limit = Math.min(PLATFORM_MAX_FILE_BYTES, await this.limits.maxFileBytes(caller.tenantId));
+      const own_ = await this.limits.of(caller.tenantId);
+      const limit = Math.min(PLATFORM_MAX_FILE_BYTES, own_.maxUploadBytes);
       if (own && own.size_bytes > limit) problems.push(tooLarge('size_bytes', limit));
-      const fields = attempt(() => checkFields(this.validator, rest).fields);
+      const fields = attempt(() => { const f = checkFields(this.validator, rest).fields; return { ...f, profile: resolveProfile(f.profile, own_) }; });
       if (problems.length || !own || !fields) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: problems });
       return { own, fields };
     });
@@ -142,7 +143,7 @@ export class LargeFileResumableUploadService {
         await this.storage.remove(joined.key);
         await this.checked(caller, () => { throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'file', problem: 'does not match the size or checksum given when the upload was started' }] }); }, up.id);
       }
-      const f = up.fields as unknown as DocumentFields;
+      const f = up.fields as unknown as DocumentFields & { profile: string };
       let row: DocumentRow;
       try {
         row = await this.documents.save({ id, tenantId: caller.tenantId, title: f.title, description: f.description, externalRef: f.externalRef, owner: f.owner, tags: f.tags, metadata: f.metadata, profile: f.profile, originalName: up.fileName, contentType: 'application/pdf', sizeBytes: joined.sizeBytes, contentHash: joined.sha256, storageKey: joined.key, createdBy: caller.userId });

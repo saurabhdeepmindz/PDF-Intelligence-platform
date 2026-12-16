@@ -20,11 +20,13 @@
  */
 
 import type { FieldProblem, FieldRule, RequestValidator } from '@pdf/security';
+import { PROFILE_CODES } from './profile-rules';
 import { TENANT_FIELD_RULES } from './tenant-field-rules';
 
 export const SETTING_NAMES = [
   'enabled_modules', 'max_console_users', 'max_documents_per_month', 'document_retention_years',
   'audit_retention_years', 'restore_window_days', 'product_name', 'main_colour', 'time_zone', 'ai_private_models_only', 'ai_cache_hours',
+  'default_profile', 'max_upload_mb', 'duplicate_policy', 'reuse_duplicate_results',
 ] as const;
 export type SettingName = (typeof SETTING_NAMES)[number];
 export interface SettingValues {
@@ -41,6 +43,14 @@ export interface SettingValues {
   ai_private_models_only: boolean;
   /** Hours a reused AI result stays valid for this tenant; 0 switches reuse off. */
   ai_cache_hours: number;
+  /** The processing profile used when an upload names none. */
+  default_profile: string;
+  /** The largest file this tenant may upload, in megabytes (the platform maximum is the ceiling). */
+  max_upload_mb: number;
+  /** What happens when a file identical to one the tenant holds is uploaded: allow it, refuse it, keep it as a new version, or link it to the first. */
+  duplicate_policy: 'allow' | 'refuse' | 'new_version' | 'link';
+  /** Whether the earlier results of an identical file may be reused. */
+  reuse_duplicate_results: boolean;
 }
 
 export const KNOWN_MODULES = ['documents', 'search', 'ai', 'comparison', 'workflows', 'analytics'] as const;
@@ -58,6 +68,10 @@ export const PLATFORM_DEFAULTS: Readonly<SettingValues> = Object.freeze({
   time_zone: 'Asia/Kolkata',
   ai_private_models_only: false,
   ai_cache_hours: 24,
+  default_profile: 'extract_and_structure',
+  max_upload_mb: 100,
+  duplicate_policy: 'allow',
+  reuse_duplicate_results: false,
 });
 
 const SCALARS: Readonly<Record<string, FieldRule>> = {
@@ -71,6 +85,10 @@ const SCALARS: Readonly<Record<string, FieldRule>> = {
   time_zone: { type: 'string', min: 3, max: 40, pattern: /^[A-Za-z]+(\/[A-Za-z0-9_+-]+){0,2}$/, optional: true },
   ai_private_models_only: { type: 'bool', optional: true },
   ai_cache_hours: { type: 'int', min: 0, max: 720, optional: true },
+  default_profile: { type: 'enum', values: [...PROFILE_CODES], optional: true },
+  max_upload_mb: { type: 'int', min: 1, max: 500, optional: true },
+  duplicate_policy: { type: 'enum', values: ['allow', 'refuse', 'new_version', 'link'], optional: true },
+  reuse_duplicate_results: { type: 'bool', optional: true },
 };
 /** API-TEN-10 body (own tenant) and API-TEN-04 body (any tenant, adds `name`). Lists are checked by hand: the validator reads scalars. */
 export const SETTINGS_FIELD_RULES = { patch: SCALARS, patchWithName: { ...SCALARS, name: { ...TENANT_FIELD_RULES.create.name, optional: true } } as Readonly<Record<string, FieldRule>> };

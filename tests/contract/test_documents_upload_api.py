@@ -46,7 +46,7 @@ def test_TC_ING01_001_C01_a_pdf_is_accepted_and_a_job_is_made_to_follow(api):
 
 def test_TC_ING01_001_C02_the_profile_names_the_pipeline_and_an_unknown_profile_is_refused(api):
     t = api.make_tenant()["id"]
-    ok = upload(api, tenant_token(api, t), {"title": "Scan", "profile": "scanned"})
+    ok = upload(api, tenant_token(api, t), {"title": "Scan", "profile": "scanned_extract_and_structure"})
     assert ok.status_code == 202, ok.text
     job = api.as_tenant(t, "GET", f"/api/v1/jobs/{ok.json()['data']['job_id']}").json()["data"]
     assert "ocr" in [s["step"] for s in job["steps"]]

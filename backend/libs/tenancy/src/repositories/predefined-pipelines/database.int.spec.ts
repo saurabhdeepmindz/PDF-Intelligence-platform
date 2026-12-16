@@ -3,7 +3,7 @@
  * @module  EPIC-PIP-01 Pipelines, profiles, jobs and processing logs
  *
  * @description
- * Database tests of the pipeline and job records. In plain words: these tests prove the four ready-made pipelines exist, that a tenant sees them and its own only, that a run makes jobs and steps together or not at all, and that the database refuses a bad state or a ready-made pipeline of a tenant.
+ * Database tests of the pipeline and job records. In plain words: these tests prove the six ready-made pipelines exist, that a tenant sees them and its own only, that a run makes jobs and steps together or not at all, and that the database refuses a bad state or a ready-made pipeline of a tenant.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
@@ -48,7 +48,7 @@ describeWithDatabase('PrismaPredefinedPipelinesRepository', () => {
     await db.$disconnect();
   });
 
-  it('the four ready-made pipelines are in the database as the rules file says', async () => {
+  it('the six ready-made pipelines are in the database as the rules file says', async () => {
     const rows = await db.pipeline.findMany({ where: { predefined: true }, orderBy: { name: 'asc' } });
     expect(rows.map((r) => ({ id: r.id, name: r.name, steps: r.steps, scope: r.scopeKey }))).toEqual([...READY_MADE].sort((a, b) => a.name.localeCompare(b.name)).map((p) => ({ id: p.id, name: p.name, steps: plain(p.steps), scope: 'platform' })));
   });
@@ -58,7 +58,7 @@ describeWithDatabase('PrismaPredefinedPipelinesRepository', () => {
     await db.pipeline.create({ data: { scopeKey: t2, tenantId: t2, name: 'theirs', description: 'A copy.', steps: plain(['validate', 'extract']) as never, createdBy: actor } });
     const page = await repo.list({ tenantId: t1, limit: 100 });
     const names = page.items.map((p) => p.name);
-    expect(names.slice(0, 4)).toEqual(['reviewed', 'scanned', 'scanned-reviewed', 'standard']);
+    expect(names.slice(0, 6)).toEqual(['extract-only', 'reviewed', 'scanned', 'scanned-extract-only', 'scanned-reviewed', 'standard']);
     expect(names).toContain('mine');
     expect(names).not.toContain('theirs');
     expect((await repo.list({ limit: 100 })).items.map((p) => p.name)).not.toContain('mine');

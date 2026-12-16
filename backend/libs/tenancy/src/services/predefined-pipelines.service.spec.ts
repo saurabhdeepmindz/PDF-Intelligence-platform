@@ -51,26 +51,26 @@ const fields = (p: Promise<unknown>) => p.then(() => [] as string[], (e: { field
 const idOf = (id: string) => ({ pipeline_id: id });
 
 describe('PredefinedPipelinesService list and get', () => {
-  it('a tenant sees the four ready-made pipelines first and then its own; another tenant sees none of them', async () => {
+  it('a tenant sees the six ready-made pipelines first and then its own; another tenant sees none of them', async () => {
     const s = build();
     const page = await s.service.listPipelines(T1, {});
-    expect(page.items.map((p) => p.name)).toEqual(['reviewed', 'scanned', 'scanned-reviewed', 'standard', 'mine']);
-    expect(page.items.slice(0, 4).every((p) => p.predefined && p.scope === 'platform')).toBe(true);
-    expect(page.items[4]).toMatchObject({ scope: 'tenant', predefined: false, copyOf: READY, version: 3 });
+    expect(page.items.map((p) => p.name)).toEqual(['extract-only', 'reviewed', 'scanned', 'scanned-extract-only', 'scanned-reviewed', 'standard', 'mine']);
+    expect(page.items.slice(0, 6).every((p) => p.predefined && p.scope === 'platform')).toBe(true);
+    expect(page.items[6]).toMatchObject({ scope: 'tenant', predefined: false, copyOf: READY, version: 3 });
     expect((await s.service.listPipelines(T2, {})).items.map((p) => p.name)).toContain('theirs');
     expect((await s.service.listPipelines(T2, {})).items.map((p) => p.name)).not.toContain('mine');
   });
   it('a platform administrator sees only the ready-made ones; an application caller reads too', async () => {
     const s = build();
-    expect((await s.service.listPipelines(ADMIN, {})).items).toHaveLength(4);
-    expect((await s.service.listPipelines(APP, {})).items).toHaveLength(5);
+    expect((await s.service.listPipelines(ADMIN, {})).items).toHaveLength(6);
+    expect((await s.service.listPipelines(APP, {})).items).toHaveLength(7);
   });
   it('pages with a cursor and refuses a bad page size or cursor', async () => {
     const s = build();
     const a = await s.service.listPipelines(T1, { limit: 2 });
     expect(a.items).toHaveLength(2);
     const b = await s.service.listPipelines(T1, { limit: 10, cursor: a.nextCursor });
-    expect(b.items.map((p) => p.name)).toEqual(['scanned-reviewed', 'standard', 'mine']);
+    expect(b.items.map((p) => p.name)).toEqual(['scanned', 'scanned-extract-only', 'scanned-reviewed', 'standard', 'mine']);
     expect(await fields(s.service.listPipelines(T1, { limit: 0 }))).toEqual(['limit']);
     expect(await fields(s.service.listPipelines(T1, { colour: 1 }))).toEqual(['colour']);
   });

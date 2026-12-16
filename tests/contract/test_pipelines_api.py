@@ -13,7 +13,7 @@ from test_tenants_api import UNKNOWN_ID, assert_error
 
 PIPES = "/api/v1/pipelines"
 READY = {"standard": ["validate", "extract", "structure"], "scanned": ["validate", "ocr", "extract", "structure"],
-         "reviewed": ["validate", "extract", "structure", "review", "publish"], "scanned-reviewed": ["validate", "ocr", "extract", "structure", "review", "publish"]}
+         "reviewed": ["validate", "extract", "structure", "review", "publish"], "extract-only": ["validate", "extract"], "scanned-extract-only": ["validate", "ocr", "extract"], "scanned-reviewed": ["validate", "ocr", "extract", "structure", "review", "publish"]}
 
 
 def docs(n=1):
@@ -31,7 +31,7 @@ def test_TC_PIP01_005_C01_a_tenant_and_the_platform_see_the_four_ready_made_pipe
         assert {n: [s["step"] for s in got[n]["steps"]] for n in READY} == READY
         assert all(got[n]["predefined"] is True and got[n]["scope"] == "platform" and got[n]["description"] for n in READY)
     first = api.as_tenant(t, "GET", PIPES + "?limit=100").json()["data"]
-    assert [p["name"] for p in first[:4]] == ["reviewed", "scanned", "scanned-reviewed", "standard"]
+    assert [p["name"] for p in first[:6]] == ["extract-only", "reviewed", "scanned", "scanned-extract-only", "scanned-reviewed", "standard"]
 
 
 def test_TC_PIP01_005_C02_the_list_is_paged(api):

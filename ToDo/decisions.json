@@ -2884,6 +2884,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-207",
+   "kind": "decision",
+   "title": "S58 = US-ING01-007: six processing profiles, default extract and AI structure, tenant size limit default 100 MB (1 to 500), review profiles need the workflows module",
+   "detail": "Taken as safe default; KCHSL to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "ING",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

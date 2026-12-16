@@ -18,6 +18,7 @@
 
 import { createHash } from 'node:crypto';
 import type { FieldProblem, FieldRule, RequestValidator } from '@pdf/security';
+import { PROFILE_CODES, profileAllowed } from '@pdf/tenancy';
 
 export const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
 export const MAX_TITLE = 200;
@@ -31,8 +32,17 @@ export const MAX_METADATA_VALUE = 200;
 export const DOCUMENT_STATUSES = ['Uploaded', 'Queued', 'Processing', 'Needs Review', 'Completed', 'Failed'] as const;
 export type DocumentStatus = (typeof DOCUMENT_STATUSES)[number];
 /** The names of the ready-made pipelines; a profile names one of them until the profile list (API-PIP-06) is built. */
-export const PROFILES = ['standard', 'scanned', 'reviewed', 'scanned-reviewed'] as const;
-export const DEFAULT_PROFILE = 'standard';
+export const PROFILES = PROFILE_CODES;
+
+/** What the tenant settings say about uploads. */
+export interface IngestionSettings { defaultProfile: string; maxUploadBytes: number; enabledModules: readonly string[] }
+
+/** The profile an upload runs: the one asked for, else the tenant default; a profile the tenant may not use is refused with a plain reason. */
+export function resolveProfile(requested: string | undefined, s: IngestionSettings): string {
+  const code = requested ?? s.defaultProfile;
+  if (!profileAllowed(code, s.enabledModules)) return fail([{ field: 'profile', problem: 'is not available for this tenant' }]);
+  return code;
+}
 
 export const DOCUMENT_RULES: Readonly<Record<string, Readonly<Record<string, FieldRule>>>> = {
   create: {
@@ -64,15 +74,15 @@ export function safeName(name: string): string {
   return clean || 'document.pdf';
 }
 
-export function checkFile(file: UploadedFile | undefined): UploadedFile {
+export function checkFile(file: UploadedFile | undefined, maxBytes: number = MAX_UPLOAD_BYTES): UploadedFile {
   if (!file) return fail([{ field: 'file', problem: 'is required' }]);
   if (file.bytes.length === 0) return fail([{ field: 'file', problem: 'is empty' }]);
-  if (file.bytes.length > MAX_UPLOAD_BYTES) throw new Error('PAYLOAD_TOO_LARGE');
+  if (file.bytes.length > Math.min(maxBytes, MAX_UPLOAD_BYTES)) throw new Error('PAYLOAD_TOO_LARGE');
   if (!isPdf(file.bytes)) return fail([{ field: 'file', problem: 'is not a PDF document' }]);
   return file;
 }
 
-export interface DocumentFields { title: string; description?: string; externalRef?: string; owner?: string; profile: string; tags: string[]; metadata: Record<string, MetadataValue> }
+export interface DocumentFields { title: string; description?: string; externalRef?: string; owner?: string; profile?: string; tags: string[]; metadata: Record<string, MetadataValue> }
 
 /** Checks the fields every upload carries (title, description, profile, reference, owner, tags, metadata) and returns every problem together. */
 export function checkFields(validator: RequestValidator, input: Record<string, unknown>, extra: Readonly<Record<string, FieldRule>> = {}): { fields: DocumentFields; rest: Record<string, unknown> } {
@@ -91,7 +101,7 @@ export function checkFields(validator: RequestValidator, input: Record<string, u
   const m = attempt(() => checkMetadata(metadata));
   if (problems.length || !s || !t || !m) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: problems });
   const { title, description, profile, external_ref: externalRef, owner, ...rest } = s as { title: string; description?: string; profile?: string; external_ref?: string; owner?: string } & Record<string, unknown>;
-  return { fields: { title, description, externalRef, owner, profile: profile ?? DEFAULT_PROFILE, tags: t, metadata: m }, rest };
+  return { fields: { title, description, externalRef, owner, profile, tags: t, metadata: m }, rest };
 }
 
 export function checkTags(tags: unknown): string[] {

@@ -548,3 +548,15 @@ Story US-ING01-003 (resumable upload) was built on two new tables and a larger s
 | Storage port: putPart, join, removeMany | Parts kept under identifiers only; joined by streaming with the hash made on the way | AC-ING-14, AC-SEC-ING-02 |
 | Routes | POST /documents/uploads; PUT .../parts/{n} (raw bytes up to 8 MB); POST .../complete; right documents:create | API-DOC-02, API-DOC-03, API-DOC-04 |
 | Not built here | Per-tenant size setting, scheduler, SDK helper | Later |
+
+### 13.4 Release R30, Sprint S58; 14 Dec 2026
+
+Story US-ING01-007 (profile selection) added a profile catalogue, four tenant settings and one route.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| ProcessingProfileSelectionService | List the profiles with allowed and default marks | AC-ING-29, AC-ING-30, AC-ING-31 |
+| Profile catalogue (tenancy) | Six profiles, each running a ready-made pipeline; review profiles need the workflows module | AC-ING-30, AC-ING-32 |
+| Tenant ingestion settings | default_profile, max_upload_mb, duplicate_policy, reuse_duplicate_results | AC-ING-31, AC-ING-32 |
+| Routes | GET /pipelines/profiles; right pipelines:read | API-PIP-06 |
+| Not built here | Duplicate choice applied, document-type profiles | S59, later |
