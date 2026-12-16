@@ -50,6 +50,7 @@ model Tenant {
   quota               TenantQuota?
   usageRecords        UsageRecord[]
   usageStatements     UsageStatement[]
+  oauthClients        OauthClient[]
   prompts             Prompt[]
   aiCalls             AiCall[]
   aiCache             AiCache[]
@@ -630,4 +631,22 @@ model AuditEvent {
   @@index([tenantId, at])
   @@index([at])
   @@map("audit_events")
+}
+
+/// US-DEV01-007 (FR-187): an OAuth client of a tenant. Only a salted hash of the secret is kept; the secret is shown once, when the client is made.
+model OauthClient {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId     String    @map("tenant_id") @db.Uuid
+  clientId     String    @unique @map("client_id")
+  name         String
+  secretHash   String    @map("secret_hash")
+  redirectUris String[]  @default([]) @map("redirect_uris")
+  scopes       String[]  @default([])
+  lastUsedAt   DateTime? @map("last_used_at") @db.Timestamptz(6)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdBy    String    @map("created_by") @db.Uuid
+  tenant       Tenant    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@index([tenantId, createdAt, id])
+  @@map("oauth_clients")
 }

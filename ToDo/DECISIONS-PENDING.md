@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 95 rows (40 pending, 55 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 96 rows (40 pending, 56 suggested).
 
 ## Design decisions
 
@@ -56,6 +56,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-194 | {blue}Usage statements: one fixed statement for each tenant and closed month, corrections as separate adjustments, export as csv or json through a job{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-196 | {blue}Audit trail kept in the database as one chain per tenant, never changed or deleted; search by person, item, action, result and time; export as csv or json through a job; searches are themselves recorded{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-197 | {blue}Processing analytics: rates over ended work only, usage counts taken from metering, grouping by step and day, platform administrator only, quality and engagement analytics held back until their source modules exist{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-200 | {blue}S51 = US-DEV01-007: credential limits (20 keys, 20 OAuth clients per tenant, key life up to 730 days) and seven OAuth scopes are Suggested values{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 

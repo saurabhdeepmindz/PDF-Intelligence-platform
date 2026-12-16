@@ -571,3 +571,13 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+### 13.1 Release R27, Sprint S51; 14 Dec 2026
+
+Story US-DEV01-007 (application keys and OAuth clients) was built as the first code of module DEV.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| ApiKeysOauthClientsService | List, make, rotate, end keys; list, make, delete OAuth clients; secret once | AC-DEV-19 to AC-DEV-23 |
+| Table oauth_clients | Clients per tenant; secret hash only | AC-SEC-DEV-01 |
+| Routes | Seven routes under /access/keys and /developer/oauth-clients | API-ACC-09 to 12, API-DEV-05 to 07 |
+| Not built here | Screens, OAuth token flow | Screen stories |

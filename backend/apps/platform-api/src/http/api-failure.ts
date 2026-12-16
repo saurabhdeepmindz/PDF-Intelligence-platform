@@ -88,6 +88,8 @@ const KNOWN: Record<string, { status: number; code: string; message: string; fie
   LICENCE_IN_USE: { status: 422, code: 'LICENCE_IN_USE', message: 'This licence key is already kept under another licence.', field: { name: 'licence_key', message: 'is already in use' } },
   LICENCE_UNAVAILABLE: { status: 503, code: 'LICENCE_UNAVAILABLE', message: 'Licence keys cannot be checked on this installation yet.' },
   NO_STATEMENTS: { status: 422, code: 'NO_STATEMENTS', message: 'No usage statement exists for this month yet.', field: { name: 'period', message: 'has no statements yet' } },
+  CLIENT_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The OAuth client was not found.' },
+  CREDENTIAL_LIMIT: { status: 422, code: 'CREDENTIAL_LIMIT_REACHED', message: 'The tenant already holds the most keys or clients allowed; end one first.', field: { name: 'name', message: 'the limit is reached' } },
   STATEMENT_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The usage statement was not found.' },
   FEATURE_NOT_IN_PLAN: { status: 403, code: 'FEATURE_NOT_IN_PLAN', message: 'This feature is not in the plan of your tenant.' },
   IDEMPOTENT_REQUEST_IN_PROGRESS: { status: 409, code: 'REQUEST_IN_PROGRESS', message: 'The same request is still running. Try again shortly.' },
