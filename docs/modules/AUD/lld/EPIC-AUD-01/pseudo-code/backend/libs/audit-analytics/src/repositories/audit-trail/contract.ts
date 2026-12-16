@@ -1,105 +1,37 @@
 /**
  * @file    contract.ts
- * @module  EPIC-AUD-01 Audit trail, analytics and operational exports
+ * @module  EPIC-AUD-01 Audit and analytics
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * What the audit trail store must do. In plain words: add a line to the chain of a tenant, and read lines back newest first, in pages, by filter.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md
  * @lld-file      docs/modules/AUD/lld/EPIC-AUD-01/LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md
  * @pseudo-source docs/modules/AUD/lld/EPIC-AUD-01/pseudo-code/backend/libs/audit-analytics/src/repositories/audit-trail/contract.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-AUD01-004
- * @subtask ST-AUD01-004-BE-03
- */
-
-/**
- * AuditTrailRepository
- * The only code that touches PostgreSQL for these records.
- * In plain words: this reads and saves the records and nothing else does.
- *
- * @rtm      epic EPIC-AUD-01; stories US-AUD01-004; workflows W31; frd FR-186.1, FR-186.2, FR-186.3, FR-186.4, FR-186.5; contracts none
  * @story    US-AUD01-004
- * @contract none
- * @ac       AC-SEC-PADM-18-01, AC-SEC-PADM-18-02, AC-SEC-PADM-18-03, AC-SEC-PADM-18-04, AC-SEC-PADM-18-05, AC-SEC-PADM-18-06, AC-SEC-TADM-18-01, AC-SEC-TADM-18-02, AC-SEC-TADM-18-03, AC-SEC-TADM-18-04, AC-SEC-TADM-18-05, AC-SEC-TADM-18-06
+ * @ac       AC-SEC-PADM-18-01, AC-SEC-PADM-18-02, AC-SEC-PADM-18-03, AC-SEC-PADM-18-04, AC-SEC-PADM-18-05, AC-SEC-TADM-18-01, AC-SEC-TADM-18-02, AC-SEC-TADM-18-03, AC-SEC-TADM-18-04, AC-SEC-TADM-18-05
+ * @contract API-AUD-01, API-AUD-02
+ * @subtask  ST-AUD01-004-BE-03
  */
-export class AuditTrailRepository {
-  /**
-   * Find.
-   * In plain words: this reads and saves the records and nothing else does; this step is "find".
-   *
-   * @story    US-AUD01-004
-   * @subtask  ST-AUD01-004-BE-03
-   * @contract none
-   * @ac       none
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  find(input: unknown): unknown {
-    // TODO: Read one row; the tenant filter is added by the base repository
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * List.
-   * In plain words: this reads and saves the records and nothing else does; this step is "list".
-   *
-   * @story    US-AUD01-004
-   * @subtask  ST-AUD01-004-BE-03
-   * @contract API-AUD-05
-   * @ac       none
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  list(input: unknown): unknown {
-    // TODO: Read a page of rows of this tenant only; stable order; cursor
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * Save.
-   * In plain words: this reads and saves the records and nothing else does; this step is "save".
-   *
-   * @story    US-AUD01-004
-   * @subtask  ST-AUD01-004-BE-03
-   * @contract none
-   * @ac       none
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  save(input: unknown): unknown {
-    // TODO: Write the row inside the caller's transaction; return the saved row
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+import type { AuditFilter } from '../../audit-trail-rules';
+import type { AuditRecord, AuditStore } from '../../services/audit-writer.service';
 
-  /**
-   * Remove.
-   * In plain words: this reads and saves the records and nothing else does; this step is "remove".
-   *
-   * @story    US-AUD01-004
-   * @subtask  ST-AUD01-004-BE-03
-   * @contract none
-   * @ac       none
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  remove(input: unknown): unknown {
-    // TODO: Mark the row removed (soft delete) in the caller's transaction
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+export interface StoredAuditEvent extends AuditRecord { id: string }
+export interface AuditEventPage { items: StoredAuditEvent[]; nextCursor?: string }
 
+export interface AuditTrailRepository extends AuditStore {
+  /** Newest line first; one tenant, or all when the filter names none. */
+  search(f: AuditFilter & { limit: number; cursor?: string }): Promise<AuditEventPage>;
+  /** The lines of a search for an export, oldest first, at most `max`. */
+  forExport(f: AuditFilter, max: number): Promise<StoredAuditEvent[]>;
+  tenantExists(tenantId: string): Promise<boolean>;
 }

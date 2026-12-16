@@ -314,7 +314,8 @@
   "created": "2026-12-09",
   "latest": {
     "setup-project-docs": "1.2",
-    "frd-from-transcript-v2": "2.5",
+    "publish-releases-site": "1.2.1",
+    "frd-from-transcript-v2": "2.6",
     "screen-mockups": "1.4.0",
     "create-hld": "2.6",
     "create-project-structure": "1.7",
@@ -348,12 +349,11 @@
     "analyse-defect-trends": "1.0",
     "merge-accepted-fixes": "1.0",
     "create-runbook": "0.1",
-    "publish-releases-site": "1.1",
     "prompt-architect": "",
     "create-status-report": "0.1",
     "maintain-decision-register": "1.0",
     "manage-change-requests": "1.0",
     "maintain-master-index": "0.1"
   },
-  "updated": "2026-12-15"
+  "updated": "2026-12-16"
 }

@@ -611,3 +611,23 @@ model UsageAdjustment {
   @@index([statementId])
   @@map("usage_adjustments")
 }
+
+/// FR-186.1 to FR-186.5: the audit trail. One chain of lines for each tenant; a line is added and never changed or deleted (the database refuses both).
+model AuditEvent {
+  id          String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId    String  @map("tenant_id")
+  actorId     String  @map("actor_id")
+  action      String
+  result      String
+  targetId    String? @map("target_id")
+  detail      Json?
+  at          BigInt
+  retainUntil BigInt  @map("retain_until")
+  prevHash    String  @map("prev_hash")
+  hash        String
+
+  @@unique([tenantId, prevHash])
+  @@index([tenantId, at])
+  @@index([at])
+  @@map("audit_events")
+}

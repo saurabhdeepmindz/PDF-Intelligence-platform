@@ -1,75 +1,67 @@
 /**
  * @file    audit-trail.controller.ts
- * @module  EPIC-AUD-01 Audit trail, analytics and operational exports
+ * @module  EPIC-AUD-01 Audit and analytics
  *
  * @description
- * Receives the calls of this epic and hands each to its service. In plain words: this is the front door of the operation: it takes the request and passes it on.
+ * Receives the audit trail calls. In plain words: checks the right, hands over to the service, answers in the standard shape.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md
  * @lld-file      docs/modules/AUD/lld/EPIC-AUD-01/LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md
  * @pseudo-source docs/modules/AUD/lld/EPIC-AUD-01/pseudo-code/backend/apps/platform-api/src/controllers/audit-analytics/audit-trail.controller.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-AUD01-004
- * @subtask ST-AUD01-004-BE-01
+ * @story    US-AUD01-004
+ * @ac       AC-SEC-PADM-18-01, AC-SEC-PADM-18-02, AC-SEC-PADM-18-03, AC-SEC-PADM-18-04, AC-SEC-PADM-18-05
+ * @contract API-AUD-01, API-AUD-02
+ * @subtask  ST-AUD01-004-BE-01
  */
+
+
+import type { AuditTrailService } from '@pdf/audit-analytics';
+import type { Caller } from '@pdf/tenancy';
+import type { Session } from '../../guards/access.guard';
+import { AuditTrailDto as Dto } from '../../dtos/audit-analytics/audit-trail.dto';
+import { failureAnswer } from '../../http/api-failure';
+import type { ApiAnswer, ApiCall } from '../../http/api-failure';
+import type { GuardPort } from '../tenancy/tenant-level-configuration.controller';
 
 /**
  * AuditTrailController
- * Receives the calls of this epic and hands each to its service.
- * In plain words: this is the front door of the operation: it takes the request and passes it on.
+ * Receives the calls of the story and answers in the standard shape.
  *
- * @rtm      epic EPIC-AUD-01; stories US-AUD01-004; workflows W31; frd FR-186.1, FR-186.2, FR-186.3, FR-186.4, FR-186.5; contracts API-AUD-01, API-AUD-02
+ * @rtm      epic EPIC-AUD-01; stories US-AUD01-004; workflows W31; frd FR-186; contracts API-AUD-01, API-AUD-02
  * @story    US-AUD01-004
  * @contract API-AUD-01, API-AUD-02
- * @ac       AC-SEC-PADM-18-01, AC-SEC-PADM-18-02, AC-SEC-PADM-18-03, AC-SEC-PADM-18-04, AC-SEC-PADM-18-05, AC-SEC-PADM-18-06, AC-SEC-TADM-18-01, AC-SEC-TADM-18-02, AC-SEC-TADM-18-03, AC-SEC-TADM-18-04, AC-SEC-TADM-18-05, AC-SEC-TADM-18-06
+ * @ac       AC-SEC-PADM-18-01
  */
 export class AuditTrailController {
-  /**
-   * Search audit events.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "search audit events".
-   *
-   * @story    US-AUD01-004
-   * @subtask  ST-AUD01-004-BE-01
-   * @contract API-AUD-01
-   * @ac       none
-   * @dependencies AuditTrailService.searchAuditEvents
-   * @route    GET /api/v1/audit/events
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  searchAuditEvents(input: unknown): unknown {
-    // TODO: Route and guards come from GET /api/v1/audit/events (API-AUD-01)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `searchAuditEvents` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  constructor(private readonly guard: GuardPort, private readonly service: AuditTrailService) {}
+
+  /** GET /api/v1/audit/events (API-AUD-01), right audit:read. */
+  searchAuditEvents(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'audit:read', async (who) => {
+      const q = call.query ?? {};
+      const page = await this.service.searchAuditEvents(who, { ...q, ...(q.limit !== undefined && /^\d+$/.test(q.limit) ? { limit: Number(q.limit) } : {}) });
+      return { status: 200, body: { data: page.items.map((e) => Dto.toEvent(e)), meta: { next_cursor: page.nextCursor ?? null } } };
+    });
   }
 
-  /**
-   * Create audit export.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "create audit export".
-   *
-   * @story    US-AUD01-004
-   * @subtask  ST-AUD01-004-BE-01
-   * @contract API-AUD-02
-   * @ac       none
-   * @dependencies AuditTrailService.createAuditExport
-   * @route    POST /api/v1/audit/exports
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  createAuditExport(input: unknown): unknown {
-    // TODO: Route and guards come from POST /api/v1/audit/exports (API-AUD-02)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `createAuditExport` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  /** POST /api/v1/audit/exports (API-AUD-02), right audit:export. Answers 202 with the job reference. */
+  createAuditExport(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'audit:export', async (who) => ({ status: 202, body: { data: Dto.toExport(await this.service.createAuditExport(who, call.body, call.idempotencyKey)) } }));
   }
 
+  private async run(call: ApiCall, permission: string, act: (who: Caller) => Promise<ApiAnswer>): Promise<ApiAnswer> {
+    try {
+      const granted = (await this.guard.canActivate({ method: call.method, path: call.path, credential: call.credential, permission })) as Session;
+      return await act(granted);
+    } catch (e) {
+      return failureAnswer(e, call.requestId);
+    }
+  }
 }

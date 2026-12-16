@@ -1,13 +1,14 @@
 # Skill pipeline tracker: PDF Intelligence Platform
 
-Updated 2026-12-15 · skills root `D:\Saurabh Verma\NewPresales\Skills\Project-Skills` · plan agreed
+Updated 2026-12-16 · skills root `D:\Saurabh Verma\NewPresales\Skills\Project-Skills` · plan agreed
 
-Status counts: Done 36, In progress 2, Not started 11
+Status counts: Done 36, Not started 12, In progress 2
 
 | # | Step | Skill | Status | Ran | Latest | Version check | Location of skill file |
 |---|---|---|---|---|---|---|---|
 | S38 | Project docs folder tree, README per folder, sprint rules (docs/ in lowercase) | setup-project-docs | Done | 1.2 | 1.2 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\setup-project-docs\SKILL.md` |
-| S01 | FRD, information architecture, workflows and wireframe data (from transcripts or source documents) | frd-from-transcript-v2 | Done | 2.5 | 2.5 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\FRD-Template\frd-from-transcript-v2\SKILL.md` |
+| S50 | Documents site on Vercel: SOW-HTML folder, StartStopScript deploy scripts, site-sections.json. Set up once at the start; after every later step that makes or changes a document, run StartStopScript\start-vercel.bat rebuild so the latest version is live | publish-releases-site | Not started | - | 1.2.1 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\publish-releases-site\SKILL.md` |
+| S01 | FRD, information architecture, workflows and wireframe data (from transcripts or source documents) | frd-from-transcript-v2 | Done | 2.5 | 2.6 | Re-run advised (ran v2.5, latest v2.6) | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\FRD-Template\frd-from-transcript-v2\SKILL.md` |
 | S02 | Role-wise wireframes and clickable screen mock-ups with customer queries | screen-mockups | Done | 1.4.0 | 1.4.0 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\screen-mockups\SKILL.md` |
 | S03 | High-Level Design (Markdown, Word, HTML site) | create-hld | Done | 2.4 | 2.6 | Re-run advised (ran v2.4, latest v2.6) | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-hld\SKILL.md` |
 | S04 | Project structure document and checker profile | create-project-structure | Done | 1.5 | 1.7 | Re-run advised (ran v1.5, latest v1.7) | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-project-structure\SKILL.md` |
@@ -17,7 +18,7 @@ Status counts: Done 36, In progress 2, Not started 11
 | S06 | Send the client queries to the customer | (manual) | Done | - | - | - | `-` |
 | S07 | Fixed-bid estimate and budgetary workbook | estimation | Done | 2.3.2 | 2.3.2 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\estimation\SKILL.md` |
 | S08 | Baseline sign-off (FRD and HLD) | (manual) | Done | - | - | - | `-` |
-| S09 | Re-render wireframes with states and the IA-role map (hf-handover.json) | frd-from-transcript-v2 | Done | 2.5 | 2.5 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\FRD-Template\frd-from-transcript-v2\SKILL.md` |
+| S09 | Re-render wireframes with states and the IA-role map (hf-handover.json) | frd-from-transcript-v2 | Done | 2.5 | 2.6 | Re-run advised (ran v2.5, latest v2.6) | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\FRD-Template\frd-from-transcript-v2\SKILL.md` |
 | S37 | System guide (design system): adopt the default, swap the brand, build and publish the Storybook; before the high-fidelity mock-ups (draft skill) | create-system-design | Done | 0.5 | 0.5 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-system-design\SKILL.md` |
 | S10 | High-fidelity mock-ups, Phase A: per-IA gap review and review document | create-high-fidelity-mockups | Done | 1.0 | 1.0 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-high-fidelity-mockups\SKILL.md` |
 | S11 | Team answers to the review documents received | (manual) | Done | - | - | - | `-` |
@@ -48,8 +49,8 @@ Status counts: Done 36, In progress 2, Not started 11
 | S32 | Defect trend analysis | analyse-defect-trends | Not started | - | 1.0 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\analyse-defect-trends\SKILL.md` |
 | S33 | Merge accepted fixes | merge-accepted-fixes | Not started | - | 1.0 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\merge-accepted-fixes\SKILL.md` |
 | S45 | Runbook: run locally, deploy, operate, recover (placeholder skill, content to be defined) | create-runbook | Not started | - | 0.1 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-runbook\SKILL.md` |
-| S34 | Publish the releases site | publish-releases-site | Not started | - | 1.1 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\publish-releases-site\SKILL.md` |
-| S35 | Final Word FRD (stays last) | frd-from-transcript-v2 | Not started | - | 2.5 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\FRD-Template\frd-from-transcript-v2\SKILL.md` |
+| S34 | Publish the releases site | publish-releases-site | Not started | - | 1.2.1 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\publish-releases-site\SKILL.md` |
+| S35 | Final Word FRD (stays last) | frd-from-transcript-v2 | Not started | - | 2.6 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\FRD-Template\frd-from-transcript-v2\SKILL.md` |
 | S36 | Build prompt for a Claude Code session | prompt-architect | Not started | - | - | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\prompt-architect\SKILL.md` |
 | S46 | Project status report (placeholder skill, content to be defined) | create-status-report | Not started | - | 0.1 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-status-report\SKILL.md` |
 | S47 | Decision register and open points (placeholder skill, content to be defined) | maintain-decision-register | Done | 1.0 | 1.0 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\maintain-decision-register\SKILL.md` |

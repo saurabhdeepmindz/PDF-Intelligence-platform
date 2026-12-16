@@ -477,3 +477,14 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+### 13.1 Release R25, Sprint S47; 14 Dec 2026
+
+Story US-AUD01-004 (audit trail, server rules) was built. The skeleton files were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Audit lines | Migration: `audit_events` (one chain per tenant, unique link, result check); triggers refuse update and delete | FR-186.1, FR-186.2, AC-SEC-PADM-18-04 |
+| `audit-trail-rules.ts` | Filters, time range (a date alone is the whole day), csv and json files | FR-186.4, 186.5 |
+| AuditTrailService | `searchAuditEvents`, `createAuditExport`, `buildExport`; own tenant only for a tenant administrator | AC-SEC-PADM-18-01 to 05 |
+| Routes | `GET /api/v1/audit/events`, `POST /api/v1/audit/exports`; rights audit:read, audit:export | API-AUD-01, 02 |
+| Not built here | Export worker, retention clean-up, chain re-check, screens | Worker and screen stories |

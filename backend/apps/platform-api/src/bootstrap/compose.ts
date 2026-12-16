@@ -16,7 +16,8 @@
  * @status  built
  */
 import { randomBytes } from 'node:crypto';
-import { AuditWriter } from '@pdf/audit-analytics';
+import { AuditTrailService, AuditWriter, PrismaAuditTrailRepository } from '@pdf/audit-analytics';
+import { AuditTrailController } from '../controllers/audit-analytics/audit-trail.controller';
 import type { PrismaClient } from '@pdf/db';
 import { RequestValidator, StateGuard } from '@pdf/security';
 import { EvaluationQualityBenchmarksService, GuardrailsService, PrismaGuardrailsRepository, PredefinedPipelinesService, PrismaPredefinedPipelinesRepository, ConfigurablePipelinesService, PrismaConfigurablePipelinesRepository, AsynchronousJobProcessingService, PrismaAsynchronousJobProcessingRepository, ErrorHandlingRetryService, PrismaErrorHandlingRetryRepository, PrioritySchedulingService, PrismaPrioritySchedulingRepository, ConditionalRoutingService, PrismaConditionalRoutingRepository, ProcessingLogsService, PrismaProcessingLogsRepository, PrismaEvaluationQualityBenchmarksRepository, TokenCostTrackingService, PrismaTokenCostTrackingRepository, PromptLibraryVersioningService, PrismaPromptLibraryVersioningRepository, ModelRoutingFallbackService, OnPremisePrivateModelsRules, PrismaModelRoutingFallbackRepository, MultiProviderSupportService, PrismaMultiProviderSupportRepository, BringYourOwnKeysModelsService, DataIsolationRules, DataResidencyService, IsolationTiersService, PrismaTenantKeysRepository, PrismaTenantOnboardingRepository, PrismaSubTenantsWorkspacesRepository, PrismaTenantSettingsRepository, SubTenantsWorkspacesService, TenantLevelConfigurationService, TenantOnboardingService } from '@pdf/tenancy';
@@ -63,7 +64,7 @@ import { AccessGuard } from '../guards/access.guard';
 import { NetworkAwareGuard } from '../guards/network-aware.guard';
 import { HttpRouter } from '../http/http-router';
 import { IdempotencyInterceptor } from '../interceptors/idempotency.interceptor';
-import { ConsoleSecurityLog, InMemoryAuditStore, InMemoryExportQueue, InMemoryIdempotencyStore, InMemoryKeyService, InMemoryTokenIssuer, InMemoryUserSessions } from '../test-mode/in-memory-stores';
+import { ConsoleSecurityLog, InMemoryExportQueue, InMemoryIdempotencyStore, InMemoryKeyService, InMemoryTokenIssuer, InMemoryUserSessions } from '../test-mode/in-memory-stores';
 import { TestModeSessions } from '../test-mode/test-session-verifier';
 import type { TestTokens } from '../test-mode/test-session-verifier';
 
@@ -78,7 +79,8 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   if (input.environment !== 'test') throw new Error('PLATFORM_API_NOT_WIRED: sign-in and the audit table are not built yet; start with APP_ENV=test');
   const sessions = new TestModeSessions(input.environment, input.tokens);
   const log = new ConsoleSecurityLog();
-  const audit = new AuditWriter(new InMemoryAuditStore(), log, AUDIT_SETTINGS);
+  const trail = new PrismaAuditTrailRepository(input.db);
+  const audit = new AuditWriter(trail, log, AUDIT_SETTINGS);
   const idempotency = new IdempotencyInterceptor(new InMemoryIdempotencyStore());
   const isolation = new DataIsolationRules(audit);
   const tenants = new PrismaTenantOnboardingRepository(input.db);
@@ -158,6 +160,7 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   const thirtieth = new LicenceManagementOnPremiseController(guard, new LicenceManagementOnPremiseService(new PrismaLicenceManagementRepository(input.db), input.licencePublicKey, new RequestValidator(), audit, idempotency, { warn: async () => undefined }));
   // The export file is made by a worker that is not built yet; the job is queued on the stand-in queue.
   const thirtyFirst = new UsageReportsExportController(guard, new UsageReportsExportService(new PrismaUsageReportsExportRepository(input.db), usageRecords, new InMemoryExportQueue(), new RequestValidator(), audit, idempotency));
+  const thirtySecond = new AuditTrailController(guard, new AuditTrailService(trail, new InMemoryExportQueue(), new RequestValidator(), audit, idempotency));
   return new HttpRouter({
     create: (c) => first.create(c), list: (c) => first.list(c), get: (c) => first.get(c), suspend: (c) => first.suspend(c), reactivate: (c) => first.reactivate(c),
     requestDeletion: (c) => first.requestDeletion(c), cancelDeletion: (c) => first.cancelDeletion(c),
@@ -168,7 +171,7 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
     getAiCost: (c) => sixteenth.getAiCost(c),
     listPipelines: (c) => nineteenth.listPipelines(c), getPipeline: (c) => nineteenth.getPipeline(c), runPipeline: (c) => nineteenth.runPipeline(c),
     configurePipeline: (c) => twentieth.configurePipeline(c), copyPipeline: (c) => twentieth.copyPipeline(c),
-    listJobs: (c) => twentyFirst.listJobs(c), getJob: (c) => twentyFirst.getJob(c), rerunJob: (c) => twentySecond.rerunJob(c), cancelJob: (c) => twentyThird.cancelJob(c), listJobLogs: (c) => twentyFifth.listJobLogs(c), getPlatformHealth: (c) => twentySixth.getPlatformHealth(c), listPlans: (c) => twentySeventh.listPlans(c), createPlan: (c) => twentySeventh.createPlan(c), changePlan: (c) => twentySeventh.changePlan(c), getTenantQuota: (c) => twentyEighth.getTenantQuota(c), setTenantQuota: (c) => twentyEighth.setTenantQuota(c), getUsageSummary: (c) => twentyNinth.getUsageSummary(c), listLicences: (c) => thirtieth.listLicences(c), activateLicence: (c) => thirtieth.activateLicence(c), listStatements: (c) => thirtyFirst.listStatements(c), createUsageExport: (c) => thirtyFirst.createUsageExport(c), getRoutingRules: (c) => twentyFourth.getRoutingRules(c), setRoutingRules: (c) => twentyFourth.setRoutingRules(c),
+    listJobs: (c) => twentyFirst.listJobs(c), getJob: (c) => twentyFirst.getJob(c), rerunJob: (c) => twentySecond.rerunJob(c), cancelJob: (c) => twentyThird.cancelJob(c), listJobLogs: (c) => twentyFifth.listJobLogs(c), getPlatformHealth: (c) => twentySixth.getPlatformHealth(c), listPlans: (c) => twentySeventh.listPlans(c), createPlan: (c) => twentySeventh.createPlan(c), changePlan: (c) => twentySeventh.changePlan(c), getTenantQuota: (c) => twentyEighth.getTenantQuota(c), setTenantQuota: (c) => twentyEighth.setTenantQuota(c), getUsageSummary: (c) => twentyNinth.getUsageSummary(c), listLicences: (c) => thirtieth.listLicences(c), activateLicence: (c) => thirtieth.activateLicence(c), listStatements: (c) => thirtyFirst.listStatements(c), createUsageExport: (c) => thirtyFirst.createUsageExport(c), searchAuditEvents: (c) => thirtySecond.searchAuditEvents(c), createAuditExport: (c) => thirtySecond.createAuditExport(c), getRoutingRules: (c) => twentyFourth.getRoutingRules(c), setRoutingRules: (c) => twentyFourth.setRoutingRules(c),
     getGuardrails: (c) => eighteenth.getGuardrails(c), setGuardrails: (c) => eighteenth.setGuardrails(c),
     listGoldenSets: (c) => seventeenth.listGoldenSets(c), createGoldenSet: (c) => seventeenth.createGoldenSet(c), runEvaluation: (c) => seventeenth.runEvaluation(c),
     listPrompts: (c) => fifteenth.listPrompts(c), createPromptVersion: (c) => fifteenth.createPromptVersion(c), approvePromptVersion: (c) => fifteenth.approvePromptVersion(c),
