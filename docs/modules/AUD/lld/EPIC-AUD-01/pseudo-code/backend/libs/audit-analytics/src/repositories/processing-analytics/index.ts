@@ -1,23 +1,26 @@
 /**
  * @file    index.ts
- * @module  EPIC-AUD-01 Audit trail, analytics and operational exports
+ * @module  EPIC-AUD-01 Audit and analytics
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * Public exports of the processing analytics store.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md
  * @lld-file      docs/modules/AUD/lld/EPIC-AUD-01/LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md
  * @pseudo-source docs/modules/AUD/lld/EPIC-AUD-01/pseudo-code/backend/libs/audit-analytics/src/repositories/processing-analytics/index.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-AUD01-005
- * @subtask ST-AUD01-005-BE-03
+ * @story    US-AUD01-005
+ * @ac       AC-AUD-01, AC-AUD-02, AC-SEC-PADM-19-01, AC-SEC-PADM-19-02, AC-SEC-PADM-19-03, AC-SEC-PADM-19-04
+ * @contract API-AUD-03
+ * @subtask  ST-AUD01-005-BE-03
  */
 
+
 export * from './contract';
-export * from './database';
+export { PrismaProcessingAnalyticsRepository } from './database';

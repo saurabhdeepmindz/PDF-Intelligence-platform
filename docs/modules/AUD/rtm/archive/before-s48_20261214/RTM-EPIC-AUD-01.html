@@ -1,0 +1,1082 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>RTM EPIC-AUD-01</title><style>:root{--teal:#0B5F5F;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>RTM EPIC-AUD-01</h1><p>Requirements Traceability Matrix</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#summary'>Summary</a></li><li><a href='#how-to-read'>How to read</a></li><li><a href='#matrix'>Matrix</a></li><li><a href='#gaps'>Gaps</a></li><li><a href='#cr-baseline-items'>CR-baseline items</a></li></ul></nav><div class='wrap'><h1 id="rtm-epic-aud-01">RTM - EPIC-AUD-01</h1>
+<p>Built 2026-12-16 by <code>build_rtm.py</code> v1.1 (skill maintain-rtm). Do not edit by hand: fix the source and run again.</p>
+<h2 id="summary">Summary</h2>
+<p><strong>39 rows: 5 Done - no workflow test, 34 In progress · open defects: 4 S3, 1 S4.</strong> LLD used: <code>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</code>.</p>
+<h2 id="how-to-read">How to read</h2>
+<p>One row per FRD requirement and story. Status: Done, Done - no workflow test, In progress, Not started, Blocked by defect (an open S1 or S2 defect of the story), Gap. OWASP is an internal tag of the secure coding baseline; '-' means the story gives a reason for having no security criterion. Open defects come from <code>docs/defects/DEFECT-REGISTER.csv</code>.</p>
+<h2 id="matrix">Matrix</h2>
+<table>
+<thead>
+<tr>
+<th>FRD ID</th>
+<th>Requirement</th>
+<th>Black/Blue</th>
+<th>Epic</th>
+<th>IA workflow</th>
+<th>Screen</th>
+<th>Story</th>
+<th>Type</th>
+<th>Acceptance criteria</th>
+<th>OWASP</th>
+<th>LLD file</th>
+<th>LLD version</th>
+<th>Sub-task</th>
+<th>Test case</th>
+<th>Security test</th>
+<th>Workflow test</th>
+<th>Performance test</th>
+<th>Release</th>
+<th>Sprint</th>
+<th>Test result</th>
+<th>Open defects</th>
+<th>CR-baseline</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-186.1</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td>PADM-18</td>
+<td>US-AUD01-001</td>
+<td>FE</td>
+<td>AUD01-001-A01, AUD01-001-A02, AUD01-001-A03, AUD01-001-A04, AUD01-001-A05, AUD01-001-A06, AUD01-001-A07</td>
+<td>A01</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-001-FE-01, ST-AUD01-001-FE-02, ST-AUD01-001-FE-03, ST-AUD01-001-FE-04, ST-AUD01-004-BE-01</td>
+<td>TC-AUD01-001-C01, TC-AUD01-001-C02, TC-AUD01-001-E01, TC-AUD01-001-E02, TC-AUD01-001-E03, TC-AUD01-001-E04, TC-AUD01-001-E05</td>
+<td>TC-AUD01-001-S01, TC-AUD01-001-S02</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-186.1</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td>TADM-18</td>
+<td>US-AUD01-003</td>
+<td>FE</td>
+<td>AUD01-003-A01, AUD01-003-A02, AUD01-003-A03, AUD01-003-A04, AUD01-003-A05</td>
+<td>A01</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-003-FE-01, ST-AUD01-003-FE-02, ST-AUD01-003-FE-03, ST-AUD01-003-FE-04, ST-AUD01-004-BE-01</td>
+<td>TC-AUD01-003-C01, TC-AUD01-003-C02, TC-AUD01-003-E01, TC-AUD01-003-E02, TC-AUD01-003-E03</td>
+<td>TC-AUD01-003-S01, TC-AUD01-003-S02</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-186.1</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-004</td>
+<td>BE</td>
+<td>AUD01-004-A01, AUD01-004-A02, AUD01-004-A03, AUD01-004-A04, AUD01-004-A05, AUD01-004-A06, AUD01-004-A07, AUD01-004-A08, AUD01-004-A09, AUD01-004-A10, AUD01-004-A11, AUD01-004-A12</td>
+<td>A01, A03, A04, A08, A09</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-004-BE-01, ST-AUD01-004-BE-02, ST-AUD01-004-BE-03, ST-AUD01-004-BE-04, ST-PLT00-001-BE-03, ST-PLT00-001-BE-04, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-005-BE-05, ST-PLT00-006-BE-04</td>
+<td>TC-AUD01-004-C01, TC-AUD01-004-C02</td>
+<td>TC-AUD01-004-S01, TC-AUD01-004-S02, TC-AUD01-004-S03, TC-AUD01-004-S04, TC-AUD01-004-S05, TC-AUD01-004-S06, TC-AUD01-004-S07, TC-AUD01-004-S08, TC-AUD01-004-S09, TC-AUD01-004-S10, TC-AUD01-004-S11, TC-AUD01-004-S12</td>
+<td></td>
+<td></td>
+<td>R25</td>
+<td>S47</td>
+<td>../../../releases/R25/sprints/S47/test-results/summary.md</td>
+<td></td>
+<td></td>
+<td>Done - no workflow test</td>
+</tr>
+<tr>
+<td>FR-186.1</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-009</td>
+<td>INT</td>
+<td>AUD01-009-A01, AUD01-009-A02, AUD01-009-A03, AUD01-009-A04</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-006-BE-01, ST-AUD01-006-BE-02, ST-AUD01-009-IN-01</td>
+<td></td>
+<td>TC-AUD01-009-S01, TC-AUD01-009-S02, TC-AUD01-009-S03, TC-AUD01-009-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-186.2</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td>PADM-18</td>
+<td>US-AUD01-001</td>
+<td>FE</td>
+<td>AUD01-001-A01, AUD01-001-A02, AUD01-001-A03, AUD01-001-A04, AUD01-001-A05, AUD01-001-A06, AUD01-001-A07</td>
+<td>A01</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-001-FE-01, ST-AUD01-001-FE-02, ST-AUD01-001-FE-03, ST-AUD01-001-FE-04, ST-AUD01-004-BE-01</td>
+<td>TC-AUD01-001-C01, TC-AUD01-001-C02, TC-AUD01-001-E01, TC-AUD01-001-E02, TC-AUD01-001-E03, TC-AUD01-001-E04, TC-AUD01-001-E05</td>
+<td>TC-AUD01-001-S01, TC-AUD01-001-S02</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-186.2</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td>TADM-18</td>
+<td>US-AUD01-003</td>
+<td>FE</td>
+<td>AUD01-003-A01, AUD01-003-A02, AUD01-003-A03, AUD01-003-A04, AUD01-003-A05</td>
+<td>A01</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-003-FE-01, ST-AUD01-003-FE-02, ST-AUD01-003-FE-03, ST-AUD01-003-FE-04, ST-AUD01-004-BE-01</td>
+<td>TC-AUD01-003-C01, TC-AUD01-003-C02, TC-AUD01-003-E01, TC-AUD01-003-E02, TC-AUD01-003-E03</td>
+<td>TC-AUD01-003-S01, TC-AUD01-003-S02</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-186.2</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-004</td>
+<td>BE</td>
+<td>AUD01-004-A01, AUD01-004-A02, AUD01-004-A03, AUD01-004-A04, AUD01-004-A05, AUD01-004-A06, AUD01-004-A07, AUD01-004-A08, AUD01-004-A09, AUD01-004-A10, AUD01-004-A11, AUD01-004-A12</td>
+<td>A01, A03, A04, A08, A09</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-004-BE-01, ST-AUD01-004-BE-02, ST-AUD01-004-BE-03, ST-AUD01-004-BE-04, ST-PLT00-001-BE-03, ST-PLT00-001-BE-04, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-005-BE-05, ST-PLT00-006-BE-04</td>
+<td>TC-AUD01-004-C01, TC-AUD01-004-C02</td>
+<td>TC-AUD01-004-S01, TC-AUD01-004-S02, TC-AUD01-004-S03, TC-AUD01-004-S04, TC-AUD01-004-S05, TC-AUD01-004-S06, TC-AUD01-004-S07, TC-AUD01-004-S08, TC-AUD01-004-S09, TC-AUD01-004-S10, TC-AUD01-004-S11, TC-AUD01-004-S12</td>
+<td></td>
+<td></td>
+<td>R25</td>
+<td>S47</td>
+<td>../../../releases/R25/sprints/S47/test-results/summary.md</td>
+<td></td>
+<td></td>
+<td>Done - no workflow test</td>
+</tr>
+<tr>
+<td>FR-186.2</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-009</td>
+<td>INT</td>
+<td>AUD01-009-A01, AUD01-009-A02, AUD01-009-A03, AUD01-009-A04</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-006-BE-01, ST-AUD01-006-BE-02, ST-AUD01-009-IN-01</td>
+<td></td>
+<td>TC-AUD01-009-S01, TC-AUD01-009-S02, TC-AUD01-009-S03, TC-AUD01-009-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-186.3</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td>PADM-18</td>
+<td>US-AUD01-001</td>
+<td>FE</td>
+<td>AUD01-001-A01, AUD01-001-A02, AUD01-001-A03, AUD01-001-A04, AUD01-001-A05, AUD01-001-A06, AUD01-001-A07</td>
+<td>A01</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-001-FE-01, ST-AUD01-001-FE-02, ST-AUD01-001-FE-03, ST-AUD01-001-FE-04, ST-AUD01-004-BE-01</td>
+<td>TC-AUD01-001-C01, TC-AUD01-001-C02, TC-AUD01-001-E01, TC-AUD01-001-E02, TC-AUD01-001-E03, TC-AUD01-001-E04, TC-AUD01-001-E05</td>
+<td>TC-AUD01-001-S01, TC-AUD01-001-S02</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-186.3</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td>TADM-18</td>
+<td>US-AUD01-003</td>
+<td>FE</td>
+<td>AUD01-003-A01, AUD01-003-A02, AUD01-003-A03, AUD01-003-A04, AUD01-003-A05</td>
+<td>A01</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-003-FE-01, ST-AUD01-003-FE-02, ST-AUD01-003-FE-03, ST-AUD01-003-FE-04, ST-AUD01-004-BE-01</td>
+<td>TC-AUD01-003-C01, TC-AUD01-003-C02, TC-AUD01-003-E01, TC-AUD01-003-E02, TC-AUD01-003-E03</td>
+<td>TC-AUD01-003-S01, TC-AUD01-003-S02</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-186.3</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-004</td>
+<td>BE</td>
+<td>AUD01-004-A01, AUD01-004-A02, AUD01-004-A03, AUD01-004-A04, AUD01-004-A05, AUD01-004-A06, AUD01-004-A07, AUD01-004-A08, AUD01-004-A09, AUD01-004-A10, AUD01-004-A11, AUD01-004-A12</td>
+<td>A01, A03, A04, A08, A09</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-004-BE-01, ST-AUD01-004-BE-02, ST-AUD01-004-BE-03, ST-AUD01-004-BE-04, ST-PLT00-001-BE-03, ST-PLT00-001-BE-04, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-005-BE-05, ST-PLT00-006-BE-04</td>
+<td>TC-AUD01-004-C01, TC-AUD01-004-C02</td>
+<td>TC-AUD01-004-S01, TC-AUD01-004-S02, TC-AUD01-004-S03, TC-AUD01-004-S04, TC-AUD01-004-S05, TC-AUD01-004-S06, TC-AUD01-004-S07, TC-AUD01-004-S08, TC-AUD01-004-S09, TC-AUD01-004-S10, TC-AUD01-004-S11, TC-AUD01-004-S12</td>
+<td></td>
+<td></td>
+<td>R25</td>
+<td>S47</td>
+<td>../../../releases/R25/sprints/S47/test-results/summary.md</td>
+<td></td>
+<td></td>
+<td>Done - no workflow test</td>
+</tr>
+<tr>
+<td>FR-186.3</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-009</td>
+<td>INT</td>
+<td>AUD01-009-A01, AUD01-009-A02, AUD01-009-A03, AUD01-009-A04</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-006-BE-01, ST-AUD01-006-BE-02, ST-AUD01-009-IN-01</td>
+<td></td>
+<td>TC-AUD01-009-S01, TC-AUD01-009-S02, TC-AUD01-009-S03, TC-AUD01-009-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-186.4</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td>PADM-18</td>
+<td>US-AUD01-001</td>
+<td>FE</td>
+<td>AUD01-001-A01, AUD01-001-A02, AUD01-001-A03, AUD01-001-A04, AUD01-001-A05, AUD01-001-A06, AUD01-001-A07</td>
+<td>A01</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-001-FE-01, ST-AUD01-001-FE-02, ST-AUD01-001-FE-03, ST-AUD01-001-FE-04, ST-AUD01-004-BE-01</td>
+<td>TC-AUD01-001-C01, TC-AUD01-001-C02, TC-AUD01-001-E01, TC-AUD01-001-E02, TC-AUD01-001-E03, TC-AUD01-001-E04, TC-AUD01-001-E05</td>
+<td>TC-AUD01-001-S01, TC-AUD01-001-S02</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-186.4</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td>TADM-18</td>
+<td>US-AUD01-003</td>
+<td>FE</td>
+<td>AUD01-003-A01, AUD01-003-A02, AUD01-003-A03, AUD01-003-A04, AUD01-003-A05</td>
+<td>A01</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-003-FE-01, ST-AUD01-003-FE-02, ST-AUD01-003-FE-03, ST-AUD01-003-FE-04, ST-AUD01-004-BE-01</td>
+<td>TC-AUD01-003-C01, TC-AUD01-003-C02, TC-AUD01-003-E01, TC-AUD01-003-E02, TC-AUD01-003-E03</td>
+<td>TC-AUD01-003-S01, TC-AUD01-003-S02</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-186.4</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-004</td>
+<td>BE</td>
+<td>AUD01-004-A01, AUD01-004-A02, AUD01-004-A03, AUD01-004-A04, AUD01-004-A05, AUD01-004-A06, AUD01-004-A07, AUD01-004-A08, AUD01-004-A09, AUD01-004-A10, AUD01-004-A11, AUD01-004-A12</td>
+<td>A01, A03, A04, A08, A09</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-004-BE-01, ST-AUD01-004-BE-02, ST-AUD01-004-BE-03, ST-AUD01-004-BE-04, ST-PLT00-001-BE-03, ST-PLT00-001-BE-04, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-005-BE-05, ST-PLT00-006-BE-04</td>
+<td>TC-AUD01-004-C01, TC-AUD01-004-C02</td>
+<td>TC-AUD01-004-S01, TC-AUD01-004-S02, TC-AUD01-004-S03, TC-AUD01-004-S04, TC-AUD01-004-S05, TC-AUD01-004-S06, TC-AUD01-004-S07, TC-AUD01-004-S08, TC-AUD01-004-S09, TC-AUD01-004-S10, TC-AUD01-004-S11, TC-AUD01-004-S12</td>
+<td></td>
+<td></td>
+<td>R25</td>
+<td>S47</td>
+<td>../../../releases/R25/sprints/S47/test-results/summary.md</td>
+<td></td>
+<td></td>
+<td>Done - no workflow test</td>
+</tr>
+<tr>
+<td>FR-186.5</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td>PADM-18</td>
+<td>US-AUD01-001</td>
+<td>FE</td>
+<td>AUD01-001-A01, AUD01-001-A02, AUD01-001-A03, AUD01-001-A04, AUD01-001-A05, AUD01-001-A06, AUD01-001-A07</td>
+<td>A01</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-001-FE-01, ST-AUD01-001-FE-02, ST-AUD01-001-FE-03, ST-AUD01-001-FE-04, ST-AUD01-004-BE-01</td>
+<td>TC-AUD01-001-C01, TC-AUD01-001-C02, TC-AUD01-001-E01, TC-AUD01-001-E02, TC-AUD01-001-E03, TC-AUD01-001-E04, TC-AUD01-001-E05</td>
+<td>TC-AUD01-001-S01, TC-AUD01-001-S02</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-186.5</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td>TADM-18</td>
+<td>US-AUD01-003</td>
+<td>FE</td>
+<td>AUD01-003-A01, AUD01-003-A02, AUD01-003-A03, AUD01-003-A04, AUD01-003-A05</td>
+<td>A01</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-003-FE-01, ST-AUD01-003-FE-02, ST-AUD01-003-FE-03, ST-AUD01-003-FE-04, ST-AUD01-004-BE-01</td>
+<td>TC-AUD01-003-C01, TC-AUD01-003-C02, TC-AUD01-003-E01, TC-AUD01-003-E02, TC-AUD01-003-E03</td>
+<td>TC-AUD01-003-S01, TC-AUD01-003-S02</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-186.5</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-004</td>
+<td>BE</td>
+<td>AUD01-004-A01, AUD01-004-A02, AUD01-004-A03, AUD01-004-A04, AUD01-004-A05, AUD01-004-A06, AUD01-004-A07, AUD01-004-A08, AUD01-004-A09, AUD01-004-A10, AUD01-004-A11, AUD01-004-A12</td>
+<td>A01, A03, A04, A08, A09</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-004-BE-01, ST-AUD01-004-BE-02, ST-AUD01-004-BE-03, ST-AUD01-004-BE-04, ST-PLT00-001-BE-03, ST-PLT00-001-BE-04, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-005-BE-05, ST-PLT00-006-BE-04</td>
+<td>TC-AUD01-004-C01, TC-AUD01-004-C02</td>
+<td>TC-AUD01-004-S01, TC-AUD01-004-S02, TC-AUD01-004-S03, TC-AUD01-004-S04, TC-AUD01-004-S05, TC-AUD01-004-S06, TC-AUD01-004-S07, TC-AUD01-004-S08, TC-AUD01-004-S09, TC-AUD01-004-S10, TC-AUD01-004-S11, TC-AUD01-004-S12</td>
+<td></td>
+<td></td>
+<td>R25</td>
+<td>S47</td>
+<td>../../../releases/R25/sprints/S47/test-results/summary.md</td>
+<td></td>
+<td></td>
+<td>Done - no workflow test</td>
+</tr>
+<tr>
+<td>FR-187.1</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td>PADM-19</td>
+<td>US-AUD01-002</td>
+<td>FE</td>
+<td>AUD01-002-A01, AUD01-002-A02, AUD01-002-A03, AUD01-002-A04, AUD01-002-A05, AUD01-002-A06, AUD01-002-A07, AUD01-002-A08, AUD01-002-A09</td>
+<td>A01</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-002-FE-01, ST-AUD01-002-FE-02, ST-AUD01-002-FE-03, ST-AUD01-002-FE-04, ST-AUD01-005-BE-01</td>
+<td>TC-AUD01-002-E01, TC-AUD01-002-E02, TC-AUD01-002-E03, TC-AUD01-002-E04, TC-AUD01-002-E05, TC-AUD01-002-E06, TC-AUD01-002-E07</td>
+<td>TC-AUD01-002-S01, TC-AUD01-002-S02</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-187.1</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-005</td>
+<td>BE</td>
+<td>AUD01-005-A01, AUD01-005-A02, AUD01-005-A03, AUD01-005-A04, AUD01-005-A05, AUD01-005-A06, AUD01-005-A07, AUD01-005-A08</td>
+<td>A01, A03, A04, A08, A09</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-005-BE-01, ST-AUD01-005-BE-02, ST-AUD01-005-BE-03, ST-AUD01-005-BE-04, ST-PLT00-001-BE-03, ST-PLT00-001-BE-04, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-005-BE-05, ST-PLT00-006-BE-04</td>
+<td>TC-AUD01-005-C03, TC-AUD01-005-P01, TC-AUD01-005-P02</td>
+<td>TC-AUD01-005-S01, TC-AUD01-005-S02, TC-AUD01-005-S03, TC-AUD01-005-S04, TC-AUD01-005-S05, TC-AUD01-005-S06</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-187.2</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td>PADM-19</td>
+<td>US-AUD01-002</td>
+<td>FE</td>
+<td>AUD01-002-A01, AUD01-002-A02, AUD01-002-A03, AUD01-002-A04, AUD01-002-A05, AUD01-002-A06, AUD01-002-A07, AUD01-002-A08, AUD01-002-A09</td>
+<td>A01</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-002-FE-01, ST-AUD01-002-FE-02, ST-AUD01-002-FE-03, ST-AUD01-002-FE-04, ST-AUD01-005-BE-01</td>
+<td>TC-AUD01-002-E01, TC-AUD01-002-E02, TC-AUD01-002-E03, TC-AUD01-002-E04, TC-AUD01-002-E05, TC-AUD01-002-E06, TC-AUD01-002-E07</td>
+<td>TC-AUD01-002-S01, TC-AUD01-002-S02</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-187.2</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-005</td>
+<td>BE</td>
+<td>AUD01-005-A01, AUD01-005-A02, AUD01-005-A03, AUD01-005-A04, AUD01-005-A05, AUD01-005-A06, AUD01-005-A07, AUD01-005-A08</td>
+<td>A01, A03, A04, A08, A09</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-005-BE-01, ST-AUD01-005-BE-02, ST-AUD01-005-BE-03, ST-AUD01-005-BE-04, ST-PLT00-001-BE-03, ST-PLT00-001-BE-04, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-005-BE-05, ST-PLT00-006-BE-04</td>
+<td>TC-AUD01-005-C03, TC-AUD01-005-P01, TC-AUD01-005-P02</td>
+<td>TC-AUD01-005-S01, TC-AUD01-005-S02, TC-AUD01-005-S03, TC-AUD01-005-S04, TC-AUD01-005-S05, TC-AUD01-005-S06</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-187.3</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-005</td>
+<td>BE</td>
+<td>AUD01-005-A01, AUD01-005-A02, AUD01-005-A03, AUD01-005-A04, AUD01-005-A05, AUD01-005-A06, AUD01-005-A07, AUD01-005-A08</td>
+<td>A01, A03, A04, A08, A09</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-005-BE-01, ST-AUD01-005-BE-02, ST-AUD01-005-BE-03, ST-AUD01-005-BE-04, ST-PLT00-001-BE-03, ST-PLT00-001-BE-04, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-005-BE-05, ST-PLT00-006-BE-04</td>
+<td>TC-AUD01-005-C03, TC-AUD01-005-P01, TC-AUD01-005-P02</td>
+<td>TC-AUD01-005-S01, TC-AUD01-005-S02, TC-AUD01-005-S03, TC-AUD01-005-S04, TC-AUD01-005-S05, TC-AUD01-005-S06</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-187.4</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-005</td>
+<td>BE</td>
+<td>AUD01-005-A01, AUD01-005-A02, AUD01-005-A03, AUD01-005-A04, AUD01-005-A05, AUD01-005-A06, AUD01-005-A07, AUD01-005-A08</td>
+<td>A01, A03, A04, A08, A09</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-005-BE-01, ST-AUD01-005-BE-02, ST-AUD01-005-BE-03, ST-AUD01-005-BE-04, ST-PLT00-001-BE-03, ST-PLT00-001-BE-04, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-005-BE-05, ST-PLT00-006-BE-04</td>
+<td>TC-AUD01-005-C03, TC-AUD01-005-P01, TC-AUD01-005-P02</td>
+<td>TC-AUD01-005-S01, TC-AUD01-005-S02, TC-AUD01-005-S03, TC-AUD01-005-S04, TC-AUD01-005-S05, TC-AUD01-005-S06</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-188.1</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td>PADM-19</td>
+<td>US-AUD01-002</td>
+<td>FE</td>
+<td>AUD01-002-A01, AUD01-002-A02, AUD01-002-A03, AUD01-002-A04, AUD01-002-A05, AUD01-002-A06, AUD01-002-A07, AUD01-002-A08, AUD01-002-A09</td>
+<td>A01</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-002-FE-01, ST-AUD01-002-FE-02, ST-AUD01-002-FE-03, ST-AUD01-002-FE-04, ST-AUD01-005-BE-01</td>
+<td>TC-AUD01-002-E01, TC-AUD01-002-E02, TC-AUD01-002-E03, TC-AUD01-002-E04, TC-AUD01-002-E05, TC-AUD01-002-E06, TC-AUD01-002-E07</td>
+<td>TC-AUD01-002-S01, TC-AUD01-002-S02</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-188.1</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-006</td>
+<td>BE</td>
+<td>AUD01-006-A01, AUD01-006-A02, AUD01-006-A03, AUD01-006-A04, AUD01-006-A05, AUD01-006-A06, AUD01-006-A07</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-006-BE-01, ST-AUD01-006-BE-02, ST-AUD01-006-BE-03, ST-AUD01-006-BE-04, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-006-BE-05</td>
+<td>TC-AUD01-006-C04, TC-AUD01-006-P01, TC-AUD01-006-P02, TC-AUD01-006-P03</td>
+<td>TC-AUD01-006-S01, TC-AUD01-006-S02, TC-AUD01-006-S03, TC-AUD01-006-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-188.2</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-006</td>
+<td>BE</td>
+<td>AUD01-006-A01, AUD01-006-A02, AUD01-006-A03, AUD01-006-A04, AUD01-006-A05, AUD01-006-A06, AUD01-006-A07</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-006-BE-01, ST-AUD01-006-BE-02, ST-AUD01-006-BE-03, ST-AUD01-006-BE-04, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-006-BE-05</td>
+<td>TC-AUD01-006-C04, TC-AUD01-006-P01, TC-AUD01-006-P02, TC-AUD01-006-P03</td>
+<td>TC-AUD01-006-S01, TC-AUD01-006-S02, TC-AUD01-006-S03, TC-AUD01-006-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-188.3</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-006</td>
+<td>BE</td>
+<td>AUD01-006-A01, AUD01-006-A02, AUD01-006-A03, AUD01-006-A04, AUD01-006-A05, AUD01-006-A06, AUD01-006-A07</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-006-BE-01, ST-AUD01-006-BE-02, ST-AUD01-006-BE-03, ST-AUD01-006-BE-04, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-006-BE-05</td>
+<td>TC-AUD01-006-C04, TC-AUD01-006-P01, TC-AUD01-006-P02, TC-AUD01-006-P03</td>
+<td>TC-AUD01-006-S01, TC-AUD01-006-S02, TC-AUD01-006-S03, TC-AUD01-006-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-188.4</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-006</td>
+<td>BE</td>
+<td>AUD01-006-A01, AUD01-006-A02, AUD01-006-A03, AUD01-006-A04, AUD01-006-A05, AUD01-006-A06, AUD01-006-A07</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-006-BE-01, ST-AUD01-006-BE-02, ST-AUD01-006-BE-03, ST-AUD01-006-BE-04, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-006-BE-05</td>
+<td>TC-AUD01-006-C04, TC-AUD01-006-P01, TC-AUD01-006-P02, TC-AUD01-006-P03</td>
+<td>TC-AUD01-006-S01, TC-AUD01-006-S02, TC-AUD01-006-S03, TC-AUD01-006-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-189.1</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td>PADM-19</td>
+<td>US-AUD01-002</td>
+<td>FE</td>
+<td>AUD01-002-A01, AUD01-002-A02, AUD01-002-A03, AUD01-002-A04, AUD01-002-A05, AUD01-002-A06, AUD01-002-A07, AUD01-002-A08, AUD01-002-A09</td>
+<td>A01</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-002-FE-01, ST-AUD01-002-FE-02, ST-AUD01-002-FE-03, ST-AUD01-002-FE-04, ST-AUD01-005-BE-01</td>
+<td>TC-AUD01-002-E01, TC-AUD01-002-E02, TC-AUD01-002-E03, TC-AUD01-002-E04, TC-AUD01-002-E05, TC-AUD01-002-E06, TC-AUD01-002-E07</td>
+<td>TC-AUD01-002-S01, TC-AUD01-002-S02</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-189.1</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-007</td>
+<td>BE</td>
+<td>AUD01-007-A01, AUD01-007-A02, AUD01-007-A03, AUD01-007-A04, AUD01-007-A05, AUD01-007-A06, AUD01-007-A07</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-006-BE-01, ST-AUD01-006-BE-02, ST-AUD01-007-BE-01, ST-AUD01-007-BE-02, ST-AUD01-007-BE-03, ST-AUD01-007-BE-04, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03</td>
+<td>TC-AUD01-007-C05, TC-AUD01-007-P01, TC-AUD01-007-P02, TC-AUD01-007-P03</td>
+<td>TC-AUD01-007-S01, TC-AUD01-007-S02, TC-AUD01-007-S03, TC-AUD01-007-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-189.2</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-007</td>
+<td>BE</td>
+<td>AUD01-007-A01, AUD01-007-A02, AUD01-007-A03, AUD01-007-A04, AUD01-007-A05, AUD01-007-A06, AUD01-007-A07</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-006-BE-01, ST-AUD01-006-BE-02, ST-AUD01-007-BE-01, ST-AUD01-007-BE-02, ST-AUD01-007-BE-03, ST-AUD01-007-BE-04, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03</td>
+<td>TC-AUD01-007-C05, TC-AUD01-007-P01, TC-AUD01-007-P02, TC-AUD01-007-P03</td>
+<td>TC-AUD01-007-S01, TC-AUD01-007-S02, TC-AUD01-007-S03, TC-AUD01-007-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-189.3</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-007</td>
+<td>BE</td>
+<td>AUD01-007-A01, AUD01-007-A02, AUD01-007-A03, AUD01-007-A04, AUD01-007-A05, AUD01-007-A06, AUD01-007-A07</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-006-BE-01, ST-AUD01-006-BE-02, ST-AUD01-007-BE-01, ST-AUD01-007-BE-02, ST-AUD01-007-BE-03, ST-AUD01-007-BE-04, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03</td>
+<td>TC-AUD01-007-C05, TC-AUD01-007-P01, TC-AUD01-007-P02, TC-AUD01-007-P03</td>
+<td>TC-AUD01-007-S01, TC-AUD01-007-S02, TC-AUD01-007-S03, TC-AUD01-007-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-189.4</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-007</td>
+<td>BE</td>
+<td>AUD01-007-A01, AUD01-007-A02, AUD01-007-A03, AUD01-007-A04, AUD01-007-A05, AUD01-007-A06, AUD01-007-A07</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-006-BE-01, ST-AUD01-006-BE-02, ST-AUD01-007-BE-01, ST-AUD01-007-BE-02, ST-AUD01-007-BE-03, ST-AUD01-007-BE-04, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03</td>
+<td>TC-AUD01-007-C05, TC-AUD01-007-P01, TC-AUD01-007-P02, TC-AUD01-007-P03</td>
+<td>TC-AUD01-007-S01, TC-AUD01-007-S02, TC-AUD01-007-S03, TC-AUD01-007-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-190.1</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td>PADM-19</td>
+<td>US-AUD01-002</td>
+<td>FE</td>
+<td>AUD01-002-A01, AUD01-002-A02, AUD01-002-A03, AUD01-002-A04, AUD01-002-A05, AUD01-002-A06, AUD01-002-A07, AUD01-002-A08, AUD01-002-A09</td>
+<td>A01</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-002-FE-01, ST-AUD01-002-FE-02, ST-AUD01-002-FE-03, ST-AUD01-002-FE-04, ST-AUD01-005-BE-01</td>
+<td>TC-AUD01-002-E01, TC-AUD01-002-E02, TC-AUD01-002-E03, TC-AUD01-002-E04, TC-AUD01-002-E05, TC-AUD01-002-E06, TC-AUD01-002-E07</td>
+<td>TC-AUD01-002-S01, TC-AUD01-002-S02</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-190.1</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-008</td>
+<td>BE</td>
+<td>AUD01-008-A01, AUD01-008-A02, AUD01-008-A03</td>
+<td>-</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-008-BE-01, ST-AUD01-008-BE-02, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03</td>
+<td>TC-AUD01-008-P01, TC-AUD01-008-P02, TC-AUD01-008-P03</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-190.2</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-008</td>
+<td>BE</td>
+<td>AUD01-008-A01, AUD01-008-A02, AUD01-008-A03</td>
+<td>-</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-008-BE-01, ST-AUD01-008-BE-02, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03</td>
+<td>TC-AUD01-008-P01, TC-AUD01-008-P02, TC-AUD01-008-P03</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-190.3</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-008</td>
+<td>BE</td>
+<td>AUD01-008-A01, AUD01-008-A02, AUD01-008-A03</td>
+<td>-</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-008-BE-01, ST-AUD01-008-BE-02, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03</td>
+<td>TC-AUD01-008-P01, TC-AUD01-008-P02, TC-AUD01-008-P03</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-190.4</td>
+<td></td>
+<td></td>
+<td>EPIC-AUD-01</td>
+<td>W31</td>
+<td></td>
+<td>US-AUD01-008</td>
+<td>BE</td>
+<td>AUD01-008-A01, AUD01-008-A02, AUD01-008-A03</td>
+<td>-</td>
+<td>LLD-EPIC-AUD-01-audit-and-analytics-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-AUD01-008-BE-01, ST-AUD01-008-BE-02, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03</td>
+<td>TC-AUD01-008-P01, TC-AUD01-008-P02, TC-AUD01-008-P03</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+</tbody>
+</table>
+<h2 id="gaps">Gaps</h2>
+<ul>
+<li>FR-186.1 / US-AUD01-001: no sprint, result</li>
+<li>FR-186.2 / US-AUD01-001: no sprint, result</li>
+<li>FR-186.3 / US-AUD01-001: no sprint, result</li>
+<li>FR-186.4 / US-AUD01-001: no sprint, result</li>
+<li>FR-186.5 / US-AUD01-001: no sprint, result</li>
+<li>US-AUD01-001: no workflow test (WF-/IT- tag) for workflow W31</li>
+<li>FR-187.1 / US-AUD01-002: no sprint, result</li>
+<li>FR-187.2 / US-AUD01-002: no sprint, result</li>
+<li>FR-188.1 / US-AUD01-002: no sprint, result</li>
+<li>FR-189.1 / US-AUD01-002: no sprint, result</li>
+<li>FR-190.1 / US-AUD01-002: no sprint, result</li>
+<li>US-AUD01-002: no workflow test (WF-/IT- tag) for workflow W31</li>
+<li>FR-186.1 / US-AUD01-003: no sprint, result</li>
+<li>FR-186.2 / US-AUD01-003: no sprint, result</li>
+<li>FR-186.3 / US-AUD01-003: no sprint, result</li>
+<li>FR-186.4 / US-AUD01-003: no sprint, result</li>
+<li>FR-186.5 / US-AUD01-003: no sprint, result</li>
+<li>US-AUD01-003: no workflow test (WF-/IT- tag) for workflow W31</li>
+<li>US-AUD01-004: no workflow test (WF-/IT- tag) for workflow W31</li>
+<li>FR-187.1 / US-AUD01-005: no sprint, result</li>
+<li>FR-187.2 / US-AUD01-005: no sprint, result</li>
+<li>FR-187.3 / US-AUD01-005: no sprint, result</li>
+<li>FR-187.4 / US-AUD01-005: no sprint, result</li>
+<li>US-AUD01-005: no workflow test (WF-/IT- tag) for workflow W31</li>
+<li>FR-188.1 / US-AUD01-006: no sprint, result</li>
+<li>FR-188.2 / US-AUD01-006: no sprint, result</li>
+<li>FR-188.3 / US-AUD01-006: no sprint, result</li>
+<li>FR-188.4 / US-AUD01-006: no sprint, result</li>
+<li>US-AUD01-006: no workflow test (WF-/IT- tag) for workflow W31</li>
+<li>FR-189.1 / US-AUD01-007: no sprint, result</li>
+<li>FR-189.2 / US-AUD01-007: no sprint, result</li>
+<li>FR-189.3 / US-AUD01-007: no sprint, result</li>
+<li>FR-189.4 / US-AUD01-007: no sprint, result</li>
+<li>US-AUD01-007: no workflow test (WF-/IT- tag) for workflow W31</li>
+<li>FR-190.1 / US-AUD01-008: no sprint, result</li>
+<li>FR-190.2 / US-AUD01-008: no sprint, result</li>
+<li>FR-190.3 / US-AUD01-008: no sprint, result</li>
+<li>FR-190.4 / US-AUD01-008: no sprint, result</li>
+<li>US-AUD01-008: no workflow test (WF-/IT- tag) for workflow W31</li>
+<li>FR-186.1 / US-AUD01-009: no sprint, result</li>
+<li>FR-186.2 / US-AUD01-009: no sprint, result</li>
+<li>FR-186.3 / US-AUD01-009: no sprint, result</li>
+<li>US-AUD01-009: no workflow test (WF-/IT- tag) for workflow W31</li>
+</ul>
+<h2 id="cr-baseline-items">CR-baseline items</h2>
+<p>Work built ahead of a change request (secure coding baseline). Use this list to support the invoice once the change request is approved.</p>
+<p>None.</p></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

@@ -20,3 +20,9 @@ export type { AuditTrailRepository, StoredAuditEvent } from './repositories/audi
 export { InMemoryAuditTrail } from './testing/in-memory-audit-trail';
 export { AUDIT_RULES, renderAuditCsv, renderAuditJson, timeRange } from './audit-trail-rules';
 export type { AuditExportFormat, AuditFilter } from './audit-trail-rules';
+export { ProcessingAnalyticsService } from './services/processing-analytics.service';
+export type { ProcessingView, UsageCounts } from './services/processing-analytics.service';
+export { PrismaProcessingAnalyticsRepository } from './repositories/processing-analytics';
+export type { ProcessingAnalyticsRepository } from './repositories/processing-analytics';
+export { InMemoryProcessing } from './testing/in-memory-processing';
+export { PROCESSING_RULES, figuresOf, monthOf, ocrShare } from './processing-analytics-rules';

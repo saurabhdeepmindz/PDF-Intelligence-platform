@@ -2744,6 +2744,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-197",
+   "kind": "decision",
+   "title": "Processing analytics: rates over ended work only, usage counts taken from metering, grouping by step and day, platform administrator only, quality and engagement analytics held back until their source modules exist",
+   "detail": "Rate definition and who may read are ours; KCHSL has not named its reporting needs",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FR-186, AUD, KCHSL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

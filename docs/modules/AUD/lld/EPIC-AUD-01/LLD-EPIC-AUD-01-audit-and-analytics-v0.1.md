@@ -488,3 +488,15 @@ Story US-AUD01-004 (audit trail, server rules) was built. The skeleton files wer
 | AuditTrailService | `searchAuditEvents`, `createAuditExport`, `buildExport`; own tenant only for a tenant administrator | AC-SEC-PADM-18-01 to 05 |
 | Routes | `GET /api/v1/audit/events`, `POST /api/v1/audit/exports`; rights audit:read, audit:export | API-AUD-01, 02 |
 | Not built here | Export worker, retention clean-up, chain re-check, screens | Worker and screen stories |
+
+### 13.2 Release R25, Sprint S48; 14 Dec 2026
+
+Story US-AUD01-005 (processing analytics, server rules) was built. The skeleton files were replaced by the built code (before-copies in `archive/`).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| `processing-analytics-rules.ts` | Month, rates over ended work, text recognition share, rounding | FR-186.6, 186.7 |
+| ProcessingAnalyticsService | `getProcessingAnalytics`: platform administrator only; usage counts from metering; by step or day | AC-AUD-01, 02 |
+| Store | Reads `jobs` and `job_steps` through the database client only | AC-SEC-PADM-19-03 |
+| Route | `GET /api/v1/audit/analytics/processing`; right analytics:read | API-AUD-03 |
+| Not built here | Document type grouping, money cost, screens | Documents and screen stories |

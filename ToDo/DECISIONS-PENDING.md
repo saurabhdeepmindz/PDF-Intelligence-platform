@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 94 rows (40 pending, 54 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 95 rows (40 pending, 55 suggested).
 
 ## Design decisions
 
@@ -55,6 +55,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-193 | {blue}Licence design: a signed key checked offline with the public key of the solution provider, only a digest kept, warning from 30 days, read-only after the last date, PUT with a caller-chosen identifier creates or replaces{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-194 | {blue}Usage statements: one fixed statement for each tenant and closed month, corrections as separate adjustments, export as csv or json through a job{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-196 | {blue}Audit trail kept in the database as one chain per tenant, never changed or deleted; search by person, item, action, result and time; export as csv or json through a job; searches are themselves recorded{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-197 | {blue}Processing analytics: rates over ended work only, usage counts taken from metering, grouping by step and day, platform administrator only, quality and engagement analytics held back until their source modules exist{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 

@@ -5,3 +5,4 @@ Map only; the results live with the sprint and the release. One row per story: r
 | Release | Sprint | Story | Result |
 |---|---|---|---|
 | R25 | S47 | US-AUD01-004 | [Sprint S47 summary, 14 Dec 2026](../../../releases/R25/sprints/S47/test-results/summary.md) |
+| R25 | S48 | US-AUD01-005 | [Sprint S48 summary, 14 Dec 2026](../../../releases/R25/sprints/S48/test-results/summary.md) |
