@@ -2772,6 +2772,20 @@
    "owner": "",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-199",
+   "kind": "decision",
+   "title": "S50 = US-USG01-010 usage statement corrections (API-USG-11) added as a new story on the product owner approval of 16 Dec 2026; API-PIP-06 stays with US-ING01-007",
+   "detail": "Product owner approved the adjustments route; no price-maintenance route",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "Release plan, USG, PIP, ING",
+   "owner": "",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

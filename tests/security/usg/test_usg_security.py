@@ -1,7 +1,7 @@
 """
 @file    test_usg_security.py
 @module  EPIC-USG-01 Usage metering, plans, quotas and billing export
-@description Security pack of the epic (US-USG01-009): every operation of the epic built so far (API-USG-01 to 10) is called as each caller type
+@description Security pack of the epic (US-USG01-009): every operation of the epic built so far (API-USG-01 to 11) is called as each caller type
              (no sign-in, a wrong token, a tenant administrator where the operation is for the platform administrator, a tenant that does not own the record)
              and with hostile input, and the answer is checked against the contract. Uses only the synthetic tenants, plans and licences it makes itself.
 @story   US-USG01-009
@@ -30,9 +30,10 @@ OPS = [
     ("API-USG-08", "POST", STATEMENTS + "/exports", "both", {"period": "2026-01"}),
     ("API-USG-09", "GET", LICENCES, "admin", None),
     ("API-USG-10", "PUT", LICENCES + "/{l}", "admin", {"licence_key": "{k}"}),
+    ("API-USG-11", "POST", STATEMENTS + "/{s}/adjustments", "admin", {"lines": [{"metric": "documents", "quantity": -1}], "reason": "Counted twice"}),
 ]
 BODY_OPS = [o for o in OPS if o[1] in ("POST", "PUT", "PATCH") and o[4] is not None]
-ID_OPS = [o for o in OPS if "{p}" in o[2] or "{t}" in o[2] or "{l}" in o[2]]
+ID_OPS = [o for o in OPS if "{p}" in o[2] or "{t}" in o[2] or "{l}" in o[2] or "{s}" in o[2]]
 ADMIN_ONLY = [o for o in OPS if o[3] == "admin"]
 ids = lambda ops: [o[0] for o in ops]  # noqa: E731
 
@@ -47,7 +48,7 @@ def world(api):
 
 
 def fill(text, api, world, bad=None):
-    return (text.replace("{p}", bad or world["p"]).replace("{t}", bad or world["b"]["id"]).replace("{l}", bad or str(uuid.uuid4()))
+    return (text.replace("{s}", bad or str(uuid.uuid4())).replace("{p}", bad or world["p"]).replace("{t}", bad or world["b"]["id"]).replace("{l}", bad or str(uuid.uuid4()))
             .replace("{c}", "k" + secrets.token_hex(5)).replace("{k}", api.licence_key(customer="Pack " + secrets.token_hex(3))))
 
 
@@ -118,11 +119,14 @@ def test_TC_USG01_009_S02_an_unknown_field_is_refused(api, world, op):
 def test_TC_USG01_009_S02_a_bad_or_unknown_identifier_never_reaches_another_record(api, world, op):
     for bad in ("not-an-id", "1' OR '1'='1", UNKNOWN_ID):
         r = api.as_admin(op[1], url(op, api, world, bad), body_of(op, api, world))
+        if op[0] == "API-USG-11" and bad == UNKNOWN_ID:
+            assert r.status_code == 404   # no statement of that identifier
+            continue
         if op[0] == "API-USG-10" and bad == UNKNOWN_ID:
             assert r.status_code == 200   # a new identifier is how a licence is activated (the contract: activate or replace)
             continue
         assert r.status_code in (404, 422), (op[0], bad, r.status_code)
-        assert r.json()["error"]["code"] in ("NOT_FOUND", "VALIDATION_FAILED", "LICENCE_INVALID")
+        assert r.json()["error"]["code"] in ("NOT_FOUND", "VALIDATION_FAILED", "LICENCE_INVALID", "STATEMENT_NOT_FOUND")
 
 
 def test_TC_USG01_009_S02_malformed_json_and_wrong_types_are_refused(api, world):

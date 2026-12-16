@@ -581,3 +581,13 @@ Story US-USG01-009 (the epic security pack) was built as tests only. The skeleto
 | `tests/security/usg/test_usg_security.py` | One parametrised sweep over 10 operations for each caller type plus input, limit, licence key, key-repeat, size and error-shape cases and one journey | AC-SEC-USG-01 to 04 |
 | Skipped cases | 429 and audit read-back, each with a named owner | Pending since the TEN pack |
 | Not built here | Workers that count use, scheduler for statements, screens | Intake, scheduler and screen stories |
+
+### 13.7 Release R26, Sprint S50; 14 Dec 2026
+
+Story US-USG01-010 (usage statement corrections) was built on the code of US-USG01-007.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| UsageReportsExportService.addAdjustment | Now repeat-safe (key) and refuses unknown fields; platform administrator only | AC-USG-10, AC-SEC-USG-02 |
+| Route | `POST /api/v1/usage/statements/{statement_id}/adjustments`; right statements:adjust | API-USG-11 |
+| Not built here | Screen for corrections, removing an adjustment | Screen stories |

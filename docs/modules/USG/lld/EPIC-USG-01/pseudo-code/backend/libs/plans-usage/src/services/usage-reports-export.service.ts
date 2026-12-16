@@ -138,14 +138,21 @@ export class UsageReportsExportService {
    * Correct an issued statement.
    * In plain words: the statement stays as it was; the correction is a new adjustment with plus or minus amounts and a reason.
    *
-   * @contract API-USG-07
-   * @ac       AC-USG-06, AC-SEC-USG-04
+   * @contract API-USG-11
+   * @ac       AC-USG-10, AC-SEC-USG-04
    */
-  async addAdjustment(caller: Caller, statementId: string, input: unknown): Promise<StatementView> {
+  async addAdjustment(caller: Caller, statementId: string, input: unknown, key?: string): Promise<StatementView> {
     if (caller.role !== 'A3') await this.refuse(caller, 'FORBIDDEN');
+    return this.once(caller, 'adjust:' + statementId, key, () => this.applyAdjustment(caller, statementId, input));
+  }
+
+  private async applyAdjustment(caller: Caller, statementId: string, input: unknown): Promise<StatementView> {
     const body = input as { lines?: unknown; reason?: unknown };
     const v = await this.checked(caller, () => {
-      const head = this.validator.validate(STATEMENT_RULES.adjust, { statement_id: statementId, reason: body?.reason }) as { statement_id: string; reason: string };
+      const plain = typeof body === 'object' && body !== null && !Array.isArray(body);
+      const rest = { ...(plain ? body : {}) } as Record<string, unknown>;
+      delete rest.lines;
+      const head = this.validator.validate(STATEMENT_RULES.adjust, plain ? { ...rest, statement_id: statementId } : input) as { statement_id: string; reason: string };
       return { ...head, lines: checkAdjustmentLines(body?.lines) };
     });
     const saved = await this.repo.inTransaction(async (tx) => {

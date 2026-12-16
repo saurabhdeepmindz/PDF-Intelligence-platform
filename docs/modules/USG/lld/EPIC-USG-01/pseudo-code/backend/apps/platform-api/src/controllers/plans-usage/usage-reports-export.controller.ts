@@ -56,6 +56,11 @@ export class UsageReportsExportController {
     return this.run(call, 'statements:export', async (who) => ({ status: 202, body: { data: Dto.toExport(await this.service.createUsageExport(who, call.body, call.idempotencyKey)) } }));
   }
 
+  /** POST /api/v1/usage/statements/{statement_id}/adjustments (API-USG-11), right statements:adjust. Answers 201 with the statement and its adjustments. */
+  addUsageAdjustment(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'statements:adjust', async (who) => ({ status: 201, body: { data: Dto.toStatement(await this.service.addAdjustment(who, String(call.params?.statement_id ?? ''), call.body, call.idempotencyKey)) } }));
+  }
+
   private async run(call: ApiCall, permission: string, act: (who: Caller) => Promise<ApiAnswer>): Promise<ApiAnswer> {
     try {
       const granted = (await this.guard.canActivate({ method: call.method, path: call.path, credential: call.credential, permission })) as Session;

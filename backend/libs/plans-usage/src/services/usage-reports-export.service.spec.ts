@@ -95,6 +95,8 @@ describe('addAdjustment', () => {
     expect(await code(s.service.addAdjustment(ADMIN, '00000000-0000-4000-8000-0000000000ff', { lines, reason: 'fix it' }))).toBe('STATEMENT_NOT_FOUND');
     expect(await code(s.service.addAdjustment(ADMIN, st.id, { lines: [{ metric: 'documents', quantity: 0 }], reason: 'fix it' }))).toBe('VALIDATION_FAILED');
     expect(await code(s.service.addAdjustment(ADMIN, st.id, { lines, reason: 'x' }))).toBe('VALIDATION_FAILED');
+    expect(await code(s.service.addAdjustment(ADMIN, st.id, { lines, reason: 'fix it', extra: 1 }))).toBe('VALIDATION_FAILED');
+    expect(await code(s.service.addAdjustment(ADMIN, st.id, 'text'))).toBe('VALIDATION_FAILED');
     expect(s.repo.statements[0].adjustments).toHaveLength(0);
   });
   it('leaves no adjustment behind when the write fails', async () => {
@@ -105,6 +107,19 @@ describe('addAdjustment', () => {
     s.repo.failAdjustment = true;
     expect(await code(s.service.addAdjustment(ADMIN, st.id, { lines: [{ metric: 'documents', quantity: -1 }], reason: 'fix it' }))).toBe('DISK_FULL');
     expect(s.repo.statements[0].adjustments).toHaveLength(0);
+  });
+  it('adds one adjustment for a repeated key', async () => {
+    const s = build();
+    await s.count(T1.tenantId, 5);
+    await s.service.issueStatements('2026-11');
+    const st = (await s.service.listStatements(ADMIN, {})).items[0];
+    const body = { lines: [{ metric: 'documents', quantity: -1 }], reason: 'Counted twice' };
+    const a = await s.service.addAdjustment(ADMIN, st.id, body, 'k1');
+    const b = await s.service.addAdjustment(ADMIN, st.id, body, 'k1');
+    expect(b).toEqual(a);
+    expect(s.repo.statements[0].adjustments).toHaveLength(1);
+    await s.service.addAdjustment(ADMIN, st.id, body, 'k2');
+    expect(s.repo.statements[0].adjustments).toHaveLength(2);
   });
 });
 

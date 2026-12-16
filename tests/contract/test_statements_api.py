@@ -51,3 +51,22 @@ def test_TC_USG01_007_C04_wrong_requests_are_refused(api):
     assert {f["name"] for f in r.json()["error"]["fields"]} == {"period", "format", "extra"}
     assert_error(api.as_admin("POST", EXPORTS, {}), 422, "VALIDATION_FAILED")
     assert_error(api.as_admin("POST", EXPORTS, None), 422, "VALIDATION_FAILED")
+
+
+ADJUST = STATEMENTS + "/{}/adjustments"
+
+
+def test_TC_USG01_010_C11_an_adjustment_needs_the_platform_administrator_and_a_statement(api):
+    t = api.make_tenant()["id"]
+    body = {"lines": [{"metric": "documents", "quantity": -1}], "reason": "Counted twice"}
+    assert_error(api.call("POST", ADJUST.format(UNKNOWN_ID), None, body), 401, "UNAUTHENTICATED")
+    assert_error(api.as_tenant(t, "POST", ADJUST.format(UNKNOWN_ID), body), 403, "PERMISSION_DENIED")
+    assert_error(api.as_admin("POST", ADJUST.format(UNKNOWN_ID), body), 404, "NOT_FOUND")
+
+
+def test_TC_USG01_010_C11_wrong_adjustments_are_refused_with_the_field_named(api):
+    for bad in ({}, {"lines": [], "reason": "enough"}, {"lines": [{"metric": "documents", "quantity": 0}], "reason": "enough"},
+                {"lines": [{"metric": "nothing", "quantity": 1}], "reason": "enough"}, {"lines": [{"metric": "documents", "quantity": 1}], "reason": "x"},
+                {"lines": [{"metric": "documents", "quantity": 1}], "reason": "enough", "extra": 1}):
+        assert_error(api.as_admin("POST", ADJUST.format(UNKNOWN_ID), bad), 422, "VALIDATION_FAILED")
+    assert_error(api.as_admin("POST", ADJUST.format("not-an-id"), {"lines": [{"metric": "documents", "quantity": 1}], "reason": "enough"}), 422, "VALIDATION_FAILED")

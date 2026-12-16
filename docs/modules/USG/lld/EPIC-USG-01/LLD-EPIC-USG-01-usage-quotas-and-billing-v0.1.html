@@ -13,7 +13,7 @@ nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 1
 nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
-.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-USG-01 Usage metering, plans, quotas and billing export</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-usg01-001-plans-and-quotas-screen-frontend'>6.1 US-USG01-001 - Plans and Quotas screen (Frontend)</a></li><li><a href='#62-us-usg01-002-usage-and-billing-export-screen-frontend'>6.2 US-USG01-002 - Usage and Billing Export screen (Frontend)</a></li><li><a href='#63-us-usg01-003-usage-and-billing-export-screen-frontend'>6.3 US-USG01-003 - Usage and Billing Export screen (Frontend)</a></li><li><a href='#64-us-usg01-004-usage-metering-server-rules-backend'>6.4 US-USG01-004 - Usage metering: server rules (Backend)</a></li><li><a href='#65-us-usg01-005-quotas-limits-server-rules-backend'>6.5 US-USG01-005 - Quotas &amp; limits: server rules (Backend)</a></li><li><a href='#66-us-usg01-006-plans-entitlements-server-rules-backend'>6.6 US-USG01-006 - Plans &amp; entitlements: server rules (Backend)</a></li><li><a href='#67-us-usg01-007-usage-reports-export-server-rules-backend'>6.7 US-USG01-007 - Usage reports &amp; export: server rules (Backend)</a></li><li><a href='#68-us-usg01-008-licence-management-on-premise-server-rules-backend'>6.8 US-USG01-008 - Licence management (on-premise): server rules (Backend)</a></li><li><a href='#69-us-usg01-009-check-access-input-limits-and-audit-of-usage-metering-plans-quotas-and-billing-export-end-to-end-integration'>6.9 US-USG01-009 - Check access, input limits and audit of usage metering, plans, quotas and billing export end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a></li><li><a href='#13-differences-found-while-building'>13. Differences found while building</a><ul><li><a href='#131-release-r22-sprint-s41-14-dec-2026'>13.1 Release R22, Sprint S41; 14 Dec 2026</a></li><li><a href='#132-release-r22-sprint-s42-14-dec-2026'>13.2 Release R22, Sprint S42; 14 Dec 2026</a></li><li><a href='#133-release-r23-sprint-s43-14-dec-2026'>13.3 Release R23, Sprint S43; 14 Dec 2026</a></li><li><a href='#134-release-r23-sprint-s44-14-dec-2026'>13.4 Release R23, Sprint S44; 14 Dec 2026</a></li><li><a href='#135-release-r24-sprint-s45-14-dec-2026'>13.5 Release R24, Sprint S45; 14 Dec 2026</a></li><li><a href='#136-release-r24-sprint-s46-14-dec-2026'>13.6 Release R24, Sprint S46; 14 Dec 2026</a></li></ul></li></ul></nav><div class='wrap'><h1 id="lld-epic-usg-01-usage-metering-plans-quotas-and-billing-export">LLD - EPIC-USG-01 Usage metering, plans, quotas and billing export</h1>
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-USG-01 Usage metering, plans, quotas and billing export</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-usg01-001-plans-and-quotas-screen-frontend'>6.1 US-USG01-001 - Plans and Quotas screen (Frontend)</a></li><li><a href='#62-us-usg01-002-usage-and-billing-export-screen-frontend'>6.2 US-USG01-002 - Usage and Billing Export screen (Frontend)</a></li><li><a href='#63-us-usg01-003-usage-and-billing-export-screen-frontend'>6.3 US-USG01-003 - Usage and Billing Export screen (Frontend)</a></li><li><a href='#64-us-usg01-004-usage-metering-server-rules-backend'>6.4 US-USG01-004 - Usage metering: server rules (Backend)</a></li><li><a href='#65-us-usg01-005-quotas-limits-server-rules-backend'>6.5 US-USG01-005 - Quotas &amp; limits: server rules (Backend)</a></li><li><a href='#66-us-usg01-006-plans-entitlements-server-rules-backend'>6.6 US-USG01-006 - Plans &amp; entitlements: server rules (Backend)</a></li><li><a href='#67-us-usg01-007-usage-reports-export-server-rules-backend'>6.7 US-USG01-007 - Usage reports &amp; export: server rules (Backend)</a></li><li><a href='#68-us-usg01-008-licence-management-on-premise-server-rules-backend'>6.8 US-USG01-008 - Licence management (on-premise): server rules (Backend)</a></li><li><a href='#69-us-usg01-009-check-access-input-limits-and-audit-of-usage-metering-plans-quotas-and-billing-export-end-to-end-integration'>6.9 US-USG01-009 - Check access, input limits and audit of usage metering, plans, quotas and billing export end to end (Integration)</a></li><li><a href='#610-us-usg01-010-usage-statement-corrections-server-rules-backend'>6.10 US-USG01-010 - Usage statement corrections: server rules (Backend)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a></li><li><a href='#13-differences-found-while-building'>13. Differences found while building</a><ul><li><a href='#131-release-r22-sprint-s41-14-dec-2026'>13.1 Release R22, Sprint S41; 14 Dec 2026</a></li><li><a href='#132-release-r22-sprint-s42-14-dec-2026'>13.2 Release R22, Sprint S42; 14 Dec 2026</a></li><li><a href='#133-release-r23-sprint-s43-14-dec-2026'>13.3 Release R23, Sprint S43; 14 Dec 2026</a></li><li><a href='#134-release-r23-sprint-s44-14-dec-2026'>13.4 Release R23, Sprint S44; 14 Dec 2026</a></li><li><a href='#135-release-r24-sprint-s45-14-dec-2026'>13.5 Release R24, Sprint S45; 14 Dec 2026</a></li><li><a href='#136-release-r24-sprint-s46-14-dec-2026'>13.6 Release R24, Sprint S46; 14 Dec 2026</a></li><li><a href='#137-release-r26-sprint-s50-14-dec-2026'>13.7 Release R26, Sprint S50; 14 Dec 2026</a></li></ul></li></ul></nav><div class='wrap'><h1 id="lld-epic-usg-01-usage-metering-plans-quotas-and-billing-export">LLD - EPIC-USG-01 Usage metering, plans, quotas and billing export</h1>
 <p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
 <h2 id="1-purpose-scope-and-status">1. Purpose, scope and status</h2>
 <p>This design turns the user stories of <strong>EPIC-USG-01</strong> into classes, methods and files, so that sub-tasks can be written without a new design discussion. It does not repeat the stories or the contracts; it names them.</p>
@@ -917,6 +917,65 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
   T-&gt;&gt;D: reset
   T--&gt;&gt;Q: results
 </pre>
+<h3 id="610-us-usg01-010-usage-statement-corrections-server-rules-backend">6.10 US-USG01-010 - Usage statement corrections: server rules (Backend)</h3>
+<p>Contracts: owns API-USG-11; uses none. Screens: none. The route and the use case are added to the files of US-USG01-007 (same statement records); this story adds only the correction.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Class and methods</th>
+<th>Story</th>
+<th>Contract</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>backend/apps/platform-api/src/controllers/plans-usage/usage-reports-export.controller.ts</td>
+<td><code>UsageReportsExportController</code>: addAdjustment()</td>
+<td>US-USG01-010</td>
+<td>API-USG-11</td>
+<td>ST-USG01-010-BE-01</td>
+</tr>
+<tr>
+<td>backend/libs/plans-usage/src/services/usage-reports-export.service.ts</td>
+<td><code>UsageReportsExportService</code>: addAdjustment()</td>
+<td>US-USG01-010</td>
+<td>API-USG-11</td>
+<td>ST-USG01-010-BE-02</td>
+</tr>
+<tr>
+<td>backend/libs/plans-usage/src/repositories/usage-reports-export/contract.ts, database.ts, index.ts</td>
+<td><code>UsageReportsExportRepository</code>: find(), addAdjustment() (the only code that touches PostgreSQL, rule B5)</td>
+<td>US-USG01-010</td>
+<td>-</td>
+<td>ST-USG01-010-BE-03</td>
+</tr>
+<tr>
+<td>backend/apps/platform-api/src/dtos/plans-usage/usage-reports-export.dto.ts</td>
+<td><code>UsageReportsExportDto</code>: the adjustment response shape</td>
+<td>US-USG01-010</td>
+<td>API-USG-11</td>
+<td>ST-USG01-010-BE-04</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Steps (control steps named)</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UsageReportsExportService.addAdjustment</td>
+<td>Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry</td>
+<td>AccessGuard.canActivate, RequestValidator.validate, UsageReportsExportRepository.addAdjustment, AuditWriter.write</td>
+</tr>
+</tbody>
+</table>
 <h2 id="7-contract-ownership">7. Contract ownership</h2>
 <table>
 <thead>
@@ -977,6 +1036,13 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>POST /api/v1/usage/statements/exports</td>
 <td>US-USG01-007</td>
 <td>US-USG01-002, US-USG01-003</td>
+</tr>
+<tr>
+<td>API-USG-11</td>
+<td>createUsageAdjustment</td>
+<td>POST /api/v1/usage/statements/{statement_id}/adjustments</td>
+<td>US-USG01-010</td>
+<td>none (internal until a screen uses it)</td>
 </tr>
 <tr>
 <td>API-USG-06</td>
@@ -1738,6 +1804,34 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>Not built here</td>
 <td>Workers that count use, scheduler for statements, screens</td>
 <td>Intake, scheduler and screen stories</td>
+</tr>
+</tbody>
+</table>
+<h3 id="137-release-r26-sprint-s50-14-dec-2026">13.7 Release R26, Sprint S50; 14 Dec 2026</h3>
+<p>Story US-USG01-010 (usage statement corrections) was built on the code of US-USG01-007.</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Added or decided</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UsageReportsExportService.addAdjustment</td>
+<td>Now repeat-safe (key) and refuses unknown fields; platform administrator only</td>
+<td>AC-USG-10, AC-SEC-USG-02</td>
+</tr>
+<tr>
+<td>Route</td>
+<td><code>POST /api/v1/usage/statements/{statement_id}/adjustments</code>; right statements:adjust</td>
+<td>API-USG-11</td>
+</tr>
+<tr>
+<td>Not built here</td>
+<td>Screen for corrections, removing an adjustment</td>
+<td>Screen stories</td>
 </tr>
 </tbody>
 </table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>

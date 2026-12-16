@@ -2286,6 +2286,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-188 | 14 Dec 2026 | S39 = US-PIP01-013 security pack of epic PIP-01 opens Release R21; no product code changed; no redeploy; continuing as the owner asked | Product owner | Release plan, PIP |
 | DEC-195 | 14 Dec 2026 | S46 = US-USG01-009 security pack of epic USG-01 closes Release R24; no product code changed; no redeploy; continuing as the owner asked | Product owner | Release plan, USG |
 | DEC-198 | 14 Dec 2026 | S49 = US-AUD01-009 security pack of epic AUD-01 opens Release R26; no product code changed; quality and engagement analytics held back until their source modules exist; no redeploy; continuing as the owner asked | Product owner | Release plan, AUD |
+| DEC-199 | 14 Dec 2026 | S50 = US-USG01-010 usage statement corrections (API-USG-11) added as a new story on the product owner approval of 16 Dec 2026; API-PIP-06 stays with US-ING01-007 | Product owner | Release plan, USG, PIP, ING |
 
 **Decisions pending or suggested (opened 14 Dec 2026)**
 
