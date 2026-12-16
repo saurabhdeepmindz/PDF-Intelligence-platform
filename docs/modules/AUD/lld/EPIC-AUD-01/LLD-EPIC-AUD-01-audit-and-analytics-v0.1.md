@@ -500,3 +500,13 @@ Story US-AUD01-005 (processing analytics, server rules) was built. The skeleton 
 | Store | Reads `jobs` and `job_steps` through the database client only | AC-SEC-PADM-19-03 |
 | Route | `GET /api/v1/audit/analytics/processing`; right analytics:read | API-AUD-03 |
 | Not built here | Document type grouping, money cost, screens | Documents and screen stories |
+
+### 13.3 Release R26, Sprint S49; 14 Dec 2026
+
+Story US-AUD01-009 (the epic security pack) was built as tests only. The skeleton in the pseudo-code mirror is kept as the design; the built pack is in `tests/security/aud/`.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| `tests/security/aud/test_aud_security.py` | One parametrised sweep over 4 operations for each caller type plus input, trail-cannot-change, key-repeat, size, recording and error-shape cases and one journey | AC-SEC-PADM-18-01 to 05, AC-SEC-PADM-19-01 to 04 |
+| Skipped cases | 429, with a named owner | Pending since the TEN pack |
+| Not built here | Quality and engagement analytics, logs/metrics/tracing export | Their source modules |

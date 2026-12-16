@@ -2758,6 +2758,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-198",
+   "kind": "decision",
+   "title": "S49 = US-AUD01-009 security pack of epic AUD-01 opens Release R26; no product code changed; quality and engagement analytics held back until their source modules exist; no redeploy; continuing as the owner asked",
+   "detail": "Owner asked to continue with other modules until input is needed",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "Release plan, AUD",
+   "owner": "",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
