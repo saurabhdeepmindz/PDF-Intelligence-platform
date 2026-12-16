@@ -523,3 +523,16 @@ Story US-ING01-001 (single file upload) was built on a new table and a new libra
 | Multipart reader | Reads upload requests up to 25 MB; refuses badly formed bodies | AC-SEC-ING-02, AC-SEC-ING-03 |
 | Route | POST /documents; right documents:create | API-DOC-01 |
 | Not built here | Resumable upload, batches, duplicates, status route, widget | Later |
+
+### 13.2 Release R29, Sprint S56; 14 Dec 2026
+
+Stories US-ING01-009 (status) and US-ING01-006 (metadata and tags) were built on one new table, two new columns and two new services.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| ProcessingStatusTrackingService | Status from the job, progress, readable reason, history | AC-ING-38, AC-ING-39, AC-ING-40, AC-ING-41 |
+| ClientSuppliedMetadataTagsService | Change title, description, tags, metadata, reference and owner; merge; audit | AC-ING-24, AC-ING-25, AC-ING-26, AC-ING-27, AC-ING-28 |
+| Table document_status_events | One row for every change of status, with its time | AC-ING-41 |
+| Columns external_ref and owner | Reference and owner information of a document | AC-ING-24 |
+| Routes | GET /documents/{id}/status (documents:read); PATCH /documents/{id} (documents:update) | API-DOC-11, API-DOC-08 |
+| Not built here | Batch status, document list and search, workers | Later |

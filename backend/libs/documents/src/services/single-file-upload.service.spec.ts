@@ -55,6 +55,11 @@ describe('createDocument (API-DOC-01)', () => {
     expect((await s.service.createDocument(TA, { ...GOOD, fields: { ...GOOD.fields, profile: 'scanned' } })).document.profile).toBe('scanned');
     expect(await fieldsOf(s.service.createDocument(TA, { ...GOOD, fields: { ...GOOD.fields, profile: 'secret' } }))).toEqual(['profile']);
   });
+  it('keeps the reference and owner and refuses ones that are too long', async () => {
+    const s = build();
+    expect((await s.service.createDocument(TA, { ...GOOD, fields: { ...GOOD.fields, external_ref: 'PO-1', owner: 'Finance' } })).document).toMatchObject({ externalRef: 'PO-1', owner: 'Finance' });
+    expect(await fieldsOf(s.service.createDocument(TA, { ...GOOD, fields: { ...GOOD.fields, external_ref: 'x'.repeat(101), owner: '' } }))).toEqual(['external_ref', 'owner']);
+  });
   it('refuses a request with no file or a long title, names every wrong field and stores nothing', async () => {
     const s = build();
     expect(await fieldsOf(s.service.createDocument(TA, { fields: { title: 'x'.repeat(201) } }))).toEqual(['title', 'file']);

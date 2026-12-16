@@ -2856,6 +2856,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-205",
+   "kind": "decision",
+   "title": "S56 = US-ING01-009 and US-ING01-006: status read from the job; metadata merged key by key with the same limits for every tenant",
+   "detail": "Taken as safe default; KCHSL to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "ING",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

@@ -26,11 +26,11 @@ import type { DocumentStatus, MetadataValue } from '../../document-rules';
 
 export interface DocumentRow {
   id: string; tenantId: string; title: string; description?: string; tags: string[]; metadata: Record<string, MetadataValue>;
-  profile: string; status: DocumentStatus; statusReason?: string; version: number; originalName: string; contentType: string; sizeBytes: number;
+  profile: string; externalRef?: string; owner?: string; status: DocumentStatus; statusReason?: string; version: number; originalName: string; contentType: string; sizeBytes: number;
   contentHash: string; storageKey: string; jobId?: string; createdBy: string; createdAt: Date; updatedAt: Date;
 }
 export interface NewDocument {
-  id: string; tenantId: string; title: string; description?: string; tags: string[]; metadata: Record<string, MetadataValue>; profile: string;
+  id: string; tenantId: string; title: string; description?: string; tags: string[]; metadata: Record<string, MetadataValue>; profile: string; externalRef?: string; owner?: string;
   originalName: string; contentType: string; sizeBytes: number; contentHash: string; storageKey: string; createdBy: string;
 }
 

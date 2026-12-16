@@ -22,6 +22,7 @@ import type { FieldProblem, FieldRule } from '@pdf/security';
 export const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
 export const MAX_TITLE = 200;
 export const MAX_DESCRIPTION = 1000;
+export const MAX_REFERENCE = 100;
 export const MAX_TAGS = 20;
 export const MAX_TAG = 40;
 export const MAX_METADATA_ENTRIES = 20;
@@ -38,6 +39,8 @@ export const DOCUMENT_RULES: Readonly<Record<string, Readonly<Record<string, Fie
     title: { type: 'string', min: 1, max: MAX_TITLE },
     description: { type: 'string', min: 1, max: MAX_DESCRIPTION, optional: true },
     profile: { type: 'enum', values: [...PROFILES], optional: true },
+    external_ref: { type: 'string', min: 1, max: MAX_REFERENCE, optional: true },
+    owner: { type: 'string', min: 1, max: MAX_REFERENCE, optional: true },
   },
 };
 

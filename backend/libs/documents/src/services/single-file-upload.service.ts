@@ -70,7 +70,7 @@ export class SingleFileUploadService {
       const storageKey = await this.storage.put(caller.tenantId, id, ok.file.bytes);
       let row: DocumentRow;
       try {
-        row = await this.repo.save({ id, tenantId: caller.tenantId, title: ok.title, description: ok.description, tags: ok.tags, metadata: ok.metadata, profile: ok.profile, originalName: safeName(ok.file.name), contentType: 'application/pdf', sizeBytes: ok.file.bytes.length, contentHash: sha256(ok.file.bytes), storageKey, createdBy: caller.userId });
+        row = await this.repo.save({ id, tenantId: caller.tenantId, title: ok.title, description: ok.description, externalRef: ok.externalRef, owner: ok.owner, tags: ok.tags, metadata: ok.metadata, profile: ok.profile, originalName: safeName(ok.file.name), contentType: 'application/pdf', sizeBytes: ok.file.bytes.length, contentHash: sha256(ok.file.bytes), storageKey, createdBy: caller.userId });
       } catch (e) {
         await this.storage.remove(storageKey);
         throw e;
@@ -90,7 +90,7 @@ export class SingleFileUploadService {
   }
 
   /** Every field is checked and all problems are returned together; a file over the size limit is a separate refusal (413). */
-  private check(input: UploadInput): { title: string; description?: string; profile: string; tags: string[]; metadata: ReturnType<typeof checkMetadata>; file: UploadedFile } {
+  private check(input: UploadInput): { title: string; description?: string; externalRef?: string; owner?: string; profile: string; tags: string[]; metadata: ReturnType<typeof checkMetadata>; file: UploadedFile } {
     const { tags, metadata, ...scalars } = input.fields;
     const problems: FieldProblem[] = [];
     const attempt = <T>(run: () => T): T | undefined => {
@@ -101,12 +101,12 @@ export class SingleFileUploadService {
         return undefined;
       }
     };
-    const s = attempt(() => this.validator.validate(DOCUMENT_RULES.create, scalars) as { title: string; description?: string; profile?: string });
+    const s = attempt(() => this.validator.validate(DOCUMENT_RULES.create, scalars) as { title: string; description?: string; profile?: string; external_ref?: string; owner?: string });
     const t = attempt(() => checkTags(tags));
     const m = attempt(() => checkMetadata(metadata));
     const file = attempt(() => checkFile(input.file));
     if (problems.length || !s || !t || !m || !file) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: problems });
-    return { title: s.title, description: s.description, profile: s.profile ?? DEFAULT_PROFILE, tags: t, metadata: m, file };
+    return { title: s.title, description: s.description, externalRef: s.external_ref, owner: s.owner, profile: s.profile ?? DEFAULT_PROFILE, tags: t, metadata: m, file };
   }
 
   private async refuse(caller: Caller, code: string): Promise<never> {

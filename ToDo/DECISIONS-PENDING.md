@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 99 rows (40 pending, 59 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 100 rows (40 pending, 60 suggested).
 
 ## Design decisions
 
@@ -60,6 +60,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-201 | {blue}S52 = US-DEV01-009 and US-DEV01-011: notice period 12 months, repeat window 24 hours, per-minute window 60 seconds are Suggested values{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-202 | {blue}S53 = US-DEV01-008: only the platform administrator edits the developer portal pages; five first pages are made by the migration{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-204 | {blue}S55 = US-ING01-001: single upload limit 25 MB, 20 tags, 20 metadata entries; files kept in a folder behind a storage port until object storage is built{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-205 | {blue}S56 = US-ING01-009 and US-ING01-006: status read from the job; metadata merged key by key with the same limits for every tenant{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 

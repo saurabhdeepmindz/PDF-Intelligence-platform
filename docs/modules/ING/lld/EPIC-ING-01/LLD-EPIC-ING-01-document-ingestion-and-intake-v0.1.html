@@ -13,7 +13,7 @@ nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 1
 nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
-.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-ING-01 Document ingestion, batches and connectors</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-ing01-001-single-file-upload-server-rules-backend'>6.1 US-ING01-001 - Single file upload: server rules (Backend)</a></li><li><a href='#62-us-ing01-002-bulk-batch-upload-server-rules-backend'>6.2 US-ING01-002 - Bulk / batch upload: server rules (Backend)</a></li><li><a href='#63-us-ing01-003-large-file-resumable-upload-server-rules-backend'>6.3 US-ING01-003 - Large file &amp; resumable upload: server rules (Backend)</a></li><li><a href='#64-us-ing01-004-ingest-by-reference-server-rules-backend'>6.4 US-ING01-004 - Ingest by reference: server rules (Backend)</a></li><li><a href='#65-us-ing01-005-connector-based-ingestion-platform-rules-backend'>6.5 US-ING01-005 - Connector-based ingestion: platform rules (Backend)</a></li><li><a href='#66-us-ing01-006-client-supplied-metadata-tags-server-rules-backend'>6.6 US-ING01-006 - Client-supplied metadata &amp; tags: server rules (Backend)</a></li><li><a href='#67-us-ing01-007-processing-profile-selection-server-rules-backend'>6.7 US-ING01-007 - Processing profile selection: server rules (Backend)</a></li><li><a href='#68-us-ing01-008-duplicate-detection-platform-rules-backend'>6.8 US-ING01-008 - Duplicate detection: platform rules (Backend)</a></li><li><a href='#69-us-ing01-009-processing-status-tracking-server-rules-backend'>6.9 US-ING01-009 - Processing status tracking: server rules (Backend)</a></li><li><a href='#610-us-ing01-010-check-access-input-limits-and-audit-of-document-ingestion-batches-and-connectors-end-to-end-integration'>6.10 US-ING01-010 - Check access, input limits and audit of document ingestion, batches and connectors end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a></li></ul></nav><div class='wrap'><h1 id="lld-epic-ing-01-document-ingestion-batches-and-connectors">LLD - EPIC-ING-01 Document ingestion, batches and connectors</h1>
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-ING-01 Document ingestion, batches and connectors</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-ing01-001-single-file-upload-server-rules-backend'>6.1 US-ING01-001 - Single file upload: server rules (Backend)</a></li><li><a href='#62-us-ing01-002-bulk-batch-upload-server-rules-backend'>6.2 US-ING01-002 - Bulk / batch upload: server rules (Backend)</a></li><li><a href='#63-us-ing01-003-large-file-resumable-upload-server-rules-backend'>6.3 US-ING01-003 - Large file &amp; resumable upload: server rules (Backend)</a></li><li><a href='#64-us-ing01-004-ingest-by-reference-server-rules-backend'>6.4 US-ING01-004 - Ingest by reference: server rules (Backend)</a></li><li><a href='#65-us-ing01-005-connector-based-ingestion-platform-rules-backend'>6.5 US-ING01-005 - Connector-based ingestion: platform rules (Backend)</a></li><li><a href='#66-us-ing01-006-client-supplied-metadata-tags-server-rules-backend'>6.6 US-ING01-006 - Client-supplied metadata &amp; tags: server rules (Backend)</a></li><li><a href='#67-us-ing01-007-processing-profile-selection-server-rules-backend'>6.7 US-ING01-007 - Processing profile selection: server rules (Backend)</a></li><li><a href='#68-us-ing01-008-duplicate-detection-platform-rules-backend'>6.8 US-ING01-008 - Duplicate detection: platform rules (Backend)</a></li><li><a href='#69-us-ing01-009-processing-status-tracking-server-rules-backend'>6.9 US-ING01-009 - Processing status tracking: server rules (Backend)</a></li><li><a href='#610-us-ing01-010-check-access-input-limits-and-audit-of-document-ingestion-batches-and-connectors-end-to-end-integration'>6.10 US-ING01-010 - Check access, input limits and audit of document ingestion, batches and connectors end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a><ul><li><a href='#132-release-r29-sprint-s56-14-dec-2026'>13.2 Release R29, Sprint S56; 14 Dec 2026</a></li></ul></li></ul></nav><div class='wrap'><h1 id="lld-epic-ing-01-document-ingestion-batches-and-connectors">LLD - EPIC-ING-01 Document ingestion, batches and connectors</h1>
 <p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
 <h2 id="1-purpose-scope-and-status">1. Purpose, scope and status</h2>
 <p>This design turns the user stories of <strong>EPIC-ING-01</strong> into classes, methods and files, so that sub-tasks can be written without a new design discussion. It does not repeat the stories or the contracts; it names them.</p>
@@ -1528,6 +1528,49 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <tr>
 <td>Not built here</td>
 <td>Resumable upload, batches, duplicates, status route, widget</td>
+<td>Later</td>
+</tr>
+</tbody>
+</table>
+<h3 id="132-release-r29-sprint-s56-14-dec-2026">13.2 Release R29, Sprint S56; 14 Dec 2026</h3>
+<p>Stories US-ING01-009 (status) and US-ING01-006 (metadata and tags) were built on one new table, two new columns and two new services.</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Added or decided</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ProcessingStatusTrackingService</td>
+<td>Status from the job, progress, readable reason, history</td>
+<td>AC-ING-38, AC-ING-39, AC-ING-40, AC-ING-41</td>
+</tr>
+<tr>
+<td>ClientSuppliedMetadataTagsService</td>
+<td>Change title, description, tags, metadata, reference and owner; merge; audit</td>
+<td>AC-ING-24, AC-ING-25, AC-ING-26, AC-ING-27, AC-ING-28</td>
+</tr>
+<tr>
+<td>Table document_status_events</td>
+<td>One row for every change of status, with its time</td>
+<td>AC-ING-41</td>
+</tr>
+<tr>
+<td>Columns external_ref and owner</td>
+<td>Reference and owner information of a document</td>
+<td>AC-ING-24</td>
+</tr>
+<tr>
+<td>Routes</td>
+<td>GET /documents/{id}/status (documents:read); PATCH /documents/{id} (documents:update)</td>
+<td>API-DOC-11, API-DOC-08</td>
+</tr>
+<tr>
+<td>Not built here</td>
+<td>Batch status, document list and search, workers</td>
 <td>Later</td>
 </tr>
 </tbody>

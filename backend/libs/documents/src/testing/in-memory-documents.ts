@@ -17,16 +17,25 @@
 
 
 import type { DocumentStoragePort, JobStartPort } from '../document-ports';
+import type { DocumentStatus } from '../document-rules';
+import type { DocumentPatch } from '../metadata-rules';
+import type { ClientSuppliedMetadataTagsRepository } from '../repositories/client-supplied-metadata-tags';
+import type { ProcessingStatusTrackingRepository, StatusEvent } from '../repositories/processing-status-tracking';
 import type { DocumentRow, NewDocument, SingleFileUploadRepository } from '../repositories/single-file-upload';
+import type { JobProgress } from '../status-rules';
 
-export class InMemoryDocuments implements SingleFileUploadRepository {
+export class InMemoryDocuments implements SingleFileUploadRepository, ProcessingStatusTrackingRepository, ClientSuppliedMetadataTagsRepository {
   rows: DocumentRow[] = [];
   removed = new Set<string>();
+  jobs = new Map<string, JobProgress>();
+  events: { id: string; tenantId: string; event: StatusEvent }[] = [];
+  clock = new Date('2026-12-17T00:00:00Z');
 
   async save(d: NewDocument): Promise<DocumentRow> {
     const now = new Date('2026-12-17T00:00:00Z');
     const row: DocumentRow = { ...d, status: 'Uploaded', version: 1, createdAt: now, updatedAt: now };
     this.rows.push(row);
+    this.events.push({ id: row.id, tenantId: row.tenantId, event: { status: 'Uploaded', at: now } });
     return { ...row };
   }
   async find(tenantId: string, id: string): Promise<DocumentRow | undefined> {
@@ -39,6 +48,31 @@ export class InMemoryDocuments implements SingleFileUploadRepository {
     if (!r) return undefined;
     r.status = 'Queued';
     r.jobId = jobId;
+    this.events.push({ id, tenantId, event: { status: 'Queued', at: this.clock } });
+    return { ...r };
+  }
+  async jobProgress(tenantId: string, jobId: string): Promise<JobProgress | undefined> {
+    return this.rows.some((x) => x.jobId === jobId && x.tenantId === tenantId) ? this.jobs.get(jobId) : undefined;
+  }
+  async recordStatus(tenantId: string, id: string, status: DocumentStatus, reason?: string): Promise<boolean> {
+    const r = this.rows.find((x) => x.id === id && x.tenantId === tenantId && !this.removed.has(x.id));
+    if (!r || r.status === status) return false;
+    r.status = status;
+    r.statusReason = reason;
+    this.events.push({ id, tenantId, event: { status, reason, at: this.clock } });
+    return true;
+  }
+  async history(tenantId: string, id: string): Promise<StatusEvent[]> {
+    return this.events.filter((e) => e.id === id && e.tenantId === tenantId).map((e) => e.event);
+  }
+  async update(tenantId: string, id: string, patch: DocumentPatch): Promise<DocumentRow | undefined> {
+    const r = this.rows.find((x) => x.id === id && x.tenantId === tenantId && !this.removed.has(x.id));
+    if (!r) return undefined;
+    const set = (k: 'description' | 'externalRef' | 'owner', v: string | null | undefined): void => { if (v === undefined) return; if (v === null) delete r[k]; else r[k] = v; };
+    if (patch.title !== undefined) r.title = patch.title;
+    set('description', patch.description); set('externalRef', patch.externalRef); set('owner', patch.owner);
+    if (patch.tags) r.tags = patch.tags;
+    if (patch.metadata) r.metadata = patch.metadata;
     return { ...r };
   }
   async remove(tenantId: string, id: string): Promise<void> {

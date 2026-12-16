@@ -85,6 +85,13 @@ def test_TC_ING01_001_C06_the_platform_administrator_and_a_caller_without_a_cred
     assert_error(upload(api, None), 401, "UNAUTHENTICATED")
 
 
+def test_TC_ING01_001_C09_the_reference_and_owner_are_kept_and_a_reference_that_is_too_long_is_refused(api):
+    tok = tenant_token(api, api.make_tenant()["id"])
+    assert upload(api, tok, {"title": "T", "external_ref": "PO-1", "owner": "Finance"}).status_code == 202
+    body = assert_error(upload(api, tok, {"title": "T", "external_ref": "x" * 101}), 422, "VALIDATION_FAILED")
+    assert [f["name"] for f in body["fields"]] == ["external_ref"]
+
+
 def test_TC_ING01_001_C07_a_file_over_the_size_limit_is_refused_with_413(api):
     tok = tenant_token(api, api.make_tenant()["id"])
     big = PDF + b"0" * (26 * 1024 * 1024)

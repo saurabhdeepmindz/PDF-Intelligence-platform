@@ -26,10 +26,10 @@ import type { Prisma, PrismaClient } from '@pdf/db';
 import type { DocumentStatus, MetadataValue } from '../../document-rules';
 import type { DocumentRow, NewDocument, SingleFileUploadRepository } from './contract';
 
-type Data = { id: string; tenantId: string; title: string; description: string | null; tags: string[]; metadata: unknown; profile: string; status: string; statusReason: string | null; version: number; originalName: string; contentType: string; sizeBytes: number; contentHash: string; storageKey: string; jobId: string | null; createdBy: string; createdAt: Date; updatedAt: Date };
+type Data = { id: string; tenantId: string; title: string; description: string | null; tags: string[]; metadata: unknown; profile: string; externalRef: string | null; owner: string | null; status: string; statusReason: string | null; version: number; originalName: string; contentType: string; sizeBytes: number; contentHash: string; storageKey: string; jobId: string | null; createdBy: string; createdAt: Date; updatedAt: Date };
 export const documentRow = (r: Data): DocumentRow => ({
   id: r.id, tenantId: r.tenantId, title: r.title, description: r.description ?? undefined, tags: r.tags, metadata: r.metadata as Record<string, MetadataValue>,
-  profile: r.profile, status: r.status as DocumentStatus, statusReason: r.statusReason ?? undefined, version: r.version, originalName: r.originalName,
+  profile: r.profile, externalRef: r.externalRef ?? undefined, owner: r.owner ?? undefined, status: r.status as DocumentStatus, statusReason: r.statusReason ?? undefined, version: r.version, originalName: r.originalName,
   contentType: r.contentType, sizeBytes: r.sizeBytes, contentHash: r.contentHash, storageKey: r.storageKey, jobId: r.jobId ?? undefined,
   createdBy: r.createdBy, createdAt: r.createdAt, updatedAt: r.updatedAt,
 });
@@ -38,7 +38,12 @@ export class PrismaSingleFileUploadRepository implements SingleFileUploadReposit
   constructor(private readonly db: PrismaClient) {}
 
   async save(d: NewDocument): Promise<DocumentRow> {
-    return documentRow(await this.db.document.create({ data: { ...d, metadata: d.metadata as Prisma.InputJsonValue } }));
+    // The row and its first status entry are written together: both or none.
+    return this.db.$transaction(async (tx) => {
+      const row = await tx.document.create({ data: { ...d, metadata: d.metadata as Prisma.InputJsonValue } });
+      await tx.documentStatusEvent.create({ data: { documentId: row.id, tenantId: row.tenantId, status: row.status } });
+      return documentRow(row);
+    });
   }
 
   async find(tenantId: string, id: string): Promise<DocumentRow | undefined> {
@@ -51,8 +56,12 @@ export class PrismaSingleFileUploadRepository implements SingleFileUploadReposit
   }
 
   async markQueued(tenantId: string, id: string, jobId: string): Promise<DocumentRow | undefined> {
-    const done = await this.db.document.updateMany({ where: { id, tenantId, deletedAt: null, status: 'Uploaded' }, data: { status: 'Queued', jobId, updatedAt: new Date() } });
-    return done.count === 0 ? undefined : this.find(tenantId, id);
+    const done = await this.db.$transaction(async (tx) => {
+      const changed = await tx.document.updateMany({ where: { id, tenantId, deletedAt: null, status: 'Uploaded' }, data: { status: 'Queued', jobId, updatedAt: new Date() } });
+      if (changed.count > 0) await tx.documentStatusEvent.create({ data: { documentId: id, tenantId, status: 'Queued' } });
+      return changed.count;
+    });
+    return done === 0 ? undefined : this.find(tenantId, id);
   }
 
   async remove(tenantId: string, id: string): Promise<void> {

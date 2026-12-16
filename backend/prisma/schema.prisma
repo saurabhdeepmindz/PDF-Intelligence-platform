@@ -667,29 +667,46 @@ model PortalPage {
 
 // One row per document of a tenant (ING-01). The file is kept by the storage port; this row keeps its key, size and content hash.
 model Document {
-  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  tenantId     String    @map("tenant_id") @db.Uuid
+  id           String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId     String                @map("tenant_id") @db.Uuid
   title        String
   description  String?
-  tags         String[]  @default([])
-  metadata     Json      @default("{}")
+  tags         String[]              @default([])
+  metadata     Json                  @default("{}")
   profile      String
-  status       String    @default("Uploaded")
-  statusReason String?   @map("status_reason")
-  version      Int       @default(1)
-  originalName String    @map("original_name")
-  contentType  String    @map("content_type")
-  sizeBytes    Int       @map("size_bytes")
-  contentHash  String    @map("content_hash")
-  storageKey   String    @map("storage_key")
-  jobId        String?   @map("job_id") @db.Uuid
-  createdBy    String    @map("created_by") @db.Uuid
-  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt    DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
-  deletedAt    DateTime? @map("deleted_at") @db.Timestamptz(6)
-  tenant       Tenant    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  status       String                @default("Uploaded")
+  statusReason String?               @map("status_reason")
+  version      Int                   @default(1)
+  originalName String                @map("original_name")
+  contentType  String                @map("content_type")
+  sizeBytes    Int                   @map("size_bytes")
+  contentHash  String                @map("content_hash")
+  storageKey   String                @map("storage_key")
+  jobId        String?               @map("job_id") @db.Uuid
+  externalRef  String?               @map("external_ref")
+  owner        String?
+  createdBy    String                @map("created_by") @db.Uuid
+  createdAt    DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime              @default(now()) @map("updated_at") @db.Timestamptz(6)
+  deletedAt    DateTime?             @map("deleted_at") @db.Timestamptz(6)
+  tenant       Tenant                @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  statusEvents DocumentStatusEvent[]
 
   @@index([tenantId, createdAt, id])
   @@index([tenantId, contentHash])
   @@map("documents")
+}
+
+// Every change of a document status with its time (ING-09).
+model DocumentStatusEvent {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  documentId String   @map("document_id") @db.Uuid
+  tenantId   String   @map("tenant_id") @db.Uuid
+  status     String
+  reason     String?
+  at         DateTime @default(now()) @db.Timestamptz(6)
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([documentId, at, id])
+  @@map("document_status_events")
 }
