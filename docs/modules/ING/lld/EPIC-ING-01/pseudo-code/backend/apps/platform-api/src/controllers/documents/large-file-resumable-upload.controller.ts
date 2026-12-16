@@ -3,94 +3,61 @@
  * @module  EPIC-ING-01 Document ingestion, batches and connectors
  *
  * @description
- * Receives the calls of this epic and hands each to its service. In plain words: this is the front door of the operation: it takes the request and passes it on.
+ * The routes of the resumable upload. In plain words: check the right, pass the announcement, a part or the finish to the service and answer 201, 200 or 202.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-ING-01-document-ingestion-and-intake-v0.1.md
  * @lld-file      docs/modules/ING/lld/EPIC-ING-01/LLD-EPIC-ING-01-document-ingestion-and-intake-v0.1.md
  * @pseudo-source docs/modules/ING/lld/EPIC-ING-01/pseudo-code/backend/apps/platform-api/src/controllers/documents/large-file-resumable-upload.controller.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-ING01-003
- * @subtask ST-ING01-003-BE-01
- */
-
-/**
- * LargeFileResumableUploadController
- * Receives the calls of this epic and hands each to its service.
- * In plain words: this is the front door of the operation: it takes the request and passes it on.
- *
- * @rtm      epic EPIC-ING-01; stories US-ING01-003; workflows W1, W2, W35; frd FR-003.1, FR-003.2, FR-003.3, FR-003.4, FR-003.5; contracts API-DOC-02, API-DOC-03, API-DOC-04
  * @story    US-ING01-003
- * @contract API-DOC-02, API-DOC-03, API-DOC-04
  * @ac       AC-ING-11, AC-ING-12, AC-ING-13, AC-ING-14, AC-ING-15, AC-SEC-ING-01, AC-SEC-ING-02, AC-SEC-ING-03, AC-SEC-ING-04
+ * @contract API-DOC-02, API-DOC-03, API-DOC-04
+ * @subtask  ST-ING01-003-BE-01
  */
+
+
+import type { LargeFileResumableUploadService } from '@pdf/documents';
+import type { Caller } from '@pdf/tenancy';
+import type { Session } from '../../guards/access.guard';
+import { LargeFileResumableUploadDto as Dto } from '../../dtos/documents/large-file-resumable-upload.dto';
+import { failureAnswer } from '../../http/api-failure';
+import type { ApiAnswer, ApiCall } from '../../http/api-failure';
+import type { GuardPort } from '../tenancy/tenant-level-configuration.controller';
+
 export class LargeFileResumableUploadController {
-  /**
-   * Start resumable upload.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "start resumable upload".
-   *
-   * @story    US-ING01-003
-   * @subtask  ST-ING01-003-BE-01
-   * @contract API-DOC-02
-   * @ac       AC-ING-11, AC-ING-12, AC-ING-13, AC-ING-14, AC-ING-15
-   * @dependencies LargeFileResumableUploadService.startResumableUpload
-   * @route    POST /api/v1/documents/uploads
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  startResumableUpload(input: unknown): unknown {
-    // TODO: Route and guards come from POST /api/v1/documents/uploads (API-DOC-02)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `startResumableUpload` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  constructor(private readonly guard: GuardPort, private readonly service: LargeFileResumableUploadService) {}
+
+  /** POST /api/v1/documents/uploads (API-DOC-02), right documents:create. */
+  startResumableUpload(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, async (who) => ({ status: 201, body: { data: Dto.toUpload(await this.service.startResumableUpload(who, call.body, call.idempotencyKey)) } }));
   }
 
-  /**
-   * Complete resumable upload.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "complete resumable upload".
-   *
-   * @story    US-ING01-003
-   * @subtask  ST-ING01-003-BE-01
-   * @contract API-DOC-04
-   * @ac       AC-ING-11, AC-ING-12, AC-ING-13, AC-ING-14, AC-ING-15
-   * @dependencies LargeFileResumableUploadService.completeResumableUpload
-   * @route    POST /api/v1/documents/uploads/{upload_id}/complete
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  completeResumableUpload(input: unknown): unknown {
-    // TODO: Route and guards come from POST /api/v1/documents/uploads/{upload_id}/complete (API-DOC-04)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `completeResumableUpload` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  /** PUT /api/v1/documents/uploads/{upload_id}/parts/{part_number} (API-DOC-03), right documents:create. The body is the bytes of the part. */
+  uploadPart(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, async (who) => {
+      const n = call.params?.part_number;
+      const params = { ...call.params, ...(n !== undefined && /^\d{1,6}$/.test(n) ? { part_number: Number(n) } : {}) };
+      return { status: 200, body: { data: Dto.toPart(await this.service.uploadPart(who, params, Buffer.isBuffer(call.body) ? call.body : undefined)) } };
+    });
   }
 
-  /**
-   * Upload part.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "upload part".
-   *
-   * @story    US-ING01-003
-   * @subtask  ST-ING01-003-BE-01
-   * @contract API-DOC-03
-   * @ac       AC-ING-11, AC-ING-12, AC-ING-13, AC-ING-14, AC-ING-15
-   * @dependencies LargeFileResumableUploadService.uploadPart
-   * @route    PUT /api/v1/documents/uploads/{upload_id}/parts/{part_number}
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  uploadPart(input: unknown): unknown {
-    // TODO: Route and guards come from PUT /api/v1/documents/uploads/{upload_id}/parts/{part_number} (API-DOC-03)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `uploadPart` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  /** POST /api/v1/documents/uploads/{upload_id}/complete (API-DOC-04), right documents:create. */
+  completeResumableUpload(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, async (who) => ({ status: 202, body: { data: Dto.toAccepted(await this.service.completeResumableUpload(who, call.params, call.idempotencyKey)) } }));
   }
 
+  private async run(call: ApiCall, act: (who: Caller) => Promise<ApiAnswer>): Promise<ApiAnswer> {
+    try {
+      const granted = (await this.guard.canActivate({ method: call.method, path: call.path, credential: call.credential, permission: 'documents:create' })) as Session;
+      return await act(granted);
+    } catch (e) {
+      return failureAnswer(e, call.requestId);
+    }
+  }
 }

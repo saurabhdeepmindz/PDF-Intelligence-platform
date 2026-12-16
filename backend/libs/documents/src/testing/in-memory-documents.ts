@@ -16,6 +16,7 @@
  */
 
 
+import { createHash } from 'node:crypto';
 import type { DocumentStoragePort, JobStartPort } from '../document-ports';
 import type { DocumentStatus } from '../document-rules';
 import type { DocumentPatch } from '../metadata-rules';
@@ -88,6 +89,18 @@ export class InMemoryStorage implements DocumentStoragePort {
     return key;
   }
   async remove(key: string): Promise<void> { this.files.delete(key); }
+  async removeMany(keys: string[]): Promise<void> { for (const k of keys) this.files.delete(k); }
+  async putPart(tenantId: string, uploadId: string, partNumber: number, bytes: Buffer): Promise<string> {
+    const key = `${tenantId}/uploads/${uploadId}/${partNumber}.part`;
+    this.files.set(key, bytes);
+    return key;
+  }
+  async join(tenantId: string, documentId: string, partKeys: string[]): Promise<{ key: string; sizeBytes: number; sha256: string }> {
+    const all = Buffer.concat(partKeys.map((k) => this.files.get(k) ?? Buffer.alloc(0)));
+    const key = `${tenantId}/${documentId}`;
+    this.files.set(key, all);
+    return { key, sizeBytes: all.length, sha256: createHash('sha256').update(all).digest('hex') };
+  }
 }
 
 export class FakeJobStart implements JobStartPort {

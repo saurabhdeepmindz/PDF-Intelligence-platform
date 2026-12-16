@@ -536,3 +536,15 @@ Stories US-ING01-009 (status) and US-ING01-006 (metadata and tags) were built on
 | Columns external_ref and owner | Reference and owner information of a document | AC-ING-24 |
 | Routes | GET /documents/{id}/status (documents:read); PATCH /documents/{id} (documents:update) | API-DOC-11, API-DOC-08 |
 | Not built here | Batch status, document list and search, workers | Later |
+
+### 13.3 Release R30, Sprint S57; 14 Dec 2026
+
+Story US-ING01-003 (resumable upload) was built on two new tables and a larger storage port.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| LargeFileResumableUploadService | Start, receive parts, join and check, expire; audit | AC-ING-11, AC-ING-12, AC-ING-13, AC-ING-14, AC-ING-15 |
+| Tables document_uploads and document_upload_parts | The upload and the parts received | AC-ING-12 |
+| Storage port: putPart, join, removeMany | Parts kept under identifiers only; joined by streaming with the hash made on the way | AC-ING-14, AC-SEC-ING-02 |
+| Routes | POST /documents/uploads; PUT .../parts/{n} (raw bytes up to 8 MB); POST .../complete; right documents:create | API-DOC-02, API-DOC-03, API-DOC-04 |
+| Not built here | Per-tenant size setting, scheduler, SDK helper | Later |

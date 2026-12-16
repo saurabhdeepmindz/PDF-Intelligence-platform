@@ -25,8 +25,8 @@
 import { randomUUID } from 'node:crypto';
 import type { FieldProblem, RequestValidator } from '@pdf/security';
 import type { AuditPort, Caller, IdempotencyPort } from '@pdf/tenancy';
-import { DEFAULT_PROFILE, DOCUMENT_RULES, checkFile, checkMetadata, checkTags, safeName, sha256 } from '../document-rules';
-import type { UploadedFile } from '../document-rules';
+import { checkFields, checkFile, safeName, sha256 } from '../document-rules';
+import type { DocumentFields, UploadedFile } from '../document-rules';
 import type { DocumentStoragePort, JobStartPort, TenantStatusPort } from '../document-ports';
 import type { DocumentRow, SingleFileUploadRepository } from '../repositories/single-file-upload';
 
@@ -90,23 +90,19 @@ export class SingleFileUploadService {
   }
 
   /** Every field is checked and all problems are returned together; a file over the size limit is a separate refusal (413). */
-  private check(input: UploadInput): { title: string; description?: string; externalRef?: string; owner?: string; profile: string; tags: string[]; metadata: ReturnType<typeof checkMetadata>; file: UploadedFile } {
-    const { tags, metadata, ...scalars } = input.fields;
+  private check(input: UploadInput): DocumentFields & { file: UploadedFile } {
     const problems: FieldProblem[] = [];
-    const attempt = <T>(run: () => T): T | undefined => {
-      try { return run(); } catch (e) {
-        const fields = (e as { fields?: FieldProblem[] }).fields;
-        if (!fields) throw e;
-        problems.push(...fields);
-        return undefined;
+    let fields: DocumentFields | undefined;
+    let file: UploadedFile | undefined;
+    for (const run of [() => { fields = checkFields(this.validator, input.fields).fields; }, () => { file = checkFile(input.file); }]) {
+      try { run(); } catch (e) {
+        const f = (e as { fields?: FieldProblem[] }).fields;
+        if (!f) throw e;
+        problems.push(...f);
       }
-    };
-    const s = attempt(() => this.validator.validate(DOCUMENT_RULES.create, scalars) as { title: string; description?: string; profile?: string; external_ref?: string; owner?: string });
-    const t = attempt(() => checkTags(tags));
-    const m = attempt(() => checkMetadata(metadata));
-    const file = attempt(() => checkFile(input.file));
-    if (problems.length || !s || !t || !m || !file) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: problems });
-    return { title: s.title, description: s.description, externalRef: s.external_ref, owner: s.owner, profile: s.profile ?? DEFAULT_PROFILE, tags: t, metadata: m, file };
+    }
+    if (problems.length || !fields || !file) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: problems });
+    return { ...(fields as DocumentFields), file };
   }
 
   private async refuse(caller: Caller, code: string): Promise<never> {

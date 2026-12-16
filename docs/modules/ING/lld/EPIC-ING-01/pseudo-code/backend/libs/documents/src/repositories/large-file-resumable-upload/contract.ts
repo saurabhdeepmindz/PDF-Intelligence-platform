@@ -3,103 +3,45 @@
  * @module  EPIC-ING-01 Document ingestion, batches and connectors
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * What the upload store offers. In plain words: open an upload, keep its parts, close it and list the ones that ran out of time; every call names the tenant.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-ING-01-document-ingestion-and-intake-v0.1.md
  * @lld-file      docs/modules/ING/lld/EPIC-ING-01/LLD-EPIC-ING-01-document-ingestion-and-intake-v0.1.md
  * @pseudo-source docs/modules/ING/lld/EPIC-ING-01/pseudo-code/backend/libs/documents/src/repositories/large-file-resumable-upload/contract.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-ING01-003
- * @subtask ST-ING01-003-BE-03
- */
-
-/**
- * LargeFileResumableUploadRepository
- * The only code that touches PostgreSQL for these records.
- * In plain words: this reads and saves the records and nothing else does.
- *
- * @rtm      epic EPIC-ING-01; stories US-ING01-003; workflows W1, W2, W35; frd FR-003.1, FR-003.2, FR-003.3, FR-003.4, FR-003.5; contracts none
  * @story    US-ING01-003
- * @contract none
  * @ac       AC-ING-11, AC-ING-12, AC-ING-13, AC-ING-14, AC-ING-15, AC-SEC-ING-01, AC-SEC-ING-02, AC-SEC-ING-03, AC-SEC-ING-04
+ * @contract none
+ * @subtask  ST-ING01-003-BE-03
  */
-export class LargeFileResumableUploadRepository {
-  /**
-   * Find.
-   * In plain words: this reads and saves the records and nothing else does; this step is "find".
-   *
-   * @story    US-ING01-003
-   * @subtask  ST-ING01-003-BE-03
-   * @contract none
-   * @ac       AC-ING-11, AC-ING-12, AC-ING-13, AC-ING-14, AC-ING-15
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  find(input: unknown): unknown {
-    // TODO: Read one row; the tenant filter is added by the base repository
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * List.
-   * In plain words: this reads and saves the records and nothing else does; this step is "list".
-   *
-   * @story    US-ING01-003
-   * @subtask  ST-ING01-003-BE-03
-   * @contract API-BAT-02
-   * @ac       AC-ING-11, AC-ING-12, AC-ING-13, AC-ING-14, AC-ING-15
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  list(input: unknown): unknown {
-    // TODO: Read a page of rows of this tenant only; stable order; cursor
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * Save.
-   * In plain words: this reads and saves the records and nothing else does; this step is "save".
-   *
-   * @story    US-ING01-003
-   * @subtask  ST-ING01-003-BE-03
-   * @contract none
-   * @ac       AC-ING-11, AC-ING-12, AC-ING-13, AC-ING-14, AC-ING-15
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  save(input: unknown): unknown {
-    // TODO: Write the row inside the caller's transaction; return the saved row
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+export type UploadStatus = 'open' | 'completed' | 'cancelled' | 'expired';
+export interface UploadRow {
+  id: string; tenantId: string; fileName: string; sizeBytes: number; partSizeBytes: number; totalParts: number; sha256?: string;
+  fields: Record<string, unknown>; status: UploadStatus; expiresAt: Date; documentId?: string; createdBy: string; createdAt: Date;
+}
+export interface NewUpload { tenantId: string; fileName: string; sizeBytes: number; partSizeBytes: number; totalParts: number; sha256?: string; fields: Record<string, unknown>; expiresAt: Date; createdBy: string }
+export interface PartRow { partNumber: number; sizeBytes: number; sha256: string; storageKey: string }
 
-  /**
-   * Remove.
-   * In plain words: this reads and saves the records and nothing else does; this step is "remove".
-   *
-   * @story    US-ING01-003
-   * @subtask  ST-ING01-003-BE-03
-   * @contract none
-   * @ac       AC-ING-11, AC-ING-12, AC-ING-13, AC-ING-14, AC-ING-15
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  remove(input: unknown): unknown {
-    // TODO: Mark the row removed (soft delete) in the caller's transaction
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
-
+export interface LargeFileResumableUploadRepository {
+  create(u: NewUpload): Promise<UploadRow>;
+  /** One upload of this tenant; another tenant's identifier answers nothing. */
+  find(tenantId: string, id: string): Promise<UploadRow | undefined>;
+  /** Uploads of this tenant that are open and not out of time. */
+  countOpen(tenantId: string, now: Date): Promise<number>;
+  /** The parts received, in order of number. */
+  parts(uploadId: string): Promise<PartRow[]>;
+  /** Keeps a part of an open upload; returns the key of the part it replaced, if any. */
+  savePart(tenantId: string, uploadId: string, part: PartRow): Promise<{ replacedKey?: string } | undefined>;
+  /** Closes an open upload (completed with its document, cancelled or expired), removes the part rows and returns the keys of the part files; undefined when it was not open. */
+  close(tenantId: string, id: string, status: 'completed' | 'cancelled' | 'expired', documentId?: string): Promise<string[] | undefined>;
+  /** Open uploads whose time is over, oldest first. */
+  stale(now: Date, max: number): Promise<{ id: string; tenantId: string }[]>;
 }

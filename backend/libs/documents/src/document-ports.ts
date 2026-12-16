@@ -23,7 +23,15 @@ export interface DocumentStoragePort {
   /** Keeps the bytes and returns the key they can be read back with. */
   put(tenantId: string, documentId: string, bytes: Buffer): Promise<string>;
   remove(key: string): Promise<void>;
+  /** Keeps one part of a large upload; a part sent again replaces the earlier one. Returns the key. */
+  putPart(tenantId: string, uploadId: string, partNumber: number, bytes: Buffer): Promise<string>;
+  /** Joins the parts, in the order given, into the document and returns its key, size and SHA-256. */
+  join(tenantId: string, documentId: string, partKeys: string[]): Promise<{ key: string; sizeBytes: number; sha256: string }>;
+  removeMany(keys: string[]): Promise<void>;
 }
+
+/** The largest file this tenant may send; the platform maximum is the ceiling. */
+export interface UploadLimitPort { maxFileBytes(tenantId: string): Promise<number> }
 
 /** Starts the processing job of a document with the pipeline its profile names. */
 export interface JobStartPort {

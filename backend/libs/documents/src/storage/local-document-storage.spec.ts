@@ -16,6 +16,7 @@
  */
 
 
+import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -23,6 +24,38 @@ import { LocalDocumentStorage } from './local-document-storage';
 
 const T = '00000000-0000-4000-8000-000000000001';
 const D = '00000000-0000-4000-8000-0000000000d1';
+
+describe('LocalDocumentStorage parts', () => {
+  const U = '00000000-0000-4000-8000-0000000000a1';
+  it('keeps parts, joins them in the order given with the size and hash of the whole, and removes them', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'pdfi-store-'));
+    const s = new LocalDocumentStorage(root);
+    const a = await s.putPart(T, U, 1, Buffer.from('%PDF-1.7 one,'));
+    const b = await s.putPart(T, U, 2, Buffer.from('two'));
+    const joined = await s.join(T, D, [a, b]);
+    expect(joined).toMatchObject({ key: `${T}/${D}.pdf`, sizeBytes: 16 });
+    expect(joined.sha256).toBe(createHash('sha256').update('%PDF-1.7 one,two').digest('hex'));
+    expect((await readFile(join(root, joined.key))).toString()).toBe('%PDF-1.7 one,two');
+    await s.removeMany([a, b]);
+    await expect(stat(join(root, a))).rejects.toThrow();
+  });
+  it('replaces a part sent again and leaves no half file when a part is missing', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'pdfi-store-'));
+    const s = new LocalDocumentStorage(root);
+    const a = await s.putPart(T, U, 1, Buffer.from('old'));
+    await s.putPart(T, U, 1, Buffer.from('new'));
+    expect((await readFile(join(root, a))).toString()).toBe('new');
+    await expect(s.join(T, D, [a, `${T}/uploads/${U}/9.part`])).rejects.toThrow();
+    await expect(stat(join(root, `${T}/${D}.pdf`))).rejects.toThrow();
+  });
+  it('refuses keys that are not made from identifiers or that leave the folder', async () => {
+    const s = new LocalDocumentStorage(await mkdtemp(join(tmpdir(), 'pdfi-store-')));
+    await expect(s.putPart('../x', U, 1, Buffer.from('a'))).rejects.toThrow('STORAGE_KEY_INVALID');
+    await expect(s.putPart(T, U, 0, Buffer.from('a'))).rejects.toThrow('STORAGE_KEY_INVALID');
+    await expect(s.join(T, '..', [])).rejects.toThrow('STORAGE_KEY_INVALID');
+    await expect(s.join(T, D, ['../../etc/passwd'])).rejects.toThrow('STORAGE_KEY_INVALID');
+  });
+});
 
 describe('LocalDocumentStorage', () => {
   it('keeps the bytes under the tenant and document identifiers and reads back the same bytes', async () => {

@@ -52,6 +52,7 @@ model Tenant {
   usageStatements     UsageStatement[]
   oauthClients        OauthClient[]
   documents           Document[]
+  documentUploads     DocumentUpload[]
   prompts             Prompt[]
   aiCalls             AiCall[]
   aiCache             AiCache[]
@@ -709,4 +710,40 @@ model DocumentStatusEvent {
 
   @@index([documentId, at, id])
   @@map("document_status_events")
+}
+
+// A large file sent in numbered parts (ING-03); the parts are removed when the upload completes, is cancelled or expires.
+model DocumentUpload {
+  id            String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId      String               @map("tenant_id") @db.Uuid
+  fileName      String               @map("file_name")
+  sizeBytes     Int                  @map("size_bytes")
+  partSizeBytes Int                  @map("part_size_bytes")
+  totalParts    Int                  @map("total_parts")
+  sha256        String?
+  fields        Json                 @default("{}")
+  status        String               @default("open")
+  expiresAt     DateTime             @map("expires_at") @db.Timestamptz(6)
+  documentId    String?              @map("document_id") @db.Uuid
+  createdBy     String               @map("created_by") @db.Uuid
+  createdAt     DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  tenant        Tenant               @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  parts         DocumentUploadPart[]
+
+  @@index([tenantId, status])
+  @@index([status, expiresAt])
+  @@map("document_uploads")
+}
+
+model DocumentUploadPart {
+  uploadId   String         @map("upload_id") @db.Uuid
+  partNumber Int            @map("part_number")
+  sizeBytes  Int            @map("size_bytes")
+  sha256     String
+  storageKey String         @map("storage_key")
+  receivedAt DateTime       @default(now()) @map("received_at") @db.Timestamptz(6)
+  upload     DocumentUpload @relation(fields: [uploadId], references: [id], onDelete: Cascade)
+
+  @@id([uploadId, partNumber])
+  @@map("document_upload_parts")
 }

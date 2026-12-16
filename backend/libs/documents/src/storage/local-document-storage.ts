@@ -16,7 +16,10 @@
  */
 
 
+import { createHash } from 'node:crypto';
+import { createReadStream, createWriteStream } from 'node:fs';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { once } from 'node:events';
 import { dirname, join, resolve, sep } from 'node:path';
 import type { DocumentStoragePort } from '../document-ports';
 
@@ -37,6 +40,45 @@ export class LocalDocumentStorage implements DocumentStoragePort {
 
   async remove(key: string): Promise<void> {
     await rm(this.pathOf(key), { force: true });
+  }
+
+  async removeMany(keys: string[]): Promise<void> {
+    for (const key of keys) await this.remove(key);
+  }
+
+  async putPart(tenantId: string, uploadId: string, partNumber: number, bytes: Buffer): Promise<string> {
+    if (!UUID.test(tenantId) || !UUID.test(uploadId) || !Number.isInteger(partNumber) || partNumber < 1) throw new Error('STORAGE_KEY_INVALID');
+    const key = `${tenantId}/uploads/${uploadId}/${partNumber}.part`;
+    const path = this.pathOf(key);
+    await mkdir(dirname(path), { recursive: true });
+    await writeFile(path, bytes);
+    return key;
+  }
+
+  /** Writes the parts one after the other into the document file, hashing as it goes, so a large file is never held in memory. */
+  async join(tenantId: string, documentId: string, partKeys: string[]): Promise<{ key: string; sizeBytes: number; sha256: string }> {
+    if (!UUID.test(tenantId) || !UUID.test(documentId)) throw new Error('STORAGE_KEY_INVALID');
+    const key = `${tenantId}/${documentId}.pdf`;
+    const path = this.pathOf(key);
+    await mkdir(dirname(path), { recursive: true });
+    const hash = createHash('sha256');
+    const out = createWriteStream(path, { flags: 'wx' });
+    let size = 0;
+    try {
+      for (const part of partKeys) {
+        for await (const chunk of createReadStream(this.pathOf(part))) {
+          hash.update(chunk as Buffer);
+          size += (chunk as Buffer).length;
+          if (!out.write(chunk)) await once(out, 'drain');
+        }
+      }
+      await new Promise<void>((resolve, reject) => { out.once('error', reject); out.end(resolve); });
+    } catch (e) {
+      out.destroy();
+      await rm(path, { force: true });
+      throw e;
+    }
+    return { key, sizeBytes: size, sha256: hash.digest('hex') };
   }
 
   private pathOf(key: string): string {

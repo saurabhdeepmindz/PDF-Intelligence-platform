@@ -3,41 +3,38 @@
  * @module  EPIC-ING-01 Document ingestion, batches and connectors
  *
  * @description
- * Describes the shape of the data the contract carries. In plain words: this says which fields a request or an answer may carry.
+ * The request and answer shapes of the resumable upload. In plain words: what the sender is told about an upload and its parts, and the 202 answer after the parts are joined.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-ING-01-document-ingestion-and-intake-v0.1.md
  * @lld-file      docs/modules/ING/lld/EPIC-ING-01/LLD-EPIC-ING-01-document-ingestion-and-intake-v0.1.md
  * @pseudo-source docs/modules/ING/lld/EPIC-ING-01/pseudo-code/backend/apps/platform-api/src/dtos/documents/large-file-resumable-upload.dto.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-ING01-003
- * @subtask ST-ING01-003-BE-04
+ * @story    US-ING01-003
+ * @ac       AC-ING-11, AC-ING-12, AC-ING-13, AC-ING-14, AC-ING-15, AC-SEC-ING-01, AC-SEC-ING-02, AC-SEC-ING-03, AC-SEC-ING-04
+ * @contract API-DOC-02, API-DOC-03, API-DOC-04
+ * @subtask  ST-ING01-003-BE-04
  */
 
-/**
- * LargeFileResumableUploadDto
- * Describes the shape of the data the contract carries.
- * In plain words: this says which fields a request or an answer may carry.
- *
- * @rtm      epic EPIC-ING-01; stories US-ING01-003; workflows W1, W2, W35; frd FR-003.1, FR-003.2, FR-003.3, FR-003.4, FR-003.5; contracts API-DOC-02, API-DOC-03, API-DOC-04
- * @story    US-ING01-003
- * @contract API-DOC-02, API-DOC-03, API-DOC-04
- * @ac       AC-ING-11, AC-ING-12, AC-ING-13, AC-ING-14, AC-ING-15, AC-SEC-ING-01, AC-SEC-ING-02, AC-SEC-ING-03, AC-SEC-ING-04
- */
+
+import type { AcceptedView, PartView, UploadView } from '@pdf/documents';
+import { SingleFileUploadDto } from './single-file-upload.dto';
+
 export class LargeFileResumableUploadDto {
-    // TODO: fields of the large file resumable upload dto: one per field of the contract request and response
-    // TODO: API-DOC-02 field Idempotency-Key (string (header)); required: No
-    // TODO: API-DOC-02 field body (object); required: Yes
-    // TODO: API-DOC-04 field upload_id (string (identifier)); required: Yes
-    // TODO: API-DOC-04 field Idempotency-Key (string (header)); required: No
-    // TODO: API-DOC-04 field body (object); required: Yes
-    // TODO: API-DOC-03 field upload_id (string (identifier)); required: Yes
-    // TODO: API-DOC-03 field part_number (string (identifier)); required: Yes
-    // TODO: API-DOC-03 field Idempotency-Key (string (header)); required: No
-    // TODO: API-DOC-03 field body (object); required: Yes
+  static toUpload(u: UploadView): Record<string, unknown> {
+    return { upload_id: u.uploadId, file_name: u.fileName, size_bytes: u.sizeBytes, part_size_bytes: u.partSizeBytes, total_parts: u.totalParts, expires_at: u.expiresAt.toISOString(), parts_received: u.partsReceived, next_part: u.nextPart };
+  }
+
+  static toPart(p: PartView): Record<string, unknown> {
+    return { ...LargeFileResumableUploadDto.toUpload(p), part_number: p.partNumber, part_sha256: p.partSha256 };
+  }
+
+  static toAccepted(a: AcceptedView): Record<string, unknown> {
+    return SingleFileUploadDto.toAccepted({ document: a.document, jobId: a.jobId });
+  }
 }

@@ -17,7 +17,7 @@
 
 
 import { createHash } from 'node:crypto';
-import type { FieldProblem, FieldRule } from '@pdf/security';
+import type { FieldProblem, FieldRule, RequestValidator } from '@pdf/security';
 
 export const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
 export const MAX_TITLE = 200;
@@ -70,6 +70,28 @@ export function checkFile(file: UploadedFile | undefined): UploadedFile {
   if (file.bytes.length > MAX_UPLOAD_BYTES) throw new Error('PAYLOAD_TOO_LARGE');
   if (!isPdf(file.bytes)) return fail([{ field: 'file', problem: 'is not a PDF document' }]);
   return file;
+}
+
+export interface DocumentFields { title: string; description?: string; externalRef?: string; owner?: string; profile: string; tags: string[]; metadata: Record<string, MetadataValue> }
+
+/** Checks the fields every upload carries (title, description, profile, reference, owner, tags, metadata) and returns every problem together. */
+export function checkFields(validator: RequestValidator, input: Record<string, unknown>, extra: Readonly<Record<string, FieldRule>> = {}): { fields: DocumentFields; rest: Record<string, unknown> } {
+  const { tags, metadata, ...scalars } = input;
+  const problems: FieldProblem[] = [];
+  const attempt = <T>(run: () => T): T | undefined => {
+    try { return run(); } catch (e) {
+      const fields = (e as { fields?: FieldProblem[] }).fields;
+      if (!fields) throw e;
+      problems.push(...fields);
+      return undefined;
+    }
+  };
+  const s = attempt(() => validator.validate({ ...DOCUMENT_RULES.create, ...extra }, scalars) as Record<string, unknown>);
+  const t = attempt(() => checkTags(tags));
+  const m = attempt(() => checkMetadata(metadata));
+  if (problems.length || !s || !t || !m) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: problems });
+  const { title, description, profile, external_ref: externalRef, owner, ...rest } = s as { title: string; description?: string; profile?: string; external_ref?: string; owner?: string } & Record<string, unknown>;
+  return { fields: { title, description, externalRef, owner, profile: profile ?? DEFAULT_PROFILE, tags: t, metadata: m }, rest };
 }
 
 export function checkTags(tags: unknown): string[] {

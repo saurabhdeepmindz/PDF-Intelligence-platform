@@ -2870,6 +2870,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-206",
+   "kind": "decision",
+   "title": "S57 = US-ING01-003: platform maximum 500 MB, parts 256 KB to 8 MB, upload open 24 hours, 20 open uploads per tenant",
+   "detail": "Taken as safe default; KCHSL to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "ING",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
