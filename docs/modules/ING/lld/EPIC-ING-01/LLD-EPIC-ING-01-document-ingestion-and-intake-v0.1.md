@@ -511,3 +511,15 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+### 13.1 Release R29, Sprint S55; 14 Dec 2026
+
+Story US-ING01-001 (single file upload) was built on a new table and a new library.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| SingleFileUploadService | Check the request, keep the file, make the document row, start the job, audit | AC-ING-01, AC-ING-02, AC-ING-05, AC-SEC-ING-04 |
+| Table documents | One row per document of a tenant; file key, size and content hash | AC-ING-01, AC-ING-02 |
+| Storage port and folder store | Bytes kept under tenant and document identifiers only | AC-SEC-ING-02 |
+| Multipart reader | Reads upload requests up to 25 MB; refuses badly formed bodies | AC-SEC-ING-02, AC-SEC-ING-03 |
+| Route | POST /documents; right documents:create | API-DOC-01 |
+| Not built here | Resumable upload, batches, duplicates, status route, widget | Later |

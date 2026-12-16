@@ -3,103 +3,59 @@
  * @module  EPIC-ING-01 Document ingestion, batches and connectors
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * The document rows in PostgreSQL. In plain words: the only code that reads and writes the documents table; every query names the tenant.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-ING-01-document-ingestion-and-intake-v0.1.md
  * @lld-file      docs/modules/ING/lld/EPIC-ING-01/LLD-EPIC-ING-01-document-ingestion-and-intake-v0.1.md
  * @pseudo-source docs/modules/ING/lld/EPIC-ING-01/pseudo-code/backend/libs/documents/src/repositories/single-file-upload/database.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-ING01-001
- * @subtask ST-ING01-001-BE-03
- */
-
-/**
- * SingleFileUploadRepository
- * The only code that touches PostgreSQL for these records.
- * In plain words: this reads and saves the records and nothing else does.
- *
- * @rtm      epic EPIC-ING-01; stories US-ING01-001; workflows W1, W2, W35; frd FR-001.1, FR-001.2, FR-001.3, FR-001.4, FR-001.5; contracts none
  * @story    US-ING01-001
+ * @ac       AC-ING-01, AC-ING-02, AC-ING-05, AC-SEC-ING-01, AC-SEC-ING-02, AC-SEC-ING-03, AC-SEC-ING-04
  * @contract none
- * @ac       AC-ING-01, AC-ING-02, AC-ING-03, AC-ING-04, AC-ING-05, AC-SEC-ING-01, AC-SEC-ING-02, AC-SEC-ING-03, AC-SEC-ING-04
+ * @subtask  ST-ING01-001-BE-03
  */
-export class SingleFileUploadRepository {
-  /**
-   * Find.
-   * In plain words: this reads and saves the records and nothing else does; this step is "find".
-   *
-   * @story    US-ING01-001
-   * @subtask  ST-ING01-001-BE-03
-   * @contract none
-   * @ac       AC-ING-01, AC-ING-02, AC-ING-03, AC-ING-04, AC-ING-05
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  find(input: unknown): unknown {
-    // TODO: Read one row; the tenant filter is added by the base repository
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+
+
+import type { Prisma, PrismaClient } from '@pdf/db';
+import type { DocumentStatus, MetadataValue } from '../../document-rules';
+import type { DocumentRow, NewDocument, SingleFileUploadRepository } from './contract';
+
+type Data = { id: string; tenantId: string; title: string; description: string | null; tags: string[]; metadata: unknown; profile: string; status: string; statusReason: string | null; version: number; originalName: string; contentType: string; sizeBytes: number; contentHash: string; storageKey: string; jobId: string | null; createdBy: string; createdAt: Date; updatedAt: Date };
+export const documentRow = (r: Data): DocumentRow => ({
+  id: r.id, tenantId: r.tenantId, title: r.title, description: r.description ?? undefined, tags: r.tags, metadata: r.metadata as Record<string, MetadataValue>,
+  profile: r.profile, status: r.status as DocumentStatus, statusReason: r.statusReason ?? undefined, version: r.version, originalName: r.originalName,
+  contentType: r.contentType, sizeBytes: r.sizeBytes, contentHash: r.contentHash, storageKey: r.storageKey, jobId: r.jobId ?? undefined,
+  createdBy: r.createdBy, createdAt: r.createdAt, updatedAt: r.updatedAt,
+});
+
+export class PrismaSingleFileUploadRepository implements SingleFileUploadRepository {
+  constructor(private readonly db: PrismaClient) {}
+
+  async save(d: NewDocument): Promise<DocumentRow> {
+    return documentRow(await this.db.document.create({ data: { ...d, metadata: d.metadata as Prisma.InputJsonValue } }));
   }
 
-  /**
-   * List.
-   * In plain words: this reads and saves the records and nothing else does; this step is "list".
-   *
-   * @story    US-ING01-001
-   * @subtask  ST-ING01-001-BE-03
-   * @contract API-BAT-02
-   * @ac       AC-ING-01, AC-ING-02, AC-ING-03, AC-ING-04, AC-ING-05
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  list(input: unknown): unknown {
-    // TODO: Read a page of rows of this tenant only; stable order; cursor
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+  async find(tenantId: string, id: string): Promise<DocumentRow | undefined> {
+    const r = await this.db.document.findFirst({ where: { id, tenantId, deletedAt: null } });
+    return r ? documentRow(r) : undefined;
   }
 
-  /**
-   * Save.
-   * In plain words: this reads and saves the records and nothing else does; this step is "save".
-   *
-   * @story    US-ING01-001
-   * @subtask  ST-ING01-001-BE-03
-   * @contract none
-   * @ac       AC-ING-01, AC-ING-02, AC-ING-03, AC-ING-04, AC-ING-05
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  save(input: unknown): unknown {
-    // TODO: Write the row inside the caller's transaction; return the saved row
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+  async exists(tenantId: string, id: string): Promise<boolean> {
+    return (await this.db.document.count({ where: { id, tenantId, deletedAt: null } })) > 0;
   }
 
-  /**
-   * Remove.
-   * In plain words: this reads and saves the records and nothing else does; this step is "remove".
-   *
-   * @story    US-ING01-001
-   * @subtask  ST-ING01-001-BE-03
-   * @contract none
-   * @ac       AC-ING-01, AC-ING-02, AC-ING-03, AC-ING-04, AC-ING-05
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  remove(input: unknown): unknown {
-    // TODO: Mark the row removed (soft delete) in the caller's transaction
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+  async markQueued(tenantId: string, id: string, jobId: string): Promise<DocumentRow | undefined> {
+    const done = await this.db.document.updateMany({ where: { id, tenantId, deletedAt: null, status: 'Uploaded' }, data: { status: 'Queued', jobId, updatedAt: new Date() } });
+    return done.count === 0 ? undefined : this.find(tenantId, id);
   }
 
+  async remove(tenantId: string, id: string): Promise<void> {
+    await this.db.document.updateMany({ where: { id, tenantId, deletedAt: null }, data: { deletedAt: new Date() } });
+  }
 }

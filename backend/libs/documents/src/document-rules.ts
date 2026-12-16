@@ -1,0 +1,95 @@
+/**
+ * @file    document-rules.ts
+ * @module  EPIC-ING-01 Document ingestion, batches and connectors
+ *
+ * @description
+ * Rules of an uploaded document. In plain words: the limits on title, tags and metadata, the check that a file really is a PDF, the content hash and the safe name kept with the file.
+ *
+ * @author  Deepmindz presales
+ * @version 0.1.0
+ * @since   2026-12-14
+ *
+ * @story    US-ING01-001
+ * @ac       AC-ING-01, AC-ING-02, AC-ING-05, AC-SEC-ING-01, AC-SEC-ING-02, AC-SEC-ING-03, AC-SEC-ING-04
+ * @contract API-DOC-01
+ * @subtask  ST-ING01-001-BE-02
+ */
+
+
+import { createHash } from 'node:crypto';
+import type { FieldProblem, FieldRule } from '@pdf/security';
+
+export const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
+export const MAX_TITLE = 200;
+export const MAX_DESCRIPTION = 1000;
+export const MAX_TAGS = 20;
+export const MAX_TAG = 40;
+export const MAX_METADATA_ENTRIES = 20;
+export const MAX_METADATA_KEY = 40;
+export const MAX_METADATA_VALUE = 200;
+export const DOCUMENT_STATUSES = ['Uploaded', 'Queued', 'Processing', 'Needs Review', 'Completed', 'Failed'] as const;
+export type DocumentStatus = (typeof DOCUMENT_STATUSES)[number];
+/** The names of the ready-made pipelines; a profile names one of them until the profile list (API-PIP-06) is built. */
+export const PROFILES = ['standard', 'scanned', 'reviewed', 'scanned-reviewed'] as const;
+export const DEFAULT_PROFILE = 'standard';
+
+export const DOCUMENT_RULES: Readonly<Record<string, Readonly<Record<string, FieldRule>>>> = {
+  create: {
+    title: { type: 'string', min: 1, max: MAX_TITLE },
+    description: { type: 'string', min: 1, max: MAX_DESCRIPTION, optional: true },
+    profile: { type: 'enum', values: [...PROFILES], optional: true },
+  },
+};
+
+export interface UploadedFile { name: string; contentType: string; bytes: Buffer }
+export type MetadataValue = string | number | boolean;
+const fail = (problems: FieldProblem[]): never => { throw Object.assign(new Error('VALIDATION_FAILED'), { fields: problems }); };
+const TAG = /^[\p{L}\p{N}][\p{L}\p{N} ._:-]*$/u;
+const KEY = /^[A-Za-z][A-Za-z0-9_.-]*$/;
+// eslint-disable-next-line no-control-regex
+const CONTROL = /[\u0000-\u001f\u007f]/g;
+
+/** A PDF starts with "%PDF-" within its first 1024 bytes. */
+export const isPdf = (bytes: Buffer): boolean => bytes.subarray(0, 1024).includes('%PDF-');
+
+export const sha256 = (bytes: Buffer): string => createHash('sha256').update(bytes).digest('hex');
+
+/** The name kept with the file: no folders, no control characters, at most 200 characters. The name is never used as a path. */
+export function safeName(name: string): string {
+  const last = name.split(/[\\/]/).pop() ?? '';
+  const clean = last.replace(CONTROL, '').trim().slice(0, 200);
+  return clean || 'document.pdf';
+}
+
+export function checkFile(file: UploadedFile | undefined): UploadedFile {
+  if (!file) return fail([{ field: 'file', problem: 'is required' }]);
+  if (file.bytes.length === 0) return fail([{ field: 'file', problem: 'is empty' }]);
+  if (file.bytes.length > MAX_UPLOAD_BYTES) throw new Error('PAYLOAD_TOO_LARGE');
+  if (!isPdf(file.bytes)) return fail([{ field: 'file', problem: 'is not a PDF document' }]);
+  return file;
+}
+
+export function checkTags(tags: unknown): string[] {
+  if (tags === undefined) return [];
+  if (!Array.isArray(tags) || tags.some((t) => typeof t !== 'string')) return fail([{ field: 'tags', problem: 'must be a list of text values' }]);
+  const problems: FieldProblem[] = [];
+  if (tags.length > MAX_TAGS) problems.push({ field: 'tags', problem: `has more than ${MAX_TAGS} tags` });
+  (tags as string[]).forEach((t, i) => { if (t.length < 1 || t.length > MAX_TAG || !TAG.test(t)) problems.push({ field: `tags[${i}]`, problem: `must be 1 to ${MAX_TAG} letters, digits or . _ : - characters` }); });
+  if (!problems.length && new Set((tags as string[]).map((t) => t.toLowerCase())).size !== tags.length) problems.push({ field: 'tags', problem: 'names a tag more than once' });
+  return problems.length ? fail(problems) : (tags as string[]);
+}
+
+export function checkMetadata(meta: unknown): Record<string, MetadataValue> {
+  if (meta === undefined) return {};
+  if (typeof meta !== 'object' || meta === null || Array.isArray(meta)) return fail([{ field: 'metadata', problem: 'must be an object of names and values' }]);
+  if ('__invalid' in (meta as object)) return fail([{ field: 'metadata', problem: 'is not valid JSON' }]);
+  const entries = Object.entries(meta as Record<string, unknown>);
+  const problems: FieldProblem[] = [];
+  if (entries.length > MAX_METADATA_ENTRIES) problems.push({ field: 'metadata', problem: `has more than ${MAX_METADATA_ENTRIES} entries` });
+  for (const [k, v] of entries) {
+    if (k.length > MAX_METADATA_KEY || !KEY.test(k)) problems.push({ field: `metadata.${k.slice(0, 40)}`, problem: `name must be 1 to ${MAX_METADATA_KEY} letters, digits or . _ - characters, starting with a letter` });
+    else if (!(typeof v === 'string' || typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v)))) problems.push({ field: `metadata.${k}`, problem: 'must be text, a number or true or false' });
+    else if (typeof v === 'string' && v.length > MAX_METADATA_VALUE) problems.push({ field: `metadata.${k}`, problem: `must be at most ${MAX_METADATA_VALUE} characters` });
+  }
+  return problems.length ? fail(problems) : (Object.fromEntries(entries) as Record<string, MetadataValue>);
+}

@@ -1,0 +1,61 @@
+/**
+ * @file    database.ts
+ * @module  EPIC-ING-01 Document ingestion, batches and connectors
+ *
+ * @description
+ * The document rows in PostgreSQL. In plain words: the only code that reads and writes the documents table; every query names the tenant.
+ *
+ * @author  Deepmindz presales
+ * @version 0.1.0
+ * @since   2026-12-14
+ *
+ * @lld           LLD-EPIC-ING-01-document-ingestion-and-intake-v0.1.md
+ * @lld-file      docs/modules/ING/lld/EPIC-ING-01/LLD-EPIC-ING-01-document-ingestion-and-intake-v0.1.md
+ * @pseudo-source docs/modules/ING/lld/EPIC-ING-01/pseudo-code/backend/libs/documents/src/database.ts
+ * @lld-synced    v0.1
+ * @status        built
+ *
+ * @story    US-ING01-001
+ * @ac       AC-ING-01, AC-ING-02, AC-ING-05, AC-SEC-ING-01, AC-SEC-ING-02, AC-SEC-ING-03, AC-SEC-ING-04
+ * @contract none
+ * @subtask  ST-ING01-001-BE-03
+ */
+
+
+import type { Prisma, PrismaClient } from '@pdf/db';
+import type { DocumentStatus, MetadataValue } from '../../document-rules';
+import type { DocumentRow, NewDocument, SingleFileUploadRepository } from './contract';
+
+type Data = { id: string; tenantId: string; title: string; description: string | null; tags: string[]; metadata: unknown; profile: string; status: string; statusReason: string | null; version: number; originalName: string; contentType: string; sizeBytes: number; contentHash: string; storageKey: string; jobId: string | null; createdBy: string; createdAt: Date; updatedAt: Date };
+export const documentRow = (r: Data): DocumentRow => ({
+  id: r.id, tenantId: r.tenantId, title: r.title, description: r.description ?? undefined, tags: r.tags, metadata: r.metadata as Record<string, MetadataValue>,
+  profile: r.profile, status: r.status as DocumentStatus, statusReason: r.statusReason ?? undefined, version: r.version, originalName: r.originalName,
+  contentType: r.contentType, sizeBytes: r.sizeBytes, contentHash: r.contentHash, storageKey: r.storageKey, jobId: r.jobId ?? undefined,
+  createdBy: r.createdBy, createdAt: r.createdAt, updatedAt: r.updatedAt,
+});
+
+export class PrismaSingleFileUploadRepository implements SingleFileUploadRepository {
+  constructor(private readonly db: PrismaClient) {}
+
+  async save(d: NewDocument): Promise<DocumentRow> {
+    return documentRow(await this.db.document.create({ data: { ...d, metadata: d.metadata as Prisma.InputJsonValue } }));
+  }
+
+  async find(tenantId: string, id: string): Promise<DocumentRow | undefined> {
+    const r = await this.db.document.findFirst({ where: { id, tenantId, deletedAt: null } });
+    return r ? documentRow(r) : undefined;
+  }
+
+  async exists(tenantId: string, id: string): Promise<boolean> {
+    return (await this.db.document.count({ where: { id, tenantId, deletedAt: null } })) > 0;
+  }
+
+  async markQueued(tenantId: string, id: string, jobId: string): Promise<DocumentRow | undefined> {
+    const done = await this.db.document.updateMany({ where: { id, tenantId, deletedAt: null, status: 'Uploaded' }, data: { status: 'Queued', jobId, updatedAt: new Date() } });
+    return done.count === 0 ? undefined : this.find(tenantId, id);
+  }
+
+  async remove(tenantId: string, id: string): Promise<void> {
+    await this.db.document.updateMany({ where: { id, tenantId, deletedAt: null }, data: { deletedAt: new Date() } });
+  }
+}

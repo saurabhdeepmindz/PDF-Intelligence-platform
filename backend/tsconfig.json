@@ -17,6 +17,7 @@
       "@pdf/admin-console-api": ["libs/admin-console-api/src/index.ts"],
       "@pdf/plans-usage": ["libs/plans-usage/src/index.ts"],
       "@pdf/developer": ["libs/developer/src/index.ts"],
+      "@pdf/documents": ["libs/documents/src/index.ts"],
       "@pdf/common": ["libs/common/src/index.ts"],
       "@pdf/db": ["libs/db/src/index.ts"],
       "@pdf/tenancy": ["libs/tenancy/src/index.ts"]

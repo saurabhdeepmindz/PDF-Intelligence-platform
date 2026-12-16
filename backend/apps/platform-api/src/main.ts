@@ -35,7 +35,7 @@ async function main(): Promise<void> {
     await db.plan.upsert({ where: { id: TEST_PLAN_ID }, update: {}, create: { id: TEST_PLAN_ID, code: 'test-plan', name: 'Test plan' } });
   }
   const router = composePlatformApi({
-    environment: String(settings.APP_ENV), db,
+    environment: String(settings.APP_ENV), db, documentStorageDir: env.DOCUMENT_STORAGE_DIR || undefined,
     testClientSecret: String(settings.TEST_MODE_CLIENT_SECRET ?? ''),
     licencePublicKey: env.LICENCE_PUBLIC_KEY ? env.LICENCE_PUBLIC_KEY.replace(/\\n/g, '\n') : undefined,
     tokens: { admin: String(settings.TEST_MODE_TOKEN_ADMIN ?? ''), tenant: String(settings.TEST_MODE_TOKEN_TENANT ?? '') },

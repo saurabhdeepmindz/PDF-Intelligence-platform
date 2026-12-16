@@ -2842,6 +2842,20 @@
    "owner": "",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-204",
+   "kind": "decision",
+   "title": "S55 = US-ING01-001: single upload limit 25 MB, 20 tags, 20 metadata entries; files kept in a folder behind a storage port until object storage is built",
+   "detail": "Taken as safe default; KCHSL to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "ING",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
