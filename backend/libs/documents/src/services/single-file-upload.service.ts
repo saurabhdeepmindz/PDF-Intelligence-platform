@@ -104,7 +104,7 @@ export class SingleFileUploadService {
       return await check();
     } catch (e) {
       const fields = (e as { fields?: FieldProblem[] }).fields;
-      await this.audit.write({ actorId: caller.userId, action: 'document.refused', tenantId: caller.tenantId, result: 'refused', detail: { code: (e as Error).message, fields: fields?.map((f) => f.field) } });
+      await this.audit.write({ actorId: caller.userId, action: 'document.refused', tenantId: caller.tenantId, result: 'refused', detail: { code: (e as Error).message, fields: fields?.map((f) => f.field), ...(fields?.some((f) => f.field === 'file' && f.problem === 'is not a PDF document') ? { check: 'signature' } : {}) } });
       throw e;
     }
   }

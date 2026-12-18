@@ -19,6 +19,7 @@
 import { randomUUID } from 'node:crypto';
 import type { AuditPort, Caller } from '@pdf/tenancy';
 import { safeName, sha256 } from '../document-rules';
+import { preflight } from '../validation/preflight-rules';
 import type { DocumentFields, IngestionSettings } from '../document-rules';
 import type { DocumentStoragePort, JobStartPort } from '../document-ports';
 import type { DocumentRow, SingleFileUploadRepository } from '../repositories/single-file-upload';
@@ -39,6 +40,12 @@ export class DocumentIntake {
 
   async accept(caller: Caller, input: Intake, own: IngestionSettings, key?: string): Promise<UploadResult> {
     const ok = input.fields;
+    const checked = preflight(input.bytes, { maxBytes: own.maxUploadBytes, maxPages: own.maxPages });
+    if (!checked.ok) {
+      const p = checked.problems[0];
+      await this.audit.write({ actorId: caller.userId, action: 'document.refused', tenantId: caller.tenantId, result: 'refused', detail: { code: 'VALIDATION_FAILED', check: p.check, ...(p.limit ? { limit: p.limit, found: p.found, allowed: p.allowed } : {}) } });
+      throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: p.field, problem: p.problem }] });
+    }
     const hash = sha256(input.bytes);
     const verdict = await this.duplicates.check(caller.tenantId, hash, own.duplicatePolicy).catch(async (e: Error) => {
       await this.audit.write({ actorId: caller.userId, action: 'document.refused', tenantId: caller.tenantId, result: 'refused', detail: { code: e.message } });
@@ -65,7 +72,7 @@ export class DocumentIntake {
       throw e;
     }
     const queued = (await this.repo.markQueued(caller.tenantId, id, started.jobId)) ?? row;
-    await this.audit.write({ actorId: caller.userId, action: 'document.uploaded', tenantId: caller.tenantId, result: 'success', targetId: id, detail: { size_bytes: queued.sizeBytes, profile: ok.profile, job_id: started.jobId, ...(input.sourceLocation ? { source: input.sourceLocation } : {}), ...(verdict.kind === 'none' ? {} : { duplicate_of: verdict.duplicateOf }) } });
+    await this.audit.write({ actorId: caller.userId, action: 'document.uploaded', tenantId: caller.tenantId, result: 'success', targetId: id, detail: { size_bytes: queued.sizeBytes, profile: ok.profile, job_id: started.jobId, pages: checked.look.pageCount, ...(checked.look.version ? { pdf_version: checked.look.version } : {}), ...(input.sourceLocation ? { source: input.sourceLocation } : {}), ...(verdict.kind === 'none' ? {} : { duplicate_of: verdict.duplicateOf }) } });
     return { document: queued, jobId: started.jobId, ...(verdict.kind === 'none' ? {} : { duplicateOf: verdict.duplicateOf }), linked: false };
   }
 }

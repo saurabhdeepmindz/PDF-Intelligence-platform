@@ -403,3 +403,14 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+### 13.1 Release R32, Sprint S62; 14 Dec 2026
+
+Stories US-VAL01-001 and US-VAL01-002 added rules and a light PDF scan, run in the shared intake.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| validation/preflight-rules | Signature, size and page-count checks with limit, found and allowed | AC-VAL-01, AC-VAL-02, AC-VAL-05, AC-VAL-07 |
+| validation/pdf-scan | PDF version and page estimate | AC-VAL-05 |
+| Tenant setting max_pages | Page limit per tenant, default 2000 | AC-VAL-06, AC-VAL-08 |
+| DocumentIntake | Runs the checks, records the outcome in the audit trail | AC-VAL-03 |
+| Not built here | Python step classes, parser-based page count | Later |

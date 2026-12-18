@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 104 rows (40 pending, 64 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 105 rows (40 pending, 65 suggested).
 
 ## Design decisions
 
@@ -65,6 +65,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-207 | {blue}S58 = US-ING01-007: six processing profiles, default extract and AI structure, tenant size limit default 100 MB (1 to 500), review profiles need the workflows module{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-208 | {blue}S59 = US-ING01-008 and US-ING01-004: duplicate default allow, link answers with the first document, tenant list of allowed fetch hosts, web addresses only, 20 second fetch limit{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-209 | {blue}S60 = US-ING01-002: batch limits 20 files and 50 MB by default (tenant settings, up to 100), ZIP accepted with strict limits, each file independent{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-210 | {blue}S62 = US-VAL01-001/002: page limit default 2000 pages per document (tenant setting max_pages 1 to 10000), accepted type list is PDF only{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 

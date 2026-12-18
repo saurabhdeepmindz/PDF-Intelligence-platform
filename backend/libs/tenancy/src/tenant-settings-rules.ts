@@ -26,7 +26,7 @@ import { TENANT_FIELD_RULES } from './tenant-field-rules';
 export const SETTING_NAMES = [
   'enabled_modules', 'max_console_users', 'max_documents_per_month', 'document_retention_years',
   'audit_retention_years', 'restore_window_days', 'product_name', 'main_colour', 'time_zone', 'ai_private_models_only', 'ai_cache_hours',
-  'default_profile', 'max_upload_mb', 'duplicate_policy', 'reuse_duplicate_results', 'allowed_source_hosts', 'max_batch_files', 'max_batch_mb',
+  'default_profile', 'max_upload_mb', 'duplicate_policy', 'reuse_duplicate_results', 'allowed_source_hosts', 'max_batch_files', 'max_batch_mb', 'max_pages',
 ] as const;
 export type SettingName = (typeof SETTING_NAMES)[number];
 export interface SettingValues {
@@ -57,6 +57,8 @@ export interface SettingValues {
   max_batch_files: number;
   /** The largest total size of one batch, in megabytes. */
   max_batch_mb: number;
+  /** The most pages one document may have; a longer document is refused at intake. */
+  max_pages: number;
 }
 
 export const KNOWN_MODULES = ['documents', 'search', 'ai', 'comparison', 'workflows', 'analytics'] as const;
@@ -81,6 +83,7 @@ export const PLATFORM_DEFAULTS: Readonly<SettingValues> = Object.freeze({
   allowed_source_hosts: '',
   max_batch_files: 20,
   max_batch_mb: 50,
+  max_pages: 2000,
 });
 
 const SCALARS: Readonly<Record<string, FieldRule>> = {
@@ -101,6 +104,7 @@ const SCALARS: Readonly<Record<string, FieldRule>> = {
   allowed_source_hosts: { type: 'string', min: 1, max: 1000, pattern: /^[A-Za-z0-9*., -]+$/, optional: true },
   max_batch_files: { type: 'int', min: 1, max: 100, optional: true },
   max_batch_mb: { type: 'int', min: 1, max: 100, optional: true },
+  max_pages: { type: 'int', min: 1, max: 10000, optional: true },
 };
 /** API-TEN-10 body (own tenant) and API-TEN-04 body (any tenant, adds `name`). Lists are checked by hand: the validator reads scalars. */
 export const SETTINGS_FIELD_RULES = { patch: SCALARS, patchWithName: { ...SCALARS, name: { ...TENANT_FIELD_RULES.create.name, optional: true } } as Readonly<Record<string, FieldRule>> };

@@ -130,6 +130,8 @@ export class BulkBatchUploadService {
     } catch (e) {
       const hint = (e as { hint?: string }).hint;
       if ((e as Error).message === 'DUPLICATE_DOCUMENT') return { fileName: f.name, accepted: false, reason: `is a duplicate. ${hint ?? ''}`.trim() };
+      const problem = (e as { fields?: { problem: string }[] }).fields?.[0]?.problem;
+      if (problem) return { fileName: f.name, accepted: false, reason: problem };
       return { fileName: f.name, accepted: false, reason: 'could not be processed' };
     }
   }
