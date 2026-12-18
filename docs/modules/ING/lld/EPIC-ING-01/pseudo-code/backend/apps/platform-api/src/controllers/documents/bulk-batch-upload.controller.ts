@@ -3,94 +3,66 @@
  * @module  EPIC-ING-01 Document ingestion, batches and connectors
  *
  * @description
- * Receives the calls of this epic and hands each to its service. In plain words: this is the front door of the operation: it takes the request and passes it on.
+ * The routes of the batch upload. In plain words: check the right, pass the files, the query or the number to the service and answer 202 or 200.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-ING-01-document-ingestion-and-intake-v0.1.md
  * @lld-file      docs/modules/ING/lld/EPIC-ING-01/LLD-EPIC-ING-01-document-ingestion-and-intake-v0.1.md
  * @pseudo-source docs/modules/ING/lld/EPIC-ING-01/pseudo-code/backend/apps/platform-api/src/controllers/documents/bulk-batch-upload.controller.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-ING01-002
- * @subtask ST-ING01-002-BE-01
- */
-
-/**
- * BulkBatchUploadController
- * Receives the calls of this epic and hands each to its service.
- * In plain words: this is the front door of the operation: it takes the request and passes it on.
- *
- * @rtm      epic EPIC-ING-01; stories US-ING01-002; workflows W1, W2, W35; frd FR-002.1, FR-002.2, FR-002.3, FR-002.4, FR-002.5; contracts API-BAT-01, API-BAT-02, API-BAT-03
  * @story    US-ING01-002
- * @contract API-BAT-01, API-BAT-02, API-BAT-03
  * @ac       AC-ING-06, AC-ING-07, AC-ING-08, AC-ING-09, AC-ING-10, AC-SEC-ING-01, AC-SEC-ING-02, AC-SEC-ING-03, AC-SEC-ING-04
+ * @contract API-BAT-01, API-BAT-02, API-BAT-03
+ * @subtask  ST-ING01-002-BE-01
  */
+
+
+import type { BulkBatchUploadService } from '@pdf/documents';
+import type { Caller } from '@pdf/tenancy';
+import type { Session } from '../../guards/access.guard';
+import { BulkBatchUploadDto as Dto } from '../../dtos/documents/bulk-batch-upload.dto';
+import { failureAnswer } from '../../http/api-failure';
+import type { ApiAnswer, ApiCall } from '../../http/api-failure';
+import type { MultipartPart } from '../../http/multipart';
+import type { GuardPort } from '../tenancy/tenant-level-configuration.controller';
+
 export class BulkBatchUploadController {
-  /**
-   * Create batch.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "create batch".
-   *
-   * @story    US-ING01-002
-   * @subtask  ST-ING01-002-BE-01
-   * @contract API-BAT-01
-   * @ac       AC-ING-06, AC-ING-07, AC-ING-08, AC-ING-09, AC-ING-10
-   * @dependencies BulkBatchUploadService.createBatch
-   * @route    POST /api/v1/batches
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  createBatch(input: unknown): unknown {
-    // TODO: Route and guards come from POST /api/v1/batches (API-BAT-01)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `createBatch` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  constructor(private readonly guard: GuardPort, private readonly service: BulkBatchUploadService) {}
+
+  /** POST /api/v1/batches (API-BAT-01), right documents:create. The body is the parts of a multipart request. */
+  createBatch(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'documents:create', async (who) => {
+      const parts = call.body as MultipartPart[] | undefined;
+      if (!Array.isArray(parts)) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: '(body)', problem: 'must be multipart/form-data' }] });
+      return { status: 202, body: { data: Dto.toCreated(await this.service.createBatch(who, Dto.fromParts(parts), call.idempotencyKey)) } };
+    });
   }
 
-  /**
-   * List batches.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "list batches".
-   *
-   * @story    US-ING01-002
-   * @subtask  ST-ING01-002-BE-01
-   * @contract API-BAT-02
-   * @ac       AC-ING-06, AC-ING-07, AC-ING-08, AC-ING-09, AC-ING-10
-   * @dependencies BulkBatchUploadService.listBatches
-   * @route    GET /api/v1/batches
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  listBatches(input: unknown): unknown {
-    // TODO: Route and guards come from GET /api/v1/batches (API-BAT-02)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `listBatches` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  /** GET /api/v1/batches (API-BAT-02), right documents:read. */
+  listBatches(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'documents:read', async (who) => {
+      const q = call.query ?? {};
+      const page = await this.service.listBatches(who, { ...q, ...(q.limit !== undefined && /^\d+$/.test(q.limit) ? { limit: Number(q.limit) } : {}) });
+      return { status: 200, body: { data: page.items.map((i) => Dto.toSummary(i)), meta: { next_cursor: page.nextCursor ?? null } } };
+    });
   }
 
-  /**
-   * Get batch.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "get batch".
-   *
-   * @story    US-ING01-002
-   * @subtask  ST-ING01-002-BE-01
-   * @contract API-BAT-03
-   * @ac       AC-ING-06, AC-ING-07, AC-ING-08, AC-ING-09, AC-ING-10
-   * @dependencies BulkBatchUploadService.getBatch
-   * @route    GET /api/v1/batches/{batch_id}
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  getBatch(input: unknown): unknown {
-    // TODO: Route and guards come from GET /api/v1/batches/{batch_id} (API-BAT-03)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `getBatch` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  /** GET /api/v1/batches/{batch_id} (API-BAT-03), right documents:read. */
+  getBatch(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'documents:read', async (who) => ({ status: 200, body: { data: Dto.toDetail(await this.service.getBatch(who, call.params)) } }));
   }
 
+  private async run(call: ApiCall, permission: string, act: (who: Caller) => Promise<ApiAnswer>): Promise<ApiAnswer> {
+    try {
+      const granted = (await this.guard.canActivate({ method: call.method, path: call.path, credential: call.credential, permission })) as Session;
+      return await act(granted);
+    } catch (e) {
+      return failureAnswer(e, call.requestId);
+    }
+  }
 }

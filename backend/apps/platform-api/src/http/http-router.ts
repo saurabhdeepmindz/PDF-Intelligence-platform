@@ -42,6 +42,7 @@ import type { LicenceManagementOnPremiseController } from '../controllers/plans-
 import type { UsageReportsExportController } from '../controllers/plans-usage/usage-reports-export.controller';
 import type { DeveloperPortalDocsController } from '../controllers/developer/developer-portal-docs.controller';
 import type { SingleFileUploadController } from '../controllers/documents/single-file-upload.controller';
+import type { BulkBatchUploadController } from '../controllers/documents/bulk-batch-upload.controller';
 import type { IngestByReferenceController } from '../controllers/documents/ingest-by-reference.controller';
 import type { ProcessingProfileSelectionController } from '../controllers/documents/processing-profile-selection.controller';
 import type { LargeFileResumableUploadController } from '../controllers/documents/large-file-resumable-upload.controller';
@@ -72,6 +73,9 @@ const MAX_BODY_BYTES = 64 * 1024;
 const DRAIN_LIMIT_BYTES = 16 * 1024 * 1024;
 /** An upload request may carry one file of up to 25 MB plus its text fields (see MAX_UPLOAD_BYTES of the documents library). */
 const MAX_UPLOAD_BODY_BYTES = 25 * 1024 * 1024 + 256 * 1024;
+/** A batch body: up to 100 MB of files (the largest tenant limit) and the fields; up to 140 parts. */
+const MAX_BATCH_BODY_BYTES = 100 * 1024 * 1024 + 512 * 1024;
+const MAX_BATCH_PARTS = 140;
 /** One part of a resumable upload is at most 8 MB (MAX_PART_BYTES of the documents library). */
 const MAX_PART_BODY_BYTES = 8 * 1024 * 1024;
 const ID = '([^/]+)';
@@ -80,10 +84,10 @@ type ConfigurationTarget = 'getCurrentTenant' | 'updateCurrentTenant' | 'createT
 type WorkspaceTarget = 'listWorkspaces' | 'createWorkspace' | 'updateWorkspace' | 'deleteWorkspace';
 type RbacTarget = 'listRoles' | 'createRole' | 'updateRole' | 'deleteRole' | 'listUsers' | 'getUser' | 'setUserRoles';
 type ProviderTarget = 'listAiProviders' | 'registerAiProvider' | 'updateAiProvider' | 'deleteAiProvider' | 'testAiProvider';
-type Target = OnboardingTarget | ConfigurationTarget | WorkspaceTarget | 'setIsolationTier' | 'setTenantKeys' | 'setTenantRegion' | 'exchangeCredentials' | RbacTarget | 'listPermissions' | 'getHostRoleMap' | 'setHostRoleMap' | 'getCurrentUser' | 'getSecuritySettings' | 'setSecuritySettings' | 'createSignedLink' | 'downloadByLink' | ProviderTarget | 'getAiRouting' | 'setAiRouting' | 'listPrompts' | 'createPromptVersion' | 'approvePromptVersion' | 'getAiCost' | 'listGoldenSets' | 'createGoldenSet' | 'runEvaluation' | 'getGuardrails' | 'setGuardrails' | 'listPipelines' | 'listProcessingProfiles' | 'ingestByReference' | 'getPipeline' | 'runPipeline' | 'configurePipeline' | 'copyPipeline' | 'listJobs' | 'getJob' | 'rerunJob' | 'cancelJob' | 'getRoutingRules' | 'setRoutingRules' | 'listJobLogs' | 'getPlatformHealth' | 'listPlans' | 'createPlan' | 'changePlan' | 'getTenantQuota' | 'setTenantQuota' | 'getUsageSummary' | 'listLicences' | 'activateLicence' | 'listStatements' | 'createUsageExport' | 'searchAuditEvents' | 'createAuditExport' | 'getProcessingAnalytics' | 'addUsageAdjustment' | 'listApplicationKeys' | 'createApplicationKey' | 'rotateApplicationKey' | 'revokeApplicationKey' | 'listOauthClients' | 'createOauthClient' | 'deleteOauthClient' | 'listApiVersions' | 'getRateLimits' | 'listPortalContent' | 'updatePortalContent' | 'createDocument' | 'getDocumentStatus' | 'updateDocumentMetadata' | 'startResumableUpload' | 'uploadPart' | 'completeResumableUpload';
+type Target = OnboardingTarget | ConfigurationTarget | WorkspaceTarget | 'setIsolationTier' | 'setTenantKeys' | 'setTenantRegion' | 'exchangeCredentials' | RbacTarget | 'listPermissions' | 'getHostRoleMap' | 'setHostRoleMap' | 'getCurrentUser' | 'getSecuritySettings' | 'setSecuritySettings' | 'createSignedLink' | 'downloadByLink' | ProviderTarget | 'getAiRouting' | 'setAiRouting' | 'listPrompts' | 'createPromptVersion' | 'approvePromptVersion' | 'getAiCost' | 'listGoldenSets' | 'createGoldenSet' | 'runEvaluation' | 'getGuardrails' | 'setGuardrails' | 'listPipelines' | 'listProcessingProfiles' | 'ingestByReference' | 'createBatch' | 'listBatches' | 'getBatch' | 'getPipeline' | 'runPipeline' | 'configurePipeline' | 'copyPipeline' | 'listJobs' | 'getJob' | 'rerunJob' | 'cancelJob' | 'getRoutingRules' | 'setRoutingRules' | 'listJobLogs' | 'getPlatformHealth' | 'listPlans' | 'createPlan' | 'changePlan' | 'getTenantQuota' | 'setTenantQuota' | 'getUsageSummary' | 'listLicences' | 'activateLicence' | 'listStatements' | 'createUsageExport' | 'searchAuditEvents' | 'createAuditExport' | 'getProcessingAnalytics' | 'addUsageAdjustment' | 'listApplicationKeys' | 'createApplicationKey' | 'rotateApplicationKey' | 'revokeApplicationKey' | 'listOauthClients' | 'createOauthClient' | 'deleteOauthClient' | 'listApiVersions' | 'getRateLimits' | 'listPortalContent' | 'updatePortalContent' | 'createDocument' | 'getDocumentStatus' | 'updateDocumentMetadata' | 'startResumableUpload' | 'uploadPart' | 'completeResumableUpload';
 /** The calls the router can reach: the two tenant controllers, side by side. */
-export type TenantCalls = Pick<TenantOnboardingController, OnboardingTarget> & Pick<TenantLevelConfigurationController, ConfigurationTarget> & Pick<SubTenantsWorkspacesController, WorkspaceTarget> & Pick<IsolationTiersController, 'setIsolationTier'> & Pick<BringYourOwnKeysModelsController, 'setTenantKeys'> & Pick<DataResidencyController, 'setTenantRegion'> & Pick<ApplicationAuthenticationController, 'exchangeCredentials'> & Pick<RoleBasedAccessControlController, RbacTarget> & Pick<FineGrainedPermissionsController, 'listPermissions'> & Pick<HostRoleMapController, 'getHostRoleMap' | 'setHostRoleMap'> & Pick<UserIdentityFederationController, 'getCurrentUser' | 'getSecuritySettings' | 'setSecuritySettings'> & Pick<SecureLinksController, 'createSignedLink' | 'downloadByLink'> & Pick<MultiProviderSupportController, ProviderTarget> & Pick<ModelRoutingFallbackController, 'getAiRouting' | 'setAiRouting'> & Pick<PromptLibraryVersioningController, 'listPrompts' | 'createPromptVersion' | 'approvePromptVersion'> & Pick<TokenCostTrackingController, 'getAiCost'> & Pick<EvaluationQualityBenchmarksController, 'listGoldenSets' | 'createGoldenSet' | 'runEvaluation'> & Pick<GuardrailsController, 'getGuardrails' | 'setGuardrails'> & Pick<PredefinedPipelinesController, 'listPipelines' | 'getPipeline' | 'runPipeline'> & Pick<ConfigurablePipelinesController, 'configurePipeline' | 'copyPipeline'> & Pick<AsynchronousJobProcessingController, 'listJobs' | 'getJob'> & Pick<ErrorHandlingRetryController, 'rerunJob'> & Pick<PrioritySchedulingController, 'cancelJob'> & Pick<ConditionalRoutingController, 'getRoutingRules' | 'setRoutingRules'> & Pick<ProcessingLogsController, 'listJobLogs'> & Pick<HealthStatusViewController, 'getPlatformHealth'> & Pick<PlansEntitlementsController, 'listPlans' | 'createPlan' | 'changePlan'> & Pick<QuotasLimitsController, 'getTenantQuota' | 'setTenantQuota'> & Pick<UsageMeteringController, 'getUsageSummary'> & Pick<LicenceManagementOnPremiseController, 'listLicences' | 'activateLicence'> & Pick<UsageReportsExportController, 'listStatements' | 'createUsageExport' | 'addUsageAdjustment'> & Pick<AuditTrailController, 'searchAuditEvents' | 'createAuditExport'> & Pick<ProcessingAnalyticsController, 'getProcessingAnalytics'> & Pick<ApiKeysOauthClientsController, 'listApplicationKeys' | 'createApplicationKey' | 'rotateApplicationKey' | 'revokeApplicationKey' | 'listOauthClients' | 'createOauthClient' | 'deleteOauthClient'> & Pick<ApiVersioningBackwardCompatibilityController, 'listApiVersions'> & Pick<IdempotencyRateLimitHeadersController, 'getRateLimits'> & Pick<DeveloperPortalDocsController, 'listPortalContent' | 'updatePortalContent'> & Pick<SingleFileUploadController, 'createDocument'> & Pick<ProcessingStatusTrackingController, 'getDocumentStatus'> & Pick<ClientSuppliedMetadataTagsController, 'updateDocumentMetadata'> & Pick<LargeFileResumableUploadController, 'startResumableUpload' | 'uploadPart' | 'completeResumableUpload'> & Pick<ProcessingProfileSelectionController, 'listProcessingProfiles'> & Pick<IngestByReferenceController, 'ingestByReference'>;
-const ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: Target; param?: string; param2?: string; upload?: 'form' | 'part' }> = [
+export type TenantCalls = Pick<TenantOnboardingController, OnboardingTarget> & Pick<TenantLevelConfigurationController, ConfigurationTarget> & Pick<SubTenantsWorkspacesController, WorkspaceTarget> & Pick<IsolationTiersController, 'setIsolationTier'> & Pick<BringYourOwnKeysModelsController, 'setTenantKeys'> & Pick<DataResidencyController, 'setTenantRegion'> & Pick<ApplicationAuthenticationController, 'exchangeCredentials'> & Pick<RoleBasedAccessControlController, RbacTarget> & Pick<FineGrainedPermissionsController, 'listPermissions'> & Pick<HostRoleMapController, 'getHostRoleMap' | 'setHostRoleMap'> & Pick<UserIdentityFederationController, 'getCurrentUser' | 'getSecuritySettings' | 'setSecuritySettings'> & Pick<SecureLinksController, 'createSignedLink' | 'downloadByLink'> & Pick<MultiProviderSupportController, ProviderTarget> & Pick<ModelRoutingFallbackController, 'getAiRouting' | 'setAiRouting'> & Pick<PromptLibraryVersioningController, 'listPrompts' | 'createPromptVersion' | 'approvePromptVersion'> & Pick<TokenCostTrackingController, 'getAiCost'> & Pick<EvaluationQualityBenchmarksController, 'listGoldenSets' | 'createGoldenSet' | 'runEvaluation'> & Pick<GuardrailsController, 'getGuardrails' | 'setGuardrails'> & Pick<PredefinedPipelinesController, 'listPipelines' | 'getPipeline' | 'runPipeline'> & Pick<ConfigurablePipelinesController, 'configurePipeline' | 'copyPipeline'> & Pick<AsynchronousJobProcessingController, 'listJobs' | 'getJob'> & Pick<ErrorHandlingRetryController, 'rerunJob'> & Pick<PrioritySchedulingController, 'cancelJob'> & Pick<ConditionalRoutingController, 'getRoutingRules' | 'setRoutingRules'> & Pick<ProcessingLogsController, 'listJobLogs'> & Pick<HealthStatusViewController, 'getPlatformHealth'> & Pick<PlansEntitlementsController, 'listPlans' | 'createPlan' | 'changePlan'> & Pick<QuotasLimitsController, 'getTenantQuota' | 'setTenantQuota'> & Pick<UsageMeteringController, 'getUsageSummary'> & Pick<LicenceManagementOnPremiseController, 'listLicences' | 'activateLicence'> & Pick<UsageReportsExportController, 'listStatements' | 'createUsageExport' | 'addUsageAdjustment'> & Pick<AuditTrailController, 'searchAuditEvents' | 'createAuditExport'> & Pick<ProcessingAnalyticsController, 'getProcessingAnalytics'> & Pick<ApiKeysOauthClientsController, 'listApplicationKeys' | 'createApplicationKey' | 'rotateApplicationKey' | 'revokeApplicationKey' | 'listOauthClients' | 'createOauthClient' | 'deleteOauthClient'> & Pick<ApiVersioningBackwardCompatibilityController, 'listApiVersions'> & Pick<IdempotencyRateLimitHeadersController, 'getRateLimits'> & Pick<DeveloperPortalDocsController, 'listPortalContent' | 'updatePortalContent'> & Pick<SingleFileUploadController, 'createDocument'> & Pick<ProcessingStatusTrackingController, 'getDocumentStatus'> & Pick<ClientSuppliedMetadataTagsController, 'updateDocumentMetadata'> & Pick<LargeFileResumableUploadController, 'startResumableUpload' | 'uploadPart' | 'completeResumableUpload'> & Pick<ProcessingProfileSelectionController, 'listProcessingProfiles'> & Pick<IngestByReferenceController, 'ingestByReference'> & Pick<BulkBatchUploadController, 'createBatch' | 'listBatches' | 'getBatch'>;
+const ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: Target; param?: string; param2?: string; upload?: 'form' | 'part' | 'batch' }> = [
   // The fixed address /tenants/current comes before /tenants/{id}, so "current" is never read as an identifier.
   { method: 'POST', pattern: /^\/api\/v1\/access\/token$/, target: 'exchangeCredentials' },
   { method: 'GET', pattern: /^\/api\/v1\/access\/permissions$/, target: 'listPermissions' },
@@ -131,6 +135,9 @@ const ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: Target; p
   { method: 'POST', pattern: /^\/api\/v1\/documents$/, target: 'createDocument', upload: 'form' },
   { method: 'POST', pattern: /^\/api\/v1\/documents\/uploads$/, target: 'startResumableUpload' },
   { method: 'POST', pattern: /^\/api\/v1\/documents\/by-reference$/, target: 'ingestByReference' },
+  { method: 'POST', pattern: /^\/api\/v1\/batches$/, target: 'createBatch', upload: 'batch' },
+  { method: 'GET', pattern: /^\/api\/v1\/batches$/, target: 'listBatches' },
+  { method: 'GET', pattern: new RegExp(`^/api/v1/batches/${ID}$`), target: 'getBatch', param: 'batch_id' },
   { method: 'PUT', pattern: new RegExp(`^/api/v1/documents/uploads/${ID}/parts/${ID}$`), target: 'uploadPart', param: 'upload_id', param2: 'part_number', upload: 'part' },
   { method: 'POST', pattern: new RegExp(`^/api/v1/documents/uploads/${ID}/complete$`), target: 'completeResumableUpload', param: 'upload_id' },
   { method: 'GET', pattern: new RegExp(`^/api/v1/documents/${ID}/status$`), target: 'getDocumentStatus', param: 'document_id' },
@@ -211,7 +218,7 @@ export class HttpRouter {
       if (!route) return this.send(res, { status: 404, body: this.failure('NOT_FOUND', 'The address was not found.', requestId) });
       const credential = this.bearer(req);
       // An upload is read only for a caller that sent a credential: the guard refuses the others before any file is read.
-      const body = method === 'GET' ? undefined : route.upload ? (credential ? await (route.upload === 'part' ? this.readPart(req) : this.readUpload(req)) : undefined) : await this.readBody(req);
+      const body = method === 'GET' ? undefined : route.upload ? (credential ? await (route.upload === 'part' ? this.readPart(req) : route.upload === 'batch' ? this.readUpload(req, MAX_BATCH_BODY_BYTES, MAX_BATCH_PARTS) : this.readUpload(req)) : undefined) : await this.readBody(req);
       const call: ApiCall = {
         method, path: url.pathname, requestId, body,
         credential, idempotencyKey: this.one(req.headers['idempotency-key']),
@@ -232,7 +239,7 @@ export class HttpRouter {
     }
   }
 
-  private find(method: string, path: string): { target: Target; id?: string; id2?: string; param?: string; param2?: string; upload?: 'form' | 'part' } | undefined {
+  private find(method: string, path: string): { target: Target; id?: string; id2?: string; param?: string; param2?: string; upload?: 'form' | 'part' | 'batch' } | undefined {
     for (const r of ROUTES) {
       const m = r.method === method ? r.pattern.exec(path) : null;
       if (m) return { target: r.target, id: m[1], id2: m[2], param: r.param, param2: r.param2, upload: r.upload };
@@ -275,18 +282,18 @@ export class HttpRouter {
     return Buffer.concat(chunks);
   }
 
-  private async readUpload(req: IncomingMessage): Promise<MultipartPart[]> {
+  private async readUpload(req: IncomingMessage, limit = MAX_UPLOAD_BODY_BYTES, maxParts?: number): Promise<MultipartPart[]> {
     const type = this.one(req.headers['content-type']) ?? '';
     if (!/^multipart\/form-data\s*;/i.test(type)) throw new BodyProblem(422, 'VALIDATION_FAILED', { name: '(body)', message: 'must be multipart/form-data' });
-    if (Number(req.headers['content-length'] ?? 0) > MAX_UPLOAD_BODY_BYTES) throw new BodyProblem(413, 'PAYLOAD_TOO_LARGE');
+    if (Number(req.headers['content-length'] ?? 0) > limit) throw new BodyProblem(413, 'PAYLOAD_TOO_LARGE');
     const chunks: Buffer[] = [];
     let size = 0;
     for await (const chunk of req) {
       size += (chunk as Buffer).length;
-      if (size > MAX_UPLOAD_BODY_BYTES) throw new BodyProblem(413, 'PAYLOAD_TOO_LARGE');
+      if (size > limit) throw new BodyProblem(413, 'PAYLOAD_TOO_LARGE');
       chunks.push(chunk as Buffer);
     }
-    try { return parseMultipart(Buffer.concat(chunks), type); } catch { throw new BodyProblem(422, 'VALIDATION_FAILED', { name: '(body)', message: 'is not a well formed multipart request' }); }
+    try { return parseMultipart(Buffer.concat(chunks), type, maxParts); } catch { throw new BodyProblem(422, 'VALIDATION_FAILED', { name: '(body)', message: 'is not a well formed multipart request' }); }
   }
 
   private failure(code: string, message: string, requestId: string, fields: unknown[] = []): unknown {

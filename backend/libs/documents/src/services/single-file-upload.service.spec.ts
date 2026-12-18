@@ -37,7 +37,7 @@ function build(status = 'active', modules: string[] = ['documents', 'workflows']
   const written: Record<string, unknown>[] = [];
   const seen = new Map<string, unknown>();
   const idempotency = { intercept: async <T>(_t: string, k: string, run: () => Promise<T>): Promise<T> => { if (!seen.has(k)) seen.set(k, await run()); return seen.get(k) as T; } };
-  const service = new SingleFileUploadService(repo, storage, jobs, { statusOf: async () => status }, new RequestValidator(), { write: async (e) => { written.push(e as unknown as Record<string, unknown>); } }, idempotency as never, { of: async () => ({ defaultProfile, maxUploadBytes: maxBytes, enabledModules: modules, duplicatePolicy: policy, reuseDuplicateResults: false, allowedHosts: [] }) }, new DuplicateDetectionService(repo));
+  const service = new SingleFileUploadService(repo, storage, jobs, { statusOf: async () => status }, new RequestValidator(), { write: async (e) => { written.push(e as unknown as Record<string, unknown>); } }, idempotency as never, { of: async () => ({ defaultProfile, maxUploadBytes: maxBytes, enabledModules: modules, duplicatePolicy: policy, reuseDuplicateResults: false, allowedHosts: [], maxBatchFiles: 20, maxBatchBytes: 50_000_000 }) }, new DuplicateDetectionService(repo));
   return { repo, storage, jobs, written, service };
 }
 

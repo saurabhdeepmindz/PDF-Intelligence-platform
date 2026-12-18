@@ -52,6 +52,7 @@ model Tenant {
   usageStatements     UsageStatement[]
   oauthClients        OauthClient[]
   documents           Document[]
+  batches             Batch[]
   documentUploads     DocumentUpload[]
   prompts             Prompt[]
   aiCalls             AiCall[]
@@ -684,6 +685,7 @@ model Document {
   contentHash    String                @map("content_hash")
   originalId     String?               @map("original_id") @db.Uuid
   sourceLocation String?               @map("source_location")
+  batchId        String?               @map("batch_id") @db.Uuid
   storageKey     String                @map("storage_key")
   jobId          String?               @map("job_id") @db.Uuid
   externalRef    String?               @map("external_ref")
@@ -698,7 +700,24 @@ model Document {
   @@index([tenantId, createdAt, id])
   @@index([tenantId, contentHash])
   @@index([tenantId, originalId])
+  @@index([tenantId, batchId])
   @@map("documents")
+}
+
+// Several documents sent together (ING-02). Each document is tracked on its own row; the batch keeps the files that were refused.
+model Batch {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId   String   @map("tenant_id") @db.Uuid
+  title      String?
+  fileCount  Int      @map("file_count")
+  totalBytes Int      @map("total_bytes")
+  refused    Json     @default("[]")
+  createdBy  String   @map("created_by") @db.Uuid
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  tenant     Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@index([tenantId, createdAt, id])
+  @@map("batches")
 }
 
 // Every change of a document status with its time (ING-09).

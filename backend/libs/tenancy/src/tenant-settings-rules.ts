@@ -26,7 +26,7 @@ import { TENANT_FIELD_RULES } from './tenant-field-rules';
 export const SETTING_NAMES = [
   'enabled_modules', 'max_console_users', 'max_documents_per_month', 'document_retention_years',
   'audit_retention_years', 'restore_window_days', 'product_name', 'main_colour', 'time_zone', 'ai_private_models_only', 'ai_cache_hours',
-  'default_profile', 'max_upload_mb', 'duplicate_policy', 'reuse_duplicate_results', 'allowed_source_hosts',
+  'default_profile', 'max_upload_mb', 'duplicate_policy', 'reuse_duplicate_results', 'allowed_source_hosts', 'max_batch_files', 'max_batch_mb',
 ] as const;
 export type SettingName = (typeof SETTING_NAMES)[number];
 export interface SettingValues {
@@ -53,6 +53,10 @@ export interface SettingValues {
   reuse_duplicate_results: boolean;
   /** The web hosts a document may be fetched from, separated by commas (a name, or *.name for every sub-domain); empty means none. */
   allowed_source_hosts: string;
+  /** The most files one batch may hold (a ZIP file counts the files inside it). */
+  max_batch_files: number;
+  /** The largest total size of one batch, in megabytes. */
+  max_batch_mb: number;
 }
 
 export const KNOWN_MODULES = ['documents', 'search', 'ai', 'comparison', 'workflows', 'analytics'] as const;
@@ -75,6 +79,8 @@ export const PLATFORM_DEFAULTS: Readonly<SettingValues> = Object.freeze({
   duplicate_policy: 'allow',
   reuse_duplicate_results: false,
   allowed_source_hosts: '',
+  max_batch_files: 20,
+  max_batch_mb: 50,
 });
 
 const SCALARS: Readonly<Record<string, FieldRule>> = {
@@ -93,6 +99,8 @@ const SCALARS: Readonly<Record<string, FieldRule>> = {
   duplicate_policy: { type: 'enum', values: ['allow', 'refuse', 'new_version', 'link'], optional: true },
   reuse_duplicate_results: { type: 'bool', optional: true },
   allowed_source_hosts: { type: 'string', min: 1, max: 1000, pattern: /^[A-Za-z0-9*., -]+$/, optional: true },
+  max_batch_files: { type: 'int', min: 1, max: 100, optional: true },
+  max_batch_mb: { type: 'int', min: 1, max: 100, optional: true },
 };
 /** API-TEN-10 body (own tenant) and API-TEN-04 body (any tenant, adds `name`). Lists are checked by hand: the validator reads scalars. */
 export const SETTINGS_FIELD_RULES = { patch: SCALARS, patchWithName: { ...SCALARS, name: { ...TENANT_FIELD_RULES.create.name, optional: true } } as Readonly<Record<string, FieldRule>> };

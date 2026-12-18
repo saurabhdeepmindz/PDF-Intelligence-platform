@@ -39,7 +39,7 @@ function build(answer: Buffer | FetchFailure | Error = PDF, hosts: string[] = ['
   const fetcher: DocumentFetcherPort = { fetch: async (r) => { calls.push({ url: String(r.url), token: r.token, maxBytes: r.maxBytes }); if (answer instanceof Error) throw answer; return answer; } };
   const idempotency = { intercept: async <T>(_t: string, _k: string, run: () => Promise<T>): Promise<T> => run() };
   const service = new IngestByReferenceService(repo, repo, storage, jobs, fetcher, { statusOf: async () => 'active' }, new RequestValidator(), { write: async (e) => { written.push(e as unknown as Record<string, unknown>); } }, idempotency as never,
-    { of: async () => ({ defaultProfile: 'extract_and_structure', maxUploadBytes: 1000, enabledModules: ['documents'], duplicatePolicy: policy, reuseDuplicateResults: false, allowedHosts: hosts }) }, new DuplicateDetectionService(repo));
+    { of: async () => ({ defaultProfile: 'extract_and_structure', maxUploadBytes: 1000, enabledModules: ['documents'], duplicatePolicy: policy, reuseDuplicateResults: false, allowedHosts: hosts, maxBatchFiles: 20, maxBatchBytes: 50_000_000 }) }, new DuplicateDetectionService(repo));
   return { repo, storage, jobs, written, calls, service };
 }
 

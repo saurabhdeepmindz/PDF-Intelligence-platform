@@ -26,7 +26,7 @@ import type { DuplicateDetectionService } from './duplicate-detection.service';
 
 /** `duplicateOf` names the first identical document of the tenant; `linked` is true when the upload was linked to it and nothing new was kept. */
 export interface UploadResult { document: DocumentRow; jobId: string; duplicateOf?: string; linked?: boolean }
-export interface Intake { fields: DocumentFields & { profile: string }; name: string; bytes: Buffer; sourceLocation?: string }
+export interface Intake { fields: DocumentFields & { profile: string }; name: string; bytes: Buffer; sourceLocation?: string; batchId?: string }
 
 export class DocumentIntake {
   constructor(
@@ -52,7 +52,7 @@ export class DocumentIntake {
     const storageKey = await this.storage.put(caller.tenantId, id, input.bytes);
     let row: DocumentRow;
     try {
-      row = await this.repo.save({ id, tenantId: caller.tenantId, title: ok.title, description: ok.description, externalRef: ok.externalRef, owner: ok.owner, tags: ok.tags, metadata: ok.metadata, profile: ok.profile, originalName: safeName(input.name), contentType: 'application/pdf', sizeBytes: input.bytes.length, contentHash: hash, storageKey, createdBy: caller.userId, sourceLocation: input.sourceLocation, ...(verdict.kind === 'version' ? { originalId: verdict.originalId, version: verdict.version } : {}) });
+      row = await this.repo.save({ id, tenantId: caller.tenantId, title: ok.title, description: ok.description, externalRef: ok.externalRef, owner: ok.owner, tags: ok.tags, metadata: ok.metadata, profile: ok.profile, originalName: safeName(input.name), contentType: 'application/pdf', sizeBytes: input.bytes.length, contentHash: hash, storageKey, createdBy: caller.userId, sourceLocation: input.sourceLocation, batchId: input.batchId, ...(verdict.kind === 'version' ? { originalId: verdict.originalId, version: verdict.version } : {}) });
     } catch (e) {
       await this.storage.remove(storageKey);
       throw e;

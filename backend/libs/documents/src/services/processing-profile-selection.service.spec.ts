@@ -19,7 +19,7 @@ import { ProcessingProfileSelectionService } from './processing-profile-selectio
 
 const TA = { userId: 'u1', tenantId: 'tenant-a', role: 'A4' };
 const ADMIN = { userId: 'admin-1', tenantId: 'platform', role: 'A3' };
-const settings = (modules: string[], defaultProfile = 'extract_and_structure') => ({ of: async () => ({ defaultProfile, maxUploadBytes: 1, enabledModules: modules, duplicatePolicy: 'allow' as const, reuseDuplicateResults: false, allowedHosts: [] }) });
+const settings = (modules: string[], defaultProfile = 'extract_and_structure') => ({ of: async () => ({ defaultProfile, maxUploadBytes: 1, enabledModules: modules, duplicatePolicy: 'allow' as const, reuseDuplicateResults: false, allowedHosts: [], maxBatchFiles: 20, maxBatchBytes: 50_000_000 }) });
 
 describe('listProcessingProfiles (API-PIP-06)', () => {
   it('lists the six ready-made profiles, with extract only and extract and AI structure among them', async () => {

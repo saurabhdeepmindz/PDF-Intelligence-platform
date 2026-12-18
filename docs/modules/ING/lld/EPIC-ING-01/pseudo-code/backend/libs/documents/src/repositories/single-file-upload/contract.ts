@@ -27,7 +27,7 @@ import type { DocumentStatus, MetadataValue } from '../../document-rules';
 export interface DocumentRow {
   id: string; tenantId: string; title: string; description?: string; tags: string[]; metadata: Record<string, MetadataValue>;
   profile: string; externalRef?: string; owner?: string; status: DocumentStatus; statusReason?: string; version: number; originalName: string; contentType: string; sizeBytes: number;
-  contentHash: string; storageKey: string; jobId?: string; originalId?: string; sourceLocation?: string; createdBy: string; createdAt: Date; updatedAt: Date;
+  contentHash: string; storageKey: string; jobId?: string; originalId?: string; sourceLocation?: string; batchId?: string; createdBy: string; createdAt: Date; updatedAt: Date;
 }
 export interface NewDocument {
   id: string; tenantId: string; title: string; description?: string; tags: string[]; metadata: Record<string, MetadataValue>; profile: string; externalRef?: string; owner?: string;
@@ -36,6 +36,8 @@ export interface NewDocument {
   originalId?: string; version?: number;
   /** The address the document was fetched from, without query or credential. */
   sourceLocation?: string;
+  /** The batch this document was sent in. */
+  batchId?: string;
 }
 
 export interface SingleFileUploadRepository {

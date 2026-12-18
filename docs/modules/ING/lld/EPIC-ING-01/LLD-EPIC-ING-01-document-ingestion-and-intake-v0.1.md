@@ -574,3 +574,16 @@ Stories US-ING01-008 (duplicates) and US-ING01-004 (by reference) added a shared
 | Columns original_id and source_location | Version group and fetch source | AC-ING-18, AC-ING-37 |
 | Routes | POST /documents/by-reference; right documents:create | API-DOC-05 |
 | Not built here | Reuse of results, other sources | Later |
+
+### 13.6 Release R31, Sprint S60; 14 Dec 2026
+
+Story US-ING01-002 (batches) added a table, a column, a strict ZIP reader and three routes.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| BulkBatchUploadService | Create from files or ZIP, per-file outcome, list, get with file status and counts | AC-ING-06, AC-ING-07, AC-ING-08, AC-ING-09, AC-ING-10 |
+| Table batches; column documents.batch_id | The batch and its documents | AC-ING-07, AC-ING-08 |
+| ZIP reader | Strict reader with size and entry limits | AC-ING-06, AC-SEC-ING-02 |
+| Tenant settings max_batch_files, max_batch_mb | Limits of one batch | AC-ING-10 |
+| Routes | POST /batches (documents:create); GET /batches and GET /batches/{id} (documents:read) | API-BAT-01, API-BAT-02, API-BAT-03 |
+| Not built here | Streaming, batch cancel or retry | Later |

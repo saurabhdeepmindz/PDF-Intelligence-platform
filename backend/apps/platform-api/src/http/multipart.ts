@@ -22,7 +22,7 @@ const MAX_HEADER_BYTES = 8 * 1024;
 const CRLF2 = Buffer.from('\r\n\r\n');
 
 /** Splits the body on its boundary. Throws MULTIPART_INVALID when the body is not well formed. */
-export function parseMultipart(body: Buffer, contentType: string): MultipartPart[] {
+export function parseMultipart(body: Buffer, contentType: string, maxParts: number = MAX_PARTS): MultipartPart[] {
   const m = /boundary=(?:"([^"\r\n]{1,70})"|([^;\s]{1,70}))/i.exec(contentType);
   const boundary = m?.[1] ?? m?.[2];
   if (!boundary) throw new Error('MULTIPART_INVALID');
@@ -36,7 +36,7 @@ export function parseMultipart(body: Buffer, contentType: string): MultipartPart
     if (body.subarray(after, after + 2).toString('latin1') !== '\r\n') throw new Error('MULTIPART_INVALID');
     const next = body.indexOf(Buffer.concat([Buffer.from('\r\n'), delim]), after + 2);
     if (next < 0) throw new Error('MULTIPART_INVALID');
-    if (parts.length >= MAX_PARTS) throw new Error('MULTIPART_INVALID');
+    if (parts.length >= maxParts) throw new Error('MULTIPART_INVALID');
     parts.push(onePart(body.subarray(after + 2, next)));
     at = next + 2;
   }
