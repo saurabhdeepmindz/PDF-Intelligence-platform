@@ -19,6 +19,7 @@
 import { createHash } from 'node:crypto';
 import type { FieldProblem, FieldRule, RequestValidator } from '@pdf/security';
 import { PROFILE_CODES, profileAllowed } from '@pdf/tenancy';
+import type { DuplicatePolicy } from './duplicate-rules';
 
 export const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
 export const MAX_TITLE = 200;
@@ -35,7 +36,7 @@ export type DocumentStatus = (typeof DOCUMENT_STATUSES)[number];
 export const PROFILES = PROFILE_CODES;
 
 /** What the tenant settings say about uploads. */
-export interface IngestionSettings { defaultProfile: string; maxUploadBytes: number; enabledModules: readonly string[] }
+export interface IngestionSettings { defaultProfile: string; maxUploadBytes: number; enabledModules: readonly string[]; duplicatePolicy: DuplicatePolicy; reuseDuplicateResults: boolean; allowedHosts: readonly string[] }
 
 /** The profile an upload runs: the one asked for, else the tenant default; a profile the tenant may not use is refused with a plain reason. */
 export function resolveProfile(requested: string | undefined, s: IngestionSettings): string {

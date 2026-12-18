@@ -27,11 +27,15 @@ import type { DocumentStatus, MetadataValue } from '../../document-rules';
 export interface DocumentRow {
   id: string; tenantId: string; title: string; description?: string; tags: string[]; metadata: Record<string, MetadataValue>;
   profile: string; externalRef?: string; owner?: string; status: DocumentStatus; statusReason?: string; version: number; originalName: string; contentType: string; sizeBytes: number;
-  contentHash: string; storageKey: string; jobId?: string; createdBy: string; createdAt: Date; updatedAt: Date;
+  contentHash: string; storageKey: string; jobId?: string; originalId?: string; sourceLocation?: string; createdBy: string; createdAt: Date; updatedAt: Date;
 }
 export interface NewDocument {
   id: string; tenantId: string; title: string; description?: string; tags: string[]; metadata: Record<string, MetadataValue>; profile: string; externalRef?: string; owner?: string;
   originalName: string; contentType: string; sizeBytes: number; contentHash: string; storageKey: string; createdBy: string;
+  /** Set when the file is stored as a new version of an earlier identical file: the first document of the group and this version number. */
+  originalId?: string; version?: number;
+  /** The address the document was fetched from, without query or credential. */
+  sourceLocation?: string;
 }
 
 export interface SingleFileUploadRepository {
@@ -41,6 +45,10 @@ export interface SingleFileUploadRepository {
   exists(tenantId: string, id: string): Promise<boolean>;
   /** Notes the job and moves the document from Uploaded to Queued. */
   markQueued(tenantId: string, id: string, jobId: string): Promise<DocumentRow | undefined>;
+  /** The earliest document of this tenant that is not removed and holds exactly this content; documents of other tenants are never looked at. */
+  findByHash(tenantId: string, contentHash: string): Promise<DocumentRow | undefined>;
+  /** The highest version number in the group of this first document (1 when it stands alone). */
+  latestVersion(tenantId: string, originalId: string): Promise<number>;
   /** Soft delete. */
   remove(tenantId: string, id: string): Promise<void>;
 }

@@ -16,6 +16,7 @@
  */
 
 
+import { DuplicateDetectionService } from './duplicate-detection.service';
 import { createHash, randomUUID } from 'node:crypto';
 import { RequestValidator } from '@pdf/security';
 import { FakeJobStart, InMemoryDocuments, InMemoryStorage } from '../testing/in-memory-documents';
@@ -35,7 +36,7 @@ const slice = (n: number) => BODY.subarray((n - 1) * PART, Math.min(n * PART, BO
 const code = (p: Promise<unknown>) => p.then(() => 'OK', (e: Error) => e.message);
 const fieldsOf = (p: Promise<unknown>) => p.then(() => [], (e: { fields?: { field: string }[] }) => (e.fields ?? []).map((f) => f.field));
 
-function build(limit = 1_000_000_000) {
+function build(limit = 1_000_000_000, policy: 'allow' | 'refuse' | 'new_version' | 'link' = 'allow') {
   const docs = new InMemoryDocuments();
   const uploads = new InMemoryUploads();
   const storage = new InMemoryStorage();
@@ -44,7 +45,7 @@ function build(limit = 1_000_000_000) {
   const seen = new Map<string, unknown>();
   const idempotency = { intercept: async <T>(_t: string, k: string, run: () => Promise<T>): Promise<T> => { if (!seen.has(k)) seen.set(k, await run()); return seen.get(k) as T; } };
   let now = new Date('2026-12-17T10:00:00Z');
-  const service = new LargeFileResumableUploadService(uploads, docs, storage, jobs, { of: async () => ({ defaultProfile: 'extract_and_structure', maxUploadBytes: limit, enabledModules: ['documents', 'workflows'] }) }, { statusOf: async () => 'active' }, new RequestValidator(), { write: async (e) => { written.push(e as unknown as Record<string, unknown>); } }, idempotency as never, () => now);
+  const service = new LargeFileResumableUploadService(uploads, docs, storage, jobs, { of: async () => ({ defaultProfile: 'extract_and_structure', maxUploadBytes: limit, enabledModules: ['documents', 'workflows'], duplicatePolicy: policy, reuseDuplicateResults: false, allowedHosts: [] }) }, { statusOf: async () => 'active' }, new RequestValidator(), { write: async (e) => { written.push(e as unknown as Record<string, unknown>); } }, idempotency as never, new DuplicateDetectionService(docs), () => now);
   return { docs, uploads, storage, jobs, written, service, advance: (ms: number) => { now = new Date(now.getTime() + ms); } };
 }
 async function started(s: ReturnType<typeof build>, over: object = {}) {
@@ -201,5 +202,34 @@ describe('expireStale', () => {
     expect(s.uploads.rows.map((r) => r.status)).toEqual(['expired', 'expired', 'open']);
     expect(s.storage.files.size).toBe(0);
     expect(await s.service.expireStale()).toBe(0);
+  });
+});
+
+describe('duplicates at the end of a resumable upload (US-ING01-008)', () => {
+  async function finish(s: ReturnType<typeof build>) {
+    const u = await started(s);
+    for (const n of [1, 2, 3]) await s.service.uploadPart(TA, { upload_id: u.uploadId, part_number: n }, slice(n));
+    return s.service.completeResumableUpload(TA, { upload_id: u.uploadId });
+  }
+  it('refuse stops the second upload and removes the joined file', async () => {
+    const s = build(1_000_000_000, 'refuse');
+    const first = await finish(s);
+    expect(await code(finish(s))).toBe('DUPLICATE_DOCUMENT');
+    expect(s.docs.rows).toHaveLength(1);
+    expect([...s.storage.files.keys()].filter((k) => !k.includes('/uploads/'))).toEqual([first.document.storageKey]);
+  });
+  it('link closes the upload and answers with the first document', async () => {
+    const s = build(1_000_000_000, 'link');
+    const first = await finish(s);
+    const second = await finish(s);
+    expect(second).toMatchObject({ linked: true, duplicateOf: first.document.id });
+    expect(s.docs.rows).toHaveLength(1);
+    expect(s.uploads.rows[1]).toMatchObject({ status: 'completed', documentId: first.document.id });
+  });
+  it('new_version numbers the second document as version 2', async () => {
+    const s = build(1_000_000_000, 'new_version');
+    const first = await finish(s);
+    const second = await finish(s);
+    expect(second.document).toMatchObject({ version: 2, originalId: first.document.id });
   });
 });

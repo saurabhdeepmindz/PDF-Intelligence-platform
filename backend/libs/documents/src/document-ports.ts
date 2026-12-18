@@ -39,4 +39,12 @@ export interface JobStartPort {
   start(caller: Caller, documentId: string, profile: string, key?: string): Promise<{ jobId: string }>;
 }
 
+/** A fetch that did not give a file. `reason` is plain words for the caller and holds no address, token or system detail. */
+export class FetchFailure extends Error {
+  constructor(readonly reason: string) { super('FETCH_FAILED'); }
+}
+
+/** Fetches the bytes of a document from a web address. The token, when given, is sent to that address only. */
+export interface DocumentFetcherPort { fetch(request: { url: URL; token?: string; maxBytes: number }): Promise<Buffer> }
+
 export interface TenantStatusPort { statusOf(tenantId: string): Promise<string | undefined> }

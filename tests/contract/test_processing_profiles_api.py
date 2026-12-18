@@ -70,7 +70,7 @@ def test_TC_ING01_007_C06_the_duplicate_choice_is_stored_and_only_known_values_a
     ing = api.as_tenant(t, "GET", CURRENT).json()["data"]["settings"]["ingestion"]
     assert ing["duplicate_policy"] == "allow" and ing["reuse_duplicate_results"] is False
     r = api.as_tenant(t, "PATCH", CURRENT, {"duplicate_policy": "refuse", "reuse_duplicate_results": True})
-    assert r.json()["data"]["settings"]["ingestion"] == {"default_profile": "extract_and_structure", "max_upload_mb": 100, "duplicate_policy": "refuse", "reuse_duplicate_results": True}
+    assert r.json()["data"]["settings"]["ingestion"] == {"default_profile": "extract_and_structure", "max_upload_mb": 100, "duplicate_policy": "refuse", "reuse_duplicate_results": True, "allowed_source_hosts": ""}
     err = assert_error(api.as_tenant(t, "PATCH", CURRENT, {"duplicate_policy": "keep_both", "default_profile": "secret"}), 422, "VALIDATION_FAILED")
     assert {f["name"] for f in err["fields"]} == {"duplicate_policy", "default_profile"}
 

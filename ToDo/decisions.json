@@ -2898,6 +2898,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-208",
+   "kind": "decision",
+   "title": "S59 = US-ING01-008 and US-ING01-004: duplicate default allow, link answers with the first document, tenant list of allowed fetch hosts, web addresses only, 20 second fetch limit",
+   "detail": "Taken as safe default; KCHSL to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "ING",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

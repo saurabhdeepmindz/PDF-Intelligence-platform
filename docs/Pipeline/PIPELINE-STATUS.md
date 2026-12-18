@@ -1,13 +1,13 @@
 # Pipeline status - PDF Intelligence Platform
 
-Made 2026-12-16. Done 36 of 50 steps; planned or in progress 2. Next step: -.
+Made 2026-12-18. Done 36 of 50 steps; planned or in progress 2. Next step: -.
 
 Legend: ✔ done, ◐ in progress (waiting for confirmation), ○ planned, ● in that run (not done yet), ⏸ deferred, n/a not applicable, – not in any run yet.
 
 | Step | Phase | Skill | Version | Status | RUN-001 | RUN-002 |
 |---|---|---|---|---|---|---|
 | S38 | 0 | setup-project-docs | v1.2 | ✔ Done | ✔ |  |
-| S50 | 0 | publish-releases-site | v1.2.1 | – Not in a run yet |  |  |
+| S50 | 0 | publish-releases-site | v1.4 | – Not in a run yet |  |  |
 | S01 | A | frd-from-transcript-v2 | v2.6 | ✔ Done | ✔ |  |
 | S02 | A | screen-mockups | v1.4.0 | ✔ Done | ✔ |  |
 | S03 | A | create-hld | v2.6 | ✔ Done | ✔ |  |
@@ -49,7 +49,7 @@ Legend: ✔ done, ◐ in progress (waiting for confirmation), ○ planned, ● i
 | S32 | F | analyse-defect-trends | v1.0 | – Not in a run yet |  |  |
 | S33 | F | merge-accepted-fixes | v1.0 | – Not in a run yet |  |  |
 | S45 | F | create-runbook (placeholder) | v0.1 | – Not in a run yet |  |  |
-| S34 | F | publish-releases-site | v1.2.1 | – Not in a run yet |  |  |
+| S34 | F | publish-releases-site | v1.4 | – Not in a run yet |  |  |
 | S35 | G | frd-from-transcript-v2 | v2.6 | – Not in a run yet |  |  |
 | S36 | U | prompt-architect | - | – Not in a run yet |  |  |
 | S46 | U | create-status-report (placeholder) | v0.1 | – Not in a run yet |  |  |

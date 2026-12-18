@@ -79,4 +79,22 @@ describeWithDatabase('PrismaSingleFileUploadRepository', () => {
     await expect(repo.save(doc(t1, { title: '' }))).rejects.toThrow();
     await expect(repo.save(doc(t1, { contentHash: 'xyz' }))).rejects.toThrow();
   });
+
+  it('finds the earliest identical document of the same tenant only, and counts versions of a group', async () => {
+    const hash = 'd'.repeat(63) + 'e';
+    const first = doc(t1, { contentHash: hash });
+    await repo.save(first);
+    const v2 = doc(t1, { contentHash: hash, originalId: first.id, version: 2 });
+    await repo.save(v2);
+    await repo.save(doc(t2, { contentHash: hash }));
+    expect((await repo.findByHash(t1, hash))?.id).toBe(first.id);
+    expect((await repo.findByHash(t2, hash))?.tenantId).toBe(t2);
+    expect(await repo.findByHash(t1, 'f'.repeat(64))).toBeUndefined();
+    expect(await repo.latestVersion(t1, first.id)).toBe(2);
+    expect(await repo.find(t1, v2.id)).toMatchObject({ version: 2, originalId: first.id });
+    await repo.remove(t1, v2.id);
+    expect(await repo.latestVersion(t1, first.id)).toBe(1);
+    await repo.remove(t1, first.id);
+    expect(await repo.findByHash(t1, hash)).toBeUndefined();
+  });
 });

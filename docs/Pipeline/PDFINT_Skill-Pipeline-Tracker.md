@@ -1,13 +1,13 @@
 # Skill pipeline tracker: PDF Intelligence Platform
 
-Updated 2026-12-16 · skills root `D:\Saurabh Verma\NewPresales\Skills\Project-Skills` · plan agreed
+Updated 2026-12-18 · skills root `D:\Saurabh Verma\NewPresales\Skills\Project-Skills` · plan agreed
 
 Status counts: Done 36, Not started 12, In progress 2
 
 | # | Step | Skill | Status | Ran | Latest | Version check | Location of skill file |
 |---|---|---|---|---|---|---|---|
 | S38 | Project docs folder tree, README per folder, sprint rules (docs/ in lowercase) | setup-project-docs | Done | 1.2 | 1.2 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\setup-project-docs\SKILL.md` |
-| S50 | Documents site on Vercel: SOW-HTML folder, StartStopScript deploy scripts, site-sections.json. Set up once at the start; after every later step that makes or changes a document, run StartStopScript\start-vercel.bat rebuild so the latest version is live | publish-releases-site | Not started | - | 1.2.1 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\publish-releases-site\SKILL.md` |
+| S50 | Documents site on Vercel: SOW-HTML folder, StartStopScript deploy scripts, site-menu.json (the left menu of the landing page). Set up once at the start; ask the owner which sets are for the customer (items marked internal wait for approval); after every later step that makes or changes a document, run StartStopScript\start-vercel.bat rebuild so the latest version is live | publish-releases-site | Not started | - | 1.4 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\publish-releases-site\SKILL.md` |
 | S01 | FRD, information architecture, workflows and wireframe data (from transcripts or source documents) | frd-from-transcript-v2 | Done | 2.5 | 2.6 | Re-run advised (ran v2.5, latest v2.6) | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\FRD-Template\frd-from-transcript-v2\SKILL.md` |
 | S02 | Role-wise wireframes and clickable screen mock-ups with customer queries | screen-mockups | Done | 1.4.0 | 1.4.0 | Current | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\screen-mockups\SKILL.md` |
 | S03 | High-Level Design (Markdown, Word, HTML site) | create-hld | Done | 2.4 | 2.6 | Re-run advised (ran v2.4, latest v2.6) | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-hld\SKILL.md` |
@@ -49,7 +49,7 @@ Status counts: Done 36, Not started 12, In progress 2
 | S32 | Defect trend analysis | analyse-defect-trends | Not started | - | 1.0 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\analyse-defect-trends\SKILL.md` |
 | S33 | Merge accepted fixes | merge-accepted-fixes | Not started | - | 1.0 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\merge-accepted-fixes\SKILL.md` |
 | S45 | Runbook: run locally, deploy, operate, recover (placeholder skill, content to be defined) | create-runbook | Not started | - | 0.1 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-runbook\SKILL.md` |
-| S34 | Publish the releases site | publish-releases-site | Not started | - | 1.2.1 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\publish-releases-site\SKILL.md` |
+| S34 | Publish the releases site (a menu item of the documents site; run build_releases_site.py, then start-vercel.bat rebuild) | publish-releases-site | Not started | - | 1.4 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\publish-releases-site\SKILL.md` |
 | S35 | Final Word FRD (stays last) | frd-from-transcript-v2 | Not started | - | 2.6 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\FRD-Template\frd-from-transcript-v2\SKILL.md` |
 | S36 | Build prompt for a Claude Code session | prompt-architect | Not started | - | - | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\prompt-architect\SKILL.md` |
 | S46 | Project status report (placeholder skill, content to be defined) | create-status-report | Not started | - | 0.1 | - | `D:\Saurabh Verma\NewPresales\Skills\Project-Skills\create-status-report\SKILL.md` |

@@ -8,3 +8,4 @@ Map only; the results live with the sprint and the release. One row per story: r
 | R29 | S56 | US-ING01-009 | [Sprint S56 summary, 14 Dec 2026](../../../releases/R29/sprints/S56/test-results/summary.md) |
 | R30 | S57 | US-ING01-003 | [Sprint S57 summary, 14 Dec 2026](../../../releases/R30/sprints/S57/test-results/summary.md) |
 | R30 | S58 | US-ING01-007 | [Sprint S58 summary, 14 Dec 2026](../../../releases/R30/sprints/S58/test-results/summary.md) |
+| R31 | S59 | US-ING01-008 | [Sprint S59 summary, 14 Dec 2026](../../../releases/R31/sprints/S59/test-results/summary.md) |

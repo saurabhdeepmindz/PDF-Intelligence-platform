@@ -35,6 +35,6 @@ export class LargeFileResumableUploadDto {
   }
 
   static toAccepted(a: AcceptedView): Record<string, unknown> {
-    return SingleFileUploadDto.toAccepted({ document: a.document, jobId: a.jobId });
+    return SingleFileUploadDto.toAccepted({ document: a.document, jobId: a.jobId, duplicateOf: a.duplicateOf, linked: a.linked });
   }
 }

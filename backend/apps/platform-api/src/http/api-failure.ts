@@ -89,6 +89,7 @@ const KNOWN: Record<string, { status: number; code: string; message: string; fie
   LICENCE_UNAVAILABLE: { status: 503, code: 'LICENCE_UNAVAILABLE', message: 'Licence keys cannot be checked on this installation yet.' },
   NO_STATEMENTS: { status: 422, code: 'NO_STATEMENTS', message: 'No usage statement exists for this month yet.', field: { name: 'period', message: 'has no statements yet' } },
   UPLOAD_EXPIRED: { status: 410, code: 'UPLOAD_EXPIRED', message: 'The upload ran out of time and was cancelled; start it again.' },
+  DUPLICATE_DOCUMENT: { status: 409, code: 'DUPLICATE_DOCUMENT', message: 'A document with identical content already exists for this tenant.' },
   UPLOAD_LIMIT: { status: 422, code: 'UPLOAD_LIMIT_REACHED', message: 'The tenant already has the most open uploads allowed; finish or wait for one to end.' },
   PAYLOAD_TOO_LARGE: { status: 413, code: 'PAYLOAD_TOO_LARGE', message: 'The request is too large.' },
   CLIENT_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The OAuth client was not found.' },

@@ -16,6 +16,7 @@
  */
 
 
+import { DuplicateDetectionService } from './duplicate-detection.service';
 import { RequestValidator } from '@pdf/security';
 import { FakeJobStart, InMemoryDocuments, InMemoryStorage } from '../testing/in-memory-documents';
 import { SingleFileUploadService } from './single-file-upload.service';
@@ -29,14 +30,14 @@ const GOOD = { fields: { title: 'Q3 report', description: 'Quarterly numbers', t
 const code = (p: Promise<unknown>) => p.then(() => 'OK', (e: Error) => e.message);
 const fieldsOf = (p: Promise<unknown>) => p.then(() => [], (e: { fields?: { field: string }[] }) => (e.fields ?? []).map((f) => f.field));
 
-function build(status = 'active', modules: string[] = ['documents', 'workflows'], maxBytes = 25 * 1024 * 1024, defaultProfile = 'extract_and_structure') {
+function build(status = 'active', modules: string[] = ['documents', 'workflows'], maxBytes = 25 * 1024 * 1024, defaultProfile = 'extract_and_structure', policy: 'allow' | 'refuse' | 'new_version' | 'link' = 'allow') {
   const repo = new InMemoryDocuments();
   const storage = new InMemoryStorage();
   const jobs = new FakeJobStart();
   const written: Record<string, unknown>[] = [];
   const seen = new Map<string, unknown>();
   const idempotency = { intercept: async <T>(_t: string, k: string, run: () => Promise<T>): Promise<T> => { if (!seen.has(k)) seen.set(k, await run()); return seen.get(k) as T; } };
-  const service = new SingleFileUploadService(repo, storage, jobs, { statusOf: async () => status }, new RequestValidator(), { write: async (e) => { written.push(e as unknown as Record<string, unknown>); } }, idempotency as never, { of: async () => ({ defaultProfile, maxUploadBytes: maxBytes, enabledModules: modules }) });
+  const service = new SingleFileUploadService(repo, storage, jobs, { statusOf: async () => status }, new RequestValidator(), { write: async (e) => { written.push(e as unknown as Record<string, unknown>); } }, idempotency as never, { of: async () => ({ defaultProfile, maxUploadBytes: maxBytes, enabledModules: modules, duplicatePolicy: policy, reuseDuplicateResults: false, allowedHosts: [] }) }, new DuplicateDetectionService(repo));
   return { repo, storage, jobs, written, service };
 }
 
@@ -118,5 +119,54 @@ describe('processing profile and tenant limits (API-PIP-06, tenant settings)', (
   it('applies the size limit of the tenant when it is lower than the platform limit', async () => {
     const s = build('active', ['documents'], 10);
     expect(await code(s.service.createDocument(TA, GOOD))).toBe('PAYLOAD_TOO_LARGE');
+  });
+});
+
+describe('duplicates (US-ING01-008)', () => {
+  const again = (s: ReturnType<typeof build>, who = TA) => s.service.createDocument(who, GOOD);
+  it('allow keeps both and tells the caller the number of the first document', async () => {
+    const s = build();
+    const first = await again(s);
+    const second = await again(s);
+    expect(second.duplicateOf).toBe(first.document.id);
+    expect(second.document.id).not.toBe(first.document.id);
+    expect(first.duplicateOf).toBeUndefined();
+    expect(s.jobs.started).toHaveLength(2);
+  });
+  it('refuse stops the second upload, keeps nothing and writes the refusal', async () => {
+    const s = build('active', ['documents'], 25 * 1024 * 1024, 'extract_and_structure', 'refuse');
+    const first = await again(s);
+    const failure = await again(s).catch((e) => e as Error & { hint?: string });
+    expect((failure as Error).message).toBe('DUPLICATE_DOCUMENT');
+    expect((failure as { hint?: string }).hint).toContain(first.document.id);
+    expect(s.repo.rows).toHaveLength(1);
+    expect(s.storage.files.size).toBe(1);
+    expect(s.written.at(-1)).toMatchObject({ action: 'document.refused', result: 'refused', detail: { code: 'DUPLICATE_DOCUMENT' } });
+  });
+  it('new_version stores the file as the next version of the first document', async () => {
+    const s = build('active', ['documents'], 25 * 1024 * 1024, 'extract_and_structure', 'new_version');
+    const first = await again(s);
+    const second = await again(s);
+    const third = await again(s);
+    expect(second.document).toMatchObject({ version: 2, originalId: first.document.id });
+    expect(third.document).toMatchObject({ version: 3, originalId: first.document.id });
+    expect(third.duplicateOf).toBe(first.document.id);
+  });
+  it('link keeps nothing new and answers with the first document', async () => {
+    const s = build('active', ['documents'], 25 * 1024 * 1024, 'extract_and_structure', 'link');
+    const first = await again(s);
+    const second = await again(s);
+    expect(second).toMatchObject({ linked: true, duplicateOf: first.document.id });
+    expect(second.document.id).toBe(first.document.id);
+    expect(s.repo.rows).toHaveLength(1);
+    expect(s.jobs.started).toHaveLength(1);
+    expect(s.written.at(-1)).toMatchObject({ action: 'document.duplicate_linked' });
+  });
+  it('never compares documents of different tenants', async () => {
+    const s = build('active', ['documents'], 25 * 1024 * 1024, 'extract_and_structure', 'refuse');
+    await again(s);
+    const other = await s.service.createDocument({ ...TA, tenantId: 'tenant-b', userId: 'tb-1' }, GOOD);
+    expect(other.duplicateOf).toBeUndefined();
+    expect(other.document.tenantId).toBe('tenant-b');
   });
 });

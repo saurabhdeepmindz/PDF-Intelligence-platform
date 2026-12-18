@@ -26,11 +26,11 @@ import type { Prisma, PrismaClient } from '@pdf/db';
 import type { DocumentStatus, MetadataValue } from '../../document-rules';
 import type { DocumentRow, NewDocument, SingleFileUploadRepository } from './contract';
 
-type Data = { id: string; tenantId: string; title: string; description: string | null; tags: string[]; metadata: unknown; profile: string; externalRef: string | null; owner: string | null; status: string; statusReason: string | null; version: number; originalName: string; contentType: string; sizeBytes: number; contentHash: string; storageKey: string; jobId: string | null; createdBy: string; createdAt: Date; updatedAt: Date };
+type Data = { id: string; tenantId: string; title: string; description: string | null; tags: string[]; metadata: unknown; profile: string; externalRef: string | null; owner: string | null; status: string; statusReason: string | null; version: number; originalName: string; contentType: string; sizeBytes: number; contentHash: string; storageKey: string; jobId: string | null; originalId: string | null; sourceLocation: string | null; createdBy: string; createdAt: Date; updatedAt: Date };
 export const documentRow = (r: Data): DocumentRow => ({
   id: r.id, tenantId: r.tenantId, title: r.title, description: r.description ?? undefined, tags: r.tags, metadata: r.metadata as Record<string, MetadataValue>,
   profile: r.profile, externalRef: r.externalRef ?? undefined, owner: r.owner ?? undefined, status: r.status as DocumentStatus, statusReason: r.statusReason ?? undefined, version: r.version, originalName: r.originalName,
-  contentType: r.contentType, sizeBytes: r.sizeBytes, contentHash: r.contentHash, storageKey: r.storageKey, jobId: r.jobId ?? undefined,
+  contentType: r.contentType, sizeBytes: r.sizeBytes, contentHash: r.contentHash, storageKey: r.storageKey, jobId: r.jobId ?? undefined, originalId: r.originalId ?? undefined, sourceLocation: r.sourceLocation ?? undefined,
   createdBy: r.createdBy, createdAt: r.createdAt, updatedAt: r.updatedAt,
 });
 
@@ -53,6 +53,16 @@ export class PrismaSingleFileUploadRepository implements SingleFileUploadReposit
 
   async exists(tenantId: string, id: string): Promise<boolean> {
     return (await this.db.document.count({ where: { id, tenantId, deletedAt: null } })) > 0;
+  }
+
+  async findByHash(tenantId: string, contentHash: string): Promise<DocumentRow | undefined> {
+    const r = await this.db.document.findFirst({ where: { tenantId, contentHash, deletedAt: null }, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }] });
+    return r ? documentRow(r) : undefined;
+  }
+
+  async latestVersion(tenantId: string, originalId: string): Promise<number> {
+    const r = await this.db.document.aggregate({ where: { tenantId, deletedAt: null, OR: [{ id: originalId }, { originalId }] }, _max: { version: true } });
+    return r._max.version ?? 1;
   }
 
   async markQueued(tenantId: string, id: string, jobId: string): Promise<DocumentRow | undefined> {

@@ -34,7 +34,7 @@ export class InMemoryDocuments implements SingleFileUploadRepository, Processing
 
   async save(d: NewDocument): Promise<DocumentRow> {
     const now = new Date('2026-12-17T00:00:00Z');
-    const row: DocumentRow = { ...d, status: 'Uploaded', version: 1, createdAt: now, updatedAt: now };
+    const row: DocumentRow = { ...d, status: 'Uploaded', version: d.version ?? 1, createdAt: now, updatedAt: now };
     this.rows.push(row);
     this.events.push({ id: row.id, tenantId: row.tenantId, event: { status: 'Uploaded', at: now } });
     return { ...row };
@@ -42,6 +42,13 @@ export class InMemoryDocuments implements SingleFileUploadRepository, Processing
   async find(tenantId: string, id: string): Promise<DocumentRow | undefined> {
     const r = this.rows.find((x) => x.id === id && x.tenantId === tenantId && !this.removed.has(x.id));
     return r ? { ...r } : undefined;
+  }
+  async findByHash(tenantId: string, contentHash: string): Promise<DocumentRow | undefined> {
+    const r = this.rows.find((x) => x.tenantId === tenantId && x.contentHash === contentHash && !this.removed.has(x.id));
+    return r ? { ...r } : undefined;
+  }
+  async latestVersion(tenantId: string, originalId: string): Promise<number> {
+    return Math.max(1, ...this.rows.filter((x) => x.tenantId === tenantId && !this.removed.has(x.id) && (x.id === originalId || x.originalId === originalId)).map((x) => x.version));
   }
   async exists(tenantId: string, id: string): Promise<boolean> { return (await this.find(tenantId, id)) !== undefined; }
   async markQueued(tenantId: string, id: string, jobId: string): Promise<DocumentRow | undefined> {

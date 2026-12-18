@@ -560,3 +560,17 @@ Story US-ING01-007 (profile selection) added a profile catalogue, four tenant se
 | Tenant ingestion settings | default_profile, max_upload_mb, duplicate_policy, reuse_duplicate_results | AC-ING-31, AC-ING-32 |
 | Routes | GET /pipelines/profiles; right pipelines:read | API-PIP-06 |
 | Not built here | Duplicate choice applied, document-type profiles | S59, later |
+
+### 13.5 Release R31, Sprint S59; 14 Dec 2026
+
+Stories US-ING01-008 (duplicates) and US-ING01-004 (by reference) added a shared intake step, two columns and one route.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| DuplicateDetectionService | Find an identical file of the same tenant and apply the tenant choice | AC-ING-33, AC-ING-35, AC-ING-36, AC-ING-37 |
+| DocumentIntake (shared) | Keep the bytes, write the row, queue the job, audit; used by single upload and by reference | AC-ING-01, AC-ING-16 |
+| IngestByReferenceService | Check the address, fetch, keep the source, Failed status on a bad fetch | AC-ING-16, AC-ING-17, AC-ING-18, AC-ING-19 |
+| Address rules and web fetcher | https only, allowed hosts, public network addresses only, no redirects, limits | AC-ING-17, AC-SEC-ING-02 |
+| Columns original_id and source_location | Version group and fetch source | AC-ING-18, AC-ING-37 |
+| Routes | POST /documents/by-reference; right documents:create | API-DOC-05 |
+| Not built here | Reuse of results, other sources | Later |

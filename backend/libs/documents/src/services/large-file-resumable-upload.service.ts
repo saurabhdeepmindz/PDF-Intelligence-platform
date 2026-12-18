@@ -25,6 +25,7 @@
 import { randomUUID } from 'node:crypto';
 import type { FieldProblem, RequestValidator } from '@pdf/security';
 import type { AuditPort, Caller, IdempotencyPort } from '@pdf/tenancy';
+import type { DuplicateDetectionService } from './duplicate-detection.service';
 import type { DocumentStoragePort, IngestionSettingsPort, JobStartPort, TenantStatusPort } from '../document-ports';
 import { checkFields, isPdf, resolveProfile, safeName, sha256 } from '../document-rules';
 import type { DocumentFields } from '../document-rules';
@@ -34,7 +35,7 @@ import { DEFAULT_PART_BYTES, MAX_OPEN_UPLOADS, PLATFORM_MAX_FILE_BYTES, RESUMABL
 
 export interface UploadView { uploadId: string; fileName: string; sizeBytes: number; partSizeBytes: number; totalParts: number; expiresAt: Date; partsReceived: number[]; nextPart: number | null }
 export interface PartView extends UploadView { partNumber: number; partSha256: string }
-export interface AcceptedView { document: DocumentRow; jobId: string }
+export interface AcceptedView { document: DocumentRow; jobId: string; duplicateOf?: string; linked?: boolean }
 const ROLES = new Set(['A1', 'A2', 'A4']);
 const CLOSED = new Set(['deleting', 'removed']);
 const FILE_RULES = RESUMABLE_RULES.start;
@@ -64,6 +65,7 @@ export class LargeFileResumableUploadService {
     private readonly validator: RequestValidator,
     private readonly audit: AuditPort,
     private readonly idempotency: IdempotencyPort,
+    private readonly duplicates: DuplicateDetectionService,
     private readonly clock: () => Date = () => new Date(),
   ) {}
 
@@ -144,9 +146,20 @@ export class LargeFileResumableUploadService {
         await this.checked(caller, () => { throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'file', problem: 'does not match the size or checksum given when the upload was started' }] }); }, up.id);
       }
       const f = up.fields as unknown as DocumentFields & { profile: string };
+      const verdict = await this.duplicates.check(caller.tenantId, joined.sha256, (await this.limits.of(caller.tenantId)).duplicatePolicy).catch(async (e: Error) => {
+        await this.storage.remove(joined.key);
+        await this.refuse(caller, e.message, up.id).catch(() => undefined);
+        throw e;
+      });
+      if (verdict.kind === 'link') {
+        await this.storage.remove(joined.key);
+        await this.storage.removeMany((await this.repo.close(caller.tenantId, up.id, 'completed', verdict.existing.id)) ?? []);
+        await this.audit.write({ actorId: caller.userId, action: 'document.duplicate_linked', tenantId: caller.tenantId, result: 'success', targetId: verdict.existing.id, detail: { upload_id: up.id } });
+        return { document: verdict.existing, jobId: verdict.existing.jobId ?? '', duplicateOf: verdict.duplicateOf, linked: true };
+      }
       let row: DocumentRow;
       try {
-        row = await this.documents.save({ id, tenantId: caller.tenantId, title: f.title, description: f.description, externalRef: f.externalRef, owner: f.owner, tags: f.tags, metadata: f.metadata, profile: f.profile, originalName: up.fileName, contentType: 'application/pdf', sizeBytes: joined.sizeBytes, contentHash: joined.sha256, storageKey: joined.key, createdBy: caller.userId });
+        row = await this.documents.save({ id, tenantId: caller.tenantId, title: f.title, description: f.description, externalRef: f.externalRef, owner: f.owner, tags: f.tags, metadata: f.metadata, profile: f.profile, originalName: up.fileName, contentType: 'application/pdf', sizeBytes: joined.sizeBytes, contentHash: joined.sha256, storageKey: joined.key, createdBy: caller.userId, ...(verdict.kind === 'version' ? { originalId: verdict.originalId, version: verdict.version } : {}) });
       } catch (e) { await this.storage.remove(joined.key); throw e; }
       let started: { jobId: string };
       try { started = await this.jobs.start(caller, id, f.profile, key); } catch (e) {
@@ -156,8 +169,8 @@ export class LargeFileResumableUploadService {
       const queued = (await this.documents.markQueued(caller.tenantId, id, started.jobId)) ?? row;
       const keys = await this.repo.close(caller.tenantId, up.id, 'completed', id);
       await this.storage.removeMany(keys ?? []);
-      await this.audit.write({ actorId: caller.userId, action: 'document.uploaded', tenantId: caller.tenantId, result: 'success', targetId: id, detail: { size_bytes: joined.sizeBytes, profile: f.profile, job_id: started.jobId, upload_id: up.id } });
-      return { document: queued, jobId: started.jobId };
+      await this.audit.write({ actorId: caller.userId, action: 'document.uploaded', tenantId: caller.tenantId, result: 'success', targetId: id, detail: { size_bytes: joined.sizeBytes, profile: f.profile, job_id: started.jobId, upload_id: up.id, ...(verdict.kind === 'none' ? {} : { duplicate_of: verdict.duplicateOf }) } });
+      return { document: queued, jobId: started.jobId, ...(verdict.kind === 'none' ? {} : { duplicateOf: verdict.duplicateOf }), linked: false };
     };
     return key ? this.idempotency.intercept(caller.tenantId, `${caller.userId}:upload-complete:${p.upload_id}:${key}`, run) : run();
   }
