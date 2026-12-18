@@ -27,7 +27,7 @@ import type { DocumentStatus, MetadataValue } from '../../document-rules';
 export interface DocumentRow {
   id: string; tenantId: string; title: string; description?: string; tags: string[]; metadata: Record<string, MetadataValue>;
   profile: string; externalRef?: string; owner?: string; status: DocumentStatus; statusReason?: string; version: number; originalName: string; contentType: string; sizeBytes: number;
-  contentHash: string; storageKey: string; repairedStorageKey?: string; repairNote?: string; jobId?: string; originalId?: string; sourceLocation?: string; batchId?: string; createdBy: string; createdAt: Date; updatedAt: Date;
+  contentHash: string; storageKey: string; repairedStorageKey?: string; repairNote?: string; classification?: string; classificationSource?: 'detected' | 'override'; pageClasses?: string[]; jobId?: string; originalId?: string; sourceLocation?: string; batchId?: string; createdBy: string; createdAt: Date; updatedAt: Date;
 }
 export interface NewDocument {
   id: string; tenantId: string; title: string; description?: string; tags: string[]; metadata: Record<string, MetadataValue>; profile: string; externalRef?: string; owner?: string;
@@ -42,6 +42,8 @@ export interface NewDocument {
   repairedStorageKey?: string; repairNote?: string;
   /** Set to Quarantined, with the plain reasons, when the file holds active content or a scanner reported it; the document is then not processed. */
   status?: 'Quarantined'; statusReason?: string;
+  /** The kind of PDF, how it was decided, and for a mixed file the class of each page. */
+  classification?: string; classificationSource?: 'detected' | 'override'; pageClasses?: string[];
 }
 
 export interface SingleFileUploadRepository {

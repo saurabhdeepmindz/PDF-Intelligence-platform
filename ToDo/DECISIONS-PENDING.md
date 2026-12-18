@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 109 rows (41 pending, 68 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 110 rows (41 pending, 69 suggested).
 
 ## Design decisions
 
@@ -70,6 +70,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-212 | {blue}S64 = US-VAL01-004: a copy that is not protected is kept beside the original after the password opens a file; the password itself is never kept{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-213 | S65 = US-VAL01-005: a quarantined document is released by a tenant administrator through a new route (POST /documents/{id}/release), which the API contract does not have yet | Pending |  |  | G1-09 | Product owner |  |
 | DEC-214 | {blue}S65 = US-VAL01-005: any script, launch action, embedded file or rich media quarantines a file; no tenant choice{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-215 | {blue}S66 = US-VAL01-006: a page counts as scanned when it holds one picture of at least 800 by 800 points and no visible text; the class names text layer, OCR, per page or form fields as the extraction path{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 

@@ -26,10 +26,14 @@ import type { FieldProblem, RequestValidator } from '@pdf/security';
 import type { AuditPort, Caller } from '@pdf/tenancy';
 import type { DocumentStatus } from '../document-rules';
 import type { ProcessingStatusTrackingRepository, StatusEvent } from '../repositories/processing-status-tracking';
+import { extractionPathFor } from '../validation/profiling-rules';
+import type { DocumentClass } from '../validation/profiling-rules';
 import { STATUS_RULES, isFinal, statusOfJob } from '../status-rules';
 
 export interface DocumentStatusView {
   documentId: string; status: DocumentStatus; reason?: string; progressPercent: number; stepsDone: number; stepsTotal: number; updatedAt: Date; history: StatusEvent[];
+  /** The kind of PDF, how it was decided, the way text is taken from it, and for a mixed file the class of each page. */
+  classification?: { value: string; source: string; extractionPath: string; pages?: string[] };
 }
 const ROLES = new Set(['A1', 'A2', 'A4']);
 const MAX_HISTORY = 100;
@@ -71,6 +75,7 @@ export class ProcessingStatusTrackingService {
       documentId: doc.id, status, reason: status === 'Failed' || status === 'Quarantined' ? reason : undefined,
       progressPercent: status === 'Completed' ? 100 : numbers.progressPercent, stepsDone: numbers.stepsDone, stepsTotal: numbers.stepsTotal,
       updatedAt: history.length ? history[history.length - 1].at : doc.updatedAt, history,
+      ...(doc.classification ? { classification: { value: doc.classification, source: doc.classificationSource ?? 'detected', extractionPath: extractionPathFor(doc.classification as DocumentClass), ...(doc.pageClasses ? { pages: doc.pageClasses } : {}) } } : {}),
     };
   }
 

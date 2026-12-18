@@ -2996,6 +2996,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-215",
+   "kind": "decision",
+   "title": "S66 = US-VAL01-006: a page counts as scanned when it holds one picture of at least 800 by 800 points and no visible text; the class names text layer, OCR, per page or form fields as the extraction path",
+   "detail": "Taken as safe default; KCHSL to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "VAL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

@@ -449,3 +449,15 @@ Story US-VAL01-005 added the active content scan, a scanner port, the Quarantine
 | Status Quarantined | Kept, not processed, reasons as status reason | AC-VAL-19, AC-VAL-20 |
 | DocumentIntake | Saves as Quarantined, starts no job, writes document.quarantined | AC-VAL-19, AC-VAL-22 |
 | Not built here | Release route, real engine, Python step class | Later |
+
+### 13.5 Release R34, Sprint S66; 14 Dec 2026
+
+Story US-VAL01-006 added profiling rules, three columns and the class on two existing routes.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| validation/profiling-rules | Page and file classes, extraction path | AC-VAL-23, AC-VAL-24, AC-VAL-25 |
+| Columns classification, classification_source, page_classes | The class, how decided, per-page classes of a mixed file | AC-VAL-23, AC-VAL-25 |
+| DocumentIntake | Classifies at intake and stores the class | AC-VAL-23 |
+| Status and metadata routes | Show the class; override with classification | AC-VAL-26 |
+| Not built here | Parser-based classification, Python step class | Later |

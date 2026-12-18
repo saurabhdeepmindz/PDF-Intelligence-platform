@@ -17,6 +17,7 @@
 
 
 import type { FieldProblem, FieldRule } from '@pdf/security';
+import { DOCUMENT_CLASSES } from './validation/profiling-rules';
 import { MAX_DESCRIPTION, MAX_METADATA_ENTRIES, MAX_REFERENCE, MAX_TITLE, checkMetadata, checkTags } from './document-rules';
 import type { MetadataValue } from './document-rules';
 
@@ -28,9 +29,9 @@ const TEXT: Readonly<Record<string, { max: number; clearable: boolean }>> = {
   title: { max: MAX_TITLE, clearable: false }, description: { max: MAX_DESCRIPTION, clearable: true },
   external_ref: { max: MAX_REFERENCE, clearable: true }, owner: { max: MAX_REFERENCE, clearable: true },
 };
-const KNOWN = new Set([...Object.keys(TEXT), 'tags', 'metadata']);
+const KNOWN = new Set([...Object.keys(TEXT), 'tags', 'metadata', 'classification']);
 
-export interface DocumentPatch { title?: string; description?: string | null; externalRef?: string | null; owner?: string | null; tags?: string[]; metadata?: Record<string, MetadataValue> }
+export interface DocumentPatch { title?: string; description?: string | null; externalRef?: string | null; owner?: string | null; tags?: string[]; metadata?: Record<string, MetadataValue>; classification?: string; classificationSource?: 'override' }
 const camel = (k: string): string => (k === 'external_ref' ? 'externalRef' : k);
 const fail = (problems: FieldProblem[]): never => { throw Object.assign(new Error('VALIDATION_FAILED'), { fields: problems }); };
 
@@ -48,6 +49,12 @@ export function checkUpdate(body: unknown, current: Record<string, MetadataValue
     else if (typeof v !== 'string' || v.length < 1 || v.length > rule.max) problems.push({ field: name, problem: `must be 1 to ${rule.max} characters${rule.clearable ? ' or null' : ''}` });
     else patch[camel(name)] = v;
     changed.push(name);
+  }
+  if ('classification' in input) {
+    const c = input.classification;
+    if (typeof c !== 'string' || !(DOCUMENT_CLASSES as readonly string[]).includes(c)) problems.push({ field: 'classification', problem: `must be one of ${DOCUMENT_CLASSES.join(', ')}` });
+    else { patch.classification = c; patch.classificationSource = 'override'; }
+    changed.push('classification');
   }
   const attempt = (run: () => void): void => { try { run(); } catch (e) { const f = (e as { fields?: FieldProblem[] }).fields; if (!f) throw e; problems.push(...f); } };
   if ('tags' in input) { attempt(() => { patch.tags = checkTags(input.tags); }); changed.push('tags'); }

@@ -81,6 +81,7 @@ export class InMemoryDocuments implements SingleFileUploadRepository, Processing
     set('description', patch.description); set('externalRef', patch.externalRef); set('owner', patch.owner);
     if (patch.tags) r.tags = patch.tags;
     if (patch.metadata) r.metadata = patch.metadata;
+    if (patch.classification) { r.classification = patch.classification; r.classificationSource = 'override'; }
     return { ...r };
   }
   async remove(tenantId: string, id: string): Promise<void> {

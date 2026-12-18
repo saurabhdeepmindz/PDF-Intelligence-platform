@@ -113,6 +113,15 @@ describe('DocumentIntake first checks', () => {
     expect(r.document.statusReason).toBe('Quarantined: the file was reported by the scanner as Test.Virus.');
     expect((await s.intake.accept(TA, { fields: FIELDS, name: 'c.pdf', bytes: pdf(2) }, OWN)).document.status).toBe('Queued');
   });
+  it('keeps the class of a file with readable text, and none when no page can be seen', async () => {
+    const s = build();
+    const text = Buffer.from('%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /Contents 4 0 R >>\nendobj\n4 0 obj\n<< /Length 30 >>\nstream\nBT /F1 12 Tf (Hello) Tj ET\nendstream\nendobj\n%%EOF\n');
+    const a = await s.intake.accept(TA, { fields: FIELDS, name: 'a.pdf', bytes: text }, OWN);
+    expect(a.document).toMatchObject({ classification: 'native', classificationSource: 'detected' });
+    expect(a.document.pageClasses).toBeUndefined();
+    expect(s.written.at(-1)).toMatchObject({ detail: { classification: 'native' } });
+    expect((await s.intake.accept(TA, { fields: FIELDS, name: 'b.pdf', bytes: Buffer.from('%PDF-1.7\n%%EOF') }, OWN)).document.classification).toBeUndefined();
+  });
   it('accepts a document inside the limits and records its pages and version', async () => {
     const s = build();
     const r = await s.intake.accept(TA, { fields: FIELDS, name: 'a.pdf', bytes: pdf(6) }, { ...OWN, maxPages: 6 });

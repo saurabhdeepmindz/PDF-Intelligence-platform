@@ -270,3 +270,69 @@ def test_TC_VAL01_005_C06_the_same_file_sent_again_is_still_quarantined_for_the_
     first = send(api, t, WITH_SCRIPT).json()["data"]
     second = send(api, t, WITH_SCRIPT).json()["data"]
     assert first["quarantined"] and second["quarantined"] and second["duplicate_of"] == first["document_id"]
+
+
+# US-VAL01-006: document profiling
+def drawn(kinds, form=False):
+    """A small PDF whose pages are 'text' (readable text) or 'scan' (one large picture, no text)."""
+    objs, kids, n = [], [], 10
+    for k in kinds:
+        page, stream, image = n, n + 1, n + 2
+        n += 3
+        kids.append(page)
+        content = "BT /F1 12 Tf (Hello) Tj ET" if k == "text" else ""
+        res = "/XObject << /Im1 %d 0 R >>" % image if k == "scan" else ""
+        objs.append(f"{page} 0 obj\n<< /Type /Page /Parent 2 0 R /Contents {stream} 0 R /Resources << {res} >> >>\nendobj\n{stream} 0 obj\n<< /Length {len(content)} >>\nstream\n{content}\nendstream\nendobj\n")
+        if k == "scan":
+            objs.append(f"{image} 0 obj\n<< /Type /XObject /Subtype /Image /Width 1700 /Height 2200 >>\nstream\nxx\nendstream\nendobj\n")
+    head = f"%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R {'/AcroForm 3 0 R' if form else ''} >>\nendobj\n2 0 obj\n<< /Type /Pages /Count {len(kids)} /Kids [{' '.join(f'{k} 0 R' for k in kids)}] >>\nendobj\n"
+    head += "3 0 obj\n<< /Fields [ 5 0 R ] >>\nendobj\n" if form else ""
+    return (head + "".join(objs) + "%%EOF\n").encode("latin1")
+
+
+def classification(api, t, content):
+    r = send(api, t, content)
+    assert r.status_code == 202, r.text
+    return api.as_tenant(t, "GET", r.json()["data"]["status_path"]).json()["data"]["classification"], r.json()["data"]["document_id"]
+
+
+def test_TC_VAL01_006_C01_each_kind_of_file_is_classified_and_names_its_extraction_path(api):
+    t = api.make_tenant()["id"]
+    for kinds, form, want, path in ((["text", "text"], False, "native", "text_layer"), (["scan", "scan"], False, "scanned", "ocr"), (["text"], True, "form_based", "form_fields")):
+        c, _ = classification(api, t, drawn(kinds, form))
+        assert (c["value"], c["source"], c["extraction_path"]) == (want, "detected", path), kinds
+
+
+def test_TC_VAL01_006_C02_a_mixed_file_records_the_class_of_each_page(api):
+    t = api.make_tenant()["id"]
+    c, _ = classification(api, t, drawn(["text", "scan", "text"]))
+    assert c["value"] == "mixed" and c["extraction_path"] == "per_page" and c["pages"] == ["native", "scanned", "native"]
+    n, _ = classification(api, t, drawn(["text"]))
+    assert n["pages"] is None
+
+
+def test_TC_VAL01_006_C03_a_file_whose_pages_cannot_be_seen_has_no_classification(api):
+    t = api.make_tenant()["id"]
+    d = send(api, t, GOOD + b"%%EOF\n").json()["data"]
+    assert api.as_tenant(t, "GET", d["status_path"]).json()["data"]["classification"] is None
+
+
+def test_TC_VAL01_006_C04_the_caller_can_override_the_classification_and_the_change_is_recorded(api):
+    t = api.make_tenant()["id"]
+    c, doc = classification(api, t, drawn(["scan"]))
+    assert c["value"] == "scanned"
+    r = api.as_tenant(t, "PATCH", f"{DOCS}/{doc}", {"classification": "native"})
+    assert r.status_code == 200 and r.json()["data"]["classification"] == "native"
+    c2 = api.as_tenant(t, "GET", f"{DOCS}/{doc}/status").json()["data"]["classification"]
+    assert (c2["value"], c2["source"], c2["extraction_path"]) == ("native", "override", "text_layer")
+    rows = api.as_tenant(t, "GET", "/api/v1/audit/events?action=document.metadata&limit=50").json()["data"]
+    assert any(x["target_id"] == doc and "classification" in x["detail"]["fields"] for x in rows)
+
+
+def test_TC_VAL01_006_C05_an_override_with_an_unknown_class_is_refused_and_another_tenant_cannot_override(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    _, doc = classification(api, a, drawn(["text"]))
+    assert_error(api.as_tenant(a, "PATCH", f"{DOCS}/{doc}", {"classification": "handwritten"}), 422, "VALIDATION_FAILED")
+    assert_error(api.as_tenant(a, "PATCH", f"{DOCS}/{doc}", {"classification": None}), 422, "VALIDATION_FAILED")
+    assert_error(api.as_tenant(b, "PATCH", f"{DOCS}/{doc}", {"classification": "scanned"}), 404, "NOT_FOUND")
+    assert api.as_tenant(a, "GET", f"{DOCS}/{doc}/status").json()["data"]["classification"]["source"] == "detected"

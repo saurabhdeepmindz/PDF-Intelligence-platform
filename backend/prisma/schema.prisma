@@ -669,35 +669,38 @@ model PortalPage {
 
 // One row per document of a tenant (ING-01). The file is kept by the storage port; this row keeps its key, size and content hash.
 model Document {
-  id                 String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  tenantId           String                @map("tenant_id") @db.Uuid
-  title              String
-  description        String?
-  tags               String[]              @default([])
-  metadata           Json                  @default("{}")
-  profile            String
-  status             String                @default("Uploaded")
-  statusReason       String?               @map("status_reason")
-  version            Int                   @default(1)
-  originalName       String                @map("original_name")
-  contentType        String                @map("content_type")
-  sizeBytes          Int                   @map("size_bytes")
-  contentHash        String                @map("content_hash")
-  originalId         String?               @map("original_id") @db.Uuid
-  sourceLocation     String?               @map("source_location")
-  batchId            String?               @map("batch_id") @db.Uuid
-  storageKey         String                @map("storage_key")
-  repairedStorageKey String?               @map("repaired_storage_key")
-  repairNote         String?               @map("repair_note")
-  jobId              String?               @map("job_id") @db.Uuid
-  externalRef        String?               @map("external_ref")
-  owner              String?
-  createdBy          String                @map("created_by") @db.Uuid
-  createdAt          DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt          DateTime              @default(now()) @map("updated_at") @db.Timestamptz(6)
-  deletedAt          DateTime?             @map("deleted_at") @db.Timestamptz(6)
-  tenant             Tenant                @relation(fields: [tenantId], references: [id], onDelete: Restrict)
-  statusEvents       DocumentStatusEvent[]
+  id                   String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId             String                @map("tenant_id") @db.Uuid
+  title                String
+  description          String?
+  tags                 String[]              @default([])
+  metadata             Json                  @default("{}")
+  profile              String
+  status               String                @default("Uploaded")
+  statusReason         String?               @map("status_reason")
+  version              Int                   @default(1)
+  originalName         String                @map("original_name")
+  contentType          String                @map("content_type")
+  sizeBytes            Int                   @map("size_bytes")
+  contentHash          String                @map("content_hash")
+  originalId           String?               @map("original_id") @db.Uuid
+  sourceLocation       String?               @map("source_location")
+  batchId              String?               @map("batch_id") @db.Uuid
+  storageKey           String                @map("storage_key")
+  repairedStorageKey   String?               @map("repaired_storage_key")
+  repairNote           String?               @map("repair_note")
+  classification       String?
+  classificationSource String?               @map("classification_source")
+  pageClasses          Json?                 @map("page_classes")
+  jobId                String?               @map("job_id") @db.Uuid
+  externalRef          String?               @map("external_ref")
+  owner                String?
+  createdBy            String                @map("created_by") @db.Uuid
+  createdAt            DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime              @default(now()) @map("updated_at") @db.Timestamptz(6)
+  deletedAt            DateTime?             @map("deleted_at") @db.Timestamptz(6)
+  tenant               Tenant                @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  statusEvents         DocumentStatusEvent[]
 
   @@index([tenantId, createdAt, id])
   @@index([tenantId, contentHash])

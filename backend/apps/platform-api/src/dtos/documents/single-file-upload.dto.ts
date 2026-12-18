@@ -46,7 +46,7 @@ export class SingleFileUploadDto {
   }
 
   static toView(d: DocumentRow): Record<string, unknown> {
-    return { id: d.id, title: d.title, description: d.description ?? null, tags: d.tags, metadata: d.metadata, profile: d.profile, external_ref: d.externalRef ?? null, owner: d.owner ?? null, status: d.status, version: d.version, created_at: d.createdAt.toISOString() };
+    return { id: d.id, title: d.title, description: d.description ?? null, tags: d.tags, metadata: d.metadata, profile: d.profile, external_ref: d.externalRef ?? null, owner: d.owner ?? null, status: d.status, classification: d.classification ?? null, version: d.version, created_at: d.createdAt.toISOString() };
   }
 
   static toAccepted(r: UploadResult): Record<string, unknown> {
