@@ -85,6 +85,13 @@ export function checkFile(file: UploadedFile | undefined, maxBytes: number = MAX
 
 export interface DocumentFields { title: string; description?: string; externalRef?: string; owner?: string; profile?: string; tags: string[]; metadata: Record<string, MetadataValue> }
 
+// Control characters other than tab and line breaks (a NUL byte is refused by the database and has no use in a title or tag).
+const HIDDEN_CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
+/** The name of the first field holding a control character in any text (also in tags, metadata names and values), or undefined. */
+function controlCharacterField(v: Record<string, unknown>): string | undefined {
+  const holds = (x: unknown): boolean => typeof x === 'string' ? HIDDEN_CONTROL.test(x) : Array.isArray(x) ? x.some(holds) : x && typeof x === 'object' ? Object.entries(x).some(([k, y]) => HIDDEN_CONTROL.test(k) || holds(y)) : false;
+  return Object.keys(v).find((k) => holds(v[k]));
+}
 /** Checks the fields every upload carries (title, description, profile, reference, owner, tags, metadata) and returns every problem together. */
 export function checkFields(validator: RequestValidator, input: Record<string, unknown>, extra: Readonly<Record<string, FieldRule>> = {}): { fields: DocumentFields; rest: Record<string, unknown> } {
   const { tags, metadata, ...scalars } = input;
@@ -100,6 +107,8 @@ export function checkFields(validator: RequestValidator, input: Record<string, u
   const s = attempt(() => validator.validate({ ...DOCUMENT_RULES.create, ...extra }, scalars) as Record<string, unknown>);
   const t = attempt(() => checkTags(tags));
   const m = attempt(() => checkMetadata(metadata));
+  const bad = s && t && m ? controlCharacterField({ ...s, tags: t, metadata: m }) : undefined;
+  if (bad) problems.push({ field: bad, problem: 'must not contain control characters' });
   if (problems.length || !s || !t || !m) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: problems });
   const { title, description, profile, external_ref: externalRef, owner, ...rest } = s as { title: string; description?: string; profile?: string; external_ref?: string; owner?: string } & Record<string, unknown>;
   return { fields: { title, description, externalRef, owner, profile, tags: t, metadata: m }, rest };

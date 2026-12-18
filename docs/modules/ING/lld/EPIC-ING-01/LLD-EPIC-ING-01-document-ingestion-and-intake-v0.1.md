@@ -587,3 +587,13 @@ Story US-ING01-002 (batches) added a table, a column, a strict ZIP reader and th
 | Tenant settings max_batch_files, max_batch_mb | Limits of one batch | AC-ING-10 |
 | Routes | POST /batches (documents:create); GET /batches and GET /batches/{id} (documents:read) | API-BAT-01, API-BAT-02, API-BAT-03 |
 | Not built here | Streaming, batch cancel or retry | Later |
+
+### 13.7 Release R32, Sprint S61; 14 Dec 2026
+
+Story US-ING01-010 (security pack) added a test pack and one rule in the document field checks.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Security pack | Abuse cases on every built ING operation | AC-SEC-ING-01, AC-SEC-ING-02, AC-SEC-ING-03, AC-SEC-ING-04 |
+| checkFields | Refuses control characters in text fields, tags and metadata | AC-SEC-ING-02 |
+| Not built here | 429 rate limiting, environment controls | Later |

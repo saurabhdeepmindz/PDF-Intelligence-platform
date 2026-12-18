@@ -16,7 +16,8 @@
  */
 
 
-import { MAX_METADATA_ENTRIES, MAX_TAGS, MAX_UPLOAD_BYTES, checkFile, checkMetadata, checkTags, isPdf, safeName, sha256 } from './document-rules';
+import { RequestValidator } from '@pdf/security';
+import { MAX_METADATA_ENTRIES, MAX_TAGS, MAX_UPLOAD_BYTES, checkFields, checkFile, checkMetadata, checkTags, isPdf, safeName, sha256 } from './document-rules';
 
 const PDF = Buffer.from('%PDF-1.7\n1 0 obj\n<<>>\nendobj\n%%EOF');
 const problems = (run: () => unknown): string[] => { try { run(); return []; } catch (e) { return ((e as { fields?: { field: string }[] }).fields ?? []).map((f) => f.field); } };
@@ -82,5 +83,16 @@ describe('checkMetadata', () => {
     expect(problems(() => checkMetadata({ a: 'x'.repeat(201) }))).toEqual(['metadata.a']);
     expect(problems(() => checkMetadata({ '1bad': 'x', 'ok': 'y' }))).toEqual(['metadata.1bad']);
     expect(problems(() => checkMetadata(Object.fromEntries(Array.from({ length: MAX_METADATA_ENTRIES + 1 }, (_, i) => [`k${i}`, 'v']))))).toEqual(['metadata']);
+  });
+});
+
+describe('checkFields and control characters', () => {
+  const v = new RequestValidator();
+  it('keeps tabs and line breaks but refuses a NUL or other control character, naming the field', () => {
+    expect(checkFields(v, { title: 'Line one\n\tline two' }).fields.title).toBe('Line one\n\tline two');
+    expect(problems(() => checkFields(v, { title: 'a\u0000b' }))).toEqual(['title']);
+    expect(problems(() => checkFields(v, { title: 'ok', owner: 'x\u0007' }))).toEqual(['owner']);
+    expect(problems(() => checkFields(v, { title: 'ok', tags: ['fine', 'bad\u0000'] }))).toEqual(['tags[1]']);
+    expect(problems(() => checkFields(v, { title: 'ok', metadata: { note: 'bad\u001b' } }))).toEqual(['metadata']);
   });
 });
