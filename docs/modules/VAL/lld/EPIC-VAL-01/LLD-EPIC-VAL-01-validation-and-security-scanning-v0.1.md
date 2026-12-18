@@ -425,3 +425,15 @@ Story US-VAL01-003 added damage rules, a repaired copy and two columns.
 | Columns documents.repaired_storage_key and repair_note | The repaired copy beside the unchanged original and the note | AC-VAL-12, AC-VAL-13 |
 | DocumentIntake | Keeps both files, writes the note into the first history entry, refuses what cannot be repaired | AC-VAL-10, AC-VAL-11, AC-VAL-12 |
 | Not built here | Parser-based repair, Python step class | Later |
+
+### 13.3 Release R33, Sprint S64; 14 Dec 2026
+
+Story US-VAL01-004 added detection, an opener port and the password field.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| validation/pdf-scan isEncrypted | Detects the encryption entry | AC-VAL-14 |
+| PdfOpenerPort | Opens a protected file with a password; real opener later, stand-in in tests | AC-VAL-15, AC-VAL-16 |
+| DocumentIntake | Opens, keeps both copies, writes the note, refuses with a plain reason | AC-VAL-15, AC-VAL-16, AC-VAL-17 |
+| Field password | Optional, 1 to 128 characters, never stored or logged | AC-VAL-17 |
+| Not built here | Real decryption, Python step class | Later |

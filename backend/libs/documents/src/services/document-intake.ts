@@ -20,15 +20,16 @@ import { randomUUID } from 'node:crypto';
 import type { AuditPort, Caller } from '@pdf/tenancy';
 import { safeName, sha256 } from '../document-rules';
 import { assessStructure, repairNote } from '../validation/corruption-rules';
+import { isEncrypted } from '../validation/pdf-scan';
 import { preflight } from '../validation/preflight-rules';
 import type { DocumentFields, IngestionSettings } from '../document-rules';
-import type { DocumentStoragePort, JobStartPort } from '../document-ports';
+import type { DocumentStoragePort, JobStartPort, PdfOpenerPort } from '../document-ports';
 import type { DocumentRow, SingleFileUploadRepository } from '../repositories/single-file-upload';
 import type { DuplicateDetectionService } from './duplicate-detection.service';
 
 /** `duplicateOf` names the first identical document of the tenant; `linked` is true when the upload was linked to it and nothing new was kept. */
 export interface UploadResult { document: DocumentRow; jobId: string; duplicateOf?: string; linked?: boolean }
-export interface Intake { fields: DocumentFields & { profile: string }; name: string; bytes: Buffer; sourceLocation?: string; batchId?: string }
+export interface Intake { fields: DocumentFields & { profile: string }; name: string; bytes: Buffer; sourceLocation?: string; batchId?: string; password?: string }
 
 export class DocumentIntake {
   constructor(
@@ -37,6 +38,7 @@ export class DocumentIntake {
     private readonly jobs: JobStartPort,
     private readonly audit: AuditPort,
     private readonly duplicates: DuplicateDetectionService,
+    private readonly opener?: PdfOpenerPort,
   ) {}
 
   async accept(caller: Caller, input: Intake, own: IngestionSettings, key?: string): Promise<UploadResult> {
@@ -52,6 +54,19 @@ export class DocumentIntake {
       await this.audit.write({ actorId: caller.userId, action: 'document.refused', tenantId: caller.tenantId, result: 'refused', detail: { code: 'VALIDATION_FAILED', check: 'corruption', findings: structure.findings } });
       throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'file', problem: `is damaged and cannot be repaired: ${structure.findings[0]}${structure.unrecovered.length ? ` (${structure.unrecovered[0]})` : ''}` }] });
     }
+    let working = structure.repaired;
+    let note = structure.repaired ? repairNote(structure) : undefined;
+    const protectedFile = isEncrypted(structure.repaired ?? input.bytes);
+    if (protectedFile) {
+      const opened = input.password && this.opener ? await this.opener.open(structure.repaired ?? input.bytes, input.password) : undefined;
+      if (opened?.kind !== 'opened') {
+        const wrong = opened?.kind === 'wrong_password';
+        await this.audit.write({ actorId: caller.userId, action: 'document.refused', tenantId: caller.tenantId, result: 'refused', detail: { code: 'VALIDATION_FAILED', check: 'encryption', reason: wrong ? 'wrong_password' : 'no_password' } });
+        throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [wrong ? { field: 'password', problem: 'does not open this file' } : { field: 'file', problem: 'is password protected: send the password in the field password' }] });
+      }
+      working = opened.bytes;
+      note = `${note ? `${note} ` : ''}Opened with the password supplied with the request; the copy kept for processing is not protected.`;
+    }
     const hash = sha256(input.bytes);
     const verdict = await this.duplicates.check(caller.tenantId, hash, own.duplicatePolicy).catch(async (e: Error) => {
       await this.audit.write({ actorId: caller.userId, action: 'document.refused', tenantId: caller.tenantId, result: 'refused', detail: { code: e.message } });
@@ -63,10 +78,10 @@ export class DocumentIntake {
     }
     const id = randomUUID();
     const storageKey = await this.storage.put(caller.tenantId, id, input.bytes);
-    const repairedStorageKey = structure.repaired ? await this.storage.put(caller.tenantId, randomUUID(), structure.repaired).catch(async (e: Error) => { await this.storage.remove(storageKey); throw e; }) : undefined;
+    const repairedStorageKey = working ? await this.storage.put(caller.tenantId, randomUUID(), working).catch(async (e: Error) => { await this.storage.remove(storageKey); throw e; }) : undefined;
     let row: DocumentRow;
     try {
-      row = await this.repo.save({ id, tenantId: caller.tenantId, title: ok.title, description: ok.description, externalRef: ok.externalRef, owner: ok.owner, tags: ok.tags, metadata: ok.metadata, profile: ok.profile, originalName: safeName(input.name), contentType: 'application/pdf', sizeBytes: input.bytes.length, contentHash: hash, storageKey, ...(repairedStorageKey ? { repairedStorageKey, repairNote: repairNote(structure) } : {}), createdBy: caller.userId, sourceLocation: input.sourceLocation, batchId: input.batchId, ...(verdict.kind === 'version' ? { originalId: verdict.originalId, version: verdict.version } : {}) });
+      row = await this.repo.save({ id, tenantId: caller.tenantId, title: ok.title, description: ok.description, externalRef: ok.externalRef, owner: ok.owner, tags: ok.tags, metadata: ok.metadata, profile: ok.profile, originalName: safeName(input.name), contentType: 'application/pdf', sizeBytes: input.bytes.length, contentHash: hash, storageKey, ...(repairedStorageKey ? { repairedStorageKey, repairNote: note } : {}), createdBy: caller.userId, sourceLocation: input.sourceLocation, batchId: input.batchId, ...(verdict.kind === 'version' ? { originalId: verdict.originalId, version: verdict.version } : {}) });
     } catch (e) {
       await this.storage.removeMany(repairedStorageKey ? [storageKey, repairedStorageKey] : [storageKey]);
       throw e;
@@ -79,7 +94,7 @@ export class DocumentIntake {
       throw e;
     }
     const queued = (await this.repo.markQueued(caller.tenantId, id, started.jobId)) ?? row;
-    await this.audit.write({ actorId: caller.userId, action: 'document.uploaded', tenantId: caller.tenantId, result: 'success', targetId: id, detail: { size_bytes: queued.sizeBytes, profile: ok.profile, job_id: started.jobId, pages: checked.look.pageCount, ...(checked.look.version ? { pdf_version: checked.look.version } : {}), ...(input.sourceLocation ? { source: input.sourceLocation } : {}), ...(verdict.kind === 'none' ? {} : { duplicate_of: verdict.duplicateOf }) } });
+    await this.audit.write({ actorId: caller.userId, action: 'document.uploaded', tenantId: caller.tenantId, result: 'success', targetId: id, detail: { size_bytes: queued.sizeBytes, profile: ok.profile, job_id: started.jobId, pages: checked.look.pageCount, ...(protectedFile ? { opened_protected_file: true } : {}), ...(checked.look.version ? { pdf_version: checked.look.version } : {}), ...(input.sourceLocation ? { source: input.sourceLocation } : {}), ...(verdict.kind === 'none' ? {} : { duplicate_of: verdict.duplicateOf }) } });
     return { document: queued, jobId: started.jobId, ...(verdict.kind === 'none' ? {} : { duplicateOf: verdict.duplicateOf }), linked: false };
   }
 }

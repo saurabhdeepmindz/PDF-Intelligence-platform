@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 106 rows (40 pending, 66 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 107 rows (40 pending, 67 suggested).
 
 ## Design decisions
 
@@ -67,6 +67,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-209 | {blue}S60 = US-ING01-002: batch limits 20 files and 50 MB by default (tenant settings, up to 100), ZIP accepted with strict limits, each file independent{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-210 | {blue}S62 = US-VAL01-001/002: page limit default 2000 pages per document (tenant setting max_pages 1 to 10000), accepted type list is PDF only{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-211 | {blue}S63 = US-VAL01-003: the original file is kept unchanged beside the repaired copy{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-212 | {blue}S64 = US-VAL01-004: a copy that is not protected is kept beside the original after the password opens a file; the password itself is never kept{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 

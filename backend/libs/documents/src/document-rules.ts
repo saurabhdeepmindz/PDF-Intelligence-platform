@@ -45,6 +45,9 @@ export function resolveProfile(requested: string | undefined, s: IngestionSettin
   return code;
 }
 
+/** The password that opens a protected file: used for the request only, never stored or logged. */
+export const PASSWORD_EXTRA: Readonly<Record<string, FieldRule>> = { password: { type: 'string', min: 1, max: 128, optional: true } };
+
 export const DOCUMENT_RULES: Readonly<Record<string, Readonly<Record<string, FieldRule>>>> = {
   create: {
     title: { type: 'string', min: 1, max: MAX_TITLE },

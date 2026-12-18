@@ -144,3 +144,74 @@ def test_TC_VAL01_003_C05_a_batch_names_the_damaged_file_and_goes_on(api):
     d = r.json()["data"]
     assert (d["accepted"], d["refused"]) == (2, 1)
     assert "damaged and cannot be repaired" in next(f["reason"] for f in d["files"] if not f["accepted"])
+
+
+# US-VAL01-004: encrypted and password protected files
+LOCKED = b"%PDF-1.7\n1 0 obj\n<< /Type /Catalog >>\nendobj\ntrailer\n<< /Root 1 0 R /Encrypt 9 0 R >>\n%%EOF\n"
+
+
+def locked(api, t, password=None, **extra):
+    fields = {"title": "Locked", **({"password": password} if password is not None else {}), **extra}
+    return upload(api, tenant_token(api, t), fields, files={"file": ("locked.pdf", LOCKED, "application/pdf")})
+
+
+def test_TC_VAL01_004_C01_a_protected_file_with_no_password_is_refused_and_says_what_to_send(api):
+    t = api.make_tenant()["id"]
+    err = assert_error(locked(api, t), 422, "VALIDATION_FAILED")
+    assert err["fields"] == [{"name": "file", "message": "is password protected: send the password in the field password"}]
+
+
+def test_TC_VAL01_004_C02_a_wrong_password_is_refused_naming_the_password_field(api):
+    t = api.make_tenant()["id"]
+    err = assert_error(locked(api, t, "not-the-password"), 422, "VALIDATION_FAILED")
+    assert err["fields"] == [{"name": "password", "message": "does not open this file"}]
+    assert "not-the-password" not in str(err)
+
+
+def test_TC_VAL01_004_C03_the_right_password_opens_the_file_and_it_goes_on_to_processing(api):
+    t = api.make_tenant()["id"]
+    r = locked(api, t, "test-pass")
+    assert r.status_code == 202, r.text
+    doc = r.json()["data"]
+    assert doc["job_id"]
+    hist = api.as_tenant(t, "GET", f"{DOCS}/{doc['document_id']}/status").json()["data"]["history"]
+    assert "Opened with the password supplied with the request" in hist[0]["reason"]
+    assert "test-pass" not in str(r.json()) and "test-pass" not in str(hist)
+
+
+def test_TC_VAL01_004_C04_the_password_is_never_written_to_the_audit_trail_or_any_answer(api):
+    t = api.make_tenant()["id"]
+    locked(api, t, "wrong-secret-1")
+    r = locked(api, t, "test-pass")
+    rows = api.as_tenant(t, "GET", "/api/v1/audit/events?limit=100").json()["data"]
+    text = str(rows)
+    assert "wrong-secret-1" not in text and "test-pass" not in text
+    assert any(x["action"] == "document.refused" and x["detail"].get("check") == "encryption" and x["detail"].get("reason") == "wrong_password" for x in rows)
+    assert any(x["action"] == "document.uploaded" and x["detail"].get("opened_protected_file") is True for x in rows)
+    assert api.as_tenant(t, "GET", f"/api/v1/jobs/{r.json()['data']['job_id']}").status_code == 200
+
+
+def test_TC_VAL01_004_C05_a_password_sent_with_a_file_that_is_not_protected_is_ignored_and_a_bad_password_field_is_refused(api):
+    t = api.make_tenant()["id"]
+    assert upload(api, tenant_token(api, t), {"title": "Open file", "password": "anything"}, files={"file": ("a.pdf", GOOD + b"%%EOF\n", "application/pdf")}).status_code == 202
+    assert_error(locked(api, t, "x" * 129), 422, "VALIDATION_FAILED")
+    assert_error(locked(api, t, ""), 422, "VALIDATION_FAILED")
+
+
+def test_TC_VAL01_004_C06_a_file_fetched_from_an_address_is_opened_with_the_password_in_the_body(api):
+    t = api.make_tenant()["id"]
+    api.as_tenant(t, "PATCH", CURRENT, {"allowed_source_hosts": "files.example.test"})
+    body = {"url": "https://files.example.test/locked.pdf", "title": "Fetched"}
+    assert_error(api.as_tenant(t, "POST", DOCS + "/by-reference", body), 422, "VALIDATION_FAILED")
+    assert_error(api.as_tenant(t, "POST", DOCS + "/by-reference", {**body, "password": "nope"}), 422, "VALIDATION_FAILED")
+    r = api.as_tenant(t, "POST", DOCS + "/by-reference", {**body, "password": "test-pass"})
+    assert r.status_code == 202, r.text
+    assert "test-pass" not in str(api.as_tenant(t, "GET", "/api/v1/audit/events?limit=100").json())
+
+
+def test_TC_VAL01_004_C07_a_protected_file_in_a_batch_is_named_and_the_others_go_on(api):
+    t = api.make_tenant()["id"]
+    files = [("file", ("ok.pdf", GOOD + b"%%EOF\n", "application/pdf")), ("file", ("locked.pdf", LOCKED, "application/pdf"))]
+    d = requests.post(api.base + BATCHES, files=files, headers={"Authorization": f"Bearer {tenant_token(api, t)}"}, timeout=60).json()["data"]
+    assert (d["accepted"], d["refused"]) == (1, 1)
+    assert "password protected" in next(f["reason"] for f in d["files"] if not f["accepted"])

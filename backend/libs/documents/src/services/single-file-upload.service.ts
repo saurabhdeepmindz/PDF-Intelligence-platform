@@ -24,9 +24,9 @@
 
 import type { FieldProblem, RequestValidator } from '@pdf/security';
 import type { AuditPort, Caller, IdempotencyPort } from '@pdf/tenancy';
-import { checkFields, checkFile, resolveProfile } from '../document-rules';
+import { PASSWORD_EXTRA, checkFields, checkFile, resolveProfile } from '../document-rules';
 import type { DocumentFields, IngestionSettings, UploadedFile } from '../document-rules';
-import type { DocumentStoragePort, IngestionSettingsPort, JobStartPort, TenantStatusPort } from '../document-ports';
+import type { DocumentStoragePort, IngestionSettingsPort, JobStartPort, PdfOpenerPort, TenantStatusPort } from '../document-ports';
 import type { SingleFileUploadRepository } from '../repositories/single-file-upload';
 import { DocumentIntake } from './document-intake';
 import type { UploadResult } from './document-intake';
@@ -62,8 +62,9 @@ export class SingleFileUploadService {
     private readonly idempotency: IdempotencyPort,
     private readonly settings: IngestionSettingsPort,
     duplicates: DuplicateDetectionService,
+    opener?: PdfOpenerPort,
   ) {
-    this.intake = new DocumentIntake(repo, storage, jobs, audit, duplicates);
+    this.intake = new DocumentIntake(repo, storage, jobs, audit, duplicates, opener);
   }
 
   private readonly intake: DocumentIntake;
@@ -74,16 +75,17 @@ export class SingleFileUploadService {
     if (CLOSED.has((await this.tenants.statusOf(caller.tenantId)) ?? 'removed')) await this.refuse(caller, 'TRANSITION_REFUSED');
     const own = await this.settings.of(caller.tenantId);
     const ok = await this.checked(caller, () => this.check(input, own));
-    const run = (): Promise<UploadResult> => this.intake.accept(caller, { fields: ok, name: ok.file.name, bytes: ok.file.bytes }, own, key);
+    const run = (): Promise<UploadResult> => this.intake.accept(caller, { fields: ok, name: ok.file.name, bytes: ok.file.bytes, password: ok.password }, own, key);
     return key ? this.idempotency.intercept(caller.tenantId, `${caller.userId}:upload:${key}`, run) : run();
   }
 
   /** Every field is checked and all problems are returned together; a file over the size limit is a separate refusal (413). */
-  private check(input: UploadInput, own: IngestionSettings): DocumentFields & { profile: string; file: UploadedFile } {
+  private check(input: UploadInput, own: IngestionSettings): DocumentFields & { profile: string; file: UploadedFile; password?: string } {
     const problems: FieldProblem[] = [];
     let fields: DocumentFields | undefined;
     let file: UploadedFile | undefined;
-    for (const run of [() => { const f = checkFields(this.validator, input.fields).fields; fields = { ...f, profile: resolveProfile(f.profile, own) }; }, () => { file = checkFile(input.file, own.maxUploadBytes); }]) {
+    let password: string | undefined;
+    for (const run of [() => { const c = checkFields(this.validator, input.fields, PASSWORD_EXTRA); password = c.rest.password as string | undefined; fields = { ...c.fields, profile: resolveProfile(c.fields.profile, own) }; }, () => { file = checkFile(input.file, own.maxUploadBytes); }]) {
       try { run(); } catch (e) {
         const f = (e as { fields?: FieldProblem[] }).fields;
         if (!f) throw e;
@@ -91,7 +93,7 @@ export class SingleFileUploadService {
       }
     }
     if (problems.length || !fields || !file) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: problems });
-    return { ...(fields as DocumentFields & { profile: string }), file };
+    return { ...(fields as DocumentFields & { profile: string }), file, password };
   }
 
   private async refuse(caller: Caller, code: string): Promise<never> {

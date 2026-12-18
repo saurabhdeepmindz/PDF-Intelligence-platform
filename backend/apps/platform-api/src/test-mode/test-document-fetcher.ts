@@ -38,6 +38,7 @@ export class TestModeDocumentFetcher implements DocumentFetcherPort {
       case '/token.pdf':
         if (token !== 'test-token') throw new FetchFailure('The source refused the credential.');
         return PDF;
+      case '/locked.pdf': return Buffer.from('%PDF-1.7\n1 0 obj\n<<>>\nendobj\ntrailer\n<< /Encrypt 9 0 R >>\n%%EOF\n');
       case '/page.html': return Buffer.from('<html><body>Not a PDF</body></html>');
       case '/missing.pdf': throw new FetchFailure('The source answered 404.');
       default: throw new FetchFailure('The address could not be reached.');

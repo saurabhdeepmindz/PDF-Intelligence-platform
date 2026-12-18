@@ -28,6 +28,7 @@ export const MAX_ALLOWED_HOSTS = 20;
 export const REFERENCE_EXTRA: Readonly<Record<string, FieldRule>> = {
   url: { type: 'string', min: 8, max: MAX_ADDRESS },
   access_token: { type: 'string', min: 1, max: MAX_TOKEN, optional: true },
+  password: { type: 'string', min: 1, max: 128, optional: true },
 };
 
 const HOST = /^(\*\.)?[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/;

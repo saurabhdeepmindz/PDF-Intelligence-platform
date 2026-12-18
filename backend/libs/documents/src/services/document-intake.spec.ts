@@ -17,6 +17,7 @@
 
 
 import { FakeJobStart, InMemoryDocuments, InMemoryStorage } from '../testing/in-memory-documents';
+import type { OpenResult } from '../document-ports';
 import { DocumentIntake } from './document-intake';
 import { DuplicateDetectionService } from './duplicate-detection.service';
 
@@ -25,11 +26,14 @@ const OWN = { defaultProfile: 'extract_and_structure', maxUploadBytes: 1_000_000
 const FIELDS = { title: 'T', tags: [], metadata: {}, profile: 'extract_and_structure' };
 const pdf = (pages: number): Buffer => Buffer.from(`%PDF-1.6\n${Array.from({ length: pages }, (_, i) => `${i + 1} 0 obj\n<< /Type /Page >>\nendobj\n`).join('')}%%EOF`);
 
-function build() {
+const LOCKED = Buffer.from('%PDF-1.7\n1 0 obj\n<< /Type /Catalog >>\nendobj\ntrailer\n<< /Root 1 0 R /Encrypt 9 0 R >>\n%%EOF\n');
+const opener = { open: async (bytes: Buffer, password: string): Promise<OpenResult> => password === 'right' ? { kind: 'opened', bytes: Buffer.from(bytes.toString('latin1').replace('/Encrypt', '/Opened.'), 'latin1') } : { kind: 'wrong_password' } };
+
+function build(withOpener = true) {
   const repo = new InMemoryDocuments();
   const storage = new InMemoryStorage();
   const written: Record<string, unknown>[] = [];
-  const intake = new DocumentIntake(repo, storage, new FakeJobStart(), { write: async (e) => { written.push(e as unknown as Record<string, unknown>); } }, new DuplicateDetectionService(repo));
+  const intake = new DocumentIntake(repo, storage, new FakeJobStart(), { write: async (e) => { written.push(e as unknown as Record<string, unknown>); } }, new DuplicateDetectionService(repo), withOpener ? opener : undefined);
   return { repo, storage, written, intake };
 }
 
@@ -69,6 +73,27 @@ describe('DocumentIntake first checks', () => {
     await expect(s.intake.accept(TA, { fields: FIELDS, name: 'dead.pdf', bytes: Buffer.from('%PDF-1.7\nnothing complete here') }, OWN)).rejects.toMatchObject({ fields: [{ field: 'file', problem: expect.stringContaining('damaged and cannot be repaired') }] });
     expect(s.storage.files.size).toBe(0);
     expect(s.written.at(-1)).toMatchObject({ detail: { check: 'corruption' } });
+  });
+  it('refuses a protected file with no password, or with a wrong one, and keeps nothing', async () => {
+    const s = build();
+    await expect(s.intake.accept(TA, { fields: FIELDS, name: 'l.pdf', bytes: LOCKED }, OWN)).rejects.toMatchObject({ fields: [{ field: 'file', problem: expect.stringContaining('password protected') }] });
+    await expect(s.intake.accept(TA, { fields: FIELDS, name: 'l.pdf', bytes: LOCKED, password: 'guess-one' }, OWN)).rejects.toMatchObject({ fields: [{ field: 'password', problem: 'does not open this file' }] });
+    expect(s.storage.files.size).toBe(0);
+    expect(s.written.map((w) => (w.detail as { reason: string }).reason)).toEqual(['no_password', 'wrong_password']);
+    expect(JSON.stringify(s.written)).not.toContain('guess-one');
+  });
+  it('opens a protected file with the right password, keeps both copies and never records the password', async () => {
+    const s = build();
+    const r = await s.intake.accept(TA, { fields: FIELDS, name: 'l.pdf', bytes: LOCKED, password: 'right' }, OWN);
+    expect(s.storage.files.get(r.document.storageKey)).toEqual(LOCKED);
+    expect((s.storage.files.get(r.document.repairedStorageKey as string) as Buffer).toString('latin1')).toContain('/Opened.');
+    expect(r.document.repairNote).toMatch(/Opened with the password supplied with the request/);
+    expect(s.written.at(-1)).toMatchObject({ action: 'document.uploaded', detail: { opened_protected_file: true } });
+    expect(JSON.stringify([s.written, r.document])).not.toContain('right"');
+  });
+  it('refuses a protected file when there is no way to open it, even with a password', async () => {
+    const s = build(false);
+    await expect(s.intake.accept(TA, { fields: FIELDS, name: 'l.pdf', bytes: LOCKED, password: 'right' }, OWN)).rejects.toMatchObject({ fields: [{ field: 'file' }] });
   });
   it('accepts a document inside the limits and records its pages and version', async () => {
     const s = build();

@@ -59,6 +59,17 @@ export function countPages(bytes: Buffer): number {
   return Math.max(pages, stated);
 }
 
+/** True when the file names an encryption dictionary (`/Encrypt` followed by an object reference or a dictionary). */
+export function isEncrypted(bytes: Buffer): boolean {
+  let from = 0;
+  for (;;) {
+    const at = bytes.indexOf('/Encrypt', from);
+    if (at < 0) return false;
+    from = at + 8;
+    if (/^\s*(\d+\s+\d+\s+R|<<)/.test(window(bytes, from, from + 24))) return true;
+  }
+}
+
 export function lookAtPdf(bytes: Buffer): PdfLook {
   return { version: pdfVersion(bytes), pageCount: countPages(bytes) };
 }

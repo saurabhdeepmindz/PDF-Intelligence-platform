@@ -39,6 +39,7 @@ export { PrismaBulkBatchUploadRepository } from './repositories/bulk-batch-uploa
 export { IngestByReferenceService } from './services/ingest-by-reference.service';
 export { HttpsDocumentFetcher } from './fetch/https-document-fetcher';
 export { FetchFailure } from './document-ports';
+export type { OpenResult, PdfOpenerPort } from './document-ports';
 export type { DocumentFetcherPort } from './document-ports';
 export { DuplicateDetectionService } from './services/duplicate-detection.service';
 export { DUPLICATE_POLICIES, decideDuplicate } from './duplicate-rules';

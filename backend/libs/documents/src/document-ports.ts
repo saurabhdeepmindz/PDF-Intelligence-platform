@@ -47,4 +47,9 @@ export class FetchFailure extends Error {
 /** Fetches the bytes of a document from a web address. The token, when given, is sent to that address only. */
 export interface DocumentFetcherPort { fetch(request: { url: URL; token?: string; maxBytes: number }): Promise<Buffer> }
 
+/** The result of opening a protected PDF with a password. */
+export type OpenResult = { kind: 'opened'; bytes: Buffer } | { kind: 'wrong_password' };
+/** Opens a password protected PDF and returns a copy that is not protected. The password is used for this call only and is never kept or logged. */
+export interface PdfOpenerPort { open(bytes: Buffer, password: string): Promise<OpenResult> }
+
 export interface TenantStatusPort { statusOf(tenantId: string): Promise<string | undefined> }

@@ -2954,6 +2954,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-212",
+   "kind": "decision",
+   "title": "S64 = US-VAL01-004: a copy that is not protected is kept beside the original after the password opens a file; the password itself is never kept",
+   "detail": "Taken as safe default; KCHSL to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "VAL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

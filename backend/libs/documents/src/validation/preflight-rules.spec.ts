@@ -16,7 +16,7 @@
  */
 
 
-import { countPages, pdfVersion } from './pdf-scan';
+import { countPages, isEncrypted, pdfVersion } from './pdf-scan';
 import { DEFAULT_MAX_PAGES, checkPages, checkSignature, checkSize, hasPdfSignature, preflight } from './preflight-rules';
 
 const pdf = (pages: number, tree = true): Buffer => Buffer.from(`%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n${tree ? `2 0 obj\n<< /Type /Pages /Count ${pages} /Kids [] >>\nendobj\n` : ''}${Array.from({ length: pages }, (_, i) => `${i + 3} 0 obj\n<< /Type /Page /Parent 2 0 R >>\nendobj\n`).join('')}%%EOF\n`);
@@ -54,6 +54,15 @@ describe('limits', () => {
   });
   it('does not count the page tree or a catalogue as a page', () => {
     expect(countPages(Buffer.from('%PDF-1.7\n<< /Type /Pages /Count 1 /Kids [] >>\n<< /Type /Page >>\n<< /Type /Pagesx >>'))).toBe(1);
+  });
+});
+
+describe('encryption', () => {
+  it('is recognised by the encryption entry of the trailer, by reference or inline', () => {
+    expect(isEncrypted(Buffer.from('%PDF-1.7\ntrailer\n<< /Root 1 0 R /Encrypt 9 0 R >>\n%%EOF'))).toBe(true);
+    expect(isEncrypted(Buffer.from('%PDF-1.7\ntrailer\n<< /Encrypt << /Filter /Standard >> >>\n%%EOF'))).toBe(true);
+    expect(isEncrypted(pdf(2))).toBe(false);
+    expect(isEncrypted(Buffer.from('%PDF-1.7\n(the word /Encrypt in text) %%EOF'))).toBe(false);
   });
 });
 

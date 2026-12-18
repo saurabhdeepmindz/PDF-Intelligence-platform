@@ -25,7 +25,7 @@
 import type { FieldProblem, RequestValidator } from '@pdf/security';
 import type { AuditPort, Caller, IdempotencyPort } from '@pdf/tenancy';
 import { FetchFailure } from '../document-ports';
-import type { DocumentFetcherPort, DocumentStoragePort, IngestionSettingsPort, JobStartPort, TenantStatusPort } from '../document-ports';
+import type { DocumentFetcherPort, DocumentStoragePort, IngestionSettingsPort, JobStartPort, PdfOpenerPort, TenantStatusPort } from '../document-ports';
 import { checkFields, isPdf, resolveProfile, safeName } from '../document-rules';
 import type { DocumentFields } from '../document-rules';
 import { checkAddress, nameFromAddress, parseAllowedHosts, REFERENCE_EXTRA } from '../reference-rules';
@@ -40,7 +40,7 @@ import type { DuplicateDetectionService } from './duplicate-detection.service';
 const NO_FILE_HASH = '0'.repeat(64);
 const ROLES = new Set(['A1', 'A2', 'A4']);
 const CLOSED = new Set(['deleting', 'removed']);
-type Checked = { fields: DocumentFields & { profile: string }; address: CheckedAddress; token?: string };
+type Checked = { fields: DocumentFields & { profile: string }; address: CheckedAddress; token?: string; password?: string };
 
 /**
  * IngestByReferenceService
@@ -70,8 +70,9 @@ export class IngestByReferenceService {
     private readonly idempotency: IdempotencyPort,
     private readonly settings: IngestionSettingsPort,
     duplicates: DuplicateDetectionService,
+    opener?: PdfOpenerPort,
   ) {
-    this.intake = new DocumentIntake(repo, storage, jobs, audit, duplicates);
+    this.intake = new DocumentIntake(repo, storage, jobs, audit, duplicates, opener);
   }
 
   /** @contract API-DOC-05 @ac AC-ING-16, AC-ING-17, AC-ING-18, AC-ING-19, AC-SEC-ING-04 */
@@ -89,7 +90,7 @@ export class IngestByReferenceService {
       } catch (e) {
         return this.failed(caller, ok, e instanceof FetchFailure ? e.reason : 'The address could not be reached.');
       }
-      return this.intake.accept(caller, { fields: ok.fields, name: nameFromAddress(ok.address.url), bytes, sourceLocation: ok.address.location }, own, key);
+      return this.intake.accept(caller, { fields: ok.fields, name: nameFromAddress(ok.address.url), bytes, sourceLocation: ok.address.location, password: ok.password }, own, key);
     };
     return key ? this.idempotency.intercept(caller.tenantId, `${caller.userId}:by-reference:${key}`, run) : run();
   }
@@ -110,7 +111,7 @@ export class IngestByReferenceService {
     const fields = parsed && attempt(() => ({ ...parsed.fields, profile: resolveProfile(parsed.fields.profile, own) }));
     const address = typeof body.url === 'string' ? attempt(() => checkAddress(body.url as string, parseAllowedHosts(hosts))) : undefined;
     if (problems.length || !parsed || !fields || !address) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: problems });
-    return { fields, address, token: parsed.rest.access_token as string | undefined };
+    return { fields, address, token: parsed.rest.access_token as string | undefined, password: parsed.rest.password as string | undefined };
   }
 
   /** A fetch that gave no usable file leaves a Failed document with the reason, so the caller can read it on the status route. */
