@@ -414,3 +414,14 @@ Stories US-VAL01-001 and US-VAL01-002 added rules and a light PDF scan, run in t
 | Tenant setting max_pages | Page limit per tenant, default 2000 | AC-VAL-06, AC-VAL-08 |
 | DocumentIntake | Runs the checks, records the outcome in the audit trail | AC-VAL-03 |
 | Not built here | Python step classes, parser-based page count | Later |
+
+### 13.2 Release R33, Sprint S63; 14 Dec 2026
+
+Story US-VAL01-003 added damage rules, a repaired copy and two columns.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| validation/corruption-rules | Detect a cut file or wrong pointer, repair both, say what was not recovered | AC-VAL-09, AC-VAL-10, AC-VAL-11, AC-VAL-12 |
+| Columns documents.repaired_storage_key and repair_note | The repaired copy beside the unchanged original and the note | AC-VAL-12, AC-VAL-13 |
+| DocumentIntake | Keeps both files, writes the note into the first history entry, refuses what cannot be repaired | AC-VAL-10, AC-VAL-11, AC-VAL-12 |
+| Not built here | Parser-based repair, Python step class | Later |

@@ -53,6 +53,23 @@ describe('DocumentIntake first checks', () => {
     await expect(s.intake.accept(TA, { fields: FIELDS, name: 'a.pdf', bytes: pdf(3) }, { ...OWN, maxUploadBytes: 20 })).rejects.toMatchObject({ fields: [{ problem: expect.stringContaining('allowed') }] });
     expect(s.written.at(-1)).toMatchObject({ detail: { check: 'size', limit: 'max_upload_mb' } });
   });
+  it('keeps the original beside a repaired copy of a cut file and writes the repair into the history', async () => {
+    const s = build();
+    const cut = Buffer.from('%PDF-1.7\n1 0 obj\n<< /Type /Catalog >>\nendobj\n2 0 obj\n<< /Length 9 >>\nstream\nhalf');
+    const copy = Buffer.from(cut);
+    const r = await s.intake.accept(TA, { fields: FIELDS, name: 'cut.pdf', bytes: cut }, OWN);
+    expect(s.storage.files.get(r.document.storageKey)).toEqual(copy);
+    const repaired = s.storage.files.get(r.document.repairedStorageKey as string) as Buffer;
+    expect(repaired.toString('latin1')).toMatch(/endobj\n%%EOF\n$/);
+    expect(r.document.repairNote).toMatch(/^Repaired on intake: the end marker %%EOF is missing.*Not recovered/);
+    expect(s.repo.events[0].event.reason).toBe(r.document.repairNote);
+  });
+  it('refuses a file that cannot be repaired before anything is kept', async () => {
+    const s = build();
+    await expect(s.intake.accept(TA, { fields: FIELDS, name: 'dead.pdf', bytes: Buffer.from('%PDF-1.7\nnothing complete here') }, OWN)).rejects.toMatchObject({ fields: [{ field: 'file', problem: expect.stringContaining('damaged and cannot be repaired') }] });
+    expect(s.storage.files.size).toBe(0);
+    expect(s.written.at(-1)).toMatchObject({ detail: { check: 'corruption' } });
+  });
   it('accepts a document inside the limits and records its pages and version', async () => {
     const s = build();
     const r = await s.intake.accept(TA, { fields: FIELDS, name: 'a.pdf', bytes: pdf(6) }, { ...OWN, maxPages: 6 });

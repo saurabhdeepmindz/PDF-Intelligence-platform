@@ -2359,6 +2359,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-208 | Suggested | {blue}S59 = US-ING01-008 and US-ING01-004: duplicate default allow, link answers with the first document, tenant list of allowed fetch hosts, web addresses only, 20 second fetch limit{/blue} | KCHSL |
 | DEC-209 | Suggested | {blue}S60 = US-ING01-002: batch limits 20 files and 50 MB by default (tenant settings, up to 100), ZIP accepted with strict limits, each file independent{/blue} | KCHSL |
 | DEC-210 | Suggested | {blue}S62 = US-VAL01-001/002: page limit default 2000 pages per document (tenant setting max_pages 1 to 10000), accepted type list is PDF only{/blue} | KCHSL |
+| DEC-211 | Suggested | {blue}S63 = US-VAL01-003: the original file is kept unchanged beside the repaired copy{/blue} | KCHSL |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |

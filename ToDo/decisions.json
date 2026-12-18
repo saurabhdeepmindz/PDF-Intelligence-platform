@@ -2940,6 +2940,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-211",
+   "kind": "decision",
+   "title": "S63 = US-VAL01-003: the original file is kept unchanged beside the repaired copy",
+   "detail": "Taken as safe default (AC-VAL-13 is subject to the customer answer); KCHSL to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "VAL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

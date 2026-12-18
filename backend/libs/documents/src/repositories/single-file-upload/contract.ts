@@ -27,7 +27,7 @@ import type { DocumentStatus, MetadataValue } from '../../document-rules';
 export interface DocumentRow {
   id: string; tenantId: string; title: string; description?: string; tags: string[]; metadata: Record<string, MetadataValue>;
   profile: string; externalRef?: string; owner?: string; status: DocumentStatus; statusReason?: string; version: number; originalName: string; contentType: string; sizeBytes: number;
-  contentHash: string; storageKey: string; jobId?: string; originalId?: string; sourceLocation?: string; batchId?: string; createdBy: string; createdAt: Date; updatedAt: Date;
+  contentHash: string; storageKey: string; repairedStorageKey?: string; repairNote?: string; jobId?: string; originalId?: string; sourceLocation?: string; batchId?: string; createdBy: string; createdAt: Date; updatedAt: Date;
 }
 export interface NewDocument {
   id: string; tenantId: string; title: string; description?: string; tags: string[]; metadata: Record<string, MetadataValue>; profile: string; externalRef?: string; owner?: string;
@@ -38,6 +38,8 @@ export interface NewDocument {
   sourceLocation?: string;
   /** The batch this document was sent in. */
   batchId?: string;
+  /** A repaired copy kept beside the original (which stays unchanged) and the note saying what was repaired and what was not recovered. */
+  repairedStorageKey?: string; repairNote?: string;
 }
 
 export interface SingleFileUploadRepository {

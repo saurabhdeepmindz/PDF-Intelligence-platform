@@ -38,7 +38,7 @@ def test_TC_ING01_008_C02_refuse_stops_the_second_upload_and_names_the_existing_
     body = assert_error(send(api, t), 409, "DUPLICATE_DOCUMENT")
     assert first in body["message"]
     # a different file is not a duplicate
-    other = upload(api, tenant_token(api, t), {"title": "Other"}, files={"file": ("o.pdf", b"%PDF-1.7\nother content", "application/pdf")})
+    other = upload(api, tenant_token(api, t), {"title": "Other"}, files={"file": ("o.pdf", b"%PDF-1.7\nother content\n%%EOF\n", "application/pdf")})
     assert other.status_code == 202, other.text
 
 

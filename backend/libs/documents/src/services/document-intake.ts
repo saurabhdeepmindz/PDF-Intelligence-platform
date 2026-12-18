@@ -19,6 +19,7 @@
 import { randomUUID } from 'node:crypto';
 import type { AuditPort, Caller } from '@pdf/tenancy';
 import { safeName, sha256 } from '../document-rules';
+import { assessStructure, repairNote } from '../validation/corruption-rules';
 import { preflight } from '../validation/preflight-rules';
 import type { DocumentFields, IngestionSettings } from '../document-rules';
 import type { DocumentStoragePort, JobStartPort } from '../document-ports';
@@ -46,6 +47,11 @@ export class DocumentIntake {
       await this.audit.write({ actorId: caller.userId, action: 'document.refused', tenantId: caller.tenantId, result: 'refused', detail: { code: 'VALIDATION_FAILED', check: p.check, ...(p.limit ? { limit: p.limit, found: p.found, allowed: p.allowed } : {}) } });
       throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: p.field, problem: p.problem }] });
     }
+    const structure = assessStructure(input.bytes);
+    if (structure.state === 'unrepairable') {
+      await this.audit.write({ actorId: caller.userId, action: 'document.refused', tenantId: caller.tenantId, result: 'refused', detail: { code: 'VALIDATION_FAILED', check: 'corruption', findings: structure.findings } });
+      throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'file', problem: `is damaged and cannot be repaired: ${structure.findings[0]}${structure.unrecovered.length ? ` (${structure.unrecovered[0]})` : ''}` }] });
+    }
     const hash = sha256(input.bytes);
     const verdict = await this.duplicates.check(caller.tenantId, hash, own.duplicatePolicy).catch(async (e: Error) => {
       await this.audit.write({ actorId: caller.userId, action: 'document.refused', tenantId: caller.tenantId, result: 'refused', detail: { code: e.message } });
@@ -57,11 +63,12 @@ export class DocumentIntake {
     }
     const id = randomUUID();
     const storageKey = await this.storage.put(caller.tenantId, id, input.bytes);
+    const repairedStorageKey = structure.repaired ? await this.storage.put(caller.tenantId, randomUUID(), structure.repaired).catch(async (e: Error) => { await this.storage.remove(storageKey); throw e; }) : undefined;
     let row: DocumentRow;
     try {
-      row = await this.repo.save({ id, tenantId: caller.tenantId, title: ok.title, description: ok.description, externalRef: ok.externalRef, owner: ok.owner, tags: ok.tags, metadata: ok.metadata, profile: ok.profile, originalName: safeName(input.name), contentType: 'application/pdf', sizeBytes: input.bytes.length, contentHash: hash, storageKey, createdBy: caller.userId, sourceLocation: input.sourceLocation, batchId: input.batchId, ...(verdict.kind === 'version' ? { originalId: verdict.originalId, version: verdict.version } : {}) });
+      row = await this.repo.save({ id, tenantId: caller.tenantId, title: ok.title, description: ok.description, externalRef: ok.externalRef, owner: ok.owner, tags: ok.tags, metadata: ok.metadata, profile: ok.profile, originalName: safeName(input.name), contentType: 'application/pdf', sizeBytes: input.bytes.length, contentHash: hash, storageKey, ...(repairedStorageKey ? { repairedStorageKey, repairNote: repairNote(structure) } : {}), createdBy: caller.userId, sourceLocation: input.sourceLocation, batchId: input.batchId, ...(verdict.kind === 'version' ? { originalId: verdict.originalId, version: verdict.version } : {}) });
     } catch (e) {
-      await this.storage.remove(storageKey);
+      await this.storage.removeMany(repairedStorageKey ? [storageKey, repairedStorageKey] : [storageKey]);
       throw e;
     }
     let started: { jobId: string };

@@ -94,3 +94,53 @@ def test_TC_VAL01_001_C03_the_outcome_is_recorded_with_the_reason_and_no_file_co
 def test_TC_VAL01_008_S01_a_caller_without_a_credential_is_refused_before_any_check(api):
     assert upload(api, None, {"title": "x"}, files={"file": ("a.pdf", b"not a pdf", "application/pdf")}).status_code == 401
     assert upload(api, api.admin, {"title": "x"}).status_code == 403
+
+
+# US-VAL01-003: damage detection and repair
+GOOD = b"%PDF-1.7\n1 0 obj\n<< /Type /Catalog >>\nendobj\n"
+
+
+def test_TC_VAL01_003_C01_a_file_cut_short_is_repaired_and_the_history_says_so(api):
+    t = api.make_tenant()["id"]
+    cut = GOOD + b"2 0 obj\n<< /Length 99 >>\nstream\nhalf a stream"
+    r = send(api, t, cut)
+    assert r.status_code == 202, r.text
+    doc = r.json()["data"]["document_id"]
+    hist = api.as_tenant(t, "GET", f"{DOCS}/{doc}/status").json()["data"]["history"]
+    assert hist[0]["status"] == "Uploaded" and "Repaired on intake" in hist[0]["reason"] and "%%EOF" in hist[0]["reason"] and "Not recovered" in hist[0]["reason"]
+
+
+def test_TC_VAL01_003_C02_a_wrong_startxref_pointer_is_corrected(api):
+    t = api.make_tenant()["id"]
+    wrong = GOOD + b"xref\n0 1\n0000000000 65535 f \ntrailer\n<< /Root 1 0 R >>\nstartxref\n999999\n%%EOF\n"
+    r = send(api, t, wrong)
+    assert r.status_code == 202, r.text
+    hist = api.as_tenant(t, "GET", f"{DOCS}/{r.json()['data']['document_id']}/status").json()["data"]["history"]
+    assert "startxref" in hist[0]["reason"]
+
+
+def test_TC_VAL01_003_C03_a_file_that_cannot_be_repaired_is_refused_with_a_reason_and_nothing_is_kept(api):
+    t = api.make_tenant()["id"]
+    err = assert_error(send(api, t, b"%PDF-1.7\n1 0 obj\n<< /Length 5 >>\nstream\nab"), 422, "VALIDATION_FAILED")
+    assert err["fields"][0]["name"] == "file" and "damaged and cannot be repaired" in err["fields"][0]["message"]
+    assert err["fields"][0]["message"].count("%%EOF") == 1
+    rows = api.as_tenant(t, "GET", "/api/v1/audit/events?action=document.&limit=100").json()["data"]
+    assert any(x["action"] == "document.refused" and x["detail"].get("check") == "corruption" for x in rows)
+    assert "stream" not in str(rows)
+
+
+def test_TC_VAL01_003_C04_a_whole_file_is_not_changed_and_has_no_repair_note(api):
+    t = api.make_tenant()["id"]
+    r = send(api, t, GOOD + b"%%EOF\n")
+    assert r.status_code == 202
+    hist = api.as_tenant(t, "GET", f"{DOCS}/{r.json()['data']['document_id']}/status").json()["data"]["history"]
+    assert all(h.get("reason") in (None, "") for h in hist)
+
+
+def test_TC_VAL01_003_C05_a_batch_names_the_damaged_file_and_goes_on(api):
+    t = api.make_tenant()["id"]
+    files = [("file", ("ok.pdf", GOOD + b"%%EOF\n", "application/pdf")), ("file", ("cut.pdf", GOOD + b"3 0 obj\n<<", "application/pdf")), ("file", ("dead.pdf", b"%PDF-1.7\nnothing complete", "application/pdf"))]
+    r = requests.post(api.base + BATCHES, files=files, headers={"Authorization": f"Bearer {tenant_token(api, t)}"}, timeout=60)
+    d = r.json()["data"]
+    assert (d["accepted"], d["refused"]) == (2, 1)
+    assert "damaged and cannot be repaired" in next(f["reason"] for f in d["files"] if not f["accepted"])
