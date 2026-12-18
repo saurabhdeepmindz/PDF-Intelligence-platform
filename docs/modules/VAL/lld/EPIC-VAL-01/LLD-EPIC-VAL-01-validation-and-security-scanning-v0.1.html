@@ -13,7 +13,7 @@ nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 1
 nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
-.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-VAL-01 Validation, preflight and security scanning</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-val01-001-file-type-signature-validation-platform-rules-backend'>6.1 US-VAL01-001 - File type &amp; signature validation: platform rules (Backend)</a></li><li><a href='#62-us-val01-002-size-page-count-limits-platform-rules-backend'>6.2 US-VAL01-002 - Size &amp; page-count limits: platform rules (Backend)</a></li><li><a href='#63-us-val01-003-corruption-detection-repair-platform-rules-backend'>6.3 US-VAL01-003 - Corruption detection &amp; repair: platform rules (Backend)</a></li><li><a href='#64-us-val01-004-encrypted-password-protected-handling-platform-rules-backend'>6.4 US-VAL01-004 - Encrypted / password-protected handling: platform rules (Backend)</a></li><li><a href='#65-us-val01-005-malware-active-content-scan-platform-rules-backend'>6.5 US-VAL01-005 - Malware &amp; active-content scan: platform rules (Backend)</a></li><li><a href='#66-us-val01-006-document-profiling-platform-rules-backend'>6.6 US-VAL01-006 - Document profiling: platform rules (Backend)</a></li><li><a href='#67-us-val01-007-pdf-standards-conformance-check-platform-rules-backend'>6.7 US-VAL01-007 - PDF standards conformance check: platform rules (Backend)</a></li><li><a href='#68-us-val01-008-check-access-input-limits-and-audit-of-validation-preflight-and-security-scanning-end-to-end-integration'>6.8 US-VAL01-008 - Check access, input limits and audit of validation, preflight and security scanning end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a><ul><li><a href='#132-release-r33-sprint-s63-14-dec-2026'>13.2 Release R33, Sprint S63; 14 Dec 2026</a></li><li><a href='#133-release-r33-sprint-s64-14-dec-2026'>13.3 Release R33, Sprint S64; 14 Dec 2026</a></li></ul></li></ul></nav><div class='wrap'><h1 id="lld-epic-val-01-validation-preflight-and-security-scanning">LLD - EPIC-VAL-01 Validation, preflight and security scanning</h1>
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-VAL-01 Validation, preflight and security scanning</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-val01-001-file-type-signature-validation-platform-rules-backend'>6.1 US-VAL01-001 - File type &amp; signature validation: platform rules (Backend)</a></li><li><a href='#62-us-val01-002-size-page-count-limits-platform-rules-backend'>6.2 US-VAL01-002 - Size &amp; page-count limits: platform rules (Backend)</a></li><li><a href='#63-us-val01-003-corruption-detection-repair-platform-rules-backend'>6.3 US-VAL01-003 - Corruption detection &amp; repair: platform rules (Backend)</a></li><li><a href='#64-us-val01-004-encrypted-password-protected-handling-platform-rules-backend'>6.4 US-VAL01-004 - Encrypted / password-protected handling: platform rules (Backend)</a></li><li><a href='#65-us-val01-005-malware-active-content-scan-platform-rules-backend'>6.5 US-VAL01-005 - Malware &amp; active-content scan: platform rules (Backend)</a></li><li><a href='#66-us-val01-006-document-profiling-platform-rules-backend'>6.6 US-VAL01-006 - Document profiling: platform rules (Backend)</a></li><li><a href='#67-us-val01-007-pdf-standards-conformance-check-platform-rules-backend'>6.7 US-VAL01-007 - PDF standards conformance check: platform rules (Backend)</a></li><li><a href='#68-us-val01-008-check-access-input-limits-and-audit-of-validation-preflight-and-security-scanning-end-to-end-integration'>6.8 US-VAL01-008 - Check access, input limits and audit of validation, preflight and security scanning end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a><ul><li><a href='#132-release-r33-sprint-s63-14-dec-2026'>13.2 Release R33, Sprint S63; 14 Dec 2026</a></li><li><a href='#133-release-r33-sprint-s64-14-dec-2026'>13.3 Release R33, Sprint S64; 14 Dec 2026</a></li><li><a href='#134-release-r34-sprint-s65-14-dec-2026'>13.4 Release R34, Sprint S65; 14 Dec 2026</a></li></ul></li></ul></nav><div class='wrap'><h1 id="lld-epic-val-01-validation-preflight-and-security-scanning">LLD - EPIC-VAL-01 Validation, preflight and security scanning</h1>
 <p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
 <h2 id="1-purpose-scope-and-status">1. Purpose, scope and status</h2>
 <p>This design turns the user stories of <strong>EPIC-VAL-01</strong> into classes, methods and files, so that sub-tasks can be written without a new design discussion. It does not repeat the stories or the contracts; it names them.</p>
@@ -1277,6 +1277,44 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <tr>
 <td>Not built here</td>
 <td>Real decryption, Python step class</td>
+<td>Later</td>
+</tr>
+</tbody>
+</table>
+<h3 id="134-release-r34-sprint-s65-14-dec-2026">13.4 Release R34, Sprint S65; 14 Dec 2026</h3>
+<p>Story US-VAL01-005 added the active content scan, a scanner port, the Quarantined status and a migration.</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Added or decided</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>validation/active-content-rules</td>
+<td>Find scripts, launch actions, embedded files, rich media; write the reasons</td>
+<td>AC-VAL-18, AC-VAL-19</td>
+</tr>
+<tr>
+<td>MalwareScannerPort</td>
+<td>Replaceable scanning engine</td>
+<td>AC-VAL-18, AC-VAL-21</td>
+</tr>
+<tr>
+<td>Status Quarantined</td>
+<td>Kept, not processed, reasons as status reason</td>
+<td>AC-VAL-19, AC-VAL-20</td>
+</tr>
+<tr>
+<td>DocumentIntake</td>
+<td>Saves as Quarantined, starts no job, writes document.quarantined</td>
+<td>AC-VAL-19, AC-VAL-22</td>
+</tr>
+<tr>
+<td>Not built here</td>
+<td>Release route, real engine, Python step class</td>
 <td>Later</td>
 </tr>
 </tbody>

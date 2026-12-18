@@ -25,7 +25,7 @@
 import type { FieldProblem, RequestValidator } from '@pdf/security';
 import type { AuditPort, Caller, IdempotencyPort } from '@pdf/tenancy';
 import { FetchFailure } from '../document-ports';
-import type { DocumentFetcherPort, DocumentStoragePort, IngestionSettingsPort, JobStartPort, PdfOpenerPort, TenantStatusPort } from '../document-ports';
+import type { DocumentFetcherPort, DocumentStoragePort, IngestionSettingsPort, JobStartPort, MalwareScannerPort, PdfOpenerPort, TenantStatusPort } from '../document-ports';
 import { checkFields, isPdf, resolveProfile, safeName } from '../document-rules';
 import type { DocumentFields } from '../document-rules';
 import { checkAddress, nameFromAddress, parseAllowedHosts, REFERENCE_EXTRA } from '../reference-rules';
@@ -71,8 +71,9 @@ export class IngestByReferenceService {
     private readonly settings: IngestionSettingsPort,
     duplicates: DuplicateDetectionService,
     opener?: PdfOpenerPort,
+    scanner?: MalwareScannerPort,
   ) {
-    this.intake = new DocumentIntake(repo, storage, jobs, audit, duplicates, opener);
+    this.intake = new DocumentIntake(repo, storage, jobs, audit, duplicates, opener, scanner);
   }
 
   /** @contract API-DOC-05 @ac AC-ING-16, AC-ING-17, AC-ING-18, AC-ING-19, AC-SEC-ING-04 */

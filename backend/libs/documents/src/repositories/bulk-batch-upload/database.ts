@@ -66,7 +66,7 @@ export class PrismaBulkBatchUploadRepository implements BulkBatchUploadRepositor
     for (const r of rows) {
       const c = r.batchId ? out[r.batchId] : undefined;
       if (!c) continue;
-      const key = r.status === 'Completed' ? 'complete' : r.status === 'Failed' ? 'failed' : 'running';
+      const key = r.status === 'Completed' ? 'complete' : r.status === 'Failed' || r.status === 'Quarantined' ? 'failed' : 'running';
       c[key] += r._count._all;
     }
     return out;

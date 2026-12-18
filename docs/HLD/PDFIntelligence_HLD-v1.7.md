@@ -2361,6 +2361,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-210 | Suggested | {blue}S62 = US-VAL01-001/002: page limit default 2000 pages per document (tenant setting max_pages 1 to 10000), accepted type list is PDF only{/blue} | KCHSL |
 | DEC-211 | Suggested | {blue}S63 = US-VAL01-003: the original file is kept unchanged beside the repaired copy{/blue} | KCHSL |
 | DEC-212 | Suggested | {blue}S64 = US-VAL01-004: a copy that is not protected is kept beside the original after the password opens a file; the password itself is never kept{/blue} | KCHSL |
+| DEC-214 | Suggested | {blue}S65 = US-VAL01-005: any script, launch action, embedded file or rich media quarantines a file; no tenant choice{/blue} | KCHSL |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |
@@ -2379,6 +2380,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-175 | Pending | How a run is followed and executed: the gateway must call completeRun with the answers; no route follows a run | Product owner |
 | DEC-177 | Pending | Which kinds of personal data must be masked and for which tenants (FRD query), and the review queue that shows flagged documents | KCHSL |
 | DEC-180 | Pending | Document check at run time and the queue: until the document modules and the queue exist any valid document identifier is accepted and the jobs wait queued | Product owner |
+| DEC-213 | Pending | S65 = US-VAL01-005: a quarantined document is released by a tenant administrator through a new route (POST /documents/{id}/release), which the API contract does not have yet | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

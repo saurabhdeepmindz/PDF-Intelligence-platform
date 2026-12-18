@@ -2968,6 +2968,34 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-213",
+   "kind": "decision",
+   "title": "S65 = US-VAL01-005: a quarantined document is released by a tenant administrator through a new route (POST /documents/{id}/release), which the API contract does not have yet",
+   "detail": "Needs product owner approval of the additional route; until then a quarantined document stays quarantined",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "VAL",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-214",
+   "kind": "decision",
+   "title": "S65 = US-VAL01-005: any script, launch action, embedded file or rich media quarantines a file; no tenant choice",
+   "detail": "Taken as safe default; KCHSL to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "VAL",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

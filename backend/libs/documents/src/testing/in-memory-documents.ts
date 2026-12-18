@@ -34,9 +34,9 @@ export class InMemoryDocuments implements SingleFileUploadRepository, Processing
 
   async save(d: NewDocument): Promise<DocumentRow> {
     const now = new Date('2026-12-17T00:00:00Z');
-    const row: DocumentRow = { ...d, status: 'Uploaded', version: d.version ?? 1, createdAt: now, updatedAt: now };
+    const row: DocumentRow = { ...d, status: d.status ?? 'Uploaded', version: d.version ?? 1, createdAt: now, updatedAt: now };
     this.rows.push(row);
-    this.events.push({ id: row.id, tenantId: row.tenantId, event: { status: 'Uploaded', ...(row.repairNote ? { reason: row.repairNote } : {}), at: now } });
+    this.events.push({ id: row.id, tenantId: row.tenantId, event: { status: row.status, ...(row.statusReason ?? row.repairNote ? { reason: row.statusReason ?? row.repairNote } : {}), at: now } });
     return { ...row };
   }
   async find(tenantId: string, id: string): Promise<DocumentRow | undefined> {

@@ -50,6 +50,6 @@ export class SingleFileUploadDto {
   }
 
   static toAccepted(r: UploadResult): Record<string, unknown> {
-    return { document_id: r.document.id, job_id: r.jobId || null, status_path: `/api/v1/documents/${r.document.id}/status`, duplicate_of: r.duplicateOf ?? null, linked: r.linked ?? false };
+    return { document_id: r.document.id, job_id: r.jobId || null, status_path: `/api/v1/documents/${r.document.id}/status`, duplicate_of: r.duplicateOf ?? null, linked: r.linked ?? false, quarantined: r.quarantined ?? false };
   }
 }

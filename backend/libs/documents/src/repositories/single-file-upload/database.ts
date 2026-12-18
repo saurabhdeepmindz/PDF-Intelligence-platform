@@ -41,7 +41,7 @@ export class PrismaSingleFileUploadRepository implements SingleFileUploadReposit
     // The row and its first status entry are written together: both or none.
     return this.db.$transaction(async (tx) => {
       const row = await tx.document.create({ data: { ...d, metadata: d.metadata as Prisma.InputJsonValue } });
-      await tx.documentStatusEvent.create({ data: { documentId: row.id, tenantId: row.tenantId, status: row.status, ...(row.repairNote ? { reason: row.repairNote } : {}) } });
+      await tx.documentStatusEvent.create({ data: { documentId: row.id, tenantId: row.tenantId, status: row.status, ...(row.statusReason ?? row.repairNote ? { reason: row.statusReason ?? row.repairNote } : {}) } });
       return documentRow(row);
     });
   }

@@ -37,7 +37,7 @@ import type { DuplicateDetectionService } from './duplicate-detection.service';
 import type { ProcessingStatusTrackingService } from './processing-status-tracking.service';
 
 export interface BatchInput { fields: Record<string, unknown>; files: UploadedFile[] }
-export interface FileOutcome { fileName: string; accepted: boolean; documentId?: string; jobId?: string; duplicateOf?: string; linked?: boolean; reason?: string }
+export interface FileOutcome { fileName: string; accepted: boolean; documentId?: string; jobId?: string; duplicateOf?: string; linked?: boolean; quarantined?: boolean; reason?: string }
 export interface BatchCreated { batch: BatchRow; files: FileOutcome[] }
 export interface BatchSummary { batch: BatchRow; counts: BatchCounts }
 export interface BatchDetail extends BatchSummary { files: (BatchFile & { statusNow: string; reasonNow?: string })[] }
@@ -115,7 +115,7 @@ export class BulkBatchUploadService {
       return { ...f, statusNow: now.status, reasonNow: now.reason };
     }));
     const counts = { complete: 0, running: 0, failed: 0 };
-    for (const f of files) counts[f.statusNow === 'Completed' ? 'complete' : f.statusNow === 'Failed' ? 'failed' : 'running'] += 1;
+    for (const f of files) counts[f.statusNow === 'Completed' ? 'complete' : f.statusNow === 'Failed' || f.statusNow === 'Quarantined' ? 'failed' : 'running'] += 1;
     return { batch, counts, files };
   }
 
@@ -126,7 +126,7 @@ export class BulkBatchUploadService {
     if (!isPdf(f.bytes)) return { fileName: f.name, accepted: false, reason: 'is not a PDF document' };
     try {
       const r = await this.intake.accept(caller, { fields: { ...fields, title: titleFromName(f.name) }, name: f.name, bytes: f.bytes, batchId }, own, key);
-      return { fileName: f.name, accepted: true, documentId: r.document.id, jobId: r.jobId || undefined, duplicateOf: r.duplicateOf, linked: r.linked };
+      return { fileName: f.name, accepted: true, documentId: r.document.id, jobId: r.jobId || undefined, duplicateOf: r.duplicateOf, linked: r.linked, quarantined: r.quarantined };
     } catch (e) {
       const hint = (e as { hint?: string }).hint;
       if ((e as Error).message === 'DUPLICATE_DOCUMENT') return { fileName: f.name, accepted: false, reason: `is a duplicate. ${hint ?? ''}`.trim() };

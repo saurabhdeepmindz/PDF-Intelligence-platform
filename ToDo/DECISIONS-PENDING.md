@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 107 rows (40 pending, 67 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 109 rows (41 pending, 68 suggested).
 
 ## Design decisions
 
@@ -68,6 +68,8 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-210 | {blue}S62 = US-VAL01-001/002: page limit default 2000 pages per document (tenant setting max_pages 1 to 10000), accepted type list is PDF only{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-211 | {blue}S63 = US-VAL01-003: the original file is kept unchanged beside the repaired copy{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-212 | {blue}S64 = US-VAL01-004: a copy that is not protected is kept beside the original after the password opens a file; the password itself is never kept{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-213 | S65 = US-VAL01-005: a quarantined document is released by a tenant administrator through a new route (POST /documents/{id}/release), which the API contract does not have yet | Pending |  |  | G1-09 | Product owner |  |
+| DEC-214 | {blue}S65 = US-VAL01-005: any script, launch action, embedded file or rich media quarantines a file; no tenant choice{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 

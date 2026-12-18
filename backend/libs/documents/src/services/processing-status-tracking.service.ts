@@ -68,7 +68,7 @@ export class ProcessingStatusTrackingService {
     const numbers = seen ?? { progressPercent: 0, stepsDone: 0, stepsTotal: 0 };
     const history = (await this.repo.history(caller.tenantId, doc.id)).slice(-MAX_HISTORY);
     return {
-      documentId: doc.id, status, reason: status === 'Failed' ? reason : undefined,
+      documentId: doc.id, status, reason: status === 'Failed' || status === 'Quarantined' ? reason : undefined,
       progressPercent: status === 'Completed' ? 100 : numbers.progressPercent, stepsDone: numbers.stepsDone, stepsTotal: numbers.stepsTotal,
       updatedAt: history.length ? history[history.length - 1].at : doc.updatedAt, history,
     };

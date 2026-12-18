@@ -26,7 +26,7 @@ import type { FieldProblem, RequestValidator } from '@pdf/security';
 import type { AuditPort, Caller, IdempotencyPort } from '@pdf/tenancy';
 import { PASSWORD_EXTRA, checkFields, checkFile, resolveProfile } from '../document-rules';
 import type { DocumentFields, IngestionSettings, UploadedFile } from '../document-rules';
-import type { DocumentStoragePort, IngestionSettingsPort, JobStartPort, PdfOpenerPort, TenantStatusPort } from '../document-ports';
+import type { DocumentStoragePort, IngestionSettingsPort, JobStartPort, MalwareScannerPort, PdfOpenerPort, TenantStatusPort } from '../document-ports';
 import type { SingleFileUploadRepository } from '../repositories/single-file-upload';
 import { DocumentIntake } from './document-intake';
 import type { UploadResult } from './document-intake';
@@ -63,8 +63,9 @@ export class SingleFileUploadService {
     private readonly settings: IngestionSettingsPort,
     duplicates: DuplicateDetectionService,
     opener?: PdfOpenerPort,
+    scanner?: MalwareScannerPort,
   ) {
-    this.intake = new DocumentIntake(repo, storage, jobs, audit, duplicates, opener);
+    this.intake = new DocumentIntake(repo, storage, jobs, audit, duplicates, opener, scanner);
   }
 
   private readonly intake: DocumentIntake;

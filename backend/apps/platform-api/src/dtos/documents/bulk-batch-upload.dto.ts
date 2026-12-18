@@ -49,7 +49,7 @@ export class BulkBatchUploadDto {
     const accepted = r.files.filter((f) => f.accepted).length;
     return {
       batch_id: r.batch.id, status_path: `/api/v1/batches/${r.batch.id}`, file_count: r.files.length, accepted, refused: r.files.length - accepted,
-      files: r.files.map((f) => ({ file_name: f.fileName, accepted: f.accepted, document_id: f.documentId ?? null, job_id: f.jobId ?? null, duplicate_of: f.duplicateOf ?? null, reason: f.reason ?? null })),
+      files: r.files.map((f) => ({ file_name: f.fileName, accepted: f.accepted, document_id: f.documentId ?? null, job_id: f.jobId ?? null, duplicate_of: f.duplicateOf ?? null, quarantined: f.quarantined ?? false, reason: f.reason ?? null })),
     };
   }
 

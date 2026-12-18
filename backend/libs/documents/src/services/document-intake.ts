@@ -19,16 +19,17 @@
 import { randomUUID } from 'node:crypto';
 import type { AuditPort, Caller } from '@pdf/tenancy';
 import { safeName, sha256 } from '../document-rules';
+import { quarantineReasons, scanActiveContent } from '../validation/active-content-rules';
 import { assessStructure, repairNote } from '../validation/corruption-rules';
 import { isEncrypted } from '../validation/pdf-scan';
 import { preflight } from '../validation/preflight-rules';
 import type { DocumentFields, IngestionSettings } from '../document-rules';
-import type { DocumentStoragePort, JobStartPort, PdfOpenerPort } from '../document-ports';
+import type { DocumentStoragePort, JobStartPort, MalwareScannerPort, PdfOpenerPort } from '../document-ports';
 import type { DocumentRow, SingleFileUploadRepository } from '../repositories/single-file-upload';
 import type { DuplicateDetectionService } from './duplicate-detection.service';
 
 /** `duplicateOf` names the first identical document of the tenant; `linked` is true when the upload was linked to it and nothing new was kept. */
-export interface UploadResult { document: DocumentRow; jobId: string; duplicateOf?: string; linked?: boolean }
+export interface UploadResult { document: DocumentRow; jobId: string; duplicateOf?: string; linked?: boolean; quarantined?: boolean }
 export interface Intake { fields: DocumentFields & { profile: string }; name: string; bytes: Buffer; sourceLocation?: string; batchId?: string; password?: string }
 
 export class DocumentIntake {
@@ -39,6 +40,7 @@ export class DocumentIntake {
     private readonly audit: AuditPort,
     private readonly duplicates: DuplicateDetectionService,
     private readonly opener?: PdfOpenerPort,
+    private readonly scanner?: MalwareScannerPort,
   ) {}
 
   async accept(caller: Caller, input: Intake, own: IngestionSettings, key?: string): Promise<UploadResult> {
@@ -76,15 +78,20 @@ export class DocumentIntake {
       await this.audit.write({ actorId: caller.userId, action: 'document.duplicate_linked', tenantId: caller.tenantId, result: 'success', targetId: verdict.existing.id, detail: {} });
       return { document: verdict.existing, jobId: verdict.existing.jobId ?? '', duplicateOf: verdict.duplicateOf, linked: true };
     }
+    const reasons = quarantineReasons(scanActiveContent(working ?? input.bytes), await this.scanner?.scan(working ?? input.bytes).then((v) => (v.clean ? undefined : v.signature)));
     const id = randomUUID();
     const storageKey = await this.storage.put(caller.tenantId, id, input.bytes);
     const repairedStorageKey = working ? await this.storage.put(caller.tenantId, randomUUID(), working).catch(async (e: Error) => { await this.storage.remove(storageKey); throw e; }) : undefined;
     let row: DocumentRow;
     try {
-      row = await this.repo.save({ id, tenantId: caller.tenantId, title: ok.title, description: ok.description, externalRef: ok.externalRef, owner: ok.owner, tags: ok.tags, metadata: ok.metadata, profile: ok.profile, originalName: safeName(input.name), contentType: 'application/pdf', sizeBytes: input.bytes.length, contentHash: hash, storageKey, ...(repairedStorageKey ? { repairedStorageKey, repairNote: note } : {}), createdBy: caller.userId, sourceLocation: input.sourceLocation, batchId: input.batchId, ...(verdict.kind === 'version' ? { originalId: verdict.originalId, version: verdict.version } : {}) });
+      row = await this.repo.save({ id, tenantId: caller.tenantId, title: ok.title, description: ok.description, externalRef: ok.externalRef, owner: ok.owner, tags: ok.tags, metadata: ok.metadata, profile: ok.profile, originalName: safeName(input.name), contentType: 'application/pdf', sizeBytes: input.bytes.length, contentHash: hash, storageKey, ...(reasons.length ? { status: 'Quarantined' as const, statusReason: `Quarantined: the file ${reasons.join(' and ')}.` } : {}), ...(repairedStorageKey ? { repairedStorageKey, repairNote: note } : {}), createdBy: caller.userId, sourceLocation: input.sourceLocation, batchId: input.batchId, ...(verdict.kind === 'version' ? { originalId: verdict.originalId, version: verdict.version } : {}) });
     } catch (e) {
       await this.storage.removeMany(repairedStorageKey ? [storageKey, repairedStorageKey] : [storageKey]);
       throw e;
+    }
+    if (reasons.length) {
+      await this.audit.write({ actorId: caller.userId, action: 'document.quarantined', tenantId: caller.tenantId, result: 'success', targetId: id, detail: { reasons } });
+      return { document: row, jobId: '', quarantined: true, ...(verdict.kind === 'none' ? {} : { duplicateOf: verdict.duplicateOf }), linked: false };
     }
     let started: { jobId: string };
     try {

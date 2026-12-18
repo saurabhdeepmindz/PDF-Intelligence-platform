@@ -47,6 +47,11 @@ export class FetchFailure extends Error {
 /** Fetches the bytes of a document from a web address. The token, when given, is sent to that address only. */
 export interface DocumentFetcherPort { fetch(request: { url: URL; token?: string; maxBytes: number }): Promise<Buffer> }
 
+/** What a malware scanner says about a file. */
+export type ScanVerdict = { clean: true } | { clean: false; signature: string };
+/** The scanning engine. It can be replaced by the engine the customer approves; the platform only asks whether the bytes are clean. */
+export interface MalwareScannerPort { scan(bytes: Buffer): Promise<ScanVerdict> }
+
 /** The result of opening a protected PDF with a password. */
 export type OpenResult = { kind: 'opened'; bytes: Buffer } | { kind: 'wrong_password' };
 /** Opens a password protected PDF and returns a copy that is not protected. The password is used for this call only and is never kept or logged. */

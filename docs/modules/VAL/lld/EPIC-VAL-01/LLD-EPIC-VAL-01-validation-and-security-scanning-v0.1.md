@@ -437,3 +437,15 @@ Story US-VAL01-004 added detection, an opener port and the password field.
 | DocumentIntake | Opens, keeps both copies, writes the note, refuses with a plain reason | AC-VAL-15, AC-VAL-16, AC-VAL-17 |
 | Field password | Optional, 1 to 128 characters, never stored or logged | AC-VAL-17 |
 | Not built here | Real decryption, Python step class | Later |
+
+### 13.4 Release R34, Sprint S65; 14 Dec 2026
+
+Story US-VAL01-005 added the active content scan, a scanner port, the Quarantined status and a migration.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| validation/active-content-rules | Find scripts, launch actions, embedded files, rich media; write the reasons | AC-VAL-18, AC-VAL-19 |
+| MalwareScannerPort | Replaceable scanning engine | AC-VAL-18, AC-VAL-21 |
+| Status Quarantined | Kept, not processed, reasons as status reason | AC-VAL-19, AC-VAL-20 |
+| DocumentIntake | Saves as Quarantined, starts no job, writes document.quarantined | AC-VAL-19, AC-VAL-22 |
+| Not built here | Release route, real engine, Python step class | Later |

@@ -51,7 +51,7 @@ export class InMemoryBatches implements BulkBatchUploadRepository {
     const out: Record<string, BatchCounts> = {};
     for (const id of batchIds) {
       const f = await this.files(tenantId, id);
-      out[id] = { complete: f.filter((x) => x.status === 'Completed').length, failed: f.filter((x) => x.status === 'Failed').length, running: f.filter((x) => x.status !== 'Completed' && x.status !== 'Failed').length };
+      out[id] = { complete: f.filter((x) => x.status === 'Completed').length, failed: f.filter((x) => x.status === 'Failed' || x.status === 'Quarantined').length, running: f.filter((x) => x.status !== 'Completed' && x.status !== 'Failed' && x.status !== 'Quarantined').length };
     }
     return out;
   }

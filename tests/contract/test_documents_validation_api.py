@@ -215,3 +215,58 @@ def test_TC_VAL01_004_C07_a_protected_file_in_a_batch_is_named_and_the_others_go
     d = requests.post(api.base + BATCHES, files=files, headers={"Authorization": f"Bearer {tenant_token(api, t)}"}, timeout=60).json()["data"]
     assert (d["accepted"], d["refused"]) == (1, 1)
     assert "password protected" in next(f["reason"] for f in d["files"] if not f["accepted"])
+
+
+# US-VAL01-005: malware and active content, quarantine
+WITH_SCRIPT = b"%PDF-1.7\n1 0 obj\n<< /Type /Catalog /OpenAction << /S /JavaScript /JS (app.alert(1)) >> >>\nendobj\n%%EOF\n"
+EICAR = b"%PDF-1.7\n1 0 obj\n<< /Note (EICAR-STANDARD-ANTIVIRUS-TEST-FILE) >>\nendobj\n%%EOF\n"
+
+
+def test_TC_VAL01_005_C01_a_file_with_a_script_is_put_in_quarantine_and_not_processed(api):
+    t = api.make_tenant()["id"]
+    r = send(api, t, WITH_SCRIPT)
+    assert r.status_code == 202, r.text
+    d = r.json()["data"]
+    assert d["quarantined"] is True and d["job_id"] is None
+    st = api.as_tenant(t, "GET", d["status_path"]).json()["data"]
+    assert st["status"] == "Quarantined" and "embedded script" in st["reason"]
+    assert st["history"][0]["status"] == "Quarantined" and st["steps_total"] == 0
+
+
+def test_TC_VAL01_005_C02_launch_actions_embedded_files_and_the_scanner_verdict_also_quarantine(api):
+    t = api.make_tenant()["id"]
+    for n, content, word in ((1, b"%PDF-1.7\n1 0 obj\n<< /AA << /S /Launch /F (cmd.exe) >> >>\nendobj\n%%EOF\n", "launch action"), (2, b"%PDF-1.7\n1 0 obj\n<< /Names << /EmbeddedFiles 5 0 R >> >>\nendobj\n%%EOF\n", "embedded file"), (3, EICAR, "reported by the scanner as Eicar-Test-Signature")):
+        d = send(api, t, content).json()["data"]
+        assert d["quarantined"] is True
+        assert word in api.as_tenant(t, "GET", d["status_path"]).json()["data"]["reason"], n
+
+
+def test_TC_VAL01_005_C03_a_clean_file_is_not_quarantined(api):
+    t = api.make_tenant()["id"]
+    d = send(api, t, pages(2)).json()["data"]
+    assert d["quarantined"] is False and d["job_id"]
+
+
+def test_TC_VAL01_005_C04_each_quarantine_is_in_the_audit_trail_with_the_reason_and_the_time(api):
+    t = api.make_tenant()["id"]
+    doc = send(api, t, WITH_SCRIPT).json()["data"]["document_id"]
+    rows = api.as_tenant(t, "GET", "/api/v1/audit/events?action=document.&limit=100").json()["data"]
+    q = next(x for x in rows if x["action"] == "document.quarantined")
+    assert q["target_id"] == doc and q["detail"]["reasons"] == ["contains an embedded script (JavaScript)"] and q["at"]
+    assert "app.alert" not in str(rows)
+
+
+def test_TC_VAL01_005_C05_a_quarantined_file_in_a_batch_is_kept_apart_and_counted_as_not_processed(api):
+    t = api.make_tenant()["id"]
+    files = [("file", ("ok.pdf", pages(1), "application/pdf")), ("file", ("bad.pdf", WITH_SCRIPT, "application/pdf"))]
+    d = requests.post(api.base + BATCHES, files=files, headers={"Authorization": f"Bearer {tenant_token(api, t)}"}, timeout=60).json()["data"]
+    assert d["accepted"] == 2 and [f["quarantined"] for f in d["files"]] == [False, True]
+    got = api.as_tenant(t, "GET", d["status_path"]).json()["data"]
+    assert got["counts"] == {"complete": 0, "running": 1, "failed": 1}
+
+
+def test_TC_VAL01_005_C06_the_same_file_sent_again_is_still_quarantined_for_the_same_reason(api):
+    t = api.make_tenant()["id"]
+    first = send(api, t, WITH_SCRIPT).json()["data"]
+    second = send(api, t, WITH_SCRIPT).json()["data"]
+    assert first["quarantined"] and second["quarantined"] and second["duplicate_of"] == first["document_id"]

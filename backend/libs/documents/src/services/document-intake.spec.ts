@@ -17,7 +17,7 @@
 
 
 import { FakeJobStart, InMemoryDocuments, InMemoryStorage } from '../testing/in-memory-documents';
-import type { OpenResult } from '../document-ports';
+import type { MalwareScannerPort, OpenResult } from '../document-ports';
 import { DocumentIntake } from './document-intake';
 import { DuplicateDetectionService } from './duplicate-detection.service';
 
@@ -29,11 +29,13 @@ const pdf = (pages: number): Buffer => Buffer.from(`%PDF-1.6\n${Array.from({ len
 const LOCKED = Buffer.from('%PDF-1.7\n1 0 obj\n<< /Type /Catalog >>\nendobj\ntrailer\n<< /Root 1 0 R /Encrypt 9 0 R >>\n%%EOF\n');
 const opener = { open: async (bytes: Buffer, password: string): Promise<OpenResult> => password === 'right' ? { kind: 'opened', bytes: Buffer.from(bytes.toString('latin1').replace('/Encrypt', '/Opened.'), 'latin1') } : { kind: 'wrong_password' } };
 
+const scanner: MalwareScannerPort = { scan: async (b) => (b.includes('VIRUS') ? { clean: false, signature: 'Test.Virus' } : { clean: true }) };
+
 function build(withOpener = true) {
   const repo = new InMemoryDocuments();
   const storage = new InMemoryStorage();
   const written: Record<string, unknown>[] = [];
-  const intake = new DocumentIntake(repo, storage, new FakeJobStart(), { write: async (e) => { written.push(e as unknown as Record<string, unknown>); } }, new DuplicateDetectionService(repo), withOpener ? opener : undefined);
+  const intake = new DocumentIntake(repo, storage, new FakeJobStart(), { write: async (e) => { written.push(e as unknown as Record<string, unknown>); } }, new DuplicateDetectionService(repo), withOpener ? opener : undefined, scanner);
   return { repo, storage, written, intake };
 }
 
@@ -94,6 +96,22 @@ describe('DocumentIntake first checks', () => {
   it('refuses a protected file when there is no way to open it, even with a password', async () => {
     const s = build(false);
     await expect(s.intake.accept(TA, { fields: FIELDS, name: 'l.pdf', bytes: LOCKED, password: 'right' }, OWN)).rejects.toMatchObject({ fields: [{ field: 'file' }] });
+  });
+  it('puts a file with a script in quarantine: kept, not queued, with the reason and an audit entry', async () => {
+    const s = build();
+    const bad = Buffer.from('%PDF-1.7\n1 0 obj\n<< /Type /Catalog /OpenAction << /S /JavaScript /JS (x) >> >>\nendobj\n%%EOF\n');
+    const r = await s.intake.accept(TA, { fields: FIELDS, name: 'bad.pdf', bytes: bad }, OWN);
+    expect(r).toMatchObject({ quarantined: true, jobId: '', document: { status: 'Quarantined', statusReason: 'Quarantined: the file contains an embedded script (JavaScript).' } });
+    expect(s.storage.files.get(r.document.storageKey)).toEqual(bad);
+    expect(s.repo.events[0].event).toMatchObject({ status: 'Quarantined', reason: expect.stringContaining('JavaScript') });
+    expect(s.written.at(-1)).toMatchObject({ action: 'document.quarantined', detail: { reasons: ['contains an embedded script (JavaScript)'] } });
+  });
+  it('puts a file the scanner reports in quarantine, and a clean one goes on', async () => {
+    const s = build();
+    const r = await s.intake.accept(TA, { fields: FIELDS, name: 'v.pdf', bytes: Buffer.from('%PDF-1.7\n1 0 obj\n<< /Note (VIRUS) >>\nendobj\n%%EOF\n') }, OWN);
+    expect(r.quarantined).toBe(true);
+    expect(r.document.statusReason).toBe('Quarantined: the file was reported by the scanner as Test.Virus.');
+    expect((await s.intake.accept(TA, { fields: FIELDS, name: 'c.pdf', bytes: pdf(2) }, OWN)).document.status).toBe('Queued');
   });
   it('accepts a document inside the limits and records its pages and version', async () => {
     const s = build();

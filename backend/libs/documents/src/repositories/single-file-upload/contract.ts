@@ -40,6 +40,8 @@ export interface NewDocument {
   batchId?: string;
   /** A repaired copy kept beside the original (which stays unchanged) and the note saying what was repaired and what was not recovered. */
   repairedStorageKey?: string; repairNote?: string;
+  /** Set to Quarantined, with the plain reasons, when the file holds active content or a scanner reported it; the document is then not processed. */
+  status?: 'Quarantined'; statusReason?: string;
 }
 
 export interface SingleFileUploadRepository {

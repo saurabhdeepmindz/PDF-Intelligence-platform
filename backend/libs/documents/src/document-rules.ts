@@ -30,7 +30,7 @@ export const MAX_TAG = 40;
 export const MAX_METADATA_ENTRIES = 20;
 export const MAX_METADATA_KEY = 40;
 export const MAX_METADATA_VALUE = 200;
-export const DOCUMENT_STATUSES = ['Uploaded', 'Queued', 'Processing', 'Needs Review', 'Completed', 'Failed'] as const;
+export const DOCUMENT_STATUSES = ['Uploaded', 'Queued', 'Processing', 'Needs Review', 'Completed', 'Failed', 'Quarantined'] as const;
 export type DocumentStatus = (typeof DOCUMENT_STATUSES)[number];
 /** The names of the ready-made pipelines; a profile names one of them until the profile list (API-PIP-06) is built. */
 export const PROFILES = PROFILE_CODES;
