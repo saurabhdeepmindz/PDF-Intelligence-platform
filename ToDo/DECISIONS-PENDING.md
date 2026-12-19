@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 120 rows (41 pending, 79 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 121 rows (41 pending, 80 suggested).
 
 ## Design decisions
 
@@ -81,6 +81,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-226 | {blue}S75 = US-OPS01-007: API-DOC-24 takes a list of clean-up actions (flatten forms, flatten annotations, remove metadata, scripts, hidden content); whole document; 202 with a job{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-228 | {blue}S76 = US-OPS01-008: PDF/A levels 1b, 2b and 3b; whole document; 202 with a job{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-229 | {blue}S77 = US-OPS01-009: page pictures answer 202 with a job (200 when ready) instead of 404; dpi 36 to 300, thumbnail 256 pixels; an identical request is answered from the first{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-230 | {blue}S78 = US-OPS01-010 finding: a watermark image above about 48 KB is refused with 413 by the 64 KB JSON body limit; raise the limit for the watermark route (for example 1 MB) or send the image as an upload{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

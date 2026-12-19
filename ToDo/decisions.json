@@ -3206,6 +3206,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-230",
+   "kind": "decision",
+   "title": "S78 = US-OPS01-010 finding: a watermark image above about 48 KB is refused with 413 by the 64 KB JSON body limit; raise the limit for the watermark route (for example 1 MB) or send the image as an upload",
+   "detail": "The 512 KB rule of the story cannot be reached today. Product owner to choose",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "OPS",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

@@ -596,3 +596,12 @@ Story US-OPS01-009 added render rules, a service, a reuse lookup and one route.
 | operations/render-rules | Page text, format, dpi, thumbnail, reuse key | AC-OPS-33, AC-OPS-34, AC-OPS-35 |
 | RenderService | Check, reuse, queue, audit once | AC-OPS-36, AC-SEC-OPS-01, AC-SEC-OPS-02, AC-SEC-OPS-04 |
 | Not built here | Worker that draws and keeps the pictures | Later |
+
+### 13.10 Release R40, Sprint S78; 14 Dec 2026
+
+Story US-OPS01-010 (security pack) added a test pack only; no product code changed.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Security pack | Abuse cases on every operation of the epic | AC-SEC-OPS-01, AC-SEC-OPS-02, AC-SEC-OPS-03, AC-SEC-OPS-04 |
+| Not built here | 429 rate limiting, environment controls, the worker | Later |
