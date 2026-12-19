@@ -2363,6 +2363,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-212 | Suggested | {blue}S64 = US-VAL01-004: a copy that is not protected is kept beside the original after the password opens a file; the password itself is never kept{/blue} | KCHSL |
 | DEC-214 | Suggested | {blue}S65 = US-VAL01-005: any script, launch action, embedded file or rich media quarantines a file; no tenant choice{/blue} | KCHSL |
 | DEC-215 | Suggested | {blue}S66 = US-VAL01-006: a page counts as scanned when it holds one picture of at least 800 by 800 points and no visible text; the class names text layer, OCR, per page or form fields as the extraction path{/blue} | KCHSL |
+| DEC-216 | Suggested | {blue}S67 = US-VAL01-007: PDF/A and PDF/UA are both checked by default and a failure never blocks unless the tenant sets conformance_block{/blue} | KCHSL |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |

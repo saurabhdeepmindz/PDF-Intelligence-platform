@@ -122,6 +122,14 @@ describe('DocumentIntake first checks', () => {
     expect(s.written.at(-1)).toMatchObject({ detail: { classification: 'native' } });
     expect((await s.intake.accept(TA, { fields: FIELDS, name: 'b.pdf', bytes: Buffer.from('%PDF-1.7\n%%EOF') }, OWN)).document.classification).toBeUndefined();
   });
+  it('keeps the standards report, and refuses a file that fails only when the tenant says so', async () => {
+    const s = build();
+    const r = await s.intake.accept(TA, { fields: FIELDS, name: 'a.pdf', bytes: pdf(1) }, { ...OWN, conformanceStandards: ['pdfa'] });
+    expect(r.document.conformance?.[0]).toMatchObject({ standard: 'pdfa', conforms: false });
+    expect((await s.intake.accept(TA, { fields: FIELDS, name: 'b.pdf', bytes: pdf(2) }, { ...OWN, conformanceStandards: [] })).document.conformance).toBeUndefined();
+    await expect(s.intake.accept(TA, { fields: FIELDS, name: 'c.pdf', bytes: pdf(3) }, { ...OWN, conformanceStandards: ['pdfa'], conformanceBlock: true })).rejects.toMatchObject({ fields: [{ field: 'file', problem: expect.stringContaining('PDF/A (archiving): A-03') }] });
+    expect(s.written.at(-1)).toMatchObject({ detail: { check: 'conformance' } });
+  });
   it('accepts a document inside the limits and records its pages and version', async () => {
     const s = build();
     const r = await s.intake.accept(TA, { fields: FIELDS, name: 'a.pdf', bytes: pdf(6) }, { ...OWN, maxPages: 6 });

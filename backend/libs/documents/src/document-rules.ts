@@ -36,7 +36,7 @@ export type DocumentStatus = (typeof DOCUMENT_STATUSES)[number];
 export const PROFILES = PROFILE_CODES;
 
 /** What the tenant settings say about uploads. */
-export interface IngestionSettings { defaultProfile: string; maxUploadBytes: number; enabledModules: readonly string[]; duplicatePolicy: DuplicatePolicy; reuseDuplicateResults: boolean; allowedHosts: readonly string[]; maxBatchFiles: number; maxBatchBytes: number; maxPages?: number }
+export interface IngestionSettings { defaultProfile: string; maxUploadBytes: number; enabledModules: readonly string[]; duplicatePolicy: DuplicatePolicy; reuseDuplicateResults: boolean; allowedHosts: readonly string[]; maxBatchFiles: number; maxBatchBytes: number; maxPages?: number; conformanceStandards?: readonly string[]; conformanceBlock?: boolean }
 
 /** The profile an upload runs: the one asked for, else the tenant default; a profile the tenant may not use is refused with a plain reason. */
 export function resolveProfile(requested: string | undefined, s: IngestionSettings): string {

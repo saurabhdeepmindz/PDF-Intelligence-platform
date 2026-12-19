@@ -692,6 +692,7 @@ model Document {
   classification       String?
   classificationSource String?               @map("classification_source")
   pageClasses          Json?                 @map("page_classes")
+  conformance          Json?
   jobId                String?               @map("job_id") @db.Uuid
   externalRef          String?               @map("external_ref")
   owner                String?

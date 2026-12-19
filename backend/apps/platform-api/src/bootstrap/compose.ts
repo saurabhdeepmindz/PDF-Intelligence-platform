@@ -161,7 +161,7 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   };
   // What the tenant settings say about uploads: default profile, largest file, modules switched on.
   const tenantSettingsRepo = new PrismaTenantSettingsRepository(input.db);
-  const ingestionSettings = { of: async (tenantId: string) => { const v = effectiveSettings(await tenantSettingsRepo.find(tenantId)).values; return { defaultProfile: v.default_profile, maxUploadBytes: Math.min(PLATFORM_MAX_FILE_BYTES, v.max_upload_mb * 1024 * 1024), enabledModules: v.enabled_modules, duplicatePolicy: v.duplicate_policy, reuseDuplicateResults: v.reuse_duplicate_results, allowedHosts: parseAllowedHosts(v.allowed_source_hosts), maxBatchFiles: v.max_batch_files, maxBatchBytes: v.max_batch_mb * 1024 * 1024, maxPages: v.max_pages }; } };
+  const ingestionSettings = { of: async (tenantId: string) => { const v = effectiveSettings(await tenantSettingsRepo.find(tenantId)).values; return { defaultProfile: v.default_profile, maxUploadBytes: Math.min(PLATFORM_MAX_FILE_BYTES, v.max_upload_mb * 1024 * 1024), enabledModules: v.enabled_modules, duplicatePolicy: v.duplicate_policy, reuseDuplicateResults: v.reuse_duplicate_results, allowedHosts: parseAllowedHosts(v.allowed_source_hosts), maxBatchFiles: v.max_batch_files, maxBatchBytes: v.max_batch_mb * 1024 * 1024, maxPages: v.max_pages, conformanceStandards: v.conformance_standards === 'none' ? [] : v.conformance_standards.split(','), conformanceBlock: v.conformance_block }; } };
   const documentsRepo = new PrismaSingleFileUploadRepository(input.db);
   const duplicates = new DuplicateDetectionService(documentsRepo);
   const documentStorage = new LocalDocumentStorage(input.documentStorageDir ?? join(tmpdir(), 'pdfi-documents'));

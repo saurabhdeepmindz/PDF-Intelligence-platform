@@ -36,10 +36,10 @@ export const MAX_PROFILE_BYTES = 64 * 1024 * 1024;
 /** A picture at least this wide and this high is taken as a scanned page. */
 const SCAN_SIDE = 800;
 
-interface Obj { dict: string; stream?: Buffer }
+export interface Obj { dict: string; stream?: Buffer }
 
 /** The objects of the file by number, with the dictionary text and the raw stream of each. Objects packed in compressed object streams are not seen. */
-function indexObjects(bytes: Buffer): Map<number, Obj> {
+export function indexObjects(bytes: Buffer): Map<number, Obj> {
   const text = bytes.toString('latin1');
   const out = new Map<number, Obj>();
   const head = /(\d+)\s+\d+\s+obj\b/g;
@@ -58,7 +58,7 @@ function indexObjects(bytes: Buffer): Map<number, Obj> {
   return out;
 }
 
-const refs = (s: string): number[] => [...s.matchAll(/(\d+)\s+\d+\s+R/g)].map((m) => Number(m[1]));
+export const refs = (s: string): number[] => [...s.matchAll(/(\d+)\s+\d+\s+R/g)].map((m) => Number(m[1]));
 
 function content(o: Obj | undefined): string {
   if (!o?.stream) return '';
@@ -88,7 +88,7 @@ function pageOf(page: Obj, objects: Map<number, Obj>): PageClass {
 }
 
 /** The pages in reading order: down the page tree when there is one, else in the order of the objects. */
-function pages(objects: Map<number, Obj>): Obj[] {
+export function pages(objects: Map<number, Obj>): Obj[] {
   const isPage = (o: Obj): boolean => /\/Type\s*\/Page(?![A-Za-z])/.test(o.dict);
   const root = [...objects.values()].find((o) => /\/Type\s*\/Pages(?![A-Za-z])/.test(o.dict) && !/\/Parent\b/.test(o.dict));
   const walk = (o: Obj, depth: number): Obj[] => {

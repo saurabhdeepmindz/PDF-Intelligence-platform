@@ -336,3 +336,47 @@ def test_TC_VAL01_006_C05_an_override_with_an_unknown_class_is_refused_and_anoth
     assert_error(api.as_tenant(a, "PATCH", f"{DOCS}/{doc}", {"classification": None}), 422, "VALIDATION_FAILED")
     assert_error(api.as_tenant(b, "PATCH", f"{DOCS}/{doc}", {"classification": "scanned"}), 404, "NOT_FOUND")
     assert api.as_tenant(a, "GET", f"{DOCS}/{doc}/status").json()["data"]["classification"]["source"] == "detected"
+
+
+# US-VAL01-007: standards conformance
+def status_of(api, t, content):
+    r = send(api, t, content)
+    assert r.status_code == 202, r.text
+    return api.as_tenant(t, "GET", r.json()["data"]["status_path"]).json()["data"]
+
+
+def test_TC_VAL01_007_C01_the_report_names_each_rule_not_met_and_the_pages_affected(api):
+    t = api.make_tenant()["id"]
+    c = {x["standard"]: x for x in status_of(api, t, drawn(["text", "text"]))["conformance"]}
+    assert set(c) == {"pdfa", "pdfua"} and not c["pdfa"]["conforms"]
+    rules = {f["rule"]: f for f in c["pdfua"]["failed_rules"]}
+    assert rules["U-05"]["pages"] == [1, 2] and rules["U-01"]["pages"] is None and rules["U-01"]["description"]
+    assert {f["rule"] for f in c["pdfa"]["failed_rules"]} >= {"A-03", "A-04"}
+
+
+def test_TC_VAL01_007_C02_the_standards_checked_are_a_tenant_choice_and_none_is_allowed(api):
+    t = api.make_tenant()["id"]
+    assert api.as_tenant(t, "GET", CURRENT).json()["data"]["settings"]["ingestion"]["conformance_standards"] == "pdfa,pdfua"
+    assert api.as_tenant(t, "PATCH", CURRENT, {"conformance_standards": "pdfua"}).status_code == 200
+    assert [x["standard"] for x in status_of(api, t, drawn(["text"]))["conformance"]] == ["pdfua"]
+    assert api.as_tenant(t, "PATCH", CURRENT, {"conformance_standards": "none"}).status_code == 200
+    assert status_of(api, t, drawn(["text"]))["conformance"] is None
+    for bad in ("pdfx", "pdfa;pdfua", "", "pdfa,pdfa,pdfua", 5):
+        assert_error(api.as_tenant(t, "PATCH", CURRENT, {"conformance_standards": bad}), 422, "VALIDATION_FAILED")
+
+
+def test_TC_VAL01_007_C03_a_failed_check_does_not_block_unless_the_tenant_has_set_it_to(api):
+    t = api.make_tenant()["id"]
+    assert send(api, t, drawn(["text"])).status_code == 202
+    assert api.as_tenant(t, "PATCH", CURRENT, {"conformance_block": True, "conformance_standards": "pdfa"}).status_code == 200
+    err = assert_error(send(api, t, drawn(["text"]) + b"% another file\n"), 422, "VALIDATION_FAILED")
+    assert err["fields"][0]["name"] == "file" and "PDF/A (archiving): A-03" in err["fields"][0]["message"]
+    rows = api.as_tenant(t, "GET", "/api/v1/audit/events?action=document.&limit=100").json()["data"]
+    assert any(x["action"] == "document.refused" and x["detail"].get("check") == "conformance" for x in rows)
+    assert_error(api.as_tenant(t, "PATCH", CURRENT, {"conformance_block": "yes"}), 422, "VALIDATION_FAILED")
+
+
+def test_TC_VAL01_007_C04_another_tenant_never_sees_the_report(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    d = send(api, a, drawn(["text"])).json()["data"]
+    assert_error(api.as_tenant(b, "GET", d["status_path"]), 404, "NOT_FOUND")

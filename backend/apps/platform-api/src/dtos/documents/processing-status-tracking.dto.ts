@@ -29,6 +29,7 @@ export class ProcessingStatusTrackingDto {
     return {
       document_id: s.documentId, status: s.status, reason: s.reason ?? null, progress_percent: s.progressPercent, steps_done: s.stepsDone, steps_total: s.stepsTotal,
       updated_at: s.updatedAt.toISOString(),
+      conformance: s.conformance ? s.conformance.map((c) => ({ standard: c.standard, name: c.name, conforms: c.conforms, failed_rules: c.failed.map((f) => ({ rule: f.rule, description: f.description, pages: f.pages ?? null })) })) : null,
       classification: s.classification ? { value: s.classification.value, source: s.classification.source, extraction_path: s.classification.extractionPath, pages: s.classification.pages ?? null } : null, history: s.history.map((h) => ({ status: h.status, reason: h.reason ?? null, at: h.at.toISOString() })),
     };
   }

@@ -461,3 +461,15 @@ Story US-VAL01-006 added profiling rules, three columns and the class on two exi
 | DocumentIntake | Classifies at intake and stores the class | AC-VAL-23 |
 | Status and metadata routes | Show the class; override with classification | AC-VAL-26 |
 | Not built here | Parser-based classification, Python step class | Later |
+
+### 13.6 Release R35, Sprint S67; 14 Dec 2026
+
+Story US-VAL01-007 added a list of standards, a stored report and two tenant settings.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| validation/conformance-rules | Standards as a list of named rules; report with pages; summary | AC-VAL-27, AC-VAL-28, AC-VAL-29 |
+| Settings conformance_standards and conformance_block | Which standards, and whether a failure blocks | AC-VAL-29, AC-VAL-30 |
+| Column documents.conformance | The stored report | AC-VAL-27, AC-VAL-28 |
+| DocumentIntake and status route | Run, store, block when asked, show | AC-VAL-27, AC-VAL-30 |
+| Not built here | Full validator, Python step class | Later |
