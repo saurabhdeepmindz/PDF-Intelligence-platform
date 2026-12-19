@@ -1,105 +1,44 @@
 /**
  * @file    contract.ts
- * @module  EPIC-DOC-01 Document repository, versions, retention and recycle bin
+ * @module  EPIC-DOC-01 Documents, versions and retention
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * What the version store offers. In plain words: the versions of one document, one version by number, and the adding of a new version that becomes the current one.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-DOC-01-documents-versions-and-retention-v0.1.md
  * @lld-file      docs/modules/DOC/lld/EPIC-DOC-01/LLD-EPIC-DOC-01-documents-versions-and-retention-v0.1.md
  * @pseudo-source docs/modules/DOC/lld/EPIC-DOC-01/pseudo-code/backend/libs/documents/src/repositories/version-management/contract.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-DOC01-005
- * @subtask ST-DOC01-005-BE-03
- */
-
-/**
- * VersionManagementRepository
- * The only code that touches PostgreSQL for these records.
- * In plain words: this reads and saves the records and nothing else does.
- *
- * @rtm      epic EPIC-DOC-01; stories US-DOC01-005; workflows W4, W5; frd FR-019.1, FR-019.2, FR-019.3, FR-019.4; contracts none
  * @story    US-DOC01-005
- * @contract none
  * @ac       AC-DOC-11, AC-DOC-12, AC-DOC-13, AC-DOC-14, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-03, AC-SEC-DOC-04
+ * @contract API-DOC-12, API-DOC-13, API-DOC-14
+ * @subtask  ST-DOC01-005-BE-03
  */
-export class VersionManagementRepository {
-  /**
-   * Find.
-   * In plain words: this reads and saves the records and nothing else does; this step is "find".
-   *
-   * @story    US-DOC01-005
-   * @subtask  ST-DOC01-005-BE-03
-   * @contract none
-   * @ac       AC-DOC-11, AC-DOC-12, AC-DOC-13, AC-DOC-14
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  find(input: unknown): unknown {
-    // TODO: Read one row; the tenant filter is added by the base repository
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * List.
-   * In plain words: this reads and saves the records and nothing else does; this step is "list".
-   *
-   * @story    US-DOC01-005
-   * @subtask  ST-DOC01-005-BE-03
-   * @contract API-DOC-06
-   * @ac       AC-DOC-11, AC-DOC-12, AC-DOC-13, AC-DOC-14
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  list(input: unknown): unknown {
-    // TODO: Read a page of rows of this tenant only; stable order; cursor
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * Save.
-   * In plain words: this reads and saves the records and nothing else does; this step is "save".
-   *
-   * @story    US-DOC01-005
-   * @subtask  ST-DOC01-005-BE-03
-   * @contract none
-   * @ac       AC-DOC-11, AC-DOC-12, AC-DOC-13, AC-DOC-14
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  save(input: unknown): unknown {
-    // TODO: Write the row inside the caller's transaction; return the saved row
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+import type { StandardReport } from '../../validation/conformance-rules';
 
-  /**
-   * Remove.
-   * In plain words: this reads and saves the records and nothing else does; this step is "remove".
-   *
-   * @story    US-DOC01-005
-   * @subtask  ST-DOC01-005-BE-03
-   * @contract none
-   * @ac       AC-DOC-11, AC-DOC-12, AC-DOC-13, AC-DOC-14
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  remove(input: unknown): unknown {
-    // TODO: Mark the row removed (soft delete) in the caller's transaction
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+/** One version of a document. `current` is true for the version the document shows. */
+export interface VersionRow {
+  documentId: string; tenantId: string; version: number; originalName: string; sizeBytes: number; contentHash: string;
+  storageKey: string; repairedStorageKey?: string; pageCount?: number; source: string; createdBy: string; createdAt: Date; current: boolean;
+}
+export interface NewVersion {
+  storageKey: string; repairedStorageKey?: string; repairNote?: string; contentHash: string; sizeBytes: number; originalName: string;
+  contentType: string; pageCount?: number; createdBy: string; conformance: StandardReport[];
+}
+export interface VersionPage { items: VersionRow[]; nextCursor?: string }
 
+export interface VersionManagementRepository {
+  /** The versions of this document, the newest first, after the given number; undefined when the tenant has no such document. */
+  list(tenantId: string, documentId: string, limit: number, after?: number): Promise<VersionPage | undefined>;
+  find(tenantId: string, documentId: string, version: number): Promise<VersionRow | undefined>;
+  /** Adds the next version and makes it the current one: the document shows the new file and goes back to Uploaded. Undefined when the document is gone; CONFLICT when another version was added at the same time. */
+  add(tenantId: string, documentId: string, v: NewVersion): Promise<VersionRow | undefined>;
 }

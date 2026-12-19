@@ -54,6 +54,7 @@ model Tenant {
   documents           Document[]
   batches             Batch[]
   documentOperations  DocumentOperation[]
+  documentVersions    DocumentVersion[]
   documentUploads     DocumentUpload[]
   prompts             Prompt[]
   aiCalls             AiCall[]
@@ -704,6 +705,7 @@ model Document {
   deletedAt            DateTime?             @map("deleted_at") @db.Timestamptz(6)
   tenant               Tenant                @relation(fields: [tenantId], references: [id], onDelete: Restrict)
   statusEvents         DocumentStatusEvent[]
+  versions             DocumentVersion[]
 
   @@index([tenantId, createdAt, id])
   @@index([tenantId, contentHash])
@@ -793,4 +795,27 @@ model DocumentUploadPart {
 
   @@id([uploadId, partNumber])
   @@map("document_upload_parts")
+}
+
+// A version of a document (DOC-03). The document row shows the current version; the first version of a document that was never versioned is read from the document row.
+model DocumentVersion {
+  id                 String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId           String   @map("tenant_id") @db.Uuid
+  documentId         String   @map("document_id") @db.Uuid
+  version            Int
+  storageKey         String   @map("storage_key")
+  repairedStorageKey String?  @map("repaired_storage_key")
+  contentHash        String   @map("content_hash")
+  sizeBytes          Int      @map("size_bytes")
+  originalName       String   @map("original_name")
+  pageCount          Int?     @map("page_count")
+  source             String   @default("upload")
+  createdBy          String   @map("created_by") @db.Uuid
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  tenant             Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  document           Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, version])
+  @@index([tenantId, documentId])
+  @@map("document_versions")
 }

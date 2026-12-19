@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 123 rows (41 pending, 82 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 124 rows (41 pending, 83 suggested).
 
 ## Design decisions
 
@@ -84,6 +84,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-230 | {blue}S78 = US-OPS01-010 finding: a watermark image above about 48 KB is refused with 413 by the 64 KB JSON body limit; raise the limit for the watermark route (for example 1 MB) or send the image as an upload{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-231 | {blue}S79 = US-DOC01-003: stored files are locked with AES-256-GCM under a per-tenant key derived from the platform key (DOCUMENT_STORAGE_KEY) until KCHSL answers the key-ownership query; every write, read and removal is audited{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-232 | {blue}S80 = US-DOC01-004: query q added to API-DOC-06 for the search; page size 25 by default and 100 at most; six sorts; history shown on the single entry only{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-233 | {blue}S81 = US-DOC01-005: versions kept in a new table from the second version on; the version number is the version identifier; a file identical to the current version is refused; right documents:create to add a version{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 

@@ -352,7 +352,7 @@
      "limit",
      "integer (query)",
      "No",
-     "{blue}Default 25 and maximum 100 are suggested.{/blue}."
+     "1 to 100, default 25."
     ],
     [
      "cursor",
@@ -361,7 +361,7 @@
      "Opaque value from meta.next_cursor of the previous page."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. Body: the standard envelope with data (one entry per version, the newest first: document_id, version, current, original_name, size_bytes, content_hash, page_count, source, uploaded_by, created_at) and meta.next_cursor. A document that was never versioned shows one current version, number 1. The place where a file is kept is never shown.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -384,7 +384,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R1."
+   "notes": "Right documents:read. Another tenant's document answers NOT_FOUND. Contract draft v1.0.0-draft.1; release R1."
   },
   {
    "id": "API-DOC-14",
@@ -406,13 +406,19 @@
      "A repeat of the same write with the same key returns the first result (FR-151)."
     ],
     [
-     "body",
-     "object",
+     "file",
+     "file (multipart)",
      "Yes",
-     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+     "The new version, a PDF within the tenant's size and page limits. It is checked like an upload (damage, password, active content, scanner, standards); a file that fails adds no version and the current version stays. A file identical to the current version is refused."
+    ],
+    [
+     "password",
+     "string (multipart)",
+     "No",
+     "The password of a protected file; used for this request only and never kept."
     ]
    ],
-   "response": "202 Accepted. A job was started; follow it with the job reference. Body: the standard envelope with data and meta.",
+   "response": "202 Accepted. Body: the standard envelope with data (document_id, version, job_id, status_path). The new file becomes the current version, the document goes back to Queued and a job starts; the earlier files stay stored.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -427,6 +433,10 @@
      "The record does not exist for this tenant"
     ],
     [
+     "PAYLOAD_TOO_LARGE (413)",
+     "The file is larger than the upload limit"
+    ],
+    [
      "VALIDATION_FAILED (422)",
      "A field is missing, has the wrong type, length or format"
     ],
@@ -439,7 +449,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": "Right documents:create. Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
    "internal": true
   },
   {
@@ -457,12 +467,12 @@
     ],
     [
      "version_id",
-     "string (identifier)",
+     "integer (path)",
      "Yes",
-     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+     "In the path. The number of the version, from 1; otherwise NOT_FOUND. {blue}The number is used as the version identifier: suggested.{/blue}"
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. Body: the standard envelope with data (document_id, version, current, original_name, size_bytes, content_hash, page_count, source, uploaded_by, created_at).",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -485,7 +495,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R1."
+   "notes": "Right documents:read. Contract draft v1.0.0-draft.1; release R1."
   },
   {
    "id": "API-ENG-04",

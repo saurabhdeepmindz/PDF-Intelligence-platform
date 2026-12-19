@@ -590,3 +590,15 @@ Story US-DOC01-004 added the catalogue rules, a keyset store, a service and two 
 | repositories/document-catalogue | Pages of the documents of one tenant, filters and search | AC-DOC-06, AC-DOC-07, AC-DOC-09 |
 | DocumentCatalogueService | List and get one with history; refusals recorded | AC-DOC-08, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04 |
 | Not built here | Per-document rights, date filters | Later |
+
+### 13.3 Release R41, Sprint S81; 14 Dec 2026
+
+Story US-DOC01-005 added the version table, the version rules and store, the checks of a new file, a service and three routes.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| version-rules | Identifier, number and page checks; cursor | AC-DOC-12, AC-DOC-13 |
+| repositories/version-management | Versions of one document, first version read from the document row, new version written with the document change | AC-DOC-11, AC-DOC-12, AC-DOC-14 |
+| version-checks | The upload checks for a new file; a failing file adds nothing | AC-DOC-14, AC-SEC-DOC-03 |
+| VersionManagementService | List, get, add; refusals recorded; same key gives the same result | AC-DOC-11, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04 |
+| Not built here | Linking results to versions; download of a file | US-DOC01-006 and later |

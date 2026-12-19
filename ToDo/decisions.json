@@ -3248,6 +3248,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-233",
+   "kind": "decision",
+   "title": "S81 = US-DOC01-005: versions kept in a new table from the second version on; the version number is the version identifier; a file identical to the current version is refused; right documents:create to add a version",
+   "detail": "KCHSL to confirm the identifier, the identical-file rule and the right",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "DOC",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

@@ -6638,12 +6638,12 @@
           "Documents"
         ],
         "summary": "List versions of a document",
-        "description": "In plain words: list versions of a document. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Lists the versions of a document, the newest first, in pages (limit 1 to 100, default 25; cursor from meta.next_cursor). A document that was never versioned shows one current version, number 1. The place where a file is kept is never shown. The right documents:read is needed; another tenant's document answers 404.",
         "x-contract-id": "API-DOC-12",
         "x-frd": [
           "FR-019"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R1",
         "x-screens": [
           "WF-27"
@@ -6677,7 +6677,58 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope"
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "document_id": {
+                            "type": "string"
+                          },
+                          "version": {
+                            "type": "integer"
+                          },
+                          "current": {
+                            "type": "boolean"
+                          },
+                          "original_name": {
+                            "type": "string"
+                          },
+                          "size_bytes": {
+                            "type": "integer"
+                          },
+                          "content_hash": {
+                            "type": "string"
+                          },
+                          "page_count": {
+                            "type": "integer"
+                          },
+                          "source": {
+                            "type": "string"
+                          },
+                          "uploaded_by": {
+                            "type": "string"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "next_cursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -6705,13 +6756,13 @@
           "Documents"
         ],
         "summary": "Upload a new version",
-        "description": "In plain words: upload a new version. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Adds a new file to the document as its next version, under the same document number. The file is checked like an upload (size, pages, damage, password, active content, scanner, standards); a file that fails, or that is identical to the current version, adds no version and the current version stays. On success the new file is the current version, the document goes back to Queued and a job starts; earlier files stay stored. The request is multipart: file, and password for a protected file. The right documents:create is needed.",
         "x-contract-id": "API-DOC-14",
         "x-frd": [
           "FR-019",
           "FR-020"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R1",
         "x-actors": [
           "A1",
@@ -6735,11 +6786,30 @@
         ],
         "responses": {
           "202": {
-            "description": "Accepted. A job was started; follow it with the job reference.",
+            "description": "Accepted. The new version is the current one and a job was started.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobAccepted"
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "document_id": {
+                          "type": "string"
+                        },
+                        "version": {
+                          "type": "integer"
+                        },
+                        "job_id": {
+                          "type": "string"
+                        },
+                        "status_path": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -6761,6 +6831,32 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          },
+          "413": {
+            "description": "The file is larger than the upload limit."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "password": {
+                    "type": "string",
+                    "maxLength": 128
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -6772,12 +6868,12 @@
           "Documents"
         ],
         "summary": "Get one version",
-        "description": "In plain words: get one version. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Reads one version of a document by its number (from 1). The right documents:read is needed; another tenant's document, or a number that does not exist, answers 404.",
         "x-contract-id": "API-DOC-13",
         "x-frd": [
           "FR-019"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R1",
         "x-screens": [
           "WF-27"
@@ -6802,7 +6898,8 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "integer",
+              "minimum": 1
             }
           }
         ],
@@ -6812,7 +6909,44 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope"
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "document_id": {
+                          "type": "string"
+                        },
+                        "version": {
+                          "type": "integer"
+                        },
+                        "current": {
+                          "type": "boolean"
+                        },
+                        "original_name": {
+                          "type": "string"
+                        },
+                        "size_bytes": {
+                          "type": "integer"
+                        },
+                        "content_hash": {
+                          "type": "string"
+                        },
+                        "page_count": {
+                          "type": "integer"
+                        },
+                        "source": {
+                          "type": "string"
+                        },
+                        "uploaded_by": {
+                          "type": "string"
+                        },
+                        "created_at": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }

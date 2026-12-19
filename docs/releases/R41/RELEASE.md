@@ -9,18 +9,21 @@ Secure document storage platform rules (US-DOC01-003): every stored file (a docu
 |---|---|---|
 | US-DOC01-003 Secure document storage (none (platform rules; no route of its own)) | ST-DOC01-003-BE-01, BE-02, BE-03 | S79 |
 | US-DOC01-004 Document metadata catalogue (API-DOC-06 (list documents), API-DOC-07 (get one document)) | ST-DOC01-004-BE-01, BE-02, BE-03 | S80 |
+| US-DOC01-005 Version management (API-DOC-12 (list versions), API-DOC-13 (get one version), API-DOC-14 (upload a new version)) | ST-DOC01-005-BE-01, BE-02, BE-03, BE-04 | S81 |
 
 Next: US-DOC01-004 document metadata catalogue (API-DOC-06, API-DOC-07).
 
 ## Sprints
 S79 (built and closed 14 Dec 2026; see `sprints/S79/test-results/summary.md`).
 S80 (built and closed 14 Dec 2026; see `sprints/S80/test-results/summary.md`).
+S81 (built and closed 14 Dec 2026; see `sprints/S81/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
 | S79 | the previous closing run (1455 Jest, 1148 pytest) | `sprints/S79/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1465 Jest passed; 1152 pytest passed, 26 skipped |
 | S80 | the previous closing run (1465 Jest, 1152 pytest) | `sprints/S80/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1480 Jest passed; 1160 pytest passed, 26 skipped |
+| S81 | the previous closing run (1480 Jest, 1160 pytest) | `sprints/S81/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1497 Jest passed; 1172 pytest passed, 26 skipped |
 
 ## Open in this release
 - Locked at rest (AC-DOC-02): format PDFE1 + 12-byte nonce + 16-byte tag + AES-256-GCM data, checked against the tenant id, so a changed file or a file moved to another tenant is refused. The key of each tenant is derived (HKDF-SHA256) from a new platform setting DOCUMENT_STORAGE_KEY (16 characters or more; name added to .env.example; the test environment has its own non-secret key; every other environment must set it).
@@ -32,6 +35,13 @@ S80 (built and closed 14 Dec 2026; see `sprints/S80/test-results/summary.md`).
 - The cursor holds the sort, the last value and the last identifier, so a page never repeats or skips a row; a cursor made for another sort, damaged or invented answers 422 on cursor. The maximum page size is 100 (suggested for KCHSL).
 - API-DOC-07 shows the history of status changes (at most the last 100) on the entry; the list does not, to keep pages light. "Documents the caller may see" is the caller's own tenant: roles A1, A2 and A4 see every document of the tenant; finer rights per document do not exist yet. The right is documents:read; the platform administrator answers 403.
 - The search uses a case-insensitive match; a search text with % or _ matches more than it says, within the tenant only. The story rule on date comparisons does not apply yet: there is no date filter in the contract. 429 is still not wired.
+- A new table document_versions holds the versions from the second one on; the first version of a document is read from the document row until a second version is added (then it is copied into the table in the same step). The storage table stored_files of the HLD is left to US-DOC01-010 (storage backends); each version keeps its own storage key meanwhile.
+- API-DOC-13 takes the version NUMBER (from 1) as {version_id}; the contract did not say what version_id is. Logged Suggested for KCHSL.
+- The new file must be different from the current version (same content is refused with 422 on file). The earlier-identical-content link of US-ING01 (duplicate policy) is unchanged and still creates a separate document.
+- A version is added with the right documents:create (an upload), and listing and reading need documents:read; a separate right for versions (documents:update) stays Suggested for KCHSL like the other write rights.
+- A new version resets what was found on the earlier file (class of the document, class of each page, conformance report is replaced by the report of the new file) and the document goes back to Queued; the results of the earlier job stay with the job and are linked to the right version by US-DOC01-006.
+- Reading the earlier FILE itself (download) is not a route of this story; the files stay stored and are read by the storage port; a download route belongs to a later story.
+- 429 rate limiting is not wired (as for the other routes).
 
 ## Go / no-go
 Open until the release closes. The decision is the product owner's.
