@@ -602,3 +602,13 @@ Story US-DOC01-005 added the version table, the version rules and store, the che
 | version-checks | The upload checks for a new file; a failing file adds nothing | AC-DOC-14, AC-SEC-DOC-03 |
 | VersionManagementService | List, get, add; refusals recorded; same key gives the same result | AC-DOC-11, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04 |
 | Not built here | Linking results to versions; download of a file | US-DOC01-006 and later |
+
+### 13.4 Release R42, Sprint S82; 14 Dec 2026
+
+Story US-DOC01-006 added a policy and a rules class for version linkage.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| policies/version-linkage | Version choice, kept-with-version, carry-over decision | AC-DOC-15, AC-DOC-16, AC-DOC-17, AC-DOC-18 |
+| VersionLinkageForDependentDataRules | Four rules over the version store; refusals recorded | AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04 |
+| Not built here | The dependent data and the carry-over action | Later modules |

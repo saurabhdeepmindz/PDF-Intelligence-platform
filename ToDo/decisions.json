@@ -3262,6 +3262,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-234",
+   "kind": "decision",
+   "title": "S82 = US-DOC01-006: dependent data tied to a version number; default current; carry-over off until the customer agrees",
+   "detail": "KCHSL to confirm whether carry-over is wanted",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "DOC",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

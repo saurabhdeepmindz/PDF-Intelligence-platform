@@ -48,6 +48,8 @@ export { PdfaService } from './services/pdfa.service';
 export { RenderService } from './services/render.service';
 export { DocumentCatalogueService } from './services/document-catalogue.service';
 export { VersionManagementService } from './services/version-management.service';
+export { VersionLinkageForDependentDataRules } from './services/version-linkage-for-dependent-data.rules';
+export type { VersionLink } from './policies/version-linkage-for-dependent-data.policy';
 export type { VersionAdded } from './services/version-management.service';
 export { PrismaVersionManagementRepository } from './repositories/version-management';
 export type { VersionManagementRepository, VersionRow } from './repositories/version-management';
