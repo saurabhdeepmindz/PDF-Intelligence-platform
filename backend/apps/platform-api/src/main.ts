@@ -38,6 +38,7 @@ async function main(): Promise<void> {
     environment: String(settings.APP_ENV), db, documentStorageDir: env.DOCUMENT_STORAGE_DIR || undefined,
     testClientSecret: String(settings.TEST_MODE_CLIENT_SECRET ?? ''),
     licencePublicKey: env.LICENCE_PUBLIC_KEY ? env.LICENCE_PUBLIC_KEY.replace(/\\n/g, '\n') : undefined,
+    sealKey: env.SECRET_CIPHER_KEY || undefined,
     tokens: { admin: String(settings.TEST_MODE_TOKEN_ADMIN ?? ''), tenant: String(settings.TEST_MODE_TOKEN_TENANT ?? '') },
   });
   const server = http.createServer((req, res) => { void router.handle(req, res); });

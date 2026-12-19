@@ -3349,7 +3349,8 @@
                             "split",
                             "pages",
                             "compress",
-                            "watermark"
+                            "watermark",
+                            "protect"
                           ]
                         },
                         "state": {
@@ -5335,7 +5336,7 @@
           "Documents"
         ],
         "summary": "Set a password or permissions",
-        "description": "In plain words: set a password or permissions. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Protects one document: encrypts it with a password (action encrypt), opens an encrypted one with its password (decrypt) or sets what readers may do, print, copy and edit (permissions). The passwords are sent only in the body, are sealed with the platform key while the request waits for the worker, are removed once it is done, and are never written to a log, an audit entry or an answer. The original is never changed: the result is a new document. The work is done by a worker: the answer is a job reference.",
         "x-contract-id": "API-DOC-23",
         "x-frd": [
           "FR-029"
@@ -5368,7 +5369,23 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobAccepted"
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "job_id"
+                      ],
+                      "properties": {
+                        "job_id": {
+                          "type": "string"
+                        },
+                        "action": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -5390,6 +5407,68 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "action"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "encrypt",
+                      "decrypt",
+                      "permissions"
+                    ]
+                  },
+                  "user_password": {
+                    "type": "string",
+                    "minLength": 6,
+                    "maxLength": 128,
+                    "description": "encrypt: needed. The password that opens the file.",
+                    "writeOnly": true
+                  },
+                  "owner_password": {
+                    "type": "string",
+                    "minLength": 6,
+                    "maxLength": 128,
+                    "description": "encrypt: optional; permissions: needed. The password that allows changing the rights. Must differ from user_password.",
+                    "writeOnly": true
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "description": "decrypt: needed. The password that opens the file.",
+                    "writeOnly": true
+                  },
+                  "permissions": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "minProperties": 1,
+                    "properties": {
+                      "print": {
+                        "type": "boolean"
+                      },
+                      "copy": {
+                        "type": "boolean"
+                      },
+                      "edit": {
+                        "type": "boolean"
+                      }
+                    },
+                    "description": "What readers may do; each right defaults to true. Needed for permissions; not used by decrypt."
+                  }
+                }
+              }
+            }
           }
         }
       }

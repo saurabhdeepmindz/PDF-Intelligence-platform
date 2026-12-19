@@ -26,7 +26,7 @@ import type { OperationAccepted, OperationRow } from '@pdf/documents';
 
 export class MergeSplitDto {
   static toAccepted(r: OperationAccepted): Record<string, unknown> {
-    return { job_id: r.jobId, ...(r.pagesAfter !== undefined ? { pages_after: r.pagesAfter } : {}), ...(r.sizeBeforeBytes !== undefined ? { size_before_bytes: r.sizeBeforeBytes } : {}), ...(r.pagesStamped !== undefined ? { pages_stamped: r.pagesStamped } : {}) };
+    return { job_id: r.jobId, ...(r.pagesAfter !== undefined ? { pages_after: r.pagesAfter } : {}), ...(r.sizeBeforeBytes !== undefined ? { size_before_bytes: r.sizeBeforeBytes } : {}), ...(r.pagesStamped !== undefined ? { pages_stamped: r.pagesStamped } : {}), ...(r.action !== undefined ? { action: r.action } : {}) };
   }
 
   static toOperation(o: OperationRow): Record<string, unknown> {

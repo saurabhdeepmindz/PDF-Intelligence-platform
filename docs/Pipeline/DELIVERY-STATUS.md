@@ -10,10 +10,10 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 2) |
 | User stories in the plan | 263 |
-| User stories built | 79 |
-| User stories pending | 184 |
-| Releases cut so far | 37 (R1 to R37) |
-| Sprints built so far | 71 (S01 to S72) |
+| User stories built | 80 |
+| User stories pending | 183 |
+| Releases cut so far | 38 (R1 to R38) |
+| Sprints built so far | 72 (S01 to S73) |
 | Stories per release so far | 2.1 |
 | Releases still to come (estimate) | about 87 at the same pace |
 
@@ -34,7 +34,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 9 | DEV | 12 | 5 | 7 | 41% (In progress) | R27 to R28 | US-DEV01-003 Language SDKs: platform rules |
 | 10 | ING | 10 | 9 | 1 | 90% (In progress) | R29 to R32 | US-ING01-005 Connector-based ingestion: platform rules |
 | 11 | VAL | 8 | 8 | 0 | 100% (Complete) | R32 to R35 | - |
-| 12 | OPS | 10 | 4 | 6 | 40% (In progress) | R36 to R37 | US-OPS01-005 Password protection & permissions: server rules |
+| 12 | OPS | 10 | 5 | 5 | 50% (In progress) | R36 to R38 | US-OPS01-006 Bookmarks & outline: server rules |
 | 13 | DOC | 11 | 0 | 11 | 0% (Not started) | - | US-DOC01-003 Secure document storage: platform rules |
 | 14 | EXT | 10 | 0 | 10 | 0% (Not started) | - | US-EXT01-001 Text extraction: server rules |
 | 15 | OCR | 10 | 0 | 10 | 0% (Not started) | - | US-OCR01-002 OCR for scanned pages: server rules |
@@ -92,6 +92,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R35 | S67, S68 | US-VAL01-007; US-VAL01-008 |
 | R36 | S69, S70 | US-OPS01-001; US-OPS01-002 |
 | R37 | S71, S72 | US-OPS01-003; US-OPS01-004 |
+| R38 | S73 | US-OPS01-005 |
 
 ## 4. User stories still to build
 
@@ -182,11 +183,10 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 |---|---|---|
 | US-ING01-005 | Connector-based ingestion: platform rules | BE |
 
-### OPS (6 pending)
+### OPS (5 pending)
 
 | Story | Name | Kind |
 |---|---|---|
-| US-OPS01-005 | Password protection & permissions: server rules | BE |
 | US-OPS01-006 | Bookmarks & outline: server rules | BE |
 | US-OPS01-007 | Flatten & sanitise: server rules | BE |
 | US-OPS01-008 | PDF/A conversion: platform rules | BE |

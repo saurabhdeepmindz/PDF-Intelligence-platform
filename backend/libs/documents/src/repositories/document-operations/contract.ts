@@ -16,7 +16,7 @@
  */
 
 
-export const OPERATION_KINDS = ['merge', 'split', 'pages', 'compress', 'watermark'] as const;
+export const OPERATION_KINDS = ['merge', 'split', 'pages', 'compress', 'watermark', 'protect'] as const;
 export type OperationKind = (typeof OPERATION_KINDS)[number];
 export interface OperationRow { id: string; tenantId: string; kind: OperationKind; sourceIds: string[]; params: Record<string, unknown>; state: 'queued' | 'running' | 'completed' | 'failed' | 'cancelled'; resultIds: string[]; requestedBy: string; createdAt: Date }
 export interface NewOperation { id: string; tenantId: string; kind: OperationKind; sourceIds: string[]; params: Record<string, unknown>; requestedBy: string }

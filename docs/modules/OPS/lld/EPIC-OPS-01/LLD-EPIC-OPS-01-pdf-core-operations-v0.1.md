@@ -545,3 +545,14 @@ Story US-OPS01-004 added watermark rules, a service and one route.
 | operations/watermark-rules | Stamp kinds, positions, size, opacity, pages, image check | AC-OPS-13, AC-OPS-14, AC-OPS-15 |
 | WatermarkStampingService | Check, pages stamped, queue, audit, idempotency; result is a new document | AC-OPS-16, AC-SEC-OPS-01, AC-SEC-OPS-02, AC-SEC-OPS-04 |
 | Not built here | Worker | Later |
+
+### 13.5 Release R38, Sprint S73; 14 Dec 2026
+
+Story US-OPS01-005 added protect rules, a sealer, a service and one route.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| operations/protect-rules | Actions, password limits, rights; messages never repeat a password | AC-OPS-17, AC-OPS-18, AC-OPS-19 |
+| services/secret-sealer | AES-256-GCM seal with the platform key | AC-OPS-20 |
+| PasswordProtectionService | Check, seal, queue, audit without passwords, idempotency | AC-OPS-20, AC-SEC-OPS-01, AC-SEC-OPS-02, AC-SEC-OPS-04 |
+| Not built here | Worker and removal of the sealed password | Later |
