@@ -97,6 +97,11 @@ export class InMemoryStorage implements DocumentStoragePort {
     return key;
   }
   async remove(key: string): Promise<void> { this.files.delete(key); }
+  async read(tenantId: string, key: string): Promise<Buffer> {
+    const b = key.startsWith(`${tenantId}/`) ? this.files.get(key) : undefined;
+    if (!b) throw new Error('STORAGE_KEY_INVALID');
+    return b;
+  }
   async removeMany(keys: string[]): Promise<void> { for (const k of keys) this.files.delete(k); }
   async putPart(tenantId: string, uploadId: string, partNumber: number, bytes: Buffer): Promise<string> {
     const key = `${tenantId}/uploads/${uploadId}/${partNumber}.part`;

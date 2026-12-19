@@ -29,6 +29,8 @@ export interface DocumentStoragePort {
   /** Joins the parts, in the order given, into the document and returns its key, size and SHA-256. */
   join(tenantId: string, documentId: string, partKeys: string[]): Promise<{ key: string; sizeBytes: number; sha256: string }>;
   removeMany(keys: string[]): Promise<void>;
+  /** The bytes of a file of this tenant; a key that does not start with the tenant identifier is refused. */
+  read(tenantId: string, key: string): Promise<Buffer>;
 }
 
 /** What the tenant settings say about uploads: default profile, largest file (the platform maximum is the ceiling) and the modules switched on. */

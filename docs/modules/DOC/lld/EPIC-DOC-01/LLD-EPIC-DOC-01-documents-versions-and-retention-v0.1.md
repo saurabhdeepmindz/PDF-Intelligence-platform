@@ -569,3 +569,13 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+### 13.1 Release R41, Sprint S79; 14 Dec 2026
+
+Story US-DOC01-003 added the lock, the tenant keys and the secure storage decorator.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| storage/document-encryption | AES-256-GCM lock tied to the tenant | AC-DOC-02, AC-DOC-03 |
+| storage/tenant-keys | One key per tenant; port for a customer-held key | AC-DOC-03, AC-DOC-04 |
+| EncryptedDocumentStorage | Locked write, tenant-checked read, audit of write, read and removal | AC-DOC-01, AC-DOC-05 |
+| Not built here | Customer-held keys, object storage, read route | Later |

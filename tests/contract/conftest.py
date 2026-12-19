@@ -97,7 +97,8 @@ def api():
     admin, tenant, client_secret = secrets.token_urlsafe(24), secrets.token_urlsafe(24), secrets.token_urlsafe(24)
     signer = Ed25519PrivateKey.generate()
     public_pem = signer.public_key().public_bytes(serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo).decode().strip().replace("\n", "\\n")
-    env = {**os.environ, "LICENCE_PUBLIC_KEY": public_pem, "APP_ENV": "test", "PORT": str(port), "DATABASE_URL": db_url, "TEST_MODE_TOKEN_ADMIN": admin, "TEST_MODE_TOKEN_TENANT": tenant, "TEST_MODE_CLIENT_SECRET": client_secret}
+    store = tempfile.mkdtemp(prefix="pdfi-docs-")  # where the API keeps documents; the storage tests look inside it
+    env = {**os.environ, "LICENCE_PUBLIC_KEY": public_pem, "APP_ENV": "test", "PORT": str(port), "DATABASE_URL": db_url, "TEST_MODE_TOKEN_ADMIN": admin, "TEST_MODE_TOKEN_TENANT": tenant, "TEST_MODE_CLIENT_SECRET": client_secret, "DOCUMENT_STORAGE_DIR": store}
     migrate = subprocess.run([npm, "exec", "--", "prisma", "migrate", "deploy"], cwd=BACKEND, env=env, capture_output=True, text=True)
     if migrate.returncode != 0:
         pytest.fail("could not reach the test database; start it with: docker compose -f backend/docker-compose.test.yml up -d\n" + migrate.stderr[-400:])
@@ -122,6 +123,8 @@ def api():
             time.sleep(0.5)
         else:
             pytest.fail("the API did not answer within 60 seconds")
-        yield Api(url, admin, tenant, client_secret, signer)
+        api = Api(url, admin, tenant, client_secret, signer)
+        api.storage_dir = store
+        yield api
     finally:
         _stop(proc)

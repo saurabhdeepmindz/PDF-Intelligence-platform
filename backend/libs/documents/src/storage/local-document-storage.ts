@@ -18,7 +18,7 @@
 
 import { createHash } from 'node:crypto';
 import { createReadStream, createWriteStream } from 'node:fs';
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { once } from 'node:events';
 import { dirname, join, resolve, sep } from 'node:path';
 import type { DocumentStoragePort } from '../document-ports';
@@ -40,6 +40,11 @@ export class LocalDocumentStorage implements DocumentStoragePort {
 
   async remove(key: string): Promise<void> {
     await rm(this.pathOf(key), { force: true });
+  }
+
+  async read(tenantId: string, key: string): Promise<Buffer> {
+    if (!key.startsWith(`${tenantId}/`)) throw new Error('STORAGE_KEY_INVALID');
+    return readFile(this.pathOf(key));
   }
 
   async removeMany(keys: string[]): Promise<void> {

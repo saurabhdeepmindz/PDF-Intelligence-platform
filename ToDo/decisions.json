@@ -3220,6 +3220,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-231",
+   "kind": "decision",
+   "title": "S79 = US-DOC01-003: stored files are locked with AES-256-GCM under a per-tenant key derived from the platform key (DOCUMENT_STORAGE_KEY) until KCHSL answers the key-ownership query; every write, read and removal is audited",
+   "detail": "Customer-held keys plug into TenantKeyPort once KCHSL answers. Product owner and KCHSL to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "DOC",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

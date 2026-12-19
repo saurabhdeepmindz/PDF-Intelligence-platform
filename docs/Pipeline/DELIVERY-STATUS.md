@@ -10,12 +10,12 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 3) |
 | User stories in the plan | 263 |
-| User stories built | 85 |
-| User stories pending | 178 |
-| Releases cut so far | 40 (R1 to R40) |
-| Sprints built so far | 77 (S01 to S78) |
+| User stories built | 86 |
+| User stories pending | 177 |
+| Releases cut so far | 41 (R1 to R41) |
+| Sprints built so far | 78 (S01 to S79) |
 | Stories per release so far | 2.1 |
-| Releases still to come (estimate) | about 84 at the same pace |
+| Releases still to come (estimate) | about 85 at the same pace |
 
 The estimate is stories pending divided by the pace so far. It is a guide, not a plan: security packs and client screens (built last) change the pace. Two sprints make a release.
 
@@ -35,7 +35,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 10 | ING | 10 | 9 | 1 | 90% (In progress) | R29 to R32 | US-ING01-005 Connector-based ingestion: platform rules |
 | 11 | VAL | 8 | 8 | 0 | 100% (Complete) | R32 to R35 | - |
 | 12 | OPS | 10 | 10 | 0 | 100% (Complete) | R36 to R40 | - |
-| 13 | DOC | 11 | 0 | 11 | 0% (Not started) | - | US-DOC01-003 Secure document storage: platform rules |
+| 13 | DOC | 11 | 1 | 10 | 9% (In progress) | R41 to R41 | US-DOC01-004 Document metadata catalogue: server rules |
 | 14 | EXT | 10 | 0 | 10 | 0% (Not started) | - | US-EXT01-001 Text extraction: server rules |
 | 15 | OCR | 10 | 0 | 10 | 0% (Not started) | - | US-OCR01-002 OCR for scanned pages: server rules |
 | 16 | STR | 12 | 0 | 12 | 0% (Not started) | - | US-STR01-001 Heading & hierarchy detection: platform rules |
@@ -95,6 +95,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R38 | S73, S74 | US-OPS01-005; US-OPS01-006 |
 | R39 | S75, S76 | US-OPS01-007; US-OPS01-008 |
 | R40 | S77, S78 | US-OPS01-009; US-OPS01-010 |
+| R41 | S79 | US-DOC01-003 |
 
 ## 4. User stories still to build
 
@@ -185,13 +186,12 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 |---|---|---|
 | US-ING01-005 | Connector-based ingestion: platform rules | BE |
 
-### DOC (11 pending)
+### DOC (10 pending)
 
 | Story | Name | Kind |
 |---|---|---|
 | US-DOC01-001 | Documents screen | FE |
 | US-DOC01-002 | Retention and Recycle Bin screen | FE |
-| US-DOC01-003 | Secure document storage: platform rules | BE |
 | US-DOC01-004 | Document metadata catalogue: server rules | BE |
 | US-DOC01-005 | Version management: server rules | BE |
 | US-DOC01-006 | Version linkage for dependent data: platform rules | BE |

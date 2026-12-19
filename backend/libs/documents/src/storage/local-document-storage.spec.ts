@@ -81,3 +81,13 @@ describe('LocalDocumentStorage', () => {
     await expect(s.remove('../../outside.pdf')).rejects.toThrow('STORAGE_KEY_INVALID');
   });
 });
+
+describe('LocalDocumentStorage read', () => {
+  it('reads back the bytes of a key of the tenant and refuses a key of another tenant or one outside the folder', async () => {
+    const s = new LocalDocumentStorage(await mkdtemp(join(tmpdir(), 'pdfi-store-')));
+    const key = await s.put(T, D, Buffer.from('%PDF-1.7 read me'));
+    expect((await s.read(T, key)).toString()).toBe('%PDF-1.7 read me');
+    await expect(s.read('00000000-0000-4000-8000-000000000002', key)).rejects.toThrow('STORAGE_KEY_INVALID');
+    await expect(s.read(T, `${T}/../../x`)).rejects.toThrow('STORAGE_KEY_INVALID');
+  });
+});
