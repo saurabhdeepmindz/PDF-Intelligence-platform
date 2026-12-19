@@ -245,6 +245,50 @@
    "internal": true
   },
   {
+   "id": "API-DOC-36",
+   "method": "GET",
+   "path": "/api/v1/documents/operations/{job_id}",
+   "purpose": "Read a merge, split or page operation by its job reference",
+   "owner": "US-OPS01-002",
+   "request": [
+    [
+     "job_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be the job reference of a request of the caller's own tenant; otherwise NOT_FOUND."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data (job_id, kind, state, source_ids, result_ids, pages_after, created_at).",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R2. Added on the product owner approval of 19 Dec 2026 so a caller can follow API-DOC-18, 19 and 20. Called by consuming applications and the SDK.",
+   "internal": true
+  },
+  {
    "id": "API-DOC-23",
    "method": "POST",
    "path": "/api/v1/documents/{document_id}/operations/protect",
@@ -665,7 +709,8 @@
    "screens": [],
    "pictures": [],
    "owns": [
-    "API-DOC-20"
+    "API-DOC-20",
+    "API-DOC-36"
    ],
    "uses": [],
    "platform": false,
@@ -673,7 +718,8 @@
    "actor": "Application developer",
    "trigger": "A screen or a consuming application calls the operations of Page operations.",
    "flow": [
-    "POST /api/v1/documents/{document_id}/operations/pages: Rotate, reorder, extract or delete pages (API-DOC-20)."
+    "POST /api/v1/documents/{document_id}/operations/pages: Rotate, reorder, extract or delete pages (API-DOC-20).",
+    "GET /api/v1/documents/operations/{job_id}: Read a merge, split or page operation by its job reference (API-DOC-36)."
    ],
    "alt": [
     "The caller lacks the permission: the server answers 403 and writes a security-log entry.",

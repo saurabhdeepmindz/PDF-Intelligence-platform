@@ -35,7 +35,7 @@ export interface MergeRequest { documentIds: string[]; title?: string }
 export type SplitRequest = { mode: 'ranges'; ranges: string[] } | { mode: 'every_pages'; pages: number } | { mode: 'max_mb'; megabytes: number };
 
 const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const RANGE = /^(\d{1,6})(?:-(\d{0,6}))?$/;
+export const RANGE = /^(\d{1,6})(?:-(\d{0,6}))?$/;
 const HIDDEN_CONTROL = /[\u0000-\u001f\u007f]/;
 /** Documents in these states hold a file that can be read; the others are not yet checked, damaged or in quarantine. */
 const USABLE: ReadonlySet<DocumentStatus> = new Set<DocumentStatus>(['Queued', 'Processing', 'Needs Review', 'Completed']);
@@ -47,7 +47,7 @@ const SPLIT_RULES: Readonly<Record<string, FieldRule>> = {
   max_mb: { type: 'int', min: 1, max: 500, optional: true },
 };
 
-const fail = (fields: FieldProblem[]): never => { throw Object.assign(new Error('VALIDATION_FAILED'), { fields }); };
+export const fail = (fields: FieldProblem[]): never => { throw Object.assign(new Error('VALIDATION_FAILED'), { fields }); };
 const record = (input: unknown): Record<string, unknown> => (input && typeof input === 'object' && !Array.isArray(input) ? input : {}) as Record<string, unknown>;
 
 /** A list of texts: the list and each entry are checked, and every problem is named with its place. */
@@ -102,15 +102,15 @@ export function checkSplit(validator: RequestValidator, input: unknown): SplitRe
 }
 
 /** Reads the page ranges against the page count; "7-" runs to the last page. Every range outside the document is named. */
-export function resolveRanges(ranges: string[], pageCount: number | undefined): PageRange[] {
-  if (pageCount === undefined) return fail([{ field: 'ranges', problem: 'the page count of this document is not known, so page ranges cannot be checked' }]);
+export function resolveRanges(ranges: string[], pageCount: number | undefined, name = 'ranges'): PageRange[] {
+  if (pageCount === undefined) return fail([{ field: name, problem: 'the page count of this document is not known, so page ranges cannot be checked' }]);
   const problems: FieldProblem[] = [];
   const out = ranges.map((text, i) => {
     const m = RANGE.exec(text) as RegExpExecArray;
     const from = Number(m[1]);
     const to = m[2] === undefined ? from : m[2] === '' ? pageCount : Number(m[2]);
-    if (from < 1 || to < from) problems.push({ field: `ranges[${i}]`, problem: `${text} is not a valid range` });
-    else if (to > pageCount) problems.push({ field: `ranges[${i}]`, problem: `${text} is outside the document (it has ${pageCount} pages)` });
+    if (from < 1 || to < from) problems.push({ field: `${name}[${i}]`, problem: `${text} is not a valid range` });
+    else if (to > pageCount) problems.push({ field: `${name}[${i}]`, problem: `${text} is outside the document (it has ${pageCount} pages)` });
     return { from, to };
   });
   if (problems.length) fail(problems);

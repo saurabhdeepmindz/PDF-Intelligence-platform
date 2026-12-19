@@ -101,6 +101,7 @@ Generated from `platform-api.v1.json` (version 1.0.0-draft.1) by `check_contract
 | API-DOC-33 | getComparison | Documents | GET | /api/v1/documents/{document_id}/comparisons/{comparison_id} | draft | draft |  |
 | API-DOC-34 | createSignedLink | Documents | POST | /api/v1/documents/{document_id}/links | draft | draft |  |
 | API-DOC-35 | downloadByLink | Documents | GET | /api/v1/links/{link_token} | draft | draft |  |
+| API-DOC-36 | getDocumentOperation | Documents | GET | /api/v1/documents/operations/{job_id} | draft | draft |  |
 | API-ENG-01 | listEngines | Engines and storage | GET | /api/v1/engines | draft | draft |  |
 | API-ENG-02 | updateEngine | Engines and storage | PATCH | /api/v1/engines/{engine_id} | draft | draft |  |
 | API-ENG-03 | testEngine | Engines and storage | POST | /api/v1/engines/{engine_id}/test | draft | draft |  |

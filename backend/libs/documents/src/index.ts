@@ -38,6 +38,9 @@ export type { BatchInput, BatchCreated, BatchSummary, BatchDetail, FileOutcome }
 export { PrismaBulkBatchUploadRepository } from './repositories/bulk-batch-upload';
 export * from './repositories/document-operations';
 export { MergeSplitService } from './services/merge-split.service';
+export { PageOperationsService } from './services/page-operations.service';
+export { DocumentOperationsService } from './services/document-operations.service';
+export { checkPageSteps, followSteps } from './operations/page-operations-rules';
 export type { OperationAccepted } from './services/merge-split.service';
 export { checkMerge, checkSplit, resolveRanges, MERGE_MAX, MERGE_MIN, MAX_PARTS } from './operations/merge-split-rules';
 export { IngestByReferenceService } from './services/ingest-by-reference.service';

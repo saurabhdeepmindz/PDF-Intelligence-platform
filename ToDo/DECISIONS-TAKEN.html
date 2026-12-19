@@ -14,7 +14,7 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
 .btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Decisions taken</h1><p>PDF-Intelligence-platform</p></div></header><div class='layout nomenu'><div class='wrap'><h1 id="decisions-taken-pdf-intelligence-platform">Decisions taken - PDF-Intelligence-platform</h1>
-<p>Made from <code>ToDo/decisions.json</code>. Do not edit by hand: use <code>decisions.py</code>. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 105 rows.</p>
+<p>Made from <code>ToDo/decisions.json</code>. Do not edit by hand: use <code>decisions.py</code>. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 108 rows.</p>
 <h2 id="taken">Taken</h2>
 <table>
 <thead>
@@ -1074,6 +1074,36 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>DEC-203</td>
 <td>S54 = US-DEV01-012 security pack of epic DEV-01 closes Release R28 and the server side of module 9 DEV; no product code changed; no redeploy</td>
 <td>Owner asked to continue with module 9 DEV</td>
+<td>Product owner</td>
+<td>14 Dec 2026</td>
+<td>G1-09</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-218</td>
+<td>S69 = US-OPS01-001: route to follow an operation by its job reference (the job_id of merge and split is a request id, not a pipeline job)</td>
+<td>Approved on 19 Dec 2026: GET /documents/operations/{job_id} added as API-DOC-36, built in S70</td>
+<td>Product owner</td>
+<td>19 Dec 2026</td>
+<td>G1-09</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-219</td>
+<td>S69 = US-OPS01-001: split by bookmarks and by detected sections is not offered until the worker can read the outline and structure</td>
+<td>Approved on 19 Dec 2026: bookmark and section splits wait for the worker</td>
+<td>Product owner</td>
+<td>19 Dec 2026</td>
+<td>G1-09</td>
+<td>Taken</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-221</td>
+<td>S70 = US-OPS01-002: result of page operations is new documents made by the worker, the source stays unchanged</td>
+<td>Same rule as merge and split; subject to the answer to the query for KCHSL</td>
 <td>Product owner</td>
 <td>14 Dec 2026</td>
 <td>G1-09</td>

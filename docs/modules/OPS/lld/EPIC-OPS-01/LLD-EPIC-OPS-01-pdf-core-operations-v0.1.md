@@ -114,7 +114,7 @@ sequenceDiagram
 
 ### 6.2 US-OPS01-002 - Page operations: server rules (Backend)
 
-Contracts: owns API-DOC-20; uses none. Screens: none.
+Contracts: owns API-DOC-20, API-DOC-36; uses none. Screens: none.
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
@@ -512,3 +512,15 @@ Story US-OPS01-001 added merge and split rules, a service, a repository and two 
 | MergeSplitService | Check, queue, audit, idempotency | AC-OPS-03, AC-SEC-OPS-01, AC-SEC-OPS-02, AC-SEC-OPS-04 |
 | Table document_operations and column documents.page_count | Keeps the request; page count read at upload | AC-OPS-02, AC-OPS-04 |
 | Not built here | Worker, bookmark and section splits, status route | Later |
+
+### 13.2 Release R36, Sprint S70; 14 Dec 2026
+
+Story US-OPS01-002 added page operation rules, two services, one shared class and two routes.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| operations/page-operations-rules | Steps and the page count followed step by step | AC-OPS-05, AC-OPS-06, AC-OPS-08 |
+| PageOperationsService | Check, queue, audit, idempotency | AC-OPS-07, AC-SEC-OPS-01, AC-SEC-OPS-02, AC-SEC-OPS-04 |
+| DocumentOperationsService | Read a request by its job reference | AC-OPS-07, AC-SEC-OPS-01 |
+| OperationSupport | What every operation service shares | AC-SEC-OPS-01, AC-SEC-OPS-04 |
+| Not built here | Worker | Later |

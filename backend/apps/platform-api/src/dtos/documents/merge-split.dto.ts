@@ -22,10 +22,15 @@
  */
 
 
-import type { OperationAccepted } from '@pdf/documents';
+import type { OperationAccepted, OperationRow } from '@pdf/documents';
 
 export class MergeSplitDto {
   static toAccepted(r: OperationAccepted): Record<string, unknown> {
-    return { job_id: r.jobId };
+    return { job_id: r.jobId, ...(r.pagesAfter !== undefined ? { pages_after: r.pagesAfter } : {}) };
+  }
+
+  static toOperation(o: OperationRow): Record<string, unknown> {
+    const after = o.params.pages_after;
+    return { job_id: o.id, kind: o.kind, state: o.state, source_ids: o.sourceIds, result_ids: o.resultIds, pages_after: typeof after === 'number' ? after : null, created_at: o.createdAt.toISOString() };
   }
 }

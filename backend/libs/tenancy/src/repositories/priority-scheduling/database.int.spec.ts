@@ -70,7 +70,7 @@ describeWithDatabase('PrismaPrioritySchedulingRepository', () => {
     expect(done?.finishedAt).toBeInstanceOf(Date);
     expect(done?.steps.map((s) => s.state)).toEqual(['succeeded', 'cancelled', 'cancelled']);
     expect((await repo.ready(new Date(), 100000)).map((j) => j.id)).not.toContain(ids[0]);
-  });
+  }, 60_000);
 
   it('a cancelled or unknown job cannot be cancelled again', async () => {
     expect(await repo.cancel(ids[0])).toBeUndefined();

@@ -2288,6 +2288,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-198 | 14 Dec 2026 | S49 = US-AUD01-009 security pack of epic AUD-01 opens Release R26; no product code changed; quality and engagement analytics held back until their source modules exist; no redeploy; continuing as the owner asked | Product owner | Release plan, AUD |
 | DEC-199 | 14 Dec 2026 | S50 = US-USG01-010 usage statement corrections (API-USG-11) added as a new story on the product owner approval of 16 Dec 2026; API-PIP-06 stays with US-ING01-007 | Product owner | Release plan, USG, PIP, ING |
 | DEC-203 | 14 Dec 2026 | S54 = US-DEV01-012 security pack of epic DEV-01 closes Release R28 and the server side of module 9 DEV; no product code changed; no redeploy | Product owner | Release plan, DEV |
+| DEC-221 | 14 Dec 2026 | S70 = US-OPS01-002: result of page operations is new documents made by the worker, the source stays unchanged | Product owner | OPS |
 
 **Decisions pending or suggested (opened 14 Dec 2026)**
 
@@ -2365,6 +2366,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-215 | Suggested | {blue}S66 = US-VAL01-006: a page counts as scanned when it holds one picture of at least 800 by 800 points and no visible text; the class names text layer, OCR, per page or form fields as the extraction path{/blue} | KCHSL |
 | DEC-216 | Suggested | {blue}S67 = US-VAL01-007: PDF/A and PDF/UA are both checked by default and a failure never blocks unless the tenant sets conformance_block{/blue} | KCHSL |
 | DEC-217 | Suggested | {blue}S69 = US-OPS01-001: merge takes 2 to 50 sources, split makes up to 100 parts, split modes are ranges, every_pages and max_mb; right documents:update{/blue} | KCHSL |
+| DEC-220 | Suggested | {blue}S70 = US-OPS01-002: up to 20 steps per request, a result of at most 10000 pages, crop in points up to 2000; the history of page changes is the audit trail and the operation record{/blue} | KCHSL |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |

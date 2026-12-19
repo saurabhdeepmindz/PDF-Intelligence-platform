@@ -1,6 +1,6 @@
 # Decisions taken - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 105 rows.
+Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 108 rows.
 
 ## Taken
 
@@ -111,3 +111,6 @@ Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Status
 | DEC-198 | S49 = US-AUD01-009 security pack of epic AUD-01 opens Release R26; no product code changed; quality and engagement analytics held back until their source modules exist; no redeploy; continuing as the owner asked | Owner asked to continue with other modules until input is needed | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-199 | S50 = US-USG01-010 usage statement corrections (API-USG-11) added as a new story on the product owner approval of 16 Dec 2026; API-PIP-06 stays with US-ING01-007 | Product owner approved the adjustments route; no price-maintenance route | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-203 | S54 = US-DEV01-012 security pack of epic DEV-01 closes Release R28 and the server side of module 9 DEV; no product code changed; no redeploy | Owner asked to continue with module 9 DEV | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-218 | S69 = US-OPS01-001: route to follow an operation by its job reference (the job_id of merge and split is a request id, not a pipeline job) | Approved on 19 Dec 2026: GET /documents/operations/{job_id} added as API-DOC-36, built in S70 | Product owner | 19 Dec 2026 | G1-09 | Taken |  |
+| DEC-219 | S69 = US-OPS01-001: split by bookmarks and by detected sections is not offered until the worker can read the outline and structure | Approved on 19 Dec 2026: bookmark and section splits wait for the worker | Product owner | 19 Dec 2026 | G1-09 | Taken |  |
+| DEC-221 | S70 = US-OPS01-002: result of page operations is new documents made by the worker, the source stays unchanged | Same rule as merge and split; subject to the answer to the query for KCHSL | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
