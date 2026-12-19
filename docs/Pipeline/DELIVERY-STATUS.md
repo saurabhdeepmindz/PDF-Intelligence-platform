@@ -10,12 +10,12 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 2) |
 | User stories in the plan | 263 |
-| User stories built | 81 |
-| User stories pending | 182 |
-| Releases cut so far | 38 (R1 to R38) |
-| Sprints built so far | 73 (S01 to S74) |
+| User stories built | 82 |
+| User stories pending | 181 |
+| Releases cut so far | 39 (R1 to R39) |
+| Sprints built so far | 74 (S01 to S75) |
 | Stories per release so far | 2.1 |
-| Releases still to come (estimate) | about 86 at the same pace |
+| Releases still to come (estimate) | about 87 at the same pace |
 
 The estimate is stories pending divided by the pace so far. It is a guide, not a plan: security packs and client screens (built last) change the pace. Two sprints make a release.
 
@@ -34,7 +34,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 9 | DEV | 12 | 5 | 7 | 41% (In progress) | R27 to R28 | US-DEV01-003 Language SDKs: platform rules |
 | 10 | ING | 10 | 9 | 1 | 90% (In progress) | R29 to R32 | US-ING01-005 Connector-based ingestion: platform rules |
 | 11 | VAL | 8 | 8 | 0 | 100% (Complete) | R32 to R35 | - |
-| 12 | OPS | 10 | 6 | 4 | 60% (In progress) | R36 to R38 | US-OPS01-007 Flatten & sanitise: server rules |
+| 12 | OPS | 10 | 7 | 3 | 70% (In progress) | R36 to R39 | US-OPS01-008 PDF/A conversion: platform rules |
 | 13 | DOC | 11 | 0 | 11 | 0% (Not started) | - | US-DOC01-003 Secure document storage: platform rules |
 | 14 | EXT | 10 | 0 | 10 | 0% (Not started) | - | US-EXT01-001 Text extraction: server rules |
 | 15 | OCR | 10 | 0 | 10 | 0% (Not started) | - | US-OCR01-002 OCR for scanned pages: server rules |
@@ -93,6 +93,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R36 | S69, S70 | US-OPS01-001; US-OPS01-002 |
 | R37 | S71, S72 | US-OPS01-003; US-OPS01-004 |
 | R38 | S73, S74 | US-OPS01-005; US-OPS01-006 |
+| R39 | S75 | US-OPS01-007 |
 
 ## 4. User stories still to build
 
@@ -183,11 +184,10 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 |---|---|---|
 | US-ING01-005 | Connector-based ingestion: platform rules | BE |
 
-### OPS (4 pending)
+### OPS (3 pending)
 
 | Story | Name | Kind |
 |---|---|---|
-| US-OPS01-007 | Flatten & sanitise: server rules | BE |
 | US-OPS01-008 | PDF/A conversion: platform rules | BE |
 | US-OPS01-009 | Thumbnails & page rendering: server rules | BE |
 | US-OPS01-010 | Check access, input limits and audit of pdf core operations: merge, split, rotate, stamp and more end to end | INT |

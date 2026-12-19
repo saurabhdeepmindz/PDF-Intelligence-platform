@@ -10,3 +10,4 @@ Map only; the results live with the sprint and the release. One row per story: r
 | R37 | S72 | US-OPS01-004 | [Sprint S72 summary, 14 Dec 2026](../../../releases/R37/sprints/S72/test-results/summary.md) |
 | R38 | S73 | US-OPS01-005 | [Sprint S73 summary, 14 Dec 2026](../../../releases/R38/sprints/S73/test-results/summary.md) |
 | R38 | S74 | US-OPS01-006 | [Sprint S74 summary, 14 Dec 2026](../../../releases/R38/sprints/S74/test-results/summary.md) |
+| R39 | S75 | US-OPS01-007 | [Sprint S75 summary, 14 Dec 2026](../../../releases/R39/sprints/S75/test-results/summary.md) |

@@ -26,7 +26,7 @@ import type { AuditPort, Caller, IdempotencyPort } from '@pdf/tenancy';
 import type { TenantStatusPort } from '../document-ports';
 import type { DocumentOperationsRepository, OperationKind } from '../repositories/document-operations';
 
-export interface OperationAccepted { jobId: string; pagesAfter?: number; sizeBeforeBytes?: number; pagesStamped?: number; action?: string; mode?: string; bookmarks?: number }
+export interface OperationAccepted { jobId: string; pagesAfter?: number; sizeBeforeBytes?: number; pagesStamped?: number; action?: string; mode?: string; bookmarks?: number; actions?: string[] }
 export type Problem = { field: string; problem: string };
 const ROLES = new Set(['A1', 'A2', 'A4']);
 const CLOSED = new Set(['deleting', 'removed']);

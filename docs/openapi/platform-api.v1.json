@@ -3351,7 +3351,8 @@
                             "compress",
                             "watermark",
                             "protect",
-                            "outline"
+                            "outline",
+                            "flatten"
                           ]
                         },
                         "state": {
@@ -5092,7 +5093,7 @@
           "Documents"
         ],
         "summary": "Flatten and sanitise a document",
-        "description": "In plain words: flatten and sanitise a document. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Cleans one document as the caller chooses: flatten_forms and flatten_annotations turn form fields and annotations into page content; remove_metadata, remove_scripts and remove_hidden_content take those out (so metadata can be kept by not naming remove_metadata). At least one action is needed. The original is never changed: the result is a new document, and when the worker has finished, the operation route reports what was removed by kind and count. The work is done by a worker: the answer is a job reference.",
         "x-contract-id": "API-DOC-24",
         "x-frd": [
           "FR-031"
@@ -5121,11 +5122,30 @@
         ],
         "responses": {
           "202": {
-            "description": "Accepted. A job was started; follow it with the job reference.",
+            "description": "Accepted.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobAccepted"
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "job_id"
+                      ],
+                      "properties": {
+                        "job_id": {
+                          "type": "string"
+                        },
+                        "actions": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -5147,6 +5167,42 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "actions"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "actions": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "flatten_forms",
+                        "flatten_annotations",
+                        "remove_metadata",
+                        "remove_scripts",
+                        "remove_hidden_content"
+                      ]
+                    }
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                }
+              }
+            }
           }
         }
       }

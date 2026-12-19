@@ -2371,6 +2371,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-223 | Suggested | {blue}S72 = US-OPS01-004: up to 10 stamps per request; image watermark PNG or JPEG up to 512 KB sent as base64; stamped file is a new document{/blue} | KCHSL |
 | DEC-224 | Suggested | {blue}S73 = US-OPS01-005: passwords are sealed (AES-256-GCM, SECRET_CIPHER_KEY) in the operation record until the worker uses and removes them; never in logs, audit, errors or answers{/blue} | Product owner |
 | DEC-225 | Suggested | {blue}S74 = US-OPS01-006: API-DOC-25 answers 202 with a job; limits 500 bookmarks, 6 levels, 200-character titles; generated bookmarks marked generated{/blue} | KCHSL |
+| DEC-226 | Suggested | {blue}S75 = US-OPS01-007: API-DOC-24 takes a list of clean-up actions (flatten forms, flatten annotations, remove metadata, scripts, hidden content); whole document; 202 with a job{/blue} | KCHSL |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |

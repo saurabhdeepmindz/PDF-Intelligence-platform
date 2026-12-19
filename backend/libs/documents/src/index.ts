@@ -43,6 +43,7 @@ export { CompressionOptimisationService } from './services/compression-optimisat
 export { WatermarkStampingService } from './services/watermark-stamping.service';
 export { PasswordProtectionService } from './services/password-protection.service';
 export { OutlineService } from './services/outline.service';
+export { FlattenService } from './services/flatten.service';
 export { AesSecretSealer } from './services/secret-sealer';
 export type { SecretSealer } from './services/secret-sealer';
 export { DocumentOperationsService } from './services/document-operations.service';

@@ -566,3 +566,13 @@ Story US-OPS01-006 added outline rules, a service and one route.
 | operations/outline-rules | Mode, bookmark fields, nesting, page check | AC-OPS-21, AC-OPS-23, AC-OPS-24 |
 | OutlineService | Check, queue, audit, idempotency; generate marked generated | AC-OPS-22, AC-SEC-OPS-01, AC-SEC-OPS-02, AC-SEC-OPS-04 |
 | Not built here | Worker; generation from structure | Later |
+
+### 13.7 Release R39, Sprint S75; 14 Dec 2026
+
+Story US-OPS01-007 added flatten rules, a service and one route.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| operations/flatten-rules | Five actions, no repeats, title | AC-OPS-25, AC-OPS-26, AC-OPS-28 |
+| FlattenService | Check, queue, audit, idempotency | AC-OPS-27, AC-SEC-OPS-01, AC-SEC-OPS-02, AC-SEC-OPS-04 |
+| Not built here | Worker and report of what was removed | Later |
