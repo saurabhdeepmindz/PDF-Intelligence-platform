@@ -579,16 +579,34 @@
      "document_id",
      "string (identifier)",
      "Yes",
-     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+     "In the path. Must be the identifier of a document of the caller's own tenant; otherwise NOT_FOUND."
     ],
     [
      "page_number",
-     "string (identifier)",
+     "string",
      "Yes",
-     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+     "In the path. A page number, a range such as 2-5, or all; every page must exist in the document."
+    ],
+    [
+     "format",
+     "string",
+     "No",
+     "In the query. png (default), jpeg or webp."
+    ],
+    [
+     "dpi",
+     "integer",
+     "No",
+     "In the query. 36 to 300, default 150; not used with thumbnail."
+    ],
+    [
+     "thumbnail",
+     "boolean",
+     "No",
+     "In the query. true gives a small picture 256 pixels wide."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK when the pictures are ready, 202 Accepted while they are being made. Body: the standard envelope with data (job_id, state, pages, format, dpi or width). The same request made again is answered from the first one.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -601,6 +619,10 @@
     [
      "NOT_FOUND (404)",
      "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
     ],
     [
      "RATE_LIMITED (429)",

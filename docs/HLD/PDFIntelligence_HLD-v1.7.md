@@ -2374,6 +2374,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-225 | Suggested | {blue}S74 = US-OPS01-006: API-DOC-25 answers 202 with a job; limits 500 bookmarks, 6 levels, 200-character titles; generated bookmarks marked generated{/blue} | KCHSL |
 | DEC-226 | Suggested | {blue}S75 = US-OPS01-007: API-DOC-24 takes a list of clean-up actions (flatten forms, flatten annotations, remove metadata, scripts, hidden content); whole document; 202 with a job{/blue} | KCHSL |
 | DEC-228 | Suggested | {blue}S76 = US-OPS01-008: PDF/A levels 1b, 2b and 3b; whole document; 202 with a job{/blue} | KCHSL |
+| DEC-229 | Suggested | {blue}S77 = US-OPS01-009: page pictures answer 202 with a job (200 when ready) instead of 404; dpi 36 to 300, thumbnail 256 pixels; an identical request is answered from the first{/blue} | Product owner |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |

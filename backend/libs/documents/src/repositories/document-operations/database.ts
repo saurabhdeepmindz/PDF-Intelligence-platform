@@ -35,4 +35,10 @@ export class PrismaDocumentOperationsRepository implements DocumentOperationsRep
     const r = await this.db.documentOperation.findFirst({ where: { id, tenantId } });
     return r ? row(r) : undefined;
   }
+
+  async findRender(tenantId: string, sourceId: string, key: string): Promise<OperationRow | undefined> {
+    if (!UUID.test(sourceId)) return undefined;
+    const r = await this.db.documentOperation.findFirst({ where: { tenantId, kind: 'render', sourceIds: { has: sourceId }, state: { notIn: ['failed', 'cancelled'] }, params: { path: ['render_key'], equals: key } }, orderBy: { createdAt: 'desc' } });
+    return r ? row(r) : undefined;
+  }
 }

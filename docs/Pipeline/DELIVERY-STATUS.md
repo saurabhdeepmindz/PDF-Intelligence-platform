@@ -10,12 +10,12 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 2) |
 | User stories in the plan | 263 |
-| User stories built | 83 |
-| User stories pending | 180 |
-| Releases cut so far | 39 (R1 to R39) |
-| Sprints built so far | 75 (S01 to S76) |
+| User stories built | 84 |
+| User stories pending | 179 |
+| Releases cut so far | 40 (R1 to R40) |
+| Sprints built so far | 76 (S01 to S77) |
 | Stories per release so far | 2.1 |
-| Releases still to come (estimate) | about 85 at the same pace |
+| Releases still to come (estimate) | about 86 at the same pace |
 
 The estimate is stories pending divided by the pace so far. It is a guide, not a plan: security packs and client screens (built last) change the pace. Two sprints make a release.
 
@@ -34,7 +34,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 9 | DEV | 12 | 5 | 7 | 41% (In progress) | R27 to R28 | US-DEV01-003 Language SDKs: platform rules |
 | 10 | ING | 10 | 9 | 1 | 90% (In progress) | R29 to R32 | US-ING01-005 Connector-based ingestion: platform rules |
 | 11 | VAL | 8 | 8 | 0 | 100% (Complete) | R32 to R35 | - |
-| 12 | OPS | 10 | 8 | 2 | 80% (In progress) | R36 to R39 | US-OPS01-009 Thumbnails & page rendering: server rules |
+| 12 | OPS | 10 | 9 | 1 | 90% (In progress) | R36 to R40 | US-OPS01-010 Check access, input limits and audit of pdf core operations: merge, split, rotate, stamp and more end to end |
 | 13 | DOC | 11 | 0 | 11 | 0% (Not started) | - | US-DOC01-003 Secure document storage: platform rules |
 | 14 | EXT | 10 | 0 | 10 | 0% (Not started) | - | US-EXT01-001 Text extraction: server rules |
 | 15 | OCR | 10 | 0 | 10 | 0% (Not started) | - | US-OCR01-002 OCR for scanned pages: server rules |
@@ -94,6 +94,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R37 | S71, S72 | US-OPS01-003; US-OPS01-004 |
 | R38 | S73, S74 | US-OPS01-005; US-OPS01-006 |
 | R39 | S75, S76 | US-OPS01-007; US-OPS01-008 |
+| R40 | S77 | US-OPS01-009 |
 
 ## 4. User stories still to build
 
@@ -184,11 +185,10 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 |---|---|---|
 | US-ING01-005 | Connector-based ingestion: platform rules | BE |
 
-### OPS (2 pending)
+### OPS (1 pending)
 
 | Story | Name | Kind |
 |---|---|---|
-| US-OPS01-009 | Thumbnails & page rendering: server rules | BE |
 | US-OPS01-010 | Check access, input limits and audit of pdf core operations: merge, split, rotate, stamp and more end to end | INT |
 
 ### DOC (11 pending)

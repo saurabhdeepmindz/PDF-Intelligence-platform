@@ -3192,6 +3192,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-229",
+   "kind": "decision",
+   "title": "S77 = US-OPS01-009: page pictures answer 202 with a job (200 when ready) instead of 404; dpi 36 to 300, thumbnail 256 pixels; an identical request is answered from the first",
+   "detail": "The 202 answer differs from the 404 in the recommendation; product owner to confirm. Limits: KCHSL to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "OPS",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

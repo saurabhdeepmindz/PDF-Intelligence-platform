@@ -586,3 +586,13 @@ Story US-OPS01-008 added PDF/A rules, a service and one route (API-DOC-37).
 | operations/pdfa-rules | Level 1b, 2b or 3b, title | AC-OPS-29, AC-OPS-32 |
 | PdfaService | Check, queue, audit, idempotency; new document linked to source | AC-OPS-30, AC-OPS-31, AC-SEC-OPS-01, AC-SEC-OPS-02, AC-SEC-OPS-04 |
 | Not built here | Worker and the report of what was changed | Later |
+
+### 13.9 Release R40, Sprint S77; 14 Dec 2026
+
+Story US-OPS01-009 added render rules, a service, a reuse lookup and one route.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| operations/render-rules | Page text, format, dpi, thumbnail, reuse key | AC-OPS-33, AC-OPS-34, AC-OPS-35 |
+| RenderService | Check, reuse, queue, audit once | AC-OPS-36, AC-SEC-OPS-01, AC-SEC-OPS-02, AC-SEC-OPS-04 |
+| Not built here | Worker that draws and keeps the pictures | Later |

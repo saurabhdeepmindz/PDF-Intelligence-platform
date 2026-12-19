@@ -26,7 +26,7 @@ import type { OperationAccepted, OperationRow } from '@pdf/documents';
 
 export class MergeSplitDto {
   static toAccepted(r: OperationAccepted): Record<string, unknown> {
-    return { job_id: r.jobId, ...(r.pagesAfter !== undefined ? { pages_after: r.pagesAfter } : {}), ...(r.sizeBeforeBytes !== undefined ? { size_before_bytes: r.sizeBeforeBytes } : {}), ...(r.pagesStamped !== undefined ? { pages_stamped: r.pagesStamped } : {}), ...(r.action !== undefined ? { action: r.action } : {}), ...(r.mode !== undefined ? { mode: r.mode } : {}), ...(r.bookmarks !== undefined ? { bookmarks: r.bookmarks } : {}), ...(r.actions !== undefined ? { actions: r.actions } : {}), ...(r.level !== undefined ? { level: r.level } : {}) };
+    return { job_id: r.jobId, ...(r.pagesAfter !== undefined ? { pages_after: r.pagesAfter } : {}), ...(r.sizeBeforeBytes !== undefined ? { size_before_bytes: r.sizeBeforeBytes } : {}), ...(r.pagesStamped !== undefined ? { pages_stamped: r.pagesStamped } : {}), ...(r.action !== undefined ? { action: r.action } : {}), ...(r.mode !== undefined ? { mode: r.mode } : {}), ...(r.bookmarks !== undefined ? { bookmarks: r.bookmarks } : {}), ...(r.actions !== undefined ? { actions: r.actions } : {}), ...(r.level !== undefined ? { level: r.level } : {}), ...(r.state !== undefined ? { state: r.state } : {}), ...(r.pages !== undefined ? { pages: r.pages } : {}), ...(r.format !== undefined ? { format: r.format } : {}), ...(r.dpi !== undefined ? { dpi: r.dpi } : {}), ...(r.width !== undefined ? { width: r.width } : {}) };
   }
 
   static toOperation(o: OperationRow): Record<string, unknown> {

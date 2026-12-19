@@ -3353,7 +3353,8 @@
                             "protect",
                             "outline",
                             "flatten",
-                            "pdfa"
+                            "pdfa",
+                            "render"
                           ]
                         },
                         "state": {
@@ -6009,7 +6010,7 @@
           "Documents"
         ],
         "summary": "Get a page picture or thumbnail",
-        "description": "In plain words: get a page picture or thumbnail. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Asks for the picture of one page, a range of pages (2-5) or the whole document (all) as PNG, JPEG or WebP, at a resolution the caller chooses (dpi 36 to 300, default 150) or as a small thumbnail (width 256). The pictures are made by a worker and kept: the same request made again is answered from the first one (200 when the pictures are ready, 202 with the same job_id while they are being made). The right documents:read is needed.",
         "x-contract-id": "API-DOC-17",
         "x-frd": [
           "FR-033"
@@ -6035,18 +6036,122 @@
             "name": "page_number",
             "in": "path",
             "required": true,
+            "description": "A page number, a range such as 2-5, or all.",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "png",
+                "jpeg",
+                "webp"
+              ],
+              "default": "png"
+            }
+          },
+          {
+            "name": "dpi",
+            "in": "query",
+            "required": false,
+            "description": "Not used with thumbnail.",
+            "schema": {
+              "type": "integer",
+              "minimum": 36,
+              "maximum": 300,
+              "default": 150
+            }
+          },
+          {
+            "name": "thumbnail",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "OK.",
+            "description": "The pictures are ready.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope"
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "job_id",
+                        "state"
+                      ],
+                      "properties": {
+                        "job_id": {
+                          "type": "string"
+                        },
+                        "state": {
+                          "type": "string"
+                        },
+                        "pages": {
+                          "type": "integer"
+                        },
+                        "format": {
+                          "type": "string"
+                        },
+                        "dpi": {
+                          "type": "integer"
+                        },
+                        "width": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Accepted: the pictures are being made.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "job_id",
+                        "state"
+                      ],
+                      "properties": {
+                        "job_id": {
+                          "type": "string"
+                        },
+                        "state": {
+                          "type": "string"
+                        },
+                        "pages": {
+                          "type": "integer"
+                        },
+                        "format": {
+                          "type": "string"
+                        },
+                        "dpi": {
+                          "type": "integer"
+                        },
+                        "width": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -6065,6 +6170,9 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
           }
         }
       }

@@ -45,6 +45,7 @@ export { PasswordProtectionService } from './services/password-protection.servic
 export { OutlineService } from './services/outline.service';
 export { FlattenService } from './services/flatten.service';
 export { PdfaService } from './services/pdfa.service';
+export { RenderService } from './services/render.service';
 export { AesSecretSealer } from './services/secret-sealer';
 export type { SecretSealer } from './services/secret-sealer';
 export { DocumentOperationsService } from './services/document-operations.service';

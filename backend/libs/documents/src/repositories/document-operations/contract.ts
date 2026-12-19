@@ -16,7 +16,7 @@
  */
 
 
-export const OPERATION_KINDS = ['merge', 'split', 'pages', 'compress', 'watermark', 'protect', 'outline', 'flatten', 'pdfa'] as const;
+export const OPERATION_KINDS = ['merge', 'split', 'pages', 'compress', 'watermark', 'protect', 'outline', 'flatten', 'pdfa', 'render'] as const;
 export type OperationKind = (typeof OPERATION_KINDS)[number];
 export interface OperationRow { id: string; tenantId: string; kind: OperationKind; sourceIds: string[]; params: Record<string, unknown>; state: 'queued' | 'running' | 'completed' | 'failed' | 'cancelled'; resultIds: string[]; requestedBy: string; createdAt: Date }
 export interface NewOperation { id: string; tenantId: string; kind: OperationKind; sourceIds: string[]; params: Record<string, unknown>; requestedBy: string }
@@ -26,4 +26,6 @@ export interface DocumentOperationsRepository {
   save(o: NewOperation): Promise<OperationRow>;
   /** One request of this tenant; another tenant's identifier answers nothing. */
   find(tenantId: string, id: string): Promise<OperationRow | undefined>;
+  /** The latest request of this tenant for the same picture settings of one document that has not failed or been cancelled (the pictures are reused). */
+  findRender(tenantId: string, sourceId: string, key: string): Promise<OperationRow | undefined>;
 }
