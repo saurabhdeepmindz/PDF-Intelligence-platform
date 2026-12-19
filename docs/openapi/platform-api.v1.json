@@ -3352,7 +3352,8 @@
                             "watermark",
                             "protect",
                             "outline",
-                            "flatten"
+                            "flatten",
+                            "pdfa"
                           ]
                         },
                         "state": {
@@ -12167,6 +12168,117 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/v1/documents/{document_id}/operations/pdfa": {
+      "post": {
+        "operationId": "convertToPdfa",
+        "tags": [
+          "Documents"
+        ],
+        "summary": "Convert a document to PDF/A",
+        "description": "Converts one document to the archival PDF/A level the caller chooses (1b, 2b or 3b). The converted file is a new document linked to its source; the source is never changed. When the worker has finished, the operation route reports whether the conversion succeeded and what had to be changed. The work is done by a worker: the answer is a job reference.",
+        "x-contract-id": "API-DOC-37",
+        "x-frd": [
+          "FR-032"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4",
+          "A5"
+        ],
+        "x-async": true,
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "job_id"
+                      ],
+                      "properties": {
+                        "job_id": {
+                          "type": "string"
+                        },
+                        "level": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "level"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "1b",
+                      "2b",
+                      "3b"
+                    ]
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                }
+              }
+            }
           }
         }
       }

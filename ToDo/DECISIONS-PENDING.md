@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 118 rows (41 pending, 77 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 119 rows (41 pending, 78 suggested).
 
 ## Design decisions
 
@@ -79,6 +79,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-224 | {blue}S73 = US-OPS01-005: passwords are sealed (AES-256-GCM, SECRET_CIPHER_KEY) in the operation record until the worker uses and removes them; never in logs, audit, errors or answers{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-225 | {blue}S74 = US-OPS01-006: API-DOC-25 answers 202 with a job; limits 500 bookmarks, 6 levels, 200-character titles; generated bookmarks marked generated{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-226 | {blue}S75 = US-OPS01-007: API-DOC-24 takes a list of clean-up actions (flatten forms, flatten annotations, remove metadata, scripts, hidden content); whole document; 202 with a job{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-228 | {blue}S76 = US-OPS01-008: PDF/A levels 1b, 2b and 3b; whole document; 202 with a job{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 

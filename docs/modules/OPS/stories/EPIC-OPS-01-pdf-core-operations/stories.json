@@ -289,6 +289,62 @@
    "internal": true
   },
   {
+   "id": "API-DOC-37",
+   "method": "POST",
+   "path": "/api/v1/documents/{document_id}/operations/pdfa",
+   "purpose": "Convert a document to PDF/A",
+   "owner": "US-OPS01-008",
+   "request": [
+    [
+     "document_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be the identifier of a document of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "level",
+     "string",
+     "Yes",
+     "In the body. The PDF/A level to produce: 1b, 2b or 3b."
+    ],
+    [
+     "title",
+     "string",
+     "No",
+     "In the body. A name for the converted document, 1 to 200 characters."
+    ]
+   ],
+   "response": "202 Accepted. Body: the standard envelope with data (job_id, level). The converted file is a new document linked to its source; the operation route (API-DOC-36) reports what had to be changed once the worker has run.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R2. Added on the product owner approval of 19 Dec 2026 because the story had no route to carry the level chosen by the caller. Called by consuming applications and the SDK.",
+   "internal": true
+  },
+  {
    "id": "API-DOC-23",
    "method": "POST",
    "path": "/api/v1/documents/{document_id}/operations/protect",
@@ -1485,14 +1541,16 @@
    "wf_steps": "W6 server-side steps",
    "screens": [],
    "pictures": [],
-   "owns": [],
+   "owns": [
+    "API-DOC-37"
+   ],
    "uses": [],
-   "platform": true,
+   "platform": false,
    "goal": "As an application developer, I want the platform to provide pDF/A conversion (OPS-08), so that the platform will convert a PDF to an archival PDF/A format (OPS-08).",
    "actor": "Application developer",
    "trigger": "A request reaches a rule of PDF/A conversion inside another operation of this module.",
    "flow": [
-    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "POST /api/v1/documents/{document_id}/operations/pdfa: Convert a document to PDF/A (API-DOC-37).",
     "The platform must convert a PDF to an archival PDF/A format (OPS-08).",
     "The platform must report whether the conversion succeeded and what had to be changed.",
     "The converted file must be a new document linked to its source, leaving the source unchanged.",

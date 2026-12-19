@@ -2289,6 +2289,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-199 | 14 Dec 2026 | S50 = US-USG01-010 usage statement corrections (API-USG-11) added as a new story on the product owner approval of 16 Dec 2026; API-PIP-06 stays with US-ING01-007 | Product owner | Release plan, USG, PIP, ING |
 | DEC-203 | 14 Dec 2026 | S54 = US-DEV01-012 security pack of epic DEV-01 closes Release R28 and the server side of module 9 DEV; no product code changed; no redeploy | Product owner | Release plan, DEV |
 | DEC-221 | 14 Dec 2026 | S70 = US-OPS01-002: result of page operations is new documents made by the worker, the source stays unchanged | Product owner | OPS |
+| DEC-227 | 14 Dec 2026 | S76 = US-OPS01-008: new route POST /documents/{id}/operations/pdfa added as API-DOC-37 (the story had no route) | Product owner | OPS |
 
 **Decisions pending or suggested (opened 14 Dec 2026)**
 
@@ -2372,6 +2373,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-224 | Suggested | {blue}S73 = US-OPS01-005: passwords are sealed (AES-256-GCM, SECRET_CIPHER_KEY) in the operation record until the worker uses and removes them; never in logs, audit, errors or answers{/blue} | Product owner |
 | DEC-225 | Suggested | {blue}S74 = US-OPS01-006: API-DOC-25 answers 202 with a job; limits 500 bookmarks, 6 levels, 200-character titles; generated bookmarks marked generated{/blue} | KCHSL |
 | DEC-226 | Suggested | {blue}S75 = US-OPS01-007: API-DOC-24 takes a list of clean-up actions (flatten forms, flatten annotations, remove metadata, scripts, hidden content); whole document; 202 with a job{/blue} | KCHSL |
+| DEC-228 | Suggested | {blue}S76 = US-OPS01-008: PDF/A levels 1b, 2b and 3b; whole document; 202 with a job{/blue} | KCHSL |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |

@@ -3164,6 +3164,34 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-227",
+   "kind": "decision",
+   "title": "S76 = US-OPS01-008: new route POST /documents/{id}/operations/pdfa added as API-DOC-37 (the story had no route)",
+   "detail": "Approved on 19 Dec 2026 as recommended",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "OPS",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-228",
+   "kind": "decision",
+   "title": "S76 = US-OPS01-008: PDF/A levels 1b, 2b and 3b; whole document; 202 with a job",
+   "detail": "Levels are a default; KCHSL to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "OPS",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

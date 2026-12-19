@@ -318,7 +318,7 @@ sequenceDiagram
 
 ### 6.8 US-OPS01-008 - PDF/A conversion: platform rules (Backend)
 
-Contracts: owns none; uses none. Screens: none.
+Contracts: owns API-DOC-37; uses none. Screens: none.
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
@@ -469,7 +469,7 @@ By dependency, not by story number. Sprint allocation comes at sprint planning.
 | 5 | US-OPS01-005 - Password protection & permissions: server rules | Owns the contracts the screens use |
 | 6 | US-OPS01-006 - Bookmarks & outline: server rules | Owns the contracts the screens use |
 | 7 | US-OPS01-007 - Flatten & sanitise: server rules | Owns the contracts the screens use |
-| 8 | US-OPS01-008 - PDF/A conversion: platform rules | Platform rules, no route of its own |
+| 8 | US-OPS01-008 - PDF/A conversion: platform rules | Route API-DOC-37 added on the product owner approval of 19 Dec 2026 |
 | 9 | US-OPS01-009 - Thumbnails & page rendering: server rules | Owns the contracts the screens use |
 | 10 | US-OPS01-010 - Check access, input limits and audit of pdf core operations: merge, split, rotate, stamp and more end to end | Proves the whole epic; needs the stories above |
 
@@ -576,3 +576,13 @@ Story US-OPS01-007 added flatten rules, a service and one route.
 | operations/flatten-rules | Five actions, no repeats, title | AC-OPS-25, AC-OPS-26, AC-OPS-28 |
 | FlattenService | Check, queue, audit, idempotency | AC-OPS-27, AC-SEC-OPS-01, AC-SEC-OPS-02, AC-SEC-OPS-04 |
 | Not built here | Worker and report of what was removed | Later |
+
+### 13.8 Release R39, Sprint S76; 14 Dec 2026
+
+Story US-OPS01-008 added PDF/A rules, a service and one route (API-DOC-37).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| operations/pdfa-rules | Level 1b, 2b or 3b, title | AC-OPS-29, AC-OPS-32 |
+| PdfaService | Check, queue, audit, idempotency; new document linked to source | AC-OPS-30, AC-OPS-31, AC-SEC-OPS-01, AC-SEC-OPS-02, AC-SEC-OPS-04 |
+| Not built here | Worker and the report of what was changed | Later |
