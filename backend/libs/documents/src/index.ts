@@ -39,6 +39,7 @@ export { PrismaBulkBatchUploadRepository } from './repositories/bulk-batch-uploa
 export * from './repositories/document-operations';
 export { MergeSplitService } from './services/merge-split.service';
 export { PageOperationsService } from './services/page-operations.service';
+export { CompressionOptimisationService } from './services/compression-optimisation.service';
 export { DocumentOperationsService } from './services/document-operations.service';
 export { checkPageSteps, followSteps } from './operations/page-operations-rules';
 export type { OperationAccepted } from './services/merge-split.service';

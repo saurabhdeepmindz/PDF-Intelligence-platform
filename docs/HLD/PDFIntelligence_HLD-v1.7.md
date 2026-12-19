@@ -2367,6 +2367,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-216 | Suggested | {blue}S67 = US-VAL01-007: PDF/A and PDF/UA are both checked by default and a failure never blocks unless the tenant sets conformance_block{/blue} | KCHSL |
 | DEC-217 | Suggested | {blue}S69 = US-OPS01-001: merge takes 2 to 50 sources, split makes up to 100 parts, split modes are ranges, every_pages and max_mb; right documents:update{/blue} | KCHSL |
 | DEC-220 | Suggested | {blue}S70 = US-OPS01-002: up to 20 steps per request, a result of at most 10000 pages, crop in points up to 2000; the history of page changes is the audit trail and the operation record{/blue} | KCHSL |
+| DEC-222 | Suggested | {blue}S71 = US-OPS01-003: three quality levels (low, medium, high), fast web view on by default, original kept unless the caller sets replace_original (then the result is the next version){/blue} | KCHSL |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |

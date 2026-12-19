@@ -3094,6 +3094,20 @@
    "owner": "",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-222",
+   "kind": "decision",
+   "title": "S71 = US-OPS01-003: three quality levels (low, medium, high), fast web view on by default, original kept unless the caller sets replace_original (then the result is the next version)",
+   "detail": "Taken as safe default; KCHSL to confirm acceptable quality loss per level (FRD query)",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "OPS",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

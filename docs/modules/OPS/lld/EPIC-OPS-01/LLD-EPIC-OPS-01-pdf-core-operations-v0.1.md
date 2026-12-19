@@ -524,3 +524,14 @@ Story US-OPS01-002 added page operation rules, two services, one shared class an
 | DocumentOperationsService | Read a request by its job reference | AC-OPS-07, AC-SEC-OPS-01 |
 | OperationSupport | What every operation service shares | AC-SEC-OPS-01, AC-SEC-OPS-04 |
 | Not built here | Worker | Later |
+
+### 13.3 Release R37, Sprint S71; 14 Dec 2026
+
+Story US-OPS01-003 added compression rules, a service and one route.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| operations/compression-rules | Quality level, web view, replace the original | AC-OPS-09, AC-OPS-10, AC-OPS-12 |
+| CompressionOptimisationService | Check, size before, queue, audit, idempotency | AC-OPS-11, AC-SEC-OPS-01, AC-SEC-OPS-02, AC-SEC-OPS-04 |
+| Operation route | Shows size before and size after | AC-OPS-11 |
+| Not built here | Worker | Later |

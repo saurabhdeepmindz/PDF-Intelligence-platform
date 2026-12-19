@@ -63,6 +63,8 @@ export class LocalDocumentStorage implements DocumentStoragePort {
     await mkdir(dirname(path), { recursive: true });
     const hash = createHash('sha256');
     const out = createWriteStream(path, { flags: 'wx' });
+    // A failure is reported through the awaits below; this keeps a late error of a stream destroyed on purpose from becoming an uncaught event.
+    out.on('error', () => undefined);
     let size = 0;
     try {
       for (const part of partKeys) {

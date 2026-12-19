@@ -26,11 +26,11 @@ import type { OperationAccepted, OperationRow } from '@pdf/documents';
 
 export class MergeSplitDto {
   static toAccepted(r: OperationAccepted): Record<string, unknown> {
-    return { job_id: r.jobId, ...(r.pagesAfter !== undefined ? { pages_after: r.pagesAfter } : {}) };
+    return { job_id: r.jobId, ...(r.pagesAfter !== undefined ? { pages_after: r.pagesAfter } : {}), ...(r.sizeBeforeBytes !== undefined ? { size_before_bytes: r.sizeBeforeBytes } : {}) };
   }
 
   static toOperation(o: OperationRow): Record<string, unknown> {
     const after = o.params.pages_after;
-    return { job_id: o.id, kind: o.kind, state: o.state, source_ids: o.sourceIds, result_ids: o.resultIds, pages_after: typeof after === 'number' ? after : null, created_at: o.createdAt.toISOString() };
+    return { job_id: o.id, kind: o.kind, state: o.state, source_ids: o.sourceIds, result_ids: o.resultIds, pages_after: typeof after === 'number' ? after : null, size_before_bytes: typeof o.params.size_before_bytes === 'number' ? o.params.size_before_bytes : null, size_after_bytes: typeof o.params.size_after_bytes === 'number' ? o.params.size_after_bytes : null, created_at: o.createdAt.toISOString() };
   }
 }

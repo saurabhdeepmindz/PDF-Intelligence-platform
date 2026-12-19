@@ -3347,7 +3347,8 @@
                           "enum": [
                             "merge",
                             "split",
-                            "pages"
+                            "pages",
+                            "compress"
                           ]
                         },
                         "state": {
@@ -3381,6 +3382,18 @@
                         "created_at": {
                           "type": "string",
                           "format": "date-time"
+                        },
+                        "size_before_bytes": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "size_after_bytes": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
                         }
                       }
                     }
@@ -4959,7 +4972,7 @@
           "Documents"
         ],
         "summary": "Compress and optimise a document",
-        "description": "In plain words: compress and optimise a document. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Shrinks one document by compressing its content and downsampling its images, and can prepare it for fast viewing on the web. The caller chooses a quality level. The original is kept unless the caller asks to replace it. The answer gives the size before; the size after comes with the result. The work is done by a worker: the answer is a job reference.",
         "x-contract-id": "API-DOC-21",
         "x-frd": [
           "FR-027"
@@ -4988,11 +5001,27 @@
         ],
         "responses": {
           "202": {
-            "description": "Accepted. A job was started; follow it with the job reference.",
+            "description": "Accepted. A job was started; follow it with the job reference. size_before_bytes is the size of the document now.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobAccepted"
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "job_id"
+                      ],
+                      "properties": {
+                        "job_id": {
+                          "type": "string"
+                        },
+                        "size_before_bytes": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -5014,6 +5043,41 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "quality"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "quality": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high"
+                    ],
+                    "description": "How much quality to keep: low gives the smallest file."
+                  },
+                  "web_optimise": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Prepare the file for fast viewing on the web."
+                  },
+                  "replace_original": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "When true the result becomes the new version of this document; otherwise the original is kept unchanged and the result is a new document."
+                  }
+                }
+              }
+            }
           }
         }
       }
