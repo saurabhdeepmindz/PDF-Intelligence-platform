@@ -473,3 +473,12 @@ Story US-VAL01-007 added a list of standards, a stored report and two tenant set
 | Column documents.conformance | The stored report | AC-VAL-27, AC-VAL-28 |
 | DocumentIntake and status route | Run, store, block when asked, show | AC-VAL-27, AC-VAL-30 |
 | Not built here | Full validator, Python step class | Later |
+
+### 13.8 Release R35, Sprint S68; 14 Dec 2026
+
+Story US-VAL01-008 (security pack) added a test pack only; no product code changed.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Security pack | Abuse cases on every operation of the epic | AC-SEC-VAL-01, AC-SEC-VAL-02, AC-SEC-VAL-03, AC-SEC-VAL-04 |
+| Not built here | 429 rate limiting, environment controls, real scanner and parser | Later |

@@ -10,3 +10,4 @@ Map only; the results live with the sprint and the release. One row per story: r
 | R34 | S65 | US-VAL01-005 | [Sprint S65 summary, 14 Dec 2026](../../../releases/R34/sprints/S65/test-results/summary.md) |
 | R34 | S66 | US-VAL01-006 | [Sprint S66 summary, 14 Dec 2026](../../../releases/R34/sprints/S66/test-results/summary.md) |
 | R35 | S67 | US-VAL01-007 | [Sprint S67 summary, 14 Dec 2026](../../../releases/R35/sprints/S67/test-results/summary.md) |
+| R35 | S68 | US-VAL01-008 | [Sprint S68 summary, 14 Dec 2026](../../../releases/R35/sprints/S68/test-results/summary.md) |
