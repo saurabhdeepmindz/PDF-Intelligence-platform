@@ -3108,6 +3108,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-223",
+   "kind": "decision",
+   "title": "S72 = US-OPS01-004: up to 10 stamps per request; image watermark PNG or JPEG up to 512 KB sent as base64; stamped file is a new document",
+   "detail": "Taken as safe defaults; KCHSL to confirm the limits and whether stamps may carry the date or the user name",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "OPS",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

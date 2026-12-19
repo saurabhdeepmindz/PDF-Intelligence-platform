@@ -535,3 +535,13 @@ Story US-OPS01-003 added compression rules, a service and one route.
 | CompressionOptimisationService | Check, size before, queue, audit, idempotency | AC-OPS-11, AC-SEC-OPS-01, AC-SEC-OPS-02, AC-SEC-OPS-04 |
 | Operation route | Shows size before and size after | AC-OPS-11 |
 | Not built here | Worker | Later |
+
+### 13.4 Release R37, Sprint S72; 14 Dec 2026
+
+Story US-OPS01-004 added watermark rules, a service and one route.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| operations/watermark-rules | Stamp kinds, positions, size, opacity, pages, image check | AC-OPS-13, AC-OPS-14, AC-OPS-15 |
+| WatermarkStampingService | Check, pages stamped, queue, audit, idempotency; result is a new document | AC-OPS-16, AC-SEC-OPS-01, AC-SEC-OPS-02, AC-SEC-OPS-04 |
+| Not built here | Worker | Later |

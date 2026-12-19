@@ -3348,7 +3348,8 @@
                             "merge",
                             "split",
                             "pages",
-                            "compress"
+                            "compress",
+                            "watermark"
                           ]
                         },
                         "state": {
@@ -5512,7 +5513,7 @@
           "Documents"
         ],
         "summary": "Add a watermark or stamp",
-        "description": "In plain words: add a watermark or stamp. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Adds stamps to the pages of one document: text or image watermarks, headers, footers, page numbers and Bates numbers. The caller chooses the position, size and transparency of each stamp and the pages to stamp (all pages when left out). The original is never changed: the stamped file is a new document. The answer says how many pages will be stamped. The work is done by a worker: the answer is a job reference.",
         "x-contract-id": "API-DOC-22",
         "x-frd": [
           "FR-028"
@@ -5541,11 +5542,27 @@
         ],
         "responses": {
           "202": {
-            "description": "Accepted. A job was started; follow it with the job reference.",
+            "description": "Accepted. A job was started; follow it with the job reference. pages_stamped is the number of pages that will carry the stamps.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobAccepted"
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "job_id"
+                      ],
+                      "properties": {
+                        "job_id": {
+                          "type": "string"
+                        },
+                        "pages_stamped": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -5567,6 +5584,141 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "stamps"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "stamps": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 10,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "kind"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "text_watermark",
+                            "image_watermark",
+                            "header",
+                            "footer",
+                            "page_number",
+                            "bates"
+                          ]
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200,
+                          "description": "For text_watermark, header and footer. {page} and {total} may be used."
+                        },
+                        "image_data": {
+                          "type": "string",
+                          "description": "For image_watermark: a PNG or JPEG as base64 text, up to 512 KB."
+                        },
+                        "format": {
+                          "type": "string",
+                          "maxLength": 100,
+                          "default": "Page {page} of {total}",
+                          "description": "For page_number; must contain {page}."
+                        },
+                        "prefix": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "description": "For bates: letters, digits, spaces, dots, dashes, underscores."
+                        },
+                        "start": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 999999999,
+                          "default": 1,
+                          "description": "For bates: the first number."
+                        },
+                        "digits": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 10,
+                          "default": 6,
+                          "description": "For bates: number of digits, padded with zeros."
+                        },
+                        "position": {
+                          "type": "string",
+                          "enum": [
+                            "center",
+                            "tiled",
+                            "top_left",
+                            "top_center",
+                            "top_right",
+                            "bottom_left",
+                            "bottom_center",
+                            "bottom_right"
+                          ],
+                          "description": "Watermarks may use any; header uses top_*, footer bottom_*; centre and tiled are for watermarks only. Default: center (watermarks), top_center (header), bottom_center (footer, page number), bottom_right (bates)."
+                        },
+                        "font_size_pt": {
+                          "type": "integer",
+                          "minimum": 6,
+                          "maximum": 200,
+                          "description": "Text size in points. Default 48 for a text watermark, 10 otherwise."
+                        },
+                        "width_percent": {
+                          "type": "integer",
+                          "minimum": 5,
+                          "maximum": 100,
+                          "default": 40,
+                          "description": "For image_watermark: width as a percentage of the page width."
+                        },
+                        "opacity_percent": {
+                          "type": "integer",
+                          "minimum": 5,
+                          "maximum": 100,
+                          "description": "Default 30 for watermarks, 100 otherwise."
+                        },
+                        "rotation_degrees": {
+                          "type": "integer",
+                          "minimum": -180,
+                          "maximum": 180,
+                          "description": "Default 45 for a text watermark, 0 otherwise."
+                        },
+                        "colour": {
+                          "type": "string",
+                          "pattern": "^#[0-9a-fA-F]{6}$",
+                          "default": "#808080"
+                        }
+                      }
+                    }
+                  },
+                  "pages": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Page ranges such as 3, 2-5 or 7-. All pages when left out."
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255,
+                    "description": "Title of the new, stamped document."
+                  }
+                }
+              }
+            }
           }
         }
       }
