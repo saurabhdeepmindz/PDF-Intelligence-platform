@@ -556,3 +556,13 @@ Story US-OPS01-005 added protect rules, a sealer, a service and one route.
 | services/secret-sealer | AES-256-GCM seal with the platform key | AC-OPS-20 |
 | PasswordProtectionService | Check, seal, queue, audit without passwords, idempotency | AC-OPS-20, AC-SEC-OPS-01, AC-SEC-OPS-02, AC-SEC-OPS-04 |
 | Not built here | Worker and removal of the sealed password | Later |
+
+### 13.6 Release R38, Sprint S74; 14 Dec 2026
+
+Story US-OPS01-006 added outline rules, a service and one route.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| operations/outline-rules | Mode, bookmark fields, nesting, page check | AC-OPS-21, AC-OPS-23, AC-OPS-24 |
+| OutlineService | Check, queue, audit, idempotency; generate marked generated | AC-OPS-22, AC-SEC-OPS-01, AC-SEC-OPS-02, AC-SEC-OPS-04 |
+| Not built here | Worker; generation from structure | Later |

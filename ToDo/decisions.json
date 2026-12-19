@@ -3136,6 +3136,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-225",
+   "kind": "decision",
+   "title": "S74 = US-OPS01-006: API-DOC-25 answers 202 with a job; limits 500 bookmarks, 6 levels, 200-character titles; generated bookmarks marked generated",
+   "detail": "Limits and the 202 answer are defaults; KCHSL to confirm the limits",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "OPS",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

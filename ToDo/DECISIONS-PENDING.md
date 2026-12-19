@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 116 rows (41 pending, 75 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 117 rows (41 pending, 76 suggested).
 
 ## Design decisions
 
@@ -77,6 +77,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-222 | {blue}S71 = US-OPS01-003: three quality levels (low, medium, high), fast web view on by default, original kept unless the caller sets replace_original (then the result is the next version){/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-223 | {blue}S72 = US-OPS01-004: up to 10 stamps per request; image watermark PNG or JPEG up to 512 KB sent as base64; stamped file is a new document{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-224 | {blue}S73 = US-OPS01-005: passwords are sealed (AES-256-GCM, SECRET_CIPHER_KEY) in the operation record until the worker uses and removes them; never in logs, audit, errors or answers{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-225 | {blue}S74 = US-OPS01-006: API-DOC-25 answers 202 with a job; limits 500 bookmarks, 6 levels, 200-character titles; generated bookmarks marked generated{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 
 ## Assumptions
 

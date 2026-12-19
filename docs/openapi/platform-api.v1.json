@@ -3350,7 +3350,8 @@
                             "pages",
                             "compress",
                             "watermark",
-                            "protect"
+                            "protect",
+                            "outline"
                           ]
                         },
                         "state": {
@@ -5809,7 +5810,7 @@
           "Documents"
         ],
         "summary": "Set bookmarks and outline",
-        "description": "In plain words: set bookmarks and outline. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Sets the bookmarks and outline of one document. mode set (default) replaces the bookmarks with the list sent (title, page, level; the first is level 1 and a level is at most one deeper than the one before; an empty list removes them all); bookmarks written this way are marked generated false. mode generate asks the platform to build the bookmarks from the structure it detects, to the depth max_level (1 to 6, default 3); those bookmarks are marked generated true so that a person can tell them from the author's. Every page must exist in the document. The original is never changed: the result is a new document. The work is done by a worker: the answer is a job reference.",
         "x-contract-id": "API-DOC-25",
         "x-frd": [
           "FR-030"
@@ -5836,12 +5837,31 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK.",
+          "202": {
+            "description": "Accepted.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope"
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "job_id"
+                      ],
+                      "properties": {
+                        "job_id": {
+                          "type": "string"
+                        },
+                        "mode": {
+                          "type": "string"
+                        },
+                        "bookmarks": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -5863,6 +5883,64 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "set",
+                      "generate"
+                    ],
+                    "default": "set"
+                  },
+                  "bookmarks": {
+                    "type": "array",
+                    "maxItems": 500,
+                    "description": "mode set: needed. The full list of bookmarks.",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "title",
+                        "page"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "title": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "page": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "level": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 6,
+                          "default": 1
+                        }
+                      }
+                    }
+                  },
+                  "max_level": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 6,
+                    "default": 3,
+                    "description": "mode generate: the deepest level to generate."
+                  }
+                }
+              }
+            }
           }
         }
       }
