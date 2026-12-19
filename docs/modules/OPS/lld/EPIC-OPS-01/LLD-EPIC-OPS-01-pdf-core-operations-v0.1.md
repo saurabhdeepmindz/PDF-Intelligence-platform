@@ -502,3 +502,13 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+### 13.1 Release R36, Sprint S69; 14 Dec 2026
+
+Story US-OPS01-001 added merge and split rules, a service, a repository and two routes.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| operations/merge-split-rules | Merge list, split modes, page ranges | AC-OPS-01, AC-OPS-02, AC-OPS-04 |
+| MergeSplitService | Check, queue, audit, idempotency | AC-OPS-03, AC-SEC-OPS-01, AC-SEC-OPS-02, AC-SEC-OPS-04 |
+| Table document_operations and column documents.page_count | Keeps the request; page count read at upload | AC-OPS-02, AC-OPS-04 |
+| Not built here | Worker, bookmark and section splits, status route | Later |

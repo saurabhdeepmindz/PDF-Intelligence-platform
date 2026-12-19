@@ -1,0 +1,7 @@
+# Test results index - module OPS
+
+Map only; the results live with the sprint and the release. One row per story: release, sprint, story, link to the sprint summary.
+
+| Release | Sprint | Story | Result |
+|---|---|---|---|
+| R36 | S69 | US-OPS01-001 | [Sprint S69 summary, 14 Dec 2026](../../../releases/R36/sprints/S69/test-results/summary.md) |

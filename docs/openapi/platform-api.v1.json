@@ -3208,7 +3208,7 @@
           "Documents"
         ],
         "summary": "Merge documents into one",
-        "description": "In plain words: merge documents into one. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Joins two or more documents of the caller into one new document, in the order given. The sources are not changed. The work is done by a worker: the answer is a job reference.",
         "x-contract-id": "API-DOC-18",
         "x-frd": [
           "FR-025"
@@ -3244,6 +3244,9 @@
           "403": {
             "$ref": "#/components/responses/Forbidden"
           },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
           "422": {
             "$ref": "#/components/responses/ValidationFailed"
           },
@@ -3252,6 +3255,39 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "document_ids"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "document_ids": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 50,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "description": "The documents to join, in the order of the result."
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "description": "Title of the new document."
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -5072,7 +5108,7 @@
           "Documents"
         ],
         "summary": "Split a document",
-        "description": "In plain words: split a document. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Cuts one document into new documents by page ranges, every N pages or a size limit. The source is not changed. The work is done by a worker: the answer is a job reference.",
         "x-contract-id": "API-DOC-19",
         "x-frd": [
           "FR-025"
@@ -5127,6 +5163,52 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "mode"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "ranges",
+                      "every_pages",
+                      "max_mb"
+                    ]
+                  },
+                  "ranges": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[0-9]{1,6}(-[0-9]{0,6})?$"
+                    },
+                    "description": "With mode ranges: page ranges such as 3, 2-5 or 7- (to the last page). Each range becomes a new document."
+                  },
+                  "every_pages": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000,
+                    "description": "With mode every_pages: pages in each part (at most 100 parts)."
+                  },
+                  "max_mb": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "description": "With mode max_mb: the largest size of each part in megabytes."
+                  }
+                }
+              }
+            }
           }
         }
       }

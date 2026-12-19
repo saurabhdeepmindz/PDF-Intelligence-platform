@@ -29,7 +29,7 @@ import type { StandardReport } from '../../validation/conformance-rules';
 export interface DocumentRow {
   id: string; tenantId: string; title: string; description?: string; tags: string[]; metadata: Record<string, MetadataValue>;
   profile: string; externalRef?: string; owner?: string; status: DocumentStatus; statusReason?: string; version: number; originalName: string; contentType: string; sizeBytes: number;
-  contentHash: string; storageKey: string; repairedStorageKey?: string; repairNote?: string; classification?: string; classificationSource?: 'detected' | 'override'; pageClasses?: string[]; conformance?: StandardReport[]; jobId?: string; originalId?: string; sourceLocation?: string; batchId?: string; createdBy: string; createdAt: Date; updatedAt: Date;
+  contentHash: string; storageKey: string; repairedStorageKey?: string; repairNote?: string; classification?: string; classificationSource?: 'detected' | 'override'; pageClasses?: string[]; conformance?: StandardReport[]; pageCount?: number; jobId?: string; originalId?: string; sourceLocation?: string; batchId?: string; createdBy: string; createdAt: Date; updatedAt: Date;
 }
 export interface NewDocument {
   id: string; tenantId: string; title: string; description?: string; tags: string[]; metadata: Record<string, MetadataValue>; profile: string; externalRef?: string; owner?: string;
@@ -48,6 +48,8 @@ export interface NewDocument {
   classification?: string; classificationSource?: 'detected' | 'override'; pageClasses?: string[];
   /** The report of the standards check. */
   conformance?: StandardReport[];
+  /** The number of pages read at upload; absent when it could not be read. */
+  pageCount?: number;
 }
 
 export interface SingleFileUploadRepository {

@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 111 rows (41 pending, 70 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 114 rows (43 pending, 71 suggested).
 
 ## Design decisions
 
@@ -72,6 +72,9 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-214 | {blue}S65 = US-VAL01-005: any script, launch action, embedded file or rich media quarantines a file; no tenant choice{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-215 | {blue}S66 = US-VAL01-006: a page counts as scanned when it holds one picture of at least 800 by 800 points and no visible text; the class names text layer, OCR, per page or form fields as the extraction path{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-216 | {blue}S67 = US-VAL01-007: PDF/A and PDF/UA are both checked by default and a failure never blocks unless the tenant sets conformance_block{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-217 | {blue}S69 = US-OPS01-001: merge takes 2 to 50 sources, split makes up to 100 parts, split modes are ranges, every_pages and max_mb; right documents:update{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-218 | S69 = US-OPS01-001: route to follow an operation by its job reference (the job_id of merge and split is a request id, not a pipeline job) | Pending |  |  | G1-09 | Product owner |  |
+| DEC-219 | S69 = US-OPS01-001: split by bookmarks and by detected sections is not offered until the worker can read the outline and structure | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

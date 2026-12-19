@@ -27,21 +27,21 @@ model Plan {
 }
 
 model Tenant {
-  id                  String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name                String            @unique
-  shortCode           String            @unique @map("short_code")
+  id                  String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                String              @unique
+  shortCode           String              @unique @map("short_code")
   status              String
-  isolationTier       String            @map("isolation_tier")
+  isolationTier       String              @map("isolation_tier")
   region              String
-  planId              String            @map("plan_id") @db.Uuid
-  previousStatus      String?           @map("previous_status")
-  deletionRequestedAt DateTime?         @map("deletion_requested_at") @db.Timestamptz(6)
-  deletionDueAt       DateTime?         @map("deletion_due_at") @db.Timestamptz(6)
-  createdAt           DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
-  createdBy           String            @map("created_by") @db.Uuid
-  updatedAt           DateTime          @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
-  updatedBy           String            @map("updated_by") @db.Uuid
-  plan                Plan              @relation(fields: [planId], references: [id])
+  planId              String              @map("plan_id") @db.Uuid
+  previousStatus      String?             @map("previous_status")
+  deletionRequestedAt DateTime?           @map("deletion_requested_at") @db.Timestamptz(6)
+  deletionDueAt       DateTime?           @map("deletion_due_at") @db.Timestamptz(6)
+  createdAt           DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdBy           String              @map("created_by") @db.Uuid
+  updatedAt           DateTime            @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedBy           String              @map("updated_by") @db.Uuid
+  plan                Plan                @relation(fields: [planId], references: [id])
   settings            TenantSettings?
   aiRouting           AiRouting?
   guardrailSetting    GuardrailSetting?
@@ -53,6 +53,7 @@ model Tenant {
   oauthClients        OauthClient[]
   documents           Document[]
   batches             Batch[]
+  documentOperations  DocumentOperation[]
   documentUploads     DocumentUpload[]
   prompts             Prompt[]
   aiCalls             AiCall[]
@@ -693,6 +694,7 @@ model Document {
   classificationSource String?               @map("classification_source")
   pageClasses          Json?                 @map("page_classes")
   conformance          Json?
+  pageCount            Int?                  @map("page_count")
   jobId                String?               @map("job_id") @db.Uuid
   externalRef          String?               @map("external_ref")
   owner                String?
@@ -724,6 +726,23 @@ model Batch {
 
   @@index([tenantId, createdAt, id])
   @@map("batches")
+}
+
+// One request to change documents (OPS-01): the kind, the source documents, the settings, and where it stands. A worker does the change and fills in the result.
+model DocumentOperation {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId    String   @map("tenant_id") @db.Uuid
+  kind        String
+  sourceIds   String[] @map("source_ids") @db.Uuid
+  params      Json     @default("{}")
+  state       String   @default("queued")
+  resultIds   String[] @default([]) @map("result_ids") @db.Uuid
+  requestedBy String   @map("requested_by") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@index([tenantId, createdAt, id])
+  @@map("document_operations")
 }
 
 // Every change of a document status with its time (ING-09).
