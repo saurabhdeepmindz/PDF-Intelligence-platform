@@ -2909,7 +2909,7 @@
           "Documents"
         ],
         "summary": "List documents",
-        "description": "In plain words: list documents. ",
+        "description": "Lists the documents of the caller's tenant, newest first, in pages. limit (1 to 100, default 25) and cursor (from meta.next_cursor) page the list; status and tag filter it; q searches title, file name, description, reference and owner; sort is one of -created_at (default), created_at, title, -title, size_bytes, -size_bytes. A cursor belongs to the sort it was made for. Removed documents and other tenants' documents never appear. The right documents:read is needed.",
         "x-contract-id": "API-DOC-06",
         "x-frd": [
           "FR-018",
@@ -2929,23 +2929,54 @@
         "x-list": true,
         "parameters": [
           {
-            "$ref": "#/components/parameters/Limit"
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            }
           },
           {
-            "$ref": "#/components/parameters/Cursor"
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 300
+            }
           },
           {
             "name": "status",
             "in": "query",
             "schema": {
-              "$ref": "#/components/schemas/ProcessingStatus"
+              "type": "string",
+              "enum": [
+                "Uploaded",
+                "Queued",
+                "Processing",
+                "Needs Review",
+                "Completed",
+                "Failed",
+                "Quarantined"
+              ]
             }
           },
           {
             "name": "tag",
             "in": "query",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 50
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Search text, 1 to 100 characters.",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
             }
           },
           {
@@ -2954,9 +2985,14 @@
             "schema": {
               "type": "string",
               "enum": [
+                "-created_at",
                 "created_at",
-                "title"
-              ]
+                "title",
+                "-title",
+                "size_bytes",
+                "-size_bytes"
+              ],
+              "default": "-created_at"
             }
           }
         ],
@@ -2973,13 +3009,52 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "id": {
+                          "document_id": {
                             "type": "string"
                           },
                           "title": {
                             "type": "string"
                           },
                           "description": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "version": {
+                            "type": "integer"
+                          },
+                          "original_name": {
+                            "type": "string"
+                          },
+                          "content_type": {
+                            "type": "string"
+                          },
+                          "size_bytes": {
+                            "type": "integer"
+                          },
+                          "page_count": {
+                            "type": "integer"
+                          },
+                          "profile": {
+                            "type": "string"
+                          },
+                          "classification": {
+                            "type": "string"
+                          },
+                          "external_ref": {
+                            "type": "string"
+                          },
+                          "owner": {
+                            "type": "string"
+                          },
+                          "uploaded_by": {
+                            "type": "string"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "updated_at": {
                             "type": "string"
                           },
                           "tags": {
@@ -2989,32 +3064,21 @@
                             }
                           },
                           "metadata": {
-                            "type": "object",
-                            "additionalProperties": true
-                          },
-                          "profile": {
-                            "type": "string"
-                          },
-                          "status": {
-                            "$ref": "#/components/schemas/ProcessingStatus"
-                          },
-                          "version": {
-                            "type": "integer"
-                          },
-                          "created_at": {
-                            "type": "string",
-                            "format": "date-time"
+                            "type": "object"
                           }
-                        },
-                        "required": [
-                          "id",
-                          "title",
-                          "status"
-                        ]
+                        }
                       }
                     },
                     "meta": {
-                      "$ref": "#/components/schemas/PageMeta"
+                      "type": "object",
+                      "properties": {
+                        "next_cursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      }
                     }
                   }
                 }
@@ -3032,6 +3096,9 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
           }
         }
       }
@@ -3626,7 +3693,7 @@
           "Documents"
         ],
         "summary": "Get one document and its metadata",
-        "description": "In plain words: get one document and its metadata. ",
+        "description": "Reads one document of the caller's tenant with its metadata, uploader, dates, size, page count and the history of its processing. Another tenant's document, a missing or a removed one answers 404. The right documents:read is needed.",
         "x-contract-id": "API-DOC-07",
         "x-frd": [
           "FR-018"
@@ -3664,13 +3731,52 @@
                     "data": {
                       "type": "object",
                       "properties": {
-                        "id": {
+                        "document_id": {
                           "type": "string"
                         },
                         "title": {
                           "type": "string"
                         },
                         "description": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "version": {
+                          "type": "integer"
+                        },
+                        "original_name": {
+                          "type": "string"
+                        },
+                        "content_type": {
+                          "type": "string"
+                        },
+                        "size_bytes": {
+                          "type": "integer"
+                        },
+                        "page_count": {
+                          "type": "integer"
+                        },
+                        "profile": {
+                          "type": "string"
+                        },
+                        "classification": {
+                          "type": "string"
+                        },
+                        "external_ref": {
+                          "type": "string"
+                        },
+                        "owner": {
+                          "type": "string"
+                        },
+                        "uploaded_by": {
+                          "type": "string"
+                        },
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "updated_at": {
                           "type": "string"
                         },
                         "tags": {
@@ -3680,28 +3786,26 @@
                           }
                         },
                         "metadata": {
-                          "type": "object",
-                          "additionalProperties": true
+                          "type": "object"
                         },
-                        "profile": {
-                          "type": "string"
-                        },
-                        "status": {
-                          "$ref": "#/components/schemas/ProcessingStatus"
-                        },
-                        "version": {
-                          "type": "integer"
-                        },
-                        "created_at": {
-                          "type": "string",
-                          "format": "date-time"
+                        "history": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "status": {
+                                "type": "string"
+                              },
+                              "reason": {
+                                "type": "string"
+                              },
+                              "at": {
+                                "type": "string"
+                              }
+                            }
+                          }
                         }
-                      },
-                      "required": [
-                        "id",
-                        "title",
-                        "status"
-                      ]
+                      }
                     }
                   }
                 }

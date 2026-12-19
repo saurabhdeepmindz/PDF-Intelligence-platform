@@ -3234,6 +3234,20 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-232",
+   "kind": "decision",
+   "title": "S80 = US-DOC01-004: query q added to API-DOC-06 for the search; page size 25 by default and 100 at most; six sorts; history shown on the single entry only",
+   "detail": "q is an additive field; KCHSL to confirm the page size and the sorts",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "DOC",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

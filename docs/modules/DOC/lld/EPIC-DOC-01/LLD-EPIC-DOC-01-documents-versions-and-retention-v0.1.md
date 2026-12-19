@@ -579,3 +579,14 @@ Story US-DOC01-003 added the lock, the tenant keys and the secure storage decora
 | storage/tenant-keys | One key per tenant; port for a customer-held key | AC-DOC-03, AC-DOC-04 |
 | EncryptedDocumentStorage | Locked write, tenant-checked read, audit of write, read and removal | AC-DOC-01, AC-DOC-05 |
 | Not built here | Customer-held keys, object storage, read route | Later |
+
+### 13.2 Release R41, Sprint S80; 14 Dec 2026
+
+Story US-DOC01-004 added the catalogue rules, a keyset store, a service and two routes.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| catalogue-rules | Sorts, cursor tied to the sort, query and path checks | AC-DOC-07, AC-DOC-10 |
+| repositories/document-catalogue | Pages of the documents of one tenant, filters and search | AC-DOC-06, AC-DOC-07, AC-DOC-09 |
+| DocumentCatalogueService | List and get one with history; refusals recorded | AC-DOC-08, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04 |
+| Not built here | Per-document rights, date filters | Later |

@@ -52,34 +52,40 @@
      "limit",
      "integer (query)",
      "No",
-     "{blue}Default 25 and maximum 100 are suggested.{/blue}."
+     "1 to 100, default 25."
     ],
     [
      "cursor",
      "string (query)",
      "No",
-     "Opaque value from meta.next_cursor of the previous page."
+     "Opaque value from meta.next_cursor of the previous page; belongs to the sort it was made for."
     ],
     [
      "status",
      "string (query)",
      "No",
-     "As described in the API rules."
+     "One of Uploaded, Queued, Processing, Needs Review, Completed, Failed, Quarantined."
     ],
     [
      "tag",
      "string (query)",
      "No",
-     "As described in the API rules."
+     "Documents that carry this tag."
+    ],
+    [
+     "q",
+     "string (query)",
+     "No",
+     "Search text, 1 to 100 characters, looked for in title, file name, description, reference and owner. Added with the catalogue story."
     ],
     [
      "sort",
      "string (query)",
      "No",
-     "As described in the API rules."
+     "-created_at (default), created_at, title, -title, size_bytes or -size_bytes."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. Body: the standard envelope with data (one entry per document: document_id, title, description, tags, metadata, status, version, original_name, content_type, size_bytes, page_count, uploaded_by, created_at, updated_at) and meta.next_cursor.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -114,7 +120,7 @@
      "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. Body: the standard envelope with data (the entry of the list and history: status, reason, at for each change of status).",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
