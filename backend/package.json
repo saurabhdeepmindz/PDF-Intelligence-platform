@@ -7,7 +7,7 @@
     "lint:structure": "node scripts/check-structure.js .",
     "lint": "npm run lint:structure",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "jest --passWithNoTests",
+    "test": "jest --passWithNoTests --maxWorkers=4",
     "test:security": "jest --testPathPattern security",
     "test:db": "docker compose -f docker-compose.test.yml up -d && prisma migrate deploy && jest --passWithNoTests",
     "db:generate": "prisma generate",

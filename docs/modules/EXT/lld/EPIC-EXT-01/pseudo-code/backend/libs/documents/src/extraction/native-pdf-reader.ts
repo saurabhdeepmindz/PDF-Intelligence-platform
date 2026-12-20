@@ -28,6 +28,9 @@ import { footnoteLinks } from './footnote-links';
 import { readLinks } from './link-reader';
 import { readOutline } from './outline-reader';
 import { readProperties } from './properties-reader';
+import { decodeWith, parseToUnicode } from './to-unicode';
+import type { CharacterMap } from './to-unicode';
+import { directionOf, languageOf, scriptOf } from './script-language';
 import type { Run } from './content-stream';
 import { ENGINE, ContentUnreadable } from './content-model';
 import type { ContentExtractorPort, ExtractedPages, FontSignals, LinkItem, PageContent, TextBlock } from './content-model';
@@ -57,6 +60,12 @@ function dominant(group: Run[], info: (font: string) => FontInfo): FontSignals {
 }
 
 /** The reading order of a page: lines from the top down, and the pieces of a line from left to right; a wide gap starts a new block. */
+/** The script, the language (when the script names it) and the direction of a text. */
+function tongue(text: string): Pick<TextBlock, 'script' | 'language' | 'direction'> {
+  const script = scriptOf(text);
+  return { script, language: languageOf(script), direction: directionOf(script) };
+}
+
 export function blocksOf(runs: Run[], height: number, left: number, bottom: number, info: (font: string) => FontInfo = () => UNKNOWN_FONT): TextBlock[] {
   const turned = runs.filter((r) => r.angle % 90 !== 0);
   const sorted = runs.filter((r) => r.angle % 90 === 0).sort((a, b) => b.y - a.y || a.x - b.x);
@@ -72,10 +81,12 @@ export function blocksOf(runs: Run[], height: number, left: number, bottom: numb
     const flush = (): void => {
       if (!group.length) return;
       let text = '', end = group[0].x;
-      for (const r of group) { text += (text && r.x - end > 0.2 * r.size ? ' ' : '') + r.text; end = r.x + r.width; }
+      const rtl = directionOf(scriptOf(group.map((r) => r.text).join(''))) === 'rtl';
+      if (rtl) { let at = group[group.length - 1].x + group[group.length - 1].width; for (const r of [...group].reverse()) { text += (text && at - (r.x + r.width) > 0.2 * r.size ? ' ' : '') + r.text; at = r.x; } end = group[group.length - 1].x + group[group.length - 1].width; }
+      else for (const r of group) { text += (text && r.x - end > 0.2 * r.size ? ' ' : '') + r.text; end = r.x + r.width; }
       const size = Math.max(...group.map((r) => r.size));
       const x = group[0].x - left, base = group[0].y - bottom;
-      blocks.push({ text: text.replace(/\s+/g, ' ').trim(), bbox: { x: round(x), y: round(height - base - 0.8 * size), width: round(end - group[0].x), height: round(size) }, size: round(size), font: dominant(group, info) });
+      blocks.push({ text: text.replace(/\s+/g, ' ').trim(), bbox: { x: round(x), y: round(height - base - 0.8 * size), width: round(end - group[0].x), height: round(size) }, size: round(size), font: dominant(group, info), ...tongue(text.replace(/\s+/g, ' ').trim()) });
       group = [];
     };
     for (const r of line) {
@@ -85,7 +96,7 @@ export function blocksOf(runs: Run[], height: number, left: number, bottom: numb
     }
     flush();
   }
-  for (const r of turned) blocks.push({ text: r.text.replace(/\s+/g, ' ').trim(), bbox: { x: round(r.x - left), y: round(height - (r.y - bottom) - 0.8 * r.size), width: round(r.width), height: round(r.size) }, size: round(r.size), font: dominant([r], info), angle: r.angle });
+  for (const r of turned) blocks.push({ text: r.text.replace(/\s+/g, ' ').trim(), bbox: { x: round(r.x - left), y: round(height - (r.y - bottom) - 0.8 * r.size), width: round(r.width), height: round(r.size) }, size: round(r.size), font: dominant([r], info), angle: r.angle, ...tongue(r.text.replace(/\s+/g, ' ').trim()) });
   return blocks.filter((b) => b.text);
 }
 
@@ -156,8 +167,19 @@ export class NativePdfReader implements ContentExtractorPort {
       const d = s ? decoded(s) : undefined;
       if (d) content += `${d.toString('latin1')}\n`; else if (s) reasons.push('its content uses a compression that the light reader does not open');
     }
+    const maps = new Map<string, CharacterMap | undefined>();
+    const mapOf = (font: string): CharacterMap | undefined => {
+      if (!maps.has(font)) {
+        const s = objects.get(refs(value(fonts.get(font) ?? '', 'ToUnicode'))[0] ?? -1);
+        const d = s ? decoded(s) : undefined;
+        maps.set(font, d ? parseToUnicode(d.toString('latin1')) : undefined);
+      }
+      return maps.get(font);
+    };
     const decode = (font: string, raw: string): string | undefined => {
       const dict = fonts.get(font);
+      const cmap = mapOf(font);
+      if (cmap) return decodeWith(cmap, raw);
       if (dict !== undefined && !SIMPLE.test(dict)) return undefined;
       if (dict !== undefined && /\/Differences/.test(dict)) return undefined;
       let out = '';

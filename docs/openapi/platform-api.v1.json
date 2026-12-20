@@ -4599,6 +4599,23 @@
                                           "type": "string"
                                         }
                                       }
+                                    },
+                                    "script": {
+                                      "type": "string"
+                                    },
+                                    "language": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "description": "Named only when the script alone says it"
+                                    },
+                                    "direction": {
+                                      "type": "string",
+                                      "enum": [
+                                        "ltr",
+                                        "rtl"
+                                      ]
                                     }
                                   }
                                 }
@@ -4736,6 +4753,23 @@
                                   "null"
                                 ],
                                 "description": "Scheme of an external address; none for a relative one"
+                              },
+                              "script": {
+                                "type": "string"
+                              },
+                              "language": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "Named only when the script alone says it"
+                              },
+                              "direction": {
+                                "type": "string",
+                                "enum": [
+                                  "ltr",
+                                  "rtl"
+                                ]
                               }
                             }
                           }
@@ -5277,6 +5311,23 @@
                                           "type": "boolean"
                                         }
                                       }
+                                    },
+                                    "script": {
+                                      "type": "string"
+                                    },
+                                    "language": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "description": "Named only when the script alone says it"
+                                    },
+                                    "direction": {
+                                      "type": "string",
+                                      "enum": [
+                                        "ltr",
+                                        "rtl"
+                                      ]
                                     }
                                   }
                                 }
@@ -5326,6 +5377,23 @@
                                     "type": "number"
                                   }
                                 }
+                              },
+                              "script": {
+                                "type": "string"
+                              },
+                              "language": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "Named only when the script alone says it"
+                              },
+                              "direction": {
+                                "type": "string",
+                                "enum": [
+                                  "ltr",
+                                  "rtl"
+                                ]
                               }
                             }
                           }

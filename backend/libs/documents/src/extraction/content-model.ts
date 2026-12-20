@@ -22,7 +22,7 @@
  */
 
 
-export const ENGINE = 'native-light-7';
+export const ENGINE = 'native-light-8';
 /** The unit and the origin of every position, so that any viewer can place a highlight exactly. */
 export const POSITION_UNIT = 'pt';
 export const POSITION_ORIGIN = 'top-left';
@@ -31,7 +31,8 @@ export interface BoundingBox { x: number; y: number; width: number; height: numb
 /** What the file says about the look of a piece of text: the typeface name, weight, style and colour (as #rrggbb). The size is on the block. */
 export interface FontSignals { typeface: string; bold: boolean; italic: boolean; color: string }
 /** `angle` is the turn of the text in degrees, left out (0) for ordinary text. */
-export interface TextBlock { text: string; bbox: BoundingBox; size: number; font: FontSignals; angle?: number }
+/** The script of a block (latin, devanagari, arabic, han and so on; unknown when it has no letters), the language when the script alone names it, and rtl for right-to-left text. */
+export interface TextBlock { text: string; bbox: BoundingBox; size: number; font: FontSignals; angle?: number; script?: string; language?: string | null; direction?: 'ltr' | 'rtl' }
 /** One page. `unreadable` is the plain reason when the page, or part of it, could not be read; the blocks that could be read are still given. */
 export interface PageContent { page: number; width: number; height: number; blocks: TextBlock[]; unreadable?: string }
 /** One bookmark: its title, its level (1 is the top) and the page it leads to (0 when the target is not a page of this file). */

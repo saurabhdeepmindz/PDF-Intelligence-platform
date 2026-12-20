@@ -40,7 +40,7 @@ export class LayoutAnalysisDto {
       pages: v.pages.map((p) => ({
         page: p.page, width: p.width, height: p.height, body_size: p.bodySize, columns: p.columns, unreadable: p.unreadable ?? null,
         blocks: p.blocks.map((b) => ({
-          block_id: b.id, type: b.type, confidence: b.confidence, needs_review: b.review, column: b.column, text: b.text, bbox: b.bbox,
+          block_id: b.id, type: b.type, confidence: b.confidence, needs_review: b.review, column: b.column, text: b.text, script: b.script ?? 'unknown', language: b.language ?? null, direction: b.direction ?? 'ltr', bbox: b.bbox,
           font: { typeface: b.font.typeface, size: b.size, bold: b.font.bold, italic: b.font.italic, color: b.font.color },
         })),
       })),

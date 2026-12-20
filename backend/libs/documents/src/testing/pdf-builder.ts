@@ -37,11 +37,14 @@ export function buildPdf(pages: PageSpec[], o: BuildOptions = {}): Buffer {
   const streams = new Map<number, Buffer>();
   const annotNum = (k: number): number => first + 2 * pages.length + 4 + k;
   const annots = (page: number): string => { const on = (o.links ?? []).map((l, k) => [l, k] as const).filter(([l]) => l.page === page).map(([, k]) => `${annotNum(k)} 0 R`); return on.length ? ` /Annots [${on.join(' ')}]` : ''; };
+  const uniChars = [...new Set(pages.flatMap((p) => p.items.filter((it) => it.font === 'F5').flatMap((it) => [...it.text])))];
+  const f5 = first + 2 * pages.length + 4 + (o.links?.length ?? 0);
+  const hex = (t: string): string => `<${[...t].map((c) => (uniChars.indexOf(c) + 1).toString(16).padStart(4, '0')).join('')}>`;
   pages.forEach((p, i) => {
-    const body = p.items.map((it) => `${it.color ? `${it.color.join(' ')} rg ` : ''}BT /${it.font ?? 'F1'} ${it.size ?? 12} Tf ${it.angle ? `${Math.cos((it.angle * Math.PI) / 180).toFixed(4)} ${Math.sin((it.angle * Math.PI) / 180).toFixed(4)} ${(-Math.sin((it.angle * Math.PI) / 180)).toFixed(4)} ${Math.cos((it.angle * Math.PI) / 180).toFixed(4)} ${it.x} ${it.y} Tm` : `${it.x} ${it.y} Td`} ${it.op === 'TJ' ? `[(${esc(it.text)})] TJ` : `(${esc(it.text)}) Tj`} ET`).join('\n');
+    const body = p.items.map((it) => `${it.color ? `${it.color.join(' ')} rg ` : ''}BT /${it.font ?? 'F1'} ${it.size ?? 12} Tf ${it.angle ? `${Math.cos((it.angle * Math.PI) / 180).toFixed(4)} ${Math.sin((it.angle * Math.PI) / 180).toFixed(4)} ${(-Math.sin((it.angle * Math.PI) / 180)).toFixed(4)} ${Math.cos((it.angle * Math.PI) / 180).toFixed(4)} ${it.x} ${it.y} Tm` : `${it.x} ${it.y} Td`} ${it.font === 'F5' ? `${hex(it.text)} Tj` : it.op === 'TJ' ? `[(${esc(it.text)})] TJ` : `(${esc(it.text)}) Tj`} ET`).join('\n');
     const data = o.flate ? deflateSync(Buffer.from(body, 'latin1')) : Buffer.from(body, 'latin1');
     const box = p.box ?? [0, 0, 612, 792];
-    objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [${box.join(' ')}] /Resources << /Font << /F1 3 0 R /F2 ${first + 2 * pages.length} 0 R /F3 ${first + 2 * pages.length + 1} 0 R /F4 ${first + 2 * pages.length + 2} 0 R >> >> /Contents ${first + 2 * i + 1} 0 R${annots(i + 1)} >>`);
+    objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [${box.join(' ')}] /Resources << /Font << /F1 3 0 R /F2 ${first + 2 * pages.length} 0 R /F3 ${first + 2 * pages.length + 1} 0 R /F4 ${first + 2 * pages.length + 2} 0 R${uniChars.length ? ` /F5 ${f5} 0 R` : ''} >> >> /Contents ${first + 2 * i + 1} 0 R${annots(i + 1)} >>`);
     objs.push(`<< /Length ${data.length}${o.flate ? ' /Filter /FlateDecode' : ''} >>`);
     streams.set(first + 2 * i + 1, data);
   });
@@ -50,7 +53,12 @@ export function buildPdf(pages: PageSpec[], o: BuildOptions = {}): Buffer {
     `<< /Type /Font /Subtype /TrueType /BaseFont /ABCDEF+Arial#20Black /Encoding /WinAnsiEncoding /FontDescriptor ${extra + 3} 0 R >>`, '<< /Type /FontDescriptor /FontName /Arial /Flags 262176 /ItalicAngle 0 >>');
   const pageObj = (page: number): number => first + 2 * (page - 1);
   for (const l of o.links ?? []) objs.push(`<< /Type /Annot /Subtype /Link /Rect [${l.rect.join(' ')}] ${l.uri !== undefined ? `/A << /S /URI /URI (${esc(l.uri)}) >>` : `/Dest [${pageObj(l.toPage ?? 1)} 0 R /Fit]`} >>`);
-  const rest = extra + 4 + (o.links?.length ?? 0);
+  if (uniChars.length) {
+    const cmap = `/CIDInit /ProcSet findresource begin 12 dict begin begincmap /CMapName /Adobe-Identity-UCS def /CMapType 2 def 1 begincodespacerange <0000> <FFFF> endcodespacerange ${uniChars.length} beginbfchar ${uniChars.map((c, k) => `<${(k + 1).toString(16).padStart(4, '0')}> <${[...Buffer.from(c, 'utf16le').swap16()].map((b) => b.toString(16).padStart(2, '0')).join('')}>`).join(' ')} endbfchar endcmap end end`;
+    objs.push(`<< /Type /Font /Subtype /Type0 /BaseFont /Noto /Encoding /Identity-H /DescendantFonts [] /ToUnicode ${f5 + 1} 0 R >>`, `<< /Length ${cmap.length} >>`);
+    streams.set(f5 + 1, Buffer.from(cmap, 'latin1'));
+  }
+  const rest = extra + 4 + (o.links?.length ?? 0) + (uniChars.length ? 2 : 0);
   let catalog = '<< /Type /Catalog /Pages 2 0 R';
   if (o.outline?.length) {
     const nodes = o.outline.map((it, i) => ({ it, n: rest + 1 + i, parent: rest, kids: [] as number[] }));
