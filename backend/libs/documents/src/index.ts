@@ -60,6 +60,15 @@ export type { PluggableStorageBackendsRepository, BackendRow } from './repositor
 export { InMemoryBackends } from './testing/in-memory-backends';
 export { defaultProbes } from './storage/backend-probes';
 export type { StorageProbe } from './storage/backend-probes';
+export { TextExtractionService } from './services/text-extraction.service';
+export type { TextView } from './services/text-extraction.service';
+export { PrismaTextExtractionRepository } from './repositories/text-extraction';
+export type { TextExtractionRepository, ExtractedContentRow } from './repositories/text-extraction';
+export { NativePdfReader } from './extraction/native-pdf-reader';
+export { ENGINE, POSITION_UNIT, POSITION_ORIGIN, ContentUnreadable } from './extraction/content-model';
+export type { ContentExtractorPort, ExtractedPages, PageContent, TextBlock, BoundingBox } from './extraction/content-model';
+export { InMemoryContent } from './testing/in-memory-content';
+export { buildPdf } from './testing/pdf-builder';
 export { SoftDeleteRestoreService } from './services/soft-delete-restore.service';
 export type { RestoreWindowPort, RestoredView, BinView, BinCleanReport } from './services/soft-delete-restore.service';
 export { PrismaSoftDeleteRestoreRepository } from './repositories/soft-delete-restore';

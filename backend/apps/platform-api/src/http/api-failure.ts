@@ -64,6 +64,7 @@ const KNOWN: Record<string, { status: number; code: string; message: string; fie
   BACKEND_NOT_READY: { status: 422, code: 'BACKEND_NOT_READY', message: 'A storage can be chosen only when it is switched on, its connector is built and its last test passed.', field: { name: 'active', message: 'is not ready to be chosen' } },
   BACKEND_NAME_TAKEN: { status: 422, code: 'BACKEND_NAME_TAKEN', message: 'Another storage already has this name.', field: { name: 'name', message: 'is already used' } },
   RESTORE_WINDOW_OVER: { status: 422, code: 'RESTORE_WINDOW_OVER', message: 'The restore window of this document is over, so it can no longer be restored.', field: { name: 'document_id', message: 'is past its restore window' } },
+  CONTENT_UNREADABLE: { status: 422, code: 'CONTENT_UNREADABLE', message: 'The text of this document cannot be read.', field: { name: 'document_id', message: 'cannot be read' } },
   LEGAL_HOLD: { status: 409, code: 'LEGAL_HOLD', message: 'This document is on legal hold and cannot be deleted. Release the hold first.' },
   LINK_CANCELLED: { status: 410, code: 'LINK_CANCELLED', message: 'This link was cancelled.' },
   FORBIDDEN: { status: 403, code: 'FORBIDDEN', message: 'You are not allowed to do this.' },

@@ -3430,6 +3430,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-246",
+   "kind": "decision",
+   "title": "S88 = US-EXT01-001: the first release reads native PDFs with a light in-house reader behind a replaceable port; the engine for fonts with their own glyph names and composite fonts is to be chosen",
+   "detail": "Product owner to choose a fuller engine (a PDF library) and when; the answer keeps the same form",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "EXT",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-247",
+   "kind": "decision",
+   "title": "S88: the text is read on first request and kept per version (stand-in for the extraction step of the pipeline); role A4 may read the content; positions are in points from the top left corner",
+   "detail": "Product owner and KCHSL to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "EXT",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

@@ -475,3 +475,13 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+### 14.1 Release R44, Sprint S88; 14 Dec 2026
+
+Story US-EXT01-001 added the light reader (extraction folder of the documents library: model, rules, object reader, content-stream reader, page assembly), the store of extracted content, the text service, the route and the extracted_content table. The LLD names libs/tenancy for these files; they are in libs/documents because the reader needs the stored files of a document.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| extraction/native-pdf-reader | Finds the pages, reads each page, gives blocks in reading order with boxes; reports unreadable fonts per page | AC-EXT-01, AC-EXT-03, AC-EXT-05 |
+| extraction/content-model | Page, block, box; unit pt and origin top-left; the engine port | AC-EXT-02, AC-EXT-04, AC-EXT-05 |
+| TextExtractionRepository | One row per version; the first copy kept wins | AC-EXT-01 |
+| TextExtractionService | API-CNT-01; first read kept; audited; refuses unusable documents | AC-SEC-EXT-01, AC-SEC-EXT-02, AC-SEC-EXT-04 |

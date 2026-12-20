@@ -4810,12 +4810,12 @@
           "Content and results"
         ],
         "summary": "Get the extracted text",
-        "description": "In plain words: get the extracted text. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Gives the text of a document page by page, in reading order, with the box of each block in points from the top left corner of the page. The text is read the first time it is asked for and kept for that version of the document. A page that could not be read fully carries the reason. The right documents:read is needed; another tenant's document answers 404; a document in quarantine, failed or not yet checked answers 422.",
         "x-contract-id": "API-CNT-01",
         "x-frd": [
           "FR-034"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R1",
         "x-actors": [
           "A1",
@@ -4839,7 +4839,92 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope"
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "document_id": {
+                          "type": "string"
+                        },
+                        "version": {
+                          "type": "integer"
+                        },
+                        "engine": {
+                          "type": "string"
+                        },
+                        "position_unit": {
+                          "type": "string",
+                          "enum": [
+                            "pt"
+                          ]
+                        },
+                        "position_origin": {
+                          "type": "string",
+                          "enum": [
+                            "top-left"
+                          ]
+                        },
+                        "page_count": {
+                          "type": "integer"
+                        },
+                        "extracted_at": {
+                          "type": "string"
+                        },
+                        "pages": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "page": {
+                                "type": "integer"
+                              },
+                              "width": {
+                                "type": "number"
+                              },
+                              "height": {
+                                "type": "number"
+                              },
+                              "unreadable": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "blocks": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "text": {
+                                      "type": "string"
+                                    },
+                                    "bbox": {
+                                      "type": "object",
+                                      "properties": {
+                                        "x": {
+                                          "type": "number"
+                                        },
+                                        "y": {
+                                          "type": "number"
+                                        },
+                                        "width": {
+                                          "type": "number"
+                                        },
+                                        "height": {
+                                          "type": "number"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -4858,6 +4943,9 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
           }
         }
       }

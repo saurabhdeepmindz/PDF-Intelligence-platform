@@ -10,10 +10,10 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 3) |
 | User stories in the plan | 263 |
-| User stories built | 94 |
-| User stories pending | 169 |
-| Releases cut so far | 43 (R1 to R43) |
-| Sprints built so far | 86 (S01 to S87) |
+| User stories built | 95 |
+| User stories pending | 168 |
+| Releases cut so far | 44 (R1 to R44) |
+| Sprints built so far | 87 (S01 to S88) |
 | Stories per release so far | 2.2 |
 | Releases still to come (estimate) | about 78 at the same pace |
 
@@ -36,7 +36,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 11 | VAL | 8 | 8 | 0 | 100% (Complete) | R32 to R35 | - |
 | 12 | OPS | 10 | 10 | 0 | 100% (Complete) | R36 to R40 | - |
 | 13 | DOC | 11 | 9 | 2 | 81% (In progress) | R41 to R43 | US-DOC01-001 Documents screen (screens last) |
-| 14 | EXT | 10 | 0 | 10 | 0% (Not started) | - | US-EXT01-001 Text extraction: server rules |
+| 14 | EXT | 10 | 1 | 9 | 10% (In progress) | R44 to R44 | US-EXT01-002 Layout analysis: server rules |
 | 15 | OCR | 10 | 0 | 10 | 0% (Not started) | - | US-OCR01-002 OCR for scanned pages: server rules |
 | 16 | STR | 12 | 0 | 12 | 0% (Not started) | - | US-STR01-001 Heading & hierarchy detection: platform rules |
 | 17 | RCH | 8 | 0 | 8 | 0% (Not started) | - | US-RCH01-001 Table detection & extraction: server rules |
@@ -98,6 +98,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R41 | S79, S80, S81 | US-DOC01-003; US-DOC01-004; US-DOC01-005 |
 | R42 | S82, S83, S84 | US-DOC01-006; US-DOC01-007; US-DOC01-008 |
 | R43 | S85, S86, S87 | US-DOC01-009; US-DOC01-010; US-DOC01-011 |
+| R44 | S88 | US-EXT01-001 |
 
 ## 4. User stories still to build
 
@@ -195,11 +196,10 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | US-DOC01-001 | Documents screen | FE |
 | US-DOC01-002 | Retention and Recycle Bin screen | FE |
 
-### EXT (10 pending)
+### EXT (9 pending)
 
 | Story | Name | Kind |
 |---|---|---|
-| US-EXT01-001 | Text extraction: server rules | BE |
 | US-EXT01-002 | Layout analysis: server rules | BE |
 | US-EXT01-003 | Font & style signals: platform rules | BE |
 | US-EXT01-004 | Header/footer & noise removal: platform rules | BE |

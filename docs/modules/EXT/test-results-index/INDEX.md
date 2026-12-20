@@ -1,0 +1,7 @@
+# Test results index - module EXT
+
+Map only; the results live with the sprint and the release. One row per story: release, sprint, story, link to the sprint summary.
+
+| Release | Sprint | Story | Result |
+|---|---|---|---|
+| R44 | S88 | US-EXT01-001 | [Sprint S88 summary, 14 Dec 2026](../../../releases/R44/sprints/S88/test-results/summary.md) |

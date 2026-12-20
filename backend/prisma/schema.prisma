@@ -55,6 +55,7 @@ model Tenant {
   batches                 Batch[]
   documentOperations      DocumentOperation[]
   documentVersions        DocumentVersion[]
+  extractedContent        ExtractedContent[]
   documentLifecycleEvents DocumentLifecycleEvent[]
   documentUploads         DocumentUpload[]
   prompts                 Prompt[]
@@ -711,6 +712,7 @@ model Document {
   tenant               Tenant                   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
   statusEvents         DocumentStatusEvent[]
   versions             DocumentVersion[]
+  extractedContent     ExtractedContent[]
   lifecycleEvents      DocumentLifecycleEvent[]
 
   @@index([tenantId, createdAt, id])
@@ -859,4 +861,22 @@ model DocumentVersion {
   @@unique([documentId, version])
   @@index([tenantId, documentId])
   @@map("document_versions")
+}
+
+/// US-EXT01-001: the text and layout read from one version of a document, one row per version. Pages are kept as one JSON list so that one read gives the whole answer.
+model ExtractedContent {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId    String   @map("tenant_id") @db.Uuid
+  documentId  String   @map("document_id") @db.Uuid
+  version     Int
+  engine      String
+  pageCount   Int      @map("page_count")
+  pages       Json
+  extractedAt DateTime @default(now()) @map("extracted_at") @db.Timestamptz(6)
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  document    Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, version])
+  @@index([tenantId, documentId])
+  @@map("extracted_content")
 }
