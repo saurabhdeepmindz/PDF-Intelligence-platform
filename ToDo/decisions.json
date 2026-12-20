@@ -3542,6 +3542,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-254",
+   "kind": "decision",
+   "title": "S95 = US-EXT01-008: language is named only when the script alone says it; a language detection engine is a later choice",
+   "detail": "Product owner to confirm; KCHSL to say which languages matter",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "EXT",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

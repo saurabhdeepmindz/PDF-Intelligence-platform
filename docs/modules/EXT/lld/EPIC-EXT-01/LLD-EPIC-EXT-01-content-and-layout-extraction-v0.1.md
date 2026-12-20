@@ -543,3 +543,13 @@ Story US-EXT01-007 added the properties reader and the properties block of the l
 | Where | Added or decided | Why |
 |---|---|---|
 | extraction/properties-reader | Information of the file, catalogue language, version, page size, ISO dates | AC-EXT-26, AC-EXT-27, AC-EXT-28 |
+
+### 14.8 Release R46, Sprint S95; 14 Dec 2026
+
+Story US-EXT01-008 added the ToUnicode reader, the script module and right-to-left ordering.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| extraction/to-unicode | Code tables of fonts (bfchar, bfrange) | AC-EXT-29 |
+| extraction/script-language | Script, language, direction, character width | AC-EXT-29, AC-EXT-31 |
+| extraction/native-pdf-reader | Right-to-left line ordering, script per block | AC-EXT-30, AC-EXT-32 |

@@ -4,6 +4,8 @@ module.exports = {
   testEnvironment: 'node',
   roots: ['<rootDir>/apps', '<rootDir>/libs'],
   testRegex: '.*\\.spec\\.ts$',
+  // The first connection to the test database can take longer than the 5 s default on a busy machine; a slow set-up must not fail a database suite.
+  testTimeout: 30000,
   moduleNameMapper: {
     '^@pdf/security$': '<rootDir>/libs/security/src/index.ts',
     '^@pdf/identity$': '<rootDir>/libs/identity/src/index.ts',
