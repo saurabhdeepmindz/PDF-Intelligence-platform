@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 134 rows (45 pending, 89 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 135 rows (46 pending, 89 suggested).
 
 ## Design decisions
 
@@ -95,6 +95,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-241 | S85: a route for the recycle-bin list and for 'Remove for good', and the schedule of the clean-up, are not in the contract | Pending |  |  | G1-09 | Product owner |  |
 | DEC-242 | {blue}S86 = US-DOC01-010: built now = local disk and NFS; S3-compatible, Azure and Google Cloud are configurable but their connectors come later; a storage can be chosen only after a passing test{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-243 | S86: moving existing files to another storage (stored_files table) is not part of this story | Pending |  |  | G1-09 | Product owner |  |
+| DEC-245 | S87: the 429 rate-limit answer cannot be tested until rate limiting is wired | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

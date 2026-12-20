@@ -77,7 +77,7 @@ export class SoftDeleteRestoreService {
       const to = stateAfterRestore(found.before);
       const event = await this.repo.restore(caller.tenantId, p.document_id, to, caller.userId, b.comment);
       if (!event) throw await this.refused(caller, 'NOT_FOUND', 'restore');
-      await this.audit.write({ actorId: caller.userId, action: 'document.restored', tenantId: caller.tenantId, result: 'success', targetId: p.document_id, detail: { to, deleted_at: found.deletedAt.toISOString(), ...(b.comment ? { comment: b.comment } : {}) } });
+      await this.audit.write({ actorId: caller.userId, action: 'document.restored', tenantId: caller.tenantId, result: 'success', targetId: p.document_id, detail: { to, deleted_at: found.deletedAt.toISOString(), has_comment: !!b.comment } });
       return { documentId: p.document_id, lifecycleState: to, restoredAt: event.at };
     };
     return key ? this.idempotency.intercept(caller.tenantId, `${caller.userId}:restore:${p.document_id}:${key}`, run) : run();

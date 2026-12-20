@@ -67,7 +67,7 @@ export class RetentionLegalHoldService {
     const b = await this.checked(caller, 'hold', () => this.validator.validate(RETENTION_RULES.hold, body ?? {}) as { reason?: string });
     const done = await this.repo.place(caller.tenantId, p.document_id, caller.userId, b.reason, this.clock());
     if (!done) throw await this.refused(caller, 'NOT_FOUND', 'hold');
-    if (done.changed) await this.audit.write({ actorId: caller.userId, action: 'document.legal_hold_placed', tenantId: caller.tenantId, result: 'success', targetId: p.document_id, detail: { ...(b.reason ? { reason: b.reason } : {}) } });
+    if (done.changed) await this.audit.write({ actorId: caller.userId, action: 'document.legal_hold_placed', tenantId: caller.tenantId, result: 'success', targetId: p.document_id, detail: { has_reason: !!b.reason } });
     return viewOf(done.row);
   }
 

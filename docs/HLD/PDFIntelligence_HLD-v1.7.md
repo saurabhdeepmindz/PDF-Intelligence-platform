@@ -2290,6 +2290,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-203 | 14 Dec 2026 | S54 = US-DEV01-012 security pack of epic DEV-01 closes Release R28 and the server side of module 9 DEV; no product code changed; no redeploy | Product owner | Release plan, DEV |
 | DEC-221 | 14 Dec 2026 | S70 = US-OPS01-002: result of page operations is new documents made by the worker, the source stays unchanged | Product owner | OPS |
 | DEC-227 | 14 Dec 2026 | S76 = US-OPS01-008: new route POST /documents/{id}/operations/pdfa added as API-DOC-37 (the story had no route) | Product owner | OPS |
+| DEC-244 | 14 Dec 2026 | S87 = US-DOC01-011: audit entries of delete, restore and legal hold keep only has_reason / has_comment, never the free text | Product owner | DOC |
 
 **Decisions pending or suggested (opened 14 Dec 2026)**
 
@@ -2410,6 +2411,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-238 | Pending | S84: a route for the list of documents due for purge and the schedule of the purge run are not in the contract | Product owner |
 | DEC-241 | Pending | S85: a route for the recycle-bin list and for 'Remove for good', and the schedule of the clean-up, are not in the contract | Product owner |
 | DEC-243 | Pending | S86: moving existing files to another storage (stored_files table) is not part of this story | Product owner |
+| DEC-245 | Pending | S87: the 429 rate-limit answer cannot be tested until rate limiting is wired | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

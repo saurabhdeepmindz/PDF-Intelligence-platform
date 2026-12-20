@@ -43,7 +43,7 @@ def test_TC_DOC01_007_C11_the_delete_is_recorded_in_the_audit_trail_with_the_sta
     assert api.as_tenant(t, "DELETE", f"{DOCS}/{d}").status_code == 204
     rows = api.as_tenant(t, "GET", "/api/v1/audit/events?limit=100").json()["data"]
     gone = [x for x in rows if x["action"] == "document.deleted"]
-    assert gone and gone[0]["target_id"] == d and gone[0]["detail"] == {"from": "Draft", "to": "Deleted"}
+    assert gone and gone[0]["target_id"] == d and gone[0]["detail"] == {"from": "Draft", "to": "Deleted", "has_comment": False}
     assert_error(api.as_tenant(t, "DELETE", f"{DOCS}/{d}"), 404, "NOT_FOUND")
     refused = [x for x in api.as_tenant(t, "GET", "/api/v1/audit/events?limit=100").json()["data"] if x["action"] == "document.refused"]
     assert any(x["detail"].get("operation") == "lifecycle_delete" for x in refused)

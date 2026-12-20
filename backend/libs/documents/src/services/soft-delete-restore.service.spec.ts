@@ -68,7 +68,7 @@ describe('restore (API-DOC-10)', () => {
     expect(r).toMatchObject({ documentId: id(1), lifecycleState: 'In Review' });
     expect(await s.docs.find(T1, id(1))).toBeDefined();
     expect(s.life.events.at(-1)).toMatchObject({ from: 'Deleted', to: 'In Review', comment: 'deleted by mistake', actorId: TA.userId });
-    expect(s.written.at(-1)).toMatchObject({ action: 'document.restored', result: 'success', targetId: id(1), detail: { to: 'In Review', comment: 'deleted by mistake' } });
+    expect(s.written.at(-1)).toMatchObject({ action: 'document.restored', result: 'success', targetId: id(1), detail: { to: 'In Review', has_comment: true } });
   });
 
   it('works within the window and refuses after it, changing nothing', async () => {

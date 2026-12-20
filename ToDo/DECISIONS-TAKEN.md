@@ -1,6 +1,6 @@
 # Decisions taken - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 109 rows.
+Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 110 rows.
 
 ## Taken
 
@@ -115,3 +115,4 @@ Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Status
 | DEC-219 | S69 = US-OPS01-001: split by bookmarks and by detected sections is not offered until the worker can read the outline and structure | Approved on 19 Dec 2026: bookmark and section splits wait for the worker | Product owner | 19 Dec 2026 | G1-09 | Taken |  |
 | DEC-221 | S70 = US-OPS01-002: result of page operations is new documents made by the worker, the source stays unchanged | Same rule as merge and split; subject to the answer to the query for KCHSL | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-227 | S76 = US-OPS01-008: new route POST /documents/{id}/operations/pdfa added as API-DOC-37 (the story had no route) | Approved on 19 Dec 2026 as recommended | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-244 | S87 = US-DOC01-011: audit entries of delete, restore and legal hold keep only has_reason / has_comment, never the free text | Found by the security pack; follows the rule that hostile or private text is not recorded | Product owner | 14 Dec 2026 | G1-09 | Taken |  |

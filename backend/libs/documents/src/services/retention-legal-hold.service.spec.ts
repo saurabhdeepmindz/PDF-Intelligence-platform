@@ -59,7 +59,7 @@ describe('legal hold (API-DOC-15, API-DOC-16)', () => {
     const s = await build();
     const v = await s.service.placeLegalHold(TA, { document_id: id(1) }, { reason: 'court case 42' });
     expect(v).toMatchObject({ documentId: id(1), held: true, reason: 'court case 42', placedBy: TA.userId, placedAt: NOW });
-    expect(s.written.at(-1)).toMatchObject({ action: 'document.legal_hold_placed', result: 'success', targetId: id(1), detail: { reason: 'court case 42' } });
+    expect(s.written.at(-1)).toMatchObject({ action: 'document.legal_hold_placed', result: 'success', targetId: id(1), detail: { has_reason: true } });
   });
 
   it('a second request keeps the first hold and writes no second record', async () => {

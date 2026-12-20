@@ -652,3 +652,11 @@ Story US-DOC01-010 added the storage-backend rules, store, service, routes and t
 | storage-backend-rules | Five kinds, settings per kind, change checks, cursor | AC-DOC-28, AC-DOC-30 |
 | PluggableStorageBackendsRepository | Backends table, one in use, tests recorded | AC-DOC-29 |
 | PluggableStorageBackendsService | API-ENG-04, 05, 06; sealed secret; start-up check; audited | AC-DOC-31, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04 |
+
+### 13.9 Release R43, Sprint S87; 14 Dec 2026
+
+Story US-DOC01-011 added no new code files; it added the security pack and changed the audit detail of delete, restore and legal hold.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Security pack | Every operation of the epic by caller type and hostile input | AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-03, AC-SEC-DOC-04 |

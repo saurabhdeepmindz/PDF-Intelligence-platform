@@ -3402,6 +3402,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-244",
+   "kind": "decision",
+   "title": "S87 = US-DOC01-011: audit entries of delete, restore and legal hold keep only has_reason / has_comment, never the free text",
+   "detail": "Found by the security pack; follows the rule that hostile or private text is not recorded",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "DOC",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-245",
+   "kind": "decision",
+   "title": "S87: the 429 rate-limit answer cannot be tested until rate limiting is wired",
+   "detail": "Product owner to decide when rate limiting is wired",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "DOC",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
