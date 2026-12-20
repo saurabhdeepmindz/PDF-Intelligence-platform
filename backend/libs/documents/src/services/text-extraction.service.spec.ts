@@ -65,7 +65,7 @@ describe('getContentText (API-CNT-01)', () => {
     await s.service.getContentText(TA, { document_id: s.id }, {});
     expect(calls).toBe(1);
     expect(s.content.rows).toHaveLength(1);
-    expect(s.written.filter((w) => w.action === 'document.content_extracted')).toEqual([expect.objectContaining({ tenantId: T1, targetId: s.id, result: 'success', detail: { version: 1, pages: 2, engine: 'native-light-2', reread: false } })]);
+    expect(s.written.filter((w) => w.action === 'document.content_extracted')).toEqual([expect.objectContaining({ tenantId: T1, targetId: s.id, result: 'success', detail: { version: 1, pages: 2, engine: 'native-light-3', reread: false } })]);
   });
   it('can be served by another engine without a change in the form of the answer (AC-EXT-05)', async () => {
     const other: ContentExtractorPort = { engine: 'other-engine-9', extract: async () => ({ engine: 'other-engine-9', pages: [{ page: 1, width: 100, height: 100, blocks: [{ text: 'From another engine', bbox: { x: 1, y: 2, width: 3, height: 4 }, size: 4, font: { typeface: 'X', bold: false, italic: false, color: '#000000' } }] }] }) };

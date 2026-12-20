@@ -74,7 +74,7 @@ export function blocksOf(runs: Run[], height: number, left: number, bottom: numb
     };
     for (const r of line) {
       const last = group[group.length - 1];
-      if (last && r.x - (last.x + last.width) > 4 * Math.max(last.size, r.size)) flush();
+      if (last && r.x - (last.x + last.width) > 2 * Math.max(last.size, r.size)) flush();
       group.push(r);
     }
     flush();

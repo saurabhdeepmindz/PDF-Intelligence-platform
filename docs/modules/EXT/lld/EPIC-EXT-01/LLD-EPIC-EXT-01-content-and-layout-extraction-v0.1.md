@@ -495,3 +495,13 @@ Story US-EXT01-003 added the font signals to the reader, the font-style-signals 
 | extraction/native-pdf-reader | Typeface, weight, style and colour of each block | AC-EXT-10, AC-EXT-12 |
 | extraction/font-style-signals.policy | Body size and the cues of a block | AC-EXT-11 |
 | FontStyleSignalsRules | Adds the cues to a page; returned with the text | AC-EXT-13 |
+
+### 14.3 Release R44, Sprint S90; 14 Dec 2026
+
+Story US-EXT01-002 added the reading-order and layout policies, the layout service, the route and its answer. The cued page types moved to the font-style-signals policy so that a policy does not import from a service. The reader now starts a new block after a gap of two sizes, and its engine name is native-light-3.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| extraction/reading-order | Gutters, spanning blocks, column bands | AC-EXT-07 |
+| extraction/layout-analysis.policy | Block types, confidence, review mark, headers first and footers last, styles | AC-EXT-06, AC-EXT-08, AC-EXT-09 |
+| LayoutAnalysisService | API-CNT-02; shares the kept reading of the text route | AC-SEC-EXT-01, AC-SEC-EXT-02, AC-SEC-EXT-04 |

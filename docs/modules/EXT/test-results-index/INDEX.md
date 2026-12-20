@@ -6,3 +6,4 @@ Map only; the results live with the sprint and the release. One row per story: r
 |---|---|---|---|
 | R44 | S88 | US-EXT01-001 | [Sprint S88 summary, 14 Dec 2026](../../../releases/R44/sprints/S88/test-results/summary.md) |
 | R44 | S89 | US-EXT01-003 | [Sprint S89 summary, 14 Dec 2026](../../../releases/R44/sprints/S89/test-results/summary.md) |
+| R44 | S90 | US-EXT01-002 | [Sprint S90 summary, 14 Dec 2026](../../../releases/R44/sprints/S90/test-results/summary.md) |

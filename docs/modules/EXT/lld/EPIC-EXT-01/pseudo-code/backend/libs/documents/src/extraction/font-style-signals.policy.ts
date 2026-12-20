@@ -22,9 +22,11 @@
  */
 
 
-import type { TextBlock } from './content-model';
+import type { PageContent, TextBlock } from './content-model';
 
 export interface FontCue { relativeSize: number; larger: boolean; emphasised: boolean }
+export interface CuedBlock extends TextBlock { cues: FontCue }
+export interface CuedPage extends Omit<PageContent, 'blocks'> { bodySize: number; blocks: CuedBlock[] }
 /** A block at least this many times the body size counts as larger. */
 export const LARGER_FROM = 1.15;
 

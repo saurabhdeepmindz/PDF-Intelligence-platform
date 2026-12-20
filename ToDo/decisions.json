@@ -3472,6 +3472,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-249",
+   "kind": "decision",
+   "title": "S90 = US-EXT01-002: block types are decided by size, weight, position, repetition and patterns; thresholds (6 percent page strips, 1.15 and 1.5 times the body size, review under 0.7) are to be checked on real documents",
+   "detail": "Product owner and KCHSL to confirm with a sample of their documents",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "EXT",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

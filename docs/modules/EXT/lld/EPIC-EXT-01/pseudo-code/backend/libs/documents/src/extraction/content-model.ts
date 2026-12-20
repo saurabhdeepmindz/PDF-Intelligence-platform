@@ -22,7 +22,7 @@
  */
 
 
-export const ENGINE = 'native-light-2';
+export const ENGINE = 'native-light-3';
 /** The unit and the origin of every position, so that any viewer can place a highlight exactly. */
 export const POSITION_UNIT = 'pt';
 export const POSITION_ORIGIN = 'top-left';

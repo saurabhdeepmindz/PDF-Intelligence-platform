@@ -4440,13 +4440,13 @@
           "Content and results"
         ],
         "summary": "Get layout, fonts and styles",
-        "description": "In plain words: get layout, fonts and styles. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Gives the layout of a document: for each page its size, body size and number of columns, and the blocks in reading order (columns read one after the other under a block that spans them; headers first, footers last). Each block has its type (title, heading, paragraph, list, header, footer, footnote, caption), a confidence from 0 to 1 (needs_review under 0.7), its column, text, box and font. The styles used in the document are listed with their number of characters. The text is read once and shared with the text route. The right documents:read is needed; another tenant's document answers 404.",
         "x-contract-id": "API-CNT-02",
         "x-frd": [
           "FR-035",
           "FR-036"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R1",
         "x-actors": [
           "A1",
@@ -4470,7 +4470,171 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope"
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "document_id": {
+                          "type": "string"
+                        },
+                        "version": {
+                          "type": "integer"
+                        },
+                        "engine": {
+                          "type": "string"
+                        },
+                        "position_unit": {
+                          "type": "string",
+                          "enum": [
+                            "pt"
+                          ]
+                        },
+                        "position_origin": {
+                          "type": "string",
+                          "enum": [
+                            "top-left"
+                          ]
+                        },
+                        "page_count": {
+                          "type": "integer"
+                        },
+                        "extracted_at": {
+                          "type": "string"
+                        },
+                        "pages": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "page": {
+                                "type": "integer"
+                              },
+                              "width": {
+                                "type": "number"
+                              },
+                              "height": {
+                                "type": "number"
+                              },
+                              "body_size": {
+                                "type": "number"
+                              },
+                              "columns": {
+                                "type": "integer"
+                              },
+                              "unreadable": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "blocks": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "block_id": {
+                                      "type": "string"
+                                    },
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "title",
+                                        "heading",
+                                        "paragraph",
+                                        "list",
+                                        "header",
+                                        "footer",
+                                        "footnote",
+                                        "caption"
+                                      ]
+                                    },
+                                    "confidence": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "needs_review": {
+                                      "type": "boolean"
+                                    },
+                                    "column": {
+                                      "type": "integer"
+                                    },
+                                    "text": {
+                                      "type": "string"
+                                    },
+                                    "bbox": {
+                                      "type": "object",
+                                      "properties": {
+                                        "x": {
+                                          "type": "number"
+                                        },
+                                        "y": {
+                                          "type": "number"
+                                        },
+                                        "width": {
+                                          "type": "number"
+                                        },
+                                        "height": {
+                                          "type": "number"
+                                        }
+                                      }
+                                    },
+                                    "font": {
+                                      "type": "object",
+                                      "properties": {
+                                        "typeface": {
+                                          "type": "string"
+                                        },
+                                        "size": {
+                                          "type": "number"
+                                        },
+                                        "bold": {
+                                          "type": "boolean"
+                                        },
+                                        "italic": {
+                                          "type": "boolean"
+                                        },
+                                        "color": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "styles": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "typeface": {
+                                "type": "string"
+                              },
+                              "size": {
+                                "type": "number"
+                              },
+                              "bold": {
+                                "type": "boolean"
+                              },
+                              "italic": {
+                                "type": "boolean"
+                              },
+                              "color": {
+                                "type": "string"
+                              },
+                              "characters": {
+                                "type": "integer"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -4489,6 +4653,9 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
           }
         }
       }

@@ -22,12 +22,11 @@
  */
 
 
-import type { PageContent, TextBlock } from '../extraction/content-model';
+import type { PageContent } from '../extraction/content-model';
 import { bodySize, cueOf } from '../extraction/font-style-signals.policy';
-import type { FontCue } from '../extraction/font-style-signals.policy';
+import type { CuedBlock, CuedPage } from '../extraction/font-style-signals.policy';
 
-export interface CuedBlock extends TextBlock { cues: FontCue }
-export interface CuedPage extends Omit<PageContent, 'blocks'> { bodySize: number; blocks: CuedBlock[] }
+export type { CuedBlock, CuedPage };
 
 /**
  * FontStyleSignalsRules

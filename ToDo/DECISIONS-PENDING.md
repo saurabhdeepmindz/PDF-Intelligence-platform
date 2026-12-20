@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 138 rows (47 pending, 91 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 139 rows (47 pending, 92 suggested).
 
 ## Design decisions
 
@@ -99,6 +99,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-246 | S88 = US-EXT01-001: the first release reads native PDFs with a light in-house reader behind a replaceable port; the engine for fonts with their own glyph names and composite fonts is to be chosen | Pending |  |  | G1-09 | Product owner |  |
 | DEC-247 | {blue}S88: the text is read on first request and kept per version (stand-in for the extraction step of the pipeline); role A4 may read the content; positions are in points from the top left corner{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-248 | {blue}S89 = US-EXT01-003: bold and italic come from the font name, the descriptor flags and the weight; the body size is the size with most characters; a larger block is one at least 1.15 times the body{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-249 | {blue}S90 = US-EXT01-002: block types are decided by size, weight, position, repetition and patterns; thresholds (6 percent page strips, 1.15 and 1.5 times the body size, review under 0.7) are to be checked on real documents{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 
