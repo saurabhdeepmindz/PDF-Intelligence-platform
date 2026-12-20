@@ -3076,6 +3076,9 @@
                               "Archived",
                               "Deleted"
                             ]
+                          },
+                          "legal_hold": {
+                            "type": "boolean"
                           }
                         }
                       }
@@ -3826,6 +3829,9 @@
                             "Archived",
                             "Deleted"
                           ]
+                        },
+                        "legal_hold": {
+                          "type": "boolean"
                         }
                       }
                     }
@@ -3973,6 +3979,9 @@
           },
           "422": {
             "description": "The identifier is not valid."
+          },
+          "409": {
+            "description": "LEGAL_HOLD: the document is on legal hold; release the hold first."
           }
         }
       }
@@ -4927,12 +4936,12 @@
           "Documents"
         ],
         "summary": "Place a legal hold",
-        "description": "In plain words: place a legal hold. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Places a legal hold on a document. While the hold stands the document cannot be deleted by any route (the delete answers 409 LEGAL_HOLD) and is never purged. A hold that already stands is kept as it was and nothing is recorded a second time. The body may carry reason (1 to 500 characters); other fields are refused. The right documents:update is needed; another tenant's document answers 404.",
         "x-contract-id": "API-DOC-15",
         "x-frd": [
           "FR-022"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R2",
         "x-actors": [
           "A1",
@@ -4955,11 +4964,33 @@
         ],
         "responses": {
           "200": {
-            "description": "OK.",
+            "description": "OK. The hold stands.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope"
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "document_id": {
+                          "type": "string"
+                        },
+                        "legal_hold": {
+                          "type": "boolean"
+                        },
+                        "reason": {
+                          "type": "string"
+                        },
+                        "placed_by": {
+                          "type": "string"
+                        },
+                        "placed_at": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -4982,6 +5013,24 @@
           "default": {
             "$ref": "#/components/responses/ServerError"
           }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          }
         }
       },
       "delete": {
@@ -4990,12 +5039,12 @@
           "Documents"
         ],
         "summary": "Release a legal hold",
-        "description": "In plain words: release a legal hold. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Releases the legal hold of a document. A document with no hold is left as it is and the answer is still 204. The right documents:update is needed; another tenant's document answers 404.",
         "x-contract-id": "API-DOC-16",
         "x-frd": [
           "FR-022"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R2",
         "x-actors": [
           "A1",

@@ -40,10 +40,11 @@ export class PrismaDocumentLifecycleStatesRepository implements DocumentLifecycl
   async move(tenantId: string, documentId: string, from: LifecycleState, to: LifecycleState, actorId: string, comment?: string): Promise<LifecycleEvent | undefined> {
     return this.db.$transaction(async (tx) => {
       const now = new Date();
-      const moved = await tx.document.updateMany({ where: { id: documentId, tenantId, deletedAt: null, lifecycleState: from }, data: { lifecycleState: to, updatedAt: now, ...(to === 'Deleted' ? { deletedAt: now } : {}) } });
+      const moved = await tx.document.updateMany({ where: { id: documentId, tenantId, deletedAt: null, lifecycleState: from, ...(to === 'Deleted' ? { legalHoldAt: null } : {}) }, data: { lifecycleState: to, updatedAt: now, ...(to === 'Deleted' ? { deletedAt: now } : {}) } });
       if (moved.count === 0) {
-        if (!(await tx.document.findFirst({ where: { id: documentId, tenantId, deletedAt: null }, select: { id: true } }))) return undefined;
-        throw new Error('CONFLICT');
+        const now = await tx.document.findFirst({ where: { id: documentId, tenantId, deletedAt: null }, select: { legalHoldAt: true } });
+        if (!now) return undefined;
+        throw new Error(to === 'Deleted' && now.legalHoldAt ? 'LEGAL_HOLD' : 'CONFLICT');
       }
       return eventOf(await tx.documentLifecycleEvent.create({ data: { tenantId, documentId, fromState: from, toState: to, comment: comment ?? null, actorId, at: now } }));
     });

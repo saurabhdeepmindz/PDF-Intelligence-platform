@@ -60,6 +60,7 @@ const KNOWN: Record<string, { status: number; code: string; message: string; fie
   PROVIDER_LIMIT_REACHED: { status: 422, code: 'PROVIDER_LIMIT_REACHED', message: 'The platform already holds the most AI providers it allows.', field: { name: 'name', message: 'the limit of providers is reached' } },
   LINK_ALTERED: { status: 404, code: 'LINK_ALTERED', message: 'This link is not valid.' },
   LINK_EXPIRED: { status: 410, code: 'LINK_EXPIRED', message: 'This link has expired.' },
+  LEGAL_HOLD: { status: 409, code: 'LEGAL_HOLD', message: 'This document is on legal hold and cannot be deleted. Release the hold first.' },
   LINK_CANCELLED: { status: 410, code: 'LINK_CANCELLED', message: 'This link was cancelled.' },
   FORBIDDEN: { status: 403, code: 'FORBIDDEN', message: 'You are not allowed to do this.' },
   TRANSITION_REFUSED: { status: 422, code: 'STATE_NOT_ALLOWED', message: 'This step is not allowed from the current state.', field: { name: 'status', message: 'not allowed from the current state' } },

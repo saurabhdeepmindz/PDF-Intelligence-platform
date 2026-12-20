@@ -23,7 +23,8 @@ import type { InMemoryDocuments } from './in-memory-documents';
 export class InMemoryLifecycle implements DocumentLifecycleStatesRepository {
   states = new Map<string, LifecycleState>();
   events: LifecycleEvent[] = [];
-  constructor(private readonly docs: InMemoryDocuments) {}
+  /** `holds` is shared with the retention stand-in: a document in it is on legal hold. */
+  constructor(private readonly docs: InMemoryDocuments, private readonly holds: Map<string, unknown> = new Map()) {}
 
   private has(tenantId: string, id: string): boolean {
     return this.docs.rows.some((x) => x.id === id && x.tenantId === tenantId && !this.docs.removed.has(id));
@@ -36,6 +37,7 @@ export class InMemoryLifecycle implements DocumentLifecycleStatesRepository {
   async move(tenantId: string, documentId: string, from: LifecycleState, to: LifecycleState, actorId: string, comment?: string): Promise<LifecycleEvent | undefined> {
     if (!this.has(tenantId, documentId)) return undefined;
     if ((this.states.get(documentId) ?? 'Draft') !== from) throw new Error('CONFLICT');
+    if (to === 'Deleted' && this.holds.has(documentId)) throw new Error('LEGAL_HOLD');
     this.states.set(documentId, to);
     if (to === 'Deleted') this.docs.removed.add(documentId);
     const event: LifecycleEvent = { documentId, tenantId, from, to, ...(comment ? { comment } : {}), actorId, at: new Date() };

@@ -1,105 +1,38 @@
 /**
  * @file    contract.ts
- * @module  EPIC-DOC-01 Document repository, versions, retention and recycle bin
+ * @module  EPIC-DOC-01 Documents, versions and retention
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * What the retention store offers. In plain words: place and release a hold, find the documents due for purge, and remove one document for good unless it is on hold.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-DOC-01-documents-versions-and-retention-v0.1.md
  * @lld-file      docs/modules/DOC/lld/EPIC-DOC-01/LLD-EPIC-DOC-01-documents-versions-and-retention-v0.1.md
  * @pseudo-source docs/modules/DOC/lld/EPIC-DOC-01/pseudo-code/backend/libs/documents/src/repositories/retention-legal-hold/contract.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-DOC01-008
- * @subtask ST-DOC01-008-BE-03
- */
-
-/**
- * RetentionLegalHoldRepository
- * The only code that touches PostgreSQL for these records.
- * In plain words: this reads and saves the records and nothing else does.
- *
- * @rtm      epic EPIC-DOC-01; stories US-DOC01-008; workflows W4, W5; frd FR-022.1, FR-022.2, FR-022.3, FR-022.4, FR-022.5; contracts none
  * @story    US-DOC01-008
+ * @ac       AC-DOC-24, AC-DOC-25, AC-DOC-26, AC-DOC-27, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04
  * @contract none
- * @ac       AC-DOC-24, AC-SEC-TADM-27-01, AC-SEC-TADM-27-02, AC-SEC-TADM-27-03, AC-SEC-TADM-27-04, AC-SEC-TADM-27-05
+ * @subtask  ST-DOC01-008-BE-03
  */
-export class RetentionLegalHoldRepository {
-  /**
-   * Find.
-   * In plain words: this reads and saves the records and nothing else does; this step is "find".
-   *
-   * @story    US-DOC01-008
-   * @subtask  ST-DOC01-008-BE-03
-   * @contract none
-   * @ac       AC-DOC-24
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  find(input: unknown): unknown {
-    // TODO: Read one row; the tenant filter is added by the base repository
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * List.
-   * In plain words: this reads and saves the records and nothing else does; this step is "list".
-   *
-   * @story    US-DOC01-008
-   * @subtask  ST-DOC01-008-BE-03
-   * @contract API-DOC-06
-   * @ac       AC-DOC-24
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  list(input: unknown): unknown {
-    // TODO: Read a page of rows of this tenant only; stable order; cursor
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * Save.
-   * In plain words: this reads and saves the records and nothing else does; this step is "save".
-   *
-   * @story    US-DOC01-008
-   * @subtask  ST-DOC01-008-BE-03
-   * @contract none
-   * @ac       AC-DOC-24
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  save(input: unknown): unknown {
-    // TODO: Write the row inside the caller's transaction; return the saved row
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+export interface HoldRow { documentId: string; held: boolean; reason?: string; by?: string; at?: Date }
+/** A document that is due for purge, with every stored file it owns. */
+export interface DueDocument { id: string; title: string; createdAt: Date; storageKeys: string[] }
 
-  /**
-   * Remove.
-   * In plain words: this reads and saves the records and nothing else does; this step is "remove".
-   *
-   * @story    US-DOC01-008
-   * @subtask  ST-DOC01-008-BE-03
-   * @contract none
-   * @ac       AC-DOC-24
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  remove(input: unknown): unknown {
-    // TODO: Mark the row removed (soft delete) in the caller's transaction
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
-
+export interface RetentionLegalHoldRepository {
+  /** Places the hold; a hold that already stands is kept as it is (`changed` false). Undefined when the tenant has no such document. */
+  place(tenantId: string, documentId: string, by: string, reason: string | undefined, at: Date): Promise<{ row: HoldRow; changed: boolean } | undefined>;
+  /** Releases the hold; a document with no hold is left as it is (`changed` false). Undefined when the tenant has no such document. */
+  release(tenantId: string, documentId: string): Promise<{ row: HoldRow; changed: boolean } | undefined>;
+  /** The documents of this tenant stored on or before the date, not on hold, the oldest first (deleted ones included). */
+  due(tenantId: string, storedOnOrBefore: Date, limit: number): Promise<DueDocument[]>;
+  /** Removes the document and its versions and records for good; false when it is on hold or already gone. */
+  purge(tenantId: string, documentId: string): Promise<boolean>;
 }

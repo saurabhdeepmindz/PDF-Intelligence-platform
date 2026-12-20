@@ -1,105 +1,62 @@
 /**
  * @file    database.ts
- * @module  EPIC-DOC-01 Document repository, versions, retention and recycle bin
+ * @module  EPIC-DOC-01 Documents, versions and retention
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * The retention store on the database. In plain words: every read names the tenant; a hold is placed or released in one statement; a purge removes a document only while no hold stands, in the same statement.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-DOC-01-documents-versions-and-retention-v0.1.md
  * @lld-file      docs/modules/DOC/lld/EPIC-DOC-01/LLD-EPIC-DOC-01-documents-versions-and-retention-v0.1.md
  * @pseudo-source docs/modules/DOC/lld/EPIC-DOC-01/pseudo-code/backend/libs/documents/src/repositories/retention-legal-hold/database.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-DOC01-008
- * @subtask ST-DOC01-008-BE-03
- */
-
-/**
- * RetentionLegalHoldRepository
- * The only code that touches PostgreSQL for these records.
- * In plain words: this reads and saves the records and nothing else does.
- *
- * @rtm      epic EPIC-DOC-01; stories US-DOC01-008; workflows W4, W5; frd FR-022.1, FR-022.2, FR-022.3, FR-022.4, FR-022.5; contracts none
  * @story    US-DOC01-008
+ * @ac       AC-DOC-24, AC-DOC-25, AC-DOC-26, AC-DOC-27, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04
  * @contract none
- * @ac       AC-DOC-24, AC-SEC-TADM-27-01, AC-SEC-TADM-27-02, AC-SEC-TADM-27-03, AC-SEC-TADM-27-04, AC-SEC-TADM-27-05
+ * @subtask  ST-DOC01-008-BE-03
  */
-export class RetentionLegalHoldRepository {
-  /**
-   * Find.
-   * In plain words: this reads and saves the records and nothing else does; this step is "find".
-   *
-   * @story    US-DOC01-008
-   * @subtask  ST-DOC01-008-BE-03
-   * @contract none
-   * @ac       AC-DOC-24
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  find(input: unknown): unknown {
-    // TODO: Read one row; the tenant filter is added by the base repository
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+
+
+import type { PrismaClient } from '@pdf/db';
+import type { DueDocument, HoldRow, RetentionLegalHoldRepository } from './contract';
+
+type HoldRecord = { id: string; legalHoldAt: Date | null; legalHoldBy: string | null; legalHoldReason: string | null };
+const rowOf = (d: HoldRecord): HoldRow => ({ documentId: d.id, held: d.legalHoldAt !== null, ...(d.legalHoldReason ? { reason: d.legalHoldReason } : {}), ...(d.legalHoldBy ? { by: d.legalHoldBy } : {}), ...(d.legalHoldAt ? { at: d.legalHoldAt } : {}) });
+const SHOWN = { id: true, legalHoldAt: true, legalHoldBy: true, legalHoldReason: true } as const;
+
+export class PrismaRetentionLegalHoldRepository implements RetentionLegalHoldRepository {
+  constructor(private readonly db: PrismaClient) {}
+
+  private read(tenantId: string, id: string): Promise<HoldRecord | null> {
+    return this.db.document.findFirst({ where: { id, tenantId, deletedAt: null }, select: SHOWN });
   }
 
-  /**
-   * List.
-   * In plain words: this reads and saves the records and nothing else does; this step is "list".
-   *
-   * @story    US-DOC01-008
-   * @subtask  ST-DOC01-008-BE-03
-   * @contract API-DOC-06
-   * @ac       AC-DOC-24
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  list(input: unknown): unknown {
-    // TODO: Read a page of rows of this tenant only; stable order; cursor
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+  async place(tenantId: string, documentId: string, by: string, reason: string | undefined, at: Date): Promise<{ row: HoldRow; changed: boolean } | undefined> {
+    const done = await this.db.document.updateMany({ where: { id: documentId, tenantId, deletedAt: null, legalHoldAt: null }, data: { legalHoldAt: at, legalHoldBy: by, legalHoldReason: reason ?? null } });
+    const now = await this.read(tenantId, documentId);
+    return now ? { row: rowOf(now), changed: done.count === 1 } : undefined;
   }
 
-  /**
-   * Save.
-   * In plain words: this reads and saves the records and nothing else does; this step is "save".
-   *
-   * @story    US-DOC01-008
-   * @subtask  ST-DOC01-008-BE-03
-   * @contract none
-   * @ac       AC-DOC-24
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  save(input: unknown): unknown {
-    // TODO: Write the row inside the caller's transaction; return the saved row
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+  async release(tenantId: string, documentId: string): Promise<{ row: HoldRow; changed: boolean } | undefined> {
+    const done = await this.db.document.updateMany({ where: { id: documentId, tenantId, deletedAt: null, legalHoldAt: { not: null } }, data: { legalHoldAt: null, legalHoldBy: null, legalHoldReason: null } });
+    const now = await this.read(tenantId, documentId);
+    return now ? { row: rowOf(now), changed: done.count === 1 } : undefined;
   }
 
-  /**
-   * Remove.
-   * In plain words: this reads and saves the records and nothing else does; this step is "remove".
-   *
-   * @story    US-DOC01-008
-   * @subtask  ST-DOC01-008-BE-03
-   * @contract none
-   * @ac       AC-DOC-24
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  remove(input: unknown): unknown {
-    // TODO: Mark the row removed (soft delete) in the caller's transaction
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+  async due(tenantId: string, storedOnOrBefore: Date, limit: number): Promise<DueDocument[]> {
+    const rows = await this.db.document.findMany({
+      where: { tenantId, createdAt: { lte: storedOnOrBefore }, legalHoldAt: null }, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }], take: limit,
+      select: { id: true, title: true, createdAt: true, storageKey: true, repairedStorageKey: true, versions: { select: { storageKey: true, repairedStorageKey: true } } },
+    });
+    return rows.map((r) => ({ id: r.id, title: r.title, createdAt: r.createdAt, storageKeys: [...new Set([r.storageKey, r.repairedStorageKey, ...r.versions.flatMap((v) => [v.storageKey, v.repairedStorageKey])].filter((k): k is string => !!k))] }));
   }
 
+  async purge(tenantId: string, documentId: string): Promise<boolean> {
+    return (await this.db.document.deleteMany({ where: { id: documentId, tenantId, legalHoldAt: null } })).count === 1;
+  }
 }

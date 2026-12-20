@@ -705,6 +705,9 @@ model Document {
   createdAt            DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt            DateTime                 @default(now()) @map("updated_at") @db.Timestamptz(6)
   deletedAt            DateTime?                @map("deleted_at") @db.Timestamptz(6)
+  legalHoldAt          DateTime?                @map("legal_hold_at") @db.Timestamptz(6)
+  legalHoldBy          String?                  @map("legal_hold_by") @db.Uuid
+  legalHoldReason      String?                  @map("legal_hold_reason")
   tenant               Tenant                   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
   statusEvents         DocumentStatusEvent[]
   versions             DocumentVersion[]

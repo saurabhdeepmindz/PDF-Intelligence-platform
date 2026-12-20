@@ -622,3 +622,13 @@ Story US-DOC01-007 added the lifecycle policy, store, service and the delete rou
 | policies/document-lifecycle-states | Six states, default moves and roles, clear refusal reasons | AC-DOC-19, AC-DOC-20, AC-DOC-21 |
 | DocumentLifecycleStatesRepository | Move and record in one transaction; Deleted hides the document | AC-DOC-22, AC-DOC-23 |
 | DocumentLifecycleStatesService | Delete (API-DOC-09), move, history; refusals audited | AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04 |
+
+### 13.6 Release R42, Sprint S84; 14 Dec 2026
+
+Story US-DOC01-008 added the retention policy, the retention store, the service and the two legal-hold routes.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| policies/retention-legal-hold | Purge day, look-ahead cutoff, hold roles, rules | AC-DOC-24, AC-DOC-25 |
+| RetentionLegalHoldRepository | Hold, release, due list, purge only while no hold stands | AC-DOC-26, AC-DOC-27 |
+| RetentionLegalHoldService | API-DOC-15, API-DOC-16, due list, purge run; every hold, release and purge audited | AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04 |

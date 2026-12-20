@@ -53,6 +53,11 @@ export type { VersionLink } from './policies/version-linkage-for-dependent-data.
 export type { VersionAdded } from './services/version-management.service';
 export { PrismaVersionManagementRepository } from './repositories/version-management';
 export type { VersionManagementRepository, VersionRow } from './repositories/version-management';
+export { RetentionLegalHoldService } from './services/retention-legal-hold.service';
+export type { HoldView, DueView, PurgeReport, RetentionSettingPort } from './services/retention-legal-hold.service';
+export { PrismaRetentionLegalHoldRepository } from './repositories/retention-legal-hold';
+export type { RetentionLegalHoldRepository, HoldRow, DueDocument } from './repositories/retention-legal-hold';
+export { InMemoryRetention } from './testing/in-memory-retention';
 export { DocumentLifecycleStatesService } from './services/document-lifecycle-states.service';
 export type { LifecycleSetting, LifecycleSettingPort } from './services/document-lifecycle-states.service';
 export { PrismaDocumentLifecycleStatesRepository } from './repositories/document-lifecycle-states';

@@ -88,7 +88,7 @@ export class DocumentLifecycleStatesService {
     const own = await this.settings.of(caller.tenantId);
     const verdict = decideMove(current.state, to, own.transitions, own.roles, caller.role);
     if (!verdict.ok) throw await this.refused(caller, verdict.code, op, undefined, verdict.reason);
-    const event = await this.repo.move(caller.tenantId, id, current.state, to, caller.userId, comment);
+    const event = await this.repo.move(caller.tenantId, id, current.state, to, caller.userId, comment).catch(async (e: Error) => { throw e.message === 'LEGAL_HOLD' ? await this.refused(caller, 'LEGAL_HOLD', op) : e; });
     if (!event) throw await this.refused(caller, 'NOT_FOUND', op);
     await this.audit.write({ actorId: caller.userId, action: to === 'Deleted' ? 'document.deleted' : 'document.lifecycle_changed', tenantId: caller.tenantId, result: 'success', targetId: id, detail: { from: current.state, to, ...(comment ? { comment } : {}) } });
     return event;

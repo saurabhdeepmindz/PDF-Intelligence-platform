@@ -28,7 +28,7 @@ import type { StandardReport } from '../../validation/conformance-rules';
 
 export interface DocumentRow {
   id: string; tenantId: string; title: string; description?: string; tags: string[]; metadata: Record<string, MetadataValue>;
-  profile: string; externalRef?: string; owner?: string; status: DocumentStatus; statusReason?: string; lifecycleState?: string; version: number; originalName: string; contentType: string; sizeBytes: number;
+  profile: string; externalRef?: string; owner?: string; status: DocumentStatus; statusReason?: string; lifecycleState?: string; legalHoldAt?: Date; version: number; originalName: string; contentType: string; sizeBytes: number;
   contentHash: string; storageKey: string; repairedStorageKey?: string; repairNote?: string; classification?: string; classificationSource?: 'detected' | 'override'; pageClasses?: string[]; conformance?: StandardReport[]; pageCount?: number; jobId?: string; originalId?: string; sourceLocation?: string; batchId?: string; createdBy: string; createdAt: Date; updatedAt: Date;
 }
 export interface NewDocument {

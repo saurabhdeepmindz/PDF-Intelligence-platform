@@ -3304,6 +3304,48 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-237",
+   "kind": "decision",
+   "title": "S84 = US-DOC01-008: retention counts from first storage using the tenant setting document_retention_years (default 7); hold roles A2 and A4; a held document is never deleted or purged",
+   "detail": "KCHSL to confirm the start of the retention period and the roles",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "DOC",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-238",
+   "kind": "decision",
+   "title": "S84: a route for the list of documents due for purge and the schedule of the purge run are not in the contract",
+   "detail": "Product owner to approve the route and the schedule",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "DOC",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-239",
+   "kind": "decision",
+   "title": "S84: new error code LEGAL_HOLD (409) on the delete route",
+   "detail": "Additive contract change",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "DOC",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

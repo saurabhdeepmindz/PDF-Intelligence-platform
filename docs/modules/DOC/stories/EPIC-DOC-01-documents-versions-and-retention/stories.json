@@ -178,6 +178,10 @@
      "The identifier is not valid"
     ],
     [
+     "LEGAL_HOLD (409)",
+     "The document is on legal hold; release the hold first"
+    ],
+    [
      "RATE_LIMITED (429)",
      "More requests than the limit"
     ],
@@ -208,13 +212,13 @@
      "A repeat of the same write with the same key returns the first result (FR-151)."
     ],
     [
-     "body",
-     "object",
-     "Yes",
-     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+     "reason",
+     "string (body)",
+     "No",
+     "Why the hold is placed, 1 to 500 characters. Other fields are refused."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. Body: the standard envelope with data (document_id, legal_hold, reason, placed_by, placed_at). A hold that already stands is kept as it was (the first reason, person and time) and nothing is recorded a second time.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -229,6 +233,10 @@
      "The record does not exist for this tenant"
     ],
     [
+     "LEGAL_HOLD (409)",
+     "Returned by the delete route (API-DOC-09) while a hold stands"
+    ],
+    [
      "VALIDATION_FAILED (422)",
      "A field is missing, has the wrong type, length or format"
     ],
@@ -241,7 +249,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R2. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": "Right documents:update. Roles A2, A4 (suggested). While a hold stands the document cannot be deleted by any route and is never purged. Contract draft v1.0.0-draft.1; release R2. Called by consuming applications and the SDK; no screen story of this epic uses it.",
    "internal": true
   },
   {
@@ -258,7 +266,7 @@
      "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
     ]
    ],
-   "response": "204 Done. No body. Body: the standard envelope with data and meta.",
+   "response": "204 Done. No body. The hold is released; a document with no hold is left as it is (still 204). The release is recorded once.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -281,7 +289,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R2. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": "Right documents:update. Roles A2, A4 (suggested). Contract draft v1.0.0-draft.1; release R2. Called by consuming applications and the SDK; no screen story of this epic uses it.",
    "internal": true
   },
   {

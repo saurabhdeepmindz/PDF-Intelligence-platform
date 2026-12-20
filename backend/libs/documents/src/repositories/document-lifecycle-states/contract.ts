@@ -30,7 +30,7 @@ export interface LifecycleEvent { documentId: string; tenantId: string; from: Li
 export interface DocumentLifecycleStatesRepository {
   /** The state of a document of this tenant; undefined when the tenant has no such document (a deleted document is gone). */
   find(tenantId: string, documentId: string): Promise<{ state: LifecycleState } | undefined>;
-  /** Moves the document and writes the record of the change in one step. Undefined when the document is gone; CONFLICT when its state is no longer `from`. Moving to Deleted also removes it from every read. */
+  /** Moves the document and writes the record of the change in one step. Undefined when the document is gone; CONFLICT when its state is no longer `from`; LEGAL_HOLD when the move is a delete and the document is on legal hold. Moving to Deleted also removes it from every read. */
   move(tenantId: string, documentId: string, from: LifecycleState, to: LifecycleState, actorId: string, comment?: string): Promise<LifecycleEvent | undefined>;
   /** Every change of state of the document, the oldest first; undefined when the document is gone. */
   history(tenantId: string, documentId: string): Promise<LifecycleEvent[] | undefined>;

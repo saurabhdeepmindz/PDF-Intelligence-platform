@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 127 rows (42 pending, 85 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 130 rows (43 pending, 87 suggested).
 
 ## Design decisions
 
@@ -88,6 +88,9 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-234 | {blue}S82 = US-DOC01-006: dependent data tied to a version number; default current; carry-over off until the customer agrees{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-235 | {blue}S83 = US-DOC01-007: six lifecycle states with default moves and roles (A4 publishes and archives; A2/A4 approve; deleted has no way out here){/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-236 | S83: routes to move a document between review, approved, published and archived are not in the contract | Pending |  |  | G1-09 | Product owner |  |
+| DEC-237 | {blue}S84 = US-DOC01-008: retention counts from first storage using the tenant setting document_retention_years (default 7); hold roles A2 and A4; a held document is never deleted or purged{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-238 | S84: a route for the list of documents due for purge and the schedule of the purge run are not in the contract | Pending |  |  | G1-09 | Product owner |  |
+| DEC-239 | {blue}S84: new error code LEGAL_HOLD (409) on the delete route{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

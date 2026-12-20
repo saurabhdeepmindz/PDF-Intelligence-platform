@@ -9,3 +9,4 @@ Map only; the results live with the sprint and the release. One row per story: r
 | R41 | S81 | US-DOC01-005 | [Sprint S81 summary, 14 Dec 2026](../../../releases/R41/sprints/S81/test-results/summary.md) |
 | R42 | S82 | US-DOC01-006 | [Sprint S82 summary, 14 Dec 2026](../../../releases/R42/sprints/S82/test-results/summary.md) |
 | R42 | S83 | US-DOC01-007 | [Sprint S83 summary, 14 Dec 2026](../../../releases/R42/sprints/S83/test-results/summary.md) |
+| R42 | S84 | US-DOC01-008 | [Sprint S84 summary, 14 Dec 2026](../../../releases/R42/sprints/S84/test-results/summary.md) |
