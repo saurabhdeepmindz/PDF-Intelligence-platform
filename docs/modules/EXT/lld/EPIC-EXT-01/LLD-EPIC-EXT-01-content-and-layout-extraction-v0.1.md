@@ -562,3 +562,11 @@ Story US-EXT01-009 added the formula reader and the drawn bars of the interprete
 |---|---|---|
 | extraction/formula-reader | Powers, indices, fractions, signs, confidence and review | AC-EXT-33, AC-EXT-34, AC-EXT-35, AC-EXT-36 |
 | extraction/content-stream | Rules (bars and lines) noted from the drawing operators | AC-EXT-34 |
+
+### 14.10 Release R47, Sprint S97; 14 Dec 2026
+
+Story US-EXT01-010 added no code files; it added the security pack.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Security pack | Both content operations by caller type and hostile input | AC-SEC-EXT-01, AC-SEC-EXT-02, AC-SEC-EXT-03, AC-SEC-EXT-04 |

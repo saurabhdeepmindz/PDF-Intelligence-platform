@@ -13,3 +13,4 @@ Map only; the results live with the sprint and the release. One row per story: r
 | R46 | S94 | US-EXT01-007 | [Sprint S94 summary, 14 Dec 2026](../../../releases/R46/sprints/S94/test-results/summary.md) |
 | R46 | S95 | US-EXT01-008 | [Sprint S95 summary, 14 Dec 2026](../../../releases/R46/sprints/S95/test-results/summary.md) |
 | R46 | S96 | US-EXT01-009 | [Sprint S96 summary, 14 Dec 2026](../../../releases/R46/sprints/S96/test-results/summary.md) |
+| R47 | S97 | US-EXT01-010 | [Sprint S97 summary, 14 Dec 2026](../../../releases/R47/sprints/S97/test-results/summary.md) |

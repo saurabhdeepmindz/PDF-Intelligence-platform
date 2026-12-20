@@ -8,12 +8,12 @@ Written for: the product owner, to follow what is built and what is left.
 
 | Item | Count |
 |---|---|
-| Modules | 27 (complete 3) |
+| Modules | 27 (complete 4) |
 | User stories in the plan | 263 |
-| User stories built | 103 |
-| User stories pending | 160 |
-| Releases cut so far | 46 (R1 to R46) |
-| Sprints built so far | 95 (S01 to S96) |
+| User stories built | 104 |
+| User stories pending | 159 |
+| Releases cut so far | 47 (R1 to R47) |
+| Sprints built so far | 96 (S01 to S97) |
 | Stories per release so far | 2.2 |
 | Releases still to come (estimate) | about 72 at the same pace |
 
@@ -36,7 +36,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 11 | VAL | 8 | 8 | 0 | 100% (Complete) | R32 to R35 | - |
 | 12 | OPS | 10 | 10 | 0 | 100% (Complete) | R36 to R40 | - |
 | 13 | DOC | 11 | 9 | 2 | 81% (In progress) | R41 to R43 | US-DOC01-001 Documents screen (screens last) |
-| 14 | EXT | 10 | 9 | 1 | 90% (In progress) | R44 to R46 | US-EXT01-010 Check access, input limits and audit of text and layout extraction from native pdfs end to end |
+| 14 | EXT | 10 | 10 | 0 | 100% (Complete) | R44 to R47 | - |
 | 15 | OCR | 10 | 0 | 10 | 0% (Not started) | - | US-OCR01-002 OCR for scanned pages: server rules |
 | 16 | STR | 12 | 0 | 12 | 0% (Not started) | - | US-STR01-001 Heading & hierarchy detection: platform rules |
 | 17 | RCH | 8 | 0 | 8 | 0% (Not started) | - | US-RCH01-001 Table detection & extraction: server rules |
@@ -101,6 +101,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R44 | S88, S89, S90 | US-EXT01-001; US-EXT01-003; US-EXT01-002 |
 | R45 | S91, S92, S93 | US-EXT01-004; US-EXT01-005; US-EXT01-006 |
 | R46 | S94, S95, S96 | US-EXT01-007; US-EXT01-008; US-EXT01-009 |
+| R47 | S97 | US-EXT01-010 |
 
 ## 4. User stories still to build
 
@@ -197,12 +198,6 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 |---|---|---|
 | US-DOC01-001 | Documents screen | FE |
 | US-DOC01-002 | Retention and Recycle Bin screen | FE |
-
-### EXT (1 pending)
-
-| Story | Name | Kind |
-|---|---|---|
-| US-EXT01-010 | Check access, input limits and audit of text and layout extraction from native pdfs end to end | INT |
 
 ### OCR (10 pending)
 

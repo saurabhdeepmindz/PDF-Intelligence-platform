@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 145 rows (48 pending, 97 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 146 rows (49 pending, 97 suggested).
 
 ## Design decisions
 
@@ -106,6 +106,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-253 | {blue}S94 = US-EXT01-007: properties shown on the layout route, 'not available' when missing; saving them into the document metadata catalogue awaits the product owner{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-254 | {blue}S95 = US-EXT01-008: language is named only when the script alone says it; a language detection engine is a later choice{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-255 | {blue}S96 = US-EXT01-009: formulae on the layout route in a LaTeX-style form; review below 0.7 confidence with no guessed form{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-256 | S97: the 429 rate-limit answer of the content routes cannot be tested until rate limiting is wired | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 
