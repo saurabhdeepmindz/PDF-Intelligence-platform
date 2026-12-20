@@ -629,6 +629,6 @@ Story US-DOC01-008 added the retention policy, the retention store, the service 
 
 | Where | Added or decided | Why |
 |---|---|---|
-| policies/retention-legal-hold | Purge day, look-ahead cutoff, hold roles, rules | AC-DOC-24, AC-DOC-25 |
-| RetentionLegalHoldRepository | Hold, release, due list, purge only while no hold stands | AC-DOC-26, AC-DOC-27 |
+| policies/retention-legal-hold | Purge day, look-ahead cutoff, hold roles, rules | AC-DOC-24 |
+| RetentionLegalHoldRepository | Hold, release, due list, purge only while no hold stands | AC-DOC-24 |
 | RetentionLegalHoldService | API-DOC-15, API-DOC-16, due list, purge run; every hold, release and purge audited | AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04 |

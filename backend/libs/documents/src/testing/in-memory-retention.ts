@@ -10,7 +10,7 @@
  * @since   2026-12-14
  *
  * @story    US-DOC01-008
- * @ac       AC-DOC-24, AC-DOC-25, AC-DOC-26, AC-DOC-27, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04
+ * @ac       AC-DOC-24, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04
  * @contract none
  * @subtask  ST-DOC01-008-BE-03
  */

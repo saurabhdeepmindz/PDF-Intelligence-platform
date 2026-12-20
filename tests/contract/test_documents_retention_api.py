@@ -3,7 +3,7 @@
 @module  EPIC-DOC-01 Documents, versions and retention
 @description Contract tests of the legal hold (US-DOC01-008): API-DOC-15 places a legal hold on a document and API-DOC-16 releases it. A document on hold cannot be deleted by any route.
 @story   US-DOC01-008
-@ac      AC-DOC-24, AC-DOC-25, AC-DOC-26, AC-DOC-27, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04
+@ac      AC-DOC-24, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04
 """
 from test_documents_merge_split_api import make
 from test_documents_upload_api import DOCS

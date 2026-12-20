@@ -16,7 +16,7 @@
  * @status        built
  *
  * @story    US-DOC01-008
- * @ac       AC-DOC-24, AC-DOC-25, AC-DOC-26, AC-DOC-27, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04
+ * @ac       AC-DOC-24, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04
  * @contract API-DOC-15, API-DOC-16
  * @subtask  ST-DOC01-008-BE-01
  */

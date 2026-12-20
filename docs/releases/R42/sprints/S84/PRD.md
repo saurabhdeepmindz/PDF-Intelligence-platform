@@ -6,7 +6,7 @@
 Retention and legal hold (FR-022).
 
 ## 2. Goals (acceptance criteria)
-AC-DOC-24 to AC-DOC-27 with AC-SEC-DOC-01, 02, 04.
+AC-DOC-24 with AC-SEC-DOC-01, 02, 04.
 
 ## 3. User story
 As a tenant administrator, I want retention and legal hold, so that documents are kept as long as needed and no longer, and never removed while a hold stands.

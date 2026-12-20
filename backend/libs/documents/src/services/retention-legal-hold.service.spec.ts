@@ -10,7 +10,7 @@
  * @since   2026-12-14
  *
  * @story    US-DOC01-008
- * @ac       AC-DOC-24, AC-DOC-25, AC-DOC-26, AC-DOC-27, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04
+ * @ac       AC-DOC-24, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04
  * @contract API-DOC-15, API-DOC-16
  * @subtask  ST-DOC01-008-BE-02
  */
@@ -110,7 +110,7 @@ describe('legal hold (API-DOC-15, API-DOC-16)', () => {
   });
 });
 
-describe('retention and purge (AC-DOC-24, AC-DOC-25, AC-DOC-27)', () => {
+describe('retention and purge (AC-DOC-24)', () => {
   it('works out the purge day from the retention years and the look-ahead cutoff', () => {
     expect(purgeDate(new Date('2019-06-01T00:00:00Z'), 7).toISOString()).toBe('2026-06-01T00:00:00.000Z');
     expect(purgeCutoff(NOW, 7).toISOString()).toBe('2019-12-20T10:00:00.000Z');

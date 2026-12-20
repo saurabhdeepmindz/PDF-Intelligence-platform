@@ -16,7 +16,7 @@
  * @status        built
  *
  * @story    US-DOC01-008
- * @ac       AC-DOC-24, AC-DOC-25, AC-DOC-26, AC-DOC-27, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04
+ * @ac       AC-DOC-24, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04
  * @contract API-DOC-15, API-DOC-16
  * @subtask  ST-DOC01-008-BE-02
  */
@@ -44,7 +44,7 @@ const viewOf = (r: HoldRow): HoldView => ({ documentId: r.documentId, held: r.he
  * @rtm      epic EPIC-DOC-01; stories US-DOC01-008; contracts API-DOC-15, API-DOC-16
  * @story    US-DOC01-008
  * @contract API-DOC-15, API-DOC-16
- * @ac       AC-DOC-24, AC-DOC-25, AC-DOC-26, AC-DOC-27, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04
+ * @ac       AC-DOC-24, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04
  * @owasp   A01 AC-SEC-DOC-01
  * @owasp   A03 AC-SEC-DOC-02
  * @owasp   A09 AC-SEC-DOC-04
@@ -60,7 +60,7 @@ export class RetentionLegalHoldService {
     private readonly clock: () => Date = () => new Date(),
   ) {}
 
-  /** @contract API-DOC-15 @ac AC-DOC-26 Places a legal hold; a second request keeps the first hold and has no second effect. */
+  /** @contract API-DOC-15 @ac AC-DOC-24 Places a legal hold; a second request keeps the first hold and has no second effect. */
   async placeLegalHold(caller: Caller, params: unknown, body: unknown): Promise<HoldView> {
     await this.allowed(caller, 'hold');
     const p = await this.checked(caller, 'hold', () => this.validator.validate(RETENTION_RULES.path, params) as { document_id: string });
@@ -71,7 +71,7 @@ export class RetentionLegalHoldService {
     return viewOf(done.row);
   }
 
-  /** @contract API-DOC-16 @ac AC-DOC-26 Releases a legal hold; a document with no hold is left as it is. */
+  /** @contract API-DOC-16 @ac AC-DOC-24 Releases a legal hold; a document with no hold is left as it is. */
   async releaseLegalHold(caller: Caller, params: unknown): Promise<void> {
     await this.allowed(caller, 'release');
     const p = await this.checked(caller, 'release', () => this.validator.validate(RETENTION_RULES.path, params) as { document_id: string });
@@ -80,7 +80,7 @@ export class RetentionLegalHoldService {
     if (done.changed) await this.audit.write({ actorId: caller.userId, action: 'document.legal_hold_released', tenantId: caller.tenantId, result: 'success', targetId: p.document_id, detail: {} });
   }
 
-  /** @ac AC-DOC-25 The documents due for purge now, or within the days given, so that a person can review them first. A platform rule: the contract has no route for it yet. */
+  /** @ac AC-DOC-24 The documents due for purge now, or within the days given, so that a person can review them first. A platform rule: the contract has no route for it yet. */
   async listDueForPurge(caller: Caller, query?: unknown): Promise<DueView[]> {
     await this.allowed(caller, 'due');
     const q = await this.checked(caller, 'due', () => this.validator.validate(RETENTION_RULES.due, query ?? {}) as { within_days?: number });
@@ -89,7 +89,7 @@ export class RetentionLegalHoldService {
     return rows.map((r) => ({ documentId: r.id, title: r.title, storedAt: r.createdAt, purgeOn: purgeDate(r.createdAt, documentYears) }));
   }
 
-  /** @ac AC-DOC-24, AC-DOC-27 One scheduled run: removes the documents whose retention has ended and that are not on hold, with their files; each purge is audited. */
+  /** @ac AC-DOC-24 One scheduled run: removes the documents whose retention has ended and that are not on hold, with their files; each purge is audited. */
   async purgeDue(tenantId: string): Promise<PurgeReport> {
     const { documentYears } = await this.retention.of(tenantId);
     const report: PurgeReport = { purged: 0, kept: 0, fileFailures: 0 };
