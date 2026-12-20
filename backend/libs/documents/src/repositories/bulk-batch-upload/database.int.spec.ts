@@ -46,7 +46,7 @@ describeWithDatabase('PrismaBulkBatchUploadRepository', () => {
   afterAll(async () => {
     await db.document.deleteMany({ where: { tenantId: { in: [t1, t2] } } });
     await db.batch.deleteMany({ where: { tenantId: { in: [t1, t2] } } });
-    await db.tenant.deleteMany({ where: { createdBy: actor } });
+    await db.tenant.deleteMany({ where: { id: { in: [t1, t2] } } });
     await db.$disconnect();
   });
 

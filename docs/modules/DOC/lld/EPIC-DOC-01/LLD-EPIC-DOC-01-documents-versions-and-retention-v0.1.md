@@ -612,3 +612,13 @@ Story US-DOC01-006 added a policy and a rules class for version linkage.
 | policies/version-linkage | Version choice, kept-with-version, carry-over decision | AC-DOC-15, AC-DOC-16, AC-DOC-17, AC-DOC-18 |
 | VersionLinkageForDependentDataRules | Four rules over the version store; refusals recorded | AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04 |
 | Not built here | The dependent data and the carry-over action | Later modules |
+
+### 13.5 Release R42, Sprint S83; 14 Dec 2026
+
+Story US-DOC01-007 added the lifecycle policy, store, service and the delete route.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| policies/document-lifecycle-states | Six states, default moves and roles, clear refusal reasons | AC-DOC-19, AC-DOC-20, AC-DOC-21 |
+| DocumentLifecycleStatesRepository | Move and record in one transaction; Deleted hides the document | AC-DOC-22, AC-DOC-23 |
+| DocumentLifecycleStatesService | Delete (API-DOC-09), move, history; refusals audited | AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04 |

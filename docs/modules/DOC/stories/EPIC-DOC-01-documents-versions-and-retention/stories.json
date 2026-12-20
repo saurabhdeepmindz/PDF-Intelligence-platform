@@ -120,7 +120,7 @@
      "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data (the entry of the list and history: status, reason, at for each change of status).",
+   "response": "200 OK. Body: the standard envelope with data (the entry of the list, with lifecycle_state, and history: status, reason, at for each change of status).",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -156,10 +156,10 @@
      "document_id",
      "string (identifier)",
      "Yes",
-     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND (a bad identifier gives VALIDATION_FAILED)."
     ]
    ],
-   "response": "204 Done. No body. Body: the standard envelope with data and meta.",
+   "response": "204 Done. No body. The document gets the state Deleted and leaves every read (list, one document, versions); the change is recorded with the person and the time. A document that is already deleted answers NOT_FOUND.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -174,6 +174,10 @@
      "The record does not exist for this tenant"
     ],
     [
+     "VALIDATION_FAILED (422)",
+     "The identifier is not valid"
+    ],
+    [
      "RATE_LIMITED (429)",
      "More requests than the limit"
     ],
@@ -182,7 +186,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R1."
+   "notes": "Right documents:delete. Roles A1, A2, A4 (suggested). Contract draft v1.0.0-draft.1; release R1. {blue}The states, the moves between them and the roles that may move a document are suggested defaults until the customer sets them.{/blue}"
   },
   {
    "id": "API-DOC-15",

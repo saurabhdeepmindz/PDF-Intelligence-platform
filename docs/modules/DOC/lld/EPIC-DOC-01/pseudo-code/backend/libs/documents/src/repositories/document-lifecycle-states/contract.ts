@@ -1,105 +1,37 @@
 /**
  * @file    contract.ts
- * @module  EPIC-DOC-01 Document repository, versions, retention and recycle bin
+ * @module  EPIC-DOC-01 Documents, versions and retention
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * What the lifecycle store offers. In plain words: read the state of a document, move it from one state to another together with the record of the change, and read the record.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-DOC-01-documents-versions-and-retention-v0.1.md
  * @lld-file      docs/modules/DOC/lld/EPIC-DOC-01/LLD-EPIC-DOC-01-documents-versions-and-retention-v0.1.md
  * @pseudo-source docs/modules/DOC/lld/EPIC-DOC-01/pseudo-code/backend/libs/documents/src/repositories/document-lifecycle-states/contract.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-DOC01-007
- * @subtask ST-DOC01-007-BE-03
- */
-
-/**
- * DocumentLifecycleStatesRepository
- * The only code that touches PostgreSQL for these records.
- * In plain words: this reads and saves the records and nothing else does.
- *
- * @rtm      epic EPIC-DOC-01; stories US-DOC01-007; workflows W4, W5; frd FR-021.1, FR-021.2, FR-021.3, FR-021.4, FR-021.5; contracts none
  * @story    US-DOC01-007
+ * @ac       AC-DOC-19, AC-DOC-20, AC-DOC-21, AC-DOC-22, AC-DOC-23, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04
  * @contract none
- * @ac       AC-DOC-19, AC-DOC-20, AC-DOC-21, AC-DOC-22, AC-DOC-23, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-03, AC-SEC-DOC-04
+ * @subtask  ST-DOC01-007-BE-03
  */
-export class DocumentLifecycleStatesRepository {
-  /**
-   * Find.
-   * In plain words: this reads and saves the records and nothing else does; this step is "find".
-   *
-   * @story    US-DOC01-007
-   * @subtask  ST-DOC01-007-BE-03
-   * @contract none
-   * @ac       AC-DOC-19, AC-DOC-20, AC-DOC-21, AC-DOC-22, AC-DOC-23
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  find(input: unknown): unknown {
-    // TODO: Read one row; the tenant filter is added by the base repository
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * List.
-   * In plain words: this reads and saves the records and nothing else does; this step is "list".
-   *
-   * @story    US-DOC01-007
-   * @subtask  ST-DOC01-007-BE-03
-   * @contract API-DOC-06
-   * @ac       AC-DOC-19, AC-DOC-20, AC-DOC-21, AC-DOC-22, AC-DOC-23
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  list(input: unknown): unknown {
-    // TODO: Read a page of rows of this tenant only; stable order; cursor
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * Save.
-   * In plain words: this reads and saves the records and nothing else does; this step is "save".
-   *
-   * @story    US-DOC01-007
-   * @subtask  ST-DOC01-007-BE-03
-   * @contract none
-   * @ac       AC-DOC-19, AC-DOC-20, AC-DOC-21, AC-DOC-22, AC-DOC-23
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  save(input: unknown): unknown {
-    // TODO: Write the row inside the caller's transaction; return the saved row
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+import type { LifecycleState } from '../../policies/document-lifecycle-states.policy';
 
-  /**
-   * Remove.
-   * In plain words: this reads and saves the records and nothing else does; this step is "remove".
-   *
-   * @story    US-DOC01-007
-   * @subtask  ST-DOC01-007-BE-03
-   * @contract none
-   * @ac       AC-DOC-19, AC-DOC-20, AC-DOC-21, AC-DOC-22, AC-DOC-23
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  remove(input: unknown): unknown {
-    // TODO: Mark the row removed (soft delete) in the caller's transaction
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+/** One change of state: who, when and the comment where given. */
+export interface LifecycleEvent { documentId: string; tenantId: string; from: LifecycleState; to: LifecycleState; comment?: string; actorId: string; at: Date }
 
+export interface DocumentLifecycleStatesRepository {
+  /** The state of a document of this tenant; undefined when the tenant has no such document (a deleted document is gone). */
+  find(tenantId: string, documentId: string): Promise<{ state: LifecycleState } | undefined>;
+  /** Moves the document and writes the record of the change in one step. Undefined when the document is gone; CONFLICT when its state is no longer `from`. Moving to Deleted also removes it from every read. */
+  move(tenantId: string, documentId: string, from: LifecycleState, to: LifecycleState, actorId: string, comment?: string): Promise<LifecycleEvent | undefined>;
+  /** Every change of state of the document, the oldest first; undefined when the document is gone. */
+  history(tenantId: string, documentId: string): Promise<LifecycleEvent[] | undefined>;
 }

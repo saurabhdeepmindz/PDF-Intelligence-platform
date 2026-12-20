@@ -1,54 +1,51 @@
 /**
  * @file    document-lifecycle-states.controller.ts
- * @module  EPIC-DOC-01 Document repository, versions, retention and recycle bin
+ * @module  EPIC-DOC-01 Documents, versions and retention
  *
  * @description
- * Receives the calls of this epic and hands each to its service. In plain words: this is the front door of the operation: it takes the request and passes it on.
+ * The route of the document lifecycle. In plain words: DELETE a document is checked for the right documents:delete and passed to the service; the answer is 204 with no body.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-DOC-01-documents-versions-and-retention-v0.1.md
  * @lld-file      docs/modules/DOC/lld/EPIC-DOC-01/LLD-EPIC-DOC-01-documents-versions-and-retention-v0.1.md
  * @pseudo-source docs/modules/DOC/lld/EPIC-DOC-01/pseudo-code/backend/apps/platform-api/src/controllers/documents/document-lifecycle-states.controller.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-DOC01-007
- * @subtask ST-DOC01-007-BE-01
+ * @story    US-DOC01-007
+ * @ac       AC-DOC-19, AC-DOC-20, AC-DOC-21, AC-DOC-22, AC-DOC-23, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04
+ * @contract API-DOC-09
+ * @subtask  ST-DOC01-007-BE-01
  */
 
-/**
- * DocumentLifecycleStatesController
- * Receives the calls of this epic and hands each to its service.
- * In plain words: this is the front door of the operation: it takes the request and passes it on.
- *
- * @rtm      epic EPIC-DOC-01; stories US-DOC01-007; workflows W4, W5; frd FR-021.1, FR-021.2, FR-021.3, FR-021.4, FR-021.5; contracts API-DOC-09
- * @story    US-DOC01-007
- * @contract API-DOC-09
- * @ac       AC-DOC-19, AC-DOC-20, AC-DOC-21, AC-DOC-22, AC-DOC-23, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-03, AC-SEC-DOC-04
- */
+
+import type { DocumentLifecycleStatesService } from '@pdf/documents';
+import type { Caller } from '@pdf/tenancy';
+import type { Session } from '../../guards/access.guard';
+import { failureAnswer } from '../../http/api-failure';
+import type { ApiAnswer, ApiCall } from '../../http/api-failure';
+import type { GuardPort } from '../tenancy/tenant-level-configuration.controller';
+
 export class DocumentLifecycleStatesController {
-  /**
-   * Delete document.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "delete document".
-   *
-   * @story    US-DOC01-007
-   * @subtask  ST-DOC01-007-BE-01
-   * @contract API-DOC-09
-   * @ac       AC-DOC-19, AC-DOC-20, AC-DOC-21, AC-DOC-22, AC-DOC-23
-   * @dependencies DocumentLifecycleStatesService.deleteDocument
-   * @route    DELETE /api/v1/documents/{document_id}
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  deleteDocument(input: unknown): unknown {
-    // TODO: Route and guards come from DELETE /api/v1/documents/{document_id} (API-DOC-09)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `deleteDocument` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  constructor(private readonly guard: GuardPort, private readonly service: DocumentLifecycleStatesService) {}
+
+  /** DELETE /api/v1/documents/{document_id} (API-DOC-09), right documents:delete. A soft delete: the document leaves every read. */
+  deleteDocument(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'documents:delete', async (who) => {
+      await this.service.deleteDocument(who, call.params);
+      return { status: 204, body: undefined };
+    });
   }
 
+  private async run(call: ApiCall, permission: string, act: (who: Caller) => Promise<ApiAnswer>): Promise<ApiAnswer> {
+    try {
+      const granted = (await this.guard.canActivate({ method: call.method, path: call.path, credential: call.credential, permission })) as Session;
+      return await act(granted);
+    } catch (e) {
+      return failureAnswer(e, call.requestId);
+    }
+  }
 }

@@ -2380,6 +2380,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-232 | Suggested | {blue}S80 = US-DOC01-004: query q added to API-DOC-06 for the search; page size 25 by default and 100 at most; six sorts; history shown on the single entry only{/blue} | KCHSL |
 | DEC-233 | Suggested | {blue}S81 = US-DOC01-005: versions kept in a new table from the second version on; the version number is the version identifier; a file identical to the current version is refused; right documents:create to add a version{/blue} | KCHSL |
 | DEC-234 | Suggested | {blue}S82 = US-DOC01-006: dependent data tied to a version number; default current; carry-over off until the customer agrees{/blue} | KCHSL |
+| DEC-235 | Suggested | {blue}S83 = US-DOC01-007: six lifecycle states with default moves and roles (A4 publishes and archives; A2/A4 approve; deleted has no way out here){/blue} | KCHSL |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |
@@ -2401,6 +2402,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-213 | Pending | S65 = US-VAL01-005: a quarantined document is released by a tenant administrator through a new route (POST /documents/{id}/release), which the API contract does not have yet | Product owner |
 | DEC-218 | Pending | S69 = US-OPS01-001: route to follow an operation by its job reference (the job_id of merge and split is a request id, not a pipeline job) | Product owner |
 | DEC-219 | Pending | S69 = US-OPS01-001: split by bookmarks and by detected sections is not offered until the worker can read the outline and structure | Product owner |
+| DEC-236 | Pending | S83: routes to move a document between review, approved, published and archived are not in the contract | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

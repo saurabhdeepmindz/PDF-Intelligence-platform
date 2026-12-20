@@ -3065,6 +3065,17 @@
                           },
                           "metadata": {
                             "type": "object"
+                          },
+                          "lifecycle_state": {
+                            "type": "string",
+                            "enum": [
+                              "Draft",
+                              "In Review",
+                              "Approved",
+                              "Published",
+                              "Archived",
+                              "Deleted"
+                            ]
                           }
                         }
                       }
@@ -3804,6 +3815,17 @@
                               }
                             }
                           }
+                        },
+                        "lifecycle_state": {
+                          "type": "string",
+                          "enum": [
+                            "Draft",
+                            "In Review",
+                            "Approved",
+                            "Published",
+                            "Archived",
+                            "Deleted"
+                          ]
                         }
                       }
                     }
@@ -3902,13 +3924,13 @@
           "Documents"
         ],
         "summary": "Delete a document (soft delete)",
-        "description": "In plain words: delete a document (soft delete). {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Deletes a document (a soft delete): the document gets the lifecycle state Deleted and leaves every read (list, one document, versions). The change is recorded with the person and the time. The right documents:delete is needed; another tenant's document, or one already deleted, answers 404; a bad identifier answers 422.",
         "x-contract-id": "API-DOC-09",
         "x-frd": [
           "FR-021",
           "FR-023"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R1",
         "x-screens": [
           "WF-24"
@@ -3925,7 +3947,8 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "uuid"
             }
           }
         ],
@@ -3947,6 +3970,9 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          },
+          "422": {
+            "description": "The identifier is not valid."
           }
         }
       }

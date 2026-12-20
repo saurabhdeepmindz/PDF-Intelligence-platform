@@ -53,6 +53,13 @@ export type { VersionLink } from './policies/version-linkage-for-dependent-data.
 export type { VersionAdded } from './services/version-management.service';
 export { PrismaVersionManagementRepository } from './repositories/version-management';
 export type { VersionManagementRepository, VersionRow } from './repositories/version-management';
+export { DocumentLifecycleStatesService } from './services/document-lifecycle-states.service';
+export type { LifecycleSetting, LifecycleSettingPort } from './services/document-lifecycle-states.service';
+export { PrismaDocumentLifecycleStatesRepository } from './repositories/document-lifecycle-states';
+export type { DocumentLifecycleStatesRepository, LifecycleEvent } from './repositories/document-lifecycle-states';
+export { InMemoryLifecycle } from './testing/in-memory-lifecycle';
+export { LIFECYCLE_STATES, DEFAULT_TRANSITIONS, DEFAULT_MOVE_ROLES, decideMove } from './policies/document-lifecycle-states.policy';
+export type { LifecycleState, Transitions, MoveRoles } from './policies/document-lifecycle-states.policy';
 export type { CatalogueEntry } from './services/document-catalogue.service';
 export { PrismaDocumentCatalogueRepository } from './repositories/document-catalogue';
 export { EncryptedDocumentStorage } from './storage/encrypted-document-storage';

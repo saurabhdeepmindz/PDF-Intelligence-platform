@@ -28,7 +28,7 @@ export class DocumentCatalogueDto {
   static toEntry(e: CatalogueEntry): Record<string, unknown> {
     const d = e.document;
     return {
-      document_id: d.id, title: d.title, description: d.description ?? null, tags: d.tags, metadata: d.metadata, status: d.status, status_reason: d.statusReason ?? null, version: d.version,
+      document_id: d.id, title: d.title, description: d.description ?? null, tags: d.tags, metadata: d.metadata, status: d.status, status_reason: d.statusReason ?? null, lifecycle_state: d.lifecycleState ?? 'Draft', version: d.version,
       original_name: d.originalName, content_type: d.contentType, size_bytes: d.sizeBytes, page_count: d.pageCount ?? null, profile: d.profile, classification: d.classification ?? null,
       external_ref: d.externalRef ?? null, owner: d.owner ?? null, uploaded_by: d.createdBy, created_at: d.createdAt.toISOString(), updated_at: d.updatedAt.toISOString(),
       ...(e.history ? { history: e.history.map((h) => ({ status: h.status, reason: h.reason ?? null, at: h.at.toISOString() })) } : {}),

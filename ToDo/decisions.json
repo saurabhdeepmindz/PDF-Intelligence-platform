@@ -3276,6 +3276,34 @@
    "owner": "KCHSL",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-235",
+   "kind": "decision",
+   "title": "S83 = US-DOC01-007: six lifecycle states with default moves and roles (A4 publishes and archives; A2/A4 approve; deleted has no way out here)",
+   "detail": "KCHSL to confirm the moves and the roles",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "DOC",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-236",
+   "kind": "decision",
+   "title": "S83: routes to move a document between review, approved, published and archived are not in the contract",
+   "detail": "Product owner to approve adding them",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "DOC",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
