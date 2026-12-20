@@ -23,6 +23,7 @@
 
 
 import type { OutlineInfo, OutlineItem, TagHeading } from './content-model';
+import { destinationResolver } from './destinations';
 import { catalogOf, decodeText, refs, stringValue, value } from './pdf-objects';
 import type { PdfObject } from './pdf-objects';
 
@@ -30,34 +31,11 @@ const MAX_ITEMS = 5000;
 const MAX_DEPTH = 24;
 const HEADING = /\/S\s*\/(Title|H[1-6]?)(?![A-Za-z0-9])/;
 
-/** The destinations by name: the /Dests dictionary of the catalog and the name tree under /Names. */
-function named(objects: Map<number, PdfObject>, catalog: string): Map<string, string> {
-  const found = new Map<string, string>();
-  const dict = (v: string | undefined): string => { const r = v && /^(\d+)\s+\d+\s+R$/.exec(v.trim()); return r ? objects.get(Number(r[1]))?.dict ?? '' : v ?? ''; };
-  for (const m of dict(value(catalog, 'Dests')).matchAll(/\/([^\s/<>[\]()]+)\s*(\[[^\]]*\]|<<[^>]*>>)/g)) found.set(m[1], m[2]);
-  const walk = (num: number, depth: number): void => {
-    const d = objects.get(num)?.dict;
-    if (!d || depth > 8) return;
-    const names = value(d, 'Names');
-    if (names) for (const m of names.matchAll(/\(([^)]*)\)\s*(\[[^\]]*\]|<<[^>]*>>|\d+\s+\d+\s+R)/g)) found.set(m[1], m[2]);
-    for (const k of refs(value(d, 'Kids'))) walk(k, depth + 1);
-  };
-  for (const n of refs(value(dict(value(catalog, 'Names')), 'Dests'))) walk(n, 0);
-  return found;
-}
-
 function bookmarks(objects: Map<number, PdfObject>, catalog: string, pageNums: number[]): OutlineItem[] {
   const root = refs(value(catalog, 'Outlines'))[0];
   const first = root === undefined ? undefined : refs(value(objects.get(root)?.dict ?? '', 'First'))[0];
   if (first === undefined) return [];
-  const names = named(objects, catalog);
-  const pageOf = (dest: string | undefined): number => {
-    let d = dest ?? '';
-    if (/^\(/.test(d) || /^\/[^\s]/.test(d)) { const key = d.replace(/^[(/]/, '').replace(/\)$/, ''); d = names.get(key) ?? ''; }
-    const r = /^(\d+)\s+\d+\s+R$/.exec(d.trim());
-    if (r) d = objects.get(Number(r[1]))?.dict ?? d;
-    return Math.max(0, pageNums.indexOf(refs(/\[[^\]]*\]/.exec(d)?.[0] ?? d)[0]) + 1);
-  };
+  const pageOf = destinationResolver(objects, catalog, pageNums);
   const items: OutlineItem[] = [], seen = new Set<number>();
   const walk = (start: number | undefined, level: number): void => {
     let num = start;

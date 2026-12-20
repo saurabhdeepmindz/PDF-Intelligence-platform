@@ -525,3 +525,13 @@ Story US-EXT01-005 added the outline reader and the extras of the extracted cont
 | extraction/outline-reader | Bookmarks with level and page, named targets, tagged headings, none | AC-EXT-18, AC-EXT-19, AC-EXT-20, AC-EXT-21 |
 | extracted_content.extras | Document-level results kept with the pages | AC-EXT-21 |
 | LayoutAnalysisService | Shows the outline | AC-EXT-18 |
+
+### 14.6 Release R45, Sprint S93; 14 Dec 2026
+
+Story US-EXT01-006 added the link reader, the footnote joiner and the shared destination resolver, and links in the layout answer.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| extraction/link-reader | External and internal links with page, place and text | AC-EXT-22, AC-EXT-24, AC-EXT-25 |
+| extraction/footnote-links | Anchors joined to notes | AC-EXT-23 |
+| extraction/destinations | Page of a destination, shared with the outline reader | AC-EXT-23 |

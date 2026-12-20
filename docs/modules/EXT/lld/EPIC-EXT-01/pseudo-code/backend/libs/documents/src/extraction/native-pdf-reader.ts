@@ -23,11 +23,14 @@
 
 
 import { interpret } from './content-stream';
+import { destinationResolver } from './destinations';
+import { footnoteLinks } from './footnote-links';
+import { readLinks } from './link-reader';
 import { readOutline } from './outline-reader';
 import type { Run } from './content-stream';
 import { ENGINE, ContentUnreadable } from './content-model';
-import type { ContentExtractorPort, ExtractedPages, FontSignals, PageContent, TextBlock } from './content-model';
-import { decoded, readObjects, refs, value } from './pdf-objects';
+import type { ContentExtractorPort, ExtractedPages, FontSignals, LinkItem, PageContent, TextBlock } from './content-model';
+import { catalogOf, decoded, readObjects, refs, value } from './pdf-objects';
 import type { PdfObject } from './pdf-objects';
 
 const MAX_PAGES = 3000;
@@ -94,8 +97,11 @@ export class NativePdfReader implements ContentExtractorPort {
     if (/\/Encrypt\s*(\d+\s+\d+\s+R|<<)/.test(text)) throw new ContentUnreadable('is protected with a password; open it first');
     const objects = readObjects(bytes);
     const refsOfPages = this.pageList(objects, text).slice(0, MAX_PAGES);
-    const pages = refsOfPages.map((p, i) => this.page(objects, p, i + 1));
-    return { engine: ENGINE, pages, extras: { outline: readOutline(objects, text, refsOfPages.map((p) => p.obj.num)) } };
+    const nums = refsOfPages.map((p) => p.obj.num);
+    const resolve = destinationResolver(objects, catalogOf(objects, text)?.dict ?? '', nums);
+    const links: LinkItem[] = [];
+    const pages = refsOfPages.map((p, i) => this.page(objects, p, i + 1, resolve, links));
+    return { engine: ENGINE, pages, extras: { outline: readOutline(objects, text, nums), links } };
   }
 
   private pageList(objects: Map<number, PdfObject>, text: string): PageRef[] {
@@ -133,7 +139,7 @@ export class NativePdfReader implements ContentExtractorPort {
     return r ? objects.get(Number(r[1]))?.dict ?? '' : v ?? '';
   }
 
-  private page(objects: Map<number, PdfObject>, p: PageRef, number: number): PageContent {
+  private page(objects: Map<number, PdfObject>, p: PageRef, number: number, resolve: (dest: string | undefined) => number, links: LinkItem[]): PageContent {
     const box = (/\[([^\]]*)\]/.exec(this.resolve(objects, p.inherited.box))?.[1] ?? '0 0 612 792').trim().split(/\s+/).map(Number);
     const ok = box.length === 4 && box.every(Number.isFinite);
     const [x0, y0, x1, y1] = ok ? box : [0, 0, 612, 792];
@@ -159,7 +165,9 @@ export class NativePdfReader implements ContentExtractorPort {
     };
     const { runs, unread } = interpret(content, decode);
     if (unread.size) reasons.push(`part of the text uses a font encoding that the light reader cannot decode (${[...unread].slice(0, 3).join(', ')})`);
-    const page: PageContent = { page: number, width, height, blocks: blocksOf(runs, height, Math.min(x0, x1), Math.min(y0, y1), (f) => this.info(objects, fonts.get(f))) };
+    const [left, bottom] = [Math.min(x0, x1), Math.min(y0, y1)];
+    const page: PageContent = { page: number, width, height, blocks: blocksOf(runs, height, left, bottom, (f) => this.info(objects, fonts.get(f))) };
+    links.push(...readLinks(objects, p.obj.dict, number, { height, left, bottom }, runs, resolve), ...footnoteLinks(number, runs, page.blocks, height, left, bottom));
     if (reasons.length) page.unreadable = reasons.join('; ');
     return page;
   }

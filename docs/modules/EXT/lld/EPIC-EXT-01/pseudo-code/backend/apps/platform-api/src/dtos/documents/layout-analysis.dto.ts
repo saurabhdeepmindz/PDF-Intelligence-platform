@@ -41,6 +41,7 @@ export class LayoutAnalysisDto {
         bookmarks: v.outline.items.map((i) => ({ title: i.title, level: i.level, page: i.page })),
         tagged_headings: v.outline.tagHeadings.map((h) => ({ role: h.role, level: h.level, page: h.page, title: h.title ?? null })),
       },
+      links: v.links.map((l) => ({ kind: l.kind, page: l.page, bbox: l.bbox, text: l.text, target: l.target, target_page: l.targetPage ?? null, scheme: l.scheme ?? null })),
       styles: v.styles.map((s) => ({ typeface: s.typeface, size: s.size, bold: s.bold, italic: s.italic, color: s.color, characters: s.characters })),
     };
   }

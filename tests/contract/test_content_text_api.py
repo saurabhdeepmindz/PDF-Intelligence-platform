@@ -15,17 +15,25 @@ from test_documents_versions_api import add
 from test_tenants_api import UNKNOWN_ID, assert_error
 
 
-def text_pdf(*pages, outline=None):
+def text_pdf(*pages, outline=None, links=()):
     """A small PDF; each page is a list of (x, y, text) from the bottom left corner of an A4-like page."""
     objs = ["<< /Type /Catalog /Pages 2 0 R >>", f"<< /Type /Pages /Count {len(pages)} /Kids [{' '.join(f'{4 + 2 * i} 0 R' for i in range(len(pages)))}] >>",
             "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"]
     bold = 4 + 2 * len(pages)
+    first_link = 5 + 2 * len(pages)
     objs_tail = ["<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"]
+    def annots(page):
+        on = [f"{first_link + k} 0 R" for k, lk in enumerate(links) if lk[0] == page]
+        return f" /Annots [{' '.join(on)}]" if on else ""
+
     for i, items in enumerate(pages):
         body = "\n".join(f"{'0 0 1 rg ' if len(it) > 3 else '0 0 0 rg '}BT /{'F2' if len(it) > 3 else 'F1'} {it[3] if len(it) > 3 else 12} Tf {it[0]} {it[1]} Td ({it[2]}) Tj ET" for it in items)
-        objs.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 {bold} 0 R >> >> /Contents {5 + 2 * i} 0 R >>")
+        objs.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 {bold} 0 R >> >> /Contents {5 + 2 * i} 0 R{annots(i + 1)} >>")
         objs.append(f"<< /Length {len(body)} >>\nstream\n{body}\nendstream")
     objs += objs_tail
+    for _page, rect, uri, to_page in links:
+        target = f"/A << /S /URI /URI ({uri}) >>" if uri is not None else f"/Dest [{4 + 2 * (to_page - 1)} 0 R /Fit]"
+        objs.append(f"<< /Type /Annot /Subtype /Link /Rect [{' '.join(map(str, rect))}] {target} >>")
     if outline:
         root = len(objs) + 1
         nodes = [{"item": it, "n": root + 1 + i, "parent": root, "kids": []} for i, it in enumerate(outline)]

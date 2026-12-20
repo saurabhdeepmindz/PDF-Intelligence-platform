@@ -3514,6 +3514,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-252",
+   "kind": "decision",
+   "title": "S93 = US-EXT01-006: links are listed with their scheme and never opened; unsafe schemes are flagged, not removed",
+   "detail": "Product owner to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "EXT",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

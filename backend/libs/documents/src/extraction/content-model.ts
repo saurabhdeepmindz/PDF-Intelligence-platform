@@ -22,7 +22,7 @@
  */
 
 
-export const ENGINE = 'native-light-5';
+export const ENGINE = 'native-light-6';
 /** The unit and the origin of every position, so that any viewer can place a highlight exactly. */
 export const POSITION_UNIT = 'pt';
 export const POSITION_ORIGIN = 'top-left';
@@ -40,8 +40,13 @@ export interface OutlineItem { title: string; level: number; page: number }
 export interface TagHeading { role: string; level: number; page: number; title?: string }
 /** What the file says about its own structure: the bookmarks, or failing that the tagged headings, or nothing. */
 export interface OutlineInfo { source: 'bookmarks' | 'tags' | 'none'; items: OutlineItem[]; tagged: boolean; tagHeadings: TagHeading[] }
+/**
+ * A link or reference, with the page and the place of the text it is attached to. An external link names its address and scheme and is never opened; an internal link names the page it leads to;
+ * a footnote anchor carries the text of its note.
+ */
+export interface LinkItem { kind: 'external' | 'internal' | 'footnote'; page: number; bbox: BoundingBox; text: string; target: string | null; targetPage?: number; scheme?: string }
 /** What belongs to the whole document and not to a page. */
-export interface ContentExtras { outline?: OutlineInfo }
+export interface ContentExtras { outline?: OutlineInfo; links?: LinkItem[] }
 export interface ExtractedPages { engine: string; pages: PageContent[]; extras?: ContentExtras }
 
 /** The engine that reads the text and its places from the bytes of a PDF. Another engine can replace the light reader; only this shape is relied on. */
