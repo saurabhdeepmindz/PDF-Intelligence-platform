@@ -53,6 +53,11 @@ export type { VersionLink } from './policies/version-linkage-for-dependent-data.
 export type { VersionAdded } from './services/version-management.service';
 export { PrismaVersionManagementRepository } from './repositories/version-management';
 export type { VersionManagementRepository, VersionRow } from './repositories/version-management';
+export { SoftDeleteRestoreService } from './services/soft-delete-restore.service';
+export type { RestoreWindowPort, RestoredView, BinView, BinCleanReport } from './services/soft-delete-restore.service';
+export { PrismaSoftDeleteRestoreRepository } from './repositories/soft-delete-restore';
+export type { SoftDeleteRestoreRepository, BinnedDocument } from './repositories/soft-delete-restore';
+export { InMemoryBin } from './testing/in-memory-bin';
 export { RetentionLegalHoldService } from './services/retention-legal-hold.service';
 export type { HoldView, DueView, PurgeReport, RetentionSettingPort } from './services/retention-legal-hold.service';
 export { PrismaRetentionLegalHoldRepository } from './repositories/retention-legal-hold';

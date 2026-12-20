@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 130 rows (43 pending, 87 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 132 rows (44 pending, 88 suggested).
 
 ## Design decisions
 
@@ -91,6 +91,8 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-237 | {blue}S84 = US-DOC01-008: retention counts from first storage using the tenant setting document_retention_years (default 7); hold roles A2 and A4; a held document is never deleted or purged{/blue} | Suggested |  |  | G1-09 | KCHSL |  |
 | DEC-238 | S84: a route for the list of documents due for purge and the schedule of the purge run are not in the contract | Pending |  |  | G1-09 | Product owner |  |
 | DEC-239 | {blue}S84: new error code LEGAL_HOLD (409) on the delete route{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-240 | {blue}S85 = US-DOC01-009: restore window is the tenant setting restore_window_days (default 30); a restored document returns to its earlier state; restore needs documents:delete (A1, A2, A4){/blue} | Suggested |  |  | G1-09 | KCHSL |  |
+| DEC-241 | S85: a route for the recycle-bin list and for 'Remove for good', and the schedule of the clean-up, are not in the contract | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

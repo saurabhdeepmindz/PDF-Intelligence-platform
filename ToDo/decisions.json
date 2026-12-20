@@ -3346,6 +3346,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-240",
+   "kind": "decision",
+   "title": "S85 = US-DOC01-009: restore window is the tenant setting restore_window_days (default 30); a restored document returns to its earlier state; restore needs documents:delete (A1, A2, A4)",
+   "detail": "KCHSL to confirm the window and the roles",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "DOC",
+   "owner": "KCHSL",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-241",
+   "kind": "decision",
+   "title": "S85: a route for the recycle-bin list and for 'Remove for good', and the schedule of the clean-up, are not in the contract",
+   "detail": "Product owner to approve",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "DOC",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

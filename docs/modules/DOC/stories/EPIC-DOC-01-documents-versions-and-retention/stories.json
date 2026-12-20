@@ -312,13 +312,13 @@
      "A repeat of the same write with the same key returns the first result (FR-151)."
     ],
     [
-     "body",
-     "object",
-     "Yes",
-     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+     "comment",
+     "string (body)",
+     "No",
+     "A note kept with the restore, 1 to 500 characters. Other fields are refused."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. Body: the standard envelope with data (document_id, lifecycle_state, restored_at). The document shows again in every list in the state it had before the delete (a Draft when no earlier state is recorded).",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -333,6 +333,10 @@
      "The record does not exist for this tenant"
     ],
     [
+     "RESTORE_WINDOW_OVER (422)",
+     "The restore window after the delete has ended"
+    ],
+    [
      "VALIDATION_FAILED (422)",
      "A field is missing, has the wrong type, length or format"
     ],
@@ -345,7 +349,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R2."
+   "notes": "Right documents:delete. Roles A1, A2, A4 (suggested). The window is the tenant setting restore_window_days (default 30, suggested). A repeat with the same Idempotency-Key gives the first result; a document that is not in the bin answers NOT_FOUND. Contract draft v1.0.0-draft.1; release R1."
   },
   {
    "id": "API-DOC-12",

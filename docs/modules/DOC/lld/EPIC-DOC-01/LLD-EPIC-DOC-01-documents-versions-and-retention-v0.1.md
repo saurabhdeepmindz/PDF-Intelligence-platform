@@ -632,3 +632,13 @@ Story US-DOC01-008 added the retention policy, the retention store, the service 
 | policies/retention-legal-hold | Purge day, look-ahead cutoff, hold roles, rules | AC-DOC-24 |
 | RetentionLegalHoldRepository | Hold, release, due list, purge only while no hold stands | AC-DOC-24 |
 | RetentionLegalHoldService | API-DOC-15, API-DOC-16, due list, purge run; every hold, release and purge audited | AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04 |
+
+### 13.7 Release R43, Sprint S85; 14 Dec 2026
+
+Story US-DOC01-009 added the recycle-bin policy, store, service and the restore route.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| policies/soft-delete-restore | Restore deadline and window test, clean-up cutoff, state after restore | AC-DOC-25 |
+| SoftDeleteRestoreRepository | Bin list, find with earlier state, restore with record, expired documents (never on hold) | AC-DOC-26, AC-DOC-27 |
+| SoftDeleteRestoreService | API-DOC-10, bin view, clean-up run; restore and removal audited | AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04 |

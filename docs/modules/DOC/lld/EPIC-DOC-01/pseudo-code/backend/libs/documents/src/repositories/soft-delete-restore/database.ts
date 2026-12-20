@@ -1,105 +1,70 @@
 /**
  * @file    database.ts
- * @module  EPIC-DOC-01 Document repository, versions, retention and recycle bin
+ * @module  EPIC-DOC-01 Documents, versions and retention
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * The recycle-bin store on the database. In plain words: every read names the tenant; a deleted document keeps its row, so a restore only clears the delete mark and writes its record, both in one transaction or not at all.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-DOC-01-documents-versions-and-retention-v0.1.md
  * @lld-file      docs/modules/DOC/lld/EPIC-DOC-01/LLD-EPIC-DOC-01-documents-versions-and-retention-v0.1.md
  * @pseudo-source docs/modules/DOC/lld/EPIC-DOC-01/pseudo-code/backend/libs/documents/src/repositories/soft-delete-restore/database.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-DOC01-009
- * @subtask ST-DOC01-009-BE-03
- */
-
-/**
- * SoftDeleteRestoreRepository
- * The only code that touches PostgreSQL for these records.
- * In plain words: this reads and saves the records and nothing else does.
- *
- * @rtm      epic EPIC-DOC-01; stories US-DOC01-009; workflows W4, W5; frd FR-023.1, FR-023.2, FR-023.3, FR-023.4; contracts none
  * @story    US-DOC01-009
+ * @ac       AC-DOC-25, AC-DOC-26, AC-DOC-27, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04
  * @contract none
- * @ac       AC-DOC-25, AC-DOC-26, AC-DOC-27, AC-SEC-TADM-24-01, AC-SEC-TADM-24-02, AC-SEC-TADM-24-03, AC-SEC-TADM-24-04
+ * @subtask  ST-DOC01-009-BE-03
  */
-export class SoftDeleteRestoreRepository {
-  /**
-   * Find.
-   * In plain words: this reads and saves the records and nothing else does; this step is "find".
-   *
-   * @story    US-DOC01-009
-   * @subtask  ST-DOC01-009-BE-03
-   * @contract none
-   * @ac       AC-DOC-25, AC-DOC-26, AC-DOC-27
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  find(input: unknown): unknown {
-    // TODO: Read one row; the tenant filter is added by the base repository
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+
+
+import type { PrismaClient } from '@pdf/db';
+import type { LifecycleState } from '../../policies/document-lifecycle-states.policy';
+import { LIFECYCLE_STATES } from '../../policies/document-lifecycle-states.policy';
+import type { LifecycleEvent } from '../document-lifecycle-states';
+import type { BinnedDocument, SoftDeleteRestoreRepository } from './contract';
+import type { DueDocument } from '../retention-legal-hold';
+
+const known = (s: string | undefined): LifecycleState | undefined => LIFECYCLE_STATES.find((x) => x === s);
+
+export class PrismaSoftDeleteRestoreRepository implements SoftDeleteRestoreRepository {
+  constructor(private readonly db: PrismaClient) {}
+
+  /** The state a document had when it was deleted: the `from` of its latest move to Deleted. */
+  private async before(tenantId: string, documentId: string): Promise<LifecycleState | undefined> {
+    const e = await this.db.documentLifecycleEvent.findFirst({ where: { tenantId, documentId, toState: 'Deleted' }, orderBy: [{ at: 'desc' }, { id: 'desc' }], select: { fromState: true } });
+    return known(e?.fromState);
   }
 
-  /**
-   * List.
-   * In plain words: this reads and saves the records and nothing else does; this step is "list".
-   *
-   * @story    US-DOC01-009
-   * @subtask  ST-DOC01-009-BE-03
-   * @contract API-DOC-06
-   * @ac       AC-DOC-25, AC-DOC-26, AC-DOC-27
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  list(input: unknown): unknown {
-    // TODO: Read a page of rows of this tenant only; stable order; cursor
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+  async binned(tenantId: string, limit: number): Promise<BinnedDocument[]> {
+    const rows = await this.db.document.findMany({ where: { tenantId, deletedAt: { not: null } }, orderBy: [{ deletedAt: 'desc' }, { id: 'asc' }], take: limit, select: { id: true, title: true, deletedAt: true } });
+    return Promise.all(rows.map(async (r) => ({ id: r.id, title: r.title, deletedAt: r.deletedAt as Date, before: await this.before(tenantId, r.id) })));
   }
 
-  /**
-   * Save.
-   * In plain words: this reads and saves the records and nothing else does; this step is "save".
-   *
-   * @story    US-DOC01-009
-   * @subtask  ST-DOC01-009-BE-03
-   * @contract none
-   * @ac       AC-DOC-25, AC-DOC-26, AC-DOC-27
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  save(input: unknown): unknown {
-    // TODO: Write the row inside the caller's transaction; return the saved row
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+  async find(tenantId: string, documentId: string): Promise<BinnedDocument | undefined> {
+    const r = await this.db.document.findFirst({ where: { id: documentId, tenantId, deletedAt: { not: null } }, select: { id: true, title: true, deletedAt: true } });
+    return r ? { id: r.id, title: r.title, deletedAt: r.deletedAt as Date, before: await this.before(tenantId, r.id) } : undefined;
   }
 
-  /**
-   * Remove.
-   * In plain words: this reads and saves the records and nothing else does; this step is "remove".
-   *
-   * @story    US-DOC01-009
-   * @subtask  ST-DOC01-009-BE-03
-   * @contract none
-   * @ac       AC-DOC-25, AC-DOC-26, AC-DOC-27
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  remove(input: unknown): unknown {
-    // TODO: Mark the row removed (soft delete) in the caller's transaction
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+  async restore(tenantId: string, documentId: string, to: LifecycleState, actorId: string, comment?: string): Promise<LifecycleEvent | undefined> {
+    return this.db.$transaction(async (tx) => {
+      const now = new Date();
+      const done = await tx.document.updateMany({ where: { id: documentId, tenantId, deletedAt: { not: null } }, data: { deletedAt: null, lifecycleState: to, updatedAt: now } });
+      if (done.count === 0) return undefined;
+      const e = await tx.documentLifecycleEvent.create({ data: { tenantId, documentId, fromState: 'Deleted', toState: to, comment: comment ?? 'Restored from the recycle bin', actorId, at: now } });
+      return { documentId, tenantId, from: 'Deleted' as const, to, comment: e.comment ?? undefined, actorId, at: e.at };
+    });
   }
 
+  async expired(tenantId: string, deletedOnOrBefore: Date, limit: number): Promise<DueDocument[]> {
+    const rows = await this.db.document.findMany({
+      where: { tenantId, deletedAt: { not: null, lte: deletedOnOrBefore }, legalHoldAt: null }, orderBy: [{ deletedAt: 'asc' }, { id: 'asc' }], take: limit,
+      select: { id: true, title: true, createdAt: true, storageKey: true, repairedStorageKey: true, versions: { select: { storageKey: true, repairedStorageKey: true } } },
+    });
+    return rows.map((r) => ({ id: r.id, title: r.title, createdAt: r.createdAt, storageKeys: [...new Set([r.storageKey, r.repairedStorageKey, ...r.versions.flatMap((v) => [v.storageKey, v.repairedStorageKey])].filter((k): k is string => !!k))] }));
+  }
 }

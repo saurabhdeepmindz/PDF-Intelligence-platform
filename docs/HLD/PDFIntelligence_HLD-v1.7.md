@@ -2383,6 +2383,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-235 | Suggested | {blue}S83 = US-DOC01-007: six lifecycle states with default moves and roles (A4 publishes and archives; A2/A4 approve; deleted has no way out here){/blue} | KCHSL |
 | DEC-237 | Suggested | {blue}S84 = US-DOC01-008: retention counts from first storage using the tenant setting document_retention_years (default 7); hold roles A2 and A4; a held document is never deleted or purged{/blue} | KCHSL |
 | DEC-239 | Suggested | {blue}S84: new error code LEGAL_HOLD (409) on the delete route{/blue} | Product owner |
+| DEC-240 | Suggested | {blue}S85 = US-DOC01-009: restore window is the tenant setting restore_window_days (default 30); a restored document returns to its earlier state; restore needs documents:delete (A1, A2, A4){/blue} | KCHSL |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |
@@ -2406,6 +2407,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-219 | Pending | S69 = US-OPS01-001: split by bookmarks and by detected sections is not offered until the worker can read the outline and structure | Product owner |
 | DEC-236 | Pending | S83: routes to move a document between review, approved, published and archived are not in the contract | Product owner |
 | DEC-238 | Pending | S84: a route for the list of documents due for purge and the schedule of the purge run are not in the contract | Product owner |
+| DEC-241 | Pending | S85: a route for the recycle-bin list and for 'Remove for good', and the schedule of the clean-up, are not in the contract | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

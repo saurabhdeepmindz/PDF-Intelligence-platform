@@ -96,7 +96,7 @@ describeWithDatabase('PrismaDocumentLifecycleStatesRepository', () => {
   it('two moves at the same time give one winner', async () => {
     const d = await docs.save(doc(t1, 6));
     const r = await Promise.allSettled([repo.move(t1, d.id, 'Draft', 'In Review', actor), repo.move(t1, d.id, 'Draft', 'Deleted', actor)]);
-    expect(r.filter((x) => x.status === 'fulfilled')).toHaveLength(1);
+    expect(r.filter((x) => x.status === 'fulfilled' && x.value !== undefined)).toHaveLength(1);
     expect(await db.documentLifecycleEvent.count({ where: { documentId: d.id } })).toBe(1);
   });
 });

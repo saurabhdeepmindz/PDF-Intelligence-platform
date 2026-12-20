@@ -1,105 +1,41 @@
 /**
  * @file    contract.ts
- * @module  EPIC-DOC-01 Document repository, versions, retention and recycle bin
+ * @module  EPIC-DOC-01 Documents, versions and retention
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * What the recycle-bin store offers. In plain words: read the deleted documents of a tenant, find one with the state it had, bring it back with its record, and find those whose window has ended.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-DOC-01-documents-versions-and-retention-v0.1.md
  * @lld-file      docs/modules/DOC/lld/EPIC-DOC-01/LLD-EPIC-DOC-01-documents-versions-and-retention-v0.1.md
  * @pseudo-source docs/modules/DOC/lld/EPIC-DOC-01/pseudo-code/backend/libs/documents/src/repositories/soft-delete-restore/contract.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-DOC01-009
- * @subtask ST-DOC01-009-BE-03
- */
-
-/**
- * SoftDeleteRestoreRepository
- * The only code that touches PostgreSQL for these records.
- * In plain words: this reads and saves the records and nothing else does.
- *
- * @rtm      epic EPIC-DOC-01; stories US-DOC01-009; workflows W4, W5; frd FR-023.1, FR-023.2, FR-023.3, FR-023.4; contracts none
  * @story    US-DOC01-009
+ * @ac       AC-DOC-25, AC-DOC-26, AC-DOC-27, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04
  * @contract none
- * @ac       AC-DOC-25, AC-DOC-26, AC-DOC-27, AC-SEC-TADM-24-01, AC-SEC-TADM-24-02, AC-SEC-TADM-24-03, AC-SEC-TADM-24-04
+ * @subtask  ST-DOC01-009-BE-03
  */
-export class SoftDeleteRestoreRepository {
-  /**
-   * Find.
-   * In plain words: this reads and saves the records and nothing else does; this step is "find".
-   *
-   * @story    US-DOC01-009
-   * @subtask  ST-DOC01-009-BE-03
-   * @contract none
-   * @ac       AC-DOC-25, AC-DOC-26, AC-DOC-27
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  find(input: unknown): unknown {
-    // TODO: Read one row; the tenant filter is added by the base repository
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * List.
-   * In plain words: this reads and saves the records and nothing else does; this step is "list".
-   *
-   * @story    US-DOC01-009
-   * @subtask  ST-DOC01-009-BE-03
-   * @contract API-DOC-06
-   * @ac       AC-DOC-25, AC-DOC-26, AC-DOC-27
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  list(input: unknown): unknown {
-    // TODO: Read a page of rows of this tenant only; stable order; cursor
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * Save.
-   * In plain words: this reads and saves the records and nothing else does; this step is "save".
-   *
-   * @story    US-DOC01-009
-   * @subtask  ST-DOC01-009-BE-03
-   * @contract none
-   * @ac       AC-DOC-25, AC-DOC-26, AC-DOC-27
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  save(input: unknown): unknown {
-    // TODO: Write the row inside the caller's transaction; return the saved row
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+import type { LifecycleState } from '../../policies/document-lifecycle-states.policy';
+import type { LifecycleEvent } from '../document-lifecycle-states';
+import type { DueDocument } from '../retention-legal-hold';
 
-  /**
-   * Remove.
-   * In plain words: this reads and saves the records and nothing else does; this step is "remove".
-   *
-   * @story    US-DOC01-009
-   * @subtask  ST-DOC01-009-BE-03
-   * @contract none
-   * @ac       AC-DOC-25, AC-DOC-26, AC-DOC-27
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  remove(input: unknown): unknown {
-    // TODO: Mark the row removed (soft delete) in the caller's transaction
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+/** A deleted document as the recycle bin shows it. */
+export interface BinnedDocument { id: string; title: string; deletedAt: Date; before: LifecycleState | undefined }
 
+export interface SoftDeleteRestoreRepository {
+  /** The deleted documents of this tenant, the latest delete first. */
+  binned(tenantId: string, limit: number): Promise<BinnedDocument[]>;
+  /** One deleted document; undefined when the tenant has none with this identifier (or it was never deleted). */
+  find(tenantId: string, documentId: string): Promise<BinnedDocument | undefined>;
+  /** Brings the document back in the given state and writes the record in one step. Undefined when it is not in the bin (any more). */
+  restore(tenantId: string, documentId: string, to: LifecycleState, actorId: string, comment?: string): Promise<LifecycleEvent | undefined>;
+  /** The deleted documents of this tenant that were deleted on or before the date and are not on hold, with every file they own. */
+  expired(tenantId: string, deletedOnOrBefore: Date, limit: number): Promise<DueDocument[]>;
 }

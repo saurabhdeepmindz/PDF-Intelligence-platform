@@ -6430,12 +6430,12 @@
           "Documents"
         ],
         "summary": "Restore a deleted document",
-        "description": "In plain words: restore a deleted document. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Restores a deleted document from the recycle bin, in the state it had before the delete (a Draft when none is recorded). Allowed until the tenant's restore window (restore_window_days, default 30) after the delete has ended; then the answer is 422 RESTORE_WINDOW_OVER. A document that is not in the bin answers 404. The body may carry comment (1 to 500 characters); other fields are refused. A repeat with the same Idempotency-Key returns the first result. The right documents:delete is needed.",
         "x-contract-id": "API-DOC-10",
         "x-frd": [
           "FR-023"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R2",
         "x-screens": [
           "WF-24"
@@ -6461,11 +6461,34 @@
         ],
         "responses": {
           "200": {
-            "description": "OK.",
+            "description": "OK. The document is restored.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope"
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "document_id": {
+                          "type": "string"
+                        },
+                        "lifecycle_state": {
+                          "type": "string",
+                          "enum": [
+                            "Draft",
+                            "In Review",
+                            "Approved",
+                            "Published",
+                            "Archived"
+                          ]
+                        },
+                        "restored_at": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -6487,6 +6510,24 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "comment": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
           }
         }
       }
