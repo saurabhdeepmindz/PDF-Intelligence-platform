@@ -51,6 +51,7 @@ export class LayoutAnalysisDto {
         tagged_headings: v.outline.tagHeadings.map((h) => ({ role: h.role, level: h.level, page: h.page, title: h.title ?? null })),
       },
       properties: propertiesOf(v.properties),
+      formulae: v.formulae.map((f) => ({ page: f.page, bbox: f.bbox, text: f.text, latex: f.latex, structure: f.structure, confidence: f.confidence, needs_review: f.needsReview, reason: f.reason })),
       links: v.links.map((l) => ({ kind: l.kind, page: l.page, bbox: l.bbox, text: l.text, target: l.target, target_page: l.targetPage ?? null, scheme: l.scheme ?? null })),
       styles: v.styles.map((s) => ({ typeface: s.typeface, size: s.size, bold: s.bold, italic: s.italic, color: s.color, characters: s.characters })),
     };

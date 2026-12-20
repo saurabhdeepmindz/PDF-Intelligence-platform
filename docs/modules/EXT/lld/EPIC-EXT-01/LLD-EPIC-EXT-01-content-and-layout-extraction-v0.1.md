@@ -553,3 +553,12 @@ Story US-EXT01-008 added the ToUnicode reader, the script module and right-to-le
 | extraction/to-unicode | Code tables of fonts (bfchar, bfrange) | AC-EXT-29 |
 | extraction/script-language | Script, language, direction, character width | AC-EXT-29, AC-EXT-31 |
 | extraction/native-pdf-reader | Right-to-left line ordering, script per block | AC-EXT-30, AC-EXT-32 |
+
+### 14.9 Release R46, Sprint S96; 14 Dec 2026
+
+Story US-EXT01-009 added the formula reader and the drawn bars of the interpreter.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| extraction/formula-reader | Powers, indices, fractions, signs, confidence and review | AC-EXT-33, AC-EXT-34, AC-EXT-35, AC-EXT-36 |
+| extraction/content-stream | Rules (bars and lines) noted from the drawing operators | AC-EXT-34 |

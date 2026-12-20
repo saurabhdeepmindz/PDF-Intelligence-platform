@@ -2393,6 +2393,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-252 | Suggested | {blue}S93 = US-EXT01-006: links are listed with their scheme and never opened; unsafe schemes are flagged, not removed{/blue} | Product owner |
 | DEC-253 | Suggested | {blue}S94 = US-EXT01-007: properties shown on the layout route, 'not available' when missing; saving them into the document metadata catalogue awaits the product owner{/blue} | Product owner |
 | DEC-254 | Suggested | {blue}S95 = US-EXT01-008: language is named only when the script alone says it; a language detection engine is a later choice{/blue} | Product owner |
+| DEC-255 | Suggested | {blue}S96 = US-EXT01-009: formulae on the layout route in a LaTeX-style form; review below 0.7 confidence with no guessed form{/blue} | Product owner |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |

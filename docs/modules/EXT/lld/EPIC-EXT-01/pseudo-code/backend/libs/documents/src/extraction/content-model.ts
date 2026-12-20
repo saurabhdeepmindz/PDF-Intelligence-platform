@@ -22,7 +22,7 @@
  */
 
 
-export const ENGINE = 'native-light-8';
+export const ENGINE = 'native-light-9';
 /** The unit and the origin of every position, so that any viewer can place a highlight exactly. */
 export const POSITION_UNIT = 'pt';
 export const POSITION_ORIGIN = 'top-left';
@@ -52,7 +52,12 @@ export interface LinkItem { kind: 'external' | 'internal' | 'footnote'; page: nu
  */
 export interface DocumentProperties { title: string | null; author: string | null; subject: string | null; keywords: string | null; creator: string | null; producer: string | null;
   created: string | null; modified: string | null; language: string | null; pdfVersion: string | null; pageSize: { width: number; height: number; unit: 'pt' } | null }
-export interface ContentExtras { outline?: OutlineInfo; links?: LinkItem[]; properties?: DocumentProperties }
+/**
+ * A formula found on a page, with its place. `text` is the characters as read; `latex` keeps the structure (powers, indices, fractions) and is null when the formula could not be read with
+ * confidence: it is then marked for review and not guessed.
+ */
+export interface FormulaItem { page: number; bbox: BoundingBox; text: string; latex: string | null; structure: string[]; confidence: number; needsReview: boolean; reason: string | null }
+export interface ContentExtras { outline?: OutlineInfo; links?: LinkItem[]; properties?: DocumentProperties; formulae?: FormulaItem[] }
 export interface ExtractedPages { engine: string; pages: PageContent[]; extras?: ContentExtras }
 
 /** The engine that reads the text and its places from the bytes of a PDF. Another engine can replace the light reader; only this shape is relied on. */

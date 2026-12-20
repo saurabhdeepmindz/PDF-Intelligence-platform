@@ -3556,6 +3556,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-255",
+   "kind": "decision",
+   "title": "S96 = US-EXT01-009: formulae on the layout route in a LaTeX-style form; review below 0.7 confidence with no guessed form",
+   "detail": "Product owner to confirm; KCHSL to say which formulae matter",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "EXT",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

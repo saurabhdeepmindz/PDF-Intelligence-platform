@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 144 rows (48 pending, 96 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 145 rows (48 pending, 97 suggested).
 
 ## Design decisions
 
@@ -105,6 +105,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-252 | {blue}S93 = US-EXT01-006: links are listed with their scheme and never opened; unsafe schemes are flagged, not removed{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-253 | {blue}S94 = US-EXT01-007: properties shown on the layout route, 'not available' when missing; saving them into the document metadata catalogue awaits the product owner{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-254 | {blue}S95 = US-EXT01-008: language is named only when the script alone says it; a language detection engine is a later choice{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-255 | {blue}S96 = US-EXT01-009: formulae on the layout route in a LaTeX-style form; review below 0.7 confidence with no guessed form{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

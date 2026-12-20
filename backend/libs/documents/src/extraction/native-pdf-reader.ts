@@ -27,13 +27,14 @@ import { destinationResolver } from './destinations';
 import { footnoteLinks } from './footnote-links';
 import { readLinks } from './link-reader';
 import { readOutline } from './outline-reader';
+import { readFormulae } from './formula-reader';
 import { readProperties } from './properties-reader';
 import { decodeWith, parseToUnicode } from './to-unicode';
 import type { CharacterMap } from './to-unicode';
 import { directionOf, languageOf, scriptOf } from './script-language';
 import type { Run } from './content-stream';
 import { ENGINE, ContentUnreadable } from './content-model';
-import type { ContentExtractorPort, ExtractedPages, FontSignals, LinkItem, PageContent, TextBlock } from './content-model';
+import type { ContentExtractorPort, ExtractedPages, FontSignals, FormulaItem, LinkItem, PageContent, TextBlock } from './content-model';
 import { catalogOf, decoded, readObjects, refs, value } from './pdf-objects';
 import type { PdfObject } from './pdf-objects';
 
@@ -111,9 +112,9 @@ export class NativePdfReader implements ContentExtractorPort {
     const refsOfPages = this.pageList(objects, text).slice(0, MAX_PAGES);
     const nums = refsOfPages.map((p) => p.obj.num);
     const resolve = destinationResolver(objects, catalogOf(objects, text)?.dict ?? '', nums);
-    const links: LinkItem[] = [];
-    const pages = refsOfPages.map((p, i) => this.page(objects, p, i + 1, resolve, links));
-    return { engine: ENGINE, pages, extras: { outline: readOutline(objects, text, nums), links, properties: readProperties(objects, text, pages[0]) } };
+    const links: LinkItem[] = [], formulae: FormulaItem[] = [];
+    const pages = refsOfPages.map((p, i) => this.page(objects, p, i + 1, resolve, links, formulae));
+    return { engine: ENGINE, pages, extras: { outline: readOutline(objects, text, nums), links, properties: readProperties(objects, text, pages[0]), formulae } };
   }
 
   private pageList(objects: Map<number, PdfObject>, text: string): PageRef[] {
@@ -151,7 +152,7 @@ export class NativePdfReader implements ContentExtractorPort {
     return r ? objects.get(Number(r[1]))?.dict ?? '' : v ?? '';
   }
 
-  private page(objects: Map<number, PdfObject>, p: PageRef, number: number, resolve: (dest: string | undefined) => number, links: LinkItem[]): PageContent {
+  private page(objects: Map<number, PdfObject>, p: PageRef, number: number, resolve: (dest: string | undefined) => number, links: LinkItem[], formulae: FormulaItem[]): PageContent {
     const box = (/\[([^\]]*)\]/.exec(this.resolve(objects, p.inherited.box))?.[1] ?? '0 0 612 792').trim().split(/\s+/).map(Number);
     const ok = box.length === 4 && box.every(Number.isFinite);
     const [x0, y0, x1, y1] = ok ? box : [0, 0, 612, 792];
@@ -186,12 +187,13 @@ export class NativePdfReader implements ContentExtractorPort {
       for (const ch of raw) { const c = ch.charCodeAt(0); out += c < 32 && c !== 9 ? '' : (WIN_ANSI[c] ?? ch); }
       return out;
     };
-    const { runs, unread } = interpret(content, decode);
+    const { runs, unread, rules } = interpret(content, decode);
     if (unread.size) reasons.push(`part of the text uses a font encoding that the light reader cannot decode (${[...unread].slice(0, 3).join(', ')})`);
     const [left, bottom] = [Math.min(x0, x1), Math.min(y0, y1)];
     const page: PageContent = { page: number, width, height, blocks: blocksOf(runs, height, left, bottom, (f) => this.info(objects, fonts.get(f))) };
     links.push(...readLinks(objects, p.obj.dict, number, { height, left, bottom }, runs, resolve), ...footnoteLinks(number, runs, page.blocks, height, left, bottom));
     if (reasons.length) page.unreadable = reasons.join('; ');
+    formulae.push(...readFormulae(number, runs, rules, height, left, bottom, reasons.length > 0));
     return page;
   }
 }

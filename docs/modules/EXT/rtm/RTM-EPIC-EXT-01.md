@@ -4,7 +4,7 @@ Built 2026-12-20 by `build_rtm.py` v1.1 (skill maintain-rtm). Do not edit by han
 
 ## Summary
 
-**40 rows: 33 Done - no workflow test, 7 In progress · open defects: 4 S3, 1 S4.** LLD used: `LLD-EPIC-EXT-01-content-and-layout-extraction-v0.1.md`.
+**40 rows: 37 Done - no workflow test, 3 In progress · open defects: 4 S3, 1 S4.** LLD used: `LLD-EPIC-EXT-01-content-and-layout-extraction-v0.1.md`.
 
 ## How to read
 
@@ -50,10 +50,10 @@ One row per FRD requirement and story. Status: Done, Done - no workflow test, In
 | FR-041.2 |  |  | EPIC-EXT-01 | W7 |  | US-EXT01-008 | BE | EXT01-008-A01, EXT01-008-A02, EXT01-008-A03, EXT01-008-A04 | - | LLD-EPIC-EXT-01-content-and-layout-extraction-v0.1.md | v0.1 | ST-EXT01-008-BE-01, ST-EXT01-008-BE-02, ST-EXT01-008-BE-03, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-EXT01-008-P01, TC-EXT01-008-P02, TC-EXT01-008-P03, TC-EXT01-008-P04 |  |  |  | R46 | S95 | ../../../releases/R46/sprints/S95/test-results/summary.md |  |  | Done - no workflow test |
 | FR-041.3 |  |  | EPIC-EXT-01 | W7 |  | US-EXT01-008 | BE | EXT01-008-A01, EXT01-008-A02, EXT01-008-A03, EXT01-008-A04 | - | LLD-EPIC-EXT-01-content-and-layout-extraction-v0.1.md | v0.1 | ST-EXT01-008-BE-01, ST-EXT01-008-BE-02, ST-EXT01-008-BE-03, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-EXT01-008-P01, TC-EXT01-008-P02, TC-EXT01-008-P03, TC-EXT01-008-P04 |  |  |  | R46 | S95 | ../../../releases/R46/sprints/S95/test-results/summary.md |  |  | Done - no workflow test |
 | FR-041.4 |  |  | EPIC-EXT-01 | W7 |  | US-EXT01-008 | BE | EXT01-008-A01, EXT01-008-A02, EXT01-008-A03, EXT01-008-A04 | - | LLD-EPIC-EXT-01-content-and-layout-extraction-v0.1.md | v0.1 | ST-EXT01-008-BE-01, ST-EXT01-008-BE-02, ST-EXT01-008-BE-03, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-EXT01-008-P01, TC-EXT01-008-P02, TC-EXT01-008-P03, TC-EXT01-008-P04 |  |  |  | R46 | S95 | ../../../releases/R46/sprints/S95/test-results/summary.md |  |  | Done - no workflow test |
-| FR-042.1 |  |  | EPIC-EXT-01 | W7 |  | US-EXT01-009 | BE | EXT01-009-A01, EXT01-009-A02, EXT01-009-A03, EXT01-009-A04 | - | LLD-EPIC-EXT-01-content-and-layout-extraction-v0.1.md | v0.1 | ST-EXT01-009-BE-01, ST-EXT01-009-BE-02, ST-EXT01-009-BE-03, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-EXT01-009-P01, TC-EXT01-009-P02, TC-EXT01-009-P03, TC-EXT01-009-P04 |  |  |  |  |  |  |  |  | In progress |
-| FR-042.2 |  |  | EPIC-EXT-01 | W7 |  | US-EXT01-009 | BE | EXT01-009-A01, EXT01-009-A02, EXT01-009-A03, EXT01-009-A04 | - | LLD-EPIC-EXT-01-content-and-layout-extraction-v0.1.md | v0.1 | ST-EXT01-009-BE-01, ST-EXT01-009-BE-02, ST-EXT01-009-BE-03, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-EXT01-009-P01, TC-EXT01-009-P02, TC-EXT01-009-P03, TC-EXT01-009-P04 |  |  |  |  |  |  |  |  | In progress |
-| FR-042.3 |  |  | EPIC-EXT-01 | W7 |  | US-EXT01-009 | BE | EXT01-009-A01, EXT01-009-A02, EXT01-009-A03, EXT01-009-A04 | - | LLD-EPIC-EXT-01-content-and-layout-extraction-v0.1.md | v0.1 | ST-EXT01-009-BE-01, ST-EXT01-009-BE-02, ST-EXT01-009-BE-03, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-EXT01-009-P01, TC-EXT01-009-P02, TC-EXT01-009-P03, TC-EXT01-009-P04 |  |  |  |  |  |  |  |  | In progress |
-| FR-042.4 |  |  | EPIC-EXT-01 | W7 |  | US-EXT01-009 | BE | EXT01-009-A01, EXT01-009-A02, EXT01-009-A03, EXT01-009-A04 | - | LLD-EPIC-EXT-01-content-and-layout-extraction-v0.1.md | v0.1 | ST-EXT01-009-BE-01, ST-EXT01-009-BE-02, ST-EXT01-009-BE-03, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-EXT01-009-P01, TC-EXT01-009-P02, TC-EXT01-009-P03, TC-EXT01-009-P04 |  |  |  |  |  |  |  |  | In progress |
+| FR-042.1 |  |  | EPIC-EXT-01 | W7 |  | US-EXT01-009 | BE | EXT01-009-A01, EXT01-009-A02, EXT01-009-A03, EXT01-009-A04 | - | LLD-EPIC-EXT-01-content-and-layout-extraction-v0.1.md | v0.1 | ST-EXT01-009-BE-01, ST-EXT01-009-BE-02, ST-EXT01-009-BE-03, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-EXT01-009-P01, TC-EXT01-009-P02, TC-EXT01-009-P03, TC-EXT01-009-P04 |  |  |  | R46 | S96 | ../../../releases/R46/sprints/S96/test-results/summary.md |  |  | Done - no workflow test |
+| FR-042.2 |  |  | EPIC-EXT-01 | W7 |  | US-EXT01-009 | BE | EXT01-009-A01, EXT01-009-A02, EXT01-009-A03, EXT01-009-A04 | - | LLD-EPIC-EXT-01-content-and-layout-extraction-v0.1.md | v0.1 | ST-EXT01-009-BE-01, ST-EXT01-009-BE-02, ST-EXT01-009-BE-03, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-EXT01-009-P01, TC-EXT01-009-P02, TC-EXT01-009-P03, TC-EXT01-009-P04 |  |  |  | R46 | S96 | ../../../releases/R46/sprints/S96/test-results/summary.md |  |  | Done - no workflow test |
+| FR-042.3 |  |  | EPIC-EXT-01 | W7 |  | US-EXT01-009 | BE | EXT01-009-A01, EXT01-009-A02, EXT01-009-A03, EXT01-009-A04 | - | LLD-EPIC-EXT-01-content-and-layout-extraction-v0.1.md | v0.1 | ST-EXT01-009-BE-01, ST-EXT01-009-BE-02, ST-EXT01-009-BE-03, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-EXT01-009-P01, TC-EXT01-009-P02, TC-EXT01-009-P03, TC-EXT01-009-P04 |  |  |  | R46 | S96 | ../../../releases/R46/sprints/S96/test-results/summary.md |  |  | Done - no workflow test |
+| FR-042.4 |  |  | EPIC-EXT-01 | W7 |  | US-EXT01-009 | BE | EXT01-009-A01, EXT01-009-A02, EXT01-009-A03, EXT01-009-A04 | - | LLD-EPIC-EXT-01-content-and-layout-extraction-v0.1.md | v0.1 | ST-EXT01-009-BE-01, ST-EXT01-009-BE-02, ST-EXT01-009-BE-03, ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03 | TC-EXT01-009-P01, TC-EXT01-009-P02, TC-EXT01-009-P03, TC-EXT01-009-P04 |  |  |  | R46 | S96 | ../../../releases/R46/sprints/S96/test-results/summary.md |  |  | Done - no workflow test |
 
 ## Gaps
 
@@ -65,10 +65,6 @@ One row per FRD requirement and story. Status: Done, Done - no workflow test, In
 - US-EXT01-006: no workflow test (WF-/IT- tag) for workflow W7
 - US-EXT01-007: no workflow test (WF-/IT- tag) for workflow W7
 - US-EXT01-008: no workflow test (WF-/IT- tag) for workflow W7
-- FR-042.1 / US-EXT01-009: no sprint, result
-- FR-042.2 / US-EXT01-009: no sprint, result
-- FR-042.3 / US-EXT01-009: no sprint, result
-- FR-042.4 / US-EXT01-009: no sprint, result
 - US-EXT01-009: no workflow test (WF-/IT- tag) for workflow W7
 - FR-034.1 / US-EXT01-010: no sprint, result
 - FR-034.2 / US-EXT01-010: no sprint, result

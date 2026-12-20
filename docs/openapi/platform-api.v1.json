@@ -4440,7 +4440,7 @@
           "Content and results"
         ],
         "summary": "Get layout, fonts and styles",
-        "description": "Gives the layout of a document: for each page its size, body size and number of columns, and the blocks in reading order (columns read one after the other under a block that spans them; headers first, footers last). Each block has its type (title, heading, paragraph, list, header, footer, footnote, caption), a confidence from 0 to 1 (needs_review under 0.7), its column, text, box and font. The styles used in the document are listed with their number of characters. The text is read once and shared with the text route. The right documents:read is needed; another tenant's document answers 404. The outline is what the file itself carries: its bookmarks (title, level, page), or failing that the headings of its tagged structure; a file with neither says so. Links and references: external addresses are listed with their scheme and never opened; links to a page of the same file name the page; footnote anchors carry the text of their note. Properties: author, title, dates (ISO 8601), producer, language, version and page size as the file says; a property the file does not carry reads \"not available\" and is never guessed.",
+        "description": "Gives the layout of a document: for each page its size, body size and number of columns, and the blocks in reading order (columns read one after the other under a block that spans them; headers first, footers last). Each block has its type (title, heading, paragraph, list, header, footer, footnote, caption), a confidence from 0 to 1 (needs_review under 0.7), its column, text, box and font. The styles used in the document are listed with their number of characters. The text is read once and shared with the text route. The right documents:read is needed; another tenant's document answers 404. The outline is what the file itself carries: its bookmarks (title, level, page), or failing that the headings of its tagged structure; a file with neither says so. Links and references: external addresses are listed with their scheme and never opened; links to a page of the same file name the page; footnote anchors carry the text of their note. Properties: author, title, dates (ISO 8601), producer, language, version and page size as the file says; a property the file does not carry reads \"not available\" and is never guessed. Formulae: powers, indices and fractions keep their structure; a formula that cannot be read with confidence is marked for review and not guessed.",
         "x-contract-id": "API-CNT-02",
         "x-frd": [
           "FR-035",
@@ -4810,6 +4810,53 @@
                             },
                             "page_size": {
                               "description": "width, height and unit pt of the first page, or \"not available\""
+                            }
+                          }
+                        },
+                        "formulae": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "page": {
+                                "type": "integer"
+                              },
+                              "bbox": {
+                                "type": "object"
+                              },
+                              "text": {
+                                "type": "string"
+                              },
+                              "latex": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "Structured form; null when the formula needs review"
+                              },
+                              "structure": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "enum": [
+                                    "power",
+                                    "index",
+                                    "fraction"
+                                  ]
+                                }
+                              },
+                              "confidence": {
+                                "type": "number"
+                              },
+                              "needs_review": {
+                                "type": "boolean"
+                              },
+                              "reason": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
                             }
                           }
                         }

@@ -25,7 +25,9 @@
 import { advanceOf } from './script-language';
 
 export interface Run { text: string; x: number; y: number; width: number; size: number; font: string; color: string; angle: number }
-export interface Interpreted { runs: Run[]; unread: Set<string> }
+/** A horizontal line or thin bar drawn on the page (a fraction bar, an underline, a table rule), in page units. */
+export interface Rule { x0: number; x1: number; y: number }
+export interface Interpreted { runs: Run[]; unread: Set<string>; rules: Rule[] }
 /** Turns the bytes of a text string into characters; undefined when the font cannot be decoded. */
 export type Decoder = (font: string, raw: string) => string | undefined;
 
@@ -80,9 +82,11 @@ function hex(h: string): string {
 
 /** Follows the text instructions of a page content. Positions are in the units of the page, from its bottom left corner. */
 export function interpret(content: string, decode: Decoder): Interpreted {
+  const rules: Rule[] = [], pending: Rule[] = [];
   const runs: Run[] = [], unread = new Set<string>(), stack: Matrix[] = [], colours: string[] = [];
   let ctm: Matrix = ID, tm: Matrix = ID, tlm: Matrix = ID, font = '', size = 0, leading = 0, scale = 1, colour = '#000000';
   let ops: Item[] = [];
+  let cur: Matrix | undefined;
   const num = (k: number): number => (typeof ops[k] === 'number' ? (ops[k] as number) : 0);
   const move = (tx: number, ty: number): void => { tlm = mul([1, 0, 0, 1, tx, ty], tlm); tm = tlm; };
   const show = (raw: string): void => {
@@ -121,6 +125,11 @@ export function interpret(content: string, decode: Decoder): Interpreted {
     else if (op === 'k') colour = cmyk(num(0), num(1), num(2), num(3));
     else if ((op === 'sc' || op === 'scn') && ops.length > 0 && ops.every((v) => typeof v === 'number')) colour = ops.length === 1 ? grey(num(0)) : ops.length === 3 ? rgb(num(0), num(1), num(2)) : ops.length === 4 ? cmyk(num(0), num(1), num(2), num(3)) : colour;
     else if (op === 'cm' && ops.length >= 6) ctm = mul(ops.slice(-6).map((v) => (typeof v === 'number' ? v : 0)) as Matrix, ctm);
+    else if (op === 're' && ops.length >= 4 && Math.abs(num(3)) <= 1.5 && Math.abs(num(2)) >= 5) { const p = [mul([1, 0, 0, 1, num(0), num(1)], ctm), mul([1, 0, 0, 1, num(0) + num(2), num(1)], ctm)]; pending.push({ x0: Math.min(p[0][4], p[1][4]), x1: Math.max(p[0][4], p[1][4]), y: p[0][5] + (num(3) * ctm[3]) / 2 }); }
+    else if (op === 'm') { cur = mul([1, 0, 0, 1, num(0), num(1)], ctm); }
+    else if (op === 'l' && cur) { const to = mul([1, 0, 0, 1, num(0), num(1)], ctm); if (Math.abs(to[5] - cur[5]) < 0.01 && Math.abs(to[4] - cur[4]) >= 5) pending.push({ x0: Math.min(cur[4], to[4]), x1: Math.max(cur[4], to[4]), y: to[5] }); cur = to; }
+    else if (['S', 's', 'f', 'F', 'f*', 'B', 'b'].includes(op)) { rules.push(...pending.splice(0).slice(0, 2000 - rules.length)); }
+    else if (op === 'n') pending.length = 0;
     else if (op === 'BT') { tm = ID; tlm = ID; }
     else if (op === 'Tf') { font = typeof ops[0] === 'string' ? ops[0].slice(1) : ''; size = num(1); }
     else if (op === 'TL') leading = num(0);
@@ -140,5 +149,5 @@ export function interpret(content: string, decode: Decoder): Interpreted {
     }
     ops = [];
   }
-  return { runs, unread };
+  return { runs, unread, rules };
 }

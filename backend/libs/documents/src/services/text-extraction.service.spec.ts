@@ -90,11 +90,11 @@ describe('getContentText (API-CNT-01)', () => {
   it('reads the file again when another engine is in place and keeps one row (the reading of the earlier engine is replaced)', async () => {
     const s = await build();
     await s.service.getContentText(TA, { document_id: s.id }, {});
-    const newer: ContentExtractorPort = { engine: 'native-light-9', extract: async () => ({ engine: 'native-light-9', pages: [{ page: 1, width: 10, height: 10, blocks: [] }] }) };
+    const newer: ContentExtractorPort = { engine: 'stand-in-newer-engine', extract: async () => ({ engine: 'stand-in-newer-engine', pages: [{ page: 1, width: 10, height: 10, blocks: [] }] }) };
     const again = new TextExtractionService(s.content, s.docs, { read: async () => buildPdf([{ items: [] }]) }, newer, { statusOf: async () => 'active' }, new RequestValidator(), { write: async (e: unknown) => { s.written.push(e as Record<string, unknown>); } });
-    expect((await again.getContentText(TA, { document_id: s.id }, {})).engine).toBe('native-light-9');
+    expect((await again.getContentText(TA, { document_id: s.id }, {})).engine).toBe('stand-in-newer-engine');
     expect(s.content.rows).toHaveLength(1);
-    expect(s.written.at(-1)).toMatchObject({ action: 'document.content_extracted', detail: { reread: true, engine: 'native-light-9' } });
+    expect(s.written.at(-1)).toMatchObject({ action: 'document.content_extracted', detail: { reread: true, engine: 'stand-in-newer-engine' } });
   });
   it('shows another tenant nothing: NOT_FOUND for a document it does not own, and no content is kept for it', async () => {
     const s = await build();
