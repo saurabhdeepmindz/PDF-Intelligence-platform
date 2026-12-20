@@ -15,7 +15,7 @@ from test_documents_versions_api import add
 from test_tenants_api import UNKNOWN_ID, assert_error
 
 
-def text_pdf(*pages):
+def text_pdf(*pages, outline=None):
     """A small PDF; each page is a list of (x, y, text) from the bottom left corner of an A4-like page."""
     objs = ["<< /Type /Catalog /Pages 2 0 R >>", f"<< /Type /Pages /Count {len(pages)} /Kids [{' '.join(f'{4 + 2 * i} 0 R' for i in range(len(pages)))}] >>",
             "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"]
@@ -26,6 +26,28 @@ def text_pdf(*pages):
         objs.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 {bold} 0 R >> >> /Contents {5 + 2 * i} 0 R >>")
         objs.append(f"<< /Length {len(body)} >>\nstream\n{body}\nendstream")
     objs += objs_tail
+    if outline:
+        root = len(objs) + 1
+        nodes = [{"item": it, "n": root + 1 + i, "parent": root, "kids": []} for i, it in enumerate(outline)]
+        top, stack = [], []
+        for nd in nodes:
+            while stack and stack[-1][0] >= nd["item"][1]:
+                stack.pop()
+            if stack:
+                nd["parent"] = stack[-1][1]
+                nodes[stack[-1][1] - root - 1]["kids"].append(nd["n"])
+            else:
+                top.append(nd["n"])
+            stack.append((nd["item"][1], nd["n"]))
+        objs.append(f"<< /Type /Outlines /First {top[0]} 0 R /Last {top[-1]} 0 R /Count {len(nodes)} >>")
+        for nd in nodes:
+            sibs = top if nd["parent"] == root else nodes[nd["parent"] - root - 1]["kids"]
+            at = sibs.index(nd["n"])
+            prev_ = f" /Prev {sibs[at - 1]} 0 R" if at > 0 else ""
+            next_ = f" /Next {sibs[at + 1]} 0 R" if at < len(sibs) - 1 else ""
+            kids = f" /First {nd['kids'][0]} 0 R /Last {nd['kids'][-1]} 0 R /Count {len(nd['kids'])}" if nd["kids"] else ""
+            objs.append(f"<< /Title ({nd['item'][0]}) /Parent {nd['parent']} 0 R{prev_}{next_}{kids} /Dest [{4 + 2 * (nd['item'][2] - 1)} 0 R /XYZ 0 842 0] >>")
+        objs[0] = f"<< /Type /Catalog /Pages 2 0 R /Outlines {root} 0 R >>"
     out = "%PDF-1.7\n" + "".join(f"{n + 1} 0 obj\n{o}\nendobj\n" for n, o in enumerate(objs)) + "trailer\n<< /Root 1 0 R >>\n%%EOF\n"
     return out.encode("latin1") + b"%" + uuid.uuid4().hex.encode()
 

@@ -515,3 +515,13 @@ Story US-EXT01-004 added the noise policy and rules, the remove_noise query on t
 | extraction/header-footer-noise-removal.policy | Zones, repeating texts, page numbers, turned and light watermarks | AC-EXT-14, AC-EXT-15 |
 | HeaderFooterNoiseRemovalRules | Splits the body from the removed list; the removal can be off | AC-EXT-16, AC-EXT-17 |
 | extraction/native-pdf-reader | Turned text alone in its block with its angle | AC-EXT-14 |
+
+### 14.5 Release R45, Sprint S92; 14 Dec 2026
+
+Story US-EXT01-005 added the outline reader and the extras of the extracted content (migration 20261221120000_extracted_content_extras), and the outline in the layout answer.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| extraction/outline-reader | Bookmarks with level and page, named targets, tagged headings, none | AC-EXT-18, AC-EXT-19, AC-EXT-20, AC-EXT-21 |
+| extracted_content.extras | Document-level results kept with the pages | AC-EXT-21 |
+| LayoutAnalysisService | Shows the outline | AC-EXT-18 |

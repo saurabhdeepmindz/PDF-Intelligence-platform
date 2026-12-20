@@ -35,6 +35,12 @@ export class LayoutAnalysisDto {
           font: { typeface: b.font.typeface, size: b.size, bold: b.font.bold, italic: b.font.italic, color: b.font.color },
         })),
       })),
+      outline: {
+        source: v.outline.source, tagged: v.outline.tagged,
+        message: v.outline.source === 'none' ? 'The file has no bookmarks and no tagged headings; detect the structure instead.' : null,
+        bookmarks: v.outline.items.map((i) => ({ title: i.title, level: i.level, page: i.page })),
+        tagged_headings: v.outline.tagHeadings.map((h) => ({ role: h.role, level: h.level, page: h.page, title: h.title ?? null })),
+      },
       styles: v.styles.map((s) => ({ typeface: s.typeface, size: s.size, bold: s.bold, italic: s.italic, color: s.color, characters: s.characters })),
     };
   }

@@ -44,7 +44,7 @@
      "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data: document_id, version, engine, position_unit (\"pt\"), position_origin (\"top-left\"), page_count, extracted_at, pages (page, width, height, body_size, columns, unreadable, blocks in reading order: block_id, type (title, heading, paragraph, list, header, footer, footnote, caption), confidence from 0 to 1, needs_review (true under 0.7), column (0 spans the columns, 1 and up are columns), text, bbox, font typeface, size, bold, italic, color) and styles (the looks used in the document with their number of characters, the most used first). Headers come first on a page and footers last.",
+   "response": "200 OK. Body: the standard envelope with data: document_id, version, engine, position_unit (\"pt\"), position_origin (\"top-left\"), page_count, extracted_at, pages (page, width, height, body_size, columns, unreadable, blocks in reading order: block_id, type (title, heading, paragraph, list, header, footer, footnote, caption), confidence from 0 to 1, needs_review (true under 0.7), column (0 spans the columns, 1 and up are columns), text, bbox, font typeface, size, bold, italic, color) outline (source: bookmarks, tags or none; message when none; bookmarks: title, level, page; tagged_headings: role, level, page, title) and styles (the looks used in the document with their number of characters, the most used first). Headers come first on a page and footers last.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -75,7 +75,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Right documents:read; roles A1, A2, A4, A5, A6. The text is read once and shared with API-CNT-01. {blue}Block types come from size, weight, position, repetition and patterns of the text; the thresholds (a header or footer in the top or bottom 6 percent of the page, a heading at 1.15 times the body size, a title at 1.5 times) are suggestions until checked on real documents.{/blue} Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": "Right documents:read; roles A1, A2, A4, A5, A6. The outline is what the file itself carries: its bookmarks, or failing that the headings of its tagged structure; a file with neither says so, so that the next step detects the structure. The text is read once and shared with API-CNT-01. {blue}Block types come from size, weight, position, repetition and patterns of the text; the thresholds (a header or footer in the top or bottom 6 percent of the page, a heading at 1.15 times the body size, a title at 1.5 times) are suggestions until checked on real documents.{/blue} Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
    "internal": true
   },
   {

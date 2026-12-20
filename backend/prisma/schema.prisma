@@ -872,6 +872,7 @@ model ExtractedContent {
   engine      String
   pageCount   Int      @map("page_count")
   pages       Json
+  extras      Json     @default("{}")
   extractedAt DateTime @default(now()) @map("extracted_at") @db.Timestamptz(6)
   tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
   document    Document @relation(fields: [documentId], references: [id], onDelete: Cascade)

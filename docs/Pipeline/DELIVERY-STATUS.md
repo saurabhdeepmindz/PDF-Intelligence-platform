@@ -10,12 +10,12 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 3) |
 | User stories in the plan | 263 |
-| User stories built | 98 |
-| User stories pending | 165 |
+| User stories built | 99 |
+| User stories pending | 164 |
 | Releases cut so far | 45 (R1 to R45) |
-| Sprints built so far | 90 (S01 to S91) |
+| Sprints built so far | 91 (S01 to S92) |
 | Stories per release so far | 2.2 |
-| Releases still to come (estimate) | about 76 at the same pace |
+| Releases still to come (estimate) | about 75 at the same pace |
 
 The estimate is stories pending divided by the pace so far. It is a guide, not a plan: security packs and client screens (built last) change the pace. Two sprints make a release.
 
@@ -36,7 +36,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 11 | VAL | 8 | 8 | 0 | 100% (Complete) | R32 to R35 | - |
 | 12 | OPS | 10 | 10 | 0 | 100% (Complete) | R36 to R40 | - |
 | 13 | DOC | 11 | 9 | 2 | 81% (In progress) | R41 to R43 | US-DOC01-001 Documents screen (screens last) |
-| 14 | EXT | 10 | 4 | 6 | 40% (In progress) | R44 to R45 | US-EXT01-005 Native outline / bookmark extraction: platform rules |
+| 14 | EXT | 10 | 5 | 5 | 50% (In progress) | R44 to R45 | US-EXT01-006 Hyperlink & cross-reference extraction: platform rules |
 | 15 | OCR | 10 | 0 | 10 | 0% (Not started) | - | US-OCR01-002 OCR for scanned pages: server rules |
 | 16 | STR | 12 | 0 | 12 | 0% (Not started) | - | US-STR01-001 Heading & hierarchy detection: platform rules |
 | 17 | RCH | 8 | 0 | 8 | 0% (Not started) | - | US-RCH01-001 Table detection & extraction: server rules |
@@ -99,7 +99,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R42 | S82, S83, S84 | US-DOC01-006; US-DOC01-007; US-DOC01-008 |
 | R43 | S85, S86, S87 | US-DOC01-009; US-DOC01-010; US-DOC01-011 |
 | R44 | S88, S89, S90 | US-EXT01-001; US-EXT01-003; US-EXT01-002 |
-| R45 | S91 | US-EXT01-004 |
+| R45 | S91, S92 | US-EXT01-004; US-EXT01-005 |
 
 ## 4. User stories still to build
 
@@ -197,11 +197,10 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | US-DOC01-001 | Documents screen | FE |
 | US-DOC01-002 | Retention and Recycle Bin screen | FE |
 
-### EXT (6 pending)
+### EXT (5 pending)
 
 | Story | Name | Kind |
 |---|---|---|
-| US-EXT01-005 | Native outline / bookmark extraction: platform rules | BE |
 | US-EXT01-006 | Hyperlink & cross-reference extraction: platform rules | BE |
 | US-EXT01-007 | Metadata extraction: platform rules | BE |
 | US-EXT01-008 | Multi-language & right-to-left text: platform rules | BE |

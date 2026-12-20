@@ -34,7 +34,7 @@ const OTHER = { userId: '00000000-0000-4000-8000-0000000000b1', tenantId: T2, ro
 const ADMIN = { userId: 'admin-1', tenantId: 'platform', role: 'A3' };
 const code = (p: Promise<unknown>) => p.then(() => 'OK', (e: Error) => e.message);
 
-async function build() {
+async function build(bytes = buildPdf([{ items: [{ x: 72, y: 700, text: 'Main heading', size: 20, font: 'F2' }, { x: 72, y: 660, text: 'Ordinary body words of the text.', size: 11 }, { x: 72, y: 640, text: 'More ordinary body words of the text.', size: 11 }] }])) {
   let calls = 0;
   const reader = new NativePdfReader();
   const extractor: ContentExtractorPort = { engine: reader.engine, extract: async (b) => { calls += 1; return reader.extract(b); } };
@@ -45,7 +45,6 @@ async function build() {
   const idempotency = { intercept: async <T>(_t: string, _k: string, run: () => Promise<T>): Promise<T> => run() };
   const settings = { of: async () => ({ defaultProfile: 'extract_and_structure', maxUploadBytes: 25 * 1024 * 1024, enabledModules: ['documents'], duplicatePolicy: 'allow' as const, reuseDuplicateResults: false, allowedHosts: [], maxPages: 5000 }) } as never;
   const upload = new SingleFileUploadService(docs, storage, new FakeJobStart(), { statusOf: async () => 'active' }, new RequestValidator(), audit, idempotency as never, settings, new DuplicateDetectionService(docs));
-  const bytes = buildPdf([{ items: [{ x: 72, y: 700, text: 'Main heading', size: 20, font: 'F2' }, { x: 72, y: 660, text: 'Ordinary body words of the text.', size: 11 }, { x: 72, y: 640, text: 'More ordinary body words of the text.', size: 11 }] }]);
   const made = await upload.createDocument(TA, { fields: { title: 'Report' }, file: { name: 'r.pdf', contentType: 'application/pdf', bytes } });
   const text = new TextExtractionService(new InMemoryContent(), docs, storage, extractor, { statusOf: async () => 'active' }, new RequestValidator(), audit);
   return { text, layout: new LayoutAnalysisService(text), id: made.document.id, calls: () => calls, written };
@@ -61,6 +60,12 @@ describe('getContentLayout (API-CNT-02)', () => {
     expect(r.pages[0].blocks[0]).toMatchObject({ id: 'p1-b1', confidence: 0.85, review: false, column: 1, font: { typeface: 'Helvetica-Bold', bold: true } });
     expect(r.styles[0]).toMatchObject({ size: 11, bold: false });
     expect(r.styles.map((x) => x.size)).toContain(20);
+  });
+  it('gives the outline of the file, or says it has none', async () => {
+    const s = await build();
+    expect((await s.layout.getContentLayout(TA, { document_id: s.id }, {})).outline).toEqual({ source: 'none', items: [], tagged: false, tagHeadings: [] });
+    const withMarks = await build(buildPdf([{ items: [{ x: 72, y: 700, text: 'Body' }] }], { outline: [{ title: 'Start', level: 1, page: 1 }] }));
+    expect((await withMarks.layout.getContentLayout(TA, { document_id: withMarks.id }, {})).outline).toMatchObject({ source: 'bookmarks', items: [{ title: 'Start', level: 1, page: 1 }] });
   });
   it('shares the reading kept for the text route: the file is read once for both', async () => {
     const s = await build();

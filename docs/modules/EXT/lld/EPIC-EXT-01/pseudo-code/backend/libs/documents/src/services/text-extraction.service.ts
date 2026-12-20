@@ -91,7 +91,7 @@ export class TextExtractionService {
       if (e instanceof ContentUnreadable) throw await this.refused(caller, 'CONTENT_UNREADABLE', [{ field: 'document_id', problem: e.reason }]);
       throw e;
     }
-    const row = await (kept ? this.content.replace.bind(this.content) : this.content.save.bind(this.content))({ tenantId: caller.tenantId, documentId: doc.id, version: doc.version, engine: read.engine, pageCount: read.pages.length, pages: read.pages });
+    const row = await (kept ? this.content.replace.bind(this.content) : this.content.save.bind(this.content))({ tenantId: caller.tenantId, documentId: doc.id, version: doc.version, engine: read.engine, pageCount: read.pages.length, pages: read.pages, extras: read.extras ?? {} });
     await this.audit.write({ actorId: caller.userId, action: 'document.content_extracted', tenantId: caller.tenantId, result: 'success', targetId: doc.id, detail: { version: doc.version, pages: read.pages.length, engine: read.engine, reread: !!kept } });
     return row;
   }

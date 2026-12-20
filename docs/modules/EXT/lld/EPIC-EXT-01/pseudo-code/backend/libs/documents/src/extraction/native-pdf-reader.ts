@@ -23,6 +23,7 @@
 
 
 import { interpret } from './content-stream';
+import { readOutline } from './outline-reader';
 import type { Run } from './content-stream';
 import { ENGINE, ContentUnreadable } from './content-model';
 import type { ContentExtractorPort, ExtractedPages, FontSignals, PageContent, TextBlock } from './content-model';
@@ -92,8 +93,9 @@ export class NativePdfReader implements ContentExtractorPort {
     const text = bytes.toString('latin1');
     if (/\/Encrypt\s*(\d+\s+\d+\s+R|<<)/.test(text)) throw new ContentUnreadable('is protected with a password; open it first');
     const objects = readObjects(bytes);
-    const pages = this.pageList(objects, text).slice(0, MAX_PAGES).map((p, i) => this.page(objects, p, i + 1));
-    return { engine: ENGINE, pages };
+    const refsOfPages = this.pageList(objects, text).slice(0, MAX_PAGES);
+    const pages = refsOfPages.map((p, i) => this.page(objects, p, i + 1));
+    return { engine: ENGINE, pages, extras: { outline: readOutline(objects, text, refsOfPages.map((p) => p.obj.num)) } };
   }
 
   private pageList(objects: Map<number, PdfObject>, text: string): PageRef[] {

@@ -24,11 +24,11 @@
 
 import { Prisma } from '@pdf/db';
 import type { PrismaClient } from '@pdf/db';
-import type { PageContent } from '../../extraction/content-model';
+import type { ContentExtras, PageContent } from '../../extraction/content-model';
 import type { ExtractedContentRow, TextExtractionRepository } from './contract';
 
-type Record = { tenantId: string; documentId: string; version: number; engine: string; pageCount: number; pages: Prisma.JsonValue; extractedAt: Date };
-const rowOf = (r: Record): ExtractedContentRow => ({ tenantId: r.tenantId, documentId: r.documentId, version: r.version, engine: r.engine, pageCount: r.pageCount, pages: r.pages as unknown as PageContent[], extractedAt: r.extractedAt });
+type Record = { tenantId: string; documentId: string; version: number; engine: string; pageCount: number; pages: Prisma.JsonValue; extras: Prisma.JsonValue; extractedAt: Date };
+const rowOf = (r: Record): ExtractedContentRow => ({ tenantId: r.tenantId, documentId: r.documentId, version: r.version, engine: r.engine, pageCount: r.pageCount, pages: r.pages as unknown as PageContent[], extras: (r.extras ?? {}) as ContentExtras, extractedAt: r.extractedAt });
 
 export class PrismaTextExtractionRepository implements TextExtractionRepository {
   constructor(private readonly db: PrismaClient) {}
@@ -39,13 +39,13 @@ export class PrismaTextExtractionRepository implements TextExtractionRepository 
   }
 
   async replace(row: Omit<ExtractedContentRow, 'extractedAt'>): Promise<ExtractedContentRow> {
-    const data = { engine: row.engine, pageCount: row.pageCount, pages: row.pages as unknown as Prisma.InputJsonValue };
+    const data = { engine: row.engine, pageCount: row.pageCount, pages: row.pages as unknown as Prisma.InputJsonValue, extras: row.extras as unknown as Prisma.InputJsonValue };
     return rowOf(await this.db.extractedContent.upsert({ where: { documentId_version: { documentId: row.documentId, version: row.version } }, update: { ...data, extractedAt: new Date() }, create: { tenantId: row.tenantId, documentId: row.documentId, version: row.version, ...data } }));
   }
 
   async save(row: Omit<ExtractedContentRow, 'extractedAt'>): Promise<ExtractedContentRow> {
     try {
-      return rowOf(await this.db.extractedContent.create({ data: { tenantId: row.tenantId, documentId: row.documentId, version: row.version, engine: row.engine, pageCount: row.pageCount, pages: row.pages as unknown as Prisma.InputJsonValue } }));
+      return rowOf(await this.db.extractedContent.create({ data: { tenantId: row.tenantId, documentId: row.documentId, version: row.version, engine: row.engine, pageCount: row.pageCount, pages: row.pages as unknown as Prisma.InputJsonValue, extras: row.extras as unknown as Prisma.InputJsonValue } }));
     } catch (e) {
       if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') {
         const first = await this.find(row.tenantId, row.documentId, row.version);

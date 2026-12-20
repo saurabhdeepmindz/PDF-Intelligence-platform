@@ -52,35 +52,43 @@ describeWithDatabase('PrismaTextExtractionRepository', () => {
 
   it('keeps the pages as they were given and finds them again by tenant, document and version', async () => {
     const d = await docs.save(doc(t1, 1));
-    const saved = await repo.save({ tenantId: t1, documentId: d.id, version: 1, engine: 'native-light-1', pageCount: 1, pages: pages('Hello') });
+    const saved = await repo.save({ tenantId: t1, documentId: d.id, version: 1, engine: 'native-light-1', pageCount: 1, pages: pages('Hello'), extras: {} });
     expect(saved.extractedAt).toBeInstanceOf(Date);
-    expect(await repo.find(t1, d.id, 1)).toMatchObject({ engine: 'native-light-1', pageCount: 1, pages: pages('Hello') });
+    expect(await repo.find(t1, d.id, 1)).toMatchObject({ engine: 'native-light-1', pageCount: 1, pages: pages('Hello'), extras: {} });
     expect(await repo.find(t1, d.id, 2)).toBeUndefined();
   });
   it('gives nothing to another tenant', async () => {
     const d = await docs.save(doc(t1, 2));
-    await repo.save({ tenantId: t1, documentId: d.id, version: 1, engine: 'e', pageCount: 1, pages: pages('Secret') });
+    await repo.save({ tenantId: t1, documentId: d.id, version: 1, engine: 'e', pageCount: 1, pages: pages('Secret'), extras: {} });
     expect(await repo.find(t2, d.id, 1)).toBeUndefined();
   });
   it('lets the first copy win when two reads keep the same version at once', async () => {
     const d = await docs.save(doc(t1, 3));
-    const both = await Promise.all([repo.save({ tenantId: t1, documentId: d.id, version: 1, engine: 'a', pageCount: 1, pages: pages('A') }), repo.save({ tenantId: t1, documentId: d.id, version: 1, engine: 'b', pageCount: 1, pages: pages('B') })]);
+    const both = await Promise.all([repo.save({ tenantId: t1, documentId: d.id, version: 1, engine: 'a', pageCount: 1, pages: pages('A'), extras: {} }), repo.save({ tenantId: t1, documentId: d.id, version: 1, engine: 'b', pageCount: 1, pages: pages('B'), extras: {} })]);
     expect(both[0].engine).toBe(both[1].engine);
     expect(await db.extractedContent.count({ where: { documentId: d.id } })).toBe(1);
   });
   it('puts a newer reading in place of the kept one, keeping one row', async () => {
     const d = await docs.save(doc(t1, 5));
-    await repo.save({ tenantId: t1, documentId: d.id, version: 1, engine: 'old', pageCount: 1, pages: pages('Old') });
-    const again = await repo.replace({ tenantId: t1, documentId: d.id, version: 1, engine: 'new', pageCount: 1, pages: pages('New') });
+    await repo.save({ tenantId: t1, documentId: d.id, version: 1, engine: 'old', pageCount: 1, pages: pages('Old'), extras: {} });
+    const again = await repo.replace({ tenantId: t1, documentId: d.id, version: 1, engine: 'new', pageCount: 1, pages: pages('New'), extras: {} });
     expect(again.engine).toBe('new');
-    expect(await repo.find(t1, d.id, 1)).toMatchObject({ engine: 'new', pages: pages('New') });
+    expect(await repo.find(t1, d.id, 1)).toMatchObject({ engine: 'new', pages: pages('New'), extras: {} });
     expect(await db.extractedContent.count({ where: { documentId: d.id } })).toBe(1);
     const first = await docs.save(doc(t1, 6));
-    expect((await repo.replace({ tenantId: t1, documentId: first.id, version: 1, engine: 'x', pageCount: 1, pages: pages('Fresh') })).engine).toBe('x');
+    expect((await repo.replace({ tenantId: t1, documentId: first.id, version: 1, engine: 'x', pageCount: 1, pages: pages('Fresh'), extras: {} })).engine).toBe('x');
+  });
+  it('keeps what belongs to the whole document with the pages', async () => {
+    const d = await docs.save(doc(t1, 7));
+    const outline = { source: 'bookmarks' as const, items: [{ title: 'Chapter 1', level: 1, page: 1 }], tagged: false, tagHeadings: [] };
+    await repo.save({ tenantId: t1, documentId: d.id, version: 1, engine: 'e', pageCount: 1, pages: pages('x'), extras: { outline } });
+    expect((await repo.find(t1, d.id, 1))?.extras).toEqual({ outline });
+    const plain = await docs.save(doc(t1, 8));
+    expect((await repo.save({ tenantId: t1, documentId: plain.id, version: 1, engine: 'e', pageCount: 1, pages: pages('y'), extras: {} })).extras).toEqual({});
   });
   it('removes the content with the document', async () => {
     const d = await docs.save(doc(t1, 4));
-    await repo.save({ tenantId: t1, documentId: d.id, version: 1, engine: 'e', pageCount: 1, pages: pages('Gone') });
+    await repo.save({ tenantId: t1, documentId: d.id, version: 1, engine: 'e', pageCount: 1, pages: pages('Gone'), extras: {} });
     await db.document.delete({ where: { id: d.id } });
     expect(await db.extractedContent.count({ where: { documentId: d.id } })).toBe(0);
   });

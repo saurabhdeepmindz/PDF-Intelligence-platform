@@ -49,6 +49,43 @@ export function value(dict: string, key: string): string | undefined {
   return /^(\d+\s+\d+\s+R|\/[^\s/<>[\]()]+|[-+.\d]+|\([^)]*\)|true|false|null)/.exec(dict.slice(i, i + 300))?.[0];
 }
 
+/** The catalog of the file: the object the trailer names as the root. */
+export function catalogOf(objects: Map<number, PdfObject>, text: string): PdfObject | undefined {
+  const n = [...text.matchAll(/\/Root\s+(\d+)\s+\d+\s+R/g)].pop()?.[1];
+  return n ? objects.get(Number(n)) : undefined;
+}
+
+/** The text of a string written as ( ... ) or < ... > after /Key, as one byte per character; undefined when the key or the string is not there. */
+export function stringValue(dict: string, key: string): string | undefined {
+  const m = new RegExp(`/${key}(?![A-Za-z0-9_.#-])\\s*`).exec(dict);
+  if (!m) return undefined;
+  let i = m.index + m[0].length;
+  if (dict[i] === '<' && dict[i + 1] !== '<') {
+    const e = dict.indexOf('>', i);
+    const h = dict.slice(i + 1, e < 0 ? dict.length : e).replace(/\s/g, '');
+    let out = '';
+    for (let k = 0; k < h.length; k += 2) out += String.fromCharCode(parseInt(h.slice(k, k + 2).padEnd(2, '0'), 16) || 0);
+    return out;
+  }
+  if (dict[i] !== '(') return undefined;
+  let depth = 0, out = '';
+  for (; i < dict.length; i += 1) {
+    const c = dict[i];
+    if (c === '\\') {
+      const o = /^[0-7]{1,3}/.exec(dict.slice(i + 1, i + 4));
+      if (o) { out += String.fromCharCode(parseInt(o[0], 8) & 255); i += o[0].length; } else { const n = dict[i + 1] ?? ''; out += ({ n: '\n', r: '\r', t: '\t', b: '\b', f: '\f' } as Record<string, string>)[n] ?? n; i += 1; }
+    } else if (c === '(') { depth += 1; if (depth > 1) out += c; } else if (c === ')') { depth -= 1; if (depth === 0) return out; out += c; } else out += c;
+  }
+  return out;
+}
+
+/** The characters of a text string of a PDF: UTF-16 with a byte order mark, or the usual single-byte text. */
+export function decodeText(raw: string): string {
+  if (raw.startsWith('\u00fe\u00ff')) { let out = ''; for (let i = 2; i + 1 < raw.length; i += 2) out += String.fromCharCode((raw.charCodeAt(i) << 8) | raw.charCodeAt(i + 1)); return out; }
+  if (raw.startsWith('\u00ff\u00fe')) { let out = ''; for (let i = 2; i + 1 < raw.length; i += 2) out += String.fromCharCode((raw.charCodeAt(i + 1) << 8) | raw.charCodeAt(i)); return out; }
+  return raw;
+}
+
 /** The numbers of the objects a text refers to ("4 0 R"). */
 export const refs = (s: string | undefined): number[] => [...(s ?? '').matchAll(/(\d+)\s+\d+\s+R/g)].map((m) => Number(m[1]));
 

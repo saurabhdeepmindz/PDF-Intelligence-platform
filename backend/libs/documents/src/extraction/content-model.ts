@@ -22,7 +22,7 @@
  */
 
 
-export const ENGINE = 'native-light-4';
+export const ENGINE = 'native-light-5';
 /** The unit and the origin of every position, so that any viewer can place a highlight exactly. */
 export const POSITION_UNIT = 'pt';
 export const POSITION_ORIGIN = 'top-left';
@@ -34,7 +34,15 @@ export interface FontSignals { typeface: string; bold: boolean; italic: boolean;
 export interface TextBlock { text: string; bbox: BoundingBox; size: number; font: FontSignals; angle?: number }
 /** One page. `unreadable` is the plain reason when the page, or part of it, could not be read; the blocks that could be read are still given. */
 export interface PageContent { page: number; width: number; height: number; blocks: TextBlock[]; unreadable?: string }
-export interface ExtractedPages { engine: string; pages: PageContent[] }
+/** One bookmark: its title, its level (1 is the top) and the page it leads to (0 when the target is not a page of this file). */
+export interface OutlineItem { title: string; level: number; page: number }
+/** A heading of the tagged structure of the file. */
+export interface TagHeading { role: string; level: number; page: number; title?: string }
+/** What the file says about its own structure: the bookmarks, or failing that the tagged headings, or nothing. */
+export interface OutlineInfo { source: 'bookmarks' | 'tags' | 'none'; items: OutlineItem[]; tagged: boolean; tagHeadings: TagHeading[] }
+/** What belongs to the whole document and not to a page. */
+export interface ContentExtras { outline?: OutlineInfo }
+export interface ExtractedPages { engine: string; pages: PageContent[]; extras?: ContentExtras }
 
 /** The engine that reads the text and its places from the bytes of a PDF. Another engine can replace the light reader; only this shape is relied on. */
 export interface ContentExtractorPort { readonly engine: string; extract(bytes: Buffer): Promise<ExtractedPages> }
@@ -44,4 +52,4 @@ export class ContentUnreadable extends Error {
   constructor(readonly reason: string) { super('CONTENT_UNREADABLE'); }
 }
 
-export interface ExtractedContentRow { tenantId: string; documentId: string; version: number; engine: string; pageCount: number; pages: PageContent[]; extractedAt: Date }
+export interface ExtractedContentRow { tenantId: string; documentId: string; version: number; engine: string; pageCount: number; pages: PageContent[]; extras: ContentExtras; extractedAt: Date }

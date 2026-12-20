@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 140 rows (48 pending, 92 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 141 rows (48 pending, 93 suggested).
 
 ## Design decisions
 
@@ -101,6 +101,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-248 | {blue}S89 = US-EXT01-003: bold and italic come from the font name, the descriptor flags and the weight; the body size is the size with most characters; a larger block is one at least 1.15 times the body{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-249 | {blue}S90 = US-EXT01-002: block types are decided by size, weight, position, repetition and patterns; thresholds (6 percent page strips, 1.15 and 1.5 times the body size, review under 0.7) are to be checked on real documents{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-250 | S91 = US-EXT01-004: the switch to keep headers and footers is per request (remove_noise=false); a switch kept per document is not built | Pending |  |  | G1-09 | Product owner |  |
+| DEC-251 | {blue}S92 = US-EXT01-005: the outline is shown on the layout route; a bookmark with no page target shows page 0; tagged headings show their text only when the file gives it{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

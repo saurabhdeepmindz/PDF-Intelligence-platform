@@ -20,7 +20,9 @@ import { deflateSync } from 'node:zlib';
 
 export interface Item { x: number; y: number; text: string; size?: number; font?: string; op?: 'Tj' | 'TJ'; color?: [number, number, number]; angle?: number }
 export interface PageSpec { items: Item[]; box?: [number, number, number, number] }
-export interface BuildOptions { flate?: boolean; type0?: boolean; encrypt?: boolean; objstm?: boolean }
+export interface BookmarkSpec { title: string; level: number; page: number }
+export interface TagSpec { role: string; page: number; title?: string }
+export interface BuildOptions { flate?: boolean; type0?: boolean; encrypt?: boolean; objstm?: boolean; outline?: BookmarkSpec[]; tags?: TagSpec[]; named?: boolean }
 
 const esc = (t: string): string => t.replace(/[\\()]/g, (c) => `\\${c}`);
 
@@ -43,6 +45,35 @@ export function buildPdf(pages: PageSpec[], o: BuildOptions = {}): Buffer {
   const extra = first + 2 * pages.length;
   objs.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic /Encoding /WinAnsiEncoding >>',
     `<< /Type /Font /Subtype /TrueType /BaseFont /ABCDEF+Arial#20Black /Encoding /WinAnsiEncoding /FontDescriptor ${extra + 3} 0 R >>`, '<< /Type /FontDescriptor /FontName /Arial /Flags 262176 /ItalicAngle 0 >>');
+  const pageObj = (page: number): number => first + 2 * (page - 1);
+  const rest = extra + 4;
+  let catalog = '<< /Type /Catalog /Pages 2 0 R';
+  if (o.outline?.length) {
+    const nodes = o.outline.map((it, i) => ({ it, n: rest + 1 + i, parent: rest, kids: [] as number[] }));
+    const stack: Array<{ level: number; n: number }> = [];
+    const top: number[] = [];
+    nodes.forEach((nd) => {
+      while (stack.length && stack[stack.length - 1].level >= nd.it.level) stack.pop();
+      const up = stack[stack.length - 1];
+      if (up) { nd.parent = up.n; nodes[up.n - rest - 1].kids.push(nd.n); } else top.push(nd.n);
+      stack.push({ level: nd.it.level, n: nd.n });
+    });
+    const sibs = (n: number): number[] => { const p = nodes[n - rest - 1].parent; return p === rest ? top : nodes[p - rest - 1].kids; };
+    objs.push(`<< /Type /Outlines /First ${top[0]} 0 R /Last ${top[top.length - 1]} 0 R /Count ${nodes.length} >>`);
+    for (const nd of nodes) {
+      const s = sibs(nd.n), at = s.indexOf(nd.n);
+      objs.push(`<< /Title (${esc(nd.it.title)}) /Parent ${nd.parent} 0 R${at > 0 ? ` /Prev ${s[at - 1]} 0 R` : ''}${at < s.length - 1 ? ` /Next ${s[at + 1]} 0 R` : ''}${nd.kids.length ? ` /First ${nd.kids[0]} 0 R /Last ${nd.kids[nd.kids.length - 1]} 0 R /Count ${nd.kids.length}` : ''} ${o.named ? `/Dest (d${nd.n})` : `/Dest [${pageObj(nd.it.page)} 0 R /XYZ 0 792 0]`} >>`);
+    }
+    catalog += ` /Outlines ${rest} 0 R`;
+    if (o.named) catalog += ` /Dests << ${nodes.map((nd) => `/d${nd.n} [${pageObj(nd.it.page)} 0 R /XYZ 0 792 0]`).join(' ')} >>`;
+  }
+  if (o.tags?.length) {
+    const at = objs.length + 1;
+    objs.push(`<< /Type /StructTreeRoot /K [${o.tags.map((_, i) => `${at + 1 + i} 0 R`).join(' ')}] >>`);
+    o.tags.forEach((t) => objs.push(`<< /Type /StructElem /S /${t.role} /P ${at} 0 R /Pg ${pageObj(t.page)} 0 R${t.title ? ` /T (${esc(t.title)})` : ''} >>`));
+    catalog += ` /MarkInfo << /Marked true >> /StructTreeRoot ${at} 0 R`;
+  }
+  objs[0] = `${catalog} >>`;
   const parts: Buffer[] = [Buffer.from('%PDF-1.7\n', 'latin1')];
   objs.forEach((d, i) => {
     const n = i + 1;
