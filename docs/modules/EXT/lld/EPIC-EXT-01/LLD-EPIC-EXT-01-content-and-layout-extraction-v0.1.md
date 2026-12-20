@@ -505,3 +505,13 @@ Story US-EXT01-002 added the reading-order and layout policies, the layout servi
 | extraction/reading-order | Gutters, spanning blocks, column bands | AC-EXT-07 |
 | extraction/layout-analysis.policy | Block types, confidence, review mark, headers first and footers last, styles | AC-EXT-06, AC-EXT-08, AC-EXT-09 |
 | LayoutAnalysisService | API-CNT-02; shares the kept reading of the text route | AC-SEC-EXT-01, AC-SEC-EXT-02, AC-SEC-EXT-04 |
+
+### 14.4 Release R45, Sprint S91; 14 Dec 2026
+
+Story US-EXT01-004 added the noise policy and rules, the remove_noise query on the text route and the removed list. The reader keeps the angle of turned text in its own block (engine native-light-4). The zone and repetition helpers moved from the layout policy to the noise policy.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| extraction/header-footer-noise-removal.policy | Zones, repeating texts, page numbers, turned and light watermarks | AC-EXT-14, AC-EXT-15 |
+| HeaderFooterNoiseRemovalRules | Splits the body from the removed list; the removal can be off | AC-EXT-16, AC-EXT-17 |
+| extraction/native-pdf-reader | Turned text alone in its block with its angle | AC-EXT-14 |

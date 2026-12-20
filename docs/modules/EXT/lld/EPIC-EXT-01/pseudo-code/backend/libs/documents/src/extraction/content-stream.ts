@@ -22,7 +22,7 @@
  */
 
 
-export interface Run { text: string; x: number; y: number; width: number; size: number; font: string; color: string }
+export interface Run { text: string; x: number; y: number; width: number; size: number; font: string; color: string; angle: number }
 export interface Interpreted { runs: Run[]; unread: Set<string> }
 /** Turns the bytes of a text string into characters; undefined when the font cannot be decoded. */
 export type Decoder = (font: string, raw: string) => string | undefined;
@@ -88,7 +88,7 @@ export function interpret(content: string, decode: Decoder): Interpreted {
     if (text === undefined) unread.add(font);
     const adv = raw.length * 0.5 * size * scale;
     const at = mul(tm, ctm);
-    if (text && text.trim() && runs.length < MAX_RUNS) runs.push({ text, x: at[4], y: at[5], width: adv * Math.hypot(at[0], at[1]), size: size * Math.hypot(at[2], at[3]), font, color: colour });
+    if (text && text.trim() && runs.length < MAX_RUNS) runs.push({ text, x: at[4], y: at[5], width: adv * Math.hypot(at[0], at[1]), size: size * Math.hypot(at[2], at[3]), font, color: colour, angle: Math.round((Math.atan2(at[1], at[0]) * 180) / Math.PI) || 0 });
     tm = mul([1, 0, 0, 1, adv, 0], tm);
   };
   const nextLine = (): void => move(0, -leading);

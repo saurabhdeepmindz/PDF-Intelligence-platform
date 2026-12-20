@@ -2416,6 +2416,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-243 | Pending | S86: moving existing files to another storage (stored_files table) is not part of this story | Product owner |
 | DEC-245 | Pending | S87: the 429 rate-limit answer cannot be tested until rate limiting is wired | Product owner |
 | DEC-246 | Pending | S88 = US-EXT01-001: the first release reads native PDFs with a light in-house reader behind a replaceable port; the engine for fonts with their own glyph names and composite fonts is to be chosen | Product owner |
+| DEC-250 | Pending | S91 = US-EXT01-004: the switch to keep headers and footers is per request (remove_noise=false); a switch kept per document is not built | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

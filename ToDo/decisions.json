@@ -3486,6 +3486,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-250",
+   "kind": "decision",
+   "title": "S91 = US-EXT01-004: the switch to keep headers and footers is per request (remove_noise=false); a switch kept per document is not built",
+   "detail": "Product owner to confirm that a per-request switch meets the story",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "EXT",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

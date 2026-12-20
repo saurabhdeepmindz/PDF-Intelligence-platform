@@ -53,7 +53,8 @@ function dominant(group: Run[], info: (font: string) => FontInfo): FontSignals {
 
 /** The reading order of a page: lines from the top down, and the pieces of a line from left to right; a wide gap starts a new block. */
 export function blocksOf(runs: Run[], height: number, left: number, bottom: number, info: (font: string) => FontInfo = () => UNKNOWN_FONT): TextBlock[] {
-  const sorted = [...runs].sort((a, b) => b.y - a.y || a.x - b.x);
+  const turned = runs.filter((r) => r.angle % 90 !== 0);
+  const sorted = runs.filter((r) => r.angle % 90 === 0).sort((a, b) => b.y - a.y || a.x - b.x);
   const lines: Run[][] = [];
   for (const r of sorted) {
     const line = lines[lines.length - 1];
@@ -79,6 +80,7 @@ export function blocksOf(runs: Run[], height: number, left: number, bottom: numb
     }
     flush();
   }
+  for (const r of turned) blocks.push({ text: r.text.replace(/\s+/g, ' ').trim(), bbox: { x: round(r.x - left), y: round(height - (r.y - bottom) - 0.8 * r.size), width: round(r.width), height: round(r.size) }, size: round(r.size), font: dominant([r], info), angle: r.angle });
   return blocks.filter((b) => b.text);
 }
 

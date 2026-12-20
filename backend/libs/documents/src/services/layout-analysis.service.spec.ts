@@ -75,5 +75,6 @@ describe('getContentLayout (API-CNT-02)', () => {
     expect(await code(s.layout.getContentLayout(ADMIN, { document_id: s.id }, {}))).toBe('FORBIDDEN');
     expect(await code(s.layout.getContentLayout(TA, { document_id: 'x' }, {}))).toBe('VALIDATION_FAILED');
     expect(await code(s.layout.getContentLayout(TA, { document_id: s.id }, { page: '1' }))).toBe('VALIDATION_FAILED');
+    expect(await code(s.layout.getContentLayout(TA, { document_id: s.id }, { remove_noise: 'false' }))).toBe('VALIDATION_FAILED');
   });
 });

@@ -27,7 +27,8 @@ import type { TextView } from '@pdf/documents';
 export class TextExtractionDto {
   static toText(v: TextView): Record<string, unknown> {
     return {
-      document_id: v.documentId, version: v.version, engine: v.engine, position_unit: v.unit, position_origin: v.origin, page_count: v.pageCount, extracted_at: v.extractedAt.toISOString(),
+      document_id: v.documentId, version: v.version, engine: v.engine, position_unit: v.unit, position_origin: v.origin, page_count: v.pageCount, extracted_at: v.extractedAt.toISOString(), noise_removal: v.noiseRemoval,
+      removed: v.removed.map((r) => ({ page: r.page, kind: r.kind, text: r.text, bbox: r.bbox })),
       pages: v.pages.map((p) => ({
         page: p.page, width: p.width, height: p.height, body_size: p.bodySize, unreadable: p.unreadable ?? null,
         blocks: p.blocks.map((b) => ({ text: b.text, bbox: b.bbox, font: { typeface: b.font.typeface, size: b.size, bold: b.font.bold, italic: b.font.italic, color: b.font.color }, cues: { relative_size: b.cues.relativeSize, larger_than_body: b.cues.larger, emphasised: b.cues.emphasised } })),

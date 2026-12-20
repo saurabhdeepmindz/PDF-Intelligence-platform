@@ -30,3 +30,6 @@ export const CONTENT_RULES: Readonly<Record<string, Readonly<Record<string, Fiel
   path: { document_id: { type: 'string', min: 36, max: 36, pattern: UUID } },
   query: {},
 };
+
+/** The query of the text route: removal of noise is on unless the caller switches it off. */
+export const NOISE_QUERY: Readonly<Record<string, FieldRule>> = { remove_noise: { type: 'enum', values: ['true', 'false'], optional: true } };

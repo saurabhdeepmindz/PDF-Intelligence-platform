@@ -65,7 +65,7 @@ describe('getContentText (API-CNT-01)', () => {
     await s.service.getContentText(TA, { document_id: s.id }, {});
     expect(calls).toBe(1);
     expect(s.content.rows).toHaveLength(1);
-    expect(s.written.filter((w) => w.action === 'document.content_extracted')).toEqual([expect.objectContaining({ tenantId: T1, targetId: s.id, result: 'success', detail: { version: 1, pages: 2, engine: 'native-light-3', reread: false } })]);
+    expect(s.written.filter((w) => w.action === 'document.content_extracted')).toEqual([expect.objectContaining({ tenantId: T1, targetId: s.id, result: 'success', detail: { version: 1, pages: 2, engine: 'native-light-4', reread: false } })]);
   });
   it('can be served by another engine without a change in the form of the answer (AC-EXT-05)', async () => {
     const other: ContentExtractorPort = { engine: 'other-engine-9', extract: async () => ({ engine: 'other-engine-9', pages: [{ page: 1, width: 100, height: 100, blocks: [{ text: 'From another engine', bbox: { x: 1, y: 2, width: 3, height: 4 }, size: 4, font: { typeface: 'X', bold: false, italic: false, color: '#000000' } }] }] }) };
@@ -127,5 +127,32 @@ describe('getContentText (API-CNT-01)', () => {
     expect(await code(s.service.getContentText(TA, { document_id: s.id }, {}))).toBe('engine down');
     expect(s.content.rows).toHaveLength(0);
     expect(new ContentUnreadable('x').message).toBe('CONTENT_UNREADABLE');
+  });
+
+  describe('noise removal (US-EXT01-004)', () => {
+    const page = (n: number) => ({ items: [{ x: 72, y: 780, text: 'Annual Report', size: 9 }, { x: 72, y: 600, text: 'Body words of the text one.', size: 11 }, { x: 72, y: 580, text: 'Body words of the text two.', size: 11 }, { x: 300, y: 20, text: `Page ${n}`, size: 9 }] });
+    const three = () => build(undefined, 'active', buildPdf([page(1), page(2), page(3)]));
+    it('takes headers, footers and page numbers out of the body and lists them apart with their page and place (AC-EXT-14 to AC-EXT-16)', async () => {
+      const s = await three();
+      const r = await s.service.getContentText(TA, { document_id: s.id }, {});
+      expect(r.noiseRemoval).toBe(true);
+      expect(r.pages.map((p) => p.blocks.map((b) => b.text))).toEqual([0, 1, 2].map(() => ['Body words of the text one.', 'Body words of the text two.']));
+      expect(r.removed).toHaveLength(6);
+      expect(r.removed.filter((x) => x.page === 2).map((x) => [x.kind, x.text])).toEqual([['header', 'Annual Report'], ['page_number', 'Page 2']]);
+      expect(r.removed[0].bbox).toMatchObject({ x: 72, width: expect.any(Number) });
+      expect(r.pages[0].bodySize).toBe(11);
+    });
+    it('keeps everything in the body and lists nothing when the caller switches the removal off (AC-EXT-17)', async () => {
+      const s = await three();
+      const r = await s.service.getContentText(TA, { document_id: s.id }, { remove_noise: 'false' });
+      expect(r.noiseRemoval).toBe(false);
+      expect(r.removed).toEqual([]);
+      expect(r.pages[0].blocks.map((b) => b.text)).toEqual(['Annual Report', 'Body words of the text one.', 'Body words of the text two.', 'Page 1']);
+      expect(s.content.rows).toHaveLength(1);
+    });
+    it('refuses a wrong value of the switch', async () => {
+      const s = await three();
+      expect(await fieldsOf(s.service.getContentText(TA, { document_id: s.id }, { remove_noise: 'maybe' }))).toEqual(['remove_noise']);
+    });
   });
 });

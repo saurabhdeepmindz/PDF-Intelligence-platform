@@ -4977,7 +4977,7 @@
           "Content and results"
         ],
         "summary": "Get the extracted text",
-        "description": "Gives the text of a document page by page, in reading order, with the box of each block in points from the top left corner of the page. The text is read the first time it is asked for and kept for that version of the document. A page that could not be read fully carries the reason. The right documents:read is needed; another tenant's document answers 404; a document in quarantine, failed or not yet checked answers 422. Each block carries its font signals (typeface, size, bold, italic, colour) and cues for heading detection (relative size to the body size of the page, larger than the body, emphasised); when another engine takes over, the file is read again the next time.",
+        "description": "Gives the text of a document page by page, in reading order, with the box of each block in points from the top left corner of the page. The text is read the first time it is asked for and kept for that version of the document. A page that could not be read fully carries the reason. The right documents:read is needed; another tenant's document answers 404; a document in quarantine, failed or not yet checked answers 422. Each block carries its font signals (typeface, size, bold, italic, colour) and cues for heading detection (relative size to the body size of the page, larger than the body, emphasised); when another engine takes over, the file is read again the next time. Running headers, footers, page numbers and watermarks are taken out of the body and listed apart with their page and place, unless remove_noise=false is sent.",
         "x-contract-id": "API-CNT-01",
         "x-frd": [
           "FR-034"
@@ -4998,6 +4998,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "remove_noise",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "default": "true"
+            },
+            "description": "true (the default) takes running headers, footers, page numbers and watermarks out of the body and lists them in removed; false keeps everything in the body."
           }
         ],
         "responses": {
@@ -5122,6 +5136,49 @@
                               },
                               "body_size": {
                                 "type": "number"
+                              }
+                            }
+                          }
+                        },
+                        "noise_removal": {
+                          "type": "boolean"
+                        },
+                        "removed": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "page": {
+                                "type": "integer"
+                              },
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "header",
+                                  "footer",
+                                  "page_number",
+                                  "watermark"
+                                ]
+                              },
+                              "text": {
+                                "type": "string"
+                              },
+                              "bbox": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "type": "number"
+                                  },
+                                  "width": {
+                                    "type": "number"
+                                  },
+                                  "height": {
+                                    "type": "number"
+                                  }
+                                }
                               }
                             }
                           }

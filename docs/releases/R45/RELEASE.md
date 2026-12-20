@@ -1,0 +1,30 @@
+# Release R45
+
+**Created 14 Dec 2026 by /prd. Draft; dates are filled at sprint planning.**
+
+## Scope
+Header, footer and noise removal (US-EXT01-004): the text route takes running headers, footers, page numbers and watermarks out of the body and lists them apart with their page and place. The caller can switch the removal off for a request with remove_noise=false. The layout route keeps every block and names headers and footers by type.
+
+| Story | Sub-tasks | Sprint |
+|---|---|---|
+| US-EXT01-004 Header/footer and noise removal: platform rules (API-CNT-01 (query and fields added)) | ST-EXT01-004-BE-01 to BE-02 | S91 |
+
+Next: US-EXT01-005 native outline and bookmarks, then 006 to 009 and 010, the security pack.
+
+## Sprints
+S91 (built and closed 14 Dec 2026; see `sprints/S91/test-results/summary.md`).
+
+## Regression gate
+| Sprint | Baseline | Closing | Result |
+|---|---|---|---|
+| S91 | the previous closing run (1601 Jest, 1329 pytest) | `sprints/S91/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1608 Jest passed; 1332 pytest passed, 27 skipped |
+
+## Open in this release
+- A running header or footer is a text in the top or bottom 6 percent of the page that repeats on at least half of the pages (at least two); a text in the strip that does not repeat is kept, because it may be a real title. Page numbers are bare numbers in the strips.
+- A watermark is turned text, or large (twice the body size) light text that repeats on the pages. Turned text now has its own block with its angle (engine native-light-4).
+- The switch is per request (remove_noise=false); keeping a switch per document is not built: the story says the caller must be able to switch it off for a document, which a per-request switch meets for now (to confirm).
+- Noise is worked out when the text is asked for; the stored reading keeps every block.
+- The thresholds are suggestions to check on real documents.
+
+## Go / no-go
+Open until the release closes. The decision is the product owner's.

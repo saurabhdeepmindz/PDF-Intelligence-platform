@@ -22,8 +22,8 @@
  */
 
 
-import type { BoundingBox } from './content-model';
 import type { CuedBlock, CuedPage } from './font-style-signals.policy';
+import { PAGE_NUMBER, inBottom, inTop, keyOf, repeatedKeys } from './header-footer-noise-removal.policy';
 import { readingOrder } from './reading-order';
 
 export const BLOCK_TYPES = ['title', 'heading', 'paragraph', 'list', 'header', 'footer', 'footnote', 'caption'] as const;
@@ -35,24 +35,12 @@ export interface LaidBlock extends CuedBlock { id: string; type: BlockType; conf
 export interface LaidPage extends Omit<CuedPage, 'blocks'> { columns: number; blocks: LaidBlock[] }
 export interface StyleUse { typeface: string; size: number; bold: boolean; italic: boolean; color: string; characters: number }
 
-const ZONE = 0.06;
-const PAGE_NUMBER = /^((page|p\.)\s*)?\d{1,4}(\s*(of|\/)\s*\d{1,4})?$|^[-–]\s*\d{1,4}\s*[-–]$/i;
 const CAPTION = /^(figure|fig\.?|table|chart|exhibit|image|photo|plate)\s*[\dIVX]+[.:)\s-]/i;
 const BULLET = /^([•●▪◦‣\-–*])\s+\S/;
 const NUMBERED = /^(\(?\d{1,3}[.)]|\(?[a-z][.)]|\(?[ivx]{1,5}[.)])\s+\S/i;
 const SECTION = /^\d+(\.\d+)*\.?\s+\p{L}/u;
 const MARKER = /^[\d*†‡§]+[\s.)]/;
 const cap = (n: number): number => Math.round(Math.min(0.95, n) * 100) / 100;
-const keyOf = (t: string): string => t.toLowerCase().replace(/\d+/g, '#').trim();
-const inTop = (b: { bbox: BoundingBox }, h: number): boolean => b.bbox.y < ZONE * h;
-const inBottom = (b: { bbox: BoundingBox }, h: number): boolean => b.bbox.y + b.bbox.height > (1 - ZONE) * h;
-
-/** The texts that stand in the top or bottom strip of at least half of the pages (at least two): running headers and footers. */
-function repeated(pages: CuedPage[]): Set<string> {
-  const seen = new Map<string, Set<number>>();
-  for (const p of pages) for (const b of p.blocks) if (inTop(b, p.height) || inBottom(b, p.height)) { const k = keyOf(b.text); seen.set(k, (seen.get(k) ?? new Set()).add(p.page)); }
-  return new Set([...seen.entries()].filter(([, s]) => s.size >= Math.max(2, Math.ceil(pages.length / 2))).map(([k]) => k));
-}
 
 function kindOf(b: CuedBlock, page: CuedPage, again: Set<string>, title: CuedBlock | undefined): [BlockType, number] {
   const t = b.text, rel = b.cues.relativeSize, words = t.split(/\s+/).length;
@@ -73,7 +61,7 @@ function kindOf(b: CuedBlock, page: CuedPage, again: Set<string>, title: CuedBlo
 
 /** The blocks of every page with their type, confidence, column and reading order; headers come first and footers last. */
 export function layoutOf(pages: CuedPage[]): LaidPage[] {
-  const again = repeated(pages);
+  const again = repeatedKeys(pages);
   return pages.map((p, index) => {
     const zone = (b: CuedBlock): 'top' | 'bottom' | 'body' => (inTop(b, p.height) ? 'top' : inBottom(b, p.height) ? 'bottom' : 'body');
     const body = p.blocks.filter((b) => zone(b) === 'body');

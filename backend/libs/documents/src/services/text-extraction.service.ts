@@ -22,21 +22,23 @@
  */
 
 
-import type { RequestValidator } from '@pdf/security';
+import type { FieldRule, RequestValidator } from '@pdf/security';
 import type { AuditPort, Caller } from '@pdf/tenancy';
 import type { DocumentStoragePort, TenantStatusPort } from '../document-ports';
-import { CONTENT_RULES } from '../extraction/content-rules';
+import { CONTENT_RULES, NOISE_QUERY } from '../extraction/content-rules';
 import { ContentUnreadable, POSITION_ORIGIN, POSITION_UNIT } from '../extraction/content-model';
 import type { ContentExtractorPort, ExtractedContentRow } from '../extraction/content-model';
 import { unusable } from '../operations/merge-split-rules';
 import type { SingleFileUploadRepository } from '../repositories/single-file-upload';
 import { FontStyleSignalsRules } from './font-style-signals.rules';
+import { HeaderFooterNoiseRemovalRules } from './header-footer-noise-removal.rules';
+import type { RemovedItem } from './header-footer-noise-removal.rules';
 import type { CuedPage } from './font-style-signals.rules';
 import type { TextExtractionRepository } from '../repositories/text-extraction';
 
 const ROLES = new Set(['A1', 'A2', 'A4', 'A5', 'A6']);
 const CLOSED = new Set(['deleting', 'removed']);
-export interface TextView { documentId: string; version: number; engine: string; unit: string; origin: string; pageCount: number; extractedAt: Date; pages: CuedPage[] }
+export interface TextView { documentId: string; version: number; engine: string; unit: string; origin: string; pageCount: number; extractedAt: Date; noiseRemoval: boolean; pages: CuedPage[]; removed: RemovedItem[] }
 
 /**
  * TextExtractionService
@@ -54,6 +56,7 @@ export interface TextView { documentId: string; version: number; engine: string;
  */
 export class TextExtractionService {
   private readonly fonts = new FontStyleSignalsRules();
+  private readonly noise = new HeaderFooterNoiseRemovalRules();
 
   constructor(
     private readonly content: TextExtractionRepository,
@@ -67,14 +70,15 @@ export class TextExtractionService {
 
   /** @contract API-CNT-01 @ac AC-EXT-01, AC-EXT-02, AC-EXT-03, AC-EXT-04, AC-EXT-05 */
   async getContentText(caller: Caller, params: unknown, query: unknown): Promise<TextView> {
-    return this.view(await this.read(caller, params, query));
+    const row = await this.read(caller, params, query, NOISE_QUERY);
+    return this.view(row, (query as Record<string, string> | undefined)?.remove_noise !== 'false');
   }
 
   /** The content kept for the current version of the document, read now when none is kept yet. Shared by the routes of this module. */
-  async read(caller: Caller, params: unknown, query: unknown): Promise<ExtractedContentRow> {
+  async read(caller: Caller, params: unknown, query: unknown, extra: Readonly<Record<string, FieldRule>> = {}): Promise<ExtractedContentRow> {
     if (!ROLES.has(caller.role)) throw await this.refused(caller, 'FORBIDDEN');
     if (CLOSED.has((await this.tenants.statusOf(caller.tenantId)) ?? 'removed')) throw await this.refused(caller, 'TRANSITION_REFUSED');
-    const p = await this.checked(caller, () => { this.validator.validate(CONTENT_RULES.query, query ?? {}); return this.validator.validate(CONTENT_RULES.path, params) as { document_id: string }; });
+    const p = await this.checked(caller, () => { this.validator.validate({ ...CONTENT_RULES.query, ...extra }, query ?? {}); return this.validator.validate(CONTENT_RULES.path, params) as { document_id: string }; });
     const doc = await this.documents.find(caller.tenantId, p.document_id);
     if (!doc) throw await this.refused(caller, 'NOT_FOUND');
     const why = unusable(doc.status);
@@ -92,8 +96,9 @@ export class TextExtractionService {
     return row;
   }
 
-  private view(r: ExtractedContentRow): TextView {
-    return { documentId: r.documentId, version: r.version, engine: r.engine, unit: POSITION_UNIT, origin: POSITION_ORIGIN, pageCount: r.pageCount, extractedAt: r.extractedAt, pages: r.pages.map((p) => this.fonts.withCues(p)) };
+  private view(r: ExtractedContentRow, remove: boolean): TextView {
+    const cued = this.noise.apply(r.pages.map((p) => this.fonts.withCues(p)), remove);
+    return { documentId: r.documentId, version: r.version, engine: r.engine, unit: POSITION_UNIT, origin: POSITION_ORIGIN, pageCount: r.pageCount, extractedAt: r.extractedAt, noiseRemoval: remove, pages: cued.pages.map((p) => this.fonts.withCues(p)), removed: cued.removed };
   }
 
   private async checked<T>(caller: Caller, check: () => T): Promise<T> {
