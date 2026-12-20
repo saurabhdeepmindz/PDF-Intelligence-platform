@@ -18,7 +18,7 @@
 
 import { deflateSync } from 'node:zlib';
 
-export interface Item { x: number; y: number; text: string; size?: number; font?: string; op?: 'Tj' | 'TJ' }
+export interface Item { x: number; y: number; text: string; size?: number; font?: string; op?: 'Tj' | 'TJ'; color?: [number, number, number] }
 export interface PageSpec { items: Item[]; box?: [number, number, number, number] }
 export interface BuildOptions { flate?: boolean; type0?: boolean; encrypt?: boolean; objstm?: boolean }
 
@@ -33,13 +33,16 @@ export function buildPdf(pages: PageSpec[], o: BuildOptions = {}): Buffer {
     o.type0 ? '<< /Type /Font /Subtype /Type0 /BaseFont /Unknown /Encoding /Identity-H /DescendantFonts [] >>' : '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
   const streams = new Map<number, Buffer>();
   pages.forEach((p, i) => {
-    const body = p.items.map((it) => (it.op === 'TJ' ? `BT /${it.font ?? 'F1'} ${it.size ?? 12} Tf ${it.x} ${it.y} Td [(${esc(it.text)})] TJ ET` : `BT /${it.font ?? 'F1'} ${it.size ?? 12} Tf ${it.x} ${it.y} Td (${esc(it.text)}) Tj ET`)).join('\n');
+    const body = p.items.map((it) => `${it.color ? `${it.color.join(' ')} rg ` : ''}BT /${it.font ?? 'F1'} ${it.size ?? 12} Tf ${it.x} ${it.y} Td ${it.op === 'TJ' ? `[(${esc(it.text)})] TJ` : `(${esc(it.text)}) Tj`} ET`).join('\n');
     const data = o.flate ? deflateSync(Buffer.from(body, 'latin1')) : Buffer.from(body, 'latin1');
     const box = p.box ?? [0, 0, 612, 792];
-    objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [${box.join(' ')}] /Resources << /Font << /F1 3 0 R >> >> /Contents ${first + 2 * i + 1} 0 R >>`);
+    objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [${box.join(' ')}] /Resources << /Font << /F1 3 0 R /F2 ${first + 2 * pages.length} 0 R /F3 ${first + 2 * pages.length + 1} 0 R /F4 ${first + 2 * pages.length + 2} 0 R >> >> /Contents ${first + 2 * i + 1} 0 R >>`);
     objs.push(`<< /Length ${data.length}${o.flate ? ' /Filter /FlateDecode' : ''} >>`);
     streams.set(first + 2 * i + 1, data);
   });
+  const extra = first + 2 * pages.length;
+  objs.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic /Encoding /WinAnsiEncoding >>',
+    `<< /Type /Font /Subtype /TrueType /BaseFont /ABCDEF+Arial#20Black /Encoding /WinAnsiEncoding /FontDescriptor ${extra + 3} 0 R >>`, '<< /Type /FontDescriptor /FontName /Arial /Flags 262176 /ItalicAngle 0 >>');
   const parts: Buffer[] = [Buffer.from('%PDF-1.7\n', 'latin1')];
   objs.forEach((d, i) => {
     const n = i + 1;

@@ -38,6 +38,11 @@ export class PrismaTextExtractionRepository implements TextExtractionRepository 
     return r ? rowOf(r) : undefined;
   }
 
+  async replace(row: Omit<ExtractedContentRow, 'extractedAt'>): Promise<ExtractedContentRow> {
+    const data = { engine: row.engine, pageCount: row.pageCount, pages: row.pages as unknown as Prisma.InputJsonValue };
+    return rowOf(await this.db.extractedContent.upsert({ where: { documentId_version: { documentId: row.documentId, version: row.version } }, update: { ...data, extractedAt: new Date() }, create: { tenantId: row.tenantId, documentId: row.documentId, version: row.version, ...data } }));
+  }
+
   async save(row: Omit<ExtractedContentRow, 'extractedAt'>): Promise<ExtractedContentRow> {
     try {
       return rowOf(await this.db.extractedContent.create({ data: { tenantId: row.tenantId, documentId: row.documentId, version: row.version, engine: row.engine, pageCount: row.pageCount, pages: row.pages as unknown as Prisma.InputJsonValue } }));

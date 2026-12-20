@@ -33,7 +33,7 @@ describeWithDatabase('PrismaTextExtractionRepository', () => {
   const planId = '00000000-0000-4000-8000-000000000003';
   const actor = '00000000-0000-4000-8000-0000000000cf';
   const doc = (tenantId: string, n: number) => ({ id: randomUUID(), tenantId, title: `C${n}`, tags: [], metadata: {}, profile: 'extract_and_structure', originalName: `c${n}.pdf`, contentType: 'application/pdf', sizeBytes: 100, contentHash: `${n}`.padStart(64, 'e'), storageKey: `k/${n}`, createdBy: actor });
-  const pages = (text: string) => [{ page: 1, width: 612, height: 792, blocks: [{ text, bbox: { x: 72, y: 76, width: 40, height: 12 }, size: 12, font: 'F1' }] }];
+  const pages = (text: string) => [{ page: 1, width: 612, height: 792, blocks: [{ text, bbox: { x: 72, y: 76, width: 40, height: 12 }, size: 12, font: { typeface: 'Helvetica', bold: false, italic: false, color: '#000000' } }] }];
 
   beforeAll(async () => {
     db = createDatabaseClient(TEST_DATABASE_URL as string);
@@ -67,6 +67,16 @@ describeWithDatabase('PrismaTextExtractionRepository', () => {
     const both = await Promise.all([repo.save({ tenantId: t1, documentId: d.id, version: 1, engine: 'a', pageCount: 1, pages: pages('A') }), repo.save({ tenantId: t1, documentId: d.id, version: 1, engine: 'b', pageCount: 1, pages: pages('B') })]);
     expect(both[0].engine).toBe(both[1].engine);
     expect(await db.extractedContent.count({ where: { documentId: d.id } })).toBe(1);
+  });
+  it('puts a newer reading in place of the kept one, keeping one row', async () => {
+    const d = await docs.save(doc(t1, 5));
+    await repo.save({ tenantId: t1, documentId: d.id, version: 1, engine: 'old', pageCount: 1, pages: pages('Old') });
+    const again = await repo.replace({ tenantId: t1, documentId: d.id, version: 1, engine: 'new', pageCount: 1, pages: pages('New') });
+    expect(again.engine).toBe('new');
+    expect(await repo.find(t1, d.id, 1)).toMatchObject({ engine: 'new', pages: pages('New') });
+    expect(await db.extractedContent.count({ where: { documentId: d.id } })).toBe(1);
+    const first = await docs.save(doc(t1, 6));
+    expect((await repo.replace({ tenantId: t1, documentId: first.id, version: 1, engine: 'x', pageCount: 1, pages: pages('Fresh') })).engine).toBe('x');
   });
   it('removes the content with the document', async () => {
     const d = await docs.save(doc(t1, 4));

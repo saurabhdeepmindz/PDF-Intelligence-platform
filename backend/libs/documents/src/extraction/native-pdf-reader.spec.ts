@@ -85,6 +85,25 @@ describe('NativePdfReader', () => {
     expect(r.pages[0]).toMatchObject({ width: 612, height: 792, blocks: [] });
   });
 
+  it('captures the typeface, weight, style, size and colour of each block (AC-EXT-10, AC-EXT-12)', async () => {
+    const r = await reader.extract(buildPdf([{ items: [
+      { x: 72, y: 700, text: 'Plain', size: 11 }, { x: 72, y: 650, text: 'Strong', size: 11, font: 'F2', color: [1, 0, 0] },
+      { x: 72, y: 600, text: 'Slanted', size: 11, font: 'F3', color: [0, 0, 1] }, { x: 72, y: 550, text: 'Subset', size: 11, font: 'F4' }, { x: 72, y: 500, text: 'Nameless', size: 11, font: 'F9' }] }]));
+    const f = Object.fromEntries(r.pages[0].blocks.map((b) => [b.text, b.font]));
+    expect(f.Plain).toEqual({ typeface: 'Helvetica', bold: false, italic: false, color: '#000000' });
+    expect(f.Strong).toEqual({ typeface: 'Helvetica-Bold', bold: true, italic: false, color: '#ff0000' });
+    expect(f.Slanted).toEqual({ typeface: 'Times-Italic', bold: false, italic: true, color: '#0000ff' });
+    expect(f.Subset).toMatchObject({ typeface: 'Arial Black', bold: true, italic: false });
+    expect(f.Nameless).toMatchObject({ typeface: 'unknown', bold: false, italic: false });
+    expect(r.pages[0].blocks[0].size).toBe(11);
+  });
+
+  it('reads the grey and four-colour settings and forgets a colour after the end of its saved state', async () => {
+    const pdf = Buffer.from('%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Count 1 /Kids [3 0 R] >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /Contents 4 0 R >>\nendobj\n4 0 obj\n<< /Length 10 >>\nstream\nq 0.5 g BT /F1 10 Tf 10 700 Td (grey) Tj ET Q BT /F1 10 Tf 10 600 Td (black) Tj ET 0 1 1 0 k BT /F1 10 Tf 10 500 Td (red) Tj ET\nendstream\nendobj\ntrailer\n<< /Root 1 0 R >>\n%%EOF');
+    const r = await reader.extract(pdf);
+    expect(r.pages[0].blocks.map((b) => [b.text, b.font.color])).toEqual([['grey', '#808080'], ['black', '#000000'], ['red', '#ff0000']]);
+  });
+
   const sample = join(__dirname, '../../../../../tests/data/samples/native-text-3p.pdf');
   (existsSync(sample) ? it : it.skip)('reads the synthetic sample of the project: three pages with their headings in place', async () => {
     const r = await reader.extract(readFileSync(sample));

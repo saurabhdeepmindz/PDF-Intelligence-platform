@@ -31,4 +31,6 @@ export interface TextExtractionRepository {
   find(tenantId: string, documentId: string, version: number): Promise<ExtractedContentRow | undefined>;
   /** Keeps the content; when another read kept it first, that copy is returned and nothing is changed. */
   save(row: Omit<ExtractedContentRow, 'extractedAt'>): Promise<ExtractedContentRow>;
+  /** Puts a newer reading in place of the kept one (after another engine read the file), or keeps it when none is kept. */
+  replace(row: Omit<ExtractedContentRow, 'extractedAt'>): Promise<ExtractedContentRow>;
 }

@@ -59,20 +59,42 @@ describe('getContentText (API-CNT-01)', () => {
   });
   it('reads the file the first time, keeps the content and writes one audit entry; a second call reads nothing again', async () => {
     let calls = 0;
-    const counting: ContentExtractorPort = { extract: async (b) => { calls += 1; return new NativePdfReader().extract(b); } };
+    const counting: ContentExtractorPort = { engine: new NativePdfReader().engine, extract: async (b) => { calls += 1; return new NativePdfReader().extract(b); } };
     const s = await build(counting);
     await s.service.getContentText(TA, { document_id: s.id }, {});
     await s.service.getContentText(TA, { document_id: s.id }, {});
     expect(calls).toBe(1);
     expect(s.content.rows).toHaveLength(1);
-    expect(s.written.filter((w) => w.action === 'document.content_extracted')).toEqual([expect.objectContaining({ tenantId: T1, targetId: s.id, result: 'success', detail: { version: 1, pages: 2, engine: 'native-light-1' } })]);
+    expect(s.written.filter((w) => w.action === 'document.content_extracted')).toEqual([expect.objectContaining({ tenantId: T1, targetId: s.id, result: 'success', detail: { version: 1, pages: 2, engine: 'native-light-2', reread: false } })]);
   });
   it('can be served by another engine without a change in the form of the answer (AC-EXT-05)', async () => {
-    const other: ContentExtractorPort = { extract: async () => ({ engine: 'other-engine-9', pages: [{ page: 1, width: 100, height: 100, blocks: [{ text: 'From another engine', bbox: { x: 1, y: 2, width: 3, height: 4 }, size: 4 }] }] }) };
+    const other: ContentExtractorPort = { engine: 'other-engine-9', extract: async () => ({ engine: 'other-engine-9', pages: [{ page: 1, width: 100, height: 100, blocks: [{ text: 'From another engine', bbox: { x: 1, y: 2, width: 3, height: 4 }, size: 4, font: { typeface: 'X', bold: false, italic: false, color: '#000000' } }] }] }) };
     const s = await build(other);
     const r = await s.service.getContentText(TA, { document_id: s.id }, {});
     expect(r).toMatchObject({ engine: 'other-engine-9', unit: 'pt', origin: 'top-left', pageCount: 1 });
     expect(r.pages[0].blocks[0].text).toBe('From another engine');
+  });
+  it('gives each block its font signals and cues, and each page its body size, with no second reading of the file (AC-EXT-10 to AC-EXT-13)', async () => {
+    let calls = 0;
+    const reader = new NativePdfReader();
+    const s = await build({ engine: reader.engine, extract: async (b) => { calls += 1; return reader.extract(b); } }, 'active', buildPdf([{ items: [
+      { x: 72, y: 740, text: 'A big heading', size: 24, font: 'F2', color: [0, 0, 1] }, { x: 72, y: 700, text: 'Ordinary words of the body text go here', size: 11 }, { x: 72, y: 680, text: 'More ordinary words of the body text', size: 11 }, { x: 72, y: 600, text: 'Slanted note', size: 11, font: 'F3' }] }]));
+    const p = (await s.service.getContentText(TA, { document_id: s.id }, {})).pages[0];
+    expect(p.bodySize).toBe(11);
+    const by = Object.fromEntries(p.blocks.map((b) => [b.text, b]));
+    expect(by['A big heading']).toMatchObject({ size: 24, font: { typeface: 'Helvetica-Bold', bold: true, color: '#0000ff' }, cues: { relativeSize: 2.18, larger: true, emphasised: true } });
+    expect(by['Ordinary words of the body text go here'].cues).toEqual({ relativeSize: 1, larger: false, emphasised: false });
+    expect(by['Slanted note']).toMatchObject({ font: { typeface: 'Times-Italic', italic: true }, cues: { emphasised: true } });
+    expect(calls).toBe(1);
+  });
+  it('reads the file again when another engine is in place and keeps one row (the reading of the earlier engine is replaced)', async () => {
+    const s = await build();
+    await s.service.getContentText(TA, { document_id: s.id }, {});
+    const newer: ContentExtractorPort = { engine: 'native-light-9', extract: async () => ({ engine: 'native-light-9', pages: [{ page: 1, width: 10, height: 10, blocks: [] }] }) };
+    const again = new TextExtractionService(s.content, s.docs, { read: async () => buildPdf([{ items: [] }]) }, newer, { statusOf: async () => 'active' }, new RequestValidator(), { write: async (e: unknown) => { s.written.push(e as Record<string, unknown>); } });
+    expect((await again.getContentText(TA, { document_id: s.id }, {})).engine).toBe('native-light-9');
+    expect(s.content.rows).toHaveLength(1);
+    expect(s.written.at(-1)).toMatchObject({ action: 'document.content_extracted', detail: { reread: true, engine: 'native-light-9' } });
   });
   it('shows another tenant nothing: NOT_FOUND for a document it does not own, and no content is kept for it', async () => {
     const s = await build();
@@ -93,14 +115,14 @@ describe('getContentText (API-CNT-01)', () => {
     const s = await build();
     s.docs.rows[0].status = 'Quarantined';
     expect(await fieldsOf(s.service.getContentText(TA, { document_id: s.id }, {}))).toEqual(['document_id']);
-    const locked = await build({ extract: async () => { throw new ContentUnreadable('is protected with a password; open it first'); } });
+    const locked = await build({ engine: 'x', extract: async () => { throw new ContentUnreadable('is protected with a password; open it first'); } });
     const e = await locked.service.getContentText(TA, { document_id: locked.id }, {}).catch((x: Error & { fields?: { problem: string }[] }) => x);
     expect((e as Error).message).toBe('CONTENT_UNREADABLE');
     expect((e as { fields: { problem: string }[] }).fields[0].problem).toMatch(/password/);
     expect(locked.content.rows).toHaveLength(0);
   });
   it('does not hide an engine failure: any other error passes through and nothing is kept', async () => {
-    const broken: ContentExtractorPort = { extract: async () => { throw new Error('engine down'); } };
+    const broken: ContentExtractorPort = { engine: 'broken', extract: async () => { throw new Error('engine down'); } };
     const s = await build(broken);
     expect(await code(s.service.getContentText(TA, { document_id: s.id }, {}))).toBe('engine down');
     expect(s.content.rows).toHaveLength(0);

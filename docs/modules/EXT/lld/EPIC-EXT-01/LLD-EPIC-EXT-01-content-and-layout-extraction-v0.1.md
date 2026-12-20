@@ -485,3 +485,13 @@ Story US-EXT01-001 added the light reader (extraction folder of the documents li
 | extraction/content-model | Page, block, box; unit pt and origin top-left; the engine port | AC-EXT-02, AC-EXT-04, AC-EXT-05 |
 | TextExtractionRepository | One row per version; the first copy kept wins | AC-EXT-01 |
 | TextExtractionService | API-CNT-01; first read kept; audited; refuses unusable documents | AC-SEC-EXT-01, AC-SEC-EXT-02, AC-SEC-EXT-04 |
+
+### 14.2 Release R44, Sprint S89; 14 Dec 2026
+
+Story US-EXT01-003 added the font signals to the reader, the font-style-signals policy and rules, and the replacement of an earlier reading when another engine takes over.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| extraction/native-pdf-reader | Typeface, weight, style and colour of each block | AC-EXT-10, AC-EXT-12 |
+| extraction/font-style-signals.policy | Body size and the cues of a block | AC-EXT-11 |
+| FontStyleSignalsRules | Adds the cues to a page; returned with the text | AC-EXT-13 |

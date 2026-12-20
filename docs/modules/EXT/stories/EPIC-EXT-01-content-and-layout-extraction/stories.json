@@ -84,7 +84,7 @@
      "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data: document_id, version, engine, position_unit (\"pt\"), position_origin (\"top-left\"), page_count, extracted_at and pages (page, width, height, unreadable (a plain reason or null), blocks: text and bbox x, y, width, height). The pages come in order and the blocks of a page in reading order. The text is read the first time it is asked for and kept for that version of the document.",
+   "response": "200 OK. Body: the standard envelope with data: document_id, version, engine, position_unit (\"pt\"), position_origin (\"top-left\"), page_count, extracted_at and pages (page, width, height, body_size, unreadable (a plain reason or null), blocks: text, bbox x, y, width, height, font typeface, size, bold, italic and color as #rrggbb, and cues relative_size, larger_than_body, emphasised). The pages come in order and the blocks of a page in reading order. The text is read the first time it is asked for and kept for that version of the document.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -115,7 +115,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Right documents:read; roles A1, A2, A4, A5, A6. {blue}Role A4 and the first-read-on-request rule are suggestions until KCHSL and the product owner confirm.{/blue} The light native reader is the engine of the first release; the answer keeps the same form if another engine replaces it. Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": "Right documents:read; roles A1, A2, A4, A5, A6. {blue}Role A4 and the first-read-on-request rule are suggestions until KCHSL and the product owner confirm.{/blue} The font signals come with the text, so no second reading of the file is needed. When another engine takes over, the file is read again the next time and the kept reading is replaced. The light native reader is the engine of the first release; the answer keeps the same form if another engine replaces it. Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
    "internal": true
   }
  ],

@@ -27,14 +27,16 @@ import type { AuditPort, Caller } from '@pdf/tenancy';
 import type { DocumentStoragePort, TenantStatusPort } from '../document-ports';
 import { CONTENT_RULES } from '../extraction/content-rules';
 import { ContentUnreadable, POSITION_ORIGIN, POSITION_UNIT } from '../extraction/content-model';
-import type { ContentExtractorPort, ExtractedContentRow, PageContent } from '../extraction/content-model';
+import type { ContentExtractorPort, ExtractedContentRow } from '../extraction/content-model';
 import { unusable } from '../operations/merge-split-rules';
 import type { SingleFileUploadRepository } from '../repositories/single-file-upload';
+import { FontStyleSignalsRules } from './font-style-signals.rules';
+import type { CuedPage } from './font-style-signals.rules';
 import type { TextExtractionRepository } from '../repositories/text-extraction';
 
 const ROLES = new Set(['A1', 'A2', 'A4', 'A5', 'A6']);
 const CLOSED = new Set(['deleting', 'removed']);
-export interface TextView { documentId: string; version: number; engine: string; unit: string; origin: string; pageCount: number; extractedAt: Date; pages: PageContent[] }
+export interface TextView { documentId: string; version: number; engine: string; unit: string; origin: string; pageCount: number; extractedAt: Date; pages: CuedPage[] }
 
 /**
  * TextExtractionService
@@ -51,6 +53,8 @@ export interface TextView { documentId: string; version: number; engine: string;
  * @owasp   A09 AC-SEC-EXT-04
  */
 export class TextExtractionService {
+  private readonly fonts = new FontStyleSignalsRules();
+
   constructor(
     private readonly content: TextExtractionRepository,
     private readonly documents: Pick<SingleFileUploadRepository, 'find'>,
@@ -76,20 +80,20 @@ export class TextExtractionService {
     const why = unusable(doc.status);
     if (why) throw await this.refused(caller, 'VALIDATION_FAILED', [{ field: 'document_id', problem: why }]);
     const kept = await this.content.find(caller.tenantId, doc.id, doc.version);
-    if (kept) return kept;
+    if (kept && kept.engine === this.extractor.engine) return kept;
     const bytes = await this.storage.read(caller.tenantId, doc.repairedStorageKey ?? doc.storageKey);
     let read;
     try { read = await this.extractor.extract(bytes); } catch (e) {
       if (e instanceof ContentUnreadable) throw await this.refused(caller, 'CONTENT_UNREADABLE', [{ field: 'document_id', problem: e.reason }]);
       throw e;
     }
-    const row = await this.content.save({ tenantId: caller.tenantId, documentId: doc.id, version: doc.version, engine: read.engine, pageCount: read.pages.length, pages: read.pages });
-    await this.audit.write({ actorId: caller.userId, action: 'document.content_extracted', tenantId: caller.tenantId, result: 'success', targetId: doc.id, detail: { version: doc.version, pages: read.pages.length, engine: read.engine } });
+    const row = await (kept ? this.content.replace.bind(this.content) : this.content.save.bind(this.content))({ tenantId: caller.tenantId, documentId: doc.id, version: doc.version, engine: read.engine, pageCount: read.pages.length, pages: read.pages });
+    await this.audit.write({ actorId: caller.userId, action: 'document.content_extracted', tenantId: caller.tenantId, result: 'success', targetId: doc.id, detail: { version: doc.version, pages: read.pages.length, engine: read.engine, reread: !!kept } });
     return row;
   }
 
   private view(r: ExtractedContentRow): TextView {
-    return { documentId: r.documentId, version: r.version, engine: r.engine, unit: POSITION_UNIT, origin: POSITION_ORIGIN, pageCount: r.pageCount, extractedAt: r.extractedAt, pages: r.pages };
+    return { documentId: r.documentId, version: r.version, engine: r.engine, unit: POSITION_UNIT, origin: POSITION_ORIGIN, pageCount: r.pageCount, extractedAt: r.extractedAt, pages: r.pages.map((p) => this.fonts.withCues(p)) };
   }
 
   private async checked<T>(caller: Caller, check: () => T): Promise<T> {

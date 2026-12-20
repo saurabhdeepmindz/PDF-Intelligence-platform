@@ -22,7 +22,7 @@
  */
 
 
-export interface Run { text: string; x: number; y: number; width: number; size: number; font: string }
+export interface Run { text: string; x: number; y: number; width: number; size: number; font: string; color: string }
 export interface Interpreted { runs: Run[]; unread: Set<string> }
 /** Turns the bytes of a text string into characters; undefined when the font cannot be decoded. */
 export type Decoder = (font: string, raw: string) => string | undefined;
@@ -32,6 +32,10 @@ type Item = number | string | { s: string } | Item[];
 const ID: Matrix = [1, 0, 0, 1, 0, 0];
 const MAX_RUNS = 200_000;
 const mul = (a: Matrix, b: Matrix): Matrix => [a[0] * b[0] + a[1] * b[2], a[0] * b[1] + a[1] * b[3], a[2] * b[0] + a[3] * b[2], a[2] * b[1] + a[3] * b[3], a[4] * b[0] + a[5] * b[2] + b[4], a[4] * b[1] + a[5] * b[3] + b[5]];
+const hex2 = (n: number): string => Math.round(Math.min(1, Math.max(0, n)) * 255).toString(16).padStart(2, '0');
+const rgb = (r: number, g: number, b: number): string => `#${hex2(r)}${hex2(g)}${hex2(b)}`;
+const grey = (g: number): string => rgb(g, g, g);
+const cmyk = (c: number, m: number, y: number, k: number): string => rgb((1 - c) * (1 - k), (1 - m) * (1 - k), (1 - y) * (1 - k));
 const NAME_END = /[\s/<>[\]()%]/;
 const ESCAPES: Record<string, string> = { n: '\n', r: '\r', t: '\t', b: '\b', f: '\f' };
 
@@ -74,8 +78,8 @@ function hex(h: string): string {
 
 /** Follows the text instructions of a page content. Positions are in the units of the page, from its bottom left corner. */
 export function interpret(content: string, decode: Decoder): Interpreted {
-  const runs: Run[] = [], unread = new Set<string>(), stack: Matrix[] = [];
-  let ctm: Matrix = ID, tm: Matrix = ID, tlm: Matrix = ID, font = '', size = 0, leading = 0, scale = 1;
+  const runs: Run[] = [], unread = new Set<string>(), stack: Matrix[] = [], colours: string[] = [];
+  let ctm: Matrix = ID, tm: Matrix = ID, tlm: Matrix = ID, font = '', size = 0, leading = 0, scale = 1, colour = '#000000';
   let ops: Item[] = [];
   const num = (k: number): number => (typeof ops[k] === 'number' ? (ops[k] as number) : 0);
   const move = (tx: number, ty: number): void => { tlm = mul([1, 0, 0, 1, tx, ty], tlm); tm = tlm; };
@@ -84,7 +88,7 @@ export function interpret(content: string, decode: Decoder): Interpreted {
     if (text === undefined) unread.add(font);
     const adv = raw.length * 0.5 * size * scale;
     const at = mul(tm, ctm);
-    if (text && text.trim() && runs.length < MAX_RUNS) runs.push({ text, x: at[4], y: at[5], width: adv * Math.hypot(at[0], at[1]), size: size * Math.hypot(at[2], at[3]), font });
+    if (text && text.trim() && runs.length < MAX_RUNS) runs.push({ text, x: at[4], y: at[5], width: adv * Math.hypot(at[0], at[1]), size: size * Math.hypot(at[2], at[3]), font, color: colour });
     tm = mul([1, 0, 0, 1, adv, 0], tm);
   };
   const nextLine = (): void => move(0, -leading);
@@ -108,8 +112,12 @@ export function interpret(content: string, decode: Decoder): Interpreted {
     const op = content.slice(i, j);
     i = j;
     if (op === 'BI') { const e = /\sEI(?=\s|$)/.exec(content.slice(i)); i = e ? i + e.index + e[0].length : content.length; ops = []; continue; }
-    if (op === 'q') stack.push(ctm);
-    else if (op === 'Q') ctm = stack.pop() ?? ctm;
+    if (op === 'q') { stack.push(ctm); colours.push(colour); }
+    else if (op === 'Q') { ctm = stack.pop() ?? ctm; colour = colours.pop() ?? colour; }
+    else if (op === 'g') colour = grey(num(0));
+    else if (op === 'rg') colour = rgb(num(0), num(1), num(2));
+    else if (op === 'k') colour = cmyk(num(0), num(1), num(2), num(3));
+    else if ((op === 'sc' || op === 'scn') && ops.length > 0 && ops.every((v) => typeof v === 'number')) colour = ops.length === 1 ? grey(num(0)) : ops.length === 3 ? rgb(num(0), num(1), num(2)) : ops.length === 4 ? cmyk(num(0), num(1), num(2), num(3)) : colour;
     else if (op === 'cm' && ops.length >= 6) ctm = mul(ops.slice(-6).map((v) => (typeof v === 'number' ? v : 0)) as Matrix, ctm);
     else if (op === 'BT') { tm = ID; tlm = ID; }
     else if (op === 'Tf') { font = typeof ops[0] === 'string' ? ops[0].slice(1) : ''; size = num(1); }

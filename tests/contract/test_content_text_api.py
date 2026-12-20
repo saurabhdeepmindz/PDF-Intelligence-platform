@@ -19,10 +19,13 @@ def text_pdf(*pages):
     """A small PDF; each page is a list of (x, y, text) from the bottom left corner of an A4-like page."""
     objs = ["<< /Type /Catalog /Pages 2 0 R >>", f"<< /Type /Pages /Count {len(pages)} /Kids [{' '.join(f'{4 + 2 * i} 0 R' for i in range(len(pages)))}] >>",
             "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"]
+    bold = 4 + 2 * len(pages)
+    objs_tail = ["<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"]
     for i, items in enumerate(pages):
-        body = "\n".join(f"BT /F1 12 Tf {x} {y} Td ({t}) Tj ET" for x, y, t in items)
-        objs.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents {5 + 2 * i} 0 R >>")
+        body = "\n".join(f"{'0 0 1 rg ' if len(it) > 3 else '0 0 0 rg '}BT /{'F2' if len(it) > 3 else 'F1'} {it[3] if len(it) > 3 else 12} Tf {it[0]} {it[1]} Td ({it[2]}) Tj ET" for it in items)
+        objs.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 {bold} 0 R >> >> /Contents {5 + 2 * i} 0 R >>")
         objs.append(f"<< /Length {len(body)} >>\nstream\n{body}\nendstream")
+    objs += objs_tail
     out = "%PDF-1.7\n" + "".join(f"{n + 1} 0 obj\n{o}\nendobj\n" for n, o in enumerate(objs)) + "trailer\n<< /Root 1 0 R >>\n%%EOF\n"
     return out.encode("latin1") + b"%" + uuid.uuid4().hex.encode()
 
@@ -85,3 +88,16 @@ def test_TC_EXT01_001_C05_no_sign_in_gives_401_the_platform_administrator_403_an
     assert_error(api.call("GET", text_of(d), None), 401, "UNAUTHENTICATED")
     assert_error(api.call("GET", text_of(d), api.admin), 403, "PERMISSION_DENIED")
     assert_error(api.as_tenant(t, "GET", text_of(d) + "?extra=1"), 422, "VALIDATION_FAILED")
+
+
+def test_TC_EXT01_003_C01_each_block_carries_its_typeface_size_weight_style_and_colour_and_the_cues_for_headings(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=text_pdf([(72, 780, "A big heading", 24), (72, 700, "Ordinary words of the body text go here"), (72, 680, "More ordinary words of the body text")]))
+    page = api.as_tenant(t, "GET", text_of(d)).json()["data"]["pages"][0]
+    by = {b["text"]: b for b in page["blocks"]}
+    assert page["body_size"] == 12
+    head, body = by["A big heading"], by["Ordinary words of the body text go here"]
+    assert head["font"] == {"typeface": "Helvetica-Bold", "size": 24, "bold": True, "italic": False, "color": "#0000ff"}
+    assert head["cues"] == {"relative_size": 2.0, "larger_than_body": True, "emphasised": True}
+    assert body["font"] == {"typeface": "Helvetica", "size": 12, "bold": False, "italic": False, "color": "#000000"}
+    assert body["cues"] == {"relative_size": 1.0, "larger_than_body": False, "emphasised": False}

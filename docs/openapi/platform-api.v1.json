@@ -4810,7 +4810,7 @@
           "Content and results"
         ],
         "summary": "Get the extracted text",
-        "description": "Gives the text of a document page by page, in reading order, with the box of each block in points from the top left corner of the page. The text is read the first time it is asked for and kept for that version of the document. A page that could not be read fully carries the reason. The right documents:read is needed; another tenant's document answers 404; a document in quarantine, failed or not yet checked answers 422.",
+        "description": "Gives the text of a document page by page, in reading order, with the box of each block in points from the top left corner of the page. The text is read the first time it is asked for and kept for that version of the document. A page that could not be read fully carries the reason. The right documents:read is needed; another tenant's document answers 404; a document in quarantine, failed or not yet checked answers 422. Each block carries its font signals (typeface, size, bold, italic, colour) and cues for heading detection (relative size to the body size of the page, larger than the body, emphasised); when another engine takes over, the file is read again the next time.",
         "x-contract-id": "API-CNT-01",
         "x-frd": [
           "FR-034"
@@ -4915,9 +4915,46 @@
                                           "type": "number"
                                         }
                                       }
+                                    },
+                                    "font": {
+                                      "type": "object",
+                                      "properties": {
+                                        "typeface": {
+                                          "type": "string"
+                                        },
+                                        "size": {
+                                          "type": "number"
+                                        },
+                                        "bold": {
+                                          "type": "boolean"
+                                        },
+                                        "italic": {
+                                          "type": "boolean"
+                                        },
+                                        "color": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    },
+                                    "cues": {
+                                      "type": "object",
+                                      "properties": {
+                                        "relative_size": {
+                                          "type": "number"
+                                        },
+                                        "larger_than_body": {
+                                          "type": "boolean"
+                                        },
+                                        "emphasised": {
+                                          "type": "boolean"
+                                        }
+                                      }
                                     }
                                   }
                                 }
+                              },
+                              "body_size": {
+                                "type": "number"
                               }
                             }
                           }

@@ -24,6 +24,13 @@ export class InMemoryContent implements TextExtractionRepository {
     return this.rows.find((r) => r.tenantId === tenantId && r.documentId === documentId && r.version === version);
   }
 
+  async replace(row: Omit<ExtractedContentRow, 'extractedAt'>): Promise<ExtractedContentRow> {
+    this.rows = this.rows.filter((r) => !(r.tenantId === row.tenantId && r.documentId === row.documentId && r.version === row.version));
+    const made = { ...row, extractedAt: new Date() };
+    this.rows.push(made);
+    return made;
+  }
+
   async save(row: Omit<ExtractedContentRow, 'extractedAt'>): Promise<ExtractedContentRow> {
     const first = await this.find(row.tenantId, row.documentId, row.version);
     if (first) return first;

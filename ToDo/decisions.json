@@ -3458,6 +3458,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-248",
+   "kind": "decision",
+   "title": "S89 = US-EXT01-003: bold and italic come from the font name, the descriptor flags and the weight; the body size is the size with most characters; a larger block is one at least 1.15 times the body",
+   "detail": "Product owner to confirm the threshold with a real document sample",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "EXT",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

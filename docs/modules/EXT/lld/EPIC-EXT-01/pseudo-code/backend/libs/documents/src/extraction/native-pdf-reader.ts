@@ -25,7 +25,7 @@
 import { interpret } from './content-stream';
 import type { Run } from './content-stream';
 import { ENGINE, ContentUnreadable } from './content-model';
-import type { ContentExtractorPort, ExtractedPages, PageContent, TextBlock } from './content-model';
+import type { ContentExtractorPort, ExtractedPages, FontSignals, PageContent, TextBlock } from './content-model';
 import { decoded, readObjects, refs, value } from './pdf-objects';
 import type { PdfObject } from './pdf-objects';
 
@@ -34,11 +34,25 @@ const WIN_ANSI: Record<number, string> = { 0x80: '€', 0x82: '‚', 0x83: 'ƒ',
 const SIMPLE = /\/(Type1|TrueType|MMType1|Type3)\b/;
 const round = (n: number): number => Math.round(n * 100) / 100;
 
+/** What a font resource says about the look of its text; the colour comes from the page instructions. */
+export type FontInfo = Omit<FontSignals, 'color'>;
+const UNKNOWN_FONT: FontInfo = { typeface: 'unknown', bold: false, italic: false };
 interface Inherited { resources?: string; box?: string }
 interface PageRef { obj: PdfObject; inherited: Inherited }
 
+/** The look that most of the characters of the group have. */
+function dominant(group: Run[], info: (font: string) => FontInfo): FontSignals {
+  const weight = new Map<string, { s: FontSignals; n: number }>();
+  for (const r of group) {
+    const s: FontSignals = { ...info(r.font), color: r.color };
+    const key = `${s.typeface}|${s.bold}|${s.italic}|${s.color}`;
+    weight.set(key, { s, n: (weight.get(key)?.n ?? 0) + r.text.length });
+  }
+  return [...weight.values()].sort((a, b) => b.n - a.n)[0].s;
+}
+
 /** The reading order of a page: lines from the top down, and the pieces of a line from left to right; a wide gap starts a new block. */
-export function blocksOf(runs: Run[], height: number, left: number, bottom: number): TextBlock[] {
+export function blocksOf(runs: Run[], height: number, left: number, bottom: number, info: (font: string) => FontInfo = () => UNKNOWN_FONT): TextBlock[] {
   const sorted = [...runs].sort((a, b) => b.y - a.y || a.x - b.x);
   const lines: Run[][] = [];
   for (const r of sorted) {
@@ -55,7 +69,7 @@ export function blocksOf(runs: Run[], height: number, left: number, bottom: numb
       for (const r of group) { text += (text && r.x - end > 0.2 * r.size ? ' ' : '') + r.text; end = r.x + r.width; }
       const size = Math.max(...group.map((r) => r.size));
       const x = group[0].x - left, base = group[0].y - bottom;
-      blocks.push({ text: text.replace(/\s+/g, ' ').trim(), bbox: { x: round(x), y: round(height - base - 0.8 * size), width: round(end - group[0].x), height: round(size) }, size: round(size), font: group[0].font });
+      blocks.push({ text: text.replace(/\s+/g, ' ').trim(), bbox: { x: round(x), y: round(height - base - 0.8 * size), width: round(end - group[0].x), height: round(size) }, size: round(size), font: dominant(group, info) });
       group = [];
     };
     for (const r of line) {
@@ -69,6 +83,8 @@ export function blocksOf(runs: Run[], height: number, left: number, bottom: numb
 }
 
 export class NativePdfReader implements ContentExtractorPort {
+  readonly engine = ENGINE;
+
   async extract(bytes: Buffer): Promise<ExtractedPages> {
     if (bytes.subarray(0, 1024).indexOf('%PDF-') < 0) throw new ContentUnreadable('is not a PDF file');
     const text = bytes.toString('latin1');
@@ -97,6 +113,15 @@ export class NativePdfReader implements ContentExtractorPort {
       for (const o of [...objects.values()].sort((a, b) => a.num - b.num)) if (/\/Type\s*\/Page(?![A-Za-z])/.test(o.dict)) out.push({ obj: o, inherited: { resources: value(o.dict, 'Resources'), box: value(o.dict, 'MediaBox') } });
     }
     return out;
+  }
+
+  /** The typeface, weight and style a font resource names: from its name, its descriptor flags and its weight. */
+  private info(objects: Map<number, PdfObject>, dict: string | undefined): FontInfo {
+    if (!dict) return UNKNOWN_FONT;
+    const name = (value(dict, 'BaseFont') ?? '').replace(/^\//, '').replace(/#([0-9a-f]{2})/gi, (_m, h: string) => String.fromCharCode(parseInt(h, 16))).replace(/^[A-Z]{6}\+/, '');
+    const d = this.resolve(objects, value(dict, 'FontDescriptor'));
+    const flags = Number(value(d, 'Flags') ?? 0) || 0, weight = Number(value(d, 'FontWeight') ?? 0) || 0, angle = Number(value(d, 'ItalicAngle') ?? 0) || 0;
+    return { typeface: name || 'unknown', bold: /bold|black|heavy|semibold|demi/i.test(name) || (flags & 0x40000) !== 0 || weight >= 600, italic: /italic|oblique/i.test(name) || (flags & 0x40) !== 0 || angle !== 0 };
   }
 
   private resolve(objects: Map<number, PdfObject>, v: string | undefined): string {
@@ -130,7 +155,7 @@ export class NativePdfReader implements ContentExtractorPort {
     };
     const { runs, unread } = interpret(content, decode);
     if (unread.size) reasons.push(`part of the text uses a font encoding that the light reader cannot decode (${[...unread].slice(0, 3).join(', ')})`);
-    const page: PageContent = { page: number, width, height, blocks: blocksOf(runs, height, Math.min(x0, x1), Math.min(y0, y1)) };
+    const page: PageContent = { page: number, width, height, blocks: blocksOf(runs, height, Math.min(x0, x1), Math.min(y0, y1), (f) => this.info(objects, fonts.get(f))) };
     if (reasons.length) page.unreadable = reasons.join('; ');
     return page;
   }

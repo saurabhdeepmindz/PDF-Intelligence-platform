@@ -22,19 +22,21 @@
  */
 
 
-export const ENGINE = 'native-light-1';
+export const ENGINE = 'native-light-2';
 /** The unit and the origin of every position, so that any viewer can place a highlight exactly. */
 export const POSITION_UNIT = 'pt';
 export const POSITION_ORIGIN = 'top-left';
 
 export interface BoundingBox { x: number; y: number; width: number; height: number }
-export interface TextBlock { text: string; bbox: BoundingBox; size: number; font?: string }
+/** What the file says about the look of a piece of text: the typeface name, weight, style and colour (as #rrggbb). The size is on the block. */
+export interface FontSignals { typeface: string; bold: boolean; italic: boolean; color: string }
+export interface TextBlock { text: string; bbox: BoundingBox; size: number; font: FontSignals }
 /** One page. `unreadable` is the plain reason when the page, or part of it, could not be read; the blocks that could be read are still given. */
 export interface PageContent { page: number; width: number; height: number; blocks: TextBlock[]; unreadable?: string }
 export interface ExtractedPages { engine: string; pages: PageContent[] }
 
 /** The engine that reads the text and its places from the bytes of a PDF. Another engine can replace the light reader; only this shape is relied on. */
-export interface ContentExtractorPort { extract(bytes: Buffer): Promise<ExtractedPages> }
+export interface ContentExtractorPort { readonly engine: string; extract(bytes: Buffer): Promise<ExtractedPages> }
 
 /** The file cannot be read at all (for example it is protected by a password); `reason` is plain words for the caller. */
 export class ContentUnreadable extends Error {
