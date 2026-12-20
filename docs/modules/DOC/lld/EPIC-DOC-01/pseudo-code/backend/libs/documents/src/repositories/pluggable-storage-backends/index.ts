@@ -1,23 +1,26 @@
 /**
  * @file    index.ts
- * @module  EPIC-DOC-01 Document repository, versions, retention and recycle bin
+ * @module  EPIC-DOC-01 Documents, versions and retention
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * The way into the storage-backend store.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-DOC-01-documents-versions-and-retention-v0.1.md
  * @lld-file      docs/modules/DOC/lld/EPIC-DOC-01/LLD-EPIC-DOC-01-documents-versions-and-retention-v0.1.md
  * @pseudo-source docs/modules/DOC/lld/EPIC-DOC-01/pseudo-code/backend/libs/documents/src/repositories/pluggable-storage-backends/index.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-DOC01-010
- * @subtask ST-DOC01-010-BE-03
+ * @story    US-DOC01-010
+ * @ac       AC-DOC-28, AC-DOC-29, AC-DOC-30, AC-DOC-31, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04
+ * @contract API-ENG-04, API-ENG-05, API-ENG-06
+ * @subtask  ST-DOC01-010-BE-03
  */
 
+
 export * from './contract';
-export * from './database';
+export { PrismaPluggableStorageBackendsRepository } from './database';

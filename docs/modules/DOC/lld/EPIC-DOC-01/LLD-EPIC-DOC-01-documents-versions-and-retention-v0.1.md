@@ -642,3 +642,13 @@ Story US-DOC01-009 added the recycle-bin policy, store, service and the restore 
 | policies/soft-delete-restore | Restore deadline and window test, clean-up cutoff, state after restore | AC-DOC-25 |
 | SoftDeleteRestoreRepository | Bin list, find with earlier state, restore with record, expired documents (never on hold) | AC-DOC-26, AC-DOC-27 |
 | SoftDeleteRestoreService | API-DOC-10, bin view, clean-up run; restore and removal audited | AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04 |
+
+### 13.8 Release R43, Sprint S86; 14 Dec 2026
+
+Story US-DOC01-010 added the storage-backend rules, store, service, routes and the start-up check.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| storage-backend-rules | Five kinds, settings per kind, change checks, cursor | AC-DOC-28, AC-DOC-30 |
+| PluggableStorageBackendsRepository | Backends table, one in use, tests recorded | AC-DOC-29 |
+| PluggableStorageBackendsService | API-ENG-04, 05, 06; sealed secret; start-up check; audited | AC-DOC-31, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04 |

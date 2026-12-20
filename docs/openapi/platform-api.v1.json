@@ -7147,12 +7147,12 @@
           "Engines and storage"
         ],
         "summary": "List storage backends",
-        "description": "In plain words: list storage backends. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Lists the storage backends (local disk, NFS, S3-compatible, Azure, Google Cloud), ordered by name, in pages (limit 1 to 100, default 25). A secret is never shown. Only the platform administrator, with the right storage:read.",
         "x-contract-id": "API-ENG-04",
         "x-frd": [
           "FR-024"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R1",
         "x-screens": [
           "WF-22"
@@ -7175,7 +7175,68 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope"
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "backend_id": {
+                            "type": "string"
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "local",
+                              "nfs",
+                              "s3",
+                              "azure",
+                              "gcs"
+                            ]
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "settings": {
+                            "type": "object"
+                          },
+                          "has_secret": {
+                            "type": "boolean"
+                          },
+                          "enabled": {
+                            "type": "boolean"
+                          },
+                          "active": {
+                            "type": "boolean"
+                          },
+                          "connector_built": {
+                            "type": "boolean"
+                          },
+                          "last_test": {
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          },
+                          "updated_at": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "next_cursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -7202,12 +7263,12 @@
           "Engines and storage"
         ],
         "summary": "Change a storage backend",
-        "description": "In plain words: change a storage backend. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Changes a storage backend or chooses it for the deployment. The body names at least one of name, enabled, active (only true), secret (write-only) and settings of the kind; other fields are refused. A storage can be chosen only when it is switched on, its connector is built and its last test passed; the storage in use cannot be changed or unchosen. Only the platform administrator, with the right storage:manage.",
         "x-contract-id": "API-ENG-05",
         "x-frd": [
           "FR-024"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R1",
         "x-screens": [
           "WF-22"
@@ -7234,7 +7295,54 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope"
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "backend_id": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "local",
+                            "nfs",
+                            "s3",
+                            "azure",
+                            "gcs"
+                          ]
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "settings": {
+                          "type": "object"
+                        },
+                        "has_secret": {
+                          "type": "boolean"
+                        },
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "active": {
+                          "type": "boolean"
+                        },
+                        "connector_built": {
+                          "type": "boolean"
+                        },
+                        "last_test": {
+                          "type": [
+                            "object",
+                            "null"
+                          ]
+                        },
+                        "updated_at": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -7257,6 +7365,42 @@
           "default": {
             "$ref": "#/components/responses/ServerError"
           }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 60
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "active": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  },
+                  "secret": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 4096,
+                    "writeOnly": true
+                  },
+                  "settings": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -7267,12 +7411,12 @@
           "Engines and storage"
         ],
         "summary": "Test a storage backend",
-        "description": "In plain words: test a storage backend. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Tests the connection of a storage backend: a folder storage is tested by writing, reading and removing a small file; a kind whose connector is not built answers ok false with a plain message. The result is kept as the last test. Only the platform administrator, with the right storage:manage.",
         "x-contract-id": "API-ENG-06",
         "x-frd": [
           "FR-024"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R1",
         "x-screens": [
           "WF-22"
@@ -7299,7 +7443,29 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope"
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "backend_id": {
+                          "type": "string"
+                        },
+                        "ok": {
+                          "type": "boolean"
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "checked_at": {
+                          "type": "string"
+                        },
+                        "took_ms": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }

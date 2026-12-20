@@ -17,7 +17,7 @@ import { createDatabaseClient } from '@pdf/db';
 import { StartupConfigCheck } from '@pdf/common';
 import type { SettingRule } from '@pdf/common';
 import { readEnvironment } from '../../../config/environment';
-import { composePlatformApi, TEST_PLAN_ID } from './bootstrap/compose';
+import { composePlatformApi, STARTUP_CHECKS, TEST_PLAN_ID } from './bootstrap/compose';
 
 const BASE_RULES: SettingRule[] = [
   { name: 'APP_ENV', kind: 'string' },
@@ -41,6 +41,7 @@ async function main(): Promise<void> {
     sealKey: env.SECRET_CIPHER_KEY || undefined, storageKey: env.DOCUMENT_STORAGE_KEY || undefined,
     tokens: { admin: String(settings.TEST_MODE_TOKEN_ADMIN ?? ''), tenant: String(settings.TEST_MODE_TOKEN_TENANT ?? '') },
   });
+  for (const check of STARTUP_CHECKS.get(router) ?? []) process.stdout.write(`${(await check().catch(() => 'a start-up check could not run')) ?? ''}\n`);
   const server = http.createServer((req, res) => { void router.handle(req, res); });
   server.listen(Number(settings.PORT), '127.0.0.1', () => process.stdout.write(`platform-api listening on ${settings.PORT}\n`));
 }

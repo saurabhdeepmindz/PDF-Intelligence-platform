@@ -3374,6 +3374,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-242",
+   "kind": "decision",
+   "title": "S86 = US-DOC01-010: built now = local disk and NFS; S3-compatible, Azure and Google Cloud are configurable but their connectors come later; a storage can be chosen only after a passing test",
+   "detail": "Product owner and KCHSL to confirm which cloud kinds are needed first",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "DOC",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-243",
+   "kind": "decision",
+   "title": "S86: moving existing files to another storage (stored_files table) is not part of this story",
+   "detail": "Product owner to decide when it is built",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "DOC",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

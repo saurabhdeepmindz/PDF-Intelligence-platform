@@ -53,6 +53,13 @@ export type { VersionLink } from './policies/version-linkage-for-dependent-data.
 export type { VersionAdded } from './services/version-management.service';
 export { PrismaVersionManagementRepository } from './repositories/version-management';
 export type { VersionManagementRepository, VersionRow } from './repositories/version-management';
+export { PluggableStorageBackendsService } from './services/pluggable-storage-backends.service';
+export type { BackendView, BackendTested } from './services/pluggable-storage-backends.service';
+export { PrismaPluggableStorageBackendsRepository } from './repositories/pluggable-storage-backends';
+export type { PluggableStorageBackendsRepository, BackendRow } from './repositories/pluggable-storage-backends';
+export { InMemoryBackends } from './testing/in-memory-backends';
+export { defaultProbes } from './storage/backend-probes';
+export type { StorageProbe } from './storage/backend-probes';
 export { SoftDeleteRestoreService } from './services/soft-delete-restore.service';
 export type { RestoreWindowPort, RestoredView, BinView, BinCleanReport } from './services/soft-delete-restore.service';
 export { PrismaSoftDeleteRestoreRepository } from './repositories/soft-delete-restore';

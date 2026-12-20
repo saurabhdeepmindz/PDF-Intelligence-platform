@@ -10,12 +10,12 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 3) |
 | User stories in the plan | 263 |
-| User stories built | 92 |
-| User stories pending | 171 |
+| User stories built | 93 |
+| User stories pending | 170 |
 | Releases cut so far | 43 (R1 to R43) |
-| Sprints built so far | 84 (S01 to S85) |
-| Stories per release so far | 2.1 |
-| Releases still to come (estimate) | about 80 at the same pace |
+| Sprints built so far | 85 (S01 to S86) |
+| Stories per release so far | 2.2 |
+| Releases still to come (estimate) | about 79 at the same pace |
 
 The estimate is stories pending divided by the pace so far. It is a guide, not a plan: security packs and client screens (built last) change the pace. Two sprints make a release.
 
@@ -35,7 +35,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 10 | ING | 10 | 9 | 1 | 90% (In progress) | R29 to R32 | US-ING01-005 Connector-based ingestion: platform rules |
 | 11 | VAL | 8 | 8 | 0 | 100% (Complete) | R32 to R35 | - |
 | 12 | OPS | 10 | 10 | 0 | 100% (Complete) | R36 to R40 | - |
-| 13 | DOC | 11 | 7 | 4 | 63% (In progress) | R41 to R43 | US-DOC01-010 Pluggable storage backends: server rules |
+| 13 | DOC | 11 | 8 | 3 | 72% (In progress) | R41 to R43 | US-DOC01-011 Check access, input limits and audit of document repository, versions, retention and recycle bin end to end |
 | 14 | EXT | 10 | 0 | 10 | 0% (Not started) | - | US-EXT01-001 Text extraction: server rules |
 | 15 | OCR | 10 | 0 | 10 | 0% (Not started) | - | US-OCR01-002 OCR for scanned pages: server rules |
 | 16 | STR | 12 | 0 | 12 | 0% (Not started) | - | US-STR01-001 Heading & hierarchy detection: platform rules |
@@ -97,7 +97,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R40 | S77, S78 | US-OPS01-009; US-OPS01-010 |
 | R41 | S79, S80, S81 | US-DOC01-003; US-DOC01-004; US-DOC01-005 |
 | R42 | S82, S83, S84 | US-DOC01-006; US-DOC01-007; US-DOC01-008 |
-| R43 | S85 | US-DOC01-009 |
+| R43 | S85, S86 | US-DOC01-009; US-DOC01-010 |
 
 ## 4. User stories still to build
 
@@ -188,13 +188,12 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 |---|---|---|
 | US-ING01-005 | Connector-based ingestion: platform rules | BE |
 
-### DOC (4 pending)
+### DOC (3 pending)
 
 | Story | Name | Kind |
 |---|---|---|
 | US-DOC01-001 | Documents screen | FE |
 | US-DOC01-002 | Retention and Recycle Bin screen | FE |
-| US-DOC01-010 | Pluggable storage backends: server rules | BE |
 | US-DOC01-011 | Check access, input limits and audit of document repository, versions, retention and recycle bin end to end | INT |
 
 ### EXT (10 pending)

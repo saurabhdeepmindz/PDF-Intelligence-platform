@@ -784,6 +784,24 @@ model DocumentLifecycleEvent {
   @@map("document_lifecycle_events")
 }
 
+// US-DOC01-010: a kind of document storage the deployment can use; one is in use. The secret is sealed and never shown.
+model StorageBackend {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  kind            String
+  name            String    @unique
+  settings        Json      @default("{}")
+  secretSealed    String?   @map("secret_sealed")
+  enabled         Boolean   @default(false)
+  active          Boolean   @default(false)
+  lastTestOk      Boolean?  @map("last_test_ok")
+  lastTestMessage String?   @map("last_test_message")
+  lastTestAt      DateTime? @map("last_test_at") @db.Timestamptz(6)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  @@map("storage_backends")
+}
+
 // A large file sent in numbered parts (ING-03); the parts are removed when the upload completes, is cancelled or expires.
 model DocumentUpload {
   id            String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid

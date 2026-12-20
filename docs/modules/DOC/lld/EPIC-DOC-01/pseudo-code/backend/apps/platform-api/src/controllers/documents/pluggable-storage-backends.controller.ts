@@ -1,96 +1,63 @@
 /**
  * @file    pluggable-storage-backends.controller.ts
- * @module  EPIC-DOC-01 Document repository, versions, retention and recycle bin
+ * @module  EPIC-DOC-01 Documents, versions and retention
  *
  * @description
- * Receives the calls of this epic and hands each to its service. In plain words: this is the front door of the operation: it takes the request and passes it on.
+ * The routes of the storage backends. In plain words: list, change and test are checked for the rights storage:read and storage:manage and passed to the service; no answer carries a secret.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-14
  *
  * @lld           LLD-EPIC-DOC-01-documents-versions-and-retention-v0.1.md
  * @lld-file      docs/modules/DOC/lld/EPIC-DOC-01/LLD-EPIC-DOC-01-documents-versions-and-retention-v0.1.md
  * @pseudo-source docs/modules/DOC/lld/EPIC-DOC-01/pseudo-code/backend/apps/platform-api/src/controllers/documents/pluggable-storage-backends.controller.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-DOC01-010
- * @subtask ST-DOC01-010-BE-01
- */
-
-/**
- * PluggableStorageBackendsController
- * Receives the calls of this epic and hands each to its service.
- * In plain words: this is the front door of the operation: it takes the request and passes it on.
- *
- * @rtm      epic EPIC-DOC-01; stories US-DOC01-010; workflows W4, W5; frd FR-024.1, FR-024.2, FR-024.3, FR-024.4; contracts API-ENG-04, API-ENG-05, API-ENG-06
  * @story    US-DOC01-010
+ * @ac       AC-DOC-28, AC-DOC-29, AC-DOC-30, AC-DOC-31, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-04
  * @contract API-ENG-04, API-ENG-05, API-ENG-06
- * @ac       AC-DOC-28, AC-DOC-29, AC-DOC-30, AC-DOC-31, AC-SEC-DOC-01, AC-SEC-DOC-02, AC-SEC-DOC-03, AC-SEC-DOC-04
+ * @subtask  ST-DOC01-010-BE-01
  */
+
+
+import type { PluggableStorageBackendsService } from '@pdf/documents';
+import type { Caller } from '@pdf/tenancy';
+import type { Session } from '../../guards/access.guard';
+import { PluggableStorageBackendsDto as Dto } from '../../dtos/documents/pluggable-storage-backends.dto';
+import { failureAnswer } from '../../http/api-failure';
+import type { ApiAnswer, ApiCall } from '../../http/api-failure';
+import type { GuardPort } from '../tenancy/tenant-level-configuration.controller';
+
 export class PluggableStorageBackendsController {
-  /**
-   * List storage backends.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "list storage backends".
-   *
-   * @story    US-DOC01-010
-   * @subtask  ST-DOC01-010-BE-01
-   * @contract API-ENG-04
-   * @ac       AC-DOC-28, AC-DOC-29, AC-DOC-30, AC-DOC-31
-   * @dependencies PluggableStorageBackendsService.listStorageBackends
-   * @route    GET /api/v1/engines/storage
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  listStorageBackends(input: unknown): unknown {
-    // TODO: Route and guards come from GET /api/v1/engines/storage (API-ENG-04)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `listStorageBackends` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  constructor(private readonly guard: GuardPort, private readonly service: PluggableStorageBackendsService) {}
+
+  /** GET /api/v1/engines/storage (API-ENG-04), right storage:read. */
+  listStorageBackends(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'storage:read', async (who) => {
+      const q = call.query ?? {};
+      const page = await this.service.listStorageBackends(who, { ...q, ...(q.limit !== undefined && /^\d+$/.test(q.limit) ? { limit: Number(q.limit) } : {}) });
+      return { status: 200, body: { data: page.items.map((b) => Dto.toBackend(b)), meta: { next_cursor: page.nextCursor ?? null } } };
+    });
   }
 
-  /**
-   * Update storage backend.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "update storage backend".
-   *
-   * @story    US-DOC01-010
-   * @subtask  ST-DOC01-010-BE-01
-   * @contract API-ENG-05
-   * @ac       AC-DOC-28, AC-DOC-29, AC-DOC-30, AC-DOC-31
-   * @dependencies PluggableStorageBackendsService.updateStorageBackend
-   * @route    PATCH /api/v1/engines/storage/{backend_id}
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  updateStorageBackend(input: unknown): unknown {
-    // TODO: Route and guards come from PATCH /api/v1/engines/storage/{backend_id} (API-ENG-05)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `updateStorageBackend` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  /** PATCH /api/v1/engines/storage/{backend_id} (API-ENG-05), right storage:manage. */
+  updateStorageBackend(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'storage:manage', async (who) => ({ status: 200, body: { data: Dto.toBackend(await this.service.updateStorageBackend(who, call.params, call.body, call.idempotencyKey)) } }));
   }
 
-  /**
-   * Test storage backend.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "test storage backend".
-   *
-   * @story    US-DOC01-010
-   * @subtask  ST-DOC01-010-BE-01
-   * @contract API-ENG-06
-   * @ac       AC-DOC-28, AC-DOC-29, AC-DOC-30, AC-DOC-31
-   * @dependencies PluggableStorageBackendsService.testStorageBackend
-   * @route    POST /api/v1/engines/storage/{backend_id}/test
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  testStorageBackend(input: unknown): unknown {
-    // TODO: Route and guards come from POST /api/v1/engines/storage/{backend_id}/test (API-ENG-06)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `testStorageBackend` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  /** POST /api/v1/engines/storage/{backend_id}/test (API-ENG-06), right storage:manage. */
+  testStorageBackend(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'storage:manage', async (who) => ({ status: 200, body: { data: Dto.toTested(await this.service.testStorageBackend(who, call.params, call.idempotencyKey)) } }));
   }
 
+  private async run(call: ApiCall, permission: string, act: (who: Caller) => Promise<ApiAnswer>): Promise<ApiAnswer> {
+    try {
+      const granted = (await this.guard.canActivate({ method: call.method, path: call.path, credential: call.credential, permission })) as Session;
+      return await act(granted);
+    } catch (e) {
+      return failureAnswer(e, call.requestId);
+    }
+  }
 }
