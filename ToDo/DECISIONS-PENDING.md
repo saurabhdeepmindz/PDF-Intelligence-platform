@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 142 rows (48 pending, 94 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 143 rows (48 pending, 95 suggested).
 
 ## Design decisions
 
@@ -103,6 +103,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-250 | S91 = US-EXT01-004: the switch to keep headers and footers is per request (remove_noise=false); a switch kept per document is not built | Pending |  |  | G1-09 | Product owner |  |
 | DEC-251 | {blue}S92 = US-EXT01-005: the outline is shown on the layout route; a bookmark with no page target shows page 0; tagged headings show their text only when the file gives it{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-252 | {blue}S93 = US-EXT01-006: links are listed with their scheme and never opened; unsafe schemes are flagged, not removed{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-253 | {blue}S94 = US-EXT01-007: properties shown on the layout route, 'not available' when missing; saving them into the document metadata catalogue awaits the product owner{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

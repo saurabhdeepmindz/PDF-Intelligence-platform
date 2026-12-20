@@ -535,3 +535,11 @@ Story US-EXT01-006 added the link reader, the footnote joiner and the shared des
 | extraction/link-reader | External and internal links with page, place and text | AC-EXT-22, AC-EXT-24, AC-EXT-25 |
 | extraction/footnote-links | Anchors joined to notes | AC-EXT-23 |
 | extraction/destinations | Page of a destination, shared with the outline reader | AC-EXT-23 |
+
+### 14.7 Release R46, Sprint S94; 14 Dec 2026
+
+Story US-EXT01-007 added the properties reader and the properties block of the layout answer.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| extraction/properties-reader | Information of the file, catalogue language, version, page size, ISO dates | AC-EXT-26, AC-EXT-27, AC-EXT-28 |

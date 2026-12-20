@@ -3528,6 +3528,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-253",
+   "kind": "decision",
+   "title": "S94 = US-EXT01-007: properties shown on the layout route, 'not available' when missing; saving them into the document metadata catalogue awaits the product owner",
+   "detail": "Product owner to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "EXT",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

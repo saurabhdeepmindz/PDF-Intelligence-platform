@@ -67,6 +67,7 @@ export type { TextExtractionRepository, ExtractedContentRow } from './repositori
 export { LayoutAnalysisService } from './services/layout-analysis.service';
 export type { LayoutView } from './services/layout-analysis.service';
 export { BLOCK_TYPES } from './extraction/layout-analysis.policy';
+export type { DocumentProperties } from './extraction/content-model';
 export type { BlockType, LaidBlock, LaidPage, StyleUse } from './extraction/layout-analysis.policy';
 export { NativePdfReader } from './extraction/native-pdf-reader';
 export { ENGINE, POSITION_UNIT, POSITION_ORIGIN, ContentUnreadable } from './extraction/content-model';

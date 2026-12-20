@@ -23,7 +23,7 @@ export interface PageSpec { items: Item[]; box?: [number, number, number, number
 export interface BookmarkSpec { title: string; level: number; page: number }
 export interface TagSpec { role: string; page: number; title?: string }
 export interface LinkSpec { page: number; rect: [number, number, number, number]; uri?: string; toPage?: number }
-export interface BuildOptions { links?: LinkSpec[]; flate?: boolean; type0?: boolean; encrypt?: boolean; objstm?: boolean; outline?: BookmarkSpec[]; tags?: TagSpec[]; named?: boolean }
+export interface BuildOptions { info?: Record<string, string>; lang?: string; links?: LinkSpec[]; flate?: boolean; type0?: boolean; encrypt?: boolean; objstm?: boolean; outline?: BookmarkSpec[]; tags?: TagSpec[]; named?: boolean }
 
 const esc = (t: string): string => t.replace(/[\\()]/g, (c) => `\\${c}`);
 
@@ -77,6 +77,9 @@ export function buildPdf(pages: PageSpec[], o: BuildOptions = {}): Buffer {
     o.tags.forEach((t) => objs.push(`<< /Type /StructElem /S /${t.role} /P ${at} 0 R /Pg ${pageObj(t.page)} 0 R${t.title ? ` /T (${esc(t.title)})` : ''} >>`));
     catalog += ` /MarkInfo << /Marked true >> /StructTreeRoot ${at} 0 R`;
   }
+  let infoRef = '';
+  if (o.info) { objs.push(`<< ${Object.entries(o.info).map(([k, v]) => `/${k} (${esc(v)})`).join(' ')} >>`); infoRef = ` /Info ${objs.length} 0 R`; }
+  if (o.lang) catalog += ` /Lang (${esc(o.lang)})`;
   objs[0] = `${catalog} >>`;
   const parts: Buffer[] = [Buffer.from('%PDF-1.7\n', 'latin1')];
   objs.forEach((d, i) => {
@@ -86,6 +89,6 @@ export function buildPdf(pages: PageSpec[], o: BuildOptions = {}): Buffer {
     if (s) parts.push(Buffer.from('stream\n', 'latin1'), s, Buffer.from('\nendstream\n', 'latin1'));
     parts.push(Buffer.from('endobj\n', 'latin1'));
   });
-  parts.push(Buffer.from(`trailer\n<< /Root 1 0 R /Size ${objs.length + 1}${o.encrypt ? ' /Encrypt 99 0 R' : ''} >>\n%%EOF\n`, 'latin1'));
+  parts.push(Buffer.from(`trailer\n<< /Root 1 0 R${infoRef} /Size ${objs.length + 1}${o.encrypt ? ' /Encrypt 99 0 R' : ''} >>\n%%EOF\n`, 'latin1'));
   return Buffer.concat(parts);
 }

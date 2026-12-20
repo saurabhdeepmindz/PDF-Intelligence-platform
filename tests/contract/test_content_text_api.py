@@ -15,7 +15,7 @@ from test_documents_versions_api import add
 from test_tenants_api import UNKNOWN_ID, assert_error
 
 
-def text_pdf(*pages, outline=None, links=()):
+def text_pdf(*pages, outline=None, links=(), info=None, lang=None):
     """A small PDF; each page is a list of (x, y, text) from the bottom left corner of an A4-like page."""
     objs = ["<< /Type /Catalog /Pages 2 0 R >>", f"<< /Type /Pages /Count {len(pages)} /Kids [{' '.join(f'{4 + 2 * i} 0 R' for i in range(len(pages)))}] >>",
             "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"]
@@ -56,7 +56,13 @@ def text_pdf(*pages, outline=None, links=()):
             kids = f" /First {nd['kids'][0]} 0 R /Last {nd['kids'][-1]} 0 R /Count {len(nd['kids'])}" if nd["kids"] else ""
             objs.append(f"<< /Title ({nd['item'][0]}) /Parent {nd['parent']} 0 R{prev_}{next_}{kids} /Dest [{4 + 2 * (nd['item'][2] - 1)} 0 R /XYZ 0 842 0] >>")
         objs[0] = f"<< /Type /Catalog /Pages 2 0 R /Outlines {root} 0 R >>"
-    out = "%PDF-1.7\n" + "".join(f"{n + 1} 0 obj\n{o}\nendobj\n" for n, o in enumerate(objs)) + "trailer\n<< /Root 1 0 R >>\n%%EOF\n"
+    info_ref = ""
+    if info:
+        objs.append("<< " + " ".join(f"/{k} ({v})" for k, v in info.items()) + " >>")
+        info_ref = f" /Info {len(objs)} 0 R"
+    if lang:
+        objs[0] = objs[0].replace(" >>", f" /Lang ({lang}) >>", 1)
+    out = "%PDF-1.7\n" + "".join(f"{n + 1} 0 obj\n{o}\nendobj\n" for n, o in enumerate(objs)) + f"trailer\n<< /Root 1 0 R{info_ref} >>\n%%EOF\n"
     return out.encode("latin1") + b"%" + uuid.uuid4().hex.encode()
 
 

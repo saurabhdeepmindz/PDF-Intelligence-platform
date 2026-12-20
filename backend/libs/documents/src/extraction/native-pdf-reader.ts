@@ -27,6 +27,7 @@ import { destinationResolver } from './destinations';
 import { footnoteLinks } from './footnote-links';
 import { readLinks } from './link-reader';
 import { readOutline } from './outline-reader';
+import { readProperties } from './properties-reader';
 import type { Run } from './content-stream';
 import { ENGINE, ContentUnreadable } from './content-model';
 import type { ContentExtractorPort, ExtractedPages, FontSignals, LinkItem, PageContent, TextBlock } from './content-model';
@@ -101,7 +102,7 @@ export class NativePdfReader implements ContentExtractorPort {
     const resolve = destinationResolver(objects, catalogOf(objects, text)?.dict ?? '', nums);
     const links: LinkItem[] = [];
     const pages = refsOfPages.map((p, i) => this.page(objects, p, i + 1, resolve, links));
-    return { engine: ENGINE, pages, extras: { outline: readOutline(objects, text, nums), links } };
+    return { engine: ENGINE, pages, extras: { outline: readOutline(objects, text, nums), links, properties: readProperties(objects, text, pages[0]) } };
   }
 
   private pageList(objects: Map<number, PdfObject>, text: string): PageRef[] {

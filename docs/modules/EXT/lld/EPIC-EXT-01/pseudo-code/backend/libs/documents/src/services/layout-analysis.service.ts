@@ -24,14 +24,14 @@
 
 import type { Caller } from '@pdf/tenancy';
 import { POSITION_ORIGIN, POSITION_UNIT } from '../extraction/content-model';
-import type { LinkItem, OutlineInfo } from '../extraction/content-model';
+import type { DocumentProperties, LinkItem, OutlineInfo } from '../extraction/content-model';
 import { layoutOf, stylesOf } from '../extraction/layout-analysis.policy';
 import type { LaidPage, StyleUse } from '../extraction/layout-analysis.policy';
 import { FontStyleSignalsRules } from './font-style-signals.rules';
 import type { TextExtractionService } from './text-extraction.service';
 
 const NO_OUTLINE: OutlineInfo = { source: 'none', items: [], tagged: false, tagHeadings: [] };
-export interface LayoutView { documentId: string; version: number; engine: string; unit: string; origin: string; pageCount: number; extractedAt: Date; pages: LaidPage[]; styles: StyleUse[]; outline: OutlineInfo; links: LinkItem[] }
+export interface LayoutView { documentId: string; version: number; engine: string; unit: string; origin: string; pageCount: number; extractedAt: Date; pages: LaidPage[]; styles: StyleUse[]; outline: OutlineInfo; links: LinkItem[]; properties: DocumentProperties | null }
 
 /**
  * LayoutAnalysisService
@@ -56,6 +56,6 @@ export class LayoutAnalysisService {
   async getContentLayout(caller: Caller, params: unknown, query: unknown): Promise<LayoutView> {
     const r = await this.text.read(caller, params, query);
     const cued = r.pages.map((p) => this.fonts.withCues(p));
-    return { documentId: r.documentId, version: r.version, engine: r.engine, unit: POSITION_UNIT, origin: POSITION_ORIGIN, pageCount: r.pageCount, extractedAt: r.extractedAt, pages: layoutOf(cued), styles: stylesOf(cued), outline: r.extras.outline ?? NO_OUTLINE, links: r.extras.links ?? [] };
+    return { documentId: r.documentId, version: r.version, engine: r.engine, unit: POSITION_UNIT, origin: POSITION_ORIGIN, pageCount: r.pageCount, extractedAt: r.extractedAt, pages: layoutOf(cued), styles: stylesOf(cued), outline: r.extras.outline ?? NO_OUTLINE, links: r.extras.links ?? [], properties: r.extras.properties ?? null };
   }
 }

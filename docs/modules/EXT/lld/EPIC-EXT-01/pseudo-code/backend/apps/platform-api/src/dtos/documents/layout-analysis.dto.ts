@@ -22,7 +22,16 @@
  */
 
 
-import type { LayoutView } from '@pdf/documents';
+import type { DocumentProperties, LayoutView } from '@pdf/documents';
+
+const NOT_AVAILABLE = 'not available';
+const shown = (v: string | null): string => v ?? NOT_AVAILABLE;
+
+/** What the file says about itself; a property the file does not carry reads 'not available' and is never guessed. */
+function propertiesOf(p: DocumentProperties | null): Record<string, unknown> {
+  const q = p ?? { title: null, author: null, subject: null, keywords: null, creator: null, producer: null, created: null, modified: null, language: null, pdfVersion: null, pageSize: null };
+  return { title: shown(q.title), author: shown(q.author), subject: shown(q.subject), keywords: shown(q.keywords), creator: shown(q.creator), producer: shown(q.producer), created: shown(q.created), modified: shown(q.modified), language: shown(q.language), pdf_version: shown(q.pdfVersion), page_size: q.pageSize ?? NOT_AVAILABLE };
+}
 
 export class LayoutAnalysisDto {
   static toLayout(v: LayoutView): Record<string, unknown> {
@@ -41,6 +50,7 @@ export class LayoutAnalysisDto {
         bookmarks: v.outline.items.map((i) => ({ title: i.title, level: i.level, page: i.page })),
         tagged_headings: v.outline.tagHeadings.map((h) => ({ role: h.role, level: h.level, page: h.page, title: h.title ?? null })),
       },
+      properties: propertiesOf(v.properties),
       links: v.links.map((l) => ({ kind: l.kind, page: l.page, bbox: l.bbox, text: l.text, target: l.target, target_page: l.targetPage ?? null, scheme: l.scheme ?? null })),
       styles: v.styles.map((s) => ({ typeface: s.typeface, size: s.size, bold: s.bold, italic: s.italic, color: s.color, characters: s.characters })),
     };
