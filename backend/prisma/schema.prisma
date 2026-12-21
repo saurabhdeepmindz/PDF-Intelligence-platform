@@ -58,6 +58,7 @@ model Tenant {
   extractedContent        ExtractedContent[]
   ocrResults              OcrResult[]
   structureVersions       StructureVersion[]
+  structureProfiles       StructureProfile[]
   documentLifecycleEvents DocumentLifecycleEvent[]
   documentUploads         DocumentUpload[]
   prompts                 Prompt[]
@@ -946,4 +947,22 @@ model StructureVersion {
   @@unique([documentId, docVersion, number])
   @@index([tenantId, documentId])
   @@map("structure_versions")
+}
+
+/// US-STR01-010: a document type profile (policy, contract, tender, bye-law ...) owned by one tenant. A change makes a new version; a version is never changed.
+model StructureProfile {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId   String   @map("tenant_id") @db.Uuid
+  code       String
+  version    Int
+  name       String
+  docType    String   @map("doc_type")
+  definition Json
+  createdBy  String   @map("created_by")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  tenant     Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@unique([tenantId, code, version])
+  @@index([tenantId, code])
+  @@map("structure_profiles")
 }

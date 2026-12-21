@@ -28,7 +28,9 @@ import type { TenantStatusPort } from '../document-ports';
 import { unusable } from '../operations/merge-split-rules';
 import type { DocumentOperationsRepository } from '../repositories/document-operations';
 import type { SingleFileUploadRepository } from '../repositories/single-file-upload';
+import type { StructureProfilesRepository } from '../repositories/structure-profiles';
 import type { StructureVersionsRepository } from '../repositories/structure-versions';
+import { profileOf } from './structure-profiles.service';
 import { MAX_ATTEMPTS } from '../structuring/output-validation';
 import { WHOLE, pagesOfSection, parsePages } from '../structuring/regeneration';
 import type { Range, Scope } from '../structuring/regeneration';
@@ -71,6 +73,7 @@ export class StructureRegenerationService {
     private readonly defaultModel: string,
     private readonly settings: StructureSettings = { of: async () => DEFAULT_STRUCTURE_SETTINGS },
     private readonly attempts: number = MAX_ATTEMPTS,
+    private readonly typeProfiles: Pick<StructureProfilesRepository, 'latest'> | null = null,
   ) {
     this.gate = new OperationSupport(operations, tenants, audit, idempotency);
   }
@@ -96,12 +99,15 @@ export class StructureRegenerationService {
         if (!known) throw await this.gate.refused(caller, 'structure', 'VALIDATION_FAILED', [{ field: 'section_id', problem: last ? 'the section is not in the last structure' : 'there is no structure to take the section from yet; build the whole document first' }]);
         range = known; scope = { kind: 'section', fromPage: known[0], toPage: known[1], sectionId: ask.sectionId };
       }
+      const row = ask.typeProfile !== null && this.typeProfiles ? await this.typeProfiles.latest(caller.tenantId, ask.typeProfile) : undefined;
+      if (ask.typeProfile !== null && !row) throw await this.gate.refused(caller, 'structure', 'VALIDATION_FAILED', [{ field: 'type_profile', problem: 'the tenant has no document type profile with this code' }]);
+      const typeProfile = row ? profileOf(row) : null;
       const model = ask.model ?? this.defaultModel;
-      const job = await this.gate.queue(caller, 'structure', [doc.id], { scope, profile: ask.profile, model }, { scope: scope.kind, from_page: scope.fromPage, to_page: scope.toPage, section_id: scope.sectionId, profile: ask.profile, model });
+      const job = await this.gate.queue(caller, 'structure', [doc.id], { scope, profile: ask.profile, model, type_profile: typeProfile ? { code: typeProfile.code, version: typeProfile.version } : null }, { type_profile: typeProfile?.code ?? null, type_profile_version: typeProfile?.version ?? null, scope: scope.kind, from_page: scope.fromPage, to_page: scope.toPage, section_id: scope.sectionId, profile: ask.profile, model });
       try {
         const s = await this.settings.of(caller.tenantId);
         const large = new LargeDocumentService(this.layout, this.models[model] ?? null);
-        const built = await buildStructure(layout, { large, ...s, attempts: this.attempts, previous: last?.result.document ?? null, range });
+        const built = await buildStructure(layout, { large, ...s, attempts: this.attempts, previous: last?.result.document ?? null, range, typeProfile });
         const kept = await this.versions.save({ tenantId: caller.tenantId, documentId: doc.id, docVersion: layout.version, scope, profile: ask.profile, model, requestedBy: caller.userId, operationId: job.jobId, result: built });
         await this.operations.settle(caller.tenantId, job.jobId, 'completed');
         return { jobId: job.jobId, state: 'completed' as const, structureVersion: kept.number, scope, model };

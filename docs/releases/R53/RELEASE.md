@@ -8,16 +8,19 @@ Re-generation (US-STR01-009): POST /api/v1/documents/{document_id}/content/struc
 | Story | Sub-tasks | Sprint |
 |---|---|---|
 | US-STR01-009 Re-generation: API-CNT-07 (API-CNT-07 (detailed); API-CNT-06 (structure_version, generated added); table structure_versions; operation kind structure) | ST-STR01-009-BE-01, ST-STR01-009-BE-02, ST-STR01-009-BE-03, ST-STR01-009-BE-04 | S115 |
+| US-STR01-010 Document templates and type profiles: platform rules (API-CNT-07 (type_profile added); API-CNT-06 (processing.type_profile added); table structure_profiles) | ST-STR01-010-BE-01, ST-STR01-010-BE-02, ST-STR01-010-BE-03 | S116 |
 
 Next: US-STR01-010 (templates and type profiles).
 
 ## Sprints
 S115 (built and closed 14 Dec 2026; see `sprints/S115/test-results/summary.md`).
+S116 (built and closed 14 Dec 2026; see `sprints/S116/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
 | S115 | the previous closing run (1860 Jest, 1529 pytest) | `sprints/S115/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1877 Jest passed; 1535 pytest passed, 29 skipped |
+| S116 | the previous closing run (1877 Jest, 1535 pytest) | `sprints/S116/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1903 Jest passed; 1536 pytest passed, 29 skipped |
 
 ## Open in this release
 - Comparing two builds and restoring an earlier build have no route (Pending: product owner to decide the routes and rights).
@@ -27,6 +30,11 @@ S115 (built and closed 14 Dec 2026; see `sprints/S115/test-results/summary.md`).
 - The model list is two names (rules, stand-in-structure-1) until models are registered through the AI gateway.
 - A build for a range keeps the headings outside the range; content blocks are re-associated in the whole document (the content does not change).
 - The number of builds kept per document is not limited yet.
+- Defining and reading profiles has no route or console screen yet (Pending: the product owner decides the route and the rights; the administration console is built after the APIs).
+- A profile helps only through its heading words and level; numbering patterns and per-type block rules are not part of it.
+- The profile is applied after the model step, so the model may spend its limit on headings the profile then settles.
+- The list of kinds of document is fixed to eight names (Suggested).
+- The profile is used only in a re-generation; the plain structure route does not take a profile.
 
 ## Go / no-go
 Open until the release closes. The decision is the product owner's.

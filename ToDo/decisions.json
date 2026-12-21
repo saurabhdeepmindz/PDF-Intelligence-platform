@@ -3920,6 +3920,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-281",
+   "kind": "decision",
+   "title": "S116 = US-STR01-010: a profile is plain heading words with levels (no patterns), versioned per tenant, eight kinds of document",
+   "detail": "Product owner to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "STR",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-282",
+   "kind": "decision",
+   "title": "S116: route and rights to define, change and read document type profiles (suggested PUT/GET /api/v1/structure/profiles/{code}, tenant administrator) and the console screen for them",
+   "detail": "The story says a tenant must be able to define profiles but names no route; Product owner to decide",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "STR, ADM",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

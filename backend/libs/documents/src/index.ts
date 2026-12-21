@@ -98,6 +98,12 @@ export { StructureRegenerationService } from './services/structure-regeneration.
 export type { RegenerateAccepted } from './services/structure-regeneration.service';
 export { PrismaStructureVersionsRepository } from './repositories/structure-versions';
 export type { StructureVersionsRepository } from './repositories/structure-versions';
+export { StructureProfilesService } from './services/structure-profiles.service';
+export type { ProfileInput } from './services/structure-profiles.service';
+export { PrismaStructureProfilesRepository } from './repositories/structure-profiles';
+export type { StructureProfilesRepository } from './repositories/structure-profiles';
+export { DOC_TYPES } from './structuring/type-profile';
+export type { TypeProfile } from './structuring/type-profile';
 export { PluggableOcrEnginesService } from './services/pluggable-ocr-engines.service';
 export type { EngineView, EngineTested, OcrEnginePrefsPort } from './services/pluggable-ocr-engines.service';
 export { PrismaPluggableOcrEnginesRepository } from './repositories/pluggable-ocr-engines';

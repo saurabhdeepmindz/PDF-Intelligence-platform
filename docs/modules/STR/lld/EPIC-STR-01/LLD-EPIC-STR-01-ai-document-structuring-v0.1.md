@@ -624,3 +624,13 @@ Story US-STR01-009 added the re-generation, the kept builds and the route API-CN
 | structuring/regeneration | Page ranges, section pages, only the range from the new build | AC-STR-33, AC-STR-34 |
 | services/structure-regeneration.service | Request, job, build, kept version, who/range/model | AC-STR-33, AC-STR-35, AC-STR-36 |
 | repositories/structure-versions | Numbered builds of a document | AC-STR-35 |
+
+### 6.10.1 Release R53, Sprint S116; 14 Dec 2026
+
+Story US-STR01-010 added the type profiles, their versions and their use in a build.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| structuring/type-profile | Profile checks (plain words), heading words and levels | AC-STR-37, AC-STR-38 |
+| services/structure-profiles.service | Define, get and list a tenant's profiles with audit | AC-STR-37, AC-STR-39, AC-STR-40 |
+| repositories/structure-profiles | Versioned profiles per tenant | AC-STR-39, AC-STR-40 |

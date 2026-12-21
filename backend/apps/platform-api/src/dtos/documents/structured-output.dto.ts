@@ -41,6 +41,7 @@ function document(d: CanonicalDocument): Record<string, unknown> {
       ai: { model: d.processing.ai.model, asked: d.processing.ai.asked, changed: d.processing.ai.changed, skipped: d.processing.ai.skipped, limit: d.processing.ai.limit, failed: d.processing.ai.failed },
       chunks: { count: d.processing.chunks.chunks, retried: d.processing.chunks.retried, failures: d.processing.chunks.failures.map((f) => ({ chunk: f.chunk, from_page: f.from, to_page: f.to, attempts: f.attempts, reason: f.reason })) },
       flag_below: d.processing.flagBelow, flagged: d.processing.flagged,
+      type_profile: d.processing.typeProfile ? { code: d.processing.typeProfile.code, version: d.processing.typeProfile.version, doc_type: d.processing.typeProfile.docType } : null,
     },
   };
 }

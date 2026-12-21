@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 170 rows (55 pending, 115 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 172 rows (56 pending, 116 suggested).
 
 ## Design decisions
 
@@ -131,6 +131,8 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-278 | {blue}S114 = US-STR01-008: more than 25 percent of nodes flagged (at least 3 flags) or failed checks send the document to review; the score below which a node is flagged is the tenant setting structure_flag_below (default 60){/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-279 | {blue}S115 = US-STR01-009: every build is kept as a numbered version; the platform does the build at once until workers exist; a range keeps the headings outside it as they were{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-280 | S115: routes and rights to compare two builds and to restore an earlier build (suggested GET .../content/structure/versions and POST .../content/structure/restore) | Pending |  |  | G1-09 | Product owner |  |
+| DEC-281 | {blue}S116 = US-STR01-010: a profile is plain heading words with levels (no patterns), versioned per tenant, eight kinds of document{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-282 | S116: route and rights to define, change and read document type profiles (suggested PUT/GET /api/v1/structure/profiles/{code}, tenant administrator) and the console screen for them | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

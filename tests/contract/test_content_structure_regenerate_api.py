@@ -90,3 +90,13 @@ def test_TC_STR01_009_C06_a_repeat_with_the_same_key_gives_the_first_answer_and_
     rows = api.as_tenant(t, "GET", "/api/v1/audit/events?limit=100").json()["data"]
     asked = [x for x in rows if x["action"] == "document.structure_requested"]
     assert len(asked) == 1 and "Introduction" not in str(asked)
+
+
+def test_TC_STR01_010_C07_a_document_type_profile_that_the_tenant_does_not_have_gets_a_422_and_a_build_without_one_names_none(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=text_pdf(REPORT))
+    for code in ("bye-law", "tender"):
+        assert_error(api.as_tenant(t, "POST", regenerate_of(d), {"type_profile": code}), 422, "VALIDATION_FAILED")
+    assert_error(api.as_tenant(t, "POST", regenerate_of(d), {"type_profile": "BAD CODE"}), 422, "VALIDATION_FAILED")
+    assert api.as_tenant(t, "POST", regenerate_of(d), {}).status_code == 202
+    assert api.as_tenant(t, "GET", structure_of(d)).json()["data"]["processing"]["type_profile"] is None
