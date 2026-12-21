@@ -512,3 +512,12 @@ Story US-OCR01-003 added the routing rules.
 |---|---|---|
 | ocr/routing-rules | Usable text, forced pages, routing off, page list | AC-OCR-06, AC-OCR-07, AC-OCR-08, AC-OCR-09 |
 | services/ocr-for-scanned-pages.service | Routing applied per page; source recorded | AC-OCR-08 |
+
+### 6.4.1 Release R48, Sprint S100; 14 Dec 2026
+
+Story US-OCR01-004 added the picture operations and the clean-up pipeline.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| ocr/image-ops | Turn, rotate, tilt, despeckle, contrast, black and white | AC-OCR-10, AC-OCR-11, AC-OCR-12 |
+| ocr/image-cleanup | Profile, steps recorded, words mapped back, original kept | AC-OCR-13, AC-OCR-14 |

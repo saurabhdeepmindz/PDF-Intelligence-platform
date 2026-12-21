@@ -31,7 +31,7 @@ export type OcrPageStatus = 'recognised' | 'text_layer' | 'blank' | 'unreadable'
 /** Where the text of a page came from: the file itself or text recognition; null when the page has none. */
 export type OcrSource = 'file' | 'recognition' | null;
 export type OcrSettings = Record<string, string | number | boolean>;
-export interface OcrPage { page: number; width: number; height: number; status: OcrPageStatus; source: OcrSource; reason: string | null; engine: string; settings: OcrSettings; meanConfidence: number | null; words: OcrWord[] }
+export interface OcrPage { page: number; width: number; height: number; status: OcrPageStatus; source: OcrSource; cleanup: string[]; reason: string | null; engine: string; settings: OcrSettings; meanConfidence: number | null; words: OcrWord[] }
 /** A picture as grey levels, 0 (black) to 255 (white), row by row from the top. */
 export interface GrayImage { width: number; height: number; pixels: Uint8Array }
 

@@ -3626,6 +3626,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-260",
+   "kind": "decision",
+   "title": "S100 = US-OCR01-004: clean-up profile by request (default every step); orientation found by trying quarter turns; tilt searched within 8 degrees",
+   "detail": "Product owner to confirm; tuned on the stand-in engine, to be tuned on real scans",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "OCR",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

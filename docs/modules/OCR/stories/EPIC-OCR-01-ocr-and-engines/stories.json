@@ -60,9 +60,15 @@
      "string (query)",
      "No",
      "Pages to recognise even when they have text, such as 1,3-5 (at most 50 parts). A page outside the document answers 422 VALIDATION_FAILED naming pages."
+    ],
+    [
+     "cleanup",
+     "string (query)",
+     "No",
+     "The clean-up profile: default (every step), none, or a list of steps (contrast, binarise, despeckle, orientation, deskew). The steps work on a copy of the picture."
     ]
    ],
-   "response": "200 OK. data: document_id, version, engine, settings, position_unit (pt), position_origin (top-left), page_count, recognised_at, and pages: page, width, height, status (recognised, text_layer, blank, unreadable), reason (plain words, or null), engine, settings, mean_confidence (0 to 1, or null), words (text, confidence 0 to 1, bbox in points from the top left corner). Also data.routing (mode, forced_pages) and, per page, source (file, recognition or null) and the status skipped (routing off and the page not named).",
+   "response": "200 OK. data: document_id, version, engine, settings, position_unit (pt), position_origin (top-left), page_count, recognised_at, and pages: page, width, height, status (recognised, text_layer, blank, unreadable), reason (plain words, or null), engine, settings, mean_confidence (0 to 1, or null), words (text, confidence 0 to 1, bbox in points from the top left corner). Also data.routing (mode, forced_pages) and, per page, source (file, recognition or null) and the status skipped (routing off and the page not named). Per page, cleanup lists the steps that changed the page, in the order they ran; words are placed on the original picture.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",

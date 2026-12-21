@@ -33,8 +33,8 @@ GLYPHS = {
 }
 
 
-def picture(text, x=30, y=40, scale=3, w=600, h=800):
-    """Grey levels of one line of text in the test typeface (0 black, 255 white)."""
+def picture(text, x=30, y=40, scale=3, w=600, h=800, specks=0, dim=False, upside_down=False):
+    """Grey levels of one line of text in the test typeface (0 black, 255 white); optionally speckled, dim or turned half way."""
     px = bytearray(b"\xff" * (w * h))
     for k, ch in enumerate(text):
         if ch == " ":
@@ -45,16 +45,22 @@ def picture(text, x=30, y=40, scale=3, w=600, h=800):
                     for j in range(scale):
                         for i in range(scale):
                             px[(y + r * scale + j) * w + x + (k * 6 + c) * scale + i] = 0
-    return bytes(px)
+    seed = 12345
+    for _ in range(specks):
+        seed = (seed * 1103515245 + 12345) & 0x7FFFFFFF
+        px[seed % len(px)] = 0
+    if dim:
+        px = bytearray(70 if v < 128 else 190 for v in px)
+    return bytes(px[::-1]) if upside_down else bytes(px)
 
 
 def scan_pdf(*pages):
-    """A PDF of picture pages; a page is a line of text, None for an empty page, b"jpeg" for a picture the stand-in cannot open, or ("typed", words) for a page of real text."""
+    """A PDF of picture pages; a page is a line of text, None for an empty page, b"jpeg" for a picture the stand-in cannot open, ("typed", words) for a page of real text, or ("poor", text, {specks, dim, upside_down}) for a damaged scan."""
     objs = ["<< /Type /Catalog /Pages 2 0 R >>", f"<< /Type /Pages /Count {len(pages)} /Kids [{' '.join(f'{3 + 3 * i} 0 R' for i in range(len(pages)))}] >>"]
     streams = {}
     for i, p in enumerate(pages):
         n = 3 + 3 * i
-        typed = isinstance(p, tuple)
+        typed = isinstance(p, tuple) and p[0] == "typed"
         pic = p is not None and not typed
         font = "/Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >>" if typed else ""
         objs.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << {f'/XObject << /Im0 {n + 2} 0 R >>' if pic else ''} {font} >> /Contents {n + 1} 0 R >>")
@@ -63,7 +69,7 @@ def scan_pdf(*pages):
         streams[n + 1] = body
         if pic:
             jpeg = p == b"jpeg"
-            data = b"\xff\xd8\xff\xd9" if jpeg else zlib.compress(picture(p))
+            data = b"\xff\xd8\xff\xd9" if jpeg else zlib.compress(picture(p[1], **p[2]) if isinstance(p, tuple) else picture(p))
             objs.append(f"<< /Type /XObject /Subtype /Image /Width 600 /Height 800 /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /{'DCTDecode' if jpeg else 'FlateDecode'} /Length {len(data)} >>")
             streams[n + 2] = data
         else:

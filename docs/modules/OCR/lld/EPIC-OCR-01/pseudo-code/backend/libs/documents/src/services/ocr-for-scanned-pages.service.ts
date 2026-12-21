@@ -26,6 +26,8 @@ import type { AuditPort, Caller } from '@pdf/tenancy';
 import type { DocumentStoragePort } from '../document-ports';
 import type { PageContent } from '../extraction/content-model';
 import type { OcrEnginePort, OcrPage, OcrResultRow, OcrSettings, OcrWord } from '../ocr/ocr-model';
+import { CLEANUP_QUERY, cleanup, mapWords, profileOf } from '../ocr/image-cleanup';
+import type { Step } from '../ocr/image-cleanup';
 import { ROUTING_QUERY, routeOf, routingOf } from '../ocr/routing-rules';
 import type { Routing } from '../ocr/routing-rules';
 import { scanPages } from '../ocr/scan-images';
@@ -66,20 +68,21 @@ export class OcrForScannedPagesService {
 
   /** @contract API-CNT-08 @ac AC-OCR-01, AC-OCR-02, AC-OCR-03, AC-OCR-04, AC-OCR-05 */
   async getContentOcr(caller: Caller, params: unknown, query: unknown): Promise<OcrView> {
-    const content = await this.text.read(caller, params, query, ROUTING_QUERY);   // access, tenant, validation and a readable file are checked here
+    const content = await this.text.read(caller, params, query, { ...ROUTING_QUERY, ...CLEANUP_QUERY });   // access, tenant, validation and a readable file are checked here
     let routing: Routing;
     try { routing = routingOf(query, content.pageCount); } catch (e) {
       await this.audit.write({ actorId: caller.userId, action: 'document.refused', tenantId: caller.tenantId, result: 'refused', detail: { code: 'VALIDATION_FAILED', operation: 'ocr' } });
       throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'pages', problem: (e as Error).message }] });
     }
-    const settings: OcrSettings = { ...this.engine.settings, routing: routing.mode, forced_pages: routing.spec };
+    const steps = profileOf(query);
+    const settings: OcrSettings = { ...this.engine.settings, routing: routing.mode, forced_pages: routing.spec, cleanup: steps.length ? steps.join(',') : 'none' };
     const kept = await this.results.find(caller.tenantId, content.documentId, content.version);
     if (kept && kept.engine === this.engine.id && sameSettings(kept.settings, settings)) return this.view(kept);
     const doc = await this.documents.find(caller.tenantId, content.documentId);
     if (!doc) throw new Error('NOT_FOUND');
     const scans = scanPages(await this.storage.read(caller.tenantId, doc.repairedStorageKey ?? doc.storageKey));
     const pages: OcrPage[] = [];
-    for (const p of content.pages) pages.push(await this.page(p, scans[p.page - 1], routing, settings));
+    for (const p of content.pages) pages.push(await this.page(p, scans[p.page - 1], routing, settings, steps));
     const row = await this.results.store({ tenantId: caller.tenantId, documentId: content.documentId, version: content.version, engine: this.engine.id, settings, pageCount: pages.length, pages });
     await this.audit.write({ actorId: caller.userId, action: 'document.ocr_recognised', tenantId: caller.tenantId, result: 'success', targetId: content.documentId, detail: { version: content.version, pages: pages.length, recognised: pages.filter((p) => p.status === 'recognised').length, unreadable: pages.filter((p) => p.status === 'unreadable').length, engine: this.engine.id, reread: !!kept } });
     return this.view(row);
@@ -89,8 +92,8 @@ export class OcrForScannedPagesService {
     return { documentId: r.documentId, version: r.version, engine: r.engine, settings: r.settings, routing: { mode: String(r.settings.routing ?? 'auto'), forcedPages: String(r.settings.forced_pages ?? 'none') }, pageCount: r.pageCount, recognisedAt: r.recognisedAt, pages: r.pages };
   }
 
-  private async page(text: PageContent, scan: ScanPage | undefined, routing: Routing, settings: OcrSettings): Promise<OcrPage> {
-    const base = { page: text.page, width: text.width, height: text.height, engine: this.engine.id, settings, meanConfidence: null, words: [] as OcrWord[], source: null as OcrPage['source'] };
+  private async page(text: PageContent, scan: ScanPage | undefined, routing: Routing, settings: OcrSettings, steps: Step[]): Promise<OcrPage> {
+    const base = { page: text.page, width: text.width, height: text.height, engine: this.engine.id, settings, meanConfidence: null, words: [] as OcrWord[], source: null as OcrPage['source'], cleanup: [] as string[] };
     const route = routeOf(text, scan, routing);
     if (route.do === 'skip') return { ...base, status: 'skipped', reason: route.reason, source: text.blocks.length ? 'file' : null };
     if (route.do === 'keep_text') return { ...base, status: 'text_layer', reason: route.reason, source: 'file' };
@@ -98,9 +101,10 @@ export class OcrForScannedPagesService {
     if (scan.problem || !scan.image) return { ...base, status: 'unreadable', reason: scan.problem ?? 'the picture cannot be opened' };
     try {
       const sx = text.width / scan.image.width, sy = text.height / scan.image.height;
-      const words = (await this.engine.recognise(scan.image)).slice(0, MAX_WORDS_PER_PAGE).map((w) => ({ text: w.text, confidence: w.confidence, bbox: { x: round(w.bbox.x * sx), y: round(w.bbox.y * sy), width: round(w.bbox.width * sx), height: round(w.bbox.height * sy) } }));
+      const cleaned = await cleanup(scan.image, steps, this.engine);   // works on a copy; the picture of the file is not changed
+      const words = mapWords(await this.engine.recognise(cleaned.image), cleaned).slice(0, MAX_WORDS_PER_PAGE).map((w) => ({ text: w.text, confidence: w.confidence, bbox: { x: round(w.bbox.x * sx), y: round(w.bbox.y * sy), width: round(w.bbox.width * sx), height: round(w.bbox.height * sy) } }));
       if (!words.length) return { ...base, status: 'blank', reason: 'no text was found on the picture' };
-      return { ...base, status: 'recognised', reason: null, source: 'recognition', words, meanConfidence: round(words.reduce((a, w) => a + w.confidence, 0) / words.length) };
+      return { ...base, status: 'recognised', reason: null, source: 'recognition', cleanup: cleaned.applied, words, meanConfidence: round(words.reduce((a, w) => a + w.confidence, 0) / words.length) };
     } catch {
       return { ...base, status: 'unreadable', reason: 'the engine could not read the picture of this page' };
     }

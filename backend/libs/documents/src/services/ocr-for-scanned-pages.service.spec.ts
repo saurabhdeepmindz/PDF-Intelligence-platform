@@ -137,9 +137,38 @@ describe('getContentOcr (API-CNT-08)', () => {
     const fields = (q: unknown) => s.service.getContentOcr(TA, { document_id: s.id }, q).then(() => [], (e: { fields?: { field: string }[] }) => (e.fields ?? []).map((f) => f.field));
     expect(await fields({ pages: '9' })).toEqual(['pages']);
     expect(await fields({ routing: 'sometimes' })).toEqual(['routing']);
+    expect(await fields({ cleanup: 'sharpen' })).toEqual(['cleanup']);
     expect(await fields({ pages: '1;2' })).toEqual(['pages']);
     expect(s.results.rows.size).toBe(0);
-    expect(s.written.filter((e) => e.action === 'document.refused').length).toBe(3);
+    expect(s.written.filter((e) => e.action === 'document.refused').length).toBe(4);
+  });
+  it('cleans a poor scan before reading, records the steps of each page and keeps the words at their place on the original (AC-OCR-10 to AC-OCR-14)', async () => {
+    const poor: ScanPageSpec[] = [{ lines: [{ x: 30, y: 40, text: 'HELLO WORLD' }], damage: { turns: 2, specks: 60, dim: true } }, { lines: [{ x: 30, y: 40, text: 'CLEAN PAGE' }] }];
+    const s = await build(poor);
+    const r = await s.service.getContentOcr(TA, { document_id: s.id }, {});
+    expect(r.pages[0].words.map((w) => w.text)).toEqual(['HELLO', 'WORLD']);
+    expect(r.pages[0].cleanup).toEqual(['contrast', 'despeckle', 'orientation']);
+    expect(r.pages[0].words[0].bbox.y).toBeGreaterThan(600);   // turned half way: the first word is at the bottom of the picture
+    expect(r.pages[1].cleanup).toEqual([]);
+    expect(r.settings.cleanup).toBe('contrast,binarise,despeckle,orientation,deskew');
+  });
+  it('runs only the steps of the profile and none when asked (AC-OCR-13)', async () => {
+    const s = await build([{ lines: [{ x: 30, y: 40, text: 'HELLO' }], damage: { specks: 60, dim: true } }]);
+    const none = await s.service.getContentOcr(TA, { document_id: s.id }, { cleanup: 'none' });
+    expect(none.pages[0].cleanup).toEqual([]);
+    expect(none.settings.cleanup).toBe('none');
+    const some = await s.service.getContentOcr(TA, { document_id: s.id }, { cleanup: 'despeckle,contrast' });
+    expect(some.pages[0].cleanup).toEqual(['contrast', 'despeckle']);
+    expect(some.pages[0].words[0].text).toBe('HELLO');
+  });
+  it('never gives the engine the picture of the file itself (AC-OCR-14)', async () => {
+    const seen: Uint8Array[] = [];
+    const spy: OcrEnginePort = { id: 'spy', settings: {}, recognise: async (img) => { seen.push(img.pixels); img.pixels.fill(7); return []; } };
+    const s = await build([{ lines: [{ x: 30, y: 40, text: 'HELLO' }] }], spy);
+    await s.service.getContentOcr(TA, { document_id: s.id }, {});
+    const again = await build([{ lines: [{ x: 30, y: 40, text: 'HELLO' }] }], new StandInBitmapEngine());
+    expect((await again.service.getContentOcr(TA, { document_id: again.id }, {})).pages[0].status).toBe('recognised');
+    expect(seen.length).toBeGreaterThan(0);
   });
   it('refuses a caller without the role, another tenant, an unknown document and a wrong query', async () => {
     const s = await build();

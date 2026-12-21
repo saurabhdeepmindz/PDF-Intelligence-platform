@@ -18,10 +18,27 @@
 
 import { deflateSync } from 'node:zlib';
 import { GLYPHS, GLYPH_HEIGHT, GLYPH_PITCH, GLYPH_WIDTH } from '../ocr/bitmap-font';
+import { rotate, turn } from '../ocr/image-ops';
+import type { GrayImage } from '../ocr/ocr-model';
 
 export interface ScanLine { x: number; y: number; text: string; scale?: number }
 /** A page: a picture of lines (`lines`), a picture in a format the stand-in does not open (`jpeg`), a page with real text (`text`), or empty. */
-export interface ScanPageSpec { lines?: ScanLine[]; text?: string; jpeg?: boolean; width?: number; height?: number; flate?: boolean; flip?: Array<[number, number]> }
+export interface ScanPageSpec { lines?: ScanLine[]; text?: string; jpeg?: boolean; width?: number; height?: number; flate?: boolean; flip?: Array<[number, number]>; damage?: Damage }
+/** What a poor scan looks like: a tilt in degrees, quarter turns clockwise, a number of black specks (placed the same way every time) and a dim picture (the greys squeezed into 70 to 190). */
+export interface Damage { tilt?: number; turns?: number; specks?: number; dim?: boolean }
+
+/** Makes a clean picture look like a poor scan. */
+export function damage(px: Buffer, width: number, height: number, d: Damage): Buffer {
+  const out = Buffer.from(px);
+  let seed = 12345;
+  for (let i = 0; i < (d.specks ?? 0); i += 1) { seed = (seed * 1103515245 + 12345) & 0x7fffffff; out[seed % out.length] = 0; }
+  let img: GrayImage = { width, height, pixels: new Uint8Array(out) };
+  if (d.tilt) img = rotate(img, d.tilt);
+  if (d.turns) img = turn(img, d.turns);
+  const res = Buffer.from(img.pixels);
+  if (d.dim) for (let i = 0; i < res.length; i += 1) res[i] = res[i] < 128 ? 70 : 190;
+  return res;
+}
 
 /** Grey levels (0 black, 255 white) of lines set in the test typeface; x and y are in pixels from the top left corner. `flip` turns single pixels (noise). */
 export function drawLines(width: number, height: number, lines: ScanLine[], flip: Array<[number, number]> = []): Buffer {
@@ -49,14 +66,17 @@ export function buildScanPdf(pages: ScanPageSpec[]): Buffer {
   const slot = (i: number): number => first + 3 * i;
   objs.push('<< /Type /Catalog /Pages 2 0 R >>', `<< /Type /Pages /Count ${pages.length} /Kids [${pages.map((_, i) => `${slot(i)} 0 R`).join(' ')}] >>`);
   pages.forEach((p, i) => {
-    const w = p.width ?? 600, h = p.height ?? 800;
+    const bw = p.width ?? 600, bh = p.height ?? 800;
+    const odd = (p.damage?.turns ?? 0) % 2 === 1;
+    const w = odd ? bh : bw, h = odd ? bw : bh;
     const picture = !!p.lines || !!p.jpeg;
     objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >>${picture ? ` /XObject << /Im0 ${slot(i) + 2} 0 R >>` : ''} >> /Contents ${slot(i) + 1} 0 R >>`);
     const content = p.text !== undefined ? `BT /F1 12 Tf 72 700 Td (${p.text.replace(/[\\()]/g, (c) => `\\${c}`)}) Tj ET` : picture ? 'q 595 0 0 842 0 0 cm /Im0 Do Q' : '';
     objs.push(`<< /Length ${content.length} >>`);
     streams.set(slot(i) + 1, Buffer.from(content, 'latin1'));
     if (picture) {
-      const raw = p.jpeg ? Buffer.from([0xff, 0xd8, 0xff, 0xd9]) : drawLines(w, h, p.lines ?? [], p.flip);
+      const clean = p.jpeg ? Buffer.from([0xff, 0xd8, 0xff, 0xd9]) : drawLines(bw, bh, p.lines ?? [], p.flip);
+      const raw = p.damage && !p.jpeg ? damage(clean, bw, bh, p.damage) : clean;
       const data = p.flate && !p.jpeg ? deflateSync(raw) : raw;
       objs.push(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceGray /BitsPerComponent 8${p.jpeg ? ' /Filter /DCTDecode' : p.flate ? ' /Filter /FlateDecode' : ''} /Length ${data.length} >>`);
       streams.set(slot(i) + 2, data);
