@@ -3640,6 +3640,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-261",
+   "kind": "decision",
+   "title": "S101 = US-OCR01-005: tenant setting ocr_languages (default en); a request can override; a language with no active pack is refused with the available list",
+   "detail": "Additive field in the tenant settings contract; Product owner to confirm; English only in the first release (Q-006)",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "OCR, TEN",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

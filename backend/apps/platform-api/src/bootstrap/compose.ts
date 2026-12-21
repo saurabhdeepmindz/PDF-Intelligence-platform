@@ -210,7 +210,7 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   const textExtraction = new TextExtractionService(new PrismaTextExtractionRepository(input.db), documentsRepo, documentStorage, new NativePdfReader(), tenantStatus, new RequestValidator(), audit);
   const sixtieth = new TextExtractionController(guard, textExtraction);
   const sixtyFirst = new LayoutAnalysisController(guard, new LayoutAnalysisService(textExtraction));
-  const sixtySecond = new OcrForScannedPagesController(guard, new OcrForScannedPagesService(textExtraction, new PrismaOcrResultsRepository(input.db), documentsRepo, documentStorage, new StandInBitmapEngine(), audit));
+  const sixtySecond = new OcrForScannedPagesController(guard, new OcrForScannedPagesService(textExtraction, new PrismaOcrResultsRepository(input.db), documentsRepo, documentStorage, new StandInBitmapEngine(), { of: async (tenantId: string) => ({ languages: effectiveSettings(await tenantSettingsRepo.find(tenantId)).values.ocr_languages.split(',') }) }, audit));
   const fiftyFifth = new VersionManagementController(guard, new VersionManagementService(new PrismaVersionManagementRepository(input.db), documentsRepo, documentStorage, { start: startJob }, tenantStatus, new RequestValidator(), audit, idempotency, ingestionSettings, new TestModePdfOpener(input.environment), new TestModeMalwareScanner(input.environment)));
   const forty2nd = new ProcessingProfileSelectionController(guard, new ProcessingProfileSelectionService(ingestionSettings));
   const configurableService = new ConfigurablePipelinesService(new PrismaConfigurablePipelinesRepository(input.db), { statusOf: tenantStatus.statusOf }, new RequestValidator(), audit, idempotency);

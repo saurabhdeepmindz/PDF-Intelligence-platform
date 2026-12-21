@@ -2397,6 +2397,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-257 | Suggested | {blue}S98 = US-OCR01-002: a clearly named stand-in OCR engine (reads only the project test typeface) now; the real engine is chosen after the licence review{/blue} | Product owner |
 | DEC-259 | Suggested | {blue}S99 = US-OCR01-003: usable text means at least 3 letters or digits and no undecoded part; routing off recognises every picture page (or only the named pages){/blue} | Product owner |
 | DEC-260 | Suggested | {blue}S100 = US-OCR01-004: clean-up profile by request (default every step); orientation found by trying quarter turns; tilt searched within 8 degrees{/blue} | Product owner |
+| DEC-261 | Suggested | {blue}S101 = US-OCR01-005: tenant setting ocr_languages (default en); a request can override; a language with no active pack is refused with the available list{/blue} | Product owner |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |

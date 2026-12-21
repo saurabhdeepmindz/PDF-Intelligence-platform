@@ -48,15 +48,15 @@ export function profileOf(query: unknown): Step[] {
 export interface Cleaned { image: GrayImage; applied: Step[]; back: (b: BoundingBox) => BoundingBox }
 
 /** How well an engine reads a picture: the letters it is sure of. */
-async function score(img: GrayImage, engine: OcrEnginePort): Promise<{ total: number; mean: number }> {
-  const words = await engine.recognise(img);
+async function score(img: GrayImage, engine: OcrEnginePort, languages: readonly string[]): Promise<{ total: number; mean: number }> {
+  const words = await engine.recognise(img, languages);
   const letters = words.reduce((n, w) => n + w.text.replace(/\?/g, '').length, 0);
   const total = words.reduce((n, w) => n + w.confidence * w.text.replace(/\?/g, '').length, 0);
   return { total, mean: words.length ? words.reduce((n, w) => n + w.confidence, 0) / words.length : 0 };
 }
 
 /** Cleans a copy of the picture with the steps of the profile. The picture given is not changed. */
-export async function cleanup(original: GrayImage, steps: readonly Step[], engine: OcrEnginePort): Promise<Cleaned> {
+export async function cleanup(original: GrayImage, steps: readonly Step[], engine: OcrEnginePort, languages: readonly string[] = engine.languages): Promise<Cleaned> {
   let img: GrayImage = { width: original.width, height: original.height, pixels: original.pixels.slice() };
   const applied: Step[] = [];
   const undo: Array<(p: [number, number]) => [number, number]> = [];
@@ -64,10 +64,10 @@ export async function cleanup(original: GrayImage, steps: readonly Step[], engin
   if (steps.includes('binarise')) { const b = binarise(img); if (b) { img = b; applied.push('binarise'); } }
   if (steps.includes('despeckle')) { const d = despeckle(img); if (d.changed) { img = d.image; applied.push('despeckle'); } }
   if (steps.includes('orientation')) {
-    const here = await score(img, engine);
+    const here = await score(img, engine, languages);
     if (!(here.mean >= GOOD && here.total > 0)) {
       let best = { k: 0, total: here.total };
-      for (const k of [1, 2, 3]) { const s = await score(turn(img, k), engine); if (s.total > best.total * 1.05) best = { k, total: s.total }; }
+      for (const k of [1, 2, 3]) { const s = await score(turn(img, k), engine, languages); if (s.total > best.total * 1.05) best = { k, total: s.total }; }
       if (best.k) {
         const { width: w, height: h } = img;
         img = turn(img, best.k);

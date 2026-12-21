@@ -25,18 +25,18 @@
 import type { BoundingBox } from '../extraction/content-model';
 
 /** One recognised word with its box and a confidence from 0 (no trust) to 1 (certain). */
-export interface OcrWord { text: string; bbox: BoundingBox; confidence: number }
+export interface OcrWord { text: string; bbox: BoundingBox; confidence: number; language?: string | null }
 /** recognised: words were read from a picture; text_layer: the page already has text, so nothing was recognised; blank: nothing to read; unreadable: the page could not be read (see reason). */
 export type OcrPageStatus = 'recognised' | 'text_layer' | 'blank' | 'unreadable' | 'skipped';
 /** Where the text of a page came from: the file itself or text recognition; null when the page has none. */
 export type OcrSource = 'file' | 'recognition' | null;
 export type OcrSettings = Record<string, string | number | boolean>;
-export interface OcrPage { page: number; width: number; height: number; status: OcrPageStatus; source: OcrSource; cleanup: string[]; reason: string | null; engine: string; settings: OcrSettings; meanConfidence: number | null; words: OcrWord[] }
+export interface OcrPage { page: number; width: number; height: number; status: OcrPageStatus; source: OcrSource; cleanup: string[]; reason: string | null; engine: string; settings: OcrSettings; meanConfidence: number | null; languages: string[]; words: OcrWord[] }
 /** A picture as grey levels, 0 (black) to 255 (white), row by row from the top. */
 export interface GrayImage { width: number; height: number; pixels: Uint8Array }
 
 /** The engine that reads words from a picture. A real engine replaces the stand-in; only this shape is relied on. Boxes are in picture pixels. */
-export interface OcrEnginePort { readonly id: string; readonly settings: OcrSettings; recognise(image: GrayImage): Promise<OcrWord[]> }
+export interface OcrEnginePort { readonly id: string; readonly settings: OcrSettings; /** The codes of the language packs the engine has active. */ readonly languages: readonly string[]; recognise(image: GrayImage, languages: readonly string[]): Promise<OcrWord[]> }
 
 /** A picture the engine cannot open; `reason` is plain words. */
 export class ImageUnreadable extends Error {

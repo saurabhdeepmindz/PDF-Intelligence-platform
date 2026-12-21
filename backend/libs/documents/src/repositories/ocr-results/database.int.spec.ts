@@ -33,7 +33,7 @@ describeWithDatabase('PrismaOcrResultsRepository', () => {
   const planId = '00000000-0000-4000-8000-000000000003';
   const actor = '00000000-0000-4000-8000-0000000000cf';
   const doc = (tenantId: string, n: number) => ({ id: randomUUID(), tenantId, title: `O${n}`, tags: [], metadata: {}, profile: 'extract_and_structure', originalName: `o${n}.pdf`, contentType: 'application/pdf', sizeBytes: 100, contentHash: `${n}`.padStart(64, 'f'), storageKey: `k/o${n}`, createdBy: actor });
-  const pages = (text: string) => [{ page: 1, width: 595, height: 842, status: 'recognised' as const, source: 'recognition' as const, cleanup: [] as string[], reason: null, engine: 'e', settings: {}, meanConfidence: 1, words: [{ text, confidence: 1, bbox: { x: 1, y: 2, width: 3, height: 4 } }] }];
+  const pages = (text: string) => [{ page: 1, width: 595, height: 842, status: 'recognised' as const, source: 'recognition' as const, cleanup: [] as string[], languages: [] as string[], reason: null, engine: 'e', settings: {}, meanConfidence: 1, words: [{ text, confidence: 1, bbox: { x: 1, y: 2, width: 3, height: 4 } }] }];
 
   beforeAll(async () => {
     db = createDatabaseClient(TEST_DATABASE_URL as string);

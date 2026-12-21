@@ -4895,7 +4895,7 @@
           "Content and results"
         ],
         "summary": "Get the text-recognition result with confidence",
-        "description": "Gives the words of the scanned pages of a document, each with its text, its box in points from the top left corner of the page and a confidence from 0 to 1. Each page says how it was handled: recognised (words read from a picture), text_layer (the page already has text, so nothing was recognised), blank (nothing to read) or unreadable (with the reason in plain words; the other pages are still read). Each page also names the engine and the settings that produced it. The result is read once per version and kept. The right documents:read is needed; another tenant's document answers 404. The engine is a stand-in until a real engine is chosen. Routing: a page that already has usable text keeps it (source file); a page that is only a picture is recognised (source recognition). Query routing=off switches the automatic choice off; query pages names pages to recognise even when they have text. Clean-up: before reading, a copy of each picture is put right (contrast stretched, made black and white, speckle removed, turned upright, straightened) as the profile says; each page lists the steps that changed it, and the words are placed on the original picture, which is never changed.",
+        "description": "Gives the words of the scanned pages of a document, each with its text, its box in points from the top left corner of the page and a confidence from 0 to 1. Each page says how it was handled: recognised (words read from a picture), text_layer (the page already has text, so nothing was recognised), blank (nothing to read) or unreadable (with the reason in plain words; the other pages are still read). Each page also names the engine and the settings that produced it. The result is read once per version and kept. The right documents:read is needed; another tenant's document answers 404. The engine is a stand-in until a real engine is chosen. Routing: a page that already has usable text keeps it (source file); a page that is only a picture is recognised (source recognition). Query routing=off switches the automatic choice off; query pages names pages to recognise even when they have text. Clean-up: before reading, a copy of each picture is put right (contrast stretched, made black and white, speckle removed, turned upright, straightened) as the profile says; each page lists the steps that changed it, and the words are placed on the original picture, which is never changed. Languages: the languages read are those of the request, else the tenant setting ocr_languages (default en); a language with no active pack is refused with the list of the languages available. Each word names its language when the script says it.",
         "x-contract-id": "API-CNT-08",
         "x-frd": [
           "FR-043",
@@ -4950,6 +4950,16 @@
               "maxLength": 80
             },
             "description": "Clean-up profile: default (all steps), none, or a comma list of contrast, binarise, despeckle, orientation, deskew."
+          },
+          {
+            "name": "languages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "description": "Language codes to read, for example en,hi; replaces the tenant setting ocr_languages for this request. A language with no active pack answers 422 and the message lists the languages available."
           }
         ],
         "responses": {
@@ -5048,6 +5058,13 @@
                                     },
                                     "bbox": {
                                       "type": "object"
+                                    },
+                                    "language": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "description": "The requested language written in the script of the word; null when it cannot be told."
                                     }
                                   }
                                 }
@@ -5070,6 +5087,12 @@
                                   "type": "string"
                                 },
                                 "description": "The clean-up steps that changed the page, in the order they ran."
+                              },
+                              "languages": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
                               }
                             }
                           }

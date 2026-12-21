@@ -38,7 +38,7 @@ const ADMIN = { userId: 'admin-1', tenantId: 'platform', role: 'A3' };
 const code = (p: Promise<unknown>) => p.then(() => 'OK', (e: Error) => e.message);
 const SCANS: ScanPageSpec[] = [{ lines: [{ x: 30, y: 40, text: 'INVOICE 17' }] }, { text: 'Typed page' }, { lines: [{ x: 30, y: 40, text: 'PAGE THREE' }], flate: true }];
 
-async function build(pages: ScanPageSpec[] = SCANS, engine: OcrEnginePort = new StandInBitmapEngine()) {
+async function build(pages: ScanPageSpec[] = SCANS, engine: OcrEnginePort = new StandInBitmapEngine(), tenantLanguages: string[] = ['en']) {
   const docs = new InMemoryDocuments();
   const storage = new InMemoryStorage();
   const written: Record<string, unknown>[] = [];
@@ -49,7 +49,7 @@ async function build(pages: ScanPageSpec[] = SCANS, engine: OcrEnginePort = new 
   const made = await upload.createDocument(TA, { fields: { title: 'Scan' }, file: { name: 's.pdf', contentType: 'application/pdf', bytes: buildScanPdf(pages) } });
   const text = new TextExtractionService(new InMemoryContent(), docs, storage, new NativePdfReader(), { statusOf: async () => 'active' }, new RequestValidator(), audit);
   const results = new InMemoryOcrResults();
-  return { service: new OcrForScannedPagesService(text, results, docs, storage, engine, audit), id: made.document.id, written, results };
+  return { service: new OcrForScannedPagesService(text, results, docs, storage, engine, { of: async () => ({ languages: tenantLanguages }) }, audit), id: made.document.id, written, results };
 }
 
 describe('getContentOcr (API-CNT-08)', () => {
@@ -80,7 +80,7 @@ describe('getContentOcr (API-CNT-08)', () => {
   });
   it('reports a page whose engine fails as unreadable and goes on', async () => {
     let n = 0;
-    const flaky: OcrEnginePort = { id: 'flaky', settings: { a: 1 }, recognise: async () => { n += 1; if (n === 1) throw new Error('boom internal detail'); return [{ text: 'OK', confidence: 0.9, bbox: { x: 0, y: 0, width: 6, height: 8 } }]; } };
+    const flaky: OcrEnginePort = { id: 'flaky', settings: { a: 1 }, languages: ['en'], recognise: async () => { n += 1; if (n === 1) throw new Error('boom internal detail'); return [{ text: 'OK', confidence: 0.9, bbox: { x: 0, y: 0, width: 6, height: 8 } }]; } };
     const s = await build([{ lines: [{ x: 5, y: 5, text: 'A' }] }, { lines: [{ x: 5, y: 5, text: 'B' }] }], flaky);
     const r = await s.service.getContentOcr(TA, { document_id: s.id }, {});
     expect(r.pages.map((p) => p.status)).toEqual(['unreadable', 'recognised']);
@@ -138,9 +138,10 @@ describe('getContentOcr (API-CNT-08)', () => {
     expect(await fields({ pages: '9' })).toEqual(['pages']);
     expect(await fields({ routing: 'sometimes' })).toEqual(['routing']);
     expect(await fields({ cleanup: 'sharpen' })).toEqual(['cleanup']);
+    expect(await fields({ languages: 'hi' })).toEqual(['languages']);
     expect(await fields({ pages: '1;2' })).toEqual(['pages']);
     expect(s.results.rows.size).toBe(0);
-    expect(s.written.filter((e) => e.action === 'document.refused').length).toBe(4);
+    expect(s.written.filter((e) => e.action === 'document.refused').length).toBe(5);
   });
   it('cleans a poor scan before reading, records the steps of each page and keeps the words at their place on the original (AC-OCR-10 to AC-OCR-14)', async () => {
     const poor: ScanPageSpec[] = [{ lines: [{ x: 30, y: 40, text: 'HELLO WORLD' }], damage: { turns: 2, specks: 60, dim: true } }, { lines: [{ x: 30, y: 40, text: 'CLEAN PAGE' }] }];
@@ -163,12 +164,43 @@ describe('getContentOcr (API-CNT-08)', () => {
   });
   it('never gives the engine the picture of the file itself (AC-OCR-14)', async () => {
     const seen: Uint8Array[] = [];
-    const spy: OcrEnginePort = { id: 'spy', settings: {}, recognise: async (img) => { seen.push(img.pixels); img.pixels.fill(7); return []; } };
+    const spy: OcrEnginePort = { id: 'spy', settings: {}, languages: ['en'], recognise: async (img) => { seen.push(img.pixels); img.pixels.fill(7); return []; } };
     const s = await build([{ lines: [{ x: 30, y: 40, text: 'HELLO' }] }], spy);
     await s.service.getContentOcr(TA, { document_id: s.id }, {});
     const again = await build([{ lines: [{ x: 30, y: 40, text: 'HELLO' }] }], new StandInBitmapEngine());
     expect((await again.service.getContentOcr(TA, { document_id: again.id }, {})).pages[0].status).toBe('recognised');
     expect(seen.length).toBeGreaterThan(0);
+  });
+  it('reads in the languages of the tenant, or of the request when it names some, and reports the language of each word (AC-OCR-15, AC-OCR-16, AC-OCR-17)', async () => {
+    const polyglot: OcrEnginePort = { id: 'poly', settings: { packs: 'en,hi,ta' }, languages: ['en', 'hi', 'ta'], recognise: async (_i, langs) => [
+      { text: 'HELLO', confidence: 0.99, bbox: { x: 0, y: 0, width: 30, height: 8 } }, { text: 'नमस्ते', confidence: 0.9, bbox: { x: 40, y: 0, width: 30, height: 8 } }, { text: 'வணக்கம்', confidence: 0.9, bbox: { x: 80, y: 0, width: 30, height: 8 } }, { text: langs.join('+'), confidence: 0.5, bbox: { x: 0, y: 20, width: 5, height: 8 } },
+    ] };
+    const s = await build([{ lines: [{ x: 30, y: 40, text: 'A' }] }], polyglot, ['en', 'hi']);
+    const tenant = await s.service.getContentOcr(TA, { document_id: s.id }, {});
+    expect(tenant.settings.languages).toBe('en,hi');
+    expect(tenant.pages[0].words.map((w) => w.language)).toEqual(['en', 'hi', null, 'en']);   // Tamil was not asked for: no language is claimed
+    expect(tenant.pages[0].languages).toEqual(['en', 'hi']);
+    expect(tenant.pages[0].words[3].text).toBe('en+hi');
+    const asked = await s.service.getContentOcr(TA, { document_id: s.id }, { languages: 'ta' });
+    expect(asked.settings.languages).toBe('ta');
+    expect(asked.pages[0].words.map((w) => w.language)).toEqual([null, null, 'ta', null]);
+    expect(asked.pages[0].words[3].text).toBe('ta');
+  });
+  it('leaves the language empty when two requested languages share the script of a word', async () => {
+    const e: OcrEnginePort = { id: 'dev', settings: {}, languages: ['hi', 'mr'], recognise: async () => [{ text: 'नमस्ते', confidence: 0.9, bbox: { x: 0, y: 0, width: 3, height: 3 } }] };
+    const s = await build([{ lines: [{ x: 30, y: 40, text: 'A' }] }], e, ['hi', 'mr']);
+    expect((await s.service.getContentOcr(TA, { document_id: s.id }, {})).pages[0].words[0].language).toBeNull();
+    expect((await s.service.getContentOcr(TA, { document_id: s.id }, { languages: 'mr' })).pages[0].words[0].language).toBe('mr');
+  });
+  it('refuses a language with no active pack and lists the languages that are available (AC-OCR-18)', async () => {
+    const s = await build();
+    const why = (q: unknown) => s.service.getContentOcr(TA, { document_id: s.id }, q).then(() => '', (e: { fields?: { field: string; problem: string }[] }) => `${e.fields?.[0].field}: ${e.fields?.[0].problem}`);
+    expect(await why({ languages: 'hi' })).toBe('languages: the Hindi pack (hi) is not active for this request; available: en');
+    expect(await why({ languages: 'en,xx' })).toBe('languages: xx is not a language the platform knows for this request; available: en');
+    expect(await why({ languages: 'EN' })).toMatch(/^languages: /);
+    expect(s.results.rows.size).toBe(0);
+    const t = await build(undefined, new StandInBitmapEngine(), ['ta']);
+    expect(await t.service.getContentOcr(TA, { document_id: t.id }, {}).then(() => '', (e: { fields?: { problem: string }[] }) => e.fields?.[0].problem)).toBe('the Tamil pack (ta) is not active for this tenant setting; available: en');
   });
   it('refuses a caller without the role, another tenant, an unknown document and a wrong query', async () => {
     const s = await build();

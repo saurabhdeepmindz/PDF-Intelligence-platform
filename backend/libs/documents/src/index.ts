@@ -68,7 +68,7 @@ export { LayoutAnalysisService } from './services/layout-analysis.service';
 export type { LayoutView } from './services/layout-analysis.service';
 export { BLOCK_TYPES } from './extraction/layout-analysis.policy';
 export { OcrForScannedPagesService } from './services/ocr-for-scanned-pages.service';
-export type { OcrView } from './services/ocr-for-scanned-pages.service';
+export type { OcrView, OcrTenantSettingsPort } from './services/ocr-for-scanned-pages.service';
 export { PrismaOcrResultsRepository } from './repositories/ocr-results';
 export type { OcrResultsRepository } from './repositories/ocr-results';
 export { StandInBitmapEngine } from './ocr/bitmap-engine';

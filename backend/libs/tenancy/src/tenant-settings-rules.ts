@@ -26,7 +26,7 @@ import { TENANT_FIELD_RULES } from './tenant-field-rules';
 export const SETTING_NAMES = [
   'enabled_modules', 'max_console_users', 'max_documents_per_month', 'document_retention_years',
   'audit_retention_years', 'restore_window_days', 'product_name', 'main_colour', 'time_zone', 'ai_private_models_only', 'ai_cache_hours',
-  'default_profile', 'max_upload_mb', 'duplicate_policy', 'reuse_duplicate_results', 'allowed_source_hosts', 'max_batch_files', 'max_batch_mb', 'max_pages', 'conformance_standards', 'conformance_block',
+  'default_profile', 'max_upload_mb', 'duplicate_policy', 'reuse_duplicate_results', 'allowed_source_hosts', 'max_batch_files', 'max_batch_mb', 'max_pages', 'conformance_standards', 'conformance_block', 'ocr_languages',
 ] as const;
 export type SettingName = (typeof SETTING_NAMES)[number];
 export interface SettingValues {
@@ -63,6 +63,7 @@ export interface SettingValues {
   conformance_standards: string;
   /** True when a document that fails a standard must be refused; false when the report is only kept. */
   conformance_block: boolean;
+  ocr_languages: string;
 }
 
 export const KNOWN_MODULES = ['documents', 'search', 'ai', 'comparison', 'workflows', 'analytics'] as const;
@@ -90,6 +91,7 @@ export const PLATFORM_DEFAULTS: Readonly<SettingValues> = Object.freeze({
   max_pages: 2000,
   conformance_standards: 'pdfa,pdfua',
   conformance_block: false,
+  ocr_languages: 'en',
 });
 
 const SCALARS: Readonly<Record<string, FieldRule>> = {
@@ -113,6 +115,7 @@ const SCALARS: Readonly<Record<string, FieldRule>> = {
   max_pages: { type: 'int', min: 1, max: 10000, optional: true },
   conformance_standards: { type: 'string', min: 4, max: 20, pattern: /^(none|(pdfa|pdfua)(,(pdfa|pdfua))?)$/, optional: true },
   conformance_block: { type: 'bool', optional: true },
+  ocr_languages: { type: 'string', min: 2, max: 40, pattern: /^[a-z]{2,3}(,[a-z]{2,3}){0,9}$/, optional: true },
 };
 /** API-TEN-10 body (own tenant) and API-TEN-04 body (any tenant, adds `name`). Lists are checked by hand: the validator reads scalars. */
 export const SETTINGS_FIELD_RULES = { patch: SCALARS, patchWithName: { ...SCALARS, name: { ...TENANT_FIELD_RULES.create.name, optional: true } } as Readonly<Record<string, FieldRule>> };

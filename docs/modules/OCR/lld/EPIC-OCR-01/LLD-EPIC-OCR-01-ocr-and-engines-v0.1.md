@@ -521,3 +521,12 @@ Story US-OCR01-004 added the picture operations and the clean-up pipeline.
 |---|---|---|
 | ocr/image-ops | Turn, rotate, tilt, despeckle, contrast, black and white | AC-OCR-10, AC-OCR-11, AC-OCR-12 |
 | ocr/image-cleanup | Profile, steps recorded, words mapped back, original kept | AC-OCR-13, AC-OCR-14 |
+
+### 6.5.1 Release R48, Sprint S101; 14 Dec 2026
+
+Story US-OCR01-005 added the language catalogue and rules and the tenant setting ocr_languages.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| ocr/language-packs | Catalogue, languages of a request, language of a word | AC-OCR-15, AC-OCR-16, AC-OCR-17, AC-OCR-18 |
+| tenancy: setting ocr_languages | The tenant chooses the languages | AC-OCR-16 |

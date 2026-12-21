@@ -38,7 +38,9 @@ export class StandInBitmapEngine implements OcrEnginePort {
   readonly id = STAND_IN_ENGINE;
   readonly settings: OcrSettings = { alphabet: 'A-Z 0-9 . - : /', typeface: 'project test typeface 5x7', minimum_letter_confidence: 0.5 };
 
-  async recognise(image: GrayImage): Promise<OcrWord[]> {
+  readonly languages: readonly string[] = ['en'];
+
+  async recognise(image: GrayImage, _languages: readonly string[] = ['en']): Promise<OcrWord[]> {
     const { width: w, height: h, pixels } = image;
     const ink = (x: number, y: number): boolean => x >= 0 && y >= 0 && x < w && y < h && pixels[y * w + x] < INK_BELOW;
     const rows: boolean[] = Array.from({ length: h }, (_, y) => { for (let x = 0; x < w; x += 1) if (ink(x, y)) return true; return false; });
