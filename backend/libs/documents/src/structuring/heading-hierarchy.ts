@@ -27,7 +27,8 @@ import type { OutlineInfo } from '../extraction/content-model';
 import type { LaidBlock, LaidPage } from '../extraction/layout-analysis.policy';
 
 export type HeadingSource = 'bookmark' | 'tag' | 'numbering' | 'style';
-export interface Heading { id: string; text: string; level: number; page: number; bbox: BoundingBox; source: HeadingSource; number: string | null; confidence: number }
+export type Origin = 'rules' | 'ai';
+export interface Heading { id: string; text: string; level: number; page: number; bbox: BoundingBox; source: HeadingSource; number: string | null; confidence: number; origin?: Origin }
 export interface DocumentTitle { id: string; text: string; page: number; bbox: BoundingBox }
 export interface HeadingResult { title: DocumentTitle | null; headings: Heading[]; single: boolean; note: string | null }
 
@@ -69,7 +70,7 @@ export function detectHeadings(pages: readonly LaidPage[], outline?: OutlineInfo
     else { level = looks.indexOf(styleKey(b)) + 1; source = 'style'; confidence = b.confidence; }
     level = Math.max(1, Math.min(level, previous + 1));   // a level never skips a step
     previous = level;
-    return { id: b.id, text: b.text, level, page, bbox: b.bbox, source, number: num ? num[1] : null, confidence: round2(confidence) };
+    return { id: b.id, text: b.text, level, page, bbox: b.bbox, source, number: num ? num[1] : null, confidence: round2(confidence), origin: 'rules' };
   });
   return { title, headings, single: false, note: null };
 }

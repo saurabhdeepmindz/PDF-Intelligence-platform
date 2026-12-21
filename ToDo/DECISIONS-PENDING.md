@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 163 rows (54 pending, 109 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 164 rows (54 pending, 110 suggested).
 
 ## Design decisions
 
@@ -124,6 +124,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-271 | {blue}S107 = US-STR01-001: the level of a heading comes from the bookmarks or tags of the file, else its number, else its looks; a document with no headings is one section with a note{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-272 | {blue}S108 = US-STR01-002: content before the first heading goes to an opening section; content is flagged as doubtful below confidence 0.6{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-273 | {blue}S109 = US-STR01-003: numbering is kept as found; gaps, repeats and steps back are only listed{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-274 | {blue}S110 = US-STR01-004: the model is asked only about doubtful blocks (heading under 0.7, paragraph under 0.6), up to 20 per document by default{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

@@ -59,12 +59,13 @@ export function associate(pages: readonly LaidPage[], found: HeadingResult): Ass
     for (const b of p.blocks) {
       const heading = byId.get(b.id);
       if (heading) { current = begin(heading); continue; }
-      if (!KINDS.has(b.type)) continue;       // title, headers, footers and other headings are not content
+      const type = b.type === 'heading' ? 'paragraph' : b.type;   // a heading block the structure does not use is plain text
+      if (!KINDS.has(type)) continue;         // title, headers and footers are not content
       if (!current) current = begin(null);    // content before the first heading: the opening section
       const reason = reasonOf(b);
       count += 1;
       if (reason) flagged += 1;
-      current.items.push({ id: b.id, kind: b.type as ContentKind, text: b.text, page: p.page, bbox: b.bbox, order: count, confidence: b.confidence, review: reason !== null, reason });
+      current.items.push({ id: b.id, kind: type as ContentKind, text: b.text, page: p.page, bbox: b.bbox, order: count, confidence: b.confidence, review: reason !== null, reason });
     }
   }
   if (!sections.length) begin(null);          // a document without content is still one section

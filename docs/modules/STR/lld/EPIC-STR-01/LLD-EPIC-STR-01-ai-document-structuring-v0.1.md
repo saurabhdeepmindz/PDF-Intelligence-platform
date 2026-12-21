@@ -568,3 +568,12 @@ Story US-STR01-003 added the numbering policy and its service.
 |---|---|---|
 | structuring/numbering | Printed number, order, gaps, repeats, steps back | AC-STR-09, AC-STR-10, AC-STR-11, AC-STR-12 |
 | services/numbering-sequence.service | Reads the layout and gives the numbered sections | AC-STR-09 |
+
+### 6.4.1 Release R51, Sprint S110; 14 Dec 2026
+
+Story US-STR01-004 added the hybrid policy and its service.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| structuring/hybrid-structure | Port, doubts, verdicts, limit, origin | AC-STR-13, AC-STR-14, AC-STR-15, AC-STR-16 |
+| services/hybrid-structure.service | Reads the layout, applies rules then the model within the tenant limit | AC-STR-13 |
