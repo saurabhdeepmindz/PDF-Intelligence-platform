@@ -10,12 +10,12 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 4) |
 | User stories in the plan | 263 |
-| User stories built | 110 |
-| User stories pending | 153 |
+| User stories built | 111 |
+| User stories pending | 152 |
 | Releases cut so far | 49 (R1 to R49) |
-| Sprints built so far | 102 (S01 to S103) |
-| Stories per release so far | 2.2 |
-| Releases still to come (estimate) | about 69 at the same pace |
+| Sprints built so far | 103 (S01 to S104) |
+| Stories per release so far | 2.3 |
+| Releases still to come (estimate) | about 68 at the same pace |
 
 The estimate is stories pending divided by the pace so far. It is a guide, not a plan: security packs and client screens (built last) change the pace. Two sprints make a release.
 
@@ -37,7 +37,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 12 | OPS | 10 | 10 | 0 | 100% (Complete) | R36 to R40 | - |
 | 13 | DOC | 11 | 9 | 2 | 81% (In progress) | R41 to R43 | US-DOC01-001 Documents screen (screens last) |
 | 14 | EXT | 10 | 10 | 0 | 100% (Complete) | R44 to R47 | - |
-| 15 | OCR | 10 | 6 | 4 | 60% (In progress) | R47 to R49 | US-OCR01-008 Pluggable OCR engines: server rules |
+| 15 | OCR | 10 | 7 | 3 | 70% (In progress) | R47 to R49 | US-OCR01-009 Low-confidence flagging: platform rules |
 | 16 | STR | 12 | 0 | 12 | 0% (Not started) | - | US-STR01-001 Heading & hierarchy detection: platform rules |
 | 17 | RCH | 8 | 0 | 8 | 0% (Not started) | - | US-RCH01-001 Table detection & extraction: server rules |
 | 18 | INS | 11 | 0 | 11 | 0% (Not started) | - | US-INS01-001 Document classification: server rules |
@@ -103,7 +103,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R46 | S94, S95, S96 | US-EXT01-007; US-EXT01-008; US-EXT01-009 |
 | R47 | S97, S98, S99 | US-EXT01-010; US-OCR01-002; US-OCR01-003 |
 | R48 | S100, S101, S102 | US-OCR01-004; US-OCR01-005; US-OCR01-006 |
-| R49 | S103 | US-OCR01-007 |
+| R49 | S103, S104 | US-OCR01-007; US-OCR01-008 |
 
 ## 4. User stories still to build
 
@@ -201,12 +201,11 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | US-DOC01-001 | Documents screen | FE |
 | US-DOC01-002 | Retention and Recycle Bin screen | FE |
 
-### OCR (4 pending)
+### OCR (3 pending)
 
 | Story | Name | Kind |
 |---|---|---|
 | US-OCR01-001 | Engines and Storage screen | FE |
-| US-OCR01-008 | Pluggable OCR engines: server rules | BE |
 | US-OCR01-009 | Low-confidence flagging: platform rules | BE |
 | US-OCR01-010 | Check access, input limits and audit of ocr processing and the engines and storage settings end to end | INT |
 

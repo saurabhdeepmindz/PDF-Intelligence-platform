@@ -78,6 +78,12 @@
      "string (query)",
      "No",
      "on or off (default off). With on, what is not sure print is read again as handwriting and signatures are located. Another value answers 422 VALIDATION_FAILED naming handwriting."
+    ],
+    [
+     "engine",
+     "string (query)",
+     "No",
+     "The code of the engine to read with, or default. Else the tenant setting ocr_engine is used. An engine that cannot be used answers 422 VALIDATION_FAILED naming engine, with the reason and the engines available."
     ]
    ],
    "response": "200 OK. data: document_id, version, engine, settings, position_unit (pt), position_origin (top-left), page_count, recognised_at, and pages: page, width, height, status (recognised, text_layer, blank, unreadable), reason (plain words, or null), engine, settings, mean_confidence (0 to 1, or null), words (text, confidence 0 to 1, bbox in points from the top left corner). Also data.routing (mode, forced_pages) and, per page, source (file, recognition or null) and the status skipped (routing off and the page not named). Per page, cleanup lists the steps that changed the page, in the order they ran; words are placed on the original picture. Per word, language (the one requested language written in the script of the word, or null); per page, languages (those found). Per word, kind (printed or handwritten). Per page, signatures (a list of places, bbox only, or null when handwriting was not asked for) and signature_present (true, false or null). A signature is never tied to a person.",
@@ -126,7 +132,7 @@
      "Opaque value from meta.next_cursor of the previous page."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. data: a list of engines (engine_id, code, kind offline or cloud, name, settings, has_secret, enabled, default, connector_built, last_test, updated_at); meta.next_cursor. A key is never shown. Right engines:read, platform administrator only.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -169,11 +175,11 @@
     [
      "body",
      "object",
-     "No",
-     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+     "Yes",
+     "At least one of name, enabled, default (only true), secret (write-only, cloud engines), settings (cloud: endpoint, https). Other fields are refused."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. data: the engine as in API-ENG-01. Right engines:manage. Refusals: ENGINE_DEFAULT (the default engine cannot be switched off or changed), ENGINE_NOT_READY (only an offline engine that is on, built and tested can be made the default), ENGINE_NAME_TAKEN.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -224,11 +230,11 @@
     [
      "body",
      "object",
-     "Yes",
-     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+     "No",
+     "No fields."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. data: engine_id, ok, message (plain words), checked_at, took_ms. Right engines:manage.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",

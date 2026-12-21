@@ -40,6 +40,9 @@ export interface GrayImage { width: number; height: number; pixels: Uint8Array }
 /** The engine that reads words from a picture. A real engine replaces the stand-in; only this shape is relied on. Boxes are in picture pixels. */
 export interface OcrEnginePort { readonly id: string; readonly settings: OcrSettings; /** The codes of the language packs the engine has active. */ readonly languages: readonly string[]; recognise(image: GrayImage, languages: readonly string[]): Promise<OcrWord[]> }
 
+/** Chooses the engine of a request: the one the request names, else the tenant's choice, else the platform default. Throws an error whose message says why none can be used. */
+export interface OcrEngineChooser { choose(tenantId: string, requested?: string): Promise<OcrEnginePort> }
+
 /** A picture the engine cannot open; `reason` is plain words. */
 export class ImageUnreadable extends Error {
   constructor(readonly reason: string) { super('IMAGE_UNREADABLE'); }

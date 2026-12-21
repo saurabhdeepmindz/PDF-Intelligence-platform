@@ -26,7 +26,7 @@ import { TENANT_FIELD_RULES } from './tenant-field-rules';
 export const SETTING_NAMES = [
   'enabled_modules', 'max_console_users', 'max_documents_per_month', 'document_retention_years',
   'audit_retention_years', 'restore_window_days', 'product_name', 'main_colour', 'time_zone', 'ai_private_models_only', 'ai_cache_hours',
-  'default_profile', 'max_upload_mb', 'duplicate_policy', 'reuse_duplicate_results', 'allowed_source_hosts', 'max_batch_files', 'max_batch_mb', 'max_pages', 'conformance_standards', 'conformance_block', 'ocr_languages',
+  'default_profile', 'max_upload_mb', 'duplicate_policy', 'reuse_duplicate_results', 'allowed_source_hosts', 'max_batch_files', 'max_batch_mb', 'max_pages', 'conformance_standards', 'conformance_block', 'ocr_languages', 'ocr_engine', 'ocr_allow_cloud',
 ] as const;
 export type SettingName = (typeof SETTING_NAMES)[number];
 export interface SettingValues {
@@ -64,6 +64,10 @@ export interface SettingValues {
   /** True when a document that fails a standard must be refused; false when the report is only kept. */
   conformance_block: boolean;
   ocr_languages: string;
+  /** The engine tenant documents are read with: a code, or `default` for the engine the platform has chosen. */
+  ocr_engine: string;
+  /** True when engines that send pages outside the platform may be used for this tenant. */
+  ocr_allow_cloud: boolean;
 }
 
 export const KNOWN_MODULES = ['documents', 'search', 'ai', 'comparison', 'workflows', 'analytics'] as const;
@@ -92,6 +96,8 @@ export const PLATFORM_DEFAULTS: Readonly<SettingValues> = Object.freeze({
   conformance_standards: 'pdfa,pdfua',
   conformance_block: false,
   ocr_languages: 'en',
+  ocr_engine: 'default',
+  ocr_allow_cloud: false,
 });
 
 const SCALARS: Readonly<Record<string, FieldRule>> = {
@@ -116,6 +122,8 @@ const SCALARS: Readonly<Record<string, FieldRule>> = {
   conformance_standards: { type: 'string', min: 4, max: 20, pattern: /^(none|(pdfa|pdfua)(,(pdfa|pdfua))?)$/, optional: true },
   conformance_block: { type: 'bool', optional: true },
   ocr_languages: { type: 'string', min: 2, max: 40, pattern: /^[a-z]{2,3}(,[a-z]{2,3}){0,9}$/, optional: true },
+  ocr_engine: { type: 'string', min: 1, max: 40, pattern: /^(default|[a-z0-9][a-z0-9-]{0,38}[a-z0-9])$/, optional: true },
+  ocr_allow_cloud: { type: 'bool', optional: true },
 };
 /** API-TEN-10 body (own tenant) and API-TEN-04 body (any tenant, adds `name`). Lists are checked by hand: the validator reads scalars. */
 export const SETTINGS_FIELD_RULES = { patch: SCALARS, patchWithName: { ...SCALARS, name: { ...TENANT_FIELD_RULES.create.name, optional: true } } as Readonly<Record<string, FieldRule>> };

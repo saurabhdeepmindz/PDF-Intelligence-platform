@@ -4895,7 +4895,7 @@
           "Content and results"
         ],
         "summary": "Get the text-recognition result with confidence",
-        "description": "Gives the words of the scanned pages of a document, each with its text, its box in points from the top left corner of the page and a confidence from 0 to 1. Each page says how it was handled: recognised (words read from a picture), text_layer (the page already has text, so nothing was recognised), blank (nothing to read) or unreadable (with the reason in plain words; the other pages are still read). Each page also names the engine and the settings that produced it. The result is read once per version and kept. The right documents:read is needed; another tenant's document answers 404. The engine is a stand-in until a real engine is chosen. Routing: a page that already has usable text keeps it (source file); a page that is only a picture is recognised (source recognition). Query routing=off switches the automatic choice off; query pages names pages to recognise even when they have text. Clean-up: before reading, a copy of each picture is put right (contrast stretched, made black and white, speckle removed, turned upright, straightened) as the profile says; each page lists the steps that changed it, and the words are placed on the original picture, which is never changed. Languages: the languages read are those of the request, else the tenant setting ocr_languages (default en); a language with no active pack is refused with the list of the languages available. Each word names its language when the script says it. Handwriting: with handwriting=on, handwritten words are marked kind=handwritten and signatures are reported by place only.",
+        "description": "Gives the words of the scanned pages of a document, each with its text, its box in points from the top left corner of the page and a confidence from 0 to 1. Each page says how it was handled: recognised (words read from a picture), text_layer (the page already has text, so nothing was recognised), blank (nothing to read) or unreadable (with the reason in plain words; the other pages are still read). Each page also names the engine and the settings that produced it. The result is read once per version and kept. The right documents:read is needed; another tenant's document answers 404. The engine is a stand-in until a real engine is chosen. Routing: a page that already has usable text keeps it (source file); a page that is only a picture is recognised (source recognition). Query routing=off switches the automatic choice off; query pages names pages to recognise even when they have text. Clean-up: before reading, a copy of each picture is put right (contrast stretched, made black and white, speckle removed, turned upright, straightened) as the profile says; each page lists the steps that changed it, and the words are placed on the original picture, which is never changed. Languages: the languages read are those of the request, else the tenant setting ocr_languages (default en); a language with no active pack is refused with the list of the languages available. Each word names its language when the script says it. Handwriting: with handwriting=on, handwritten words are marked kind=handwritten and signatures are reported by place only. Engines: the engine is the one the request names, else the tenant setting ocr_engine (default: the engine the platform has chosen); a cloud engine is used only when the tenant setting ocr_allow_cloud is true; the result and each page name the engine that read them.",
         "x-contract-id": "API-CNT-08",
         "x-frd": [
           "FR-043",
@@ -4973,6 +4973,16 @@
               ]
             },
             "description": "on reads what is not sure print again as handwriting and locates signatures; off (default) does neither. Another value answers 422."
+          },
+          {
+            "name": "engine",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "description": "The code of the engine to read with, or default. Else the tenant setting ocr_engine is used. An engine that is switched off, not connected or (for a cloud engine) not allowed for the tenant answers 422 naming engine."
           }
         ],
         "responses": {
@@ -7936,12 +7946,12 @@
           "Engines and storage"
         ],
         "summary": "List text-recognition and processing engines",
-        "description": "In plain words: list text-recognition and processing engines. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Lists the text-recognition engines (an offline built-in engine, an open-source engine and a cloud engine are provided; only engines whose connector is built can be used), ordered by name, in pages (limit 1 to 100, default 25). A key is never shown, only whether one is held. Only the platform administrator, with the right engines:read.",
         "x-contract-id": "API-ENG-01",
         "x-frd": [
           "FR-049"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R2",
         "x-screens": [
           "WF-22"
@@ -7964,7 +7974,68 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope"
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "engine_id": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "offline",
+                              "cloud"
+                            ]
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "settings": {
+                            "type": "object"
+                          },
+                          "has_secret": {
+                            "type": "boolean"
+                          },
+                          "enabled": {
+                            "type": "boolean"
+                          },
+                          "default": {
+                            "type": "boolean"
+                          },
+                          "connector_built": {
+                            "type": "boolean"
+                          },
+                          "last_test": {
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          },
+                          "updated_at": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "next_cursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -8342,12 +8413,12 @@
           "Engines and storage"
         ],
         "summary": "Switch on or configure an engine",
-        "description": "In plain words: switch on or configure an engine. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Switches an engine on or off, configures it, or makes it the default. The body names at least one of name, enabled, default (only true), secret (write-only, cloud engines only) and settings of the kind (a cloud engine has endpoint, an https address); other fields are refused. Only an offline engine that is switched on, whose connector is built and whose last test passed can be made the default; the default engine cannot be switched off or changed (ENGINE_DEFAULT), so an offline engine always remains. Only the platform administrator, with the right engines:manage.",
         "x-contract-id": "API-ENG-02",
         "x-frd": [
           "FR-049"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R2",
         "x-screens": [
           "WF-22"
@@ -8374,7 +8445,54 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope"
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "engine_id": {
+                          "type": "string"
+                        },
+                        "code": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "offline",
+                            "cloud"
+                          ]
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "settings": {
+                          "type": "object"
+                        },
+                        "has_secret": {
+                          "type": "boolean"
+                        },
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "default": {
+                          "type": "boolean"
+                        },
+                        "connector_built": {
+                          "type": "boolean"
+                        },
+                        "last_test": {
+                          "type": [
+                            "object",
+                            "null"
+                          ]
+                        },
+                        "updated_at": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -8397,6 +8515,42 @@
           "default": {
             "$ref": "#/components/responses/ServerError"
           }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 60
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "default": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  },
+                  "secret": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 4096,
+                    "writeOnly": true
+                  },
+                  "settings": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -8407,12 +8561,12 @@
           "Engines and storage"
         ],
         "summary": "Test an engine",
-        "description": "In plain words: test an engine. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Tests an engine: an engine that can be called reads a small sample page and must find its text; an engine whose connector is not built answers ok false with a plain message. The result is kept as the last test. Only the platform administrator, with the right engines:manage.",
         "x-contract-id": "API-ENG-03",
         "x-frd": [
           "FR-049"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R2",
         "x-screens": [
           "WF-22"
@@ -8439,7 +8593,29 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope"
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "engine_id": {
+                          "type": "string"
+                        },
+                        "ok": {
+                          "type": "boolean"
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "checked_at": {
+                          "type": "string"
+                        },
+                        "took_ms": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }

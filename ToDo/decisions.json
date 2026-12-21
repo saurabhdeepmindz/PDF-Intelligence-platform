@@ -3696,6 +3696,48 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-265",
+   "kind": "decision",
+   "title": "S104 = US-OCR01-008: a cloud engine is used only for a tenant that set ocr_allow_cloud (default false); the platform default engine is always offline and cannot be switched off",
+   "detail": "Product owner to confirm; KCHSL to confirm whether cloud engines are allowed at all",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "OCR, TEN",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-266",
+   "kind": "decision",
+   "title": "S104: new tenant settings ocr_engine (default: the platform default) and ocr_allow_cloud (default false); new rights engines:read and engines:manage for the platform administrator",
+   "detail": "Additive fields in the tenant settings contract",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "OCR, TEN, PLT",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-267",
+   "kind": "decision",
+   "title": "S104: the real text-recognition engine (open-source or cloud), its licence and languages; the open-source and cloud engines are placeholders until then",
+   "detail": "Product owner and KCHSL",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "OCR",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

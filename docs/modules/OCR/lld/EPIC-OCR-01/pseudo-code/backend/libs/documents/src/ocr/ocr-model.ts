@@ -25,18 +25,23 @@
 import type { BoundingBox } from '../extraction/content-model';
 
 /** One recognised word with its box and a confidence from 0 (no trust) to 1 (certain). */
-export interface OcrWord { text: string; bbox: BoundingBox; confidence: number; language?: string | null }
+export interface OcrWord { text: string; bbox: BoundingBox; confidence: number; language?: string | null; /** printed unless the engine read it as handwriting */ kind?: 'printed' | 'handwritten' }
+/** Where a signature sits on a page. Only the place is kept: the platform never says whose it is. */
+export interface Signature { bbox: BoundingBox }
 /** recognised: words were read from a picture; text_layer: the page already has text, so nothing was recognised; blank: nothing to read; unreadable: the page could not be read (see reason). */
 export type OcrPageStatus = 'recognised' | 'text_layer' | 'blank' | 'unreadable' | 'skipped';
 /** Where the text of a page came from: the file itself or text recognition; null when the page has none. */
 export type OcrSource = 'file' | 'recognition' | null;
 export type OcrSettings = Record<string, string | number | boolean>;
-export interface OcrPage { page: number; width: number; height: number; status: OcrPageStatus; source: OcrSource; cleanup: string[]; reason: string | null; engine: string; settings: OcrSettings; meanConfidence: number | null; languages: string[]; words: OcrWord[] }
+export interface OcrPage { page: number; width: number; height: number; status: OcrPageStatus; source: OcrSource; cleanup: string[]; reason: string | null; engine: string; settings: OcrSettings; meanConfidence: number | null; languages: string[]; words: OcrWord[]; /** where signatures sit; absent when handwriting was not asked for */ signatures?: Signature[] }
 /** A picture as grey levels, 0 (black) to 255 (white), row by row from the top. */
 export interface GrayImage { width: number; height: number; pixels: Uint8Array }
 
 /** The engine that reads words from a picture. A real engine replaces the stand-in; only this shape is relied on. Boxes are in picture pixels. */
 export interface OcrEnginePort { readonly id: string; readonly settings: OcrSettings; /** The codes of the language packs the engine has active. */ readonly languages: readonly string[]; recognise(image: GrayImage, languages: readonly string[]): Promise<OcrWord[]> }
+
+/** Chooses the engine of a request: the one the request names, else the tenant's choice, else the platform default. Throws an error whose message says why none can be used. */
+export interface OcrEngineChooser { choose(tenantId: string, requested?: string): Promise<OcrEnginePort> }
 
 /** A picture the engine cannot open; `reason` is plain words. */
 export class ImageUnreadable extends Error {

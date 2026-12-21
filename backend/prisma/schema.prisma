@@ -902,3 +902,22 @@ model OcrResult {
   @@index([tenantId, documentId])
   @@map("ocr_results")
 }
+
+/// US-OCR01-008: a text-recognition engine the deployment can use (offline or cloud). One offline engine is the platform default. A key is sealed and never shown.
+model OcrEngine {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code            String    @unique
+  kind            String
+  name            String    @unique
+  settings        Json      @default("{}")
+  secretSealed    String?   @map("secret_sealed")
+  enabled         Boolean   @default(false)
+  isDefault       Boolean   @default(false) @map("is_default")
+  lastTestOk      Boolean?  @map("last_test_ok")
+  lastTestMessage String?   @map("last_test_message")
+  lastTestAt      DateTime? @map("last_test_at") @db.Timestamptz(6)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  @@map("ocr_engines")
+}

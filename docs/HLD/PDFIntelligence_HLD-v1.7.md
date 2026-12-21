@@ -2400,6 +2400,8 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-261 | Suggested | {blue}S101 = US-OCR01-005: tenant setting ocr_languages (default en); a request can override; a language with no active pack is refused with the available list{/blue} | Product owner |
 | DEC-262 | Suggested | {blue}S102 = US-OCR01-006: the searchable copy is stored as a new version of the same document (original kept); written as an update at the end of the file so the original bytes stay untouched{/blue} | Product owner |
 | DEC-264 | Suggested | {blue}S103 = US-OCR01-007: handwriting is off unless the request says handwriting=on; handwritten words are marked kind=handwritten; signatures are reported by place only{/blue} | Product owner |
+| DEC-265 | Suggested | {blue}S104 = US-OCR01-008: a cloud engine is used only for a tenant that set ocr_allow_cloud (default false); the platform default engine is always offline and cannot be switched off{/blue} | Product owner |
+| DEC-266 | Suggested | {blue}S104: new tenant settings ocr_engine (default: the platform default) and ocr_allow_cloud (default false); new rights engines:read and engines:manage for the platform administrator{/blue} | Product owner |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |
@@ -2431,6 +2433,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-256 | Pending | S97: the 429 rate-limit answer of the content routes cannot be tested until rate limiting is wired | Product owner |
 | DEC-258 | Pending | S98: which real OCR engine replaces the stand-in (open-source or cloud), with its licence and languages | Product owner |
 | DEC-263 | Pending | S102: which route starts the searchable PDF (suggested POST /documents/{id}/operations/searchable-pdf, queued like the other document operations) | Product owner |
+| DEC-267 | Pending | S104: the real text-recognition engine (open-source or cloud), its licence and languages; the open-source and cloud engines are placeholders until then | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

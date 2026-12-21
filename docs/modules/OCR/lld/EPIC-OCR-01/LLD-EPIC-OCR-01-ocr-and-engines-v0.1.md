@@ -548,3 +548,14 @@ Story US-OCR01-007 added the handwriting engine port and stand-in, the option ha
 |---|---|---|
 | ocr/handwriting | Handwriting engine port, stand-in, signatures by place | AC-OCR-24, AC-OCR-25, AC-OCR-26, AC-OCR-27 |
 | services/ocr-for-scanned-pages.service | Print first, then handwriting on the rest | AC-OCR-24, AC-OCR-26 |
+
+### 6.8.1 Release R49, Sprint S104; 14 Dec 2026
+
+Story US-OCR01-008 added the engine registry, the engine routes, the tenant settings ocr_engine and ocr_allow_cloud, and the choice of the engine on API-CNT-08.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| services/pluggable-ocr-engines.service | List, change, test and choose engines | AC-OCR-28, AC-SEC-PADM-22-01 to 04 |
+| ocr/engine-adapters, ocr/engine-rules | Adapters and rules of the engines | AC-OCR-28 |
+| repositories/pluggable-ocr-engines | The only code that touches ocr_engines | AC-SEC-PADM-22-02 |
+| services/ocr-for-scanned-pages.service | Records the engine on each page | AC-OCR-29 |
