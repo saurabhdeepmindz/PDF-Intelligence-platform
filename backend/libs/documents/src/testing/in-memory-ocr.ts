@@ -16,7 +16,7 @@
  */
 
 
-import type { OcrResultRow, OcrResultsRepository } from '../repositories/ocr-results';
+import type { OcrCorrection, OcrResultRow, OcrResultsRepository } from '../repositories/ocr-results';
 
 export class InMemoryOcrResults implements OcrResultsRepository {
   readonly rows = new Map<string, OcrResultRow>();
@@ -24,9 +24,15 @@ export class InMemoryOcrResults implements OcrResultsRepository {
     const r = this.rows.get(`${documentId}:${version}`);
     return r && r.tenantId === tenantId ? r : undefined;
   }
-  async store(row: Omit<OcrResultRow, 'recognisedAt'>): Promise<OcrResultRow> {
-    const saved = { ...row, recognisedAt: new Date() };
+  async store(row: Omit<OcrResultRow, 'recognisedAt' | 'corrections'>): Promise<OcrResultRow> {
+    const saved = { ...row, corrections: [], recognisedAt: new Date() };
     this.rows.set(`${row.documentId}:${row.version}`, saved);
     return saved;
+  }
+  async addCorrection(tenantId: string, documentId: string, version: number, c: OcrCorrection): Promise<OcrResultRow | undefined> {
+    const r = await this.find(tenantId, documentId, version);
+    if (!r) return undefined;
+    r.corrections = [...r.corrections, c];
+    return r;
   }
 }

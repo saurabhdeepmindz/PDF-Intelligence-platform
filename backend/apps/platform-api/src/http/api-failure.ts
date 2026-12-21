@@ -62,6 +62,7 @@ const KNOWN: Record<string, { status: number; code: string; message: string; fie
   LINK_EXPIRED: { status: 410, code: 'LINK_EXPIRED', message: 'This link has expired.' },
   BACKEND_ACTIVE: { status: 422, code: 'BACKEND_ACTIVE', message: 'This storage is in use. Choose another storage first, then change this one.', field: { name: 'backend_id', message: 'is the storage in use' } },
   BACKEND_NOT_READY: { status: 422, code: 'BACKEND_NOT_READY', message: 'A storage can be chosen only when it is switched on, its connector is built and its last test passed.', field: { name: 'active', message: 'is not ready to be chosen' } },
+  OCR_CORRECTED: { status: 422, code: 'OCR_CORRECTED', message: 'This reading holds corrections made by reviewers, so a reading with other options would throw them away. Ask for the reading that was corrected.' },
   ENGINE_DEFAULT: { status: 422, code: 'ENGINE_DEFAULT', message: 'This engine is the default. Make another offline engine the default first, then change this one.', field: { name: 'engine_id', message: 'is the default engine' } },
   ENGINE_NOT_READY: { status: 422, code: 'ENGINE_NOT_READY', message: 'An engine can be made the default only when it is offline, switched on, its connector is built and its last test passed.', field: { name: 'default', message: 'is not ready to be chosen' } },
   ENGINE_NAME_TAKEN: { status: 422, code: 'ENGINE_NAME_TAKEN', message: 'Another engine already has this name.', field: { name: 'name', message: 'is already used' } },

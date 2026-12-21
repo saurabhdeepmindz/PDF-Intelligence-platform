@@ -24,11 +24,11 @@
 
 import { Prisma } from '@pdf/db';
 import type { PrismaClient } from '@pdf/db';
-import type { OcrPage, OcrSettings } from '../../ocr/ocr-model';
+import type { OcrCorrection, OcrPage, OcrSettings } from '../../ocr/ocr-model';
 import type { OcrResultRow, OcrResultsRepository } from './contract';
 
-type Record = { tenantId: string; documentId: string; version: number; engine: string; settings: Prisma.JsonValue; pageCount: number; pages: Prisma.JsonValue; recognisedAt: Date };
-const rowOf = (r: Record): OcrResultRow => ({ tenantId: r.tenantId, documentId: r.documentId, version: r.version, engine: r.engine, settings: (r.settings ?? {}) as OcrSettings, pageCount: r.pageCount, pages: r.pages as unknown as OcrPage[], recognisedAt: r.recognisedAt });
+type Record = { tenantId: string; documentId: string; version: number; engine: string; settings: Prisma.JsonValue; pageCount: number; pages: Prisma.JsonValue; corrections: Prisma.JsonValue; recognisedAt: Date };
+const rowOf = (r: Record): OcrResultRow => ({ tenantId: r.tenantId, documentId: r.documentId, version: r.version, engine: r.engine, settings: (r.settings ?? {}) as OcrSettings, pageCount: r.pageCount, pages: r.pages as unknown as OcrPage[], corrections: (r.corrections ?? []) as unknown as OcrCorrection[], recognisedAt: r.recognisedAt });
 
 export class PrismaOcrResultsRepository implements OcrResultsRepository {
   constructor(private readonly db: PrismaClient) {}
@@ -38,8 +38,24 @@ export class PrismaOcrResultsRepository implements OcrResultsRepository {
     return r ? rowOf(r) : undefined;
   }
 
-  async store(row: Omit<OcrResultRow, 'recognisedAt'>): Promise<OcrResultRow> {
+  async store(row: Omit<OcrResultRow, 'recognisedAt' | 'corrections'>): Promise<OcrResultRow> {
     const data = { engine: row.engine, settings: row.settings as unknown as Prisma.InputJsonValue, pageCount: row.pageCount, pages: row.pages as unknown as Prisma.InputJsonValue };
-    return rowOf(await this.db.ocrResult.upsert({ where: { documentId_version: { documentId: row.documentId, version: row.version } }, update: { ...data, recognisedAt: new Date() }, create: { tenantId: row.tenantId, documentId: row.documentId, version: row.version, ...data } }));
+    return rowOf(await this.db.ocrResult.upsert({ where: { documentId_version: { documentId: row.documentId, version: row.version } }, update: { ...data, corrections: [], recognisedAt: new Date() }, create: { tenantId: row.tenantId, documentId: row.documentId, version: row.version, ...data } }));
+  }
+
+  async addCorrection(tenantId: string, documentId: string, version: number, c: OcrCorrection): Promise<OcrResultRow | undefined> {
+    // read and write in one serialisable step, so two reviewers at the same time both keep their correction (the loser of a clash tries again)
+    for (let attempt = 0; ; attempt += 1) {
+      try {
+        return await this.db.$transaction(async (tx) => {
+          const r = await tx.ocrResult.findFirst({ where: { tenantId, documentId, version } });
+          if (!r) return undefined;
+          return rowOf(await tx.ocrResult.update({ where: { id: r.id }, data: { corrections: [...((r.corrections ?? []) as unknown as OcrCorrection[]), c] as unknown as Prisma.InputJsonValue } }));
+        }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+      } catch (e) {
+        if (attempt < 4 && e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2034') continue;
+        throw e;
+      }
+    }
   }
 }

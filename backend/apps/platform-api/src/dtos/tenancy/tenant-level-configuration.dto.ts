@@ -60,7 +60,7 @@ export class TenantLevelConfigurationDto {
         time_zone: v.time_zone,
         ai: { private_models_only: v.ai_private_models_only, cache_hours: v.ai_cache_hours },
         ingestion: { default_profile: v.default_profile, max_upload_mb: v.max_upload_mb, duplicate_policy: v.duplicate_policy, reuse_duplicate_results: v.reuse_duplicate_results, allowed_source_hosts: v.allowed_source_hosts, max_batch_files: v.max_batch_files, max_batch_mb: v.max_batch_mb, max_pages: v.max_pages, conformance_standards: v.conformance_standards, conformance_block: v.conformance_block },
-        ocr: { languages: v.ocr_languages, engine: v.ocr_engine, allow_cloud: v.ocr_allow_cloud },
+        ocr: { languages: v.ocr_languages, engine: v.ocr_engine, allow_cloud: v.ocr_allow_cloud, flag_below: v.ocr_flag_below },
         setting_sources: c.settings.sources,
         updated_at: c.settings.updatedAt?.toISOString() ?? null,
       },

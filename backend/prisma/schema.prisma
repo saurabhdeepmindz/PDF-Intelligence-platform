@@ -894,6 +894,8 @@ model OcrResult {
   settings     Json     @default("{}")
   pageCount    Int      @map("page_count")
   pages        Json
+  /// US-OCR01-009: corrections made by reviewers (who, when, what), kept with the reading they correct.
+  corrections  Json     @default("[]")
   recognisedAt DateTime @default(now()) @map("recognised_at") @db.Timestamptz(6)
   tenant       Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
   document     Document @relation(fields: [documentId], references: [id], onDelete: Cascade)

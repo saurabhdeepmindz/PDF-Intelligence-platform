@@ -91,7 +91,7 @@ def test_TC_OCR01_008_C05_only_the_platform_administrator_may_use_the_routes_and
 def test_TC_OCR01_008_C06_a_tenant_chooses_its_engine_and_a_cloud_engine_needs_the_tenants_permission(api, cloud_restored):
     t = api.make_tenant()["id"]
     d = make(api, t, content=scan_pdf("HELLO"))
-    assert api.as_tenant(t, "GET", CURRENT).json()["data"]["settings"]["ocr"] == {"languages": "en", "engine": "default", "allow_cloud": False}
+    assert api.as_tenant(t, "GET", CURRENT).json()["data"]["settings"]["ocr"] == {"languages": "en", "engine": "default", "allow_cloud": False, "flag_below": 85}
     cloud = engines(api)["cloud-engine"]["engine_id"]
     api.as_admin("PATCH", f"{BASE}/{cloud}", {"enabled": True})
     assert api.as_tenant(t, "PATCH", CURRENT, {"ocr_engine": "cloud-engine"}).status_code == 200

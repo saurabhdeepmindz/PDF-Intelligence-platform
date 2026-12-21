@@ -22,13 +22,15 @@
  */
 
 
-import type { OcrResultRow } from '../../ocr/ocr-model';
+import type { OcrCorrection, OcrResultRow } from '../../ocr/ocr-model';
 
-export type { OcrResultRow };
+export type { OcrCorrection, OcrResultRow };
 
 export interface OcrResultsRepository {
   /** The result kept for this version of this tenant's document; undefined when none is kept. */
   find(tenantId: string, documentId: string, version: number): Promise<OcrResultRow | undefined>;
   /** Keeps the result, or puts it in place of the one kept before. */
-  store(row: Omit<OcrResultRow, 'recognisedAt'>): Promise<OcrResultRow>;
+  store(row: Omit<OcrResultRow, 'recognisedAt' | 'corrections'>): Promise<OcrResultRow>;
+  /** Adds a correction to the result kept; undefined when none is kept. Earlier corrections stay. */
+  addCorrection(tenantId: string, documentId: string, version: number, correction: OcrCorrection): Promise<OcrResultRow | undefined>;
 }

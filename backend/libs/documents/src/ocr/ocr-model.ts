@@ -25,7 +25,7 @@
 import type { BoundingBox } from '../extraction/content-model';
 
 /** One recognised word with its box and a confidence from 0 (no trust) to 1 (certain). */
-export interface OcrWord { text: string; bbox: BoundingBox; confidence: number; language?: string | null; /** printed unless the engine read it as handwriting */ kind?: 'printed' | 'handwritten' }
+export interface OcrWord { text: string; bbox: BoundingBox; confidence: number; language?: string | null; /** printed unless the engine read it as handwriting */ kind?: 'printed' | 'handwritten'; /** set when a reviewer corrected the word: the text is the correction and `original` is what the engine read */ corrected?: boolean; original?: string }
 /** Where a signature sits on a page. Only the place is kept: the platform never says whose it is. */
 export interface Signature { bbox: BoundingBox }
 /** recognised: words were read from a picture; text_layer: the page already has text, so nothing was recognised; blank: nothing to read; unreadable: the page could not be read (see reason). */
@@ -48,4 +48,6 @@ export class ImageUnreadable extends Error {
   constructor(readonly reason: string) { super('IMAGE_UNREADABLE'); }
 }
 
-export interface OcrResultRow { tenantId: string; documentId: string; version: number; engine: string; settings: OcrSettings; pageCount: number; pages: OcrPage[]; recognisedAt: Date }
+/** A correction of one word by a reviewer: which word (page and position on the page), what the engine read, the correction, who made it and when. */
+export interface OcrCorrection { page: number; word: number; original: string; text: string; by: string; at: string }
+export interface OcrResultRow { tenantId: string; documentId: string; version: number; engine: string; settings: OcrSettings; pageCount: number; pages: OcrPage[]; corrections: OcrCorrection[]; recognisedAt: Date }

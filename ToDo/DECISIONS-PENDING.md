@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 157 rows (52 pending, 105 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 159 rows (53 pending, 106 suggested).
 
 ## Design decisions
 
@@ -118,6 +118,8 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-265 | {blue}S104 = US-OCR01-008: a cloud engine is used only for a tenant that set ocr_allow_cloud (default false); the platform default engine is always offline and cannot be switched off{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-266 | {blue}S104: new tenant settings ocr_engine (default: the platform default) and ocr_allow_cloud (default false); new rights engines:read and engines:manage for the platform administrator{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-267 | S104: the real text-recognition engine (open-source or cloud), its licence and languages; the open-source and cloud engines are placeholders until then | Pending |  |  | G1-09 | Product owner |  |
+| DEC-268 | {blue}S105 = US-OCR01-009: threshold = tenant setting ocr_flag_below (default 85 percent), request option flag_below; a reading with reviewer corrections is never replaced by another reading{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-269 | S105: which route lets a reviewer correct a flagged word (suggested PUT /documents/{id}/content/ocr/corrections) and who may use it | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

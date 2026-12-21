@@ -28,6 +28,8 @@ import type { BoundingBox, PageContent } from '../extraction/content-model';
 import { HANDWRITING_QUERY, isPrinted, wantsHandwriting } from '../ocr/handwriting';
 import type { HandwritingEnginePort } from '../ocr/handwriting';
 import { ENGINE_QUERY } from '../ocr/engine-rules';
+import { DEFAULT_FLAG_BELOW, FLAG_QUERY, reviewOf, thresholdOf } from '../ocr/low-confidence';
+import type { Review } from '../ocr/low-confidence';
 import type { OcrEngineChooser, OcrEnginePort, OcrPage, OcrResultRow, OcrSettings, OcrWord, Signature } from '../ocr/ocr-model';
 import { CLEANUP_QUERY, cleanup, mapWords, profileOf } from '../ocr/image-cleanup';
 import { LANGUAGE_QUERY, languageOfWord, languagesOf } from '../ocr/language-packs';
@@ -45,8 +47,8 @@ const MAX_WORDS_PER_PAGE = 20000;
 /** The database keeps the keys of a JSON object in its own order, so settings are compared by key and not by position. */
 const sameSettings = (a: OcrSettings, b: OcrSettings): boolean => Object.keys(a).length === Object.keys(b).length && Object.keys(b).every((k) => a[k] === b[k]);
 /** What the tenant has chosen for recognition: the languages of its documents. */
-export interface OcrTenantSettingsPort { of(tenantId: string): Promise<{ languages: readonly string[] }> }
-export interface OcrView { documentId: string; version: number; engine: string; settings: OcrResultRow['settings']; routing: { mode: string; forcedPages: string }; pageCount: number; recognisedAt: Date; pages: OcrPage[] }
+export interface OcrTenantSettingsPort { of(tenantId: string): Promise<{ languages: readonly string[]; flagBelow?: number }> }
+export interface OcrView { documentId: string; version: number; engine: string; settings: OcrResultRow['settings']; routing: { mode: string; forcedPages: string }; pageCount: number; recognisedAt: Date; pages: OcrPage[]; review: Review }
 
 /**
  * OcrForScannedPagesService
@@ -77,7 +79,7 @@ export class OcrForScannedPagesService {
 
   /** @contract API-CNT-08 @ac AC-OCR-01, AC-OCR-02, AC-OCR-03, AC-OCR-04, AC-OCR-05 */
   async getContentOcr(caller: Caller, params: unknown, query: unknown): Promise<OcrView> {
-    const content = await this.text.read(caller, params, query, { ...ROUTING_QUERY, ...CLEANUP_QUERY, ...LANGUAGE_QUERY, ...HANDWRITING_QUERY, ...ENGINE_QUERY });   // access, tenant, validation and a readable file are checked here
+    const content = await this.text.read(caller, params, query, { ...ROUTING_QUERY, ...CLEANUP_QUERY, ...LANGUAGE_QUERY, ...HANDWRITING_QUERY, ...ENGINE_QUERY, ...FLAG_QUERY });   // access, tenant, validation and a readable file are checked here
     let routing: Routing;
     try { routing = routingOf(query, content.pageCount); } catch (e) {
       await this.audit.write({ actorId: caller.userId, action: 'document.refused', tenantId: caller.tenantId, result: 'refused', detail: { code: 'VALIDATION_FAILED', operation: 'ocr' } });
@@ -89,8 +91,10 @@ export class OcrForScannedPagesService {
       await this.audit.write({ actorId: caller.userId, action: 'document.refused', tenantId: caller.tenantId, result: 'refused', detail: { code: 'VALIDATION_FAILED', operation: 'ocr' } });
       throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'engine', problem: (e as Error).message }] });
     }
+    const tenant = await this.tenantSettings.of(caller.tenantId);
+    const threshold = thresholdOf(query, tenant.flagBelow ?? DEFAULT_FLAG_BELOW);
     let languages: string[];
-    try { languages = languagesOf(query, (await this.tenantSettings.of(caller.tenantId)).languages, engine.languages); } catch (e) {
+    try { languages = languagesOf(query, tenant.languages, engine.languages); } catch (e) {
       await this.audit.write({ actorId: caller.userId, action: 'document.refused', tenantId: caller.tenantId, result: 'refused', detail: { code: 'VALIDATION_FAILED', operation: 'ocr' } });
       throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'languages', problem: (e as Error).message }] });
     }
@@ -101,7 +105,11 @@ export class OcrForScannedPagesService {
     }
     const settings: OcrSettings = { ...engine.settings, routing: routing.mode, forced_pages: routing.spec, cleanup: steps.length ? steps.join(',') : 'none', languages: languages.join(','), handwriting: handwriting ? (this.hand as HandwritingEnginePort).id : 'off' };
     const kept = await this.results.find(caller.tenantId, content.documentId, content.version);
-    if (kept && kept.engine === engine.id && sameSettings(kept.settings, settings)) return this.view(kept);
+    if (kept && kept.engine === engine.id && sameSettings(kept.settings, settings)) return this.view(kept, threshold);
+    if (kept?.corrections.length) {   // a new reading would throw away the work of the reviewers
+      await this.audit.write({ actorId: caller.userId, action: 'document.refused', tenantId: caller.tenantId, result: 'refused', targetId: content.documentId, detail: { code: 'OCR_CORRECTED', operation: 'ocr' } });
+      throw new Error('OCR_CORRECTED');
+    }
     const doc = await this.documents.find(caller.tenantId, content.documentId);
     if (!doc) throw new Error('NOT_FOUND');
     const scans = scanPages(await this.storage.read(caller.tenantId, doc.repairedStorageKey ?? doc.storageKey));
@@ -109,7 +117,15 @@ export class OcrForScannedPagesService {
     for (const p of content.pages) pages.push(await this.page(engine, p, scans[p.page - 1], routing, settings, steps, languages, handwriting));
     const row = await this.results.store({ tenantId: caller.tenantId, documentId: content.documentId, version: content.version, engine: engine.id, settings, pageCount: pages.length, pages });
     await this.audit.write({ actorId: caller.userId, action: 'document.ocr_recognised', tenantId: caller.tenantId, result: 'success', targetId: content.documentId, detail: { version: content.version, pages: pages.length, recognised: pages.filter((p) => p.status === 'recognised').length, unreadable: pages.filter((p) => p.status === 'unreadable').length, engine: engine.id, reread: !!kept } });
-    return this.view(row);
+    return this.view(row, threshold);
+  }
+
+  /** The result kept for the current version of a document, for review; the access and tenant checks are those of the route. */
+  async keptResult(caller: Caller, params: unknown): Promise<OcrResultRow> {
+    const content = await this.text.read(caller, params, {}, {});
+    const kept = await this.results.find(caller.tenantId, content.documentId, content.version);
+    if (!kept) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'document_id', problem: 'has not been recognised yet; read it first' }] });
+    return kept;
   }
 
   /** The engine of the request: chosen by the engine routes' rules when they are wired, else the one built in. */
@@ -119,8 +135,9 @@ export class OcrForScannedPagesService {
     return this.fallback;
   }
 
-  private view(r: OcrResultRow): OcrView {
-    return { documentId: r.documentId, version: r.version, engine: r.engine, settings: r.settings, routing: { mode: String(r.settings.routing ?? 'auto'), forcedPages: String(r.settings.forced_pages ?? 'none') }, pageCount: r.pageCount, recognisedAt: r.recognisedAt, pages: r.pages };
+  private view(r: OcrResultRow, threshold: number): OcrView {
+    const { pages, review } = reviewOf(r.pages, r.corrections, threshold);
+    return { documentId: r.documentId, version: r.version, engine: r.engine, settings: r.settings, routing: { mode: String(r.settings.routing ?? 'auto'), forcedPages: String(r.settings.forced_pages ?? 'none') }, pageCount: r.pageCount, recognisedAt: r.recognisedAt, pages, review };
   }
 
   private async page(engine: OcrEnginePort, text: PageContent, scan: ScanPage | undefined, routing: Routing, settings: OcrSettings, steps: Step[], languages: string[], handwriting: boolean): Promise<OcrPage> {

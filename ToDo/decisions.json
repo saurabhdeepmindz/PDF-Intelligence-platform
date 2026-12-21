@@ -3738,6 +3738,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-268",
+   "kind": "decision",
+   "title": "S105 = US-OCR01-009: threshold = tenant setting ocr_flag_below (default 85 percent), request option flag_below; a reading with reviewer corrections is never replaced by another reading",
+   "detail": "Additive field and options on API-CNT-08 and the tenant settings; Product owner to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "OCR, TEN",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-269",
+   "kind": "decision",
+   "title": "S105: which route lets a reviewer correct a flagged word (suggested PUT /documents/{id}/content/ocr/corrections) and who may use it",
+   "detail": "The story has no route of its own; a new route needs the product owner's decision",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "OCR",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

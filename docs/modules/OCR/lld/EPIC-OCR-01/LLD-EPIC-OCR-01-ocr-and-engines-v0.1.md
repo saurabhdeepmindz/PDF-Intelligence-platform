@@ -559,3 +559,12 @@ Story US-OCR01-008 added the engine registry, the engine routes, the tenant sett
 | ocr/engine-adapters, ocr/engine-rules | Adapters and rules of the engines | AC-OCR-28 |
 | repositories/pluggable-ocr-engines | The only code that touches ocr_engines | AC-SEC-PADM-22-02 |
 | services/ocr-for-scanned-pages.service | Records the engine on each page | AC-OCR-29 |
+
+### 6.9.1 Release R49, Sprint S105; 14 Dec 2026
+
+Story US-OCR01-009 added the flags and the review of corrections, the tenant setting ocr_flag_below and the review part of API-CNT-08.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| ocr/low-confidence | Threshold, flags, corrections laid over the words | AC-OCR-30, AC-OCR-32, AC-OCR-33 |
+| services/ocr-review.service | A reviewer corrects a word; who and when are recorded | AC-OCR-31, AC-OCR-34 |

@@ -26,7 +26,7 @@ import { TENANT_FIELD_RULES } from './tenant-field-rules';
 export const SETTING_NAMES = [
   'enabled_modules', 'max_console_users', 'max_documents_per_month', 'document_retention_years',
   'audit_retention_years', 'restore_window_days', 'product_name', 'main_colour', 'time_zone', 'ai_private_models_only', 'ai_cache_hours',
-  'default_profile', 'max_upload_mb', 'duplicate_policy', 'reuse_duplicate_results', 'allowed_source_hosts', 'max_batch_files', 'max_batch_mb', 'max_pages', 'conformance_standards', 'conformance_block', 'ocr_languages', 'ocr_engine', 'ocr_allow_cloud',
+  'default_profile', 'max_upload_mb', 'duplicate_policy', 'reuse_duplicate_results', 'allowed_source_hosts', 'max_batch_files', 'max_batch_mb', 'max_pages', 'conformance_standards', 'conformance_block', 'ocr_languages', 'ocr_engine', 'ocr_allow_cloud', 'ocr_flag_below',
 ] as const;
 export type SettingName = (typeof SETTING_NAMES)[number];
 export interface SettingValues {
@@ -68,6 +68,8 @@ export interface SettingValues {
   ocr_engine: string;
   /** True when engines that send pages outside the platform may be used for this tenant. */
   ocr_allow_cloud: boolean;
+  /** Words and pages read with less confidence than this (percent) are flagged for review. */
+  ocr_flag_below: number;
 }
 
 export const KNOWN_MODULES = ['documents', 'search', 'ai', 'comparison', 'workflows', 'analytics'] as const;
@@ -98,6 +100,7 @@ export const PLATFORM_DEFAULTS: Readonly<SettingValues> = Object.freeze({
   ocr_languages: 'en',
   ocr_engine: 'default',
   ocr_allow_cloud: false,
+  ocr_flag_below: 85,
 });
 
 const SCALARS: Readonly<Record<string, FieldRule>> = {
@@ -124,6 +127,7 @@ const SCALARS: Readonly<Record<string, FieldRule>> = {
   ocr_languages: { type: 'string', min: 2, max: 40, pattern: /^[a-z]{2,3}(,[a-z]{2,3}){0,9}$/, optional: true },
   ocr_engine: { type: 'string', min: 1, max: 40, pattern: /^(default|[a-z0-9][a-z0-9-]{0,38}[a-z0-9])$/, optional: true },
   ocr_allow_cloud: { type: 'bool', optional: true },
+  ocr_flag_below: { type: 'int', min: 0, max: 100, optional: true },
 };
 /** API-TEN-10 body (own tenant) and API-TEN-04 body (any tenant, adds `name`). Lists are checked by hand: the validator reads scalars. */
 export const SETTINGS_FIELD_RULES = { patch: SCALARS, patchWithName: { ...SCALARS, name: { ...TENANT_FIELD_RULES.create.name, optional: true } } as Readonly<Record<string, FieldRule>> };

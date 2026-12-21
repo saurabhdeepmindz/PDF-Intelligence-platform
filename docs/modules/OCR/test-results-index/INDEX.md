@@ -11,3 +11,4 @@ Map only; the results live with the sprint and the release. One row per story: r
 | R48 | S102 | US-OCR01-006 | [Sprint S102 summary, 14 Dec 2026](../../../releases/R48/sprints/S102/test-results/summary.md) |
 | R49 | S103 | US-OCR01-007 | [Sprint S103 summary, 14 Dec 2026](../../../releases/R49/sprints/S103/test-results/summary.md) |
 | R49 | S104 | US-OCR01-008 | [Sprint S104 summary, 14 Dec 2026](../../../releases/R49/sprints/S104/test-results/summary.md) |
+| R49 | S105 | US-OCR01-009 | [Sprint S105 summary, 14 Dec 2026](../../../releases/R49/sprints/S105/test-results/summary.md) |

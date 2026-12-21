@@ -24,9 +24,9 @@ def test_TC_OCR01_005_C01_a_word_names_its_language_and_the_page_lists_the_langu
 
 def test_TC_OCR01_005_C02_the_tenant_setting_defaults_to_english_and_can_be_changed(api):
     t = api.make_tenant()["id"]
-    assert api.as_tenant(t, "GET", CURRENT).json()["data"]["settings"]["ocr"] == {"languages": "en", "engine": "default", "allow_cloud": False}
+    assert api.as_tenant(t, "GET", CURRENT).json()["data"]["settings"]["ocr"] == {"languages": "en", "engine": "default", "allow_cloud": False, "flag_below": 85}
     r = api.as_tenant(t, "PATCH", CURRENT, {"ocr_languages": "en,hi"})
-    assert r.status_code == 200 and r.json()["data"]["settings"]["ocr"] == {"languages": "en,hi", "engine": "default", "allow_cloud": False}
+    assert r.status_code == 200 and r.json()["data"]["settings"]["ocr"] == {"languages": "en,hi", "engine": "default", "allow_cloud": False, "flag_below": 85}
     for bad in ("EN", "english", "en,", "en;hi", "x"):
         assert_error(api.as_tenant(t, "PATCH", CURRENT, {"ocr_languages": bad}), 422, "VALIDATION_FAILED")
 

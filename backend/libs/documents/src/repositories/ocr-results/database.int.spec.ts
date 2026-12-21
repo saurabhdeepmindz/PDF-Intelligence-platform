@@ -75,4 +75,16 @@ describeWithDatabase('PrismaOcrResultsRepository', () => {
     await db.document.delete({ where: { id: d.id } });
     expect(await db.ocrResult.count({ where: { documentId: d.id } })).toBe(0);
   });
+  it('adds corrections one after the other, keeps the earlier ones, and gives nothing for another tenant or a missing result', async () => {
+    const d = await docs.save(doc(t1, 9));
+    await repo.store({ tenantId: t1, documentId: d.id, version: 1, engine: 'e1', settings: {}, pageCount: 1, pages: pages('Hello') });
+    const a = { page: 1, word: 0, original: 'Hello', text: 'Hallo', by: actor, at: '2026-12-22T10:00:00.000Z' };
+    const b = { page: 1, word: 0, original: 'Hello', text: 'Hullo', by: actor, at: '2026-12-22T11:00:00.000Z' };
+    await Promise.all([repo.addCorrection(t1, d.id, 1, a), repo.addCorrection(t1, d.id, 1, b)]);
+    expect((await repo.find(t1, d.id, 1))?.corrections).toHaveLength(2);
+    expect(await repo.addCorrection(t2, d.id, 1, a)).toBeUndefined();
+    expect(await repo.addCorrection(t1, d.id, 7, a)).toBeUndefined();
+    const again = await repo.store({ tenantId: t1, documentId: d.id, version: 1, engine: 'e2', settings: {}, pageCount: 1, pages: pages('Hello') });
+    expect(again.corrections).toEqual([]);   // corrections belong to the reading they correct
+  });
 });

@@ -2402,6 +2402,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-264 | Suggested | {blue}S103 = US-OCR01-007: handwriting is off unless the request says handwriting=on; handwritten words are marked kind=handwritten; signatures are reported by place only{/blue} | Product owner |
 | DEC-265 | Suggested | {blue}S104 = US-OCR01-008: a cloud engine is used only for a tenant that set ocr_allow_cloud (default false); the platform default engine is always offline and cannot be switched off{/blue} | Product owner |
 | DEC-266 | Suggested | {blue}S104: new tenant settings ocr_engine (default: the platform default) and ocr_allow_cloud (default false); new rights engines:read and engines:manage for the platform administrator{/blue} | Product owner |
+| DEC-268 | Suggested | {blue}S105 = US-OCR01-009: threshold = tenant setting ocr_flag_below (default 85 percent), request option flag_below; a reading with reviewer corrections is never replaced by another reading{/blue} | Product owner |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |
@@ -2434,6 +2435,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-258 | Pending | S98: which real OCR engine replaces the stand-in (open-source or cloud), with its licence and languages | Product owner |
 | DEC-263 | Pending | S102: which route starts the searchable PDF (suggested POST /documents/{id}/operations/searchable-pdf, queued like the other document operations) | Product owner |
 | DEC-267 | Pending | S104: the real text-recognition engine (open-source or cloud), its licence and languages; the open-source and cloud engines are placeholders until then | Product owner |
+| DEC-269 | Pending | S105: which route lets a reviewer correct a flagged word (suggested PUT /documents/{id}/content/ocr/corrections) and who may use it | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

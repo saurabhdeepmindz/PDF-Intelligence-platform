@@ -75,6 +75,7 @@ export { PrismaOcrResultsRepository } from './repositories/ocr-results';
 export type { OcrResultsRepository } from './repositories/ocr-results';
 export { StandInBitmapEngine } from './ocr/bitmap-engine';
 export { StandInHandwriting } from './ocr/handwriting';
+export { OcrReviewService } from './services/ocr-review.service';
 export { PluggableOcrEnginesService } from './services/pluggable-ocr-engines.service';
 export type { EngineView, EngineTested, OcrEnginePrefsPort } from './services/pluggable-ocr-engines.service';
 export { PrismaPluggableOcrEnginesRepository } from './repositories/pluggable-ocr-engines';

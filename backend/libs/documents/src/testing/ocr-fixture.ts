@@ -39,7 +39,7 @@ export const ADMIN = { userId: 'admin-1', tenantId: 'platform', role: 'A3' };
 export const code = (p: Promise<unknown>) => p.then(() => 'OK', (e: Error) => e.message);
 export const SCANS: ScanPageSpec[] = [{ lines: [{ x: 30, y: 40, text: 'INVOICE 17' }] }, { text: 'Typed page' }, { lines: [{ x: 30, y: 40, text: 'PAGE THREE' }], flate: true }];
 
-export async function build(pages: ScanPageSpec[] = SCANS, engine: OcrEnginePort = new StandInBitmapEngine(), tenantLanguages: string[] = ['en'], withHand = false, chooser?: OcrEngineChooser) {
+export async function build(pages: ScanPageSpec[] = SCANS, engine: OcrEnginePort = new StandInBitmapEngine(), tenantLanguages: string[] = ['en'], withHand = false, chooser?: OcrEngineChooser, flagBelow?: number) {
   const docs = new InMemoryDocuments();
   const storage = new InMemoryStorage();
   const written: Record<string, unknown>[] = [];
@@ -50,5 +50,5 @@ export async function build(pages: ScanPageSpec[] = SCANS, engine: OcrEnginePort
   const made = await upload.createDocument(TA, { fields: { title: 'Scan' }, file: { name: 's.pdf', contentType: 'application/pdf', bytes: buildScanPdf(pages) } });
   const text = new TextExtractionService(new InMemoryContent(), docs, storage, new NativePdfReader(), { statusOf: async () => 'active' }, new RequestValidator(), audit);
   const results = new InMemoryOcrResults();
-  return { service: new OcrForScannedPagesService(text, results, docs, storage, engine, { of: async () => ({ languages: tenantLanguages }) }, audit, withHand ? new StandInHandwriting(engine) : undefined, chooser), id: made.document.id, written, results };
+  return { service: new OcrForScannedPagesService(text, results, docs, storage, engine, { of: async () => ({ languages: tenantLanguages, flagBelow }) }, audit, withHand ? new StandInHandwriting(engine) : undefined, chooser), id: made.document.id, written, results };
 }
