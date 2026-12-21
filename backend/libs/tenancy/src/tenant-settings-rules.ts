@@ -27,6 +27,7 @@ export const SETTING_NAMES = [
   'enabled_modules', 'max_console_users', 'max_documents_per_month', 'document_retention_years',
   'audit_retention_years', 'restore_window_days', 'product_name', 'main_colour', 'time_zone', 'ai_private_models_only', 'ai_cache_hours',
   'default_profile', 'max_upload_mb', 'duplicate_policy', 'reuse_duplicate_results', 'allowed_source_hosts', 'max_batch_files', 'max_batch_mb', 'max_pages', 'conformance_standards', 'conformance_block', 'ocr_languages', 'ocr_engine', 'ocr_allow_cloud', 'ocr_flag_below',
+  'structure_ai_limit', 'structure_chunk_pages', 'structure_chunk_overlap', 'structure_chunk_retries', 'structure_flag_below',
 ] as const;
 export type SettingName = (typeof SETTING_NAMES)[number];
 export interface SettingValues {
@@ -70,6 +71,14 @@ export interface SettingValues {
   ocr_allow_cloud: boolean;
   /** Words and pages read with less confidence than this (percent) are flagged for review. */
   ocr_flag_below: number;
+  /** How many doubtful blocks may be put to the AI model for one document (0 turns AI off for structuring). */
+  structure_ai_limit: number;
+  /** Pages in one chunk of a large document, the pages two chunks share, and how often a failing chunk is tried again. */
+  structure_chunk_pages: number;
+  structure_chunk_overlap: number;
+  structure_chunk_retries: number;
+  /** Structure content placed with less confidence than this (percent) is flagged for review. */
+  structure_flag_below: number;
 }
 
 export const KNOWN_MODULES = ['documents', 'search', 'ai', 'comparison', 'workflows', 'analytics'] as const;
@@ -101,6 +110,11 @@ export const PLATFORM_DEFAULTS: Readonly<SettingValues> = Object.freeze({
   ocr_engine: 'default',
   ocr_allow_cloud: false,
   ocr_flag_below: 85,
+  structure_ai_limit: 20,
+  structure_chunk_pages: 50,
+  structure_chunk_overlap: 2,
+  structure_chunk_retries: 2,
+  structure_flag_below: 60,
 });
 
 const SCALARS: Readonly<Record<string, FieldRule>> = {
@@ -128,6 +142,11 @@ const SCALARS: Readonly<Record<string, FieldRule>> = {
   ocr_engine: { type: 'string', min: 1, max: 40, pattern: /^(default|[a-z0-9][a-z0-9-]{0,38}[a-z0-9])$/, optional: true },
   ocr_allow_cloud: { type: 'bool', optional: true },
   ocr_flag_below: { type: 'int', min: 0, max: 100, optional: true },
+  structure_ai_limit: { type: 'int', min: 0, max: 500, optional: true },
+  structure_chunk_pages: { type: 'int', min: 1, max: 500, optional: true },
+  structure_chunk_overlap: { type: 'int', min: 0, max: 50, optional: true },
+  structure_chunk_retries: { type: 'int', min: 0, max: 5, optional: true },
+  structure_flag_below: { type: 'int', min: 0, max: 100, optional: true },
 };
 /** API-TEN-10 body (own tenant) and API-TEN-04 body (any tenant, adds `name`). Lists are checked by hand: the validator reads scalars. */
 export const SETTINGS_FIELD_RULES = { patch: SCALARS, patchWithName: { ...SCALARS, name: { ...TENANT_FIELD_RULES.create.name, optional: true } } as Readonly<Record<string, FieldRule>> };

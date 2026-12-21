@@ -31,7 +31,7 @@ import { refine } from '../structuring/hybrid-structure';
 import type { AiUse, StructureModelPort } from '../structuring/hybrid-structure';
 import { DEFAULT_AI_LIMIT } from './hybrid-structure.service';
 import type { StructureAiSettings } from './hybrid-structure.service';
-import type { LayoutAnalysisService } from './layout-analysis.service';
+import type { LayoutAnalysisService, LayoutView } from './layout-analysis.service';
 
 /** Chunk size, overlap and retries of a tenant and a processing profile. */
 export interface ChunkSettingsPort { of(tenantId: string, profile?: string): Promise<Partial<ChunkSettings>> }
@@ -58,9 +58,12 @@ export class LargeDocumentService {
   /** @ac AC-STR-17, AC-STR-18, AC-STR-19, AC-STR-20 */
   async headings(caller: Caller, params: unknown, profile?: string): Promise<LargeView> {
     const l = await this.layout.getContentLayout(caller, params, {});
-    const settings = safe(await this.chunks.of(caller.tenantId, profile));
-    let left = await this.ai.aiLimit(caller.tenantId);
-    const limit = left;
+    return this.fromLayout(l, await this.ai.aiLimit(caller.tenantId), safe(await this.chunks.of(caller.tenantId, profile)));
+  }
+
+  /** The same, for a layout that has been read already, with the limit and the chunk settings given. */
+  async fromLayout(l: LayoutView, limit: number, settings: ChunkSettings): Promise<LargeView> {
+    let left = limit;
     const use: AiUse = { model: this.model?.id ?? null, asked: 0, changed: 0, skipped: 0, limit, failed: null };
     const r = await structureInChunks(l.pages, detectHeadings(l.pages, l.outline), settings, async (chunk, base) => {
       const out = await refine(chunk.pages, base, this.model, left);

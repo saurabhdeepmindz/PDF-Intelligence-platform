@@ -34,14 +34,14 @@ export interface Association { sections: Section[]; itemCount: number; flagged: 
 export const DOUBTFUL_BELOW = 0.6;
 const KINDS: ReadonlySet<string> = new Set(['paragraph', 'list', 'caption', 'footnote']);
 
-function reasonOf(b: LaidBlock): string | null {
+function reasonOf(b: LaidBlock, below: number): string | null {
   if (b.review) return 'the layout rules marked this block for review';
-  if (b.confidence < DOUBTFUL_BELOW) return `the type of the block is doubtful (confidence ${b.confidence})`;
+  if (b.confidence < below) return `the type of the block is doubtful (confidence ${b.confidence})`;
   return null;
 }
 
 /** Puts the content blocks of the laid pages into sections. `found` is the result of the heading detection on the same pages. */
-export function associate(pages: readonly LaidPage[], found: HeadingResult): Association {
+export function associate(pages: readonly LaidPage[], found: HeadingResult, below: number = DOUBTFUL_BELOW): Association {
   const byId = new Map(found.headings.map((h) => [h.id, h]));
   const sections: Section[] = [];
   const open: Section[] = [];               // the chain of sections that are still open, by level
@@ -62,7 +62,7 @@ export function associate(pages: readonly LaidPage[], found: HeadingResult): Ass
       const type = b.type === 'heading' ? 'paragraph' : b.type;   // a heading block the structure does not use is plain text
       if (!KINDS.has(type)) continue;         // title, headers and footers are not content
       if (!current) current = begin(null);    // content before the first heading: the opening section
-      const reason = reasonOf(b);
+      const reason = reasonOf(b, below);
       count += 1;
       if (reason) flagged += 1;
       current.items.push({ id: b.id, kind: type as ContentKind, text: b.text, page: p.page, bbox: b.bbox, order: count, confidence: b.confidence, review: reason !== null, reason });

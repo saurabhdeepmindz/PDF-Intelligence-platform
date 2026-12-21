@@ -586,3 +586,13 @@ Story US-STR01-005 added the chunking policy and its service.
 |---|---|---|
 | structuring/chunking | Chunks, ownership of overlap, join, retry and failure report, safe settings | AC-STR-17, AC-STR-18, AC-STR-19, AC-STR-20 |
 | services/large-document.service | Reads the layout and structures it chunk by chunk | AC-STR-17 |
+
+### 6.6.1 Release R52, Sprint S112; 14 Dec 2026
+
+Story US-STR01-006 added the canonical output, the service, the route API-CNT-06 and the five tenant settings of the structuring.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| structuring/canonical-output | Schema 1.0, sections and blocks, Markdown, HTML | AC-STR-21, AC-STR-22, AC-STR-23 |
+| services/structured-output.service | Joins the stages, checks format and version, uses tenant settings | AC-STR-21, AC-STR-24 |
+| controllers/documents/structured-output.controller | GET content/structure, right documents:read | AC-STR-21 |

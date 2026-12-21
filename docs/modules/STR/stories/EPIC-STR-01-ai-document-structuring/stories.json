@@ -42,9 +42,21 @@
      "string (identifier)",
      "Yes",
      "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "format",
+     "string (query)",
+     "No",
+     "json (default), markdown or html. Markdown and html give the same content as text; the answer then holds document_id, version and content. Another value answers 422 VALIDATION_FAILED naming format."
+    ],
+    [
+     "schema_version",
+     "string (query)",
+     "No",
+     "The schema version wanted (1.0 is on offer; the latest is used when it is left out). A version that is not on offer answers 422 VALIDATION_FAILED naming schema_version. An older version stays on offer for an agreed period (Suggested: 12 months) after a new one is published."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. data (format json): format, schema_version, document {document_id, version, title, page_count}, notes, sections [section_id, parent_id, level (0 = opening section), number {printed, label, keyword} or null, title, heading {block_id, text, page, bbox, source, origin, confidence} or null, children, blocks [block_id, type, text, page, bbox, order, confidence, needs_review, reason]], numbering_observations [kind gap|repeat|out_of_order, block_id, printed, expected, message], processing {ai {model, asked, changed, skipped, limit, failed}, chunks {count, retried, failures}, flag_below, flagged}. Format markdown or html: data holds format, schema_version, document_id, version and content.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -59,6 +71,10 @@
      "The record does not exist for this tenant"
     ],
     [
+     "VALIDATION_FAILED (422)",
+     "A query value is wrong, or the document cannot be read"
+    ],
+    [
      "RATE_LIMITED (429)",
      "More requests than the limit"
     ],
@@ -67,7 +83,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": "Detailed in S112 (R52). Called by consuming applications and the SDK; no screen story of this epic uses it. Tenant settings of the structuring: structure_ai_limit (0 to 500, default 20), structure_chunk_pages (1 to 500, default 50), structure_chunk_overlap (0 to 50, default 2), structure_chunk_retries (0 to 5, default 2), structure_flag_below (percent, default 60). The model is a stand-in until a real model is connected through the AI gateway.",
    "internal": true
   },
   {

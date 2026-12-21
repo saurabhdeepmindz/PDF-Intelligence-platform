@@ -22,6 +22,7 @@
  */
 
 
+import type { FieldRule } from '@pdf/security';
 import type { Caller } from '@pdf/tenancy';
 import { POSITION_ORIGIN, POSITION_UNIT } from '../extraction/content-model';
 import type { DocumentProperties, FormulaItem, LinkItem, OutlineInfo } from '../extraction/content-model';
@@ -53,8 +54,8 @@ export class LayoutAnalysisService {
   constructor(private readonly text: Pick<TextExtractionService, 'read'>) {}
 
   /** @contract API-CNT-02 @ac AC-EXT-06, AC-EXT-07, AC-EXT-08, AC-EXT-09 */
-  async getContentLayout(caller: Caller, params: unknown, query: unknown): Promise<LayoutView> {
-    const r = await this.text.read(caller, params, query);
+  async getContentLayout(caller: Caller, params: unknown, query: unknown, extra: Readonly<Record<string, FieldRule>> = {}): Promise<LayoutView> {
+    const r = await this.text.read(caller, params, query, extra);
     const cued = r.pages.map((p) => this.fonts.withCues(p));
     return { documentId: r.documentId, version: r.version, engine: r.engine, unit: POSITION_UNIT, origin: POSITION_ORIGIN, pageCount: r.pageCount, extractedAt: r.extractedAt, pages: layoutOf(cued), styles: stylesOf(cued), outline: r.extras.outline ?? NO_OUTLINE, links: r.extras.links ?? [], properties: r.extras.properties ?? null, formulae: r.extras.formulae ?? [] };
   }

@@ -3850,6 +3850,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-276",
+   "kind": "decision",
+   "title": "S112 = US-STR01-006: schema 1.0 of document, sections and blocks; Markdown and HTML on request; older schema versions stay on offer 12 months; five structuring tenant settings (AI limit 20, chunks 50/2/2, flag below 60 percent)",
+   "detail": "Additive fields and settings on API-CNT-06 and the tenant settings; Product owner to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "STR, TEN",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
