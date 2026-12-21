@@ -49,14 +49,16 @@ def picture(text, x=30, y=40, scale=3, w=600, h=800):
 
 
 def scan_pdf(*pages):
-    """A PDF of picture pages; a page is a line of text, None for an empty page, or b"jpeg" for a picture the stand-in cannot open."""
+    """A PDF of picture pages; a page is a line of text, None for an empty page, b"jpeg" for a picture the stand-in cannot open, or ("typed", words) for a page of real text."""
     objs = ["<< /Type /Catalog /Pages 2 0 R >>", f"<< /Type /Pages /Count {len(pages)} /Kids [{' '.join(f'{3 + 3 * i} 0 R' for i in range(len(pages)))}] >>"]
     streams = {}
     for i, p in enumerate(pages):
         n = 3 + 3 * i
-        pic = p is not None
-        objs.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << {f'/XObject << /Im0 {n + 2} 0 R >>' if pic else ''} >> /Contents {n + 1} 0 R >>")
-        body = b"q 595 0 0 842 0 0 cm /Im0 Do Q" if pic else b""
+        typed = isinstance(p, tuple)
+        pic = p is not None and not typed
+        font = "/Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >>" if typed else ""
+        objs.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << {f'/XObject << /Im0 {n + 2} 0 R >>' if pic else ''} {font} >> /Contents {n + 1} 0 R >>")
+        body = b"q 595 0 0 842 0 0 cm /Im0 Do Q" if pic else f"BT /F1 12 Tf 72 700 Td ({p[1]}) Tj ET".encode("latin1") if typed else b""
         objs.append(f"<< /Length {len(body)} >>")
         streams[n + 1] = body
         if pic:

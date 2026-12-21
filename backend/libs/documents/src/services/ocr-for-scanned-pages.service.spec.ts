@@ -103,6 +103,44 @@ describe('getContentOcr (API-CNT-08)', () => {
     expect(mine[0]).toMatchObject({ result: 'success', targetId: s.id, detail: { pages: 3, recognised: 2, unreadable: 0, reread: false } });
     expect(JSON.stringify(s.written)).not.toContain('INVOICE');
   });
+  it('records for every page whether its text came from the file or from recognition (AC-OCR-08)', async () => {
+    const s = await build();
+    const r = await s.service.getContentOcr(TA, { document_id: s.id }, {});
+    expect(r.pages.map((p) => p.source)).toEqual(['recognition', 'file', 'recognition']);
+    expect(r.routing).toEqual({ mode: 'auto', forcedPages: 'none' });
+  });
+  it('recognises a named page that already has text, only when asked (AC-OCR-09)', async () => {
+    const both: ScanPageSpec[] = [{ lines: [{ x: 30, y: 40, text: 'ONE' }] }, { text: 'Typed page' }];
+    const s = await build(both);
+    expect((await s.service.getContentOcr(TA, { document_id: s.id }, {})).pages[1].status).toBe('text_layer');
+    const forced = await s.service.getContentOcr(TA, { document_id: s.id }, { pages: '2' });
+    expect(forced.routing).toEqual({ mode: 'auto', forcedPages: '2' });
+    expect(forced.pages[1]).toMatchObject({ status: 'text_layer', source: 'file', reason: 'the page has no picture to recognise; its own text is kept' });
+    expect(forced.pages[0].status).toBe('recognised');
+  });
+  it('with routing off recognises every picture, or only the named pages; the settings of each page say so', async () => {
+    const s = await build();
+    const off = await s.service.getContentOcr(TA, { document_id: s.id }, { routing: 'off', pages: '3' });
+    expect(off.pages.map((p) => p.status)).toEqual(['skipped', 'skipped', 'recognised']);
+    expect(off.pages[0].settings).toMatchObject({ routing: 'off', forced_pages: '3' });
+    expect(off.pages[1].source).toBe('file');
+  });
+  it('keeps one result per kind of request: the same request reads once, another request reads again', async () => {
+    const s = await build();
+    await s.service.getContentOcr(TA, { document_id: s.id }, {});
+    await s.service.getContentOcr(TA, { document_id: s.id }, {});
+    await s.service.getContentOcr(TA, { document_id: s.id }, { routing: 'off' });
+    expect(s.written.filter((e) => e.action === 'document.ocr_recognised').map((e) => (e.detail as { reread: boolean }).reread)).toEqual([false, true]);
+  });
+  it('refuses a page outside the document and a wrong routing, naming the field, and stores nothing', async () => {
+    const s = await build();
+    const fields = (q: unknown) => s.service.getContentOcr(TA, { document_id: s.id }, q).then(() => [], (e: { fields?: { field: string }[] }) => (e.fields ?? []).map((f) => f.field));
+    expect(await fields({ pages: '9' })).toEqual(['pages']);
+    expect(await fields({ routing: 'sometimes' })).toEqual(['routing']);
+    expect(await fields({ pages: '1;2' })).toEqual(['pages']);
+    expect(s.results.rows.size).toBe(0);
+    expect(s.written.filter((e) => e.action === 'document.refused').length).toBe(3);
+  });
   it('refuses a caller without the role, another tenant, an unknown document and a wrong query', async () => {
     const s = await build();
     expect(await code(s.service.getContentOcr(ADMIN, { document_id: s.id }, {}))).toBe('FORBIDDEN');

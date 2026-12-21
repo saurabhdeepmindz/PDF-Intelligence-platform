@@ -21,9 +21,9 @@ import type { OcrView } from '@pdf/documents';
 export class OcrForScannedPagesDto {
   static toOcr(v: OcrView): Record<string, unknown> {
     return {
-      document_id: v.documentId, version: v.version, engine: v.engine, settings: v.settings, position_unit: 'pt', position_origin: 'top-left', page_count: v.pageCount, recognised_at: v.recognisedAt.toISOString(),
+      document_id: v.documentId, version: v.version, engine: v.engine, settings: v.settings, routing: { mode: v.routing.mode, forced_pages: v.routing.forcedPages }, position_unit: 'pt', position_origin: 'top-left', page_count: v.pageCount, recognised_at: v.recognisedAt.toISOString(),
       pages: v.pages.map((p) => ({
-        page: p.page, width: p.width, height: p.height, status: p.status, reason: p.reason, engine: p.engine, settings: p.settings, mean_confidence: p.meanConfidence,
+        page: p.page, width: p.width, height: p.height, status: p.status, source: p.source, reason: p.reason, engine: p.engine, settings: p.settings, mean_confidence: p.meanConfidence,
         words: p.words.map((w) => ({ text: w.text, confidence: w.confidence, bbox: w.bbox })),
       })),
     };

@@ -4895,7 +4895,7 @@
           "Content and results"
         ],
         "summary": "Get the text-recognition result with confidence",
-        "description": "Gives the words of the scanned pages of a document, each with its text, its box in points from the top left corner of the page and a confidence from 0 to 1. Each page says how it was handled: recognised (words read from a picture), text_layer (the page already has text, so nothing was recognised), blank (nothing to read) or unreadable (with the reason in plain words; the other pages are still read). Each page also names the engine and the settings that produced it. The result is read once per version and kept. The right documents:read is needed; another tenant's document answers 404. The engine is a stand-in until a real engine is chosen.",
+        "description": "Gives the words of the scanned pages of a document, each with its text, its box in points from the top left corner of the page and a confidence from 0 to 1. Each page says how it was handled: recognised (words read from a picture), text_layer (the page already has text, so nothing was recognised), blank (nothing to read) or unreadable (with the reason in plain words; the other pages are still read). Each page also names the engine and the settings that produced it. The result is read once per version and kept. The right documents:read is needed; another tenant's document answers 404. The engine is a stand-in until a real engine is chosen. Routing: a page that already has usable text keeps it (source file); a page that is only a picture is recognised (source recognition). Query routing=off switches the automatic choice off; query pages names pages to recognise even when they have text.",
         "x-contract-id": "API-CNT-08",
         "x-frd": [
           "FR-043",
@@ -4917,6 +4917,29 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "routing",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "off"
+              ]
+            },
+            "description": "auto (default): keep the text of pages that have usable text, recognise picture-only pages; off: recognise every page with a picture, or only the pages named in pages."
+          },
+          {
+            "name": "pages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "description": "Pages to recognise even when they have text, for example 1,3-5. A page outside the document answers 422."
           }
         ],
         "responses": {
@@ -4980,7 +5003,8 @@
                                   "recognised",
                                   "text_layer",
                                   "blank",
-                                  "unreadable"
+                                  "unreadable",
+                                  "skipped"
                                 ]
                               },
                               "reason": {
@@ -5017,7 +5041,34 @@
                                     }
                                   }
                                 }
+                              },
+                              "source": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "file",
+                                  "recognition",
+                                  null
+                                ],
+                                "description": "Where the text of the page came from."
                               }
+                            }
+                          }
+                        },
+                        "routing": {
+                          "type": "object",
+                          "properties": {
+                            "mode": {
+                              "type": "string",
+                              "enum": [
+                                "auto",
+                                "off"
+                              ]
+                            },
+                            "forced_pages": {
+                              "type": "string"
                             }
                           }
                         }

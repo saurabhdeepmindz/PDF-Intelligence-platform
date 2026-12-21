@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 148 rows (50 pending, 98 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 149 rows (50 pending, 99 suggested).
 
 ## Design decisions
 
@@ -109,6 +109,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-256 | S97: the 429 rate-limit answer of the content routes cannot be tested until rate limiting is wired | Pending |  |  | G1-09 | Product owner |  |
 | DEC-257 | {blue}S98 = US-OCR01-002: a clearly named stand-in OCR engine (reads only the project test typeface) now; the real engine is chosen after the licence review{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-258 | S98: which real OCR engine replaces the stand-in (open-source or cloud), with its licence and languages | Pending |  |  | G1-09 | Product owner |  |
+| DEC-259 | {blue}S99 = US-OCR01-003: usable text means at least 3 letters or digits and no undecoded part; routing off recognises every picture page (or only the named pages){/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

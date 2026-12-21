@@ -3612,6 +3612,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-259",
+   "kind": "decision",
+   "title": "S99 = US-OCR01-003: usable text means at least 3 letters or digits and no undecoded part; routing off recognises every picture page (or only the named pages)",
+   "detail": "Product owner to confirm; KCHSL to confirm the rule",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "OCR",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

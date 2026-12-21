@@ -5,3 +5,4 @@ Map only; the results live with the sprint and the release. One row per story: r
 | Release | Sprint | Story | Result |
 |---|---|---|---|
 | R47 | S98 | US-OCR01-002 | [Sprint S98 summary, 14 Dec 2026](../../../releases/R47/sprints/S98/test-results/summary.md) |
+| R47 | S99 | US-OCR01-003 | [Sprint S99 summary, 14 Dec 2026](../../../releases/R47/sprints/S99/test-results/summary.md) |

@@ -27,9 +27,11 @@ import type { BoundingBox } from '../extraction/content-model';
 /** One recognised word with its box and a confidence from 0 (no trust) to 1 (certain). */
 export interface OcrWord { text: string; bbox: BoundingBox; confidence: number }
 /** recognised: words were read from a picture; text_layer: the page already has text, so nothing was recognised; blank: nothing to read; unreadable: the page could not be read (see reason). */
-export type OcrPageStatus = 'recognised' | 'text_layer' | 'blank' | 'unreadable';
+export type OcrPageStatus = 'recognised' | 'text_layer' | 'blank' | 'unreadable' | 'skipped';
+/** Where the text of a page came from: the file itself or text recognition; null when the page has none. */
+export type OcrSource = 'file' | 'recognition' | null;
 export type OcrSettings = Record<string, string | number | boolean>;
-export interface OcrPage { page: number; width: number; height: number; status: OcrPageStatus; reason: string | null; engine: string; settings: OcrSettings; meanConfidence: number | null; words: OcrWord[] }
+export interface OcrPage { page: number; width: number; height: number; status: OcrPageStatus; source: OcrSource; reason: string | null; engine: string; settings: OcrSettings; meanConfidence: number | null; words: OcrWord[] }
 /** A picture as grey levels, 0 (black) to 255 (white), row by row from the top. */
 export interface GrayImage { width: number; height: number; pixels: Uint8Array }
 

@@ -503,3 +503,12 @@ Story US-OCR01-002 added the engine port with a stand-in engine, the scan reader
 | ocr/scan-images, extraction/page-tree | Picture of each page | AC-OCR-01, AC-OCR-04 |
 | repositories/ocr-results; table ocr_results | Result kept per version | AC-OCR-03, AC-OCR-05 |
 | services/ocr-for-scanned-pages.service | Rules of the route | AC-OCR-01 to AC-OCR-05 |
+
+### 6.3.1 Release R47, Sprint S99; 14 Dec 2026
+
+Story US-OCR01-003 added the routing rules.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| ocr/routing-rules | Usable text, forced pages, routing off, page list | AC-OCR-06, AC-OCR-07, AC-OCR-08, AC-OCR-09 |
+| services/ocr-for-scanned-pages.service | Routing applied per page; source recorded | AC-OCR-08 |

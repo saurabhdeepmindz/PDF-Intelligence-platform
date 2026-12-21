@@ -9,18 +9,21 @@ Security pack of the epic (US-EXT01-010): both content operations (text and layo
 |---|---|---|
 | US-EXT01-010 EXT security pack (API-CNT-01, API-CNT-02) | ST-EXT01-010-IN-01 | S97 |
 | US-OCR01-002 OCR for scanned pages: server rules (API-CNT-08) | ST-OCR01-002-BE-01, ST-OCR01-002-BE-02, ST-OCR01-002-BE-03, ST-OCR01-002-BE-04, ST-OCR01-002-BE-05 | S98 |
+| US-OCR01-003 Automatic OCR routing: platform rules (API-CNT-08 (routing, pages, source added)) | ST-OCR01-003-BE-01 | S99 |
 
 Next: the two screen stories US-DOC01-001 and 002 come last; the next module in the build order is 15 OCR.
 
 ## Sprints
 S97 (built and closed 14 Dec 2026; see `sprints/S97/test-results/summary.md`).
 S98 (built and closed 14 Dec 2026; see `sprints/S98/test-results/summary.md`).
+S99 (built and closed 14 Dec 2026; see `sprints/S99/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
 | S97 | the previous closing run (1643 Jest, 1349 pytest) | `sprints/S97/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1643 Jest passed; 1414 pytest passed, 28 skipped |
 | S98 | the previous closing run (1643 Jest, 1414 pytest) | `sprints/S98/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1662 Jest passed; 1421 pytest passed, 28 skipped |
+| S99 | the previous closing run (1662 Jest, 1421 pytest) | `sprints/S99/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1674 Jest passed; 1425 pytest passed, 28 skipped |
 
 ## Open in this release
 - Rate limiting (429) is not wired into the test-mode stack: the 429 check is skipped and logged (owner: product owner).
@@ -32,6 +35,10 @@ S98 (built and closed 14 Dec 2026; see `sprints/S98/test-results/summary.md`).
 - Only 8-bit grey or colour pictures without JPEG, JPEG 2000, CCITT, JBIG2 or LZW compression are opened; others give an unreadable page with the reason.
 - The result is read on the first request (the real worker comes later) and shared per version.
 - Handwriting, languages, pre-processing and the searchable PDF are later stories.
+- Usable text means at least 3 letters or digits and no part that the reader could not decode (Suggested for KCHSL).
+- Routing off with no page named recognises every page that has a picture; with pages named it recognises only those pages (Suggested for KCHSL).
+- The result is kept for the last kind of request only: a request with other routing replaces it.
+- A tenant-level default for routing is not built yet (the request chooses).
 
 ## Go / no-go
 Open until the release closes. The decision is the product owner's.
