@@ -1,0 +1,7 @@
+# Test results index - module OCR
+
+Map only; the results live with the sprint and the release. One row per story: release, sprint, story, link to the sprint summary.
+
+| Release | Sprint | Story | Result |
+|---|---|---|---|
+| R47 | S98 | US-OCR01-002 | [Sprint S98 summary, 14 Dec 2026](../../../releases/R47/sprints/S98/test-results/summary.md) |

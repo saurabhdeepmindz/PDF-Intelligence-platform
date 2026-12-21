@@ -56,6 +56,7 @@ model Tenant {
   documentOperations      DocumentOperation[]
   documentVersions        DocumentVersion[]
   extractedContent        ExtractedContent[]
+  ocrResults              OcrResult[]
   documentLifecycleEvents DocumentLifecycleEvent[]
   documentUploads         DocumentUpload[]
   prompts                 Prompt[]
@@ -713,6 +714,7 @@ model Document {
   statusEvents         DocumentStatusEvent[]
   versions             DocumentVersion[]
   extractedContent     ExtractedContent[]
+  ocrResults           OcrResult[]
   lifecycleEvents      DocumentLifecycleEvent[]
 
   @@index([tenantId, createdAt, id])
@@ -880,4 +882,23 @@ model ExtractedContent {
   @@unique([documentId, version])
   @@index([tenantId, documentId])
   @@map("extracted_content")
+}
+
+/// US-OCR01-002: the text recognised from the scanned pages of one version of a document, one row per version, with the engine and the settings that produced it.
+model OcrResult {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId     String   @map("tenant_id") @db.Uuid
+  documentId   String   @map("document_id") @db.Uuid
+  version      Int
+  engine       String
+  settings     Json     @default("{}")
+  pageCount    Int      @map("page_count")
+  pages        Json
+  recognisedAt DateTime @default(now()) @map("recognised_at") @db.Timestamptz(6)
+  tenant       Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  document     Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, version])
+  @@index([tenantId, documentId])
+  @@map("ocr_results")
 }

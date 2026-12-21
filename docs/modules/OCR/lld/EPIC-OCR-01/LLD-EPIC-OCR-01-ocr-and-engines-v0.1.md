@@ -493,3 +493,13 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+### 6.2.1 Release R47, Sprint S98; 14 Dec 2026
+
+Story US-OCR01-002 added the engine port with a stand-in engine, the scan reader, the result store, the service, the controller and the DTO.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| ocr/ocr-model, bitmap-engine, bitmap-font | Engine port and stand-in engine | AC-OCR-01, AC-OCR-02, AC-OCR-05 |
+| ocr/scan-images, extraction/page-tree | Picture of each page | AC-OCR-01, AC-OCR-04 |
+| repositories/ocr-results; table ocr_results | Result kept per version | AC-OCR-03, AC-OCR-05 |
+| services/ocr-for-scanned-pages.service | Rules of the route | AC-OCR-01 to AC-OCR-05 |

@@ -10,12 +10,12 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 4) |
 | User stories in the plan | 263 |
-| User stories built | 104 |
-| User stories pending | 159 |
+| User stories built | 105 |
+| User stories pending | 158 |
 | Releases cut so far | 47 (R1 to R47) |
-| Sprints built so far | 96 (S01 to S97) |
+| Sprints built so far | 97 (S01 to S98) |
 | Stories per release so far | 2.2 |
-| Releases still to come (estimate) | about 72 at the same pace |
+| Releases still to come (estimate) | about 71 at the same pace |
 
 The estimate is stories pending divided by the pace so far. It is a guide, not a plan: security packs and client screens (built last) change the pace. Two sprints make a release.
 
@@ -37,7 +37,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 12 | OPS | 10 | 10 | 0 | 100% (Complete) | R36 to R40 | - |
 | 13 | DOC | 11 | 9 | 2 | 81% (In progress) | R41 to R43 | US-DOC01-001 Documents screen (screens last) |
 | 14 | EXT | 10 | 10 | 0 | 100% (Complete) | R44 to R47 | - |
-| 15 | OCR | 10 | 0 | 10 | 0% (Not started) | - | US-OCR01-002 OCR for scanned pages: server rules |
+| 15 | OCR | 10 | 1 | 9 | 10% (In progress) | R47 to R47 | US-OCR01-003 Automatic OCR routing: platform rules |
 | 16 | STR | 12 | 0 | 12 | 0% (Not started) | - | US-STR01-001 Heading & hierarchy detection: platform rules |
 | 17 | RCH | 8 | 0 | 8 | 0% (Not started) | - | US-RCH01-001 Table detection & extraction: server rules |
 | 18 | INS | 11 | 0 | 11 | 0% (Not started) | - | US-INS01-001 Document classification: server rules |
@@ -101,7 +101,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R44 | S88, S89, S90 | US-EXT01-001; US-EXT01-003; US-EXT01-002 |
 | R45 | S91, S92, S93 | US-EXT01-004; US-EXT01-005; US-EXT01-006 |
 | R46 | S94, S95, S96 | US-EXT01-007; US-EXT01-008; US-EXT01-009 |
-| R47 | S97 | US-EXT01-010 |
+| R47 | S97, S98 | US-EXT01-010; US-OCR01-002 |
 
 ## 4. User stories still to build
 
@@ -199,12 +199,11 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | US-DOC01-001 | Documents screen | FE |
 | US-DOC01-002 | Retention and Recycle Bin screen | FE |
 
-### OCR (10 pending)
+### OCR (9 pending)
 
 | Story | Name | Kind |
 |---|---|---|
 | US-OCR01-001 | Engines and Storage screen | FE |
-| US-OCR01-002 | OCR for scanned pages: server rules | BE |
 | US-OCR01-003 | Automatic OCR routing: platform rules | BE |
 | US-OCR01-004 | Image pre-processing: platform rules | BE |
 | US-OCR01-005 | Multi-language OCR: platform rules | BE |

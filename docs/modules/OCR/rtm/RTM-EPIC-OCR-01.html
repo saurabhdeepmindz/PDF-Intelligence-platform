@@ -14,9 +14,9 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
 .btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>RTM EPIC-OCR-01</h1><p>Requirements Traceability Matrix</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#summary'>Summary</a></li><li><a href='#how-to-read'>How to read</a></li><li><a href='#matrix'>Matrix</a></li><li><a href='#gaps'>Gaps</a></li><li><a href='#cr-baseline-items'>CR-baseline items</a></li></ul></nav><div class='wrap'><h1 id="rtm-epic-ocr-01">RTM - EPIC-OCR-01</h1>
-<p>Built 2026-12-11 by <code>build_rtm.py</code> v1.1 (skill maintain-rtm). Do not edit by hand: fix the source and run again.</p>
+<p>Built 2026-12-21 by <code>build_rtm.py</code> v1.1 (skill maintain-rtm). Do not edit by hand: fix the source and run again.</p>
 <h2 id="summary">Summary</h2>
-<p><strong>43 rows: 43 In progress.</strong> LLD used: <code>LLD-EPIC-OCR-01-ocr-and-engines-v0.1.md</code>.</p>
+<p><strong>43 rows: 5 Done, 38 In progress · open defects: 4 S3, 1 S4.</strong> LLD used: <code>LLD-EPIC-OCR-01-ocr-and-engines-v0.1.md</code>.</p>
 <h2 id="how-to-read">How to read</h2>
 <p>One row per FRD requirement and story. Status: Done, Done - no workflow test, In progress, Not started, Blocked by defect (an open S1 or S2 defect of the story), Gap. OWASP is an internal tag of the secure coding baseline; '-' means the story gives a reason for having no security criterion. Open defects come from <code>docs/defects/DEFECT-REGISTER.csv</code>.</p>
 <h2 id="matrix">Matrix</h2>
@@ -51,8 +51,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <tbody>
 <tr>
 <td>FR-043.1</td>
-<td>The platform shall convert every image-only page into text, with the position of each word</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -67,17 +67,17 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>TC-OCR01-002-S01, TC-OCR01-002-S02, TC-OCR01-002-S03, TC-OCR01-002-S04</td>
 <td></td>
 <td></td>
+<td>R47</td>
+<td>S98</td>
+<td>../../../releases/R47/sprints/S98/test-results/summary.md</td>
 <td></td>
 <td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>In progress</td>
+<td>Done</td>
 </tr>
 <tr>
 <td>FR-043.1</td>
-<td>The platform shall convert every image-only page into text, with the position of each word</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -101,8 +101,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-043.2</td>
-<td>The platform shall attach a confidence score to each recognised word (OCR-01).</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -117,17 +117,17 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>TC-OCR01-002-S01, TC-OCR01-002-S02, TC-OCR01-002-S03, TC-OCR01-002-S04</td>
 <td></td>
 <td></td>
+<td>R47</td>
+<td>S98</td>
+<td>../../../releases/R47/sprints/S98/test-results/summary.md</td>
 <td></td>
 <td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>In progress</td>
+<td>Done</td>
 </tr>
 <tr>
 <td>FR-043.2</td>
-<td>The platform shall attach a confidence score to each recognised word (OCR-01).</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -151,8 +151,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-043.3</td>
-<td>The recognised text shall be stored against the page number of the original document so th</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -167,17 +167,17 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>TC-OCR01-002-S01, TC-OCR01-002-S02, TC-OCR01-002-S03, TC-OCR01-002-S04</td>
 <td></td>
 <td></td>
+<td>R47</td>
+<td>S98</td>
+<td>../../../releases/R47/sprints/S98/test-results/summary.md</td>
 <td></td>
 <td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>In progress</td>
+<td>Done</td>
 </tr>
 <tr>
 <td>FR-043.3</td>
-<td>The recognised text shall be stored against the page number of the original document so th</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -201,8 +201,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-043.4</td>
-<td>A page that cannot be read at all shall be reported with a clear reason and shall not stop</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -217,17 +217,17 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>TC-OCR01-002-S01, TC-OCR01-002-S02, TC-OCR01-002-S03, TC-OCR01-002-S04</td>
 <td></td>
 <td></td>
+<td>R47</td>
+<td>S98</td>
+<td>../../../releases/R47/sprints/S98/test-results/summary.md</td>
 <td></td>
 <td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>In progress</td>
+<td>Done</td>
 </tr>
 <tr>
 <td>FR-043.5</td>
-<td>The platform shall record which engine and which settings produced the text for each page.</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -242,17 +242,17 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>TC-OCR01-002-S01, TC-OCR01-002-S02, TC-OCR01-002-S03, TC-OCR01-002-S04</td>
 <td></td>
 <td></td>
+<td>R47</td>
+<td>S98</td>
+<td>../../../releases/R47/sprints/S98/test-results/summary.md</td>
 <td></td>
 <td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>In progress</td>
+<td>Done</td>
 </tr>
 <tr>
 <td>FR-044.1</td>
-<td>The platform shall decide for each page whether it already holds usable text or is only an</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -276,8 +276,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-044.2</td>
-<td>The platform shall apply text recognition only to the pages that need it, in documents tha</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -301,8 +301,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-044.3</td>
-<td>The platform shall record, for every page, whether its text came from the file itself or f</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -326,8 +326,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-044.4</td>
-<td>A caller shall be able to force text recognition on chosen pages, or switch routing off, f</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -351,8 +351,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-045.1</td>
-<td>The platform shall straighten tilted pages, remove speckle noise and rotate pages to the u</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -376,8 +376,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-045.2</td>
-<td>The platform shall convert pages to black and white and correct contrast before reading (O</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -401,8 +401,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-045.3</td>
-<td>Each clean-up step shall be switchable on or off through a profile, so that a tenant can m</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -426,8 +426,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-045.4</td>
-<td>The original page image shall never be changed; clean-up shall work on a copy.</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -451,8 +451,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-045.5</td>
-<td>The platform shall record which clean-up steps were applied to each page.</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -476,8 +476,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-046.1</td>
-<td>The platform shall support configurable language packs for text recognition, including Ind</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -501,8 +501,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-046.2</td>
-<td>A tenant shall be able to choose the languages for its documents, and a caller shall be ab</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -526,8 +526,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-046.3</td>
-<td>The platform shall report the language detected for each recognised block of text.</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -551,8 +551,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-046.4</td>
-<td>A request that names a language with no active pack shall be refused with a reason that li</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -576,8 +576,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-047.1</td>
-<td>The platform shall produce a searchable PDF in which an invisible text layer sits over the</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -601,8 +601,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-047.2</td>
-<td>The visible appearance of every page in the searchable PDF shall be identical to the origi</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -626,8 +626,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-047.3</td>
-<td>The searchable PDF shall be stored as a new version linked to the original, and the origin</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -651,8 +651,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-047.4</td>
-<td>The platform shall place each word of the text layer at the position recorded during readi</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -676,8 +676,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-047.5</td>
-<td>A page that could not be read shall be left as an image and listed in the result.</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -701,8 +701,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-048.1</td>
-<td>The platform shall read handwritten text on a page and return it with positions and confid</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -726,8 +726,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-048.2</td>
-<td>The platform shall detect whether a signature is present on a page and where it sits (OCR-</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -751,8 +751,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-048.3</td>
-<td>Handwritten text shall be marked as handwritten in the result, so that users can tell it a</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -776,8 +776,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-048.4</td>
-<td>The platform shall not state who a signature belongs to; presence only shall be reported.</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -801,8 +801,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-049.1</td>
-<td>The platform shall support several text recognition engines, both open-source and commerci</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td>PADM-22</td>
@@ -826,8 +826,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-049.1</td>
-<td>The platform shall support several text recognition engines, both open-source and commerci</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -851,8 +851,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-049.2</td>
-<td>A tenant or a profile shall be able to choose the engine to be used (OCR-07).</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td>PADM-22</td>
@@ -876,8 +876,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-049.2</td>
-<td>A tenant or a profile shall be able to choose the engine to be used (OCR-07).</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -901,8 +901,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-049.3</td>
-<td>All engines shall return their results in one common shape, so that later steps do not dep</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td>PADM-22</td>
@@ -926,8 +926,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-049.3</td>
-<td>All engines shall return their results in one common shape, so that later steps do not dep</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -951,8 +951,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-049.4</td>
-<td>A cloud engine shall be used only when the tenant has allowed it, and an offline engine sh</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -976,8 +976,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-049.5</td>
-<td>The platform shall record which engine read each page, for audit.</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -1001,8 +1001,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-050.1</td>
-<td>The platform shall flag any page or region whose confidence is below a threshold (OCR-08).</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -1026,8 +1026,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-050.2</td>
-<td>The flagged pages and regions shall be made available for human review (OCR-08).</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -1051,8 +1051,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-050.3</td>
-<td>The threshold shall be a value set per tenant, and a profile shall be able to override it.</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -1076,8 +1076,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-050.4</td>
-<td>Each flag shall state the page, the region, the score and the reason for flagging.</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -1101,8 +1101,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>FR-050.5</td>
-<td>When a reviewer corrects a flagged region, the platform shall record who changed it and wh</td>
-<td>Black</td>
+<td></td>
+<td></td>
 <td>EPIC-OCR-01</td>
 <td>none (no IA workflow of its own)</td>
 <td></td>
@@ -1131,11 +1131,6 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <li>FR-049.1 / US-OCR01-001: no sprint, result</li>
 <li>FR-049.2 / US-OCR01-001: no sprint, result</li>
 <li>FR-049.3 / US-OCR01-001: no sprint, result</li>
-<li>FR-043.1 / US-OCR01-002: no sprint, result</li>
-<li>FR-043.2 / US-OCR01-002: no sprint, result</li>
-<li>FR-043.3 / US-OCR01-002: no sprint, result</li>
-<li>FR-043.4 / US-OCR01-002: no sprint, result</li>
-<li>FR-043.5 / US-OCR01-002: no sprint, result</li>
 <li>FR-044.1 / US-OCR01-003: no sprint, result</li>
 <li>FR-044.2 / US-OCR01-003: no sprint, result</li>
 <li>FR-044.3 / US-OCR01-003: no sprint, result</li>

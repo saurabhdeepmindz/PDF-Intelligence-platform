@@ -1,0 +1,92 @@
+/**
+ * @file    ocr-for-scanned-pages.service.ts
+ * @module  EPIC-OCR-01 OCR processing and the engines and storage settings
+ *
+ * @description
+ * The business rules of the text-recognition route. In plain words: a caller asks for the recognised text of one of its documents; the platform reads the pages that are only pictures with the engine, keeps the words with their place and confidence per page, says for every page how it was handled and by which engine and settings, and reports a page it cannot read with a reason without stopping the other pages. Pages that already have text are not recognised.
+ *
+ * @author  Deepmindz presales
+ * @version 0.1.0
+ * @since   2026-12-14
+ *
+ * @lld           LLD-EPIC-OCR-01-ocr-and-engines-v0.1.md
+ * @lld-file      docs/modules/OCR/lld/EPIC-OCR-01/LLD-EPIC-OCR-01-ocr-and-engines-v0.1.md
+ * @pseudo-source docs/modules/OCR/lld/EPIC-OCR-01/pseudo-code/backend/libs/documents/src/services/ocr-for-scanned-pages.service.ts
+ * @lld-synced    v0.1
+ * @status        built
+ *
+ * @story    US-OCR01-002
+ * @ac       AC-OCR-01, AC-OCR-02, AC-OCR-03, AC-OCR-04, AC-OCR-05, AC-SEC-OCR-01, AC-SEC-OCR-02, AC-SEC-OCR-03, AC-SEC-OCR-04
+ * @contract API-CNT-08
+ * @subtask  ST-OCR01-002-BE-02
+ */
+
+
+import type { AuditPort, Caller } from '@pdf/tenancy';
+import type { DocumentStoragePort } from '../document-ports';
+import type { PageContent } from '../extraction/content-model';
+import type { OcrEnginePort, OcrPage, OcrResultRow, OcrWord } from '../ocr/ocr-model';
+import { scanPages } from '../ocr/scan-images';
+import type { ScanPage } from '../ocr/scan-images';
+import type { SingleFileUploadRepository } from '../repositories/single-file-upload';
+import type { OcrResultsRepository } from '../repositories/ocr-results';
+import type { TextExtractionService } from './text-extraction.service';
+
+const round = (n: number): number => Math.round(n * 100) / 100;
+const MAX_WORDS_PER_PAGE = 20000;
+export interface OcrView { documentId: string; version: number; engine: string; settings: OcrResultRow['settings']; pageCount: number; recognisedAt: Date; pages: OcrPage[] }
+
+/**
+ * OcrForScannedPagesService
+ * Holds the business rules of the story.
+ * In plain words: every page that is only a picture is turned into words with their place and a confidence; the page number, engine and settings are kept with the words.
+ *
+ * @rtm      epic EPIC-OCR-01; stories US-OCR01-002; contracts API-CNT-08
+ * @story    US-OCR01-002
+ * @contract API-CNT-08
+ * @ac       AC-OCR-01, AC-OCR-02, AC-OCR-03, AC-OCR-04, AC-OCR-05
+ * @owasp   A01 AC-SEC-OCR-01
+ * @owasp   A03 AC-SEC-OCR-02
+ * @owasp   A04 AC-SEC-OCR-03
+ * @owasp   A09 AC-SEC-OCR-04
+ */
+export class OcrForScannedPagesService {
+  constructor(
+    private readonly text: Pick<TextExtractionService, 'read'>,
+    private readonly results: OcrResultsRepository,
+    private readonly documents: Pick<SingleFileUploadRepository, 'find'>,
+    private readonly storage: Pick<DocumentStoragePort, 'read'>,
+    private readonly engine: OcrEnginePort,
+    private readonly audit: AuditPort,
+  ) {}
+
+  /** @contract API-CNT-08 @ac AC-OCR-01, AC-OCR-02, AC-OCR-03, AC-OCR-04, AC-OCR-05 */
+  async getContentOcr(caller: Caller, params: unknown, query: unknown): Promise<OcrView> {
+    const content = await this.text.read(caller, params, query);   // access, tenant, validation and a readable file are checked here
+    const kept = await this.results.find(caller.tenantId, content.documentId, content.version);
+    if (kept && kept.engine === this.engine.id && JSON.stringify(kept.settings) === JSON.stringify(this.engine.settings)) return kept;
+    const doc = await this.documents.find(caller.tenantId, content.documentId);
+    if (!doc) throw new Error('NOT_FOUND');
+    const scans = scanPages(await this.storage.read(caller.tenantId, doc.repairedStorageKey ?? doc.storageKey));
+    const pages: OcrPage[] = [];
+    for (const p of content.pages) pages.push(await this.page(p, scans[p.page - 1]));
+    const row = await this.results.store({ tenantId: caller.tenantId, documentId: content.documentId, version: content.version, engine: this.engine.id, settings: this.engine.settings, pageCount: pages.length, pages });
+    await this.audit.write({ actorId: caller.userId, action: 'document.ocr_recognised', tenantId: caller.tenantId, result: 'success', targetId: content.documentId, detail: { version: content.version, pages: pages.length, recognised: pages.filter((p) => p.status === 'recognised').length, unreadable: pages.filter((p) => p.status === 'unreadable').length, engine: this.engine.id, reread: !!kept } });
+    return row;
+  }
+
+  private async page(text: PageContent, scan: ScanPage | undefined): Promise<OcrPage> {
+    const base = { page: text.page, width: text.width, height: text.height, engine: this.engine.id, settings: this.engine.settings, meanConfidence: null, words: [] as OcrWord[] };
+    if (text.blocks.length) return { ...base, status: 'text_layer', reason: 'the page already has text; nothing was recognised' };
+    if (!scan?.image && !scan?.problem) return { ...base, status: 'blank', reason: 'the page has no text and no picture' };
+    if (scan.problem || !scan.image) return { ...base, status: 'unreadable', reason: scan.problem ?? 'the picture cannot be opened' };
+    try {
+      const sx = text.width / scan.image.width, sy = text.height / scan.image.height;
+      const words = (await this.engine.recognise(scan.image)).slice(0, MAX_WORDS_PER_PAGE).map((w) => ({ text: w.text, confidence: w.confidence, bbox: { x: round(w.bbox.x * sx), y: round(w.bbox.y * sy), width: round(w.bbox.width * sx), height: round(w.bbox.height * sy) } }));
+      if (!words.length) return { ...base, status: 'blank', reason: 'no text was found on the picture' };
+      return { ...base, status: 'recognised', reason: null, words, meanConfidence: round(words.reduce((a, w) => a + w.confidence, 0) / words.length) };
+    } catch {
+      return { ...base, status: 'unreadable', reason: 'the engine could not read the picture of this page' };
+    }
+  }
+}

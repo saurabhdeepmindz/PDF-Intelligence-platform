@@ -4895,13 +4895,13 @@
           "Content and results"
         ],
         "summary": "Get the text-recognition result with confidence",
-        "description": "In plain words: get the text-recognition result with confidence. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Gives the words of the scanned pages of a document, each with its text, its box in points from the top left corner of the page and a confidence from 0 to 1. Each page says how it was handled: recognised (words read from a picture), text_layer (the page already has text, so nothing was recognised), blank (nothing to read) or unreadable (with the reason in plain words; the other pages are still read). Each page also names the engine and the settings that produced it. The result is read once per version and kept. The right documents:read is needed; another tenant's document answers 404. The engine is a stand-in until a real engine is chosen.",
         "x-contract-id": "API-CNT-08",
         "x-frd": [
           "FR-043",
           "FR-050"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R1",
         "x-actors": [
           "A1",
@@ -4925,7 +4925,105 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope"
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "document_id": {
+                          "type": "string"
+                        },
+                        "version": {
+                          "type": "integer"
+                        },
+                        "engine": {
+                          "type": "string"
+                        },
+                        "settings": {
+                          "type": "object"
+                        },
+                        "position_unit": {
+                          "type": "string",
+                          "enum": [
+                            "pt"
+                          ]
+                        },
+                        "position_origin": {
+                          "type": "string",
+                          "enum": [
+                            "top-left"
+                          ]
+                        },
+                        "page_count": {
+                          "type": "integer"
+                        },
+                        "recognised_at": {
+                          "type": "string"
+                        },
+                        "pages": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "page": {
+                                "type": "integer"
+                              },
+                              "width": {
+                                "type": "number"
+                              },
+                              "height": {
+                                "type": "number"
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "recognised",
+                                  "text_layer",
+                                  "blank",
+                                  "unreadable"
+                                ]
+                              },
+                              "reason": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "engine": {
+                                "type": "string"
+                              },
+                              "settings": {
+                                "type": "object"
+                              },
+                              "mean_confidence": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "words": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "text": {
+                                      "type": "string"
+                                    },
+                                    "confidence": {
+                                      "type": "number"
+                                    },
+                                    "bbox": {
+                                      "type": "object"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -4944,6 +5042,9 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
           }
         }
       }

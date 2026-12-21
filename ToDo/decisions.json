@@ -3584,6 +3584,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-257",
+   "kind": "decision",
+   "title": "S98 = US-OCR01-002: a clearly named stand-in OCR engine (reads only the project test typeface) now; the real engine is chosen after the licence review",
+   "detail": "Product owner approved building the OCR rules on a stand-in (option A, 21 Dec 2026); engine, licence and languages still to confirm with KCHSL",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "OCR",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-258",
+   "kind": "decision",
+   "title": "S98: which real OCR engine replaces the stand-in (open-source or cloud), with its licence and languages",
+   "detail": "Product owner and KCHSL",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "OCR",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

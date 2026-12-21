@@ -2394,6 +2394,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-253 | Suggested | {blue}S94 = US-EXT01-007: properties shown on the layout route, 'not available' when missing; saving them into the document metadata catalogue awaits the product owner{/blue} | Product owner |
 | DEC-254 | Suggested | {blue}S95 = US-EXT01-008: language is named only when the script alone says it; a language detection engine is a later choice{/blue} | Product owner |
 | DEC-255 | Suggested | {blue}S96 = US-EXT01-009: formulae on the layout route in a LaTeX-style form; review below 0.7 confidence with no guessed form{/blue} | Product owner |
+| DEC-257 | Suggested | {blue}S98 = US-OCR01-002: a clearly named stand-in OCR engine (reads only the project test typeface) now; the real engine is chosen after the licence review{/blue} | Product owner |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |
@@ -2423,6 +2424,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-246 | Pending | S88 = US-EXT01-001: the first release reads native PDFs with a light in-house reader behind a replaceable port; the engine for fonts with their own glyph names and composite fonts is to be chosen | Product owner |
 | DEC-250 | Pending | S91 = US-EXT01-004: the switch to keep headers and footers is per request (remove_noise=false); a switch kept per document is not built | Product owner |
 | DEC-256 | Pending | S97: the 429 rate-limit answer of the content routes cannot be tested until rate limiting is wired | Product owner |
+| DEC-258 | Pending | S98: which real OCR engine replaces the stand-in (open-source or cloud), with its licence and languages | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

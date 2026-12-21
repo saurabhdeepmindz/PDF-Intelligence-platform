@@ -35,6 +35,8 @@ import { directionOf, languageOf, scriptOf } from './script-language';
 import type { Run } from './content-stream';
 import { ENGINE, ContentUnreadable } from './content-model';
 import type { ContentExtractorPort, ExtractedPages, FontSignals, FormulaItem, LinkItem, PageContent, TextBlock } from './content-model';
+import { pageList } from './page-tree';
+import type { PageRef } from './page-tree';
 import { catalogOf, decoded, readObjects, refs, value } from './pdf-objects';
 import type { PdfObject } from './pdf-objects';
 
@@ -46,8 +48,6 @@ const round = (n: number): number => Math.round(n * 100) / 100;
 /** What a font resource says about the look of its text; the colour comes from the page instructions. */
 export type FontInfo = Omit<FontSignals, 'color'>;
 const UNKNOWN_FONT: FontInfo = { typeface: 'unknown', bold: false, italic: false };
-interface Inherited { resources?: string; box?: string }
-interface PageRef { obj: PdfObject; inherited: Inherited }
 
 /** The look that most of the characters of the group have. */
 function dominant(group: Run[], info: (font: string) => FontInfo): FontSignals {
@@ -109,33 +109,12 @@ export class NativePdfReader implements ContentExtractorPort {
     const text = bytes.toString('latin1');
     if (/\/Encrypt\s*(\d+\s+\d+\s+R|<<)/.test(text)) throw new ContentUnreadable('is protected with a password; open it first');
     const objects = readObjects(bytes);
-    const refsOfPages = this.pageList(objects, text).slice(0, MAX_PAGES);
+    const refsOfPages = pageList(objects, text).slice(0, MAX_PAGES);
     const nums = refsOfPages.map((p) => p.obj.num);
     const resolve = destinationResolver(objects, catalogOf(objects, text)?.dict ?? '', nums);
     const links: LinkItem[] = [], formulae: FormulaItem[] = [];
     const pages = refsOfPages.map((p, i) => this.page(objects, p, i + 1, resolve, links, formulae));
     return { engine: ENGINE, pages, extras: { outline: readOutline(objects, text, nums), links, properties: readProperties(objects, text, pages[0]), formulae } };
-  }
-
-  private pageList(objects: Map<number, PdfObject>, text: string): PageRef[] {
-    const out: PageRef[] = [];
-    const seen = new Set<number>();
-    const walk = (num: number, inherited: Inherited, depth: number): void => {
-      const o = objects.get(num);
-      if (!o || seen.has(num) || depth > 32) return;
-      seen.add(num);
-      const here: Inherited = { resources: value(o.dict, 'Resources') ?? inherited.resources, box: value(o.dict, 'MediaBox') ?? inherited.box };
-      const kids = value(o.dict, 'Kids');
-      if (kids !== undefined && !/\/Type\s*\/Page(?![A-Za-z])/.test(o.dict)) { for (const k of refs(kids)) walk(k, here, depth + 1); return; }
-      out.push({ obj: o, inherited: here });
-    };
-    const rootNum = [...text.matchAll(/\/Root\s+(\d+)\s+\d+\s+R/g)].pop()?.[1];
-    const pagesNum = /\/Pages\s+(\d+)\s+\d+\s+R/.exec(objects.get(Number(rootNum))?.dict ?? '')?.[1];
-    if (pagesNum) walk(Number(pagesNum), {}, 0);
-    if (!out.length) {
-      for (const o of [...objects.values()].sort((a, b) => a.num - b.num)) if (/\/Type\s*\/Page(?![A-Za-z])/.test(o.dict)) out.push({ obj: o, inherited: { resources: value(o.dict, 'Resources'), box: value(o.dict, 'MediaBox') } });
-    }
-    return out;
   }
 
   /** The typeface, weight and style a font resource names: from its name, its descriptor flags and its weight. */

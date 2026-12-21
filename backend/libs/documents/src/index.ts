@@ -67,6 +67,12 @@ export type { TextExtractionRepository, ExtractedContentRow } from './repositori
 export { LayoutAnalysisService } from './services/layout-analysis.service';
 export type { LayoutView } from './services/layout-analysis.service';
 export { BLOCK_TYPES } from './extraction/layout-analysis.policy';
+export { OcrForScannedPagesService } from './services/ocr-for-scanned-pages.service';
+export type { OcrView } from './services/ocr-for-scanned-pages.service';
+export { PrismaOcrResultsRepository } from './repositories/ocr-results';
+export type { OcrResultsRepository } from './repositories/ocr-results';
+export { StandInBitmapEngine } from './ocr/bitmap-engine';
+export type { OcrEnginePort, OcrPage, OcrWord } from './ocr/ocr-model';
 export type { DocumentProperties } from './extraction/content-model';
 export type { BlockType, LaidBlock, LaidPage, StyleUse } from './extraction/layout-analysis.policy';
 export { NativePdfReader } from './extraction/native-pdf-reader';

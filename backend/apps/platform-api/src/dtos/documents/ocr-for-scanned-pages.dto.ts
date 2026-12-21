@@ -1,0 +1,31 @@
+/**
+ * @file    ocr-for-scanned-pages.dto.ts
+ * @module  EPIC-OCR-01 OCR processing and the engines and storage settings
+ *
+ * @description
+ * The answer shape of the text-recognition route (names in snake_case, as the contract says).
+ *
+ * @author  Deepmindz presales
+ * @version 0.1.0
+ * @since   2026-12-14
+ *
+ * @story    US-OCR01-002
+ * @ac       AC-OCR-01, AC-OCR-02, AC-OCR-03, AC-OCR-04, AC-OCR-05, AC-SEC-OCR-01, AC-SEC-OCR-02, AC-SEC-OCR-03, AC-SEC-OCR-04
+ * @contract API-CNT-08
+ * @subtask  ST-OCR01-002-BE-04
+ */
+
+
+import type { OcrView } from '@pdf/documents';
+
+export class OcrForScannedPagesDto {
+  static toOcr(v: OcrView): Record<string, unknown> {
+    return {
+      document_id: v.documentId, version: v.version, engine: v.engine, settings: v.settings, position_unit: 'pt', position_origin: 'top-left', page_count: v.pageCount, recognised_at: v.recognisedAt.toISOString(),
+      pages: v.pages.map((p) => ({
+        page: p.page, width: p.width, height: p.height, status: p.status, reason: p.reason, engine: p.engine, settings: p.settings, mean_confidence: p.meanConfidence,
+        words: p.words.map((w) => ({ text: w.text, confidence: w.confidence, bbox: w.bbox })),
+      })),
+    };
+  }
+}
