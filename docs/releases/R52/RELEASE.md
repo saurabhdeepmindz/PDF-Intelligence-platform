@@ -9,18 +9,21 @@ Canonical structured output (US-STR01-006), the first route of module 16: GET /a
 |---|---|---|
 | US-STR01-006 Canonical structured output: API-CNT-06 (API-CNT-06 (detailed: format, schema_version); tenant settings structure_ai_limit, structure_chunk_pages, structure_chunk_overlap, structure_chunk_retries, structure_flag_below added) | ST-STR01-006-BE-01, ST-STR01-006-BE-02, ST-STR01-006-BE-03, ST-STR01-006-BE-04 | S112 |
 | US-STR01-007 Output validation: platform rules (API-CNT-06 (validation record added to the answer)) | ST-STR01-007-BE-01, ST-STR01-007-BE-02, ST-STR01-007-BE-03 | S113 |
+| US-STR01-008 Confidence and ambiguity flags: platform rules (API-CNT-06 (confidence per section, review part added to the answer)) | ST-STR01-008-BE-01, ST-STR01-008-BE-02, ST-STR01-008-BE-03 | S114 |
 
 Next: US-STR01-007 (output validation).
 
 ## Sprints
 S112 (built and closed 14 Dec 2026; see `sprints/S112/test-results/summary.md`).
 S113 (built and closed 14 Dec 2026; see `sprints/S113/test-results/summary.md`).
+S114 (built and closed 14 Dec 2026; see `sprints/S114/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
 | S112 | the previous closing run (1816 Jest, 1516 pytest) | `sprints/S112/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1828 Jest passed; 1522 pytest passed, 29 skipped |
 | S113 | the previous closing run (1828 Jest, 1522 pytest) | `sprints/S113/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1851 Jest passed; 1525 pytest passed, 29 skipped |
+| S114 | the previous closing run (1851 Jest, 1525 pytest) | `sprints/S114/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1860 Jest passed; 1529 pytest passed, 29 skipped |
 
 ## Open in this release
 - Only schema 1.0 exists; the older-version period (Suggested 12 months) applies when a 1.1 or 2.0 is published.
@@ -35,6 +38,11 @@ S113 (built and closed 14 Dec 2026; see `sprints/S113/test-results/summary.md`).
 - A structure marked needs_review is still returned (so a person can see it); the document is not yet routed into a review queue (module REV).
 - The source check compares by block id and text; content that a model moves to another section is not seen as an error.
 - The date rule (shared day helper) has no date comparison in this story.
+- The score per processing profile is not built (tenant level only, as for OCR).
+- The share (25 percent, at least 3 flags) that sends a document to review is a constant, Suggested.
+- review.required marks the document; it is not yet put into a review queue (module REV).
+- A flagged content block means placement is unsure; a reviewer cannot yet confirm or move it (no route).
+- The score of an AI-decided heading is the fixed 0.7 of the hybrid story.
 
 ## Go / no-go
 Open until the release closes. The decision is the product owner's.

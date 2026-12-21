@@ -605,3 +605,12 @@ Story US-STR01-007 added the schema and source checks, the rebuild and the valid
 |---|---|---|
 | structuring/output-validation | Schema check, source check, rebuild, review mark, record | AC-STR-25, AC-STR-26, AC-STR-27, AC-STR-28 |
 | services/structured-output.service | Builds under the checks; later attempts without the model | AC-STR-27 |
+
+### 6.8.1 Release R52, Sprint S114; 14 Dec 2026
+
+Story US-STR01-008 added the confidence per section and the review part of API-CNT-06.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| structuring/review-flags | Flags, threshold, many-flags rule | AC-STR-29, AC-STR-30, AC-STR-31, AC-STR-32 |
+| services/structured-output.service | Adds the review to every answer | AC-STR-30 |

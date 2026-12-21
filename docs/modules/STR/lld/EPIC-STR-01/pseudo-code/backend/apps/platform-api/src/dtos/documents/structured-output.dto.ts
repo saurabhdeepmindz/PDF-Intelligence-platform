@@ -31,7 +31,7 @@ function document(d: CanonicalDocument): Record<string, unknown> {
     document: { document_id: d.document.id, version: d.document.version, title: d.document.title, page_count: d.document.pageCount },
     notes: d.notes,
     sections: d.sections.map((s) => ({
-      section_id: s.sectionId, parent_id: s.parentId, level: s.level, number: s.number ? { printed: s.number.printed, label: s.number.label, keyword: s.number.keyword } : null, title: s.title,
+      section_id: s.sectionId, parent_id: s.parentId, level: s.level, confidence: s.confidence, number: s.number ? { printed: s.number.printed, label: s.number.label, keyword: s.number.keyword } : null, title: s.title,
       heading: s.heading ? { block_id: s.heading.blockId, text: s.heading.text, page: s.heading.page, bbox: point(s.heading.bbox), source: s.heading.source, origin: s.heading.origin, confidence: s.heading.confidence } : null,
       children: s.children,
       blocks: s.blocks.map((b) => ({ block_id: b.blockId, type: b.type, text: b.text, page: b.page, bbox: point(b.bbox), order: b.order, confidence: b.confidence, needs_review: b.needsReview, reason: b.reason })),
@@ -50,10 +50,15 @@ const validation = (v: StructureAnswer['validation']): Record<string, unknown> =
   checks: v.checks.map((c) => ({ attempt: c.attempt, check: c.check, passed: c.passed, problems: c.problems.map((p) => ({ where: p.where, problem: p.problem })) })),
 });
 
+const review = (r: StructureAnswer['review']): Record<string, unknown> => ({
+  required: r.required, reason: r.reason, threshold: r.threshold, node_count: r.nodeCount, flag_count: r.flagCount, truncated: r.truncated,
+  flags: r.flags.map((f) => ({ flag_id: f.flagId, kind: f.kind, node_id: f.nodeId, what: f.what, page: f.page, bbox: f.bbox ? point(f.bbox) : null, confidence: f.confidence })),
+});
+
 export class StructuredOutputDto {
   static toStructure(a: StructureAnswer): Record<string, unknown> {
     const d = a.document;
-    if (a.content !== null) return { format: a.format, schema_version: a.schemaVersion, document_id: d.document.id, version: d.document.version, content: a.content, validation: validation(a.validation) };
-    return { format: a.format, schema_version: a.schemaVersion, ...document(d), validation: validation(a.validation) };
+    if (a.content !== null) return { format: a.format, schema_version: a.schemaVersion, document_id: d.document.id, version: d.document.version, content: a.content, validation: validation(a.validation), review: review(a.review) };
+    return { format: a.format, schema_version: a.schemaVersion, ...document(d), validation: validation(a.validation), review: review(a.review) };
   }
 }

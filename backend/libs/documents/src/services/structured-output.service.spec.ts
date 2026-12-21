@@ -89,6 +89,16 @@ describe('StructuredOutputService (US-STR01-006)', () => {
     expect(r.validation).toMatchObject({ status: 'valid', attempts: 1 });
     expect(r.validation.checks.map((c) => c.check)).toEqual(['schema', 'source']);
   });
+  it('gives the review of the structure: a score per node and the flags at the threshold of the tenant (AC-STR-29, AC-STR-32)', async () => {
+    const clear = await service();
+    const a = await clear.svc.getContentStructure(TA, { document_id: clear.id }, {});
+    expect(a.review).toMatchObject({ required: false, flagCount: 0, threshold: 0.6 });
+    expect(a.document.sections.every((x) => x.confidence > 0 && x.confidence <= 1)).toBe(true);
+    const strict = await service({ of: async () => ({ aiLimit: 20, chunks: { size: 50, overlap: 2, retries: 2 }, flagBelowPercent: 100 }) });
+    const b = await strict.svc.getContentStructure(TA, { document_id: strict.id }, {});
+    expect(b.review.flagCount).toBeGreaterThan(0);
+    expect(b.review.flags.every((f) => (f.page === 1 || f.page === 2) && f.what.length > 0)).toBe(true);
+  });
   it('is refused as the layout route refuses', async () => {
     const s = await service();
     expect(await code(s.svc.getContentStructure(ADMIN, { document_id: s.id }, {}))).toBe('FORBIDDEN');

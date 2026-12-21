@@ -32,6 +32,8 @@ import { DEFAULT_AI_LIMIT } from './hybrid-structure.service';
 import { numberingOf } from '../structuring/numbering';
 import { MAX_ATTEMPTS, validated } from '../structuring/output-validation';
 import type { Validation } from '../structuring/output-validation';
+import { reviewOf } from '../structuring/review-flags';
+import type { Review } from '../structuring/review-flags';
 import { associate, DOUBTFUL_BELOW } from '../structuring/section-association';
 import type { LargeDocumentService } from './large-document.service';
 import type { LayoutAnalysisService } from './layout-analysis.service';
@@ -43,7 +45,7 @@ export const STRUCTURE_QUERY: Readonly<Record<string, FieldRule>> = {
   format: { type: 'string', min: 1, max: 10, pattern: /^(json|markdown|html)$/, optional: true },
   schema_version: { type: 'string', min: 1, max: 10, pattern: new RegExp(`^(${SCHEMA_VERSIONS.map((v) => v.replace('.', '\\.')).join('|')})$`), optional: true },
 };
-export interface StructureAnswer { format: Format; schemaVersion: string; document: CanonicalDocument; content: string | null; validation: Validation }
+export interface StructureAnswer { format: Format; schemaVersion: string; document: CanonicalDocument; content: string | null; validation: Validation; review: Review }
 
 /**
  * StructuredOutputService
@@ -76,6 +78,6 @@ export class StructuredOutputService {
       const big = await this.large.fromLayout(l, attempt === 1 ? s.aiLimit : 0, s.chunks);
       return buildCanonical({ documentId: l.documentId, version: l.version, pageCount: l.pageCount, fallbackTitle: l.properties?.title ?? null, found: big.found, association: associate(l.pages, big.found, flagBelow), numbering: numberingOf(big.found.headings), ai: big.ai, chunks: big.chunks, flagBelow });
     }, l.pages, this.attempts);
-    return { format, schemaVersion: version, document, validation, content: format === 'markdown' ? toMarkdown(document) : format === 'html' ? toHtml(document) : null };
+    return { format, schemaVersion: version, document, validation, review: reviewOf(document, validation, flagBelow), content: format === 'markdown' ? toMarkdown(document) : format === 'html' ? toHtml(document) : null };
   }
 }

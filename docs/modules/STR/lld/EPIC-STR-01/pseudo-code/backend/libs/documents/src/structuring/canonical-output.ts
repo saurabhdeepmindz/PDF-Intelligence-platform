@@ -37,7 +37,7 @@ export type Format = (typeof FORMATS)[number];
 
 export interface CanonicalBlock { blockId: string; type: string; text: string; page: number; bbox: BoundingBox; order: number; confidence: number; needsReview: boolean; reason: string | null }
 export interface CanonicalHeading { blockId: string; text: string; page: number; bbox: BoundingBox; source: string; origin: Origin; confidence: number }
-export interface CanonicalSection { sectionId: string; parentId: string | null; level: number; number: { printed: string; label: string; keyword: string | null } | null; title: string | null; heading: CanonicalHeading | null; blocks: CanonicalBlock[]; children: string[] }
+export interface CanonicalSection { sectionId: string; parentId: string | null; level: number; /** how sure the platform is of this node: that of its heading, or 1 for the opening section */ confidence: number; number: { printed: string; label: string; keyword: string | null } | null; title: string | null; heading: CanonicalHeading | null; blocks: CanonicalBlock[]; children: string[] }
 export interface CanonicalDocument {
   schemaVersion: string;
   document: { id: string; version: number; title: string | null; pageCount: number };
@@ -55,7 +55,7 @@ export function buildCanonical(i: CanonicalInput): CanonicalDocument {
   const sections = i.association.sections.map((s): CanonicalSection => {
     const h = s.heading ? heads.get(s.heading.id) ?? s.heading : null, n = h ? nums.get(h.id) : undefined;
     return {
-      sectionId: s.id, parentId: s.parentId, level: s.level,
+      sectionId: s.id, parentId: s.parentId, level: s.level, confidence: h ? h.confidence : 1,
       number: n?.printed && n.label ? { printed: n.printed, label: n.label, keyword: n.keyword } : null,
       title: h ? (n?.printed ? n.title : h.text) : null,
       heading: h ? { blockId: h.id, text: h.text, page: h.page, bbox: h.bbox, source: h.source, origin: h.origin ?? 'rules', confidence: h.confidence } : null,

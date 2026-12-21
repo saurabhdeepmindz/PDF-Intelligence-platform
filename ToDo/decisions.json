@@ -3878,6 +3878,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-278",
+   "kind": "decision",
+   "title": "S114 = US-STR01-008: more than 25 percent of nodes flagged (at least 3 flags) or failed checks send the document to review; the score below which a node is flagged is the tenant setting structure_flag_below (default 60)",
+   "detail": "Additive fields on API-CNT-06; Product owner to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "STR",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
