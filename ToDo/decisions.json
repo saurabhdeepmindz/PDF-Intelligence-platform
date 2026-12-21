@@ -3654,6 +3654,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-262",
+   "kind": "decision",
+   "title": "S102 = US-OCR01-006: the searchable copy is stored as a new version of the same document (original kept); written as an update at the end of the file so the original bytes stay untouched",
+   "detail": "Product owner to confirm; KCHSL to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "OCR",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-263",
+   "kind": "decision",
+   "title": "S102: which route starts the searchable PDF (suggested POST /documents/{id}/operations/searchable-pdf, queued like the other document operations)",
+   "detail": "The story has no route of its own; a new route needs the product owner's decision",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "OCR, DOC",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

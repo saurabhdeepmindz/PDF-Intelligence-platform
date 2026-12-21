@@ -530,3 +530,12 @@ Story US-OCR01-005 added the language catalogue and rules and the tenant setting
 |---|---|---|
 | ocr/language-packs | Catalogue, languages of a request, language of a word | AC-OCR-15, AC-OCR-16, AC-OCR-17, AC-OCR-18 |
 | tenancy: setting ocr_languages | The tenant chooses the languages | AC-OCR-16 |
+
+### 6.6.1 Release R48, Sprint S102; 14 Dec 2026
+
+Story US-OCR01-006 added the writer of the text layer and the rule that stores it as a new version.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| ocr/searchable-pdf | Invisible text layer by an update at the end of the file | AC-OCR-19, AC-OCR-20, AC-OCR-22 |
+| services/searchable-pdf.service | New version linked to the original | AC-OCR-21 |

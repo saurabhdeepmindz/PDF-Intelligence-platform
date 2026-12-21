@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 151 rows (50 pending, 101 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 153 rows (51 pending, 102 suggested).
 
 ## Design decisions
 
@@ -112,6 +112,8 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-259 | {blue}S99 = US-OCR01-003: usable text means at least 3 letters or digits and no undecoded part; routing off recognises every picture page (or only the named pages){/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-260 | {blue}S100 = US-OCR01-004: clean-up profile by request (default every step); orientation found by trying quarter turns; tilt searched within 8 degrees{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-261 | {blue}S101 = US-OCR01-005: tenant setting ocr_languages (default en); a request can override; a language with no active pack is refused with the available list{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-262 | {blue}S102 = US-OCR01-006: the searchable copy is stored as a new version of the same document (original kept); written as an update at the end of the file so the original bytes stay untouched{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-263 | S102: which route starts the searchable PDF (suggested POST /documents/{id}/operations/searchable-pdf, queued like the other document operations) | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 
