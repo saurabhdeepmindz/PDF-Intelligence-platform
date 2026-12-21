@@ -3766,6 +3766,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-270",
+   "kind": "decision",
+   "title": "S106: the 429 rate-limit answer of the OCR and engine routes cannot be tested until rate limiting is wired",
+   "detail": "Product owner to decide when rate limiting is wired",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "OCR",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

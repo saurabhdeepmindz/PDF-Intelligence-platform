@@ -568,3 +568,11 @@ Story US-OCR01-009 added the flags and the review of corrections, the tenant set
 |---|---|---|
 | ocr/low-confidence | Threshold, flags, corrections laid over the words | AC-OCR-30, AC-OCR-32, AC-OCR-33 |
 | services/ocr-review.service | A reviewer corrects a word; who and when are recorded | AC-OCR-31, AC-OCR-34 |
+
+### 6.10 Release R50, Sprint S106; 14 Dec 2026
+
+Story US-OCR01-010 added no code files; it added the security pack.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Security pack | The recognition route and the engine routes by caller type and hostile input | AC-SEC-OCR-01, AC-SEC-OCR-02, AC-SEC-OCR-03, AC-SEC-OCR-04 |

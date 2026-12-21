@@ -2436,6 +2436,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-263 | Pending | S102: which route starts the searchable PDF (suggested POST /documents/{id}/operations/searchable-pdf, queued like the other document operations) | Product owner |
 | DEC-267 | Pending | S104: the real text-recognition engine (open-source or cloud), its licence and languages; the open-source and cloud engines are placeholders until then | Product owner |
 | DEC-269 | Pending | S105: which route lets a reviewer correct a flagged word (suggested PUT /documents/{id}/content/ocr/corrections) and who may use it | Product owner |
+| DEC-270 | Pending | S106: the 429 rate-limit answer of the OCR and engine routes cannot be tested until rate limiting is wired | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 
