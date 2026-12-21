@@ -577,3 +577,12 @@ Story US-STR01-004 added the hybrid policy and its service.
 |---|---|---|
 | structuring/hybrid-structure | Port, doubts, verdicts, limit, origin | AC-STR-13, AC-STR-14, AC-STR-15, AC-STR-16 |
 | services/hybrid-structure.service | Reads the layout, applies rules then the model within the tenant limit | AC-STR-13 |
+
+### 6.5.1 Release R51, Sprint S111; 14 Dec 2026
+
+Story US-STR01-005 added the chunking policy and its service.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| structuring/chunking | Chunks, ownership of overlap, join, retry and failure report, safe settings | AC-STR-17, AC-STR-18, AC-STR-19, AC-STR-20 |
+| services/large-document.service | Reads the layout and structures it chunk by chunk | AC-STR-17 |

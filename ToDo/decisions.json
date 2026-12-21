@@ -3836,6 +3836,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-275",
+   "kind": "decision",
+   "title": "S111 = US-STR01-005: chunks of 50 pages overlapping by 2, 2 retries per chunk, settings per profile",
+   "detail": "Product owner to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "STR",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

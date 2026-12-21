@@ -86,6 +86,8 @@ export { HybridStructureService } from './services/hybrid-structure.service';
 export type { HybridView, StructureAiSettings } from './services/hybrid-structure.service';
 export { StandInStructureModel } from './structuring/hybrid-structure';
 export type { StructureModelPort } from './structuring/hybrid-structure';
+export { LargeDocumentService } from './services/large-document.service';
+export type { LargeView, ChunkSettingsPort } from './services/large-document.service';
 export { PluggableOcrEnginesService } from './services/pluggable-ocr-engines.service';
 export type { EngineView, EngineTested, OcrEnginePrefsPort } from './services/pluggable-ocr-engines.service';
 export { PrismaPluggableOcrEnginesRepository } from './repositories/pluggable-ocr-engines';

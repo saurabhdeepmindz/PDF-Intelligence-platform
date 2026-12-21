@@ -9,18 +9,21 @@ Numbering and sequence preservation (US-STR01-003): the number printed in front 
 |---|---|---|
 | US-STR01-003 Numbering and sequence preservation: platform rules (none (no route of its own; the structured output route API-CNT-06 builds on it)) | ST-STR01-003-BE-01, ST-STR01-003-BE-02 | S109 |
 | US-STR01-004 Hybrid rule + AI approach: platform rules (none (no route of its own; the structured output route API-CNT-06 builds on it)) | ST-STR01-004-BE-01, ST-STR01-004-BE-02 | S110 |
+| US-STR01-005 Large document handling: platform rules (none (no route of its own; the structured output route API-CNT-06 builds on it)) | ST-STR01-005-BE-01, ST-STR01-005-BE-02 | S111 |
 
 Next: US-STR01-004 (hybrid rule + AI approach).
 
 ## Sprints
 S109 (built and closed 14 Dec 2026; see `sprints/S109/test-results/summary.md`).
 S110 (built and closed 14 Dec 2026; see `sprints/S110/test-results/summary.md`).
+S111 (built and closed 14 Dec 2026; see `sprints/S111/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
 | S109 | the previous closing run (1780 Jest, 1516 pytest) | `sprints/S109/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1792 Jest passed; 1516 pytest passed, 29 skipped |
 | S110 | the previous closing run (1792 Jest, 1516 pytest) | `sprints/S110/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1804 Jest passed; 1516 pytest passed, 29 skipped |
+| S111 | the previous closing run (1804 Jest, 1516 pytest) | `sprints/S111/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1816 Jest passed; 1516 pytest passed, 29 skipped |
 
 ## Open in this release
 - Numbers are read from the start of headings only; numbered list items inside a section are not read here.
@@ -33,6 +36,10 @@ S110 (built and closed 14 Dec 2026; see `sprints/S110/test-results/summary.md`).
 - The thresholds 0.7 (heading) and 0.6 (paragraph) are Suggested.
 - The AI use is not yet counted in the usage records of module USG; this comes with the route.
 - Only headings are put to the model; association and numbering are rule-only.
+- Chunk settings are a port with the defaults 50/2/2; the stored tenant and profile settings are added together with the output route (US-STR01-006).
+- The chunks run one after the other; running them in parallel on workers waits for the worker and queue (not built).
+- The first chunk failure reason is shown in the AI summary; all failures are in the chunk report.
+- A heading is owned by the chunk before it when it is on an overlap page, so the overlap only gives context to the model.
 
 ## Go / no-go
 Open until the release closes. The decision is the product owner's.

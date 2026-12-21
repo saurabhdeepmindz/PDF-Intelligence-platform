@@ -2407,6 +2407,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-272 | Suggested | {blue}S108 = US-STR01-002: content before the first heading goes to an opening section; content is flagged as doubtful below confidence 0.6{/blue} | Product owner |
 | DEC-273 | Suggested | {blue}S109 = US-STR01-003: numbering is kept as found; gaps, repeats and steps back are only listed{/blue} | Product owner |
 | DEC-274 | Suggested | {blue}S110 = US-STR01-004: the model is asked only about doubtful blocks (heading under 0.7, paragraph under 0.6), up to 20 per document by default{/blue} | Product owner |
+| DEC-275 | Suggested | {blue}S111 = US-STR01-005: chunks of 50 pages overlapping by 2, 2 retries per chunk, settings per profile{/blue} | Product owner |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |
