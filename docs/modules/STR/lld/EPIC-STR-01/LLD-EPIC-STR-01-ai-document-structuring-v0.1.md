@@ -644,3 +644,12 @@ Story US-STR01-011 added learning from corrections and its use in a build.
 | structuring/learning | Text shape of a correction and applying lessons to found headings | AC-STR-41 |
 | services/structure-learning.service | Teach, list and remove a tenant's lessons with audit | AC-STR-41, AC-STR-42, AC-STR-43, AC-STR-44 |
 | repositories/structure-lessons | Lessons per tenant and kind of document | AC-STR-42, AC-STR-43 |
+
+### 6.12 Release R54, Sprint S118; 14 Dec 2026
+
+Story US-STR01-012 added the security pack and one rule: a body that is not a JSON object is refused.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Security pack | The structure and re-generation routes by caller type and hostile input | AC-SEC-STR-01, AC-SEC-STR-02, AC-SEC-STR-03, AC-SEC-STR-04 |
+| structuring/regeneration-rules | A re-generation body must be a JSON object or absent | AC-SEC-STR-02 |

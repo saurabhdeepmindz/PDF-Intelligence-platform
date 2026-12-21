@@ -38,7 +38,8 @@ const RULES: Readonly<Record<string, FieldRule>> = {
 
 /** Checks the body. Every part is optional: an empty body builds the whole document again with the settings of the tenant. */
 export function checkRegenerate(validator: RequestValidator, input: unknown): RegenerateRequest {
-  const body = (input && typeof input === 'object' && !Array.isArray(input) ? input : {}) as Record<string, unknown>;
+  if (input !== undefined && input !== null && (typeof input !== 'object' || Array.isArray(input))) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'body', problem: 'send a JSON object, or no body' }] });
+  const body = (input ?? {}) as Record<string, unknown>;
   const v = validator.validate(RULES, body) as { pages?: string; section_id?: string; profile?: string; model?: string; type_profile?: string };
   if (v.pages !== undefined && v.section_id !== undefined) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'section_id', problem: 'give pages or section_id, not both' }] });
   return { pages: v.pages ?? null, sectionId: v.section_id ?? null, profile: v.profile ?? null, model: v.model ?? null, typeProfile: v.type_profile ?? null };

@@ -2451,6 +2451,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-280 | Pending | S115: routes and rights to compare two builds and to restore an earlier build (suggested GET .../content/structure/versions and POST .../content/structure/restore) | Product owner |
 | DEC-282 | Pending | S116: route and rights to define, change and read document type profiles (suggested PUT/GET /api/v1/structure/profiles/{code}, tenant administrator) and the console screen for them | Product owner |
 | DEC-284 | Pending | S117: route and rights to teach a correction and to list and remove lessons (suggested POST/GET/DELETE /api/v1/structure/lessons, tenant administrator and reviewers) and the console screen | Product owner |
+| DEC-285 | Pending | S118: the 429 rate-limit answer of the structuring routes cannot be tested until rate limiting is wired | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

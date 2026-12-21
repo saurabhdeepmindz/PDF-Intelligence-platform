@@ -3976,6 +3976,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-285",
+   "kind": "decision",
+   "title": "S118: the 429 rate-limit answer of the structuring routes cannot be tested until rate limiting is wired",
+   "detail": "Product owner to decide when rate limiting is wired",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "STR",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
