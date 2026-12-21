@@ -92,6 +92,7 @@ export { StructuredOutputService, DEFAULT_STRUCTURE_SETTINGS } from './services/
 export type { StructureAnswer, StructureSettings } from './services/structured-output.service';
 export { LATEST_SCHEMA, SCHEMA_VERSIONS } from './structuring/canonical-output';
 export type { CanonicalDocument, Format } from './structuring/canonical-output';
+export type { Validation } from './structuring/output-validation';
 export { PluggableOcrEnginesService } from './services/pluggable-ocr-engines.service';
 export type { EngineView, EngineTested, OcrEnginePrefsPort } from './services/pluggable-ocr-engines.service';
 export { PrismaPluggableOcrEnginesRepository } from './repositories/pluggable-ocr-engines';

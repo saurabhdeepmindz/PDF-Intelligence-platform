@@ -58,6 +58,37 @@ describe('StructuredOutputService (US-STR01-006)', () => {
     expect(r.document.processing).toMatchObject({ flagBelow: 1, chunks: { chunks: 2 }, ai: { limit: 0 } });
     expect(r.document.processing.flagged).toBeGreaterThan(0);
   });
+
+  /** A model that rewrites the first heading on every attempt where `bad` says so. */
+  async function rewriting(bad: (n: number) => boolean, attempts?: number) {
+    const s = await build();
+    const real = new LargeDocumentService(s.layout, new StandInStructureModel());
+    const calls: number[] = [];
+    const large = { fromLayout: async (l: Parameters<LargeDocumentService['fromLayout']>[0], limit: number, c: Parameters<LargeDocumentService['fromLayout']>[2]) => { calls.push(limit); const r = await real.fromLayout(l, limit, c); return bad(calls.length) ? { ...r, found: { ...r.found, headings: r.found.headings.map((h, i) => (i === 0 ? { ...h, text: 'A heading nobody wrote' } : h)) } } : r; } };
+    return { id: s.id, calls, svc: new StructuredOutputService(s.layout, large, undefined, attempts) };
+  }
+
+  it('builds again without the model when the checks find invented content, and records both attempts (AC-STR-27, AC-STR-28)', async () => {
+    const s = await rewriting((n) => n === 1);
+    const r = await s.svc.getContentStructure(TA, { document_id: s.id }, {});
+    expect(s.calls).toEqual([20, 0]);
+    expect(r.validation).toMatchObject({ status: 'valid', attempts: 2, reason: null });
+    expect(r.validation.checks.filter((c) => !c.passed).map((c) => [c.attempt, c.check, c.problems[0].problem])).toEqual([[1, 'source', 'changed: the text differs from the source']]);
+    expect(r.document.sections[0].heading?.text).toBe('1 Introduction');
+  });
+  it('marks the document for human review with the reason when the tries are used up (AC-STR-26)', async () => {
+    const s = await rewriting(() => true, 2);
+    const r = await s.svc.getContentStructure(TA, { document_id: s.id }, {});
+    expect(s.calls).toHaveLength(2);
+    expect(r.validation.status).toBe('needs_review');
+    expect(r.validation.reason).toMatch(/after 2 attempt\(s\).*changed/);
+  });
+  it('reports a clean structure as valid at the first attempt (AC-STR-25)', async () => {
+    const s = await service();
+    const r = await s.svc.getContentStructure(TA, { document_id: s.id }, {});
+    expect(r.validation).toMatchObject({ status: 'valid', attempts: 1 });
+    expect(r.validation.checks.map((c) => c.check)).toEqual(['schema', 'source']);
+  });
   it('is refused as the layout route refuses', async () => {
     const s = await service();
     expect(await code(s.svc.getContentStructure(ADMIN, { document_id: s.id }, {}))).toBe('FORBIDDEN');

@@ -45,10 +45,15 @@ function document(d: CanonicalDocument): Record<string, unknown> {
   };
 }
 
+const validation = (v: StructureAnswer['validation']): Record<string, unknown> => ({
+  status: v.status, attempts: v.attempts, reason: v.reason,
+  checks: v.checks.map((c) => ({ attempt: c.attempt, check: c.check, passed: c.passed, problems: c.problems.map((p) => ({ where: p.where, problem: p.problem })) })),
+});
+
 export class StructuredOutputDto {
   static toStructure(a: StructureAnswer): Record<string, unknown> {
     const d = a.document;
-    if (a.content !== null) return { format: a.format, schema_version: a.schemaVersion, document_id: d.document.id, version: d.document.version, content: a.content };
-    return { format: a.format, schema_version: a.schemaVersion, ...document(d) };
+    if (a.content !== null) return { format: a.format, schema_version: a.schemaVersion, document_id: d.document.id, version: d.document.version, content: a.content, validation: validation(a.validation) };
+    return { format: a.format, schema_version: a.schemaVersion, ...document(d), validation: validation(a.validation) };
   }
 }

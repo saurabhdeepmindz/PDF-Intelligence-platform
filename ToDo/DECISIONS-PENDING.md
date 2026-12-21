@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 166 rows (54 pending, 112 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 167 rows (54 pending, 113 suggested).
 
 ## Design decisions
 
@@ -127,6 +127,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-274 | {blue}S110 = US-STR01-004: the model is asked only about doubtful blocks (heading under 0.7, paragraph under 0.6), up to 20 per document by default{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-275 | {blue}S111 = US-STR01-005: chunks of 50 pages overlapping by 2, 2 retries per chunk, settings per profile{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-276 | {blue}S112 = US-STR01-006: schema 1.0 of document, sections and blocks; Markdown and HTML on request; older schema versions stay on offer 12 months; five structuring tenant settings (AI limit 20, chunks 50/2/2, flag below 60 percent){/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-277 | {blue}S113 = US-STR01-007: 3 attempts per structure, later ones without the model; a structure that never passes is needs_review with the reason{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

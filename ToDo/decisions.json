@@ -3864,6 +3864,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-277",
+   "kind": "decision",
+   "title": "S113 = US-STR01-007: 3 attempts per structure, later ones without the model; a structure that never passes is needs_review with the reason",
+   "detail": "Additive validation field on API-CNT-06; Product owner to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "STR",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

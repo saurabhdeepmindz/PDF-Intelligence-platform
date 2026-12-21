@@ -596,3 +596,12 @@ Story US-STR01-006 added the canonical output, the service, the route API-CNT-06
 | structuring/canonical-output | Schema 1.0, sections and blocks, Markdown, HTML | AC-STR-21, AC-STR-22, AC-STR-23 |
 | services/structured-output.service | Joins the stages, checks format and version, uses tenant settings | AC-STR-21, AC-STR-24 |
 | controllers/documents/structured-output.controller | GET content/structure, right documents:read | AC-STR-21 |
+
+### 6.7.1 Release R52, Sprint S113; 14 Dec 2026
+
+Story US-STR01-007 added the schema and source checks, the rebuild and the validation record of API-CNT-06.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| structuring/output-validation | Schema check, source check, rebuild, review mark, record | AC-STR-25, AC-STR-26, AC-STR-27, AC-STR-28 |
+| services/structured-output.service | Builds under the checks; later attempts without the model | AC-STR-27 |

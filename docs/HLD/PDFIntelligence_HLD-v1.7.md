@@ -2409,6 +2409,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-274 | Suggested | {blue}S110 = US-STR01-004: the model is asked only about doubtful blocks (heading under 0.7, paragraph under 0.6), up to 20 per document by default{/blue} | Product owner |
 | DEC-275 | Suggested | {blue}S111 = US-STR01-005: chunks of 50 pages overlapping by 2, 2 retries per chunk, settings per profile{/blue} | Product owner |
 | DEC-276 | Suggested | {blue}S112 = US-STR01-006: schema 1.0 of document, sections and blocks; Markdown and HTML on request; older schema versions stay on offer 12 months; five structuring tenant settings (AI limit 20, chunks 50/2/2, flag below 60 percent){/blue} | Product owner |
+| DEC-277 | Suggested | {blue}S113 = US-STR01-007: 3 attempts per structure, later ones without the model; a structure that never passes is needs_review with the reason{/blue} | Product owner |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |
