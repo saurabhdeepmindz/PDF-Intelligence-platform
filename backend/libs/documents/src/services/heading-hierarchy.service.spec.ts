@@ -16,41 +16,13 @@
  */
 
 
-import { RequestValidator } from '@pdf/security';
-import { NativePdfReader } from '../extraction/native-pdf-reader';
-import { InMemoryContent } from '../testing/in-memory-content';
-import { FakeJobStart, InMemoryDocuments, InMemoryStorage } from '../testing/in-memory-documents';
-import { buildPdf } from '../testing/pdf-builder';
-import type { PageSpec } from '../testing/pdf-builder';
-import type { BuildOptions } from '../testing/pdf-builder';
-import { DuplicateDetectionService } from './duplicate-detection.service';
+import { ADMIN, OTHER, REPORT, TA, body, build as upload, code } from '../testing/structure-fixture';
+import type { BuildOptions, PageSpec } from '../testing/pdf-builder';
 import { HeadingHierarchyService } from './heading-hierarchy.service';
-import { LayoutAnalysisService } from './layout-analysis.service';
-import { SingleFileUploadService } from './single-file-upload.service';
-import { TextExtractionService } from './text-extraction.service';
-
-const T1 = '00000000-0000-4000-8000-000000000001';
-const T2 = '00000000-0000-4000-8000-000000000002';
-const TA = { userId: '00000000-0000-4000-8000-0000000000a1', tenantId: T1, role: 'A4' };
-const OTHER = { userId: '00000000-0000-4000-8000-0000000000b1', tenantId: T2, role: 'A4' };
-const ADMIN = { userId: 'admin-1', tenantId: 'platform', role: 'A3' };
-const code = (p: Promise<unknown>) => p.then(() => 'OK', (e: Error) => e.message);
-const body = (y: number, text = 'Ordinary body words of the text that go on for a while.') => ({ x: 72, y, text, size: 11 });
-const REPORT: PageSpec[] = [
-  { items: [{ x: 72, y: 715, text: 'Annual Report', size: 24, font: 'F2' }, { x: 72, y: 685, text: '1 Introduction', size: 16, font: 'F2' }, body(655), body(640), { x: 72, y: 610, text: '1.1 Purpose', size: 13, font: 'F2' }, body(580), body(565)] },
-  { items: [{ x: 72, y: 715, text: '2 Results', size: 16, font: 'F2' }, body(690), body(675), { x: 72, y: 650, text: '2.1 Detail', size: 13, font: 'F2' }, body(620), body(605)] },
-];
 
 async function build(pages: PageSpec[] = REPORT, options: BuildOptions = {}) {
-  const docs = new InMemoryDocuments();
-  const storage = new InMemoryStorage();
-  const audit = { write: async () => undefined };
-  const idempotency = { intercept: async <T>(_t: string, _k: string, run: () => Promise<T>): Promise<T> => run() };
-  const settings = { of: async () => ({ defaultProfile: 'extract_and_structure', maxUploadBytes: 25 * 1024 * 1024, enabledModules: ['documents'], duplicatePolicy: 'allow' as const, reuseDuplicateResults: false, allowedHosts: [], maxPages: 5000, maxBatchFiles: 20, maxBatchBytes: 50_000_000 }) } as never;
-  const upload = new SingleFileUploadService(docs, storage, new FakeJobStart(), { statusOf: async () => 'active' }, new RequestValidator(), audit, idempotency as never, settings, new DuplicateDetectionService(docs));
-  const made = await upload.createDocument(TA, { fields: { title: 'Report' }, file: { name: 'r.pdf', contentType: 'application/pdf', bytes: buildPdf(pages, options) } });
-  const text = new TextExtractionService(new InMemoryContent(), docs, storage, new NativePdfReader(), { statusOf: async () => 'active' }, new RequestValidator(), audit);
-  return { service: new HeadingHierarchyService(new LayoutAnalysisService(text)), id: made.document.id };
+  const u = await upload(pages, options);
+  return { service: new HeadingHierarchyService(u.layout), id: u.id };
 }
 
 describe('HeadingHierarchyService (US-STR01-001)', () => {

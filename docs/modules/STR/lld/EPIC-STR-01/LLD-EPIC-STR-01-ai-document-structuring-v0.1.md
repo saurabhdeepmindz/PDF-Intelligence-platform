@@ -550,3 +550,12 @@ Story US-STR01-001 added the heading detection policy and its service.
 |---|---|---|
 | structuring/heading-hierarchy | Headings, levels, title, one-section note | AC-STR-01, AC-STR-02, AC-STR-03, AC-STR-04 |
 | services/heading-hierarchy.service | Reads the layout of one document and applies the policy | AC-STR-01 |
+
+### 6.2.1 Release R50, Sprint S108; 14 Dec 2026
+
+Story US-STR01-002 added the association policy and its service.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| structuring/section-association | Sections, order, opening section, nesting, flags | AC-STR-05, AC-STR-06, AC-STR-07, AC-STR-08 |
+| services/section-association.service | Reads the layout, finds headings, associates content | AC-STR-05 |

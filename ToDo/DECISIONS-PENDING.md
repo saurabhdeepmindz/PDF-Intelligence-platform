@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 161 rows (54 pending, 107 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 162 rows (54 pending, 108 suggested).
 
 ## Design decisions
 
@@ -122,6 +122,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-269 | S105: which route lets a reviewer correct a flagged word (suggested PUT /documents/{id}/content/ocr/corrections) and who may use it | Pending |  |  | G1-09 | Product owner |  |
 | DEC-270 | S106: the 429 rate-limit answer of the OCR and engine routes cannot be tested until rate limiting is wired | Pending |  |  | G1-09 | Product owner |  |
 | DEC-271 | {blue}S107 = US-STR01-001: the level of a heading comes from the bookmarks or tags of the file, else its number, else its looks; a document with no headings is one section with a note{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-272 | {blue}S108 = US-STR01-002: content before the first heading goes to an opening section; content is flagged as doubtful below confidence 0.6{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

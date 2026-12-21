@@ -3794,6 +3794,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-272",
+   "kind": "decision",
+   "title": "S108 = US-STR01-002: content before the first heading goes to an opening section; content is flagged as doubtful below confidence 0.6",
+   "detail": "Product owner to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "STR",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
