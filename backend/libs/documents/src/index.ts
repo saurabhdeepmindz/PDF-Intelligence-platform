@@ -80,6 +80,8 @@ export { HeadingHierarchyService } from './services/heading-hierarchy.service';
 export type { HeadingView } from './services/heading-hierarchy.service';
 export { SectionAssociationService } from './services/section-association.service';
 export type { SectionView } from './services/section-association.service';
+export { NumberingSequenceService } from './services/numbering-sequence.service';
+export type { NumberingView, NumberedSection } from './services/numbering-sequence.service';
 export { PluggableOcrEnginesService } from './services/pluggable-ocr-engines.service';
 export type { EngineView, EngineTested, OcrEnginePrefsPort } from './services/pluggable-ocr-engines.service';
 export { PrismaPluggableOcrEnginesRepository } from './repositories/pluggable-ocr-engines';

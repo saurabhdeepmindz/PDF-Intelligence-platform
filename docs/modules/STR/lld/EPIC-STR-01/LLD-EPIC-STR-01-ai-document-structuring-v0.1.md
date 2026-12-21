@@ -559,3 +559,12 @@ Story US-STR01-002 added the association policy and its service.
 |---|---|---|
 | structuring/section-association | Sections, order, opening section, nesting, flags | AC-STR-05, AC-STR-06, AC-STR-07, AC-STR-08 |
 | services/section-association.service | Reads the layout, finds headings, associates content | AC-STR-05 |
+
+### 6.3.1 Release R51, Sprint S109; 14 Dec 2026
+
+Story US-STR01-003 added the numbering policy and its service.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| structuring/numbering | Printed number, order, gaps, repeats, steps back | AC-STR-09, AC-STR-10, AC-STR-11, AC-STR-12 |
+| services/numbering-sequence.service | Reads the layout and gives the numbered sections | AC-STR-09 |
