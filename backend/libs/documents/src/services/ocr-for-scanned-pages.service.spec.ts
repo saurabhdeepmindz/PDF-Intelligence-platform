@@ -19,6 +19,7 @@
 import { RequestValidator } from '@pdf/security';
 import { NativePdfReader } from '../extraction/native-pdf-reader';
 import { StandInBitmapEngine } from '../ocr/bitmap-engine';
+import { StandInHandwriting } from '../ocr/handwriting';
 import type { OcrEnginePort } from '../ocr/ocr-model';
 import { InMemoryContent } from '../testing/in-memory-content';
 import { FakeJobStart, InMemoryDocuments, InMemoryStorage } from '../testing/in-memory-documents';
@@ -38,7 +39,7 @@ const ADMIN = { userId: 'admin-1', tenantId: 'platform', role: 'A3' };
 const code = (p: Promise<unknown>) => p.then(() => 'OK', (e: Error) => e.message);
 const SCANS: ScanPageSpec[] = [{ lines: [{ x: 30, y: 40, text: 'INVOICE 17' }] }, { text: 'Typed page' }, { lines: [{ x: 30, y: 40, text: 'PAGE THREE' }], flate: true }];
 
-async function build(pages: ScanPageSpec[] = SCANS, engine: OcrEnginePort = new StandInBitmapEngine(), tenantLanguages: string[] = ['en']) {
+async function build(pages: ScanPageSpec[] = SCANS, engine: OcrEnginePort = new StandInBitmapEngine(), tenantLanguages: string[] = ['en'], withHand = false) {
   const docs = new InMemoryDocuments();
   const storage = new InMemoryStorage();
   const written: Record<string, unknown>[] = [];
@@ -49,7 +50,7 @@ async function build(pages: ScanPageSpec[] = SCANS, engine: OcrEnginePort = new 
   const made = await upload.createDocument(TA, { fields: { title: 'Scan' }, file: { name: 's.pdf', contentType: 'application/pdf', bytes: buildScanPdf(pages) } });
   const text = new TextExtractionService(new InMemoryContent(), docs, storage, new NativePdfReader(), { statusOf: async () => 'active' }, new RequestValidator(), audit);
   const results = new InMemoryOcrResults();
-  return { service: new OcrForScannedPagesService(text, results, docs, storage, engine, { of: async () => ({ languages: tenantLanguages }) }, audit), id: made.document.id, written, results };
+  return { service: new OcrForScannedPagesService(text, results, docs, storage, engine, { of: async () => ({ languages: tenantLanguages }) }, audit, withHand ? new StandInHandwriting(engine) : undefined), id: made.document.id, written, results };
 }
 
 describe('getContentOcr (API-CNT-08)', () => {
@@ -210,5 +211,44 @@ describe('getContentOcr (API-CNT-08)', () => {
     expect(await code(s.service.getContentOcr(TA, { document_id: 'x' }, {}))).toBe('VALIDATION_FAILED');
     expect(await code(s.service.getContentOcr(TA, { document_id: s.id }, { extra: 1 }))).toBe('VALIDATION_FAILED');
     expect(s.results.rows.size).toBe(0);
+  });
+});
+
+describe('handwriting and signatures on API-CNT-08 (US-OCR01-007)', () => {
+  const NOTE: ScanPageSpec[] = [{ lines: [{ x: 30, y: 40, text: 'COLD DOWN' }, { x: 200, y: 300, text: 'LOW', lean: 0.25 }], scribbles: [{ x: 300, y: 600, width: 180, height: 50 }] }, { lines: [{ x: 30, y: 40, text: 'DOWN' }] }];
+  const ON = { handwriting: 'on', cleanup: 'none' };
+  it('marks handwritten words as handwritten and printed words as printed, each with place and confidence (AC-OCR-24, AC-OCR-26)', async () => {
+    const s = await build(NOTE, new StandInBitmapEngine(), ['en'], true);
+    const r = await s.service.getContentOcr(TA, { document_id: s.id }, ON);
+    expect(r.pages[0].words.map((w) => [w.text, w.kind])).toEqual([['COLD', 'printed'], ['DOWN', 'printed'], ['LOW', 'handwritten']]);
+    expect(r.pages[0].words[2].confidence).toBeGreaterThanOrEqual(0.85);
+    expect(r.pages[0].words[2].bbox.y).toBeGreaterThan(280);
+    expect(r.settings.handwriting).toBe('stand-in-handwriting-1');
+  });
+  it('reports where a signature sits and only that (AC-OCR-25, AC-OCR-27)', async () => {
+    const s = await build(NOTE, new StandInBitmapEngine(), ['en'], true);
+    const r = await s.service.getContentOcr(TA, { document_id: s.id }, ON);
+    expect(r.pages[0].signatures).toHaveLength(1);
+    expect(Object.keys(r.pages[0].signatures?.[0] ?? {})).toEqual(['bbox']);
+    expect(r.pages[0].signatures?.[0].bbox.y).toBeGreaterThan(550);
+    expect(r.pages[1].signatures).toEqual([]);
+  });
+  it('does not look for handwriting unless asked, and says nothing about signatures then', async () => {
+    const s = await build(NOTE, new StandInBitmapEngine(), ['en'], true);
+    const r = await s.service.getContentOcr(TA, { document_id: s.id }, { cleanup: 'none' });
+    expect(r.pages[0].signatures).toBeUndefined();
+    expect(r.pages[0].words.every((w) => w.kind === 'printed')).toBe(true);
+    expect(r.settings.handwriting).toBe('off');
+  });
+  it('refuses the request when no handwriting engine is active, naming the field', async () => {
+    const s = await build(NOTE);
+    const e = await s.service.getContentOcr(TA, { document_id: s.id }, ON).then(() => undefined, (x: { message: string; fields: Array<{ field: string }> }) => x);
+    expect(e).toMatchObject({ message: 'VALIDATION_FAILED', fields: [{ field: 'handwriting' }] });
+  });
+  it('lists a page that has a signature and no words as recognised, with no mean confidence', async () => {
+    const s = await build([{ scribbles: [{ x: 100, y: 100, width: 200, height: 50 }] }], new StandInBitmapEngine(), ['en'], true);
+    const r = await s.service.getContentOcr(TA, { document_id: s.id }, ON);
+    expect(r.pages[0]).toMatchObject({ status: 'recognised', meanConfidence: null, words: [] });
+    expect(r.pages[0].signatures).toHaveLength(1);
   });
 });

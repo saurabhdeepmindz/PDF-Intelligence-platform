@@ -539,3 +539,12 @@ Story US-OCR01-006 added the writer of the text layer and the rule that stores i
 |---|---|---|
 | ocr/searchable-pdf | Invisible text layer by an update at the end of the file | AC-OCR-19, AC-OCR-20, AC-OCR-22 |
 | services/searchable-pdf.service | New version linked to the original | AC-OCR-21 |
+
+### 6.7.1 Release R49, Sprint S103; 14 Dec 2026
+
+Story US-OCR01-007 added the handwriting engine port and stand-in, the option handwriting on API-CNT-08, the word kind and the signatures of a page.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| ocr/handwriting | Handwriting engine port, stand-in, signatures by place | AC-OCR-24, AC-OCR-25, AC-OCR-26, AC-OCR-27 |
+| services/ocr-for-scanned-pages.service | Print first, then handwriting on the rest | AC-OCR-24, AC-OCR-26 |

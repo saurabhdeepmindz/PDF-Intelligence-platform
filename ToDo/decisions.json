@@ -3682,6 +3682,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-264",
+   "kind": "decision",
+   "title": "S103 = US-OCR01-007: handwriting is off unless the request says handwriting=on; handwritten words are marked kind=handwritten; signatures are reported by place only",
+   "detail": "Additive query option and fields on API-CNT-08; Product owner to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "OCR",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

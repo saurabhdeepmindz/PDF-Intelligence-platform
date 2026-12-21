@@ -8,6 +8,7 @@
 @ac      AC-OCR-01, AC-OCR-02, AC-OCR-03, AC-OCR-04, AC-OCR-05, AC-SEC-OCR-01, AC-SEC-OCR-02, AC-SEC-OCR-03, AC-SEC-OCR-04
 @subtask ST-OCR01-002-BE-01
 """
+import math
 import zlib
 
 from test_documents_merge_split_api import make
@@ -33,9 +34,30 @@ GLYPHS = {
 }
 
 
-def picture(text, x=30, y=40, scale=3, w=600, h=800, specks=0, dim=False, upside_down=False):
-    """Grey levels of one line of text in the test typeface (0 black, 255 white); optionally speckled, dim or turned half way."""
+def picture(text, x=30, y=40, scale=3, w=600, h=800, specks=0, dim=False, upside_down=False, leaned=(), scribbles=()):
+    """Grey levels of one line of text in the test typeface (0 black, 255 white); optionally speckled, dim or turned half way.
+    `leaned` is a list of (text, x, y, lean) lines written slanted like handwriting; `scribbles` a list of (x, y, width, height) zigzags like a signature."""
     px = bytearray(b"\xff" * (w * h))
+    shift = lambda lean, row: math.floor(lean * (row - h / 2) + 0.5)
+    for word, wx, wy, lean in leaned:
+        for k, ch in enumerate(word):
+            for r, grow in enumerate(GLYPHS[ch]):
+                for c, cell in enumerate(grow):
+                    if cell == "1":
+                        for j in range(scale):
+                            row = wy + r * scale + j
+                            dx = shift(lean, row) - shift(lean, wy + 7 * scale - 1)
+                            for i in range(scale):
+                                px[row * w + wx + (k * 6 + c) * scale + i - dx] = 0
+    for bx, by, bw, bh in scribbles:
+        for i in range(41):
+            x0, y0 = bx + round(bw * i / 40), by + (bh - 3 if i % 2 else 0)
+            x1, y1 = bx + round(bw * (i + 1) / 40), by + (bh - 3 if (i + 1) % 2 else 0)
+            for t in range(21):
+                sx, sy = round(x0 + (x1 - x0) * t / 20), round(y0 + (y1 - y0) * t / 20)
+                for j in range(3):
+                    for k in range(3):
+                        px[(sy + j) * w + sx + k] = 0
     for k, ch in enumerate(text):
         if ch == " ":
             continue

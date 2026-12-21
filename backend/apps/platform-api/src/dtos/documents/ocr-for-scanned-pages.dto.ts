@@ -24,7 +24,8 @@ export class OcrForScannedPagesDto {
       document_id: v.documentId, version: v.version, engine: v.engine, settings: v.settings, routing: { mode: v.routing.mode, forced_pages: v.routing.forcedPages }, position_unit: 'pt', position_origin: 'top-left', page_count: v.pageCount, recognised_at: v.recognisedAt.toISOString(),
       pages: v.pages.map((p) => ({
         page: p.page, width: p.width, height: p.height, status: p.status, source: p.source, cleanup: p.cleanup, languages: p.languages, reason: p.reason, engine: p.engine, settings: p.settings, mean_confidence: p.meanConfidence,
-        words: p.words.map((w) => ({ text: w.text, confidence: w.confidence, language: w.language ?? null, bbox: w.bbox })),
+        signatures: p.signatures ? p.signatures.map((s) => ({ bbox: s.bbox })) : null, signature_present: p.signatures ? p.signatures.length > 0 : null,
+        words: p.words.map((w) => ({ text: w.text, confidence: w.confidence, kind: w.kind ?? 'printed', language: w.language ?? null, bbox: w.bbox })),
       })),
     };
   }
