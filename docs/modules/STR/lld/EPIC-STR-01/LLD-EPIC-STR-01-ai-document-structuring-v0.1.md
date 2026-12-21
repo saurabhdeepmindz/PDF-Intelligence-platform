@@ -542,3 +542,11 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+### 6.1.1 Release R50, Sprint S107; 14 Dec 2026
+
+Story US-STR01-001 added the heading detection policy and its service.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| structuring/heading-hierarchy | Headings, levels, title, one-section note | AC-STR-01, AC-STR-02, AC-STR-03, AC-STR-04 |
+| services/heading-hierarchy.service | Reads the layout of one document and applies the policy | AC-STR-01 |

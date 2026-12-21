@@ -10,12 +10,12 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 4) |
 | User stories in the plan | 263 |
-| User stories built | 113 |
-| User stories pending | 150 |
+| User stories built | 114 |
+| User stories pending | 149 |
 | Releases cut so far | 50 (R1 to R50) |
-| Sprints built so far | 105 (S01 to S106) |
+| Sprints built so far | 106 (S01 to S107) |
 | Stories per release so far | 2.3 |
-| Releases still to come (estimate) | about 67 at the same pace |
+| Releases still to come (estimate) | about 66 at the same pace |
 
 The estimate is stories pending divided by the pace so far. It is a guide, not a plan: security packs and client screens (built last) change the pace. Two sprints make a release.
 
@@ -38,7 +38,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 13 | DOC | 11 | 9 | 2 | 81% (In progress) | R41 to R43 | US-DOC01-001 Documents screen (screens last) |
 | 14 | EXT | 10 | 10 | 0 | 100% (Complete) | R44 to R47 | - |
 | 15 | OCR | 10 | 9 | 1 | 90% (In progress) | R47 to R50 | US-OCR01-001 Engines and Storage screen (screens last) |
-| 16 | STR | 12 | 0 | 12 | 0% (Not started) | - | US-STR01-001 Heading & hierarchy detection: platform rules |
+| 16 | STR | 12 | 1 | 11 | 8% (In progress) | R50 to R50 | US-STR01-002 Content-to-section association: platform rules |
 | 17 | RCH | 8 | 0 | 8 | 0% (Not started) | - | US-RCH01-001 Table detection & extraction: server rules |
 | 18 | INS | 11 | 0 | 11 | 0% (Not started) | - | US-INS01-001 Document classification: server rules |
 | 19 | SRC | 7 | 0 | 7 | 0% (Not started) | - | US-SRC01-001 Full-text search: server rules |
@@ -104,7 +104,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R47 | S97, S98, S99 | US-EXT01-010; US-OCR01-002; US-OCR01-003 |
 | R48 | S100, S101, S102 | US-OCR01-004; US-OCR01-005; US-OCR01-006 |
 | R49 | S103, S104, S105 | US-OCR01-007; US-OCR01-008; US-OCR01-009 |
-| R50 | S106 | US-OCR01-010 |
+| R50 | S106, S107 | US-OCR01-010; US-STR01-001 |
 
 ## 4. User stories still to build
 
@@ -208,11 +208,10 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 |---|---|---|
 | US-OCR01-001 | Engines and Storage screen | FE |
 
-### STR (12 pending)
+### STR (11 pending)
 
 | Story | Name | Kind |
 |---|---|---|
-| US-STR01-001 | Heading & hierarchy detection: platform rules | BE |
 | US-STR01-002 | Content-to-section association: platform rules | BE |
 | US-STR01-003 | Numbering & sequence preservation: platform rules | BE |
 | US-STR01-004 | Hybrid rule + AI approach: platform rules | BE |

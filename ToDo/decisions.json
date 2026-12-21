@@ -3780,6 +3780,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-271",
+   "kind": "decision",
+   "title": "S107 = US-STR01-001: the level of a heading comes from the bookmarks or tags of the file, else its number, else its looks; a document with no headings is one section with a note",
+   "detail": "Product owner to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "STR",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
