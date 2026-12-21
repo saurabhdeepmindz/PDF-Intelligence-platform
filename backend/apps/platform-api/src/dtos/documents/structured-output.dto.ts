@@ -22,7 +22,7 @@
  */
 
 
-import type { CanonicalDocument, StructureAnswer } from '@pdf/documents';
+import type { CanonicalDocument, RegenerateAccepted, StructureAnswer } from '@pdf/documents';
 
 const point = (b: { x: number; y: number; width: number; height: number }) => ({ x: b.x, y: b.y, width: b.width, height: b.height });
 
@@ -55,10 +55,16 @@ const review = (r: StructureAnswer['review']): Record<string, unknown> => ({
   flags: r.flags.map((f) => ({ flag_id: f.flagId, kind: f.kind, node_id: f.nodeId, what: f.what, page: f.page, bbox: f.bbox ? point(f.bbox) : null, confidence: f.confidence })),
 });
 
+const generated = (g: StructureAnswer['generated']): Record<string, unknown> | null => (g ? { structure_version: g.number, requested_by: g.requestedBy, scope: g.scope.kind, from_page: g.scope.fromPage, to_page: g.scope.toPage, section_id: g.scope.sectionId, profile: g.profile, model: g.model, created_at: g.createdAt.toISOString() } : null);
+
 export class StructuredOutputDto {
+  static toAccepted(a: RegenerateAccepted): Record<string, unknown> {
+    return { job_id: a.jobId, state: a.state, structure_version: a.structureVersion, scope: a.scope.kind, from_page: a.scope.fromPage, to_page: a.scope.toPage, section_id: a.scope.sectionId, model: a.model };
+  }
+
   static toStructure(a: StructureAnswer): Record<string, unknown> {
     const d = a.document;
-    if (a.content !== null) return { format: a.format, schema_version: a.schemaVersion, document_id: d.document.id, version: d.document.version, content: a.content, validation: validation(a.validation), review: review(a.review) };
-    return { format: a.format, schema_version: a.schemaVersion, ...document(d), validation: validation(a.validation), review: review(a.review) };
+    if (a.content !== null) return { format: a.format, schema_version: a.schemaVersion, document_id: d.document.id, version: d.document.version, content: a.content, generated: generated(a.generated), validation: validation(a.validation), review: review(a.review) };
+    return { format: a.format, schema_version: a.schemaVersion, ...document(d), generated: generated(a.generated), validation: validation(a.validation), review: review(a.review) };
   }
 }

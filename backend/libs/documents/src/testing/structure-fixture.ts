@@ -40,7 +40,7 @@ export const REPORT: PageSpec[] = [
 ];
 
 /** Uploads a real PDF for tenant T1 and returns the layout service that reads it, with the id of the document. */
-export async function build(pages: PageSpec[] = REPORT, options: BuildOptions = {}): Promise<{ layout: LayoutAnalysisService; id: string }> {
+export async function build(pages: PageSpec[] = REPORT, options: BuildOptions = {}): Promise<{ layout: LayoutAnalysisService; id: string; docs: InMemoryDocuments }> {
   const docs = new InMemoryDocuments();
   const storage = new InMemoryStorage();
   const audit = { write: async () => undefined };
@@ -49,5 +49,5 @@ export async function build(pages: PageSpec[] = REPORT, options: BuildOptions = 
   const upload = new SingleFileUploadService(docs, storage, new FakeJobStart(), { statusOf: async () => 'active' }, new RequestValidator(), audit, idempotency as never, settings, new DuplicateDetectionService(docs));
   const made = await upload.createDocument(TA, { fields: { title: 'Report' }, file: { name: 'r.pdf', contentType: 'application/pdf', bytes: buildPdf(pages, options) } });
   const text = new TextExtractionService(new InMemoryContent(), docs, storage, new NativePdfReader(), { statusOf: async () => 'active' }, new RequestValidator(), audit);
-  return { layout: new LayoutAnalysisService(text), id: made.document.id };
+  return { layout: new LayoutAnalysisService(text), id: made.document.id, docs };
 }

@@ -36,6 +36,12 @@ export class PrismaDocumentOperationsRepository implements DocumentOperationsRep
     return r ? row(r) : undefined;
   }
 
+  async settle(tenantId: string, id: string, state: OperationRow['state'], resultIds: string[] = []): Promise<OperationRow | undefined> {
+    if (!UUID.test(id)) return undefined;
+    const done = await this.db.documentOperation.updateMany({ where: { id, tenantId }, data: { state, resultIds } });
+    return done.count ? this.find(tenantId, id) : undefined;
+  }
+
   async findRender(tenantId: string, sourceId: string, key: string): Promise<OperationRow | undefined> {
     if (!UUID.test(sourceId)) return undefined;
     const r = await this.db.documentOperation.findFirst({ where: { tenantId, kind: 'render', sourceIds: { has: sourceId }, state: { notIn: ['failed', 'cancelled'] }, params: { path: ['render_key'], equals: key } }, orderBy: { createdAt: 'desc' } });

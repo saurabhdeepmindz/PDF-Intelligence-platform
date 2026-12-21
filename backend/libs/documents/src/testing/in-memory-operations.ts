@@ -29,6 +29,12 @@ export class InMemoryOperations implements DocumentOperationsRepository {
     const r = this.rows.find((x) => x.id === id && x.tenantId === tenantId);
     return r ? { ...r } : undefined;
   }
+  async settle(tenantId: string, id: string, state: OperationRow['state'], resultIds: string[] = []): Promise<OperationRow | undefined> {
+    const r = this.rows.find((x) => x.id === id && x.tenantId === tenantId);
+    if (!r) return undefined;
+    r.state = state; r.resultIds = resultIds;
+    return { ...r };
+  }
   async findRender(tenantId: string, sourceId: string, key: string): Promise<OperationRow | undefined> {
     const r = [...this.rows].reverse().find((x) => x.tenantId === tenantId && x.kind === 'render' && x.sourceIds.includes(sourceId) && !['failed', 'cancelled'].includes(x.state) && x.params.render_key === key);
     return r ? { ...r } : undefined;

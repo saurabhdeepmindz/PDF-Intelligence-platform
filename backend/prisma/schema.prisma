@@ -57,6 +57,7 @@ model Tenant {
   documentVersions        DocumentVersion[]
   extractedContent        ExtractedContent[]
   ocrResults              OcrResult[]
+  structureVersions       StructureVersion[]
   documentLifecycleEvents DocumentLifecycleEvent[]
   documentUploads         DocumentUpload[]
   prompts                 Prompt[]
@@ -715,6 +716,7 @@ model Document {
   versions             DocumentVersion[]
   extractedContent     ExtractedContent[]
   ocrResults           OcrResult[]
+  structureVersions    StructureVersion[]
   lifecycleEvents      DocumentLifecycleEvent[]
 
   @@index([tenantId, createdAt, id])
@@ -922,4 +924,26 @@ model OcrEngine {
   updatedAt       DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
 
   @@map("ocr_engines")
+}
+
+/// US-STR01-009: one built structure of a document (canonical document, checks and review), kept as a numbered version so it can be compared or restored.
+model StructureVersion {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId    String   @map("tenant_id") @db.Uuid
+  documentId  String   @map("document_id") @db.Uuid
+  docVersion  Int      @map("doc_version")
+  number      Int
+  scope       Json
+  profile     String?
+  model       String
+  requestedBy String   @map("requested_by")
+  operationId String   @map("operation_id") @db.Uuid
+  result      Json
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  document    Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, docVersion, number])
+  @@index([tenantId, documentId])
+  @@map("structure_versions")
 }

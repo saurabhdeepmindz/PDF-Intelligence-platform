@@ -54,9 +54,15 @@
      "string (query)",
      "No",
      "The schema version wanted (1.0 is on offer; the latest is used when it is left out). A version that is not on offer answers 422 VALIDATION_FAILED naming schema_version. An older version stays on offer for an agreed period (Suggested: 12 months) after a new one is published."
+    ],
+    [
+     "structure_version",
+     "string (query)",
+     "No",
+     "The number of a kept build of the structure of this version of the document; default is the last one. An unknown number answers 404 NOT_FOUND."
     ]
    ],
-   "response": "200 OK. data (format json): format, schema_version, document {document_id, version, title, page_count}, notes, sections [section_id, parent_id, level (0 = opening section), number {printed, label, keyword} or null, title, heading {block_id, text, page, bbox, source, origin, confidence} or null, children, blocks [block_id, type, text, page, bbox, order, confidence, needs_review, reason]], numbering_observations [kind gap|repeat|out_of_order, block_id, printed, expected, message], processing {ai {model, asked, changed, skipped, limit, failed}, chunks {count, retried, failures}, flag_below, flagged}. Format markdown or html: data holds format, schema_version, document_id, version and content. Every answer also holds validation {status valid|needs_review, attempts, reason, checks [attempt, check schema|source, passed, problems [where, problem]]}. Each section also holds confidence. Every answer holds review {required, reason, threshold, node_count, flag_count, truncated, flags [flag_id, kind heading|content|numbering|validation, node_id, what, page, bbox, confidence]}.",
+   "response": "200 OK. data (format json): format, schema_version, document {document_id, version, title, page_count}, notes, sections [section_id, parent_id, level (0 = opening section), number {printed, label, keyword} or null, title, heading {block_id, text, page, bbox, source, origin, confidence} or null, children, blocks [block_id, type, text, page, bbox, order, confidence, needs_review, reason]], numbering_observations [kind gap|repeat|out_of_order, block_id, printed, expected, message], processing {ai {model, asked, changed, skipped, limit, failed}, chunks {count, retried, failures}, flag_below, flagged}. Format markdown or html: data holds format, schema_version, document_id, version and content. Every answer also holds validation {status valid|needs_review, attempts, reason, checks [attempt, check schema|source, passed, problems [where, problem]]}. Each section also holds confidence. Every answer holds review {required, reason, threshold, node_count, flag_count, truncated, flags [flag_id, kind heading|content|numbering|validation, node_id, what, page, bbox, confidence]}. Every answer also holds generated: null, or structure_version, requested_by, scope, from_page, to_page, section_id, profile, model, created_at of the kept build it comes from.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -106,13 +112,31 @@
      "A repeat of the same write with the same key returns the first result (FR-151)."
     ],
     [
-     "body",
-     "object",
-     "Yes",
-     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+     "pages",
+     "string (body)",
+     "No",
+     "A page or a range of pages to build again, such as 4 or 3-5. Not together with section_id."
+    ],
+    [
+     "section_id",
+     "string (body)",
+     "No",
+     "A section of the last build to build again, such as s2. Not together with pages. A section that is not in the last build answers 422 VALIDATION_FAILED naming section_id."
+    ],
+    [
+     "profile",
+     "string (body)",
+     "No",
+     "A processing profile code to build with."
+    ],
+    [
+     "model",
+     "string (body)",
+     "No",
+     "rules (no model) or stand-in-structure-1; default is the platform model."
     ]
    ],
-   "response": "202 Accepted. A job was started; follow it with the job reference. Body: the standard envelope with data and meta.",
+   "response": "202 Accepted. data: job_id, state (completed or failed; the platform does the work at once until workers are built), structure_version (the number of the build kept), scope (all, pages or section), from_page, to_page, section_id, model.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -128,6 +152,10 @@
     ],
     [
      "VALIDATION_FAILED (422)",
+     "A body value is wrong, or pages and section_id are both given"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
      "A field is missing, has the wrong type, length or format"
     ],
     [
@@ -139,7 +167,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": "Detailed in S115 (R53). Called by consuming applications and the SDK; no screen story of this epic uses it. Every build is kept as a numbered version; parts outside the range stay as the last build had them. Comparing and restoring builds have no route yet (Pending).",
    "internal": true
   }
  ],

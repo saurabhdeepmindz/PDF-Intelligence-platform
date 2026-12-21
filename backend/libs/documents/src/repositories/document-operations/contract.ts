@@ -16,7 +16,7 @@
  */
 
 
-export const OPERATION_KINDS = ['merge', 'split', 'pages', 'compress', 'watermark', 'protect', 'outline', 'flatten', 'pdfa', 'render'] as const;
+export const OPERATION_KINDS = ['merge', 'split', 'pages', 'compress', 'watermark', 'protect', 'outline', 'flatten', 'pdfa', 'render', 'structure'] as const;
 export type OperationKind = (typeof OPERATION_KINDS)[number];
 export interface OperationRow { id: string; tenantId: string; kind: OperationKind; sourceIds: string[]; params: Record<string, unknown>; state: 'queued' | 'running' | 'completed' | 'failed' | 'cancelled'; resultIds: string[]; requestedBy: string; createdAt: Date }
 export interface NewOperation { id: string; tenantId: string; kind: OperationKind; sourceIds: string[]; params: Record<string, unknown>; requestedBy: string }
@@ -28,4 +28,6 @@ export interface DocumentOperationsRepository {
   find(tenantId: string, id: string): Promise<OperationRow | undefined>;
   /** The latest request of this tenant for the same picture settings of one document that has not failed or been cancelled (the pictures are reused). */
   findRender(tenantId: string, sourceId: string, key: string): Promise<OperationRow | undefined>;
+  /** Moves a request of this tenant to a new state (the worker, or the platform when it does the work at once); nothing happens for another tenant's request. */
+  settle(tenantId: string, id: string, state: OperationRow['state'], resultIds?: string[]): Promise<OperationRow | undefined>;
 }

@@ -3892,6 +3892,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-279",
+   "kind": "decision",
+   "title": "S115 = US-STR01-009: every build is kept as a numbered version; the platform does the build at once until workers exist; a range keeps the headings outside it as they were",
+   "detail": "Additive route and fields; Product owner to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "STR",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-280",
+   "kind": "decision",
+   "title": "S115: routes and rights to compare two builds and to restore an earlier build (suggested GET .../content/structure/versions and POST .../content/structure/restore)",
+   "detail": "The story keeps the builds so they can be compared or restored but names no route; Product owner to decide",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "STR",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

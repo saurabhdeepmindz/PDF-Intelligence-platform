@@ -614,3 +614,13 @@ Story US-STR01-008 added the confidence per section and the review part of API-C
 |---|---|---|
 | structuring/review-flags | Flags, threshold, many-flags rule | AC-STR-29, AC-STR-30, AC-STR-31, AC-STR-32 |
 | services/structured-output.service | Adds the review to every answer | AC-STR-30 |
+
+### 6.9.1 Release R53, Sprint S115; 14 Dec 2026
+
+Story US-STR01-009 added the re-generation, the kept builds and the route API-CNT-07.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| structuring/regeneration | Page ranges, section pages, only the range from the new build | AC-STR-33, AC-STR-34 |
+| services/structure-regeneration.service | Request, job, build, kept version, who/range/model | AC-STR-33, AC-STR-35, AC-STR-36 |
+| repositories/structure-versions | Numbered builds of a document | AC-STR-35 |

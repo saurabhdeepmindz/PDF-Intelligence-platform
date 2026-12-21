@@ -22,7 +22,7 @@
  */
 
 
-import type { StructuredOutputService } from '@pdf/documents';
+import type { StructureRegenerationService, StructuredOutputService } from '@pdf/documents';
 import type { Caller } from '@pdf/tenancy';
 import type { Session } from '../../guards/access.guard';
 import { StructuredOutputDto as Dto } from '../../dtos/documents/structured-output.dto';
@@ -31,11 +31,16 @@ import type { ApiAnswer, ApiCall } from '../../http/api-failure';
 import type { GuardPort } from '../tenancy/tenant-level-configuration.controller';
 
 export class StructuredOutputController {
-  constructor(private readonly guard: GuardPort, private readonly service: StructuredOutputService) {}
+  constructor(private readonly guard: GuardPort, private readonly service: StructuredOutputService, private readonly regeneration: StructureRegenerationService) {}
 
   /** GET /api/v1/documents/{document_id}/content/structure (API-CNT-06), right documents:read. */
   getContentStructure(call: ApiCall): Promise<ApiAnswer> {
     return this.run(call, 'documents:read', async (who) => ({ status: 200, body: { data: Dto.toStructure(await this.service.getContentStructure(who, call.params, call.query)) } }));
+  }
+
+  /** POST /api/v1/documents/{document_id}/content/structure/regenerate (API-CNT-07), right documents:update. Answers 202 with the job. */
+  regenerateStructure(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'documents:update', async (who) => ({ status: 202, body: { data: Dto.toAccepted(await this.regeneration.regenerate(who, call.params?.document_id ?? '', call.body, call.idempotencyKey)) } }));
   }
 
   private async run(call: ApiCall, permission: string, act: (who: Caller) => Promise<ApiAnswer>): Promise<ApiAnswer> {
