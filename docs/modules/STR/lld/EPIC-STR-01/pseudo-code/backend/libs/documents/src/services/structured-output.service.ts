@@ -34,6 +34,7 @@ import { MAX_ATTEMPTS } from '../structuring/output-validation';
 import type { Validation } from '../structuring/output-validation';
 import { reviewOf } from '../structuring/review-flags';
 import type { Review } from '../structuring/review-flags';
+import type { Lesson } from '../structuring/learning';
 import type { Scope } from '../structuring/regeneration';
 import { DOUBTFUL_BELOW } from '../structuring/section-association';
 import type { StructureVersionsRepository } from '../repositories/structure-versions';
@@ -42,7 +43,9 @@ import type { LargeDocumentService } from './large-document.service';
 import type { LayoutAnalysisService } from './layout-analysis.service';
 
 /** The settings of a tenant that shape the structure: the AI limit per document, the chunks, and the confidence (percent) below which content is flagged. */
-export interface StructureSettings { of(tenantId: string): Promise<{ aiLimit: number; chunks: ChunkSettings; flagBelowPercent: number }> }
+export interface StructureSettings { of(tenantId: string): Promise<{ aiLimit: number; chunks: ChunkSettings; flagBelowPercent: number; learning?: boolean }> }
+/** What a tenant's reviewers taught, for a kind of document (or none). */
+export interface LessonsPort { forDocType(tenantId: string, docType: string | null): Promise<Lesson[]> }
 export const DEFAULT_STRUCTURE_SETTINGS = { aiLimit: DEFAULT_AI_LIMIT, chunks: DEFAULT_CHUNKS, flagBelowPercent: Math.round(DOUBTFUL_BELOW * 100) };
 export const STRUCTURE_QUERY: Readonly<Record<string, FieldRule>> = {
   format: { type: 'string', min: 1, max: 10, pattern: /^(json|markdown|html)$/, optional: true },
@@ -70,6 +73,7 @@ export class StructuredOutputService {
     private readonly settings: StructureSettings = { of: async () => DEFAULT_STRUCTURE_SETTINGS },
     private readonly attempts: number = MAX_ATTEMPTS,
     private readonly versions: Pick<StructureVersionsRepository, 'latest' | 'find'> | null = null,
+    private readonly lessons: LessonsPort | null = null,
   ) {}
 
   /** @contract API-CNT-06 @ac AC-STR-21, AC-STR-22, AC-STR-23, AC-STR-24 */
@@ -80,7 +84,9 @@ export class StructuredOutputService {
     const format = (FORMATS as readonly string[]).includes(q.format ?? '') ? (q.format as Format) : 'json';
     const kept = this.versions ? (q.structure_version ? await this.versions.find(caller.tenantId, l.documentId, l.version, Number(q.structure_version)) : await this.versions.latest(caller.tenantId, l.documentId, l.version)) : undefined;
     if (q.structure_version && !kept) throw new Error('NOT_FOUND');
-    const built = kept ? kept.result : await buildStructure(l, { large: this.large, ...(await this.settings.of(caller.tenantId)), attempts: this.attempts });
+    const s = kept ? null : await this.settings.of(caller.tenantId);
+    const taught = s && this.lessons && s.learning !== false ? await this.lessons.forDocType(caller.tenantId, null) : [];
+    const built = kept ? kept.result : await buildStructure(l, { large: this.large, ...(s as NonNullable<typeof s>), attempts: this.attempts, lessons: taught });
     const generated: Generated | null = kept ? { number: kept.number, requestedBy: kept.requestedBy, scope: kept.scope, profile: kept.profile, model: kept.model, createdAt: kept.createdAt } : null;
     const document = built.document;
     return { format, schemaVersion: version, document, validation: built.validation, review: built.review, generated, content: format === 'markdown' ? toMarkdown(document) : format === 'html' ? toHtml(document) : null };

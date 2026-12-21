@@ -3948,6 +3948,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-283",
+   "kind": "decision",
+   "title": "S117 = US-STR01-011: a lesson is the shape of the corrected text, per tenant (and kind of document), learning on by default and switchable",
+   "detail": "Product owner to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "STR",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-284",
+   "kind": "decision",
+   "title": "S117: route and rights to teach a correction and to list and remove lessons (suggested POST/GET/DELETE /api/v1/structure/lessons, tenant administrator and reviewers) and the console screen",
+   "detail": "The story describes corrections but names no route; Product owner to decide",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "STR, REV, ADM",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

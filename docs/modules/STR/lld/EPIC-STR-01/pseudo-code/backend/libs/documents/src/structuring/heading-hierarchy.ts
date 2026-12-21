@@ -26,7 +26,7 @@ import type { BoundingBox } from '../extraction/content-model';
 import type { OutlineInfo } from '../extraction/content-model';
 import type { LaidBlock, LaidPage } from '../extraction/layout-analysis.policy';
 
-export type HeadingSource = 'bookmark' | 'tag' | 'numbering' | 'style' | 'profile';
+export type HeadingSource = 'bookmark' | 'tag' | 'numbering' | 'style' | 'profile' | 'learned';
 export type Origin = 'rules' | 'ai';
 export interface Heading { id: string; text: string; level: number; page: number; bbox: BoundingBox; source: HeadingSource; number: string | null; confidence: number; origin?: Origin }
 export interface DocumentTitle { id: string; text: string; page: number; bbox: BoundingBox }

@@ -4,7 +4,7 @@ Built 2026-12-22 by `build_rtm.py` v1.1 (skill maintain-rtm). Do not edit by han
 
 ## Summary
 
-**52 rows: 45 Done - no workflow test, 7 In progress · open defects: 4 S3, 1 S4.** LLD used: `LLD-EPIC-STR-01-ai-document-structuring-v0.1.md`.
+**52 rows: 49 Done - no workflow test, 3 In progress · open defects: 4 S3, 1 S4.** LLD used: `LLD-EPIC-STR-01-ai-document-structuring-v0.1.md`.
 
 ## How to read
 
@@ -62,10 +62,10 @@ One row per FRD requirement and story. Status: Done, Done - no workflow test, In
 | FR-067.2 |  |  | EPIC-STR-01 | W9 |  | US-STR01-010 | BE | STR01-010-A01, STR01-010-A02, STR01-010-A03, STR01-010-A04 | - | LLD-EPIC-STR-01-ai-document-structuring-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-STR01-010-BE-01, ST-STR01-010-BE-02, ST-STR01-010-BE-03 | TC-STR01-010-P01, TC-STR01-010-P02, TC-STR01-010-P03, TC-STR01-010-P04 |  |  |  | R53 | S116 | ../../../releases/R53/sprints/S116/test-results/summary.md |  |  | Done - no workflow test |
 | FR-067.3 |  |  | EPIC-STR-01 | W9 |  | US-STR01-010 | BE | STR01-010-A01, STR01-010-A02, STR01-010-A03, STR01-010-A04 | - | LLD-EPIC-STR-01-ai-document-structuring-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-STR01-010-BE-01, ST-STR01-010-BE-02, ST-STR01-010-BE-03 | TC-STR01-010-P01, TC-STR01-010-P02, TC-STR01-010-P03, TC-STR01-010-P04 |  |  |  | R53 | S116 | ../../../releases/R53/sprints/S116/test-results/summary.md |  |  | Done - no workflow test |
 | FR-067.4 |  |  | EPIC-STR-01 | W9 |  | US-STR01-010 | BE | STR01-010-A01, STR01-010-A02, STR01-010-A03, STR01-010-A04 | - | LLD-EPIC-STR-01-ai-document-structuring-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-STR01-010-BE-01, ST-STR01-010-BE-02, ST-STR01-010-BE-03 | TC-STR01-010-P01, TC-STR01-010-P02, TC-STR01-010-P03, TC-STR01-010-P04 |  |  |  | R53 | S116 | ../../../releases/R53/sprints/S116/test-results/summary.md |  |  | Done - no workflow test |
-| FR-068.1 |  |  | EPIC-STR-01 | W9 |  | US-STR01-011 | BE | STR01-011-A01, STR01-011-A02, STR01-011-A03, STR01-011-A04 | - | LLD-EPIC-STR-01-ai-document-structuring-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-STR01-011-BE-01, ST-STR01-011-BE-02, ST-STR01-011-BE-03 | TC-STR01-011-P01, TC-STR01-011-P02, TC-STR01-011-P03, TC-STR01-011-P04 |  |  |  |  |  |  |  |  | In progress |
-| FR-068.2 |  |  | EPIC-STR-01 | W9 |  | US-STR01-011 | BE | STR01-011-A01, STR01-011-A02, STR01-011-A03, STR01-011-A04 | - | LLD-EPIC-STR-01-ai-document-structuring-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-STR01-011-BE-01, ST-STR01-011-BE-02, ST-STR01-011-BE-03 | TC-STR01-011-P01, TC-STR01-011-P02, TC-STR01-011-P03, TC-STR01-011-P04 |  |  |  |  |  |  |  |  | In progress |
-| FR-068.3 |  |  | EPIC-STR-01 | W9 |  | US-STR01-011 | BE | STR01-011-A01, STR01-011-A02, STR01-011-A03, STR01-011-A04 | - | LLD-EPIC-STR-01-ai-document-structuring-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-STR01-011-BE-01, ST-STR01-011-BE-02, ST-STR01-011-BE-03 | TC-STR01-011-P01, TC-STR01-011-P02, TC-STR01-011-P03, TC-STR01-011-P04 |  |  |  |  |  |  |  |  | In progress |
-| FR-068.4 |  |  | EPIC-STR-01 | W9 |  | US-STR01-011 | BE | STR01-011-A01, STR01-011-A02, STR01-011-A03, STR01-011-A04 | - | LLD-EPIC-STR-01-ai-document-structuring-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-STR01-011-BE-01, ST-STR01-011-BE-02, ST-STR01-011-BE-03 | TC-STR01-011-P01, TC-STR01-011-P02, TC-STR01-011-P03, TC-STR01-011-P04 |  |  |  |  |  |  |  |  | In progress |
+| FR-068.1 |  |  | EPIC-STR-01 | W9 |  | US-STR01-011 | BE | STR01-011-A01, STR01-011-A02, STR01-011-A03, STR01-011-A04 | - | LLD-EPIC-STR-01-ai-document-structuring-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-STR01-011-BE-01, ST-STR01-011-BE-02, ST-STR01-011-BE-03 | TC-STR01-011-P01, TC-STR01-011-P02, TC-STR01-011-P03, TC-STR01-011-P04 |  |  |  | R53 | S117 | ../../../releases/R53/sprints/S117/test-results/summary.md |  |  | Done - no workflow test |
+| FR-068.2 |  |  | EPIC-STR-01 | W9 |  | US-STR01-011 | BE | STR01-011-A01, STR01-011-A02, STR01-011-A03, STR01-011-A04 | - | LLD-EPIC-STR-01-ai-document-structuring-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-STR01-011-BE-01, ST-STR01-011-BE-02, ST-STR01-011-BE-03 | TC-STR01-011-P01, TC-STR01-011-P02, TC-STR01-011-P03, TC-STR01-011-P04 |  |  |  | R53 | S117 | ../../../releases/R53/sprints/S117/test-results/summary.md |  |  | Done - no workflow test |
+| FR-068.3 |  |  | EPIC-STR-01 | W9 |  | US-STR01-011 | BE | STR01-011-A01, STR01-011-A02, STR01-011-A03, STR01-011-A04 | - | LLD-EPIC-STR-01-ai-document-structuring-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-STR01-011-BE-01, ST-STR01-011-BE-02, ST-STR01-011-BE-03 | TC-STR01-011-P01, TC-STR01-011-P02, TC-STR01-011-P03, TC-STR01-011-P04 |  |  |  | R53 | S117 | ../../../releases/R53/sprints/S117/test-results/summary.md |  |  | Done - no workflow test |
+| FR-068.4 |  |  | EPIC-STR-01 | W9 |  | US-STR01-011 | BE | STR01-011-A01, STR01-011-A02, STR01-011-A03, STR01-011-A04 | - | LLD-EPIC-STR-01-ai-document-structuring-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-STR01-011-BE-01, ST-STR01-011-BE-02, ST-STR01-011-BE-03 | TC-STR01-011-P01, TC-STR01-011-P02, TC-STR01-011-P03, TC-STR01-011-P04 |  |  |  | R53 | S117 | ../../../releases/R53/sprints/S117/test-results/summary.md |  |  | Done - no workflow test |
 
 ## Gaps
 
@@ -79,10 +79,6 @@ One row per FRD requirement and story. Status: Done, Done - no workflow test, In
 - US-STR01-008: no workflow test (WF-/IT- tag) for workflow W9
 - US-STR01-009: no workflow test (WF-/IT- tag) for workflow W9
 - US-STR01-010: no workflow test (WF-/IT- tag) for workflow W9
-- FR-068.1 / US-STR01-011: no sprint, result
-- FR-068.2 / US-STR01-011: no sprint, result
-- FR-068.3 / US-STR01-011: no sprint, result
-- FR-068.4 / US-STR01-011: no sprint, result
 - US-STR01-011: no workflow test (WF-/IT- tag) for workflow W9
 - FR-058.1 / US-STR01-012: no sprint, result
 - FR-058.2 / US-STR01-012: no sprint, result

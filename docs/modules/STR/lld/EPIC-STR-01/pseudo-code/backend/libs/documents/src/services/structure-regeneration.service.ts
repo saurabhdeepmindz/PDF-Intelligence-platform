@@ -41,7 +41,7 @@ import type { LayoutAnalysisService } from './layout-analysis.service';
 import { OperationSupport } from './operation-support';
 import { buildStructure } from './structure-build';
 import { DEFAULT_STRUCTURE_SETTINGS } from './structured-output.service';
-import type { StructureSettings } from './structured-output.service';
+import type { LessonsPort, StructureSettings } from './structured-output.service';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export interface RegenerateAccepted { jobId: string; state: 'completed' | 'failed'; structureVersion: number | null; scope: Scope; model: string }
@@ -74,6 +74,7 @@ export class StructureRegenerationService {
     private readonly settings: StructureSettings = { of: async () => DEFAULT_STRUCTURE_SETTINGS },
     private readonly attempts: number = MAX_ATTEMPTS,
     private readonly typeProfiles: Pick<StructureProfilesRepository, 'latest'> | null = null,
+    private readonly lessons: LessonsPort | null = null,
   ) {
     this.gate = new OperationSupport(operations, tenants, audit, idempotency);
   }
@@ -107,7 +108,8 @@ export class StructureRegenerationService {
       try {
         const s = await this.settings.of(caller.tenantId);
         const large = new LargeDocumentService(this.layout, this.models[model] ?? null);
-        const built = await buildStructure(layout, { large, ...s, attempts: this.attempts, previous: last?.result.document ?? null, range, typeProfile });
+        const taught = this.lessons && s.learning !== false ? await this.lessons.forDocType(caller.tenantId, typeProfile?.docType ?? null) : [];
+        const built = await buildStructure(layout, { large, ...s, attempts: this.attempts, previous: last?.result.document ?? null, range, typeProfile, lessons: taught });
         const kept = await this.versions.save({ tenantId: caller.tenantId, documentId: doc.id, docVersion: layout.version, scope, profile: ask.profile, model, requestedBy: caller.userId, operationId: job.jobId, result: built });
         await this.operations.settle(caller.tenantId, job.jobId, 'completed');
         return { jobId: job.jobId, state: 'completed' as const, structureVersion: kept.number, scope, model };

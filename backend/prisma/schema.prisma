@@ -59,6 +59,7 @@ model Tenant {
   ocrResults              OcrResult[]
   structureVersions       StructureVersion[]
   structureProfiles       StructureProfile[]
+  structureLessons        StructureLesson[]
   documentLifecycleEvents DocumentLifecycleEvent[]
   documentUploads         DocumentUpload[]
   prompts                 Prompt[]
@@ -965,4 +966,23 @@ model StructureProfile {
   @@unique([tenantId, code, version])
   @@index([tenantId, code])
   @@map("structure_profiles")
+}
+
+/// US-STR01-011: what a tenant's reviewers taught the structuring (a heading, or not a heading, with its level). Used only for the same tenant.
+model StructureLesson {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId   String   @map("tenant_id") @db.Uuid
+  docType    String   @default("") @map("doc_type")
+  key        String
+  verdict    String
+  level      Int      @default(0)
+  times      Int      @default(1)
+  createdBy  String   @map("created_by")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  tenant     Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@unique([tenantId, docType, key])
+  @@index([tenantId])
+  @@map("structure_lessons")
 }

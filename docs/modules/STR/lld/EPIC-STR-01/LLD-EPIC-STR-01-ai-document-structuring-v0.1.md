@@ -634,3 +634,13 @@ Story US-STR01-010 added the type profiles, their versions and their use in a bu
 | structuring/type-profile | Profile checks (plain words), heading words and levels | AC-STR-37, AC-STR-38 |
 | services/structure-profiles.service | Define, get and list a tenant's profiles with audit | AC-STR-37, AC-STR-39, AC-STR-40 |
 | repositories/structure-profiles | Versioned profiles per tenant | AC-STR-39, AC-STR-40 |
+
+### 6.11.1 Release R53, Sprint S117; 14 Dec 2026
+
+Story US-STR01-011 added learning from corrections and its use in a build.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| structuring/learning | Text shape of a correction and applying lessons to found headings | AC-STR-41 |
+| services/structure-learning.service | Teach, list and remove a tenant's lessons with audit | AC-STR-41, AC-STR-42, AC-STR-43, AC-STR-44 |
+| repositories/structure-lessons | Lessons per tenant and kind of document | AC-STR-42, AC-STR-43 |

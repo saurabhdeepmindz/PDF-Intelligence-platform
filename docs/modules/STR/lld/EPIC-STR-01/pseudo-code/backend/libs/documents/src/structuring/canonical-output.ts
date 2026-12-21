@@ -26,6 +26,7 @@ import type { BoundingBox } from '../extraction/content-model';
 import type { ChunkReport } from './chunking';
 import type { HeadingResult, Origin } from './heading-hierarchy';
 import type { AiUse } from './hybrid-structure';
+import type { Influence } from './learning';
 import type { Numbering, Observation } from './numbering';
 import type { Association } from './section-association';
 
@@ -44,9 +45,9 @@ export interface CanonicalDocument {
   notes: string[];
   sections: CanonicalSection[];
   observations: Observation[];
-  processing: { ai: AiUse; chunks: ChunkReport; flagBelow: number; flagged: number; typeProfile: { code: string; version: number; docType: string } | null };
+  processing: { ai: AiUse; chunks: ChunkReport; flagBelow: number; flagged: number; typeProfile: { code: string; version: number; docType: string } | null; learned: Influence[] };
 }
-export interface CanonicalInput { documentId: string; version: number; pageCount: number; fallbackTitle: string | null; found: HeadingResult; association: Association; numbering: Numbering; ai: AiUse; chunks: ChunkReport; flagBelow: number; typeProfile?: { code: string; version: number; docType: string } | null }
+export interface CanonicalInput { documentId: string; version: number; pageCount: number; fallbackTitle: string | null; found: HeadingResult; association: Association; numbering: Numbering; ai: AiUse; chunks: ChunkReport; flagBelow: number; typeProfile?: { code: string; version: number; docType: string } | null; learned?: Influence[] }
 
 /** Joins the stages of the structuring into the canonical document. */
 export function buildCanonical(i: CanonicalInput): CanonicalDocument {
@@ -68,7 +69,7 @@ export function buildCanonical(i: CanonicalInput): CanonicalDocument {
     document: { id: i.documentId, version: i.version, title: i.found.title?.text ?? i.fallbackTitle, pageCount: i.pageCount },
     notes: i.found.note ? [i.found.note] : [],
     sections, observations: i.numbering.observations,
-    processing: { ai: i.ai, chunks: i.chunks, flagBelow: i.flagBelow, flagged: i.association.flagged, typeProfile: i.typeProfile ?? null },
+    processing: { ai: i.ai, chunks: i.chunks, flagBelow: i.flagBelow, flagged: i.association.flagged, typeProfile: i.typeProfile ?? null, learned: i.learned ?? [] },
   };
 }
 

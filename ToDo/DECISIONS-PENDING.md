@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 172 rows (56 pending, 116 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 174 rows (57 pending, 117 suggested).
 
 ## Design decisions
 
@@ -133,6 +133,8 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-280 | S115: routes and rights to compare two builds and to restore an earlier build (suggested GET .../content/structure/versions and POST .../content/structure/restore) | Pending |  |  | G1-09 | Product owner |  |
 | DEC-281 | {blue}S116 = US-STR01-010: a profile is plain heading words with levels (no patterns), versioned per tenant, eight kinds of document{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-282 | S116: route and rights to define, change and read document type profiles (suggested PUT/GET /api/v1/structure/profiles/{code}, tenant administrator) and the console screen for them | Pending |  |  | G1-09 | Product owner |  |
+| DEC-283 | {blue}S117 = US-STR01-011: a lesson is the shape of the corrected text, per tenant (and kind of document), learning on by default and switchable{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-284 | S117: route and rights to teach a correction and to list and remove lessons (suggested POST/GET/DELETE /api/v1/structure/lessons, tenant administrator and reviewers) and the console screen | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

@@ -79,7 +79,7 @@ def test_TC_STR01_006_C05_another_tenant_no_sign_in_the_administrator_and_a_bad_
 def test_TC_STR01_006_C06_the_structuring_settings_of_the_tenant_are_listed_checked_and_used(api):
     t = api.make_tenant()["id"]
     s = api.as_tenant(t, "GET", CURRENT).json()["data"]["settings"]["structure"]
-    assert s == {"ai_limit_per_document": 20, "chunk_pages": 50, "chunk_overlap_pages": 2, "chunk_retries": 2, "flag_below": 60}
+    assert s == {"ai_limit_per_document": 20, "chunk_pages": 50, "chunk_overlap_pages": 2, "chunk_retries": 2, "flag_below": 60, "learning": True}
     assert api.as_tenant(t, "PATCH", CURRENT, {"structure_chunk_pages": 1, "structure_chunk_overlap": 0, "structure_ai_limit": 0, "structure_flag_below": 100}).status_code == 200
     assert api.as_tenant(t, "GET", CURRENT).json()["data"]["settings"]["structure"]["chunk_pages"] == 1
     for bad in ({"structure_chunk_pages": 0}, {"structure_chunk_retries": 6}, {"structure_flag_below": 101}, {"structure_ai_limit": -1}, {"structure_chunk_overlap": "x"}):

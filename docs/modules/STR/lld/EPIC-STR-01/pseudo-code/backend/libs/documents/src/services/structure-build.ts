@@ -25,6 +25,8 @@
 import { buildCanonical } from '../structuring/canonical-output';
 import type { CanonicalDocument } from '../structuring/canonical-output';
 import type { ChunkSettings } from '../structuring/chunking';
+import { applyLessons } from '../structuring/learning';
+import type { Influence, Lesson } from '../structuring/learning';
 import { numberingOf } from '../structuring/numbering';
 import { validated } from '../structuring/output-validation';
 import type { Validation } from '../structuring/output-validation';
@@ -38,17 +40,20 @@ import type { TypeProfile } from '../structuring/type-profile';
 import type { LargeDocumentService } from './large-document.service';
 import type { LayoutView } from './layout-analysis.service';
 
-export interface BuildInput { large: Pick<LargeDocumentService, 'fromLayout'>; aiLimit: number; chunks: ChunkSettings; flagBelowPercent: number; attempts: number; previous?: CanonicalDocument | null; range?: Range | null; /** The document type profile of the tenant to use, if one was chosen. */ typeProfile?: TypeProfile | null }
+export interface BuildInput { large: Pick<LargeDocumentService, 'fromLayout'>; aiLimit: number; chunks: ChunkSettings; flagBelowPercent: number; attempts: number; previous?: CanonicalDocument | null; range?: Range | null; /** The document type profile of the tenant to use, if one was chosen. */ typeProfile?: TypeProfile | null; /** What the tenant's reviewers taught, when learning is on. */ lessons?: readonly Lesson[] }
 export interface Built { document: CanonicalDocument; validation: Validation; review: Review }
 
 /** A layout becomes a checked structure. The later attempts use the rules alone (no model), so a faulty model answer cannot repeat itself. */
 export async function buildStructure(l: LayoutView, i: BuildInput): Promise<Built> {
   const flagBelow = (i.typeProfile?.definition.flagBelowPercent ?? i.flagBelowPercent) / 100;   // a profile may set its own score
+  let learned: Influence[] = [];
   const { document, validation } = await validated(async (attempt) => {
     const big = await i.large.fromLayout(l, attempt === 1 ? i.aiLimit : 0, i.chunks);
     const ruled = i.typeProfile ? applyProfile(l.pages, big.found, i.typeProfile) : big.found;
-    const found = combine(i.previous ?? null, ruled, i.range ?? null);
-    return buildCanonical({ documentId: l.documentId, version: l.version, pageCount: l.pageCount, fallbackTitle: l.properties?.title ?? null, found, association: associate(l.pages, found, flagBelow), numbering: numberingOf(found.headings), ai: big.ai, chunks: big.chunks, flagBelow, typeProfile: i.typeProfile ? { code: i.typeProfile.code, version: i.typeProfile.version, docType: i.typeProfile.docType } : null });
+    const taught = applyLessons(l.pages, ruled, i.lessons ?? [], i.typeProfile?.docType ?? null);
+    learned = taught.influences;
+    const found = combine(i.previous ?? null, taught.found, i.range ?? null);
+    return buildCanonical({ documentId: l.documentId, version: l.version, pageCount: l.pageCount, fallbackTitle: l.properties?.title ?? null, found, association: associate(l.pages, found, flagBelow), numbering: numberingOf(found.headings), ai: big.ai, chunks: big.chunks, flagBelow, typeProfile: i.typeProfile ? { code: i.typeProfile.code, version: i.typeProfile.version, docType: i.typeProfile.docType } : null, learned });
   }, l.pages, i.attempts);
   return { document, validation, review: reviewOf(document, validation, flagBelow) };
 }

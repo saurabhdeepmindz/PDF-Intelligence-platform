@@ -104,6 +104,11 @@ export { PrismaStructureProfilesRepository } from './repositories/structure-prof
 export type { StructureProfilesRepository } from './repositories/structure-profiles';
 export { DOC_TYPES } from './structuring/type-profile';
 export type { TypeProfile } from './structuring/type-profile';
+export { StructureLearningService } from './services/structure-learning.service';
+export type { Correction, LearningSwitch } from './services/structure-learning.service';
+export { PrismaStructureLessonsRepository } from './repositories/structure-lessons';
+export type { StructureLessonsRepository } from './repositories/structure-lessons';
+export type { Lesson, Influence } from './structuring/learning';
 export { PluggableOcrEnginesService } from './services/pluggable-ocr-engines.service';
 export type { EngineView, EngineTested, OcrEnginePrefsPort } from './services/pluggable-ocr-engines.service';
 export { PrismaPluggableOcrEnginesRepository } from './repositories/pluggable-ocr-engines';

@@ -9,18 +9,21 @@ Re-generation (US-STR01-009): POST /api/v1/documents/{document_id}/content/struc
 |---|---|---|
 | US-STR01-009 Re-generation: API-CNT-07 (API-CNT-07 (detailed); API-CNT-06 (structure_version, generated added); table structure_versions; operation kind structure) | ST-STR01-009-BE-01, ST-STR01-009-BE-02, ST-STR01-009-BE-03, ST-STR01-009-BE-04 | S115 |
 | US-STR01-010 Document templates and type profiles: platform rules (API-CNT-07 (type_profile added); API-CNT-06 (processing.type_profile added); table structure_profiles) | ST-STR01-010-BE-01, ST-STR01-010-BE-02, ST-STR01-010-BE-03 | S116 |
+| US-STR01-011 Learning from corrections (API-CNT-06 (processing.learned and setting structure_learning added); table structure_lessons) | ST-STR01-011-BE-01, ST-STR01-011-BE-02, ST-STR01-011-BE-03 | S117 |
 
 Next: US-STR01-010 (templates and type profiles).
 
 ## Sprints
 S115 (built and closed 14 Dec 2026; see `sprints/S115/test-results/summary.md`).
 S116 (built and closed 14 Dec 2026; see `sprints/S116/test-results/summary.md`).
+S117 (built and closed 14 Dec 2026; see `sprints/S117/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
 | S115 | the previous closing run (1860 Jest, 1529 pytest) | `sprints/S115/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1877 Jest passed; 1535 pytest passed, 29 skipped |
 | S116 | the previous closing run (1877 Jest, 1535 pytest) | `sprints/S116/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1903 Jest passed; 1536 pytest passed, 29 skipped |
+| S117 | the previous closing run (1903 Jest, 1536 pytest) | `sprints/S117/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1923 Jest passed; 1539 pytest passed, 29 skipped |
 
 ## Open in this release
 - Comparing two builds and restoring an earlier build have no route (Pending: product owner to decide the routes and rights).
@@ -35,6 +38,10 @@ S116 (built and closed 14 Dec 2026; see `sprints/S116/test-results/summary.md`).
 - The profile is applied after the model step, so the model may spend its limit on headings the profile then settles.
 - The list of kinds of document is fixed to eight names (Suggested).
 - The profile is used only in a re-generation; the plain structure route does not take a profile.
+- The route and rights to teach a correction, and to list and remove lessons, are not decided (Pending), and so is the console screen.
+- A lesson is the shape of the text only; it does not use the position or look of the block.
+- Many lessons are all read for every build; a cap on lessons per tenant is not set (Suggested).
+- Lessons are used by a re-generation and by the live structure, but not combined with a document-level correction history.
 
 ## Go / no-go
 Open until the release closes. The decision is the product owner's.
