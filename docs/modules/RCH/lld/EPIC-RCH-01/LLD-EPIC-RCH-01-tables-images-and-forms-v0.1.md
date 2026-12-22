@@ -485,3 +485,12 @@ Story US-RCH01-006 added the code readers and the codes service.
 | barcodes/linear-decoder | Code 128 and EAN-13 | AC-RCH-23, AC-RCH-25 |
 | barcodes/vector-shapes and binarize | Drawn codes and black and white pictures | AC-RCH-23 |
 | barcodes/barcode-finder and services/barcode-reading.service | Finds and lists codes with reasons | AC-RCH-23 to AC-RCH-25 |
+
+### 6.8 Release R56, Sprint S126; 14 Dec 2026
+
+Story US-RCH01-008 added the security pack and one rule: a refusal that comes after the document was found is recorded.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Security pack | The tables, pictures and form fields routes by caller type, hostile input and hostile files | AC-SEC-RCH-01, AC-SEC-RCH-02, AC-SEC-RCH-03, AC-SEC-RCH-04 |
+| services/content-refusal | Records a late refusal with the code and the operation, never text | AC-SEC-RCH-04 |

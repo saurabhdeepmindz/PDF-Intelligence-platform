@@ -4144,6 +4144,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-297",
+   "kind": "decision",
+   "title": "S126: the 429 rate-limit answer of the extraction routes cannot be tested until rate limiting is wired",
+   "detail": "Product owner to decide when rate limiting is wired",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "RCH",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

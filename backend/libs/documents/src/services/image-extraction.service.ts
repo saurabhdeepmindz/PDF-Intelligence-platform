@@ -23,7 +23,8 @@
 
 
 import type { FieldRule } from '@pdf/security';
-import type { Caller } from '@pdf/tenancy';
+import type { AuditPort, Caller } from '@pdf/tenancy';
+import { refusing } from './content-refusal';
 import type { DocumentStoragePort } from '../document-ports';
 import { MAX_IMAGES, readImages } from '../images/image-reader';
 import type { PageImage } from '../images/image-reader';
@@ -97,32 +98,35 @@ export class ImageExtractionService {
     private readonly storage: Pick<DocumentStoragePort, 'read'>,
     private readonly charts: Pick<ChartUnderstandingService, 'read'>,
     private readonly codes: Pick<BarcodeReadingService, 'read'>,
+    private readonly audit?: Pick<AuditPort, 'write'>,
   ) {}
 
   /** @contract API-CNT-04 @ac AC-RCH-06, AC-RCH-07, AC-RCH-08, AC-RCH-09 */
   async getContentImages(caller: Caller, params: unknown, query: unknown): Promise<ImageAnswer> {
     const q = (query ?? {}) as { image_id?: string; variant?: string; pages?: string; previews?: string; charts?: string; flag_below?: string; barcodes?: string };
     const l = await this.layout.getContentLayout(caller, params, q, IMAGE_QUERY);   // access, tenant, validation and a readable file are checked here
-    if (q.variant && !q.image_id) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'variant', problem: 'give image_id to say which picture' }] });
-    const range = q.pages === undefined ? null : parsePages(q.pages, l.pageCount);
-    if (typeof range === 'string') throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'pages', problem: range }] });
-    const doc = await this.documents.find(caller.tenantId, l.documentId);
-    if (!doc) throw new Error('NOT_FOUND');
-    const bytes = await this.storage.read(caller.tenantId, doc.repairedStorageKey ?? doc.storageKey);
-    const read = readImages(bytes);
-    const used = new Set<string>();
-    const all = read.images.map((i): [PageImage, LaidBlock | null] => [i, captionFor(i, l.pages.find((p) => p.page === i.page)?.blocks.filter((b) => b.type === 'caption') ?? [], used)]);
-    const inRange = range ? all.filter(([i]) => i.page >= range[0] && i.page <= range[1]) : all;
-    const chosen = q.image_id ? inRange.filter(([i]) => `i${i.index}` === q.image_id) : inRange;
-    if (q.image_id && chosen.length === 0) throw new Error('NOT_FOUND');
-    const withPreview = q.previews !== 'false' && !q.variant;
-    const images = chosen.map(([i, c]) => entry(i, c, withPreview));
-    const file = q.variant ? this.fileOf(chosen[0][0], q.variant as 'original' | 'preview') : null;
-    const wantCodes = q.barcodes === 'true' && !q.variant;
-    const bc = wantCodes ? this.codes.read(bytes, read.images, range) : null;
-    const wantCharts = q.charts === 'true' && !q.variant;
-    const c = wantCharts ? await this.charts.read(l.pages, all.map(([i, b]) => ({ id: `i${i.index}`, page: i.page, bbox: i.bbox, caption: b ? { text: b.text, blockId: b.id } : null })), range, q.flag_below === undefined ? undefined : Number(q.flag_below) / 100) : null;
-    return { barcodes: bc?.codes ?? [], barcodeNote: bc?.note ?? null, barcodesTruncated: bc?.truncated ?? false, charts: c?.charts ?? [], chartNote: c?.note ?? null, chartsTruncated: c?.truncated ?? false, documentId: l.documentId, version: l.version, images, truncated: read.truncated, file, note: read.images.length === 0 ? 'no picture was found in the document' : images.length === 0 ? 'no picture was found on these pages' : read.truncated ? `only the first ${MAX_IMAGES} pictures are listed` : null };
+    return refusing(this.audit, caller, async () => {
+      if (q.variant && !q.image_id) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'variant', problem: 'give image_id to say which picture' }] });
+      const range = q.pages === undefined ? null : parsePages(q.pages, l.pageCount);
+      if (typeof range === 'string') throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'pages', problem: range }] });
+      const doc = await this.documents.find(caller.tenantId, l.documentId);
+      if (!doc) throw new Error('NOT_FOUND');
+      const bytes = await this.storage.read(caller.tenantId, doc.repairedStorageKey ?? doc.storageKey);
+      const read = readImages(bytes);
+      const used = new Set<string>();
+      const all = read.images.map((i): [PageImage, LaidBlock | null] => [i, captionFor(i, l.pages.find((p) => p.page === i.page)?.blocks.filter((b) => b.type === 'caption') ?? [], used)]);
+      const inRange = range ? all.filter(([i]) => i.page >= range[0] && i.page <= range[1]) : all;
+      const chosen = q.image_id ? inRange.filter(([i]) => `i${i.index}` === q.image_id) : inRange;
+      if (q.image_id && chosen.length === 0) throw new Error('NOT_FOUND');
+      const withPreview = q.previews !== 'false' && !q.variant;
+      const images = chosen.map(([i, c]) => entry(i, c, withPreview));
+      const file = q.variant ? this.fileOf(chosen[0][0], q.variant as 'original' | 'preview') : null;
+      const wantCodes = q.barcodes === 'true' && !q.variant;
+      const bc = wantCodes ? this.codes.read(bytes, read.images, range) : null;
+      const wantCharts = q.charts === 'true' && !q.variant;
+      const c = wantCharts ? await this.charts.read(l.pages, all.map(([i, b]) => ({ id: `i${i.index}`, page: i.page, bbox: i.bbox, caption: b ? { text: b.text, blockId: b.id } : null })), range, q.flag_below === undefined ? undefined : Number(q.flag_below) / 100) : null;
+      return { barcodes: bc?.codes ?? [], barcodeNote: bc?.note ?? null, barcodesTruncated: bc?.truncated ?? false, charts: c?.charts ?? [], chartNote: c?.note ?? null, chartsTruncated: c?.truncated ?? false, documentId: l.documentId, version: l.version, images, truncated: read.truncated, file, note: read.images.length === 0 ? 'no picture was found in the document' : images.length === 0 ? 'no picture was found on these pages' : read.truncated ? `only the first ${MAX_IMAGES} pictures are listed` : null };
+    });
   }
 
   private fileOf(i: PageImage, variant: 'original' | 'preview'): ImageFile {

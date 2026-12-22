@@ -23,7 +23,8 @@
 
 
 import type { FieldRule } from '@pdf/security';
-import type { Caller } from '@pdf/tenancy';
+import type { AuditPort, Caller } from '@pdf/tenancy';
+import { refusing } from './content-refusal';
 import type { DocumentStoragePort } from '../document-ports';
 import { FIELD_TYPES } from '../forms/form-model';
 import type { FormField, FormRead } from '../forms/form-model';
@@ -65,35 +66,38 @@ export class FormFieldExtractionService {
     private readonly layout: Pick<LayoutAnalysisService, 'getContentLayout'>,
     private readonly documents: Pick<SingleFileUploadRepository, 'find'>,
     private readonly storage: Pick<DocumentStoragePort, 'read'>,
+    private readonly audit?: Pick<AuditPort, 'write'>,
   ) {}
 
   /** @contract API-CNT-05 @ac AC-RCH-10, AC-RCH-11, AC-RCH-12, AC-RCH-13, AC-RCH-14, AC-RCH-15, AC-RCH-16, AC-RCH-17, AC-RCH-26, AC-RCH-27, AC-RCH-28, AC-RCH-29 */
   async getContentFields(caller: Caller, params: unknown, query: unknown): Promise<FieldAnswer> {
     const q = (query ?? {}) as { type?: string; pages?: string; empty?: string; labels?: string; flag_below?: string; category?: string };
     const l = await this.layout.getContentLayout(caller, params, q, FIELD_QUERY);   // access, tenant, validation and a readable file are checked here
-    const range = q.pages === undefined ? null : parsePages(q.pages, l.pageCount);
-    if (typeof range === 'string') throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'pages', problem: range }] });
-    const wanted = labelsOf(q.labels);
-    const flagBelow = q.flag_below === undefined ? DEFAULT_PAIR_FLAG : Number(q.flag_below) / 100;
-    const allPairs = findPairs(l.pages, flagBelow, wanted).pairs;
-    const pairs = allPairs.filter((p) => (!wanted.length || p.wanted) && (!range || (p.page >= range[0] && p.page <= range[1])));
-    const found = new Set(allPairs.filter((p) => p.wanted).map((p) => normalLabel(p.label)));
-    const doc = await this.documents.find(caller.tenantId, l.documentId);
-    if (!doc) throw new Error('NOT_FOUND');
-    const bytes = await this.storage.read(caller.tenantId, doc.repairedStorageKey ?? doc.storageKey);
-    const form = readForm(bytes);
-    const read = readAnnotations(bytes);
-    const marked = withMarkedText(read.annotations, l.pages);
-    const annotations = marked.filter((a) => (!q.category || a.category === q.category) && (!range || (a.page >= range[0] && a.page <= range[1])));
-    const fields = form.fields.filter((f) => (!q.type || f.type === q.type) && (q.empty === undefined || f.empty === (q.empty === 'true')) && (!range || (f.page !== null && f.page >= range[0] && f.page <= range[1])));
-    return {
-      documentId: l.documentId, version: l.version, fields, problems: form.problems,
-      form: { type: form.type, fieldCount: form.fields.length, emptyCount: form.fields.filter((f) => f.empty).length, requiredCount: form.fields.filter((f) => f.required).length },
-      note: form.type === 'none' || form.fields.length === 0 ? NO_FORM_NOTE : null,
-      annotations, annotationsTruncated: read.truncated, annotationNote: marked.length === 0 ? NO_ANNOTATIONS_NOTE : annotations.length === 0 ? 'no annotation was found for these pages or this category' : null,
-      pairs, pairsFlagged: pairs.filter((p) => p.needsReview).length, pairsFlagBelow: flagBelow, missingLabels: wanted.filter((w) => !found.has(normalLabel(w))),
-      pairNote: allPairs.length === 0 ? NO_PAIRS_NOTE : pairs.length === 0 ? 'no key-value pair was found for these pages or labels' : null,
-    };
+    return refusing(this.audit, caller, async () => {
+      const range = q.pages === undefined ? null : parsePages(q.pages, l.pageCount);
+      if (typeof range === 'string') throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'pages', problem: range }] });
+      const wanted = labelsOf(q.labels);
+      const flagBelow = q.flag_below === undefined ? DEFAULT_PAIR_FLAG : Number(q.flag_below) / 100;
+      const allPairs = findPairs(l.pages, flagBelow, wanted).pairs;
+      const pairs = allPairs.filter((p) => (!wanted.length || p.wanted) && (!range || (p.page >= range[0] && p.page <= range[1])));
+      const found = new Set(allPairs.filter((p) => p.wanted).map((p) => normalLabel(p.label)));
+      const doc = await this.documents.find(caller.tenantId, l.documentId);
+      if (!doc) throw new Error('NOT_FOUND');
+      const bytes = await this.storage.read(caller.tenantId, doc.repairedStorageKey ?? doc.storageKey);
+      const form = readForm(bytes);
+      const read = readAnnotations(bytes);
+      const marked = withMarkedText(read.annotations, l.pages);
+      const annotations = marked.filter((a) => (!q.category || a.category === q.category) && (!range || (a.page >= range[0] && a.page <= range[1])));
+      const fields = form.fields.filter((f) => (!q.type || f.type === q.type) && (q.empty === undefined || f.empty === (q.empty === 'true')) && (!range || (f.page !== null && f.page >= range[0] && f.page <= range[1])));
+      return {
+        documentId: l.documentId, version: l.version, fields, problems: form.problems,
+        form: { type: form.type, fieldCount: form.fields.length, emptyCount: form.fields.filter((f) => f.empty).length, requiredCount: form.fields.filter((f) => f.required).length },
+        note: form.type === 'none' || form.fields.length === 0 ? NO_FORM_NOTE : null,
+        annotations, annotationsTruncated: read.truncated, annotationNote: marked.length === 0 ? NO_ANNOTATIONS_NOTE : annotations.length === 0 ? 'no annotation was found for these pages or this category' : null,
+        pairs, pairsFlagged: pairs.filter((p) => p.needsReview).length, pairsFlagBelow: flagBelow, missingLabels: wanted.filter((w) => !found.has(normalLabel(w))),
+        pairNote: allPairs.length === 0 ? NO_PAIRS_NOTE : pairs.length === 0 ? 'no key-value pair was found for these pages or labels' : null,
+      };
+    });
   }
 }
 

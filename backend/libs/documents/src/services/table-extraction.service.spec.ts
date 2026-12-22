@@ -75,3 +75,16 @@ describe('TableExtractionService (US-RCH01-001)', () => {
     expect(await code(t.svc.getContentTables(TA, { document_id: '00000000-0000-4000-8000-0000000000ff' }, {}))).toBe('NOT_FOUND');
   });
 });
+
+describe('refusals are recorded (US-RCH01-008)', () => {
+  it('writes a refusal for a wrong page range, with the code and operation and no document text (AC-SEC-RCH-04)', async () => {
+    const t = await setup();
+    const written: Array<Record<string, unknown>> = [];
+    const svc = new TableExtractionService(t.s.layout, { write: async (e: object) => { written.push(e as Record<string, unknown>); } });
+    await expect(svc.getContentTables(TA, { document_id: t.s.id }, { pages: '9' })).rejects.toThrow('VALIDATION_FAILED');
+    expect(written).toEqual([{ actorId: TA.userId, action: 'document.refused', tenantId: TA.tenantId, result: 'refused', detail: { code: 'VALIDATION_FAILED', operation: 'content' } }]);
+    await svc.getContentTables(TA, { document_id: t.s.id }, { table_id: 't99' }).catch(() => undefined);
+    expect(written.at(-1)).toMatchObject({ tenantId: TA.tenantId, result: 'refused', detail: { code: 'NOT_FOUND', operation: 'content' } });
+    expect(JSON.stringify(written)).not.toContain('Fruit');
+  });
+});

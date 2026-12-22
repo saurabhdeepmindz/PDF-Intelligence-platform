@@ -2463,6 +2463,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-289 | Pending | S120: previews of larger JPEG, CMYK and CCITT pictures need an image library (not in the project) | Product owner |
 | DEC-294 | Pending | S124: a real model for charts (and the picture sent to it) is not chosen | Product owner |
 | DEC-296 | Pending | S125: other code kinds (QR version 11 and above, Data Matrix, PDF417, Code 39) and codes in JPEG pictures are not read | Product owner |
+| DEC-297 | Pending | S126: the 429 rate-limit answer of the extraction routes cannot be tested until rate limiting is wired | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

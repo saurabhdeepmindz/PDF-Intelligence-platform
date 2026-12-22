@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 184 rows (62 pending, 122 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 185 rows (63 pending, 122 suggested).
 
 ## Design decisions
 
@@ -145,6 +145,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-292 | {blue}S123 = US-RCH01-007: annotations are given on the fields route, marked text as whole blocks, source always 'file'{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-294 | S124: a real model for charts (and the picture sent to it) is not chosen | Pending |  |  | G1-09 | Product owner |  |
 | DEC-296 | S125: other code kinds (QR version 11 and above, Data Matrix, PDF417, Code 39) and codes in JPEG pictures are not read | Pending |  |  | G1-09 | Product owner |  |
+| DEC-297 | S126: the 429 rate-limit answer of the extraction routes cannot be tested until rate limiting is wired | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

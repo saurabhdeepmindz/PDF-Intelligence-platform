@@ -23,7 +23,8 @@
 
 
 import type { FieldRule } from '@pdf/security';
-import type { Caller } from '@pdf/tenancy';
+import type { AuditPort, Caller } from '@pdf/tenancy';
+import { refusing } from './content-refusal';
 import { parsePages } from '../structuring/regeneration';
 import { DEFAULT_FLAG_BELOW, detectTables } from '../tables/table-detection';
 import type { DetectedTable } from '../tables/table-detection';
@@ -52,21 +53,26 @@ export interface TableAnswer { documentId: string; version: number; engine: stri
  * @ac       AC-RCH-01, AC-RCH-02, AC-RCH-03, AC-RCH-04, AC-RCH-05
  */
 export class TableExtractionService {
-  constructor(private readonly layout: Pick<LayoutAnalysisService, 'getContentLayout'>) {}
+  constructor(
+    private readonly layout: Pick<LayoutAnalysisService, 'getContentLayout'>,
+    private readonly audit?: Pick<AuditPort, 'write'>,
+  ) {}
 
   /** @contract API-CNT-03 @ac AC-RCH-01, AC-RCH-02, AC-RCH-03, AC-RCH-04, AC-RCH-05 */
   async getContentTables(caller: Caller, params: unknown, query: unknown): Promise<TableAnswer> {
     const q = (query ?? {}) as { format?: string; table_id?: string; pages?: string; flag_below?: string };
     const l = await this.layout.getContentLayout(caller, params, q, TABLE_QUERY);   // access, tenant, validation and a readable file are checked here
-    const format = (EXPORT_FORMATS as readonly string[]).includes(q.format ?? '') ? (q.format as ExportFormat) : 'json';
-    const range = q.pages === undefined ? null : parsePages(q.pages, l.pageCount);
-    if (typeof range === 'string') throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'pages', problem: range }] });
-    const flagBelow = q.flag_below === undefined ? DEFAULT_FLAG_BELOW : Number(q.flag_below) / 100;
-    const all = detectTables(l.pages, flagBelow).tables;
-    const inRange = range ? all.filter((t) => t.pages.some((p) => p >= range[0] && p <= range[1])) : all;
-    const tables = q.table_id ? inRange.filter((t) => t.id === q.table_id) : inRange;
-    if (q.table_id && tables.length === 0) throw new Error('NOT_FOUND');
-    return { documentId: l.documentId, version: l.version, engine: l.engine, format, tables, flagBelow, flagged: tables.filter((t) => t.needsReview).length, note: all.length === 0 ? 'no table was found in the document' : tables.length === 0 ? 'no table was found on these pages' : null, files: filesOf(format, l.documentId, tables) };
+    return refusing(this.audit, caller, async () => {
+      const format = (EXPORT_FORMATS as readonly string[]).includes(q.format ?? '') ? (q.format as ExportFormat) : 'json';
+      const range = q.pages === undefined ? null : parsePages(q.pages, l.pageCount);
+      if (typeof range === 'string') throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'pages', problem: range }] });
+      const flagBelow = q.flag_below === undefined ? DEFAULT_FLAG_BELOW : Number(q.flag_below) / 100;
+      const all = detectTables(l.pages, flagBelow).tables;
+      const inRange = range ? all.filter((t) => t.pages.some((p) => p >= range[0] && p <= range[1])) : all;
+      const tables = q.table_id ? inRange.filter((t) => t.id === q.table_id) : inRange;
+      if (q.table_id && tables.length === 0) throw new Error('NOT_FOUND');
+      return { documentId: l.documentId, version: l.version, engine: l.engine, format, tables, flagBelow, flagged: tables.filter((t) => t.needsReview).length, note: all.length === 0 ? 'no table was found in the document' : tables.length === 0 ? 'no table was found on these pages' : null, files: filesOf(format, l.documentId, tables) };
+    });
   }
 }
 
