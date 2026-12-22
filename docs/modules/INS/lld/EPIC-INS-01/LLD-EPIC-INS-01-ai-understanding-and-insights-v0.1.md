@@ -579,3 +579,13 @@ Story US-INS01-006 added the scope of a text task, the translation options, the 
 | insights/translation-options | Language, scope and review request | AC-INS-24, AC-INS-27 |
 | insights/translation-model | Model port, stand-in translator | AC-INS-24, AC-INS-25, AC-INS-26 |
 | services/translation.service | Translates, keeps structure and numbering, labels machine-produced | AC-INS-24 to AC-INS-27 |
+
+### 6.1.7 Release R59, Sprint S133; 14 Dec 2026
+
+Story US-INS01-007 added the key points options, the key points model port and the key points service.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| insights/key-points-options | Kinds of item, scope and flag limit | AC-INS-28, AC-SEC-INS-02 |
+| insights/key-points-model | Model port, stand-in reader of obligations, deadlines, risks and actions | AC-INS-28, AC-INS-30 |
+| services/key-points.service | Items with page and clause, deadlines as dates, statement not legal advice | AC-INS-28 to AC-INS-31 |

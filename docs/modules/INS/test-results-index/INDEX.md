@@ -10,3 +10,4 @@ Map only; the results live with the sprint and the release. One row per story: r
 | R58 | S130 | US-INS01-004 | [Sprint S130 summary, 14 Dec 2026](../../../releases/R58/sprints/S130/test-results/summary.md) |
 | R58 | S131 | US-INS01-005 | [Sprint S131 summary, 14 Dec 2026](../../../releases/R58/sprints/S131/test-results/summary.md) |
 | R58 | S132 | US-INS01-006 | [Sprint S132 summary, 14 Dec 2026](../../../releases/R58/sprints/S132/test-results/summary.md) |
+| R59 | S133 | US-INS01-007 | [Sprint S133 summary, 14 Dec 2026](../../../releases/R59/sprints/S133/test-results/summary.md) |

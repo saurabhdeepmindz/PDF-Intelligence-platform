@@ -29,12 +29,14 @@ import { entityOptions } from './entity-options';
 import type { EntityOptions } from './entity-options';
 import { summaryOptions } from './summary-options';
 import type { SummaryOptions } from './summary-options';
+import { keyPointOptions } from './key-points-options';
+import type { KeyPointOptions } from './key-points-options';
 import { translationOptions } from './translation-options';
 import type { TranslationOptions } from './translation-options';
 
-export const TASKS = ['classification', 'summary', 'entities', 'translation'] as const;
+export const TASKS = ['classification', 'summary', 'entities', 'translation', 'key_points'] as const;
 export type Task = (typeof TASKS)[number];
-export interface InsightBody { tasks: Task[]; types: TypeDefinition[]; minConfidence: number; summary: SummaryOptions | null; entities: EntityOptions | null; translation: TranslationOptions | null }
+export interface InsightBody { tasks: Task[]; types: TypeDefinition[]; minConfidence: number; summary: SummaryOptions | null; entities: EntityOptions | null; translation: TranslationOptions | null; keyPoints: KeyPointOptions | null }
 const available = `available now: ${TASKS.join(', ')}`;
 const fail = (fields: Problem[]): never => { throw Object.assign(new Error('VALIDATION_FAILED'), { fields }); };
 
@@ -51,7 +53,7 @@ export function tasksFromQuery(text: unknown): Task[] {
 export function insightBody(input: unknown): InsightBody {
   if (typeof input !== 'object' || input === null || Array.isArray(input)) return fail([{ field: 'body', problem: 'send an object with tasks' }]);
   const o = input as Record<string, unknown>;
-  const known = ['tasks', 'types', 'min_confidence', 'scope', 'pages', 'section_id', 'length', 'audience', 'save', 'kinds', 'flag_below', 'target_language', 'for_review'];
+  const known = ['tasks', 'types', 'min_confidence', 'scope', 'pages', 'section_id', 'length', 'audience', 'save', 'kinds', 'flag_below', 'target_language', 'for_review', 'items'];
   const extra = Object.keys(o).filter((k) => !known.includes(k));
   if (extra.length) return fail([{ field: extra[0], problem: 'this field is not part of the contract' }]);
   const tasks = o.tasks;
@@ -67,10 +69,12 @@ export function insightBody(input: unknown): InsightBody {
   if (list.includes('summary')) { const s = summaryOptions(o); if (Array.isArray(s)) return fail(s); summary = s; } else { const k = ['length', 'audience', 'save'].find((x) => o[x] !== undefined); if (k) return fail([{ field: k, problem: 'goes with the task summary' }]); }
   let translation: TranslationOptions | null = null;
   if (list.includes('translation')) { const t = translationOptions(o); if (Array.isArray(t)) return fail(t); translation = t; } else { const k = ['target_language', 'for_review'].find((x) => o[x] !== undefined); if (k) return fail([{ field: k, problem: 'goes with the task translation' }]); }
-  if (!summary && !translation) { const k = ['scope', 'pages', 'section_id'].find((x) => o[x] !== undefined); if (k) return fail([{ field: k, problem: 'goes with the tasks summary and translation' }]); }
+  let keyPoints: KeyPointOptions | null = null;
+  if (list.includes('key_points')) { const k = keyPointOptions(o, typeof o.flag_below === 'number' ? o.flag_below / 100 : undefined); if (Array.isArray(k)) return fail(k); keyPoints = k; } else if (o.items !== undefined) return fail([{ field: 'items', problem: 'goes with the task key_points' }]);
+  if (!summary && !translation && !keyPoints) { const k = ['scope', 'pages', 'section_id'].find((x) => o[x] !== undefined); if (k) return fail([{ field: k, problem: 'goes with the tasks summary, translation and key_points' }]); }
   let entities: EntityOptions | null = null;
   const fb = o.flag_below;
   if (fb !== undefined && (typeof fb !== 'number' || !Number.isInteger(fb) || fb < 0 || fb > 100)) return fail([{ field: 'flag_below', problem: 'give a whole number from 0 to 100 (percent)' }]);
-  if (list.includes('entities')) { const e = entityOptions(o.kinds, fb === undefined ? undefined : (fb as number) / 100); if (Array.isArray(e)) return fail(e); entities = e; } else { const k = ['kinds', 'flag_below'].find((x) => o[x] !== undefined); if (k) return fail([{ field: k, problem: 'goes with the task entities' }]); }
-  return { tasks: list, types, minConfidence: m === undefined ? Math.round(DEFAULT_MIN_CONFIDENCE * 100) : (m as number), summary, entities, translation };
+  if (list.includes('entities')) { const e = entityOptions(o.kinds, fb === undefined ? undefined : (fb as number) / 100); if (Array.isArray(e)) return fail(e); entities = e; } else { const k = ['kinds', ...(keyPoints ? [] : ['flag_below'])].find((x) => o[x] !== undefined); if (k) return fail([{ field: k, problem: k === 'kinds' ? 'goes with the task entities' : 'goes with the tasks entities and key_points' }]); }
+  return { tasks: list, types, minConfidence: m === undefined ? Math.round(DEFAULT_MIN_CONFIDENCE * 100) : (m as number), summary, entities, translation, keyPoints };
 }

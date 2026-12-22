@@ -26,12 +26,11 @@ import type { AuditPort, Caller } from '@pdf/tenancy';
 import type { BoundingBox } from '../extraction/content-model';
 import type { TranslationModelPort, TranslationUnit } from '../insights/translation-model';
 import type { TranslationOptions } from '../insights/translation-options';
-import { scopedSections } from '../insights/text-scope';
+import { NUMBERING, scopedSections } from '../insights/text-scope';
 import type { StructuredOutputService } from './structured-output.service';
 
 const TEXT_BLOCKS = new Set(['paragraph', 'list', 'caption', 'footnote', 'title']);
 export const MAX_UNITS = 500, MAX_CHARS = 60_000, REVIEW_BELOW = 0.6;
-const NUMBERING = /^\s*(?:\(?\d+(?:\.\d+)*[.)]?|\(?[a-zA-Z][.)]|\(?[ivxlcdm]{1,6}[.)])(?=\s)/i;
 export interface TranslatedBlock { blockId: string; type: string; order: number; page: number; bbox: BoundingBox; sourceText: string; text: string }
 export interface TranslatedSection { sectionId: string; parentId: string | null; level: number; number: string | null; sourceTitle: string | null; title: string | null; blocks: TranslatedBlock[] }
 export interface Translation {

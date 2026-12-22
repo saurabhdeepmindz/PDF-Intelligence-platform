@@ -37,7 +37,7 @@ const stem = (w: string): string => (w.length > 4 && w.endsWith('es') ? w.slice(
 const words = (t: string): string[] => (t.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter((w) => !STOP.has(w) && (w.length >= 3 || /\d/.test(w))).map(stem);
 const split = (t: string): Array<{ text: string; start: number }> => {
   const out: Array<{ text: string; start: number }> = [];
-  for (const m of t.matchAll(/[^.!?\n]+(?:[.!?]+(?=\s|$)|$)/g)) { const text = m[0].trim(); if (text.length >= 8) out.push({ text, start: (m.index ?? 0) + m[0].indexOf(text) }); }
+  for (const m of t.matchAll(/(?:[^.!?\n]|[.!?](?!\s|$))+(?:[.!?]+(?=\s|$)|$)/g)) { const text = m[0].trim(); if (text.length >= 8) out.push({ text, start: (m.index ?? 0) + m[0].indexOf(text) }); }
   return out;
 };
 

@@ -29,6 +29,8 @@ import type { Problem } from './type-definitions';
 export interface ScopeOptions { scope: 'document' | 'pages' | 'section'; pages: string | null; sectionId: string | null }
 /** A section of the scope: its place in the structure, its printed number and title, and the blocks of the scope. */
 export interface ScopedSection { sectionId: string; parentId: string | null; level: number; number: string | null; title: string | null; headingBlockId: string | null; headingPage: number | null; blocks: CanonicalBlock[] }
+/** The numbering in front of a text (5.1, (a), iv.). */
+export const NUMBERING = /^\s*(?:\(?\d+(?:\.\d+)*[.)]?|\(?[a-zA-Z][.)]|\(?[ivxlcdm]{1,6}[.)])(?=\s)/i;
 const SECTION = /^s[A-Za-z0-9_-]{0,38}$/;
 const PAGES = /^\d{1,5}(-\d{1,5})?$/;
 
