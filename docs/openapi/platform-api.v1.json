@@ -5566,12 +5566,12 @@
           "Content and results"
         ],
         "summary": "Get extracted tables",
-        "description": "In plain words: get extracted tables. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Gives the tables found in a document (with or without borders; a table that goes on over the next page is one table). Each table has table_id, page and pages, its place (bbox in points from the top left corner) and one part for each page, row and column counts, header_rows, caption, confidence (0 to 1), needs_review with a reason when the layout is doubtful, and cells. Each cell has row and column (from 1), row_span and column_span, text, header, merged, page, bbox and the block ids it was read from, so merged cells and header rows can be rebuilt. The answer holds a note when no table is found. Query format gives the tables as json (default), csv (one file for each table) or xlsx (one Excel workbook, a sheet for each table, base64); pages (4 or 3-5) and table_id narrow the answer; flag_below (0 to 100, default 70) sets the confidence in percent below which a table is flagged for review. A cell of a CSV that starts like a formula gets a leading quote. Only the alignment of the text is used, so a table of a scan needs its text recognised first (OCR); tables without borders and with borders are found the same way.",
         "x-contract-id": "API-CNT-03",
         "x-frd": [
           "FR-051"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R2",
         "x-actors": [
           "A1",
@@ -5587,6 +5587,49 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "csv",
+                "xlsx"
+              ]
+            },
+            "description": "json (default), csv (files: one for each table) or xlsx (files: one workbook, base64)."
+          },
+          {
+            "name": "table_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^t[1-9]\\d{0,3}$"
+            },
+            "description": "Only this table. An unknown table answers 404."
+          },
+          {
+            "name": "pages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Only tables on these pages, as 4 or 3-5. A page outside the document answers 422."
+          },
+          {
+            "name": "flag_below",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(100|[1-9]?\\d)$"
+            },
+            "description": "Confidence in percent below which a table is flagged for review; default 70."
           }
         ],
         "responses": {
@@ -5614,6 +5657,9 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
           }
         }
       }

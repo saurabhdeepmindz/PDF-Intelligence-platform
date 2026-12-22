@@ -413,3 +413,14 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+### 6.1.1 Release R54, Sprint S119; 14 Dec 2026
+
+Story US-RCH01-001 added the table policies and the tables service (the LLD names generic tenancy files; the code lives with the document library).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| tables/table-grid | Rows, columns, spans and cells from text blocks | AC-RCH-01, AC-RCH-04 |
+| tables/table-detection | Tables, header rows, joining over pages, confidence and review flag | AC-RCH-01, AC-RCH-03, AC-RCH-04, AC-RCH-05 |
+| tables/table-export | CSV and Excel export, safe cells | AC-RCH-02 |
+| tables/zip-store | ZIP writer for the workbook | AC-RCH-02 |
+| services/table-extraction.service | Reads the layout, finds, filters and exports tables | AC-RCH-01 to AC-RCH-05 |

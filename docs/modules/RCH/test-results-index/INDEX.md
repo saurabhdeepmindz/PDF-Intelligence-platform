@@ -1,0 +1,7 @@
+# Test results index - module RCH
+
+Map only; the results live with the sprint and the release. One row per story: release, sprint, story, link to the sprint summary.
+
+| Release | Sprint | Story | Result |
+|---|---|---|---|
+| R54 | S119 | US-RCH01-001 | [Sprint S119 summary, 14 Dec 2026](../../../releases/R54/sprints/S119/test-results/summary.md) |

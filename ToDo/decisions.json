@@ -3990,6 +3990,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-286",
+   "kind": "decision",
+   "title": "S119 = US-RCH01-001: tables are found from the alignment of the text (no drawn lines), a guessed merged cell or many empty cells flags the table, flag level 70 percent as a query value",
+   "detail": "Product owner to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "RCH",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-287",
+   "kind": "decision",
+   "title": "S119: the 429 rate-limit answer of the tables route cannot be tested until rate limiting is wired",
+   "detail": "Product owner to decide when rate limiting is wired",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "RCH",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

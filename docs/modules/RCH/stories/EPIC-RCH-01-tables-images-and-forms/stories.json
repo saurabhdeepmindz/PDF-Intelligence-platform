@@ -122,9 +122,33 @@
      "string (identifier)",
      "Yes",
      "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "format",
+     "string (query)",
+     "No",
+     "json (default), csv or xlsx. Another value answers 422 VALIDATION_FAILED naming format."
+    ],
+    [
+     "table_id",
+     "string (query)",
+     "No",
+     "Give only this table (t1, t2 ...). An unknown table answers 404 NOT_FOUND."
+    ],
+    [
+     "pages",
+     "string (query)",
+     "No",
+     "Only tables on these pages: 4 or 3-5. A page outside the document answers 422 VALIDATION_FAILED naming pages."
+    ],
+    [
+     "flag_below",
+     "string (query)",
+     "No",
+     "Whole number 0 to 100: the confidence in percent below which a table is flagged (needs_review). Default 70."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. data: document_id, version, engine, format, flag_below (0 to 1), table_count, flagged, note (text when no table is found, else null), tables [table_id, page, pages, bbox, parts [page, bbox, first_row, last_row], row_count, column_count, header_rows, continued, merged_cells, caption, confidence, needs_review, reason, cells [row, column, row_span, column_span, text, header, merged, page, bbox, block_ids]], files [table_id, file_name, media_type, encoding utf-8|base64, content] (empty for format json; one CSV for each table, or one workbook).",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -139,6 +163,10 @@
      "The record does not exist for this tenant"
     ],
     [
+     "VALIDATION_FAILED (422)",
+     "A query value is wrong, or the document cannot be read"
+    ],
+    [
      "RATE_LIMITED (429)",
      "More requests than the limit"
     ],
@@ -147,7 +175,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R2. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": "Detailed in S119 (R54). Called by consuming applications and the SDK; no screen story of this epic uses it. Right documents:read. Nothing is stored (the tables are found from the layout of the document); a read writes no audit entry, a refusal does. The tables are found from the alignment of the text (blocks of the layout), so a table of a scanned page needs its text first (OCR). A cell that spans several lines of text is read as several rows (open point). Lines drawn on the page are not used yet.",
    "internal": true
   }
  ],

@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 175 rows (58 pending, 117 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 177 rows (59 pending, 118 suggested).
 
 ## Design decisions
 
@@ -136,6 +136,8 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-283 | {blue}S117 = US-STR01-011: a lesson is the shape of the corrected text, per tenant (and kind of document), learning on by default and switchable{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-284 | S117: route and rights to teach a correction and to list and remove lessons (suggested POST/GET/DELETE /api/v1/structure/lessons, tenant administrator and reviewers) and the console screen | Pending |  |  | G1-09 | Product owner |  |
 | DEC-285 | S118: the 429 rate-limit answer of the structuring routes cannot be tested until rate limiting is wired | Pending |  |  | G1-09 | Product owner |  |
+| DEC-286 | {blue}S119 = US-RCH01-001: tables are found from the alignment of the text (no drawn lines), a guessed merged cell or many empty cells flags the table, flag level 70 percent as a query value{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-287 | S119: the 429 rate-limit answer of the tables route cannot be tested until rate limiting is wired | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 
