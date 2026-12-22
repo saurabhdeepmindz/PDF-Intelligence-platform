@@ -4256,6 +4256,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-305",
+   "kind": "decision",
+   "title": "S132 = US-INS01-006: human review of a translation is only requested (for_review kept with the job) until the review module exists; limits of 500 pieces and 60000 characters stay Suggested",
+   "detail": "KCHSL to confirm; review queue comes with REV",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "INS",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

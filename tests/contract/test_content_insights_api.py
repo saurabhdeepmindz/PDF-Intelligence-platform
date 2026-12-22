@@ -69,7 +69,7 @@ def test_TC_INS01_001_C04_the_types_belong_to_the_request_and_the_tenant_not_to_
 def test_TC_INS01_001_C05_wrong_input_gets_a_422_naming_the_field_and_an_unknown_document_a_404(api):
     t = api.make_tenant()["id"]
     d = make(api, t, content=INVOICE)
-    for q in ("", "?types=", "?tasks=translation", "?tasks=entities&kinds=colour", "?tasks=entities&flag_below=101", "?tasks=summary&scope=pages", "?tasks=summary&scope=sections", "?tasks=summary&length=huge", "?tasks=summary&save=true", "?types=invoice,Invoice", "?types=a%3Cb", "?types=invoice&min_confidence=101", "?types=invoice&min_confidence=a", "?types=invoice&extra=1"):
+    for q in ("", "?types=", "?tasks=rewrite", "?tasks=entities&kinds=colour", "?tasks=entities&flag_below=101", "?tasks=summary&scope=pages", "?tasks=summary&scope=sections", "?tasks=summary&length=huge", "?tasks=summary&save=true", "?types=invoice,Invoice", "?types=a%3Cb", "?types=invoice&min_confidence=101", "?types=invoice&min_confidence=a", "?types=invoice&extra=1"):
         assert_error(api.as_tenant(t, "GET", insights(d) + q), 422, "VALIDATION_FAILED")
     assert_error(api.as_tenant(t, "GET", insights(UNKNOWN_ID) + "?types=invoice"), 404, "NOT_FOUND")
 

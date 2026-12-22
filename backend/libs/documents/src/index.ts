@@ -113,6 +113,10 @@ export { DocumentSummarisationService } from './services/document-summarisation.
 export type { Summary, SummarySentenceOut } from './services/document-summarisation.service';
 export { EntityExtractionService } from './services/entity-extraction.service';
 export type { EntityResult, EntityOut } from './services/entity-extraction.service';
+export { TranslationService } from './services/translation.service';
+export type { Translation, TranslatedSection, TranslatedBlock } from './services/translation.service';
+export { StandInTranslator } from './insights/translation-model';
+export type { TranslationModelPort, TranslationInput, TranslationReading, TranslationUnit } from './insights/translation-model';
 export { SchemaExtractionService } from './services/schema-extraction.service';
 export type { ExtractionResult, ExtractedField, Citation } from './services/schema-extraction.service';
 export { QuestionAnsweringService } from './services/question-answering.service';

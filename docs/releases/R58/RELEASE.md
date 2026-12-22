@@ -9,18 +9,21 @@ Schema-driven data extraction (US-INS01-004, AI-04): the caller sends a target s
 |---|---|---|
 | US-INS01-004 Schema-driven data extraction: platform rules (API-CNT-11) | ST-INS01-004-BE-01, ST-INS01-004-BE-02, ST-INS01-004-BE-03, ST-INS01-004-BE-04, ST-INS01-004-BE-05 | S130 |
 | US-INS01-005 Question answering over a document: platform rules (API-CNT-12) | ST-INS01-005-BE-01, ST-INS01-005-BE-02, ST-INS01-005-BE-03, ST-INS01-005-BE-04, ST-INS01-005-BE-05 | S131 |
+| US-INS01-006 Translation: platform rules (API-CNT-09, API-CNT-10 (extended)) | ST-INS01-006-BE-01, ST-INS01-006-BE-02, ST-INS01-006-BE-03 | S132 |
 
 Next: US-INS01-005 (question answering, API-CNT-12).
 
 ## Sprints
 S130 (built and closed 14 Dec 2026; see `sprints/S130/test-results/summary.md`).
 S131 (built and closed 14 Dec 2026; see `sprints/S131/test-results/summary.md`).
+S132 (built and closed 14 Dec 2026; see `sprints/S132/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
 | S130 | the previous closing run (2063 Jest, 1750 pytest) | `sprints/S130/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2072 Jest passed; 1756 pytest passed, 31 skipped |
 | S131 | the previous closing run (2072 Jest, 1756 pytest) | `sprints/S131/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2080 Jest passed; 1761 pytest passed, 31 skipped |
+| S132 | the previous closing run (2080 Jest, 1761 pytest) | `sprints/S132/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2090 Jest passed; 1767 pytest passed, 31 skipped |
 
 ## Open in this release
 - A real extraction model is not connected; the stand-in reads the value that stands right after the name of the field (Invoice No: INV-1) and finds nothing without a label (low confidence by design).
@@ -32,6 +35,11 @@ S131 (built and closed 14 Dec 2026; see `sprints/S131/test-results/summary.md`).
 - The stand-in answers in the language of the document; answering in the language of the question needs the real model.
 - The question and the answer are audited as digests, not as text (Suggested: KCHSL to confirm whether the text must be kept).
 - Right documents:read for API-CNT-12 is Suggested for KCHSL.
+- Rate limiting (429) is not wired into the test stack.
+- A real translation model is not connected; the stand-in swaps common words of Spanish, French and German only (low confidence by design); a language it does not offer gets a plain note.
+- Human review: for_review is kept with the queued job; the review queue and the release of a reviewed translation come with the review module (REV) and the worker; nothing is released or stored yet.
+- The source language is not detected (the model is told only the target language).
+- A translation is never kept by these routes (no ai_results table yet); the worker and the table follow later.
 - Rate limiting (429) is not wired into the test stack.
 
 ## Go / no-go

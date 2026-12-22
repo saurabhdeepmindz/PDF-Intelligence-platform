@@ -10,12 +10,12 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 6) |
 | User stories in the plan | 263 |
-| User stories built | 138 |
-| User stories pending | 125 |
+| User stories built | 139 |
+| User stories pending | 124 |
 | Releases cut so far | 58 (R1 to R58) |
-| Sprints built so far | 130 (S01 to S131) |
+| Sprints built so far | 131 (S01 to S132) |
 | Stories per release so far | 2.4 |
-| Releases still to come (estimate) | about 53 at the same pace |
+| Releases still to come (estimate) | about 52 at the same pace |
 
 The estimate is stories pending divided by the pace so far. It is a guide, not a plan: security packs and client screens (built last) change the pace. Two sprints make a release.
 
@@ -40,7 +40,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 15 | OCR | 10 | 9 | 1 | 90% (In progress) | R47 to R50 | US-OCR01-001 Engines and Storage screen (screens last) |
 | 16 | STR | 12 | 12 | 0 | 100% (Complete) | R50 to R54 | - |
 | 17 | RCH | 8 | 8 | 0 | 100% (Complete) | R54 to R56 | - |
-| 18 | INS | 11 | 5 | 6 | 45% (In progress) | R57 to R58 | US-INS01-006 Translation: platform rules |
+| 18 | INS | 11 | 6 | 5 | 54% (In progress) | R57 to R58 | US-INS01-007 Key points, obligations & risks: platform rules |
 | 19 | SRC | 7 | 0 | 7 | 0% (Not started) | - | US-SRC01-001 Full-text search: server rules |
 | 20 | CMP | 6 | 0 | 6 | 0% (Not started) | - | US-CMP01-001 Version-to-version text diff: server rules |
 | 21 | REV | 9 | 0 | 9 | 0% (Not started) | - | US-REV01-001 Hierarchical structure editor: server rules |
@@ -112,7 +112,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R55 | S121, S122, S123 | US-RCH01-003; US-RCH01-004; US-RCH01-007 |
 | R56 | S124, S125, S126 | US-RCH01-005; US-RCH01-006; US-RCH01-008 |
 | R57 | S127, S128, S129 | US-INS01-001; US-INS01-002; US-INS01-003 |
-| R58 | S130, S131 | US-INS01-004; US-INS01-005 |
+| R58 | S130, S131, S132 | US-INS01-004; US-INS01-005; US-INS01-006 |
 
 ## 4. User stories still to build
 
@@ -216,11 +216,10 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 |---|---|---|
 | US-OCR01-001 | Engines and Storage screen | FE |
 
-### INS (6 pending)
+### INS (5 pending)
 
 | Story | Name | Kind |
 |---|---|---|
-| US-INS01-006 | Translation: platform rules | BE |
 | US-INS01-007 | Key points, obligations & risks: platform rules | BE |
 | US-INS01-008 | Plain-language rewrite: platform rules | BE |
 | US-INS01-009 | Feedback analytics: platform rules | BE |

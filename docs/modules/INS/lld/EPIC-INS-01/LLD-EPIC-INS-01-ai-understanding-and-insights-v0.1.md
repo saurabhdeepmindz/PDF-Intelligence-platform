@@ -568,3 +568,14 @@ Story US-INS01-005 added the question request, the question model port and the q
 | insights/question-model | Model port, stand-in answerer | AC-INS-19, AC-INS-20, AC-INS-21 |
 | services/question-answering.service | Answers only from the document with sources, audits as digests | AC-INS-19 to AC-INS-23 |
 | controllers and dto question-answering | Route API-CNT-12 | AC-INS-20, AC-SEC-INS-01 |
+
+### 6.1.6 Release R58, Sprint S132; 14 Dec 2026
+
+Story US-INS01-006 added the scope of a text task, the translation options, the translation model port and the translation service.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| insights/text-scope | Sections and blocks inside a scope, shared by the text tasks | AC-INS-24, AC-SEC-INS-02 |
+| insights/translation-options | Language, scope and review request | AC-INS-24, AC-INS-27 |
+| insights/translation-model | Model port, stand-in translator | AC-INS-24, AC-INS-25, AC-INS-26 |
+| services/translation.service | Translates, keeps structure and numbering, labels machine-produced | AC-INS-24 to AC-INS-27 |

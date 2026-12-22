@@ -28,6 +28,7 @@ import { entityOptions } from '../insights/entity-options';
 import { insightBody, tasksFromQuery } from '../insights/insight-request';
 import type { Task } from '../insights/insight-request';
 import { summaryOptions } from '../insights/summary-options';
+import { translationOptions } from '../insights/translation-options';
 import type { DocumentOperationsRepository } from '../repositories/document-operations';
 import type { SingleFileUploadRepository } from '../repositories/single-file-upload';
 import type { TenantStatusPort } from '../document-ports';
@@ -37,15 +38,16 @@ import type { DocumentSummarisationService, Summary } from './document-summarisa
 import type { EntityExtractionService, EntityResult } from './entity-extraction.service';
 import type { LayoutAnalysisService } from './layout-analysis.service';
 import { OperationSupport } from './operation-support';
+import type { Translation, TranslationService } from './translation.service';
 import type { OperationAccepted } from './operation-support';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const NAME = (max: number): FieldRule => ({ type: 'string', min: 1, max, optional: true });
 export const INSIGHT_QUERY: Readonly<Record<string, FieldRule>> = {
   tasks: NAME(40), types: NAME(1500), min_confidence: { type: 'string', min: 1, max: 3, pattern: /^(100|[1-9]?\d)$/, optional: true },
-  scope: NAME(10), pages: NAME(12), section_id: NAME(40), length: NAME(10), audience: NAME(10), kinds: NAME(120), flag_below: { type: 'string', min: 1, max: 3, pattern: /^(100|[1-9]?\d)$/, optional: true },
+  scope: NAME(10), pages: NAME(12), section_id: NAME(40), length: NAME(10), audience: NAME(10), target_language: NAME(10), kinds: NAME(120), flag_below: { type: 'string', min: 1, max: 3, pattern: /^(100|[1-9]?\d)$/, optional: true },
 };
-export interface InsightsAnswer { documentId: string; version: number; tasks: Task[]; classification: ClassificationAnswer | null; summary: Summary | null; entities: EntityResult | null }
+export interface InsightsAnswer { documentId: string; version: number; tasks: Task[]; classification: ClassificationAnswer | null; summary: Summary | null; entities: EntityResult | null; translation: Translation | null }
 export interface InsightRequestAccepted extends OperationAccepted { tasks: string[] }
 
 /**
@@ -74,6 +76,7 @@ export class DocumentInsightsService {
     tenants: TenantStatusPort,
     private readonly audit: AuditPort,
     idempotency: IdempotencyPort,
+    private readonly more: { translation?: Pick<TranslationService, 'translate'> } = {},
   ) {
     this.gate = new OperationSupport(operations, tenants, audit, idempotency);
   }
@@ -88,10 +91,13 @@ export class DocumentInsightsService {
       if (Array.isArray(options)) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: options });
       const wanted = tasks.includes('entities') ? entityOptions(q.kinds, q.flag_below === undefined ? undefined : Number(q.flag_below) / 100) : null;
       if (Array.isArray(wanted)) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: wanted });
+      const moved = tasks.includes('translation') ? translationOptions(q) : null;
+      if (Array.isArray(moved)) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: moved });
       const classification = tasks.includes('classification') ? await this.classifier.classify(caller, l.documentId, l.pages, q) : null;
       const summary = options ? await this.summaries.summarise(caller, params, options) : null;
       const entities = wanted ? await this.entities.extract(caller, params, wanted) : null;
-      return { documentId: l.documentId, version: l.version, tasks, classification, summary, entities };
+      const translation = moved && this.more.translation ? await this.more.translation.translate(caller, params, moved) : null;
+      return { documentId: l.documentId, version: l.version, tasks, classification, summary, entities, translation };
     });
   }
 
@@ -102,7 +108,7 @@ export class DocumentInsightsService {
       const doc = UUID.test(documentId) ? await this.documents.find(caller.tenantId, documentId) : undefined;
       if (!doc) throw await this.gate.refused(caller, 'insight', 'NOT_FOUND');
       const body = await this.gate.checked(caller, 'insight', () => insightBody(input));
-      const done = await this.gate.queue(caller, 'insight', [doc.id], { tasks: body.tasks, types: body.types, min_confidence: body.minConfidence, summary: body.summary, entities: body.entities }, { tasks: body.tasks, types: body.types.length, ...(body.summary ? { scope: body.summary.scope, length: body.summary.length, save: body.summary.save } : {}), ...(body.entities ? { kinds: body.entities.kinds } : {}) });
+      const done = await this.gate.queue(caller, 'insight', [doc.id], { tasks: body.tasks, types: body.types, min_confidence: body.minConfidence, summary: body.summary, entities: body.entities, translation: body.translation }, { tasks: body.tasks, types: body.types.length, ...(body.summary ? { scope: body.summary.scope, length: body.summary.length, save: body.summary.save } : {}), ...(body.entities ? { kinds: body.entities.kinds } : {}), ...(body.translation ? { target: body.translation.targetLanguage, for_review: body.translation.forReview } : {}) });
       return { ...done, tasks: body.tasks };
     });
   }
