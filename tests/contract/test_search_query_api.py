@@ -4,7 +4,7 @@
 @description Contract tests of API-SRC-01 (US-SRC01-001): the words asked for are found in the text and the sections of the documents of the caller's own tenant, with document, page, section and the marked words; filters; limits; the refusals.
 @story   US-SRC01-001
 @ac      AC-SRC-01, AC-SRC-02, AC-SRC-03, AC-SRC-04, AC-SRC-05, AC-SEC-SRC-01, AC-SEC-SRC-02, AC-SEC-SRC-04
-@subtask ST-SRC01-001-BE-05, ST-SRC01-002-BE-03
+@subtask ST-SRC01-001-BE-05, ST-SRC01-002-BE-03, ST-SRC01-003-BE-02
 """
 from test_content_text_api import text_pdf
 from test_documents_merge_split_api import make
@@ -62,7 +62,7 @@ def test_TC_SRC01_001_C04_the_number_of_results_and_the_length_of_the_query_are_
 
 def test_TC_SRC01_001_C05_a_wrong_body_is_refused_with_a_422_naming_the_field(api):
     t = api.make_tenant()["id"]
-    for body in ({}, {"query": ""}, {"query": 5}, {"query": "the of a"}, {"query": "payment", "mode": "both"}, {"query": "payment", "document_id": "x"}, {"query": "payment", "top": 3},
+    for body in ({}, {"query": ""}, {"query": 5}, {"query": "the of a"}, {"query": "payment", "mode": "fast"}, {"query": "payment", "document_id": "x"}, {"query": "payment", "top": 3},
                  {"query": "payment", "filters": {"tags": []}}, {"query": "payment", "filters": {"created_from": "2026-13-01"}}, {"query": "payment", "filters": {"color": "red"}}):
         assert_error(api.as_tenant(t, "POST", SEARCH, body), 422, "VALIDATION_FAILED")
     assert "top" in api.as_tenant(t, "POST", SEARCH, {"query": "payment", "top": 3}).text
@@ -113,3 +113,30 @@ def test_TC_SRC01_002_C02_a_meaning_search_stays_in_the_tenant_and_can_be_limite
     other = api.as_tenant(b, "POST", SEARCH, q)
     assert other.status_code == 200 and other.json()["data"]["results"] == [] and d1 not in other.text and d2 not in other.text
     assert_error(api.as_tenant(b, "POST", SEARCH, {**q, "document_id": d2}), 404, "NOT_FOUND")
+
+
+def test_TC_SRC01_003_C01_words_and_meaning_are_put_into_one_ranking_and_the_parts_are_shown(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=CONTRACT)
+    a = api.as_tenant(t, "POST", SEARCH, {"query": "payment due within forty days", "mode": "both"}).json()["data"]
+    assert a["mode"] == "both" and a["weights"] == {"words": 0.5, "meaning": 0.5} and a["model"] == "stand-in-embedding-1"
+    assert a["engine"].startswith("hybrid(")
+    top = a["results"][0]
+    assert top["document"]["id"] == d and "Payment" in top["extract"] and top["matched"]
+    assert top["scoring"]["words"] == 1 and top["scoring"]["meaning"] > 0.2 and 0 < top["score"] <= 1
+    scores = [r["score"] for r in a["results"]]
+    assert scores == sorted(scores, reverse=True)
+    only_words = api.as_tenant(t, "POST", SEARCH, {"query": "payment due", "mode": "words"}).json()["data"]["results"][0]["scoring"]
+    assert only_words["meaning"] is None and only_words["words"] > 0
+
+
+def test_TC_SRC01_003_C02_the_weights_of_a_request_change_the_ranking_and_wrong_weights_are_refused(api):
+    t = api.make_tenant()["id"]
+    make(api, t, content=CONTRACT)
+    q = {"query": "cancel the contract", "mode": "both"}
+    meaning = api.as_tenant(t, "POST", SEARCH, {**q, "weights": {"words": 0, "meaning": 1}}).json()["data"]
+    assert meaning["weights"] == {"words": 0, "meaning": 1} and meaning["results"] and meaning["results"][0]["score"] == meaning["results"][0]["scoring"]["meaning"]
+    words = api.as_tenant(t, "POST", SEARCH, {**q, "weights": {"words": 1, "meaning": 0}}).json()["data"]
+    assert all(r["score"] == 0 or r["scoring"]["words"] for r in words["results"])
+    for body in ({"query": "payment", "weights": {"words": 1, "meaning": 1}}, {**q, "weights": {"words": 2, "meaning": 0}}, {**q, "weights": {"words": 0, "meaning": 0}}, {**q, "weights": {"words": 1}}, {**q, "weights": []}):
+        assert_error(api.as_tenant(t, "POST", SEARCH, body), 422, "VALIDATION_FAILED")

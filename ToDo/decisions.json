@@ -4368,6 +4368,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-313",
+   "kind": "decision",
+   "title": "S140 = US-SRC01-003: hybrid ranking as a weighted sum with default weights 0.5/0.5 set in the service; a tenant setting for the weights is open",
+   "detail": "Product owner to decide whether the weights are a tenant setting and whether reciprocal rank fusion is preferred",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "SRC",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

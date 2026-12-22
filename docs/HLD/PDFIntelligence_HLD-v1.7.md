@@ -2479,6 +2479,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-310 | Pending | S137: the 429 rate-limit answer of the INS routes cannot be tested until rate limiting is wired | Product owner |
 | DEC-311 | Pending | S138 = US-SRC01-001: right documents:read, answer at once (200), fixed limits (50 results, 200 characters, 200 documents) and an in-memory stand-in engine stay Suggested; a stored index and per-tenant limits are open | Product owner |
 | DEC-312 | Pending | S139 = US-SRC01-002: the 0.2 closeness floor, numbers kept in memory and the model chosen when the service is built stay Suggested; a vector store and a per-tenant model setting are open | Product owner |
+| DEC-313 | Pending | S140 = US-SRC01-003: hybrid ranking as a weighted sum with default weights 0.5/0.5 set in the service; a tenant setting for the weights is open | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

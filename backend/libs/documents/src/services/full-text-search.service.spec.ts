@@ -18,6 +18,7 @@
 
 import { StandInEmbeddingModel, similarity } from '../search/embedding';
 import { mark, queryTerms, rank } from '../search/fulltext';
+import { fuse } from '../search/hybrid';
 import { OTHER, TA, code } from '../testing/structure-fixture';
 import type { EmbeddingModelPort } from '../search/embedding';
 import { FullTextSearchService } from './full-text-search.service';
@@ -142,7 +143,7 @@ describe('FullTextSearchService (US-SRC01-001)', () => {
     expect(await fieldsOf(search(t, {}))).toEqual(['query: give words of 1 to 200 characters']);
     expect(await fieldsOf(search(t, { query: 5 }))).toEqual(['query: give words of 1 to 200 characters']);
     expect(await fieldsOf(search(t, { query: 'a of the' }))).toEqual(['query: give at least one word of two or more letters that is not a very common word']);
-    expect(await fieldsOf(search(t, { query: 'payment', mode: 'both' }))).toEqual(['mode: give words or meaning; both is not available yet']);
+    expect(await fieldsOf(search(t, { query: 'payment', mode: 'fast' }))).toEqual(['mode: give words or meaning or both']);
     expect(await fieldsOf(search(t, { query: 'payment', document_id: 'x' }))).toEqual(['document_id: give the identifier of a document']);
     expect(await fieldsOf(search(t, { query: 'payment', top: 3 }))).toEqual(['top: this field is not part of the contract']);
     expect(await fieldsOf(search(t, { query: 'payment', filters: { color: 'red' } }))).toEqual(['filters.color: this field is not part of the contract']);
@@ -202,5 +203,55 @@ describe('meaning search (US-SRC01-002)', () => {
     await search(t, { query: 'cancel the contract', mode: 'meaning' });
     expect(t.written.at(-1)).toMatchObject({ action: 'search.performed', detail: { mode: 'meaning', engine: 'stand-in-embedding-1' } });
     expect(JSON.stringify(t.written)).not.toMatch(/cancel|contract/i);
+  });
+});
+
+describe('hybrid ranking (US-SRC01-003)', () => {
+  const p = (id: string) => ({ documentId: 'a', blockId: id, page: 1, sectionId: null, text: id, kind: 'text' as const });
+  it('adds the two scores by their weights and keeps both parts (AC-SRC-11, AC-SRC-12, AC-SRC-14)', () => {
+    const w = [{ passage: p('1'), score: 4, matched: ['x'] }, { passage: p('2'), score: 2, matched: ['x'] }];
+    const m = [{ passage: p('2'), score: 0.8, matched: [] }, { passage: p('3'), score: 0.6, matched: [] }];
+    const r = fuse(w, m, { words: 0.5, meaning: 0.5 });
+    expect(r.map((x) => [x.passage.blockId, x.score, x.words, x.meaning])).toEqual([['2', 0.65, 0.5, 0.8], ['1', 0.5, 1, null], ['3', 0.3, null, 0.6]]);
+    expect(fuse(w, m, { words: 1, meaning: 0 }).map((x) => x.passage.blockId)).toEqual(['1', '2', '3']);
+    expect(fuse(w, m, { words: 0, meaning: 1 }).map((x) => x.passage.blockId)).toEqual(['2', '3', '1']);
+    expect(fuse([], [], { words: 1, meaning: 1 })).toEqual([]);
+  });
+  it('searches by words, meaning or both in each request and shows the parts of the score (AC-SRC-11, AC-SRC-13, AC-SRC-14)', async () => {
+    const t = setup();
+    const both = await search(t, { query: 'payment due within thirty days', mode: 'both' });
+    expect(both).toMatchObject({ mode: 'both', model: 'stand-in-embedding-1', weights: { words: 0.5, meaning: 0.5 }, engine: 'hybrid(stand-in-fulltext-1+stand-in-embedding-1)' });
+    const top = both.results[0];
+    expect(top.score).toBeGreaterThan(0.5);
+    expect(top.scoring.words).toBe(1);
+    expect(top.scoring.meaning).toBeGreaterThan(0.2);
+    expect(top.matched.length).toBeGreaterThan(0);
+    expect((await search(t, { query: 'payment', mode: 'words' })).results[0].scoring).toMatchObject({ meaning: null });
+    expect((await search(t, { query: 'cancel the contract', mode: 'meaning' })).results[0].scoring).toMatchObject({ words: null });
+    const sc = both.results.map((x) => x.score);
+    expect(sc).toEqual([...sc].sort((a, b) => b - a));
+  });
+  it('lets the weights be set for a request and for the service (AC-SRC-12)', async () => {
+    const t = setup();
+    const onlyMeaning = await search(t, { query: 'cancel the contract', mode: 'both', weights: { words: 0, meaning: 1 } });
+    expect(onlyMeaning.weights).toEqual({ words: 0, meaning: 1 });
+    expect(onlyMeaning.results.length).toBeGreaterThan(0);
+    const onlyWords = await search(t, { query: 'cancel the contract', mode: 'both', weights: { words: 1, meaning: 0 } });
+    expect(onlyWords.results.every((x) => x.scoring.words !== null || x.score === 0)).toBe(true);
+  });
+  it('records a hybrid search with the weights and no words (AC-SEC-SRC-04)', async () => {
+    const t = setup();
+    await search(t, { query: 'payment due', mode: 'both', weights: { words: 0.7, meaning: 0.3 } });
+    expect(t.written.at(-1)).toMatchObject({ action: 'search.performed', detail: { mode: 'both', engine: 'hybrid', weights: { words: 0.7, meaning: 0.3 } } });
+    expect(JSON.stringify(t.written)).not.toMatch(/payment/);
+  });
+  it('refuses weights outside the contract with the field named (AC-SEC-SRC-02)', async () => {
+    const t = setup();
+    expect(await fieldsOf(search(t, { query: 'payment', weights: { words: 1, meaning: 1 } }))).toEqual(['weights: weights go with mode both']);
+    expect(await fieldsOf(search(t, { query: 'payment', mode: 'both', weights: [] }))).toEqual(['weights: send an object with words and meaning']);
+    expect(await fieldsOf(search(t, { query: 'payment', mode: 'both', weights: { words: 2, meaning: 0 } }))).toEqual(['weights.words: give a number from 0 to 1']);
+    expect(await fieldsOf(search(t, { query: 'payment', mode: 'both', weights: { words: 1 } }))).toEqual(['weights.meaning: give a number from 0 to 1']);
+    expect(await fieldsOf(search(t, { query: 'payment', mode: 'both', weights: { words: 0, meaning: 0 } }))).toEqual(['weights: give a weight above 0 to words or to meaning']);
+    expect(await fieldsOf(search(t, { query: 'payment', mode: 'both', weights: { words: 1, meaning: 1, x: 1 } }))).toEqual(['weights.x: this field is not part of the contract']);
   });
 });

@@ -415,3 +415,12 @@ Story US-SRC01-002 added the meaning mode to the search route.
 |---|---|---|
 | search/embedding | Meaning model port, stand-in model, closeness | AC-SRC-06, AC-SRC-08, AC-SRC-10 |
 | services/full-text-search (meaning) | Closest passages above the floor, tenant/document limits, numbers kept per model, rebuild | AC-SRC-07, AC-SRC-09 |
+
+### 6.3.1 Release R61, Sprint S140; 14 Dec 2026
+
+Story US-SRC01-003 added the hybrid mode to the search route.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| search/hybrid | Puts the two scores into one by weights and keeps both parts | AC-SRC-11, AC-SRC-12, AC-SRC-14 |
+| services/full-text-search (both) | Mode both, weights for a request, scoring on each result | AC-SRC-11, AC-SRC-13 |

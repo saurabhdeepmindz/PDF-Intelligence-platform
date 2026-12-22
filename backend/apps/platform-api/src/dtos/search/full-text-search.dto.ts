@@ -27,11 +27,11 @@ import type { SearchAnswer } from '@pdf/documents';
 export const FullTextSearchDto = {
   toAnswer(a: SearchAnswer): Record<string, unknown> {
     return {
-      query: a.query, mode: a.mode, model: a.model, total: a.total, limit: a.limit,
+      query: a.query, mode: a.mode, model: a.model, weights: a.weights ? { ...a.weights } : null, total: a.total, limit: a.limit,
       results: a.results.map((r) => ({
         document: { id: r.documentId, title: r.title, version: r.version, document_type: r.documentType, tags: [...r.tags] },
         page: r.page, section: { id: r.sectionId, number: r.sectionNumber, title: r.sectionTitle }, block_id: r.blockId, bbox: r.bbox ? { ...r.bbox } : null, kind: r.kind,
-        score: r.score, matched: [...r.matched], extract: r.extract, highlights: r.highlights.map((h) => ({ start: h.start, end: h.end })),
+        score: r.score, scoring: { words: r.scoring.words, meaning: r.scoring.meaning }, matched: [...r.matched], extract: r.extract, highlights: r.highlights.map((h) => ({ start: h.start, end: h.end })),
       })),
       documents_searched: a.documentsSearched, documents_skipped: a.documentsSkipped, truncated: a.truncated, hint: a.hint, engine: a.engine, generated_at: a.generatedAt.toISOString(),
     };
