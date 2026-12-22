@@ -32,8 +32,9 @@ def test_TC_INS01_001_C01_the_type_is_chosen_from_the_tenants_own_types_with_a_c
     r = api.as_tenant(t, "GET", insights(d) + f"?types={TYPES}")
     assert r.status_code == 200, r.text
     data = r.json()["data"]
-    assert data["document_id"] == d and data["model"] == "stand-in-classifier-1" and data["min_confidence"] == 60
+    assert data["document_id"] == d and data["tasks"] == ["classification"] and data["summary"] is None
     c = data["classification"]
+    assert c["model"] == "stand-in-classifier-1" and c["min_confidence"] == 60
     assert (c["status"], c["type"], c["category"], c["needs_review"], c["reason"], c["generated_by"]) == ("classified", "invoice", "finance", False, None, "ai")
     assert 0.6 <= c["confidence"] <= 0.95 and c["generated_at"]
     assert "Asha" not in r.text
@@ -49,9 +50,8 @@ def test_TC_INS01_001_C02_a_document_that_fits_no_type_is_unclassified_and_flagg
 def test_TC_INS01_001_C03_a_score_below_the_limit_is_unclassified_with_the_best_types_and_the_limit_can_be_set(api):
     t = api.make_tenant()["id"]
     d = make(api, t, content=INVOICE)
-    strict = api.as_tenant(t, "GET", insights(d) + "?types=invoice,contract&min_confidence=100").json()["data"]
-    assert strict["min_confidence"] == 100
-    c = strict["classification"]
+    c = api.as_tenant(t, "GET", insights(d) + "?types=invoice,contract&min_confidence=100").json()["data"]["classification"]
+    assert c["min_confidence"] == 100
     assert c["status"] == "unclassified" and c["needs_review"] is True and c["alternatives"][0]["type"] == "invoice" and "below the limit of 100%" in c["reason"]
     loose = api.as_tenant(t, "GET", insights(d) + "?types=invoice&min_confidence=0").json()["data"]["classification"]
     assert loose["status"] == "classified" and loose["type"] == "invoice"
@@ -69,9 +69,54 @@ def test_TC_INS01_001_C04_the_types_belong_to_the_request_and_the_tenant_not_to_
 def test_TC_INS01_001_C05_wrong_input_gets_a_422_naming_the_field_and_an_unknown_document_a_404(api):
     t = api.make_tenant()["id"]
     d = make(api, t, content=INVOICE)
-    for q in ("", "?types=", "?types=invoice,Invoice", "?types=a%3Cb", "?types=invoice&min_confidence=101", "?types=invoice&min_confidence=a", "?types=invoice&extra=1"):
+    for q in ("", "?types=", "?tasks=translation", "?tasks=summary&scope=pages", "?tasks=summary&scope=sections", "?tasks=summary&length=huge", "?tasks=summary&save=true", "?types=invoice,Invoice", "?types=a%3Cb", "?types=invoice&min_confidence=101", "?types=invoice&min_confidence=a", "?types=invoice&extra=1"):
         assert_error(api.as_tenant(t, "GET", insights(d) + q), 422, "VALIDATION_FAILED")
     assert_error(api.as_tenant(t, "GET", insights(UNKNOWN_ID) + "?types=invoice"), 404, "NOT_FOUND")
+
+
+REPORT = text_pdf(
+    [(72, 720, "The platform processed many documents during the quarter."), (72, 700, "Documents were sorted by type and checked by reviewers."), (72, 680, "The total cost of the quarter was 4200 and the risk of delay was low."), (72, 660, "Reviewers corrected the headings of several documents.")],
+    [(72, 720, "The system uses a queue for each tenant."), (72, 700, "Documents were processed faster than planned.")],
+)
+
+
+def test_TC_INS02_001_C01_a_summary_is_given_with_sentences_that_point_back_to_the_page_and_place(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=REPORT)
+    r = api.as_tenant(t, "GET", insights(d) + "?tasks=summary")
+    assert r.status_code == 200, r.text
+    data = r.json()["data"]
+    assert data["tasks"] == ["summary"] and data["classification"] is None
+    m = data["summary"]
+    assert (m["scope"], m["length"], m["audience"], m["generated_by"], m["model"], m["note"]) == ("document", "medium", "general", "ai", "stand-in-summariser-1", None)
+    assert m["text"] == " ".join(x["text"] for x in m["sentences"]) and m["generated_at"] and len(m["sentences"]) >= 3
+    for x in m["sentences"]:
+        assert x["page"] in (1, 2) and x["block_id"] and x["section_id"] and set(x["bbox"]) >= {"x", "y", "width", "height"}
+    assert set(m["sections"]) <= {x["section_id"] for x in m["sentences"]}
+
+
+def test_TC_INS02_001_C02_the_length_the_audience_and_the_pages_can_be_set(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=REPORT)
+    get = lambda q: api.as_tenant(t, "GET", insights(d) + "?tasks=summary" + q).json()["data"]["summary"]  # noqa: E731
+    assert len(get("&length=short")["sentences"]) == 3
+    assert "4200" in get("&length=short&audience=executive")["text"]
+    two = get("&scope=pages&pages=2")
+    assert two["pages"] == [2, 2] and all(x["page"] == 2 for x in two["sentences"])
+    assert_error(api.as_tenant(t, "GET", insights(d) + "?tasks=summary&scope=pages&pages=9"), 422, "VALIDATION_FAILED")
+    assert_error(api.as_tenant(t, "GET", insights(d) + "?tasks=summary&scope=section&section_id=s99"), 404, "NOT_FOUND")
+
+
+def test_TC_INS02_001_C03_classification_and_summary_can_be_asked_together_and_a_summary_request_is_queued_with_its_options(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=REPORT)
+    both = api.as_tenant(t, "GET", insights(d) + "?tasks=classification,summary&types=report").json()["data"]
+    assert both["tasks"] == ["classification", "summary"] and both["classification"] and both["summary"]
+    r = api.as_tenant(t, "POST", insights(d), {"tasks": ["summary"], "scope": "pages", "pages": "1-2", "length": "short", "audience": "executive", "save": True})
+    assert r.status_code == 202, r.text
+    assert r.json()["data"]["tasks"] == ["summary"]
+    for body in ({"tasks": ["summary"], "save": "yes"}, {"tasks": ["summary"], "scope": "pages"}, {"tasks": ["summary"], "types": [{"name": "a"}]}, {"tasks": ["classification"], "types": [{"name": "a"}], "length": "short"}):
+        assert_error(api.as_tenant(t, "POST", insights(d), body), 422, "VALIDATION_FAILED")
 
 
 def test_TC_INS01_001_C06_a_request_is_queued_with_the_types_and_read_back_by_its_job_reference(api):

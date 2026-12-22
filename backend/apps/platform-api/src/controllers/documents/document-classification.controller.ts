@@ -22,7 +22,7 @@
  */
 
 
-import type { DocumentClassificationService } from '@pdf/documents';
+import type { DocumentInsightsService } from '@pdf/documents';
 import type { Caller } from '@pdf/tenancy';
 import type { Session } from '../../guards/access.guard';
 import { DocumentClassificationDto as Dto } from '../../dtos/documents/document-classification.dto';
@@ -31,7 +31,7 @@ import type { ApiAnswer, ApiCall } from '../../http/api-failure';
 import type { GuardPort } from '../tenancy/tenant-level-configuration.controller';
 
 export class DocumentClassificationController {
-  constructor(private readonly guard: GuardPort, private readonly service: DocumentClassificationService) {}
+  constructor(private readonly guard: GuardPort, private readonly service: DocumentInsightsService) {}
 
   /** GET /api/v1/documents/{document_id}/content/insights (API-CNT-09), right documents:read. */
   getContentInsights(call: ApiCall): Promise<ApiAnswer> {

@@ -100,19 +100,55 @@
      "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
     ],
     [
+     "tasks",
+     "string (query)",
+     "No",
+     "classification, summary or both (comma). Default classification."
+    ],
+    [
      "types",
      "string (query)",
-     "Yes",
+     "With classification",
      "name or name:category, comma separated, 1 to 20 types; each name 1 to 48 letters, digits, spaces or - _ / & . ; no name twice."
     ],
     [
      "min_confidence",
      "integer (query)",
      "No",
-     "0 to 100 percent; below it the document is unclassified and flagged for review. Default 60."
+     "0 to 100 percent. Default 60."
+    ],
+    [
+     "scope",
+     "string (query)",
+     "No",
+     "document, pages or section. Default document."
+    ],
+    [
+     "pages",
+     "string (query)",
+     "With scope pages",
+     "4 or 3-5, inside the page count."
+    ],
+    [
+     "section_id",
+     "string (query)",
+     "With scope section",
+     "A section of the structure."
+    ],
+    [
+     "length",
+     "string (query)",
+     "No",
+     "short, medium or long. Default medium."
+    ],
+    [
+     "audience",
+     "string (query)",
+     "No",
+     "general, executive or technical. Default general."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope; data holds document_id, version, model, min_confidence and classification {status (classified or unclassified), type, category, confidence, needs_review, reason, alternatives [{type, category, confidence}], generated_by (ai), generated_at}.",
+   "response": "200 OK. Body: the standard envelope; data holds document_id, version, tasks, classification (null when not asked) {model, min_confidence, status, type, category, confidence, needs_review, reason, alternatives [{type, category, confidence}], generated_by, generated_at} and summary (null when not asked) {scope, pages, section_id, length, audience, text, sentences [{text, page, block_id, section_id, bbox}], sections, confidence, needs_review, note, generated_by, model, generated_at}.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -139,7 +175,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Detailed in S127 (R57). Called by consuming applications and the SDK; no screen story of this epic uses it. Right documents:read. Nothing is stored; no text is returned or audited. The stand-in model (stand-in-classifier-1) counts the words of each type (a word in the first lines counts three times) until a real model is connected through the model gateway; its confidence is the share of the type among all types. Types are named in each request (Suggested: a stored list of types per tenant, with its own route, is a decision of the product owner).",
+   "notes": "Detailed in S127 and S128 (R57). Called by consuming applications and the SDK; no screen story of this epic uses it. Right documents:read. Nothing is stored; no text is returned beyond the summary, and none is audited. The stand-in models (stand-in-classifier-1 counts the words of each type; stand-in-summariser-1 picks whole sentences of the document that use its most used words, with a lean to figures for an executive and technical words for a technical reader) answer until real models are connected through the model gateway; their confidence is low by design. Types are named in each request (Suggested: a stored list of types per tenant is a decision of the product owner).",
    "internal": true
   },
   {
@@ -165,7 +201,7 @@
      "body",
      "object",
      "Yes",
-     "{tasks: ['classification'], types: [{name, category?, keywords?}] (1 to 20), min_confidence?: 0 to 100}. A field outside the contract gives 422."
+     "{tasks: ['classification'|'summary'], types?, min_confidence? (with classification), scope?, pages?, section_id?, length?, audience?, save? (with summary)}. A field outside the contract, or one that does not go with the tasks, gives 422."
     ]
    ],
    "response": "202 Accepted. Body: the standard envelope; data holds job_id and tasks (the tasks asked for, without repeats).",
@@ -195,7 +231,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Detailed in S127 (R57). Right documents:update (Suggested for KCHSL). The request is queued as an operation of kind insight; the worker that runs queued requests and keeps their results (table ai_results) follows in a later sprint, so the job stays queued until then. Summary and entity tasks are added by their stories.",
+   "notes": "Detailed in S127 and S128 (R57). Right documents:update (Suggested for KCHSL). The request is queued as an operation of kind insight; the worker that runs queued requests and keeps their results (table ai_results) follows in a later sprint, so the job stays queued until then. Other tasks are added by their stories.",
    "internal": true
   },
   {

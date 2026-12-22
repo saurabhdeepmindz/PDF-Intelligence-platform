@@ -22,14 +22,15 @@
  */
 
 
-import type { ClassificationAnswer, InsightRequestAccepted } from '@pdf/documents';
+import type { InsightRequestAccepted, InsightsAnswer } from '@pdf/documents';
 
 export const DocumentClassificationDto = {
-  toInsights(a: ClassificationAnswer): Record<string, unknown> {
-    const c = a.classification;
+  toInsights(a: InsightsAnswer): Record<string, unknown> {
+    const k = a.classification, m = a.summary;
     return {
-      document_id: a.documentId, version: a.version, model: a.model, min_confidence: Math.round(a.minConfidence * 100),
-      classification: { status: c.status, type: c.type, category: c.category, confidence: c.confidence, needs_review: c.needsReview, reason: c.reason, alternatives: c.alternatives.map((s) => ({ type: s.type, category: s.category, confidence: s.confidence })), generated_by: c.generatedBy, generated_at: c.generatedAt.toISOString() },
+      document_id: a.documentId, version: a.version, tasks: a.tasks,
+      classification: k ? { model: k.model, min_confidence: Math.round(k.minConfidence * 100), status: k.classification.status, type: k.classification.type, category: k.classification.category, confidence: k.classification.confidence, needs_review: k.classification.needsReview, reason: k.classification.reason, alternatives: k.classification.alternatives.map((s) => ({ type: s.type, category: s.category, confidence: s.confidence })), generated_by: k.classification.generatedBy, generated_at: k.classification.generatedAt.toISOString() } : null,
+      summary: m ? { scope: m.scope, pages: m.pages, section_id: m.sectionId, length: m.length, audience: m.audience, text: m.text, sentences: m.sentences.map((s) => ({ text: s.text, page: s.page, block_id: s.blockId, section_id: s.sectionId, bbox: { ...s.bbox } })), sections: m.sections, confidence: m.confidence, needs_review: m.needsReview, note: m.note, generated_by: m.generatedBy, model: m.model, generated_at: m.generatedAt.toISOString() } : null,
     };
   },
   toAccepted(r: InsightRequestAccepted): Record<string, unknown> {

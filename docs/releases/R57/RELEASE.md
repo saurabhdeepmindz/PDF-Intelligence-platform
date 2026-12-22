@@ -8,22 +8,29 @@ Document classification (US-INS01-001, AI-01): the tenant names the types of doc
 | Story | Sub-tasks | Sprint |
 |---|---|---|
 | US-INS01-001 Document classification: server rules (API-CNT-09, API-CNT-10) | ST-INS01-001-BE-01, ST-INS01-001-BE-02, ST-INS01-001-BE-03, ST-INS01-001-BE-04, ST-INS01-001-BE-05 | S127 |
+| US-INS01-002 Summarisation: platform rules (API-CNT-09, API-CNT-10 (extended)) | ST-INS01-002-BE-01, ST-INS01-002-BE-02, ST-INS01-002-BE-03 | S128 |
 
 Next: US-INS01-002 (summarisation) and the other insight tasks on the same routes.
 
 ## Sprints
 S127 (built and closed 14 Dec 2026; see `sprints/S127/test-results/summary.md`).
+S128 (built and closed 14 Dec 2026; see `sprints/S128/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
 | S127 | the previous closing run (2036 Jest, 1735 pytest) | `sprints/S127/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2047 Jest passed; 1744 pytest passed, 31 skipped |
+| S128 | the previous closing run (2047 Jest, 1744 pytest) | `sprints/S128/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2054 Jest passed; 1747 pytest passed, 31 skipped |
 
 ## Open in this release
 - A stored list of types per tenant (with its own route and screen) is not built; the types are named in each request (Suggested).
 - The worker that runs queued insight requests and keeps their results (table ai_results) is not built; the job stays queued.
 - A real model for classification is not connected; the stand-in counts words (low confidence by design).
 - Right documents:update for the POST route and the 60% limit stay Suggested for KCHSL.
+- Rate limiting (429) is not wired into the test stack.
+- A real summarising model is not connected; the stand-in picks sentences (low confidence by design).
+- Keeping a summary on request (save) is queued only; the worker and the table ai_results are not built.
+- A summary of a section uses the structure of the last build; the section identifiers (s0, s1 ...) are those of the structure route.
 - Rate limiting (429) is not wired into the test stack.
 
 ## Go / no-go

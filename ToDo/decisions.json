@@ -4186,6 +4186,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-300",
+   "kind": "decision",
+   "title": "S128 = US-INS01-002: lengths 3, 6 and 12 sentences; a summary is kept only when the request says save",
+   "detail": "Suggested for KCHSL; the numbers can change without changing the contract",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "INS",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

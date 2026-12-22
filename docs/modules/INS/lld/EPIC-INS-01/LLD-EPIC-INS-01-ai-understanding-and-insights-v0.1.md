@@ -523,3 +523,15 @@ Story US-INS01-001 added the classification model port, the type definitions and
 | insights/type-definitions | Types of a request (query and body) with plain-word problems | AC-INS-01, AC-INS-04, AC-SEC-INS-02 |
 | services/document-classification.service | Chooses the type, flags review, queues the request | AC-INS-01 to AC-INS-04 |
 | controllers and dto document-classification | Routes API-CNT-09 and API-CNT-10 | AC-INS-02, AC-SEC-INS-01 |
+
+### 6.1.2 Release R57, Sprint S128; 14 Dec 2026
+
+Story US-INS01-002 added the summary model port, the options of a summary, the request check and the summarisation service; the insights routes are served by DocumentInsightsService.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| insights/summary-model | Model port, stand-in summariser | AC-INS-05, AC-INS-06, AC-INS-07 |
+| insights/summary-options | Scope, length, audience, save | AC-INS-05, AC-INS-06 |
+| insights/insight-request | Tasks and the body of a request | AC-SEC-INS-02 |
+| services/document-summarisation.service | Summary with pointers back to the source | AC-INS-05 to AC-INS-08 |
+| services/document-insights.service | The two routes: read the tasks, queue a request | AC-INS-01, AC-SEC-INS-01 |

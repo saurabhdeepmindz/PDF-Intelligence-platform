@@ -1,0 +1,65 @@
+/**
+ * @file    insight-request.ts
+ * @module  EPIC-INS-01 AI document understanding and insights
+ *
+ * @description
+ * The request of insights. In plain words: reads the tasks asked for and checks the body of a request (the types, the limit and the options of a summary) before anything is queued.
+ *
+ * @author  Deepmindz presales
+ * @version 0.1.0
+ * @since   2026-12-22
+ *
+ * @lld           LLD-EPIC-INS-01-ai-understanding-and-insights-v0.1.md
+ * @lld-file      docs/modules/INS/lld/EPIC-INS-01/LLD-EPIC-INS-01-ai-understanding-and-insights-v0.1.md
+ * @pseudo-source docs/modules/INS/lld/EPIC-INS-01/pseudo-code/backend/libs/documents/src/insights/insight-request.ts
+ * @lld-synced    v0.1
+ * @status        built
+ *
+ * @story    US-INS01-001
+ * @ac       AC-INS-01, AC-SEC-INS-02
+ * @contract API-CNT-09, API-CNT-10
+ * @subtask  ST-INS01-001-BE-05
+ */
+
+
+import { DEFAULT_MIN_CONFIDENCE, isProblems, typesFromBody } from './type-definitions';
+import type { Problem } from './type-definitions';
+import type { TypeDefinition } from './classification-model';
+import { summaryOptions } from './summary-options';
+import type { SummaryOptions } from './summary-options';
+
+export const TASKS = ['classification', 'summary'] as const;
+export type Task = (typeof TASKS)[number];
+export interface InsightBody { tasks: Task[]; types: TypeDefinition[]; minConfidence: number; summary: SummaryOptions | null }
+const available = `available now: ${TASKS.join(', ')}`;
+const fail = (fields: Problem[]): never => { throw Object.assign(new Error('VALIDATION_FAILED'), { fields }); };
+
+/** The tasks of a query (`tasks=classification,summary`); without the query, classification. */
+export function tasksFromQuery(text: unknown): Task[] {
+  if (text === undefined) return ['classification'];
+  const list = typeof text === 'string' ? text.split(',') : [];
+  const bad = list.findIndex((t) => !(TASKS as readonly string[]).includes(t));
+  if (list.length === 0 || bad >= 0) return fail([{ field: 'tasks', problem: `give a list of tasks; ${available}` }]);
+  return [...new Set(list)] as Task[];
+}
+
+/** The body of a request: the tasks, the types (for a classification), the limit and the options of a summary. */
+export function insightBody(input: unknown): InsightBody {
+  if (typeof input !== 'object' || input === null || Array.isArray(input)) return fail([{ field: 'body', problem: 'send an object with tasks' }]);
+  const o = input as Record<string, unknown>;
+  const known = ['tasks', 'types', 'min_confidence', 'scope', 'pages', 'section_id', 'length', 'audience', 'save'];
+  const extra = Object.keys(o).filter((k) => !known.includes(k));
+  if (extra.length) return fail([{ field: extra[0], problem: 'this field is not part of the contract' }]);
+  const tasks = o.tasks;
+  if (!Array.isArray(tasks) || tasks.length === 0 || tasks.some((t) => typeof t !== 'string')) return fail([{ field: 'tasks', problem: `give a list of tasks; ${available}` }]);
+  const bad = (tasks as string[]).findIndex((t) => !(TASKS as readonly string[]).includes(t));
+  if (bad >= 0) return fail([{ field: `tasks[${bad}]`, problem: `this task is not available yet; ${available}` }]);
+  const list = [...new Set(tasks as Task[])];
+  const m = o.min_confidence;
+  if (m !== undefined && (typeof m !== 'number' || !Number.isInteger(m) || m < 0 || m > 100)) return fail([{ field: 'min_confidence', problem: 'give a whole number from 0 to 100 (percent)' }]);
+  let types: TypeDefinition[] = [];
+  if (list.includes('classification')) { const t = typesFromBody(o.types); if (isProblems(t)) return fail(t); types = t; } else if (o.types !== undefined || m !== undefined) return fail([{ field: o.types !== undefined ? 'types' : 'min_confidence', problem: 'goes with the task classification' }]);
+  let summary: SummaryOptions | null = null;
+  if (list.includes('summary')) { const s = summaryOptions(o); if (Array.isArray(s)) return fail(s); summary = s; } else { const k = ['scope', 'pages', 'section_id', 'length', 'audience', 'save'].find((x) => o[x] !== undefined); if (k) return fail([{ field: k, problem: 'goes with the task summary' }]); }
+  return { tasks: list, types, minConfidence: m === undefined ? Math.round(DEFAULT_MIN_CONFIDENCE * 100) : (m as number), summary };
+}
