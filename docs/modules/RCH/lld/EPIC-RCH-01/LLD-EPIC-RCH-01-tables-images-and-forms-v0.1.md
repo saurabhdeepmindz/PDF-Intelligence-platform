@@ -434,3 +434,13 @@ Story US-RCH01-002 added the picture reader and the pictures service.
 | images/image-reader | Pictures, places and originals of a PDF | AC-RCH-06, AC-RCH-07, AC-RCH-08 |
 | images/png | PNG writer and shrinking for previews | AC-RCH-08 |
 | services/image-extraction.service | Lists, captions and gives pictures | AC-RCH-06 to AC-RCH-09 |
+
+### 6.3.1 Release R55, Sprint S121; 14 Dec 2026
+
+Story US-RCH01-003 added the form readers and the form fields service.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| forms/form-reader | AcroForm fields, values, choices, flags, place | AC-RCH-10, AC-RCH-11, AC-RCH-12 |
+| forms/xfa-reader | XFA template fields and data values | AC-RCH-10 |
+| services/form-field-extraction.service | Lists and narrows the fields | AC-RCH-10 to AC-RCH-13 |

@@ -4194,13 +4194,13 @@
           "Content and results"
         ],
         "summary": "Get form fields and key-value pairs",
-        "description": "In plain words: get form fields and key-value pairs. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Gives the fields of a fillable form in a document (AcroForm, or XFA read from its template and data). Each field has field_id, name (the full dotted name), kind (acroform or xfa), type (text, checkbox, radio, choice, list, button, signature, date, number or unknown), value (text, or null), values (all chosen values of a list), checked (checkbox and radio), default_value, empty (a field with no value is listed and marked empty), required, read_only, multiline, protected (a password field: its value is never given), signed (a signature field: true when signed; the signature bytes are never given), max_length, options [{value, label}], page and bbox (points from the top left corner). The form summary gives type (acroform, xfa or none), field_count, empty_count and required_count. A document with no form answers an empty list and the note 'the document has no form fields'. Scripts in a form are never run. Query type, pages (4 or 3-5) and empty (true or false) narrow the answer. Nothing is stored; the form is read from the document of the caller's own tenant.",
         "x-contract-id": "API-CNT-05",
         "x-frd": [
           "FR-053",
           "FR-054"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R2",
         "x-actors": [
           "A1",
@@ -4216,6 +4216,49 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "text",
+                "checkbox",
+                "radio",
+                "choice",
+                "list",
+                "button",
+                "signature",
+                "date",
+                "number",
+                "unknown"
+              ]
+            },
+            "description": "Only fields of this type."
+          },
+          {
+            "name": "pages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Only fields on these pages, as 4 or 3-5. A page outside the document answers 422."
+          },
+          {
+            "name": "empty",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "true gives only empty fields, false only fields with a value."
           }
         ],
         "responses": {
@@ -4243,6 +4286,9 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
           }
         }
       }

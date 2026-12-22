@@ -91,6 +91,8 @@ export type { LargeView, ChunkSettingsPort } from './services/large-document.ser
 export { StructuredOutputService, DEFAULT_STRUCTURE_SETTINGS } from './services/structured-output.service';
 export { TableExtractionService } from './services/table-extraction.service';
 export { ImageExtractionService } from './services/image-extraction.service';
+export { FormFieldExtractionService } from './services/form-field-extraction.service';
+export type { FieldAnswer } from './services/form-field-extraction.service';
 export type { ImageAnswer, ImageEntry, ImageFile, Piece as ImagePiece } from './services/image-extraction.service';
 export type { TableAnswer, TableFile } from './services/table-extraction.service';
 export type { DetectedTable, TableCell } from './tables/table-detection';

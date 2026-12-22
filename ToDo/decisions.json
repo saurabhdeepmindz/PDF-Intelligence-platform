@@ -4046,6 +4046,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-290",
+   "kind": "decision",
+   "title": "S121 = US-RCH01-003: empty fields are listed and marked empty; password values and signature bytes are never returned; scripts never run",
+   "detail": "Product owner to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "RCH",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

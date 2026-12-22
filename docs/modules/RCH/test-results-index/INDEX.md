@@ -6,3 +6,4 @@ Map only; the results live with the sprint and the release. One row per story: r
 |---|---|---|---|
 | R54 | S119 | US-RCH01-001 | [Sprint S119 summary, 14 Dec 2026](../../../releases/R54/sprints/S119/test-results/summary.md) |
 | R54 | S120 | US-RCH01-002 | [Sprint S120 summary, 14 Dec 2026](../../../releases/R54/sprints/S120/test-results/summary.md) |
+| R55 | S121 | US-RCH01-003 | [Sprint S121 summary, 14 Dec 2026](../../../releases/R55/sprints/S121/test-results/summary.md) |
