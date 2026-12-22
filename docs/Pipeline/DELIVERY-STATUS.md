@@ -10,12 +10,12 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 5) |
 | User stories in the plan | 263 |
-| User stories built | 126 |
-| User stories pending | 137 |
+| User stories built | 127 |
+| User stories pending | 136 |
 | Releases cut so far | 54 (R1 to R54) |
-| Sprints built so far | 118 (S01 to S119) |
-| Stories per release so far | 2.3 |
-| Releases still to come (estimate) | about 59 at the same pace |
+| Sprints built so far | 119 (S01 to S120) |
+| Stories per release so far | 2.4 |
+| Releases still to come (estimate) | about 58 at the same pace |
 
 The estimate is stories pending divided by the pace so far. It is a guide, not a plan: security packs and client screens (built last) change the pace. Two sprints make a release.
 
@@ -39,7 +39,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 14 | EXT | 10 | 10 | 0 | 100% (Complete) | R44 to R47 | - |
 | 15 | OCR | 10 | 9 | 1 | 90% (In progress) | R47 to R50 | US-OCR01-001 Engines and Storage screen (screens last) |
 | 16 | STR | 12 | 12 | 0 | 100% (Complete) | R50 to R54 | - |
-| 17 | RCH | 8 | 1 | 7 | 12% (In progress) | R54 to R54 | US-RCH01-002 Image & figure extraction: server rules |
+| 17 | RCH | 8 | 2 | 6 | 25% (In progress) | R54 to R54 | US-RCH01-003 Form field extraction: server rules |
 | 18 | INS | 11 | 0 | 11 | 0% (Not started) | - | US-INS01-001 Document classification: server rules |
 | 19 | SRC | 7 | 0 | 7 | 0% (Not started) | - | US-SRC01-001 Full-text search: server rules |
 | 20 | CMP | 6 | 0 | 6 | 0% (Not started) | - | US-CMP01-001 Version-to-version text diff: server rules |
@@ -108,7 +108,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R51 | S109, S110, S111 | US-STR01-003; US-STR01-004; US-STR01-005 |
 | R52 | S112, S113, S114 | US-STR01-006; US-STR01-007; US-STR01-008 |
 | R53 | S115, S116, S117 | US-STR01-009; US-STR01-010; US-STR01-011 |
-| R54 | S118, S119 | US-STR01-012; US-RCH01-001 |
+| R54 | S118, S119, S120 | US-STR01-012; US-RCH01-001; US-RCH01-002 |
 
 ## 4. User stories still to build
 
@@ -212,11 +212,10 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 |---|---|---|
 | US-OCR01-001 | Engines and Storage screen | FE |
 
-### RCH (7 pending)
+### RCH (6 pending)
 
 | Story | Name | Kind |
 |---|---|---|
-| US-RCH01-002 | Image & figure extraction: server rules | BE |
 | US-RCH01-003 | Form field extraction: server rules | BE |
 | US-RCH01-004 | Key-value pair extraction: platform rules | BE |
 | US-RCH01-005 | Charts & diagrams understanding: platform rules | BE |

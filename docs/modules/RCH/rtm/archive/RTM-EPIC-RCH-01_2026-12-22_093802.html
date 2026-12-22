@@ -1,0 +1,925 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>RTM EPIC-RCH-01</title><style>:root{--teal:#0B5F5F;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 18px;margin:14px 0;font-size:13.5px}.toc ul{margin:4px 0 4px 18px;padding:0}.toc a{color:var(--teal);text-decoration:none}
+h1{display:none}h2{color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:38px}h3{color:var(--teal);margin-top:26px}h4{margin-top:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13.5px}th{background:var(--teal);color:#fff;text-align:left;padding:6px 8px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{background:#eef3f3;padding:1px 4px;border-radius:3px;font-size:12.5px}pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center}.blue{color:var(--blue)}mark.fix{background:#fff176;color:inherit;padding:1px 3px;border-radius:2px;box-shadow:0 0 0 1px #f9a825}blockquote{border-left:4px solid var(--teal);margin:12px 0;padding:4px 14px;background:#eef6f6}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}.layout.nomenu{display:block}
+nav.side{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;font-size:13px}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line)}nav.side a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
+.menubtn{display:none}
+@media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>RTM EPIC-RCH-01</h1><p>Requirements Traceability Matrix</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#summary'>Summary</a></li><li><a href='#how-to-read'>How to read</a></li><li><a href='#matrix'>Matrix</a></li><li><a href='#gaps'>Gaps</a></li><li><a href='#cr-baseline-items'>CR-baseline items</a></li></ul></nav><div class='wrap'><h1 id="rtm-epic-rch-01">RTM - EPIC-RCH-01</h1>
+<p>Built 2026-12-22 by <code>build_rtm.py</code> v1.1 (skill maintain-rtm). Do not edit by hand: fix the source and run again.</p>
+<h2 id="summary">Summary</h2>
+<p><strong>33 rows: 5 Done - no workflow test, 28 In progress · open defects: 4 S3, 1 S4.</strong> LLD used: <code>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</code>.</p>
+<h2 id="how-to-read">How to read</h2>
+<p>One row per FRD requirement and story. Status: Done, Done - no workflow test, In progress, Not started, Blocked by defect (an open S1 or S2 defect of the story), Gap. OWASP is an internal tag of the secure coding baseline; '-' means the story gives a reason for having no security criterion. Open defects come from <code>docs/defects/DEFECT-REGISTER.csv</code>.</p>
+<h2 id="matrix">Matrix</h2>
+<table>
+<thead>
+<tr>
+<th>FRD ID</th>
+<th>Requirement</th>
+<th>Black/Blue</th>
+<th>Epic</th>
+<th>IA workflow</th>
+<th>Screen</th>
+<th>Story</th>
+<th>Type</th>
+<th>Acceptance criteria</th>
+<th>OWASP</th>
+<th>LLD file</th>
+<th>LLD version</th>
+<th>Sub-task</th>
+<th>Test case</th>
+<th>Security test</th>
+<th>Workflow test</th>
+<th>Performance test</th>
+<th>Release</th>
+<th>Sprint</th>
+<th>Test result</th>
+<th>Open defects</th>
+<th>CR-baseline</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-051.1</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-001</td>
+<td>BE</td>
+<td>RCH01-001-A01, RCH01-001-A02, RCH01-001-A03, RCH01-001-A04, RCH01-001-A05, RCH01-001-A06, RCH01-001-A07, RCH01-001-A08, RCH01-001-A09</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-006-BE-05, ST-RCH01-001-BE-01, ST-RCH01-001-BE-02, ST-RCH01-001-BE-03, ST-RCH01-001-BE-04, ST-RCH01-001-BE-05</td>
+<td>TC-RCH01-001-C03, TC-RCH01-001-P01, TC-RCH01-001-P02, TC-RCH01-001-P03, TC-RCH01-001-P04, TC-RCH01-001-P05</td>
+<td>TC-RCH01-001-S01, TC-RCH01-001-S02, TC-RCH01-001-S03, TC-RCH01-001-S04</td>
+<td></td>
+<td></td>
+<td>R54</td>
+<td>S119</td>
+<td>../../../releases/R54/sprints/S119/test-results/summary.md</td>
+<td></td>
+<td></td>
+<td>Done - no workflow test</td>
+</tr>
+<tr>
+<td>FR-051.1</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-008</td>
+<td>INT</td>
+<td>RCH01-008-A01, RCH01-008-A02, RCH01-008-A03, RCH01-008-A04</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-RCH01-001-BE-01, ST-RCH01-001-BE-02, ST-RCH01-008-IN-01</td>
+<td></td>
+<td>TC-RCH01-008-S01, TC-RCH01-008-S02, TC-RCH01-008-S03, TC-RCH01-008-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-051.2</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-001</td>
+<td>BE</td>
+<td>RCH01-001-A01, RCH01-001-A02, RCH01-001-A03, RCH01-001-A04, RCH01-001-A05, RCH01-001-A06, RCH01-001-A07, RCH01-001-A08, RCH01-001-A09</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-006-BE-05, ST-RCH01-001-BE-01, ST-RCH01-001-BE-02, ST-RCH01-001-BE-03, ST-RCH01-001-BE-04, ST-RCH01-001-BE-05</td>
+<td>TC-RCH01-001-C03, TC-RCH01-001-P01, TC-RCH01-001-P02, TC-RCH01-001-P03, TC-RCH01-001-P04, TC-RCH01-001-P05</td>
+<td>TC-RCH01-001-S01, TC-RCH01-001-S02, TC-RCH01-001-S03, TC-RCH01-001-S04</td>
+<td></td>
+<td></td>
+<td>R54</td>
+<td>S119</td>
+<td>../../../releases/R54/sprints/S119/test-results/summary.md</td>
+<td></td>
+<td></td>
+<td>Done - no workflow test</td>
+</tr>
+<tr>
+<td>FR-051.2</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-008</td>
+<td>INT</td>
+<td>RCH01-008-A01, RCH01-008-A02, RCH01-008-A03, RCH01-008-A04</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-RCH01-001-BE-01, ST-RCH01-001-BE-02, ST-RCH01-008-IN-01</td>
+<td></td>
+<td>TC-RCH01-008-S01, TC-RCH01-008-S02, TC-RCH01-008-S03, TC-RCH01-008-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-051.3</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-001</td>
+<td>BE</td>
+<td>RCH01-001-A01, RCH01-001-A02, RCH01-001-A03, RCH01-001-A04, RCH01-001-A05, RCH01-001-A06, RCH01-001-A07, RCH01-001-A08, RCH01-001-A09</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-006-BE-05, ST-RCH01-001-BE-01, ST-RCH01-001-BE-02, ST-RCH01-001-BE-03, ST-RCH01-001-BE-04, ST-RCH01-001-BE-05</td>
+<td>TC-RCH01-001-C03, TC-RCH01-001-P01, TC-RCH01-001-P02, TC-RCH01-001-P03, TC-RCH01-001-P04, TC-RCH01-001-P05</td>
+<td>TC-RCH01-001-S01, TC-RCH01-001-S02, TC-RCH01-001-S03, TC-RCH01-001-S04</td>
+<td></td>
+<td></td>
+<td>R54</td>
+<td>S119</td>
+<td>../../../releases/R54/sprints/S119/test-results/summary.md</td>
+<td></td>
+<td></td>
+<td>Done - no workflow test</td>
+</tr>
+<tr>
+<td>FR-051.3</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-008</td>
+<td>INT</td>
+<td>RCH01-008-A01, RCH01-008-A02, RCH01-008-A03, RCH01-008-A04</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-RCH01-001-BE-01, ST-RCH01-001-BE-02, ST-RCH01-008-IN-01</td>
+<td></td>
+<td>TC-RCH01-008-S01, TC-RCH01-008-S02, TC-RCH01-008-S03, TC-RCH01-008-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-051.4</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-001</td>
+<td>BE</td>
+<td>RCH01-001-A01, RCH01-001-A02, RCH01-001-A03, RCH01-001-A04, RCH01-001-A05, RCH01-001-A06, RCH01-001-A07, RCH01-001-A08, RCH01-001-A09</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-006-BE-05, ST-RCH01-001-BE-01, ST-RCH01-001-BE-02, ST-RCH01-001-BE-03, ST-RCH01-001-BE-04, ST-RCH01-001-BE-05</td>
+<td>TC-RCH01-001-C03, TC-RCH01-001-P01, TC-RCH01-001-P02, TC-RCH01-001-P03, TC-RCH01-001-P04, TC-RCH01-001-P05</td>
+<td>TC-RCH01-001-S01, TC-RCH01-001-S02, TC-RCH01-001-S03, TC-RCH01-001-S04</td>
+<td></td>
+<td></td>
+<td>R54</td>
+<td>S119</td>
+<td>../../../releases/R54/sprints/S119/test-results/summary.md</td>
+<td></td>
+<td></td>
+<td>Done - no workflow test</td>
+</tr>
+<tr>
+<td>FR-051.5</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-001</td>
+<td>BE</td>
+<td>RCH01-001-A01, RCH01-001-A02, RCH01-001-A03, RCH01-001-A04, RCH01-001-A05, RCH01-001-A06, RCH01-001-A07, RCH01-001-A08, RCH01-001-A09</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PLT00-006-BE-05, ST-RCH01-001-BE-01, ST-RCH01-001-BE-02, ST-RCH01-001-BE-03, ST-RCH01-001-BE-04, ST-RCH01-001-BE-05</td>
+<td>TC-RCH01-001-C03, TC-RCH01-001-P01, TC-RCH01-001-P02, TC-RCH01-001-P03, TC-RCH01-001-P04, TC-RCH01-001-P05</td>
+<td>TC-RCH01-001-S01, TC-RCH01-001-S02, TC-RCH01-001-S03, TC-RCH01-001-S04</td>
+<td></td>
+<td></td>
+<td>R54</td>
+<td>S119</td>
+<td>../../../releases/R54/sprints/S119/test-results/summary.md</td>
+<td></td>
+<td></td>
+<td>Done - no workflow test</td>
+</tr>
+<tr>
+<td>FR-052.1</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-002</td>
+<td>BE</td>
+<td>RCH01-002-A01, RCH01-002-A02, RCH01-002-A03, RCH01-002-A04, RCH01-002-A05, RCH01-002-A06, RCH01-002-A07, RCH01-002-A08</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-001-BE-01, ST-RCH01-001-BE-02, ST-RCH01-002-BE-01, ST-RCH01-002-BE-02, ST-RCH01-002-BE-03, ST-RCH01-002-BE-04, ST-RCH01-002-BE-05</td>
+<td>TC-RCH01-002-C04, TC-RCH01-002-P01, TC-RCH01-002-P02, TC-RCH01-002-P03, TC-RCH01-002-P04</td>
+<td>TC-RCH01-002-S01, TC-RCH01-002-S02, TC-RCH01-002-S03, TC-RCH01-002-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-052.2</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-002</td>
+<td>BE</td>
+<td>RCH01-002-A01, RCH01-002-A02, RCH01-002-A03, RCH01-002-A04, RCH01-002-A05, RCH01-002-A06, RCH01-002-A07, RCH01-002-A08</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-001-BE-01, ST-RCH01-001-BE-02, ST-RCH01-002-BE-01, ST-RCH01-002-BE-02, ST-RCH01-002-BE-03, ST-RCH01-002-BE-04, ST-RCH01-002-BE-05</td>
+<td>TC-RCH01-002-C04, TC-RCH01-002-P01, TC-RCH01-002-P02, TC-RCH01-002-P03, TC-RCH01-002-P04</td>
+<td>TC-RCH01-002-S01, TC-RCH01-002-S02, TC-RCH01-002-S03, TC-RCH01-002-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-052.3</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-002</td>
+<td>BE</td>
+<td>RCH01-002-A01, RCH01-002-A02, RCH01-002-A03, RCH01-002-A04, RCH01-002-A05, RCH01-002-A06, RCH01-002-A07, RCH01-002-A08</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-001-BE-01, ST-RCH01-001-BE-02, ST-RCH01-002-BE-01, ST-RCH01-002-BE-02, ST-RCH01-002-BE-03, ST-RCH01-002-BE-04, ST-RCH01-002-BE-05</td>
+<td>TC-RCH01-002-C04, TC-RCH01-002-P01, TC-RCH01-002-P02, TC-RCH01-002-P03, TC-RCH01-002-P04</td>
+<td>TC-RCH01-002-S01, TC-RCH01-002-S02, TC-RCH01-002-S03, TC-RCH01-002-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-052.4</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-002</td>
+<td>BE</td>
+<td>RCH01-002-A01, RCH01-002-A02, RCH01-002-A03, RCH01-002-A04, RCH01-002-A05, RCH01-002-A06, RCH01-002-A07, RCH01-002-A08</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-001-BE-01, ST-RCH01-001-BE-02, ST-RCH01-002-BE-01, ST-RCH01-002-BE-02, ST-RCH01-002-BE-03, ST-RCH01-002-BE-04, ST-RCH01-002-BE-05</td>
+<td>TC-RCH01-002-C04, TC-RCH01-002-P01, TC-RCH01-002-P02, TC-RCH01-002-P03, TC-RCH01-002-P04</td>
+<td>TC-RCH01-002-S01, TC-RCH01-002-S02, TC-RCH01-002-S03, TC-RCH01-002-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-053.1</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-003</td>
+<td>BE</td>
+<td>RCH01-003-A01, RCH01-003-A02, RCH01-003-A03, RCH01-003-A04, RCH01-003-A05, RCH01-003-A06, RCH01-003-A07, RCH01-003-A08</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-001-BE-01, ST-RCH01-001-BE-02, ST-RCH01-003-BE-01, ST-RCH01-003-BE-02, ST-RCH01-003-BE-03, ST-RCH01-003-BE-04, ST-RCH01-003-BE-05</td>
+<td>TC-RCH01-003-C05, TC-RCH01-003-P01, TC-RCH01-003-P02, TC-RCH01-003-P03, TC-RCH01-003-P04</td>
+<td>TC-RCH01-003-S01, TC-RCH01-003-S02, TC-RCH01-003-S03, TC-RCH01-003-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-053.2</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-003</td>
+<td>BE</td>
+<td>RCH01-003-A01, RCH01-003-A02, RCH01-003-A03, RCH01-003-A04, RCH01-003-A05, RCH01-003-A06, RCH01-003-A07, RCH01-003-A08</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-001-BE-01, ST-RCH01-001-BE-02, ST-RCH01-003-BE-01, ST-RCH01-003-BE-02, ST-RCH01-003-BE-03, ST-RCH01-003-BE-04, ST-RCH01-003-BE-05</td>
+<td>TC-RCH01-003-C05, TC-RCH01-003-P01, TC-RCH01-003-P02, TC-RCH01-003-P03, TC-RCH01-003-P04</td>
+<td>TC-RCH01-003-S01, TC-RCH01-003-S02, TC-RCH01-003-S03, TC-RCH01-003-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-053.3</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-003</td>
+<td>BE</td>
+<td>RCH01-003-A01, RCH01-003-A02, RCH01-003-A03, RCH01-003-A04, RCH01-003-A05, RCH01-003-A06, RCH01-003-A07, RCH01-003-A08</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-001-BE-01, ST-RCH01-001-BE-02, ST-RCH01-003-BE-01, ST-RCH01-003-BE-02, ST-RCH01-003-BE-03, ST-RCH01-003-BE-04, ST-RCH01-003-BE-05</td>
+<td>TC-RCH01-003-C05, TC-RCH01-003-P01, TC-RCH01-003-P02, TC-RCH01-003-P03, TC-RCH01-003-P04</td>
+<td>TC-RCH01-003-S01, TC-RCH01-003-S02, TC-RCH01-003-S03, TC-RCH01-003-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-053.4</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-003</td>
+<td>BE</td>
+<td>RCH01-003-A01, RCH01-003-A02, RCH01-003-A03, RCH01-003-A04, RCH01-003-A05, RCH01-003-A06, RCH01-003-A07, RCH01-003-A08</td>
+<td>A01, A03, A04, A09</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-001-BE-01, ST-RCH01-001-BE-02, ST-RCH01-003-BE-01, ST-RCH01-003-BE-02, ST-RCH01-003-BE-03, ST-RCH01-003-BE-04, ST-RCH01-003-BE-05</td>
+<td>TC-RCH01-003-C05, TC-RCH01-003-P01, TC-RCH01-003-P02, TC-RCH01-003-P03, TC-RCH01-003-P04</td>
+<td>TC-RCH01-003-S01, TC-RCH01-003-S02, TC-RCH01-003-S03, TC-RCH01-003-S04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-054.1</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-004</td>
+<td>BE</td>
+<td>RCH01-004-A01, RCH01-004-A02, RCH01-004-A03, RCH01-004-A04</td>
+<td>-</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-004-BE-01, ST-RCH01-004-BE-02, ST-RCH01-004-BE-03</td>
+<td>TC-RCH01-004-P01, TC-RCH01-004-P02, TC-RCH01-004-P03, TC-RCH01-004-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-054.2</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-004</td>
+<td>BE</td>
+<td>RCH01-004-A01, RCH01-004-A02, RCH01-004-A03, RCH01-004-A04</td>
+<td>-</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-004-BE-01, ST-RCH01-004-BE-02, ST-RCH01-004-BE-03</td>
+<td>TC-RCH01-004-P01, TC-RCH01-004-P02, TC-RCH01-004-P03, TC-RCH01-004-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-054.3</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-004</td>
+<td>BE</td>
+<td>RCH01-004-A01, RCH01-004-A02, RCH01-004-A03, RCH01-004-A04</td>
+<td>-</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-004-BE-01, ST-RCH01-004-BE-02, ST-RCH01-004-BE-03</td>
+<td>TC-RCH01-004-P01, TC-RCH01-004-P02, TC-RCH01-004-P03, TC-RCH01-004-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-054.4</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-004</td>
+<td>BE</td>
+<td>RCH01-004-A01, RCH01-004-A02, RCH01-004-A03, RCH01-004-A04</td>
+<td>-</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-004-BE-01, ST-RCH01-004-BE-02, ST-RCH01-004-BE-03</td>
+<td>TC-RCH01-004-P01, TC-RCH01-004-P02, TC-RCH01-004-P03, TC-RCH01-004-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-055.1</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-005</td>
+<td>BE</td>
+<td>RCH01-005-A01, RCH01-005-A02, RCH01-005-A03, RCH01-005-A04, RCH01-005-A05</td>
+<td>-</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-005-BE-01, ST-RCH01-005-BE-02, ST-RCH01-005-BE-03</td>
+<td>TC-RCH01-005-P01, TC-RCH01-005-P02, TC-RCH01-005-P03, TC-RCH01-005-P04, TC-RCH01-005-P05</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-055.2</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-005</td>
+<td>BE</td>
+<td>RCH01-005-A01, RCH01-005-A02, RCH01-005-A03, RCH01-005-A04, RCH01-005-A05</td>
+<td>-</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-005-BE-01, ST-RCH01-005-BE-02, ST-RCH01-005-BE-03</td>
+<td>TC-RCH01-005-P01, TC-RCH01-005-P02, TC-RCH01-005-P03, TC-RCH01-005-P04, TC-RCH01-005-P05</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-055.3</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-005</td>
+<td>BE</td>
+<td>RCH01-005-A01, RCH01-005-A02, RCH01-005-A03, RCH01-005-A04, RCH01-005-A05</td>
+<td>-</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-005-BE-01, ST-RCH01-005-BE-02, ST-RCH01-005-BE-03</td>
+<td>TC-RCH01-005-P01, TC-RCH01-005-P02, TC-RCH01-005-P03, TC-RCH01-005-P04, TC-RCH01-005-P05</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-055.4</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-005</td>
+<td>BE</td>
+<td>RCH01-005-A01, RCH01-005-A02, RCH01-005-A03, RCH01-005-A04, RCH01-005-A05</td>
+<td>-</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-005-BE-01, ST-RCH01-005-BE-02, ST-RCH01-005-BE-03</td>
+<td>TC-RCH01-005-P01, TC-RCH01-005-P02, TC-RCH01-005-P03, TC-RCH01-005-P04, TC-RCH01-005-P05</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-055.5</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-005</td>
+<td>BE</td>
+<td>RCH01-005-A01, RCH01-005-A02, RCH01-005-A03, RCH01-005-A04, RCH01-005-A05</td>
+<td>-</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-005-BE-01, ST-RCH01-005-BE-02, ST-RCH01-005-BE-03</td>
+<td>TC-RCH01-005-P01, TC-RCH01-005-P02, TC-RCH01-005-P03, TC-RCH01-005-P04, TC-RCH01-005-P05</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-056.1</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-006</td>
+<td>BE</td>
+<td>RCH01-006-A01, RCH01-006-A02, RCH01-006-A03, RCH01-006-A04</td>
+<td>-</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-006-BE-01, ST-RCH01-006-BE-02, ST-RCH01-006-BE-03</td>
+<td>TC-RCH01-006-P01, TC-RCH01-006-P02, TC-RCH01-006-P03, TC-RCH01-006-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-056.2</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-006</td>
+<td>BE</td>
+<td>RCH01-006-A01, RCH01-006-A02, RCH01-006-A03, RCH01-006-A04</td>
+<td>-</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-006-BE-01, ST-RCH01-006-BE-02, ST-RCH01-006-BE-03</td>
+<td>TC-RCH01-006-P01, TC-RCH01-006-P02, TC-RCH01-006-P03, TC-RCH01-006-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-056.3</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-006</td>
+<td>BE</td>
+<td>RCH01-006-A01, RCH01-006-A02, RCH01-006-A03, RCH01-006-A04</td>
+<td>-</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-006-BE-01, ST-RCH01-006-BE-02, ST-RCH01-006-BE-03</td>
+<td>TC-RCH01-006-P01, TC-RCH01-006-P02, TC-RCH01-006-P03, TC-RCH01-006-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-056.4</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-006</td>
+<td>BE</td>
+<td>RCH01-006-A01, RCH01-006-A02, RCH01-006-A03, RCH01-006-A04</td>
+<td>-</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-006-BE-01, ST-RCH01-006-BE-02, ST-RCH01-006-BE-03</td>
+<td>TC-RCH01-006-P01, TC-RCH01-006-P02, TC-RCH01-006-P03, TC-RCH01-006-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-057.1</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-007</td>
+<td>BE</td>
+<td>RCH01-007-A01, RCH01-007-A02, RCH01-007-A03, RCH01-007-A04</td>
+<td>-</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-007-BE-01, ST-RCH01-007-BE-02, ST-RCH01-007-BE-03</td>
+<td>TC-RCH01-007-P01, TC-RCH01-007-P02, TC-RCH01-007-P03, TC-RCH01-007-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-057.2</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-007</td>
+<td>BE</td>
+<td>RCH01-007-A01, RCH01-007-A02, RCH01-007-A03, RCH01-007-A04</td>
+<td>-</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-007-BE-01, ST-RCH01-007-BE-02, ST-RCH01-007-BE-03</td>
+<td>TC-RCH01-007-P01, TC-RCH01-007-P02, TC-RCH01-007-P03, TC-RCH01-007-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-057.3</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-007</td>
+<td>BE</td>
+<td>RCH01-007-A01, RCH01-007-A02, RCH01-007-A03, RCH01-007-A04</td>
+<td>-</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-007-BE-01, ST-RCH01-007-BE-02, ST-RCH01-007-BE-03</td>
+<td>TC-RCH01-007-P01, TC-RCH01-007-P02, TC-RCH01-007-P03, TC-RCH01-007-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>FR-057.4</td>
+<td></td>
+<td></td>
+<td>EPIC-RCH-01</td>
+<td>W8</td>
+<td></td>
+<td>US-RCH01-007</td>
+<td>BE</td>
+<td>RCH01-007-A01, RCH01-007-A02, RCH01-007-A03, RCH01-007-A04</td>
+<td>-</td>
+<td>LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md</td>
+<td>v0.1</td>
+<td>ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-007-BE-01, ST-RCH01-007-BE-02, ST-RCH01-007-BE-03</td>
+<td>TC-RCH01-007-P01, TC-RCH01-007-P02, TC-RCH01-007-P03, TC-RCH01-007-P04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>In progress</td>
+</tr>
+</tbody>
+</table>
+<h2 id="gaps">Gaps</h2>
+<ul>
+<li>US-RCH01-001: no workflow test (WF-/IT- tag) for workflow W8</li>
+<li>FR-052.1 / US-RCH01-002: no sprint, result</li>
+<li>FR-052.2 / US-RCH01-002: no sprint, result</li>
+<li>FR-052.3 / US-RCH01-002: no sprint, result</li>
+<li>FR-052.4 / US-RCH01-002: no sprint, result</li>
+<li>US-RCH01-002: no workflow test (WF-/IT- tag) for workflow W8</li>
+<li>FR-053.1 / US-RCH01-003: no sprint, result</li>
+<li>FR-053.2 / US-RCH01-003: no sprint, result</li>
+<li>FR-053.3 / US-RCH01-003: no sprint, result</li>
+<li>FR-053.4 / US-RCH01-003: no sprint, result</li>
+<li>US-RCH01-003: no workflow test (WF-/IT- tag) for workflow W8</li>
+<li>FR-054.1 / US-RCH01-004: no sprint, result</li>
+<li>FR-054.2 / US-RCH01-004: no sprint, result</li>
+<li>FR-054.3 / US-RCH01-004: no sprint, result</li>
+<li>FR-054.4 / US-RCH01-004: no sprint, result</li>
+<li>US-RCH01-004: no workflow test (WF-/IT- tag) for workflow W8</li>
+<li>FR-055.1 / US-RCH01-005: no sprint, result</li>
+<li>FR-055.2 / US-RCH01-005: no sprint, result</li>
+<li>FR-055.3 / US-RCH01-005: no sprint, result</li>
+<li>FR-055.4 / US-RCH01-005: no sprint, result</li>
+<li>FR-055.5 / US-RCH01-005: no sprint, result</li>
+<li>US-RCH01-005: no workflow test (WF-/IT- tag) for workflow W8</li>
+<li>FR-056.1 / US-RCH01-006: no sprint, result</li>
+<li>FR-056.2 / US-RCH01-006: no sprint, result</li>
+<li>FR-056.3 / US-RCH01-006: no sprint, result</li>
+<li>FR-056.4 / US-RCH01-006: no sprint, result</li>
+<li>US-RCH01-006: no workflow test (WF-/IT- tag) for workflow W8</li>
+<li>FR-057.1 / US-RCH01-007: no sprint, result</li>
+<li>FR-057.2 / US-RCH01-007: no sprint, result</li>
+<li>FR-057.3 / US-RCH01-007: no sprint, result</li>
+<li>FR-057.4 / US-RCH01-007: no sprint, result</li>
+<li>US-RCH01-007: no workflow test (WF-/IT- tag) for workflow W8</li>
+<li>FR-051.1 / US-RCH01-008: no sprint, result</li>
+<li>FR-051.2 / US-RCH01-008: no sprint, result</li>
+<li>FR-051.3 / US-RCH01-008: no sprint, result</li>
+<li>US-RCH01-008: no workflow test (WF-/IT- tag) for workflow W8</li>
+</ul>
+<h2 id="cr-baseline-items">CR-baseline items</h2>
+<p>Work built ahead of a change request (secure coding baseline). Use this list to support the invoice once the change request is approved.</p>
+<p>None.</p></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>
+<script>(function(){var nav=document.querySelector('nav.side');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('a'));
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function spy(){var y=window.scrollY+80,cur=0;heads.forEach(function(h,i){if(h&&h.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});var on=links[cur];if(on){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-60;}}
+window.addEventListener('scroll',spy,{passive:true});spy();links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});})();</script><script src='https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js'></script><script>if(window.mermaid){mermaid.initialize({startOnLoad:true,securityLevel:'loose'});}</script></body></html>

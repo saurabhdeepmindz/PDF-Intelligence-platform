@@ -424,3 +424,13 @@ Story US-RCH01-001 added the table policies and the tables service (the LLD name
 | tables/table-export | CSV and Excel export, safe cells | AC-RCH-02 |
 | tables/zip-store | ZIP writer for the workbook | AC-RCH-02 |
 | services/table-extraction.service | Reads the layout, finds, filters and exports tables | AC-RCH-01 to AC-RCH-05 |
+
+### 6.2.1 Release R54, Sprint S120; 14 Dec 2026
+
+Story US-RCH01-002 added the picture reader and the pictures service.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| images/image-reader | Pictures, places and originals of a PDF | AC-RCH-06, AC-RCH-07, AC-RCH-08 |
+| images/png | PNG writer and shrinking for previews | AC-RCH-08 |
+| services/image-extraction.service | Lists, captions and gives pictures | AC-RCH-06 to AC-RCH-09 |

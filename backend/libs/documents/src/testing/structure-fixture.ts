@@ -40,14 +40,17 @@ export const REPORT: PageSpec[] = [
 ];
 
 /** Uploads a real PDF for tenant T1 and returns the layout service that reads it, with the id of the document. */
-export async function build(pages: PageSpec[] = REPORT, options: BuildOptions = {}): Promise<{ layout: LayoutAnalysisService; id: string; docs: InMemoryDocuments }> {
+export const build = (pages: PageSpec[] = REPORT, options: BuildOptions = {}) => buildFrom(buildPdf(pages, options));
+
+/** Uploads the given PDF bytes for tenant T1 and returns the layout service, the document id and the stores. */
+export async function buildFrom(bytes: Buffer): Promise<{ layout: LayoutAnalysisService; id: string; docs: InMemoryDocuments; storage: InMemoryStorage }> {
   const docs = new InMemoryDocuments();
   const storage = new InMemoryStorage();
   const audit = { write: async () => undefined };
   const idempotency = { intercept: async <T>(_t: string, _k: string, run: () => Promise<T>): Promise<T> => run() };
   const settings = { of: async () => ({ defaultProfile: 'extract_and_structure', maxUploadBytes: 25 * 1024 * 1024, enabledModules: ['documents'], duplicatePolicy: 'allow' as const, reuseDuplicateResults: false, allowedHosts: [], maxPages: 5000, maxBatchFiles: 20, maxBatchBytes: 50_000_000 }) } as never;
   const upload = new SingleFileUploadService(docs, storage, new FakeJobStart(), { statusOf: async () => 'active' }, new RequestValidator(), audit, idempotency as never, settings, new DuplicateDetectionService(docs));
-  const made = await upload.createDocument(TA, { fields: { title: 'Report' }, file: { name: 'r.pdf', contentType: 'application/pdf', bytes: buildPdf(pages, options) } });
+  const made = await upload.createDocument(TA, { fields: { title: 'Report' }, file: { name: 'r.pdf', contentType: 'application/pdf', bytes } });
   const text = new TextExtractionService(new InMemoryContent(), docs, storage, new NativePdfReader(), { statusOf: async () => 'active' }, new RequestValidator(), audit);
-  return { layout: new LayoutAnalysisService(text), id: made.document.id, docs };
+  return { layout: new LayoutAnalysisService(text), id: made.document.id, docs, storage };
 }

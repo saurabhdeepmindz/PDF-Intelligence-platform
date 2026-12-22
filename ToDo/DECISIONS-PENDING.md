@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 177 rows (59 pending, 118 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 179 rows (60 pending, 119 suggested).
 
 ## Design decisions
 
@@ -138,6 +138,8 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-285 | S118: the 429 rate-limit answer of the structuring routes cannot be tested until rate limiting is wired | Pending |  |  | G1-09 | Product owner |  |
 | DEC-286 | {blue}S119 = US-RCH01-001: tables are found from the alignment of the text (no drawn lines), a guessed merged cell or many empty cells flags the table, flag level 70 percent as a query value{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-287 | S119: the 429 rate-limit answer of the tables route cannot be tested until rate limiting is wired | Pending |  |  | G1-09 | Product owner |  |
+| DEC-288 | {blue}S120 = US-RCH01-002: pictures are read from the page each time, a JPEG is given as the very file, plain pictures as lossless PNG, previews of 96 pixels{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-289 | S120: previews of larger JPEG, CMYK and CCITT pictures need an image library (not in the project) | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

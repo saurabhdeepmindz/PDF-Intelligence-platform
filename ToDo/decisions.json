@@ -4018,6 +4018,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-288",
+   "kind": "decision",
+   "title": "S120 = US-RCH01-002: pictures are read from the page each time, a JPEG is given as the very file, plain pictures as lossless PNG, previews of 96 pixels",
+   "detail": "Product owner to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "RCH",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-289",
+   "kind": "decision",
+   "title": "S120: previews of larger JPEG, CMYK and CCITT pictures need an image library (not in the project)",
+   "detail": "Product owner to decide whether to add one",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "RCH",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

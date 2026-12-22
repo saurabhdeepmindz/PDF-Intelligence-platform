@@ -4254,12 +4254,12 @@
           "Content and results"
         ],
         "summary": "Get extracted images and figures",
-        "description": "In plain words: get extracted images and figures. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Gives the pictures and figures placed on the pages of a document. Each picture has image_id (i1, i2 ... in drawing order), page, its place (bbox in points from the top left corner, from the way the page positions it), width and height in pixels, color_space, bits_per_component, filter, kind (figure when a caption was found next to it, else image), caption {text, block_id}, format (jpeg, png or jp2), size_bytes and sha256 of the original, needs_review with a reason (a picture that cannot be opened, or whose place could not be worked out), and a small preview (a PNG of at most 96 pixels on the longer side; a JPEG of 16 KB or less is its own preview; a picture that cannot be made smaller says why in preview_reason). The original is given in its original quality: a JPEG as the very file, a plain grey or colour picture as a lossless PNG, a JPEG 2000 picture as it is; a picture in another format is listed but has no original. Query image_id with variant original or preview gives that one picture as a file (base64) in file; pages (4 or 3-5) narrows the answer; previews=false leaves the previews out. At most 500 pictures are listed (truncated says so), and the answer holds a note when no picture is found. Nothing is stored; the pictures are read from the document of the caller's own tenant.",
         "x-contract-id": "API-CNT-04",
         "x-frd": [
           "FR-052"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R2",
         "x-actors": [
           "A1",
@@ -4275,6 +4275,51 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "image_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^i[1-9]\\d{0,3}$"
+            },
+            "description": "Only this picture (i1, i2 ...). An unknown picture answers 404."
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "original",
+                "preview"
+              ]
+            },
+            "description": "With image_id: give the picture as a file, in original quality or as its preview. Without image_id answers 422."
+          },
+          {
+            "name": "pages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Only pictures on these pages, as 4 or 3-5. A page outside the document answers 422."
+          },
+          {
+            "name": "previews",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "true (default) lists a small preview with each picture; false leaves them out."
           }
         ],
         "responses": {
@@ -4302,6 +4347,9 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
           }
         }
       }
