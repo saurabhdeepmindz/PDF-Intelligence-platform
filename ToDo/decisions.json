@@ -4158,6 +4158,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-298",
+   "kind": "decision",
+   "title": "S127 = US-INS01-001: the tenant names its types in each request (query or body); the model sits behind a port with a stand-in classifier",
+   "detail": "A stored list of types per tenant needs its own route and screen; product owner decides later",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "INS",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-299",
+   "kind": "decision",
+   "title": "S127: right documents:update for the insight request, 60% default limit, and the worker that keeps results (ai_results) stay Suggested",
+   "detail": "KCHSL to confirm; worker comes with the queue work",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "INS",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

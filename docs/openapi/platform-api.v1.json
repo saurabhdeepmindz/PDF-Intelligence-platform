@@ -4480,14 +4480,14 @@
           "Content and results"
         ],
         "summary": "Get classification, summary and entities",
-        "description": "In plain words: get classification, summary and entities. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Chooses the type of a document from the types the tenant names in the request (types=invoice:finance,contract: a name, then an optional category after a colon; 1 to 20 types, each name 1 to 48 letters, digits, spaces or - _ / & .). The model of the gateway answers with the types in order of likelihood; the answer gives classification {status classified|unclassified, type, category, confidence (0 to 1), needs_review, reason, alternatives [{type, category, confidence}], generated_by ai, generated_at}. A document that fits none of the types, or whose best score is below min_confidence (percent, default 60), is unclassified, has needs_review true and a reason in plain words, and its best types are given as alternatives; a document with no readable text, or a model that fails, is also unclassified with the reason, and never stops the answer. The answer also gives document_id, version, model (the id of the model that answered) and min_confidence. Nothing is stored and no text of the document leaves the answer; a read writes one audit entry (document.classified: status, model and the number of types, never the text) and a refusal is recorded. The types belong to the request and to the caller's own tenant. Right documents:read.",
         "x-contract-id": "API-CNT-09",
         "x-frd": [
           "FR-069",
           "FR-070",
           "FR-071"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R2",
         "x-actors": [
           "A1",
@@ -4503,6 +4503,26 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "types",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "description": "The types to choose from: name or name:category, separated by commas (1 to 20)."
+          },
+          {
+            "name": "min_confidence",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(100|[1-9]?\\d)$"
+            },
+            "description": "Percent below which the document is called unclassified. Default 60."
           }
         ],
         "responses": {
@@ -4530,6 +4550,9 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
           }
         }
       },
@@ -4539,14 +4562,14 @@
           "Content and results"
         ],
         "summary": "Ask for a summary, classification or entities",
-        "description": "In plain words: ask for a summary, classification or entities. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Queues a request for insights of one document and answers 202 with the job reference (read it back with the operation status route). Body: tasks (a list; 'classification' is available now, 'summary' and 'entities' follow with their stories), types [{name, category (optional), keywords (optional, at most 10 words of 3 to 32 characters)}] (1 to 20 types of the tenant, no name twice) and min_confidence (0 to 100, default 60). A field outside the contract, a task not yet available, or a wrong type gives 422 naming the field and nothing is queued. A repeat with the same Idempotency-Key gives the first job. The request is kept as an operation of kind insight (the tasks, the types and the limit; no text) and one audit entry is written (document.insight_requested: tasks and the number of types). Another tenant's document answers 404. Right documents:update.",
         "x-contract-id": "API-CNT-10",
         "x-frd": [
           "FR-069",
           "FR-070",
           "FR-071"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R2",
         "x-actors": [
           "A1",
@@ -4596,6 +4619,71 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "tasks",
+                  "types"
+                ],
+                "properties": {
+                  "tasks": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "classification"
+                      ]
+                    }
+                  },
+                  "types": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "name"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 48
+                        },
+                        "category": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 48
+                        },
+                        "keywords": {
+                          "type": "array",
+                          "maxItems": 10,
+                          "items": {
+                            "type": "string",
+                            "minLength": 3,
+                            "maxLength": 32
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "min_confidence": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                }
+              }
+            }
           }
         }
       }

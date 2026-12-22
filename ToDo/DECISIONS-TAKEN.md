@@ -1,6 +1,6 @@
 # Decisions taken - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 112 rows.
+Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 113 rows.
 
 ## Taken
 
@@ -118,3 +118,4 @@ Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Status
 | DEC-244 | S87 = US-DOC01-011: audit entries of delete, restore and legal hold keep only has_reason / has_comment, never the free text | Found by the security pack; follows the rule that hostile or private text is not recorded | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-293 | S124 = US-RCH01-005: charts go through a replaceable model port with a stand-in model (Option A, chosen by the product owner) | Real model to be chosen later through the gateway | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-295 | S125 = US-RCH01-006: own reader for QR codes (versions 1 to 10), Code 128 and EAN-13, no new library (chosen by the product owner) | Wider coverage needs a library or more work; product owner decides later | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-298 | S127 = US-INS01-001: the tenant names its types in each request (query or body); the model sits behind a port with a stand-in classifier | A stored list of types per tenant needs its own route and screen; product owner decides later | Product owner | 14 Dec 2026 | G1-09 | Taken |  |

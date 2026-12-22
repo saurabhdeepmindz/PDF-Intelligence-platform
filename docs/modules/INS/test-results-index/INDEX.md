@@ -1,0 +1,7 @@
+# Test results index - module INS
+
+Map only; the results live with the sprint and the release. One row per story: release, sprint, story, link to the sprint summary.
+
+| Release | Sprint | Story | Result |
+|---|---|---|---|
+| R57 | S127 | US-INS01-001 | [Sprint S127 summary, 14 Dec 2026](../../../releases/R57/sprints/S127/test-results/summary.md) |

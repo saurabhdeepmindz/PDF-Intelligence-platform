@@ -513,3 +513,13 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+### 6.1.1 Release R57, Sprint S127; 14 Dec 2026
+
+Story US-INS01-001 added the classification model port, the type definitions and the classification service on API-CNT-09 and API-CNT-10.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| insights/classification-model | Model port, stand-in classifier | AC-INS-01, AC-INS-02, AC-INS-03 |
+| insights/type-definitions | Types of a request (query and body) with plain-word problems | AC-INS-01, AC-INS-04, AC-SEC-INS-02 |
+| services/document-classification.service | Chooses the type, flags review, queues the request | AC-INS-01 to AC-INS-04 |
+| controllers and dto document-classification | Routes API-CNT-09 and API-CNT-10 | AC-INS-02, AC-SEC-INS-01 |
