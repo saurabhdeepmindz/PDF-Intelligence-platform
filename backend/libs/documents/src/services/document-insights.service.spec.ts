@@ -24,6 +24,8 @@ import { DocumentClassificationService } from './document-classification.service
 import { DocumentInsightsService } from './document-insights.service';
 import { DocumentSummarisationService } from './document-summarisation.service';
 import { StandInSummariser } from '../insights/summary-model';
+import { StandInEntityExtractor } from '../insights/entity-model';
+import { EntityExtractionService } from './entity-extraction.service';
 import { StandInStructureModel } from '../structuring/hybrid-structure';
 import { LargeDocumentService } from './large-document.service';
 import { StructuredOutputService } from './structured-output.service';
@@ -39,7 +41,7 @@ async function setup(pages = INVOICE, model: ClassifierPort = new StandInClassif
   const cache = new Map<string, unknown>();
   const idempotency = { intercept: async <T>(t: string, k: string, run: () => Promise<T>): Promise<T> => { const id = `${t}:${k}`; if (!cache.has(id)) cache.set(id, await run()); return cache.get(id) as T; } };
   const audit = { write: async (e: unknown) => { written.push(e as Record<string, unknown>); } } as never;
-  const svc = new DocumentInsightsService(s.layout, new DocumentClassificationService(model, audit), new DocumentSummarisationService(new StandInSummariser(), new StructuredOutputService(s.layout, new LargeDocumentService(s.layout, new StandInStructureModel()))), ops, s.docs as never, { statusOf: async () => 'active' }, audit, idempotency as never);
+  const svc = new DocumentInsightsService(s.layout, new DocumentClassificationService(model, audit), new DocumentSummarisationService(new StandInSummariser(), new StructuredOutputService(s.layout, new LargeDocumentService(s.layout, new StandInStructureModel()))), new EntityExtractionService(new StandInEntityExtractor(), new StructuredOutputService(s.layout, new LargeDocumentService(s.layout, new StandInStructureModel()))), ops, s.docs as never, { statusOf: async () => 'active' }, audit, idempotency as never);
   return { s, svc, ops, written };
 }
 
@@ -130,8 +132,8 @@ describe('DocumentInsightsService (US-INS01-001)', () => {
   it('refuses a request with a wrong body, another tenant\'s document or no right, and queues nothing (AC-SEC-INS-01, AC-SEC-INS-02)', async () => {
     const t = await setup();
     const ask = (b: unknown) => fieldsOf(t.svc.createInsightRequest(TA, t.s.id, b));
-    expect(await ask({ types: [{ name: 'a' }] })).toEqual(['tasks: give a list of tasks; available now: classification, summary']);
-    expect(await ask({ tasks: ['translation'], types: [{ name: 'a' }] })).toEqual(['tasks[0]: this task is not available yet; available now: classification, summary']);
+    expect(await ask({ types: [{ name: 'a' }] })).toEqual(['tasks: give a list of tasks; available now: classification, summary, entities']);
+    expect(await ask({ tasks: ['translation'], types: [{ name: 'a' }] })).toEqual(['tasks[0]: this task is not available yet; available now: classification, summary, entities']);
     expect(await ask({ tasks: ['classification'] })).toEqual(['types: name the types of documents to choose from (a list of {name, category, keywords})']);
     expect(await ask({ tasks: ['classification'], types: [{ name: 'a', color: 'x' }] })).toEqual(['types[0].color: this field is not part of the contract']);
     expect(await ask({ tasks: ['classification'], types: [{ name: 'a' }], min_confidence: 120 })).toEqual(['min_confidence: give a whole number from 0 to 100 (percent)']);
@@ -197,7 +199,7 @@ describe('summarisation on the insights route (US-INS01-002)', () => {
     expect((await summaryOf(empty))).toMatchObject({ sentences: [], text: '', needsReview: true, note: 'there is no readable text to summarise in this scope' });
     const s = await build(REPORT as never);
     const down = new DocumentSummarisationService({ id: 'broken', summarise: async () => { throw new Error('the provider is not available'); } }, new StructuredOutputService(s.layout, new LargeDocumentService(s.layout, new StandInStructureModel())));
-    const svc = new DocumentInsightsService(s.layout, new DocumentClassificationService(new StandInClassifier(), { write: async () => undefined } as never), down, new InMemoryOperations(), s.docs as never, { statusOf: async () => 'active' }, { write: async () => undefined } as never, { intercept: async (_t: string, _k: string, run: () => Promise<unknown>) => run() } as never);
+    const svc = new DocumentInsightsService(s.layout, new DocumentClassificationService(new StandInClassifier(), { write: async () => undefined } as never), down, new EntityExtractionService(new StandInEntityExtractor(), new StructuredOutputService(s.layout, new LargeDocumentService(s.layout, new StandInStructureModel()))), new InMemoryOperations(), s.docs as never, { statusOf: async () => 'active' }, { write: async () => undefined } as never, { intercept: async (_t: string, _k: string, run: () => Promise<unknown>) => run() } as never);
     const r = await svc.getContentInsights(TA, { document_id: s.id }, { tasks: 'summary' });
     expect(r.summary).toMatchObject({ sentences: [], needsReview: true, note: 'the model could not answer: the provider is not available' });
   });
@@ -207,7 +209,7 @@ describe('summarisation on the insights route (US-INS01-002)', () => {
     expect(both.tasks).toEqual(['classification', 'summary']);
     expect(both.classification).not.toBeNull(); expect(both.summary).not.toBeNull();
     const ask = (q: Record<string, string>) => fieldsOf(t.svc.getContentInsights(TA, { document_id: t.s.id }, { tasks: 'summary', ...q }));
-    expect(await fieldsOf(t.svc.getContentInsights(TA, { document_id: t.s.id }, { tasks: 'translation' }))).toEqual(['tasks: give a list of tasks; available now: classification, summary']);
+    expect(await fieldsOf(t.svc.getContentInsights(TA, { document_id: t.s.id }, { tasks: 'translation' }))).toEqual(['tasks: give a list of tasks; available now: classification, summary, entities']);
     expect(await ask({ scope: 'pages' })).toEqual(['pages: give the pages to summarise']);
     expect(await ask({ scope: 'section' })).toEqual(['section_id: give the section to summarise']);
     expect(await ask({ length: 'huge', audience: 'kids', scope: 'all' })).toEqual(['scope: give document, pages or section', 'length: give short, medium or long', 'audience: give general, executive or technical']);

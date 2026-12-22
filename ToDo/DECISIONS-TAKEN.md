@@ -1,6 +1,6 @@
 # Decisions taken - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 114 rows.
+Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 115 rows.
 
 ## Taken
 
@@ -120,3 +120,4 @@ Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Status
 | DEC-295 | S125 = US-RCH01-006: own reader for QR codes (versions 1 to 10), Code 128 and EAN-13, no new library (chosen by the product owner) | Wider coverage needs a library or more work; product owner decides later | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-298 | S127 = US-INS01-001: the tenant names its types in each request (query or body); the model sits behind a port with a stand-in classifier | A stored list of types per tenant needs its own route and screen; product owner decides later | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-300 | S128 = US-INS01-002: lengths 3, 6 and 12 sentences; a summary is kept only when the request says save | Suggested for KCHSL; the numbers can change without changing the contract | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-301 | S129 = US-INS01-003: dates are read day first; an entity is grouped with another only when certain; at most 500 entities | Suggested for KCHSL; can change without changing the contract | Product owner | 14 Dec 2026 | G1-09 | Taken |  |

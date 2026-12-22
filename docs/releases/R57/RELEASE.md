@@ -9,18 +9,21 @@ Document classification (US-INS01-001, AI-01): the tenant names the types of doc
 |---|---|---|
 | US-INS01-001 Document classification: server rules (API-CNT-09, API-CNT-10) | ST-INS01-001-BE-01, ST-INS01-001-BE-02, ST-INS01-001-BE-03, ST-INS01-001-BE-04, ST-INS01-001-BE-05 | S127 |
 | US-INS01-002 Summarisation: platform rules (API-CNT-09, API-CNT-10 (extended)) | ST-INS01-002-BE-01, ST-INS01-002-BE-02, ST-INS01-002-BE-03 | S128 |
+| US-INS01-003 Entity extraction: platform rules (API-CNT-09, API-CNT-10 (extended)) | ST-INS01-003-BE-01, ST-INS01-003-BE-02, ST-INS01-003-BE-03 | S129 |
 
 Next: US-INS01-002 (summarisation) and the other insight tasks on the same routes.
 
 ## Sprints
 S127 (built and closed 14 Dec 2026; see `sprints/S127/test-results/summary.md`).
 S128 (built and closed 14 Dec 2026; see `sprints/S128/test-results/summary.md`).
+S129 (built and closed 14 Dec 2026; see `sprints/S129/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
 | S127 | the previous closing run (2036 Jest, 1735 pytest) | `sprints/S127/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2047 Jest passed; 1744 pytest passed, 31 skipped |
 | S128 | the previous closing run (2047 Jest, 1744 pytest) | `sprints/S128/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2054 Jest passed; 1747 pytest passed, 31 skipped |
+| S129 | the previous closing run (2054 Jest, 1747 pytest) | `sprints/S129/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2063 Jest passed; 1750 pytest passed, 31 skipped |
 
 ## Open in this release
 - A stored list of types per tenant (with its own route and screen) is not built; the types are named in each request (Suggested).
@@ -31,6 +34,11 @@ S128 (built and closed 14 Dec 2026; see `sprints/S128/test-results/summary.md`).
 - A real summarising model is not connected; the stand-in picks sentences (low confidence by design).
 - Keeping a summary on request (save) is queued only; the worker and the table ai_results are not built.
 - A summary of a section uses the structure of the last build; the section identifiers (s0, s1 ...) are those of the structure route.
+- Rate limiting (429) is not wired into the test stack.
+- A real entity model is not connected; the stand-in uses patterns (low confidence by design); names are found only with a title or a label (Mr, Dr, Signed by, Name:).
+- Dates are read day first; a date such as 05/03/2025 is taken as 5 March (Suggested for KCHSL).
+- Clauses are blocks that use the words of a legal obligation; the stand-in does not split a block into clauses.
+- The worker and the table ai_results are not built; queued requests stay queued.
 - Rate limiting (429) is not wired into the test stack.
 
 ## Go / no-go

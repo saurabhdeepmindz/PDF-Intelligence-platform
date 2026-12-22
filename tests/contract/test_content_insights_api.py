@@ -69,7 +69,7 @@ def test_TC_INS01_001_C04_the_types_belong_to_the_request_and_the_tenant_not_to_
 def test_TC_INS01_001_C05_wrong_input_gets_a_422_naming_the_field_and_an_unknown_document_a_404(api):
     t = api.make_tenant()["id"]
     d = make(api, t, content=INVOICE)
-    for q in ("", "?types=", "?tasks=translation", "?tasks=summary&scope=pages", "?tasks=summary&scope=sections", "?tasks=summary&length=huge", "?tasks=summary&save=true", "?types=invoice,Invoice", "?types=a%3Cb", "?types=invoice&min_confidence=101", "?types=invoice&min_confidence=a", "?types=invoice&extra=1"):
+    for q in ("", "?types=", "?tasks=translation", "?tasks=entities&kinds=colour", "?tasks=entities&flag_below=101", "?tasks=summary&scope=pages", "?tasks=summary&scope=sections", "?tasks=summary&length=huge", "?tasks=summary&save=true", "?types=invoice,Invoice", "?types=a%3Cb", "?types=invoice&min_confidence=101", "?types=invoice&min_confidence=a", "?types=invoice&extra=1"):
         assert_error(api.as_tenant(t, "GET", insights(d) + q), 422, "VALIDATION_FAILED")
     assert_error(api.as_tenant(t, "GET", insights(UNKNOWN_ID) + "?types=invoice"), 404, "NOT_FOUND")
 
@@ -155,3 +155,45 @@ def test_TC_INS01_001_C09_another_tenant_no_sign_in_and_the_administrator_get_no
     assert_error(api.call("POST", insights(d), None, request()), 401, "UNAUTHENTICATED")
     assert_error(api.as_admin("GET", insights(d) + "?types=invoice"), 403, "PERMISSION_DENIED")
     assert_error(api.as_admin("POST", insights(d), request()), 403, "PERMISSION_DENIED")
+
+
+ENTITIES = text_pdf([(72, 720, "Agreement dated 12 March 2025 between Mr Asha Rao and Northwind Traders Pvt Ltd."), (72, 700, "Invoice No: INV-2025-0042 for Rs. 1,25,000 payable by 2025-04-30. Contact: asha@example.com."), (72, 680, "Signed by A. Rao and countersigned by Asha Rao of Northwind Traders Limited."), (72, 660, "5.1 The supplier shall deliver the goods on time and hereby agrees to indemnify the buyer.")])
+
+
+def test_TC_INS03_001_C01_the_entities_are_given_with_kind_text_page_place_and_confidence(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=ENTITIES)
+    r = api.as_tenant(t, "GET", insights(d) + "?tasks=entities")
+    assert r.status_code == 200, r.text
+    n = r.json()["data"]["entities"]
+    assert n["model"] == "stand-in-entities-1" and n["generated_by"] == "ai" and n["truncated"] is False and n["note"] is None
+    by = {}
+    for e in n["entities"]:
+        by.setdefault(e["kind"], []).append(e)
+        assert e["page"] == 1 and e["block_id"] and e["end"] > e["start"] and 0 <= e["confidence"] <= 1 and set(e["bbox"]) >= {"x", "y", "width", "height"}
+    assert {e["text"] for e in by["date"]} == {"12 March 2025", "2025-04-30"}
+    assert [(e["text"], e["normalized"]) for e in by["amount"]] == [("Rs. 1,25,000", "INR 125000")]
+    assert {"INV-2025-0042", "asha@example.com"} <= {e["text"] for e in by["identifier"]}
+    assert len(by["clause"]) == 1 and {"person", "organisation"} <= set(by)
+
+
+def test_TC_INS03_001_C02_the_kinds_can_be_chosen_and_the_same_entity_is_grouped(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=ENTITIES)
+    n = api.as_tenant(t, "GET", insights(d) + "?tasks=entities&kinds=person,organisation").json()["data"]["entities"]
+    assert n["kinds"] == ["person", "organisation"] and {e["kind"] for e in n["entities"]} == {"person", "organisation"}
+    org = [g for g in n["groups"] if g["kind"] == "organisation"]
+    assert len(org) == 1 and sorted(org[0]["variants"]) == ["Northwind Traders Limited", "Northwind Traders Pvt Ltd"]
+    people = [g for g in n["groups"] if g["kind"] == "person"]
+    assert len(people) == 1 and sorted(people[0]["variants"]) == ["A. Rao", "Asha Rao"]
+    assert {e["group_id"] for e in n["entities"] if e["kind"] == "person"} == {people[0]["group_id"]}
+
+
+def test_TC_INS03_001_C03_an_entity_request_is_queued_with_its_kinds_and_wrong_options_are_refused(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=ENTITIES)
+    r = api.as_tenant(t, "POST", insights(d), {"tasks": ["entities"], "kinds": ["person", "date"], "flag_below": 70})
+    assert r.status_code == 202, r.text
+    assert r.json()["data"]["tasks"] == ["entities"]
+    for body in ({"tasks": ["entities"], "kinds": ["colour"]}, {"tasks": ["entities"], "flag_below": "x"}, {"tasks": ["summary"], "kinds": ["person"]}):
+        assert_error(api.as_tenant(t, "POST", insights(d), body), 422, "VALIDATION_FAILED")

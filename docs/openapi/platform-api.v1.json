@@ -4480,7 +4480,7 @@
           "Content and results"
         ],
         "summary": "Get classification, summary and entities",
-        "description": "Gives the insights asked for with tasks (a comma list: classification, summary; default classification; more tasks follow with their stories). CLASSIFICATION (types required): chooses the type of a document from the types the tenant names in the request (types=invoice:finance,contract: a name, then an optional category after a colon; 1 to 20 types, each name 1 to 48 letters, digits, spaces or - _ / & .). The model of the gateway answers with the types in order of likelihood; classification gives model, min_confidence (percent, default 60), status classified|unclassified, type, category, confidence (0 to 1), needs_review, reason, alternatives [{type, category, confidence}], generated_by ai, generated_at. A document that fits none of the types, or whose best score is below min_confidence, is unclassified, needs_review true, with a reason in plain words and its best types as alternatives; a document with no readable text, or a model that fails, is also unclassified with the reason and never stops the answer. A read writes one audit entry (document.classified: status, model, number of types; never the text). SUMMARY: summarises the whole document (scope=document, default), some pages (scope=pages with pages=4 or 3-5) or one section of the structure (scope=section with section_id), with length short (3 sentences), medium (6, default) or long (12) and audience general (default), executive or technical. summary gives scope, pages (the range, or null), section_id, length, audience, text, sentences [{text, page, block_id, section_id, bbox}] (each sentence is taken from the document and points back to its page, block and section), sections (the sections drawn from), confidence, needs_review (confidence below 60%), note (why there is no summary: no readable text in the scope, or the model failed), generated_by ai, model and generated_at. A summary is never kept by this route; it is kept only when the caller asks with save in the request (POST). A page outside the document answers 422 naming pages; an unknown section answers 404. Nothing is stored and no text is audited. The types belong to the request and to the caller's own tenant. Right documents:read.",
+        "description": "Gives the insights asked for with tasks (a comma list: classification, summary, entities; default classification; more tasks follow with their stories). CLASSIFICATION (types required): chooses the type of a document from the types the tenant names in the request (types=invoice:finance,contract: a name, then an optional category after a colon; 1 to 20 types, each name 1 to 48 letters, digits, spaces or - _ / & .). The model of the gateway answers with the types in order of likelihood; classification gives model, min_confidence (percent, default 60), status classified|unclassified, type, category, confidence (0 to 1), needs_review, reason, alternatives [{type, category, confidence}], generated_by ai, generated_at. A document that fits none of the types, or whose best score is below min_confidence, is unclassified, needs_review true, with a reason in plain words and its best types as alternatives; a document with no readable text, or a model that fails, is also unclassified with the reason and never stops the answer. A read writes one audit entry (document.classified: status, model, number of types; never the text). SUMMARY: summarises the whole document (scope=document, default), some pages (scope=pages with pages=4 or 3-5) or one section of the structure (scope=section with section_id), with length short (3 sentences), medium (6, default) or long (12) and audience general (default), executive or technical. summary gives scope, pages (the range, or null), section_id, length, audience, text, sentences [{text, page, block_id, section_id, bbox}] (each sentence is taken from the document and points back to its page, block and section), sections (the sections drawn from), confidence, needs_review (confidence below 60%), note (why there is no summary: no readable text in the scope, or the model failed), generated_by ai, model and generated_at. A summary is never kept by this route; it is kept only when the caller asks with save in the request (POST). A page outside the document answers 422 naming pages; an unknown section answers 404. ENTITIES: finds people, organisations, dates, amounts, addresses, identifiers and clauses; kinds (comma list of person, organisation, date, amount, address, identifier, clause; default all) chooses which, and flag_below (percent, default 60) flags the doubtful. entities gives kinds, flag_below, flagged, truncated (at most 500 are given), note (none found, no text, or the model failed), model, generated_by ai, generated_at, entities [{entity_id, kind, text (as written), normalized (an ISO date, an amount as INR 125000, a name without its title), page, block_id, section_id, bbox (the block), start and end (the characters inside the block), confidence, needs_review, group_id}] and groups [{group_id, kind, canonical, entity_ids, variants}]: the same entity written in different ways (two spellings of a name, a date written two ways, a company with and without Limited) is put in one group only when it is certain they are one (A. Rao joins Asha Rao only when no other Rao with another first name is named). A date is read day first and an impossible date is not taken. Nothing is stored and no text is audited. The types belong to the request and to the caller's own tenant. Right documents:read.",
         "x-contract-id": "API-CNT-09",
         "x-frd": [
           "FR-069",
@@ -4593,6 +4593,26 @@
               ]
             },
             "description": "With summary. Default general."
+          },
+          {
+            "name": "kinds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "description": "With entities: person, organisation, date, amount, address, identifier, clause (comma). Default all."
+          },
+          {
+            "name": "flag_below",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(100|[1-9]?\\d)$"
+            },
+            "description": "With entities: percent of confidence below which an entity is flagged. Default 60."
           }
         ],
         "responses": {
@@ -4632,7 +4652,7 @@
           "Content and results"
         ],
         "summary": "Ask for a summary, classification or entities",
-        "description": "Queues a request for insights of one document and answers 202 with the job reference (read it back with the operation status route). Body: tasks (a list of classification and/or summary; other tasks follow with their stories). For classification: types [{name, category (optional), keywords (optional, at most 10 words of 3 to 32 characters)}] (1 to 20 types of the tenant, no name twice) and min_confidence (0 to 100, default 60). For summary: scope (document, pages or section; default document), pages (with scope pages), section_id (with scope section), length (short, medium, long), audience (general, executive, technical) and save (true to keep the summary with its model and date; default false, so a summary is kept only when the caller asks). A field outside the contract, a field that does not go with the tasks asked for, a task not yet available, or a wrong value gives 422 naming the field and nothing is queued. A repeat with the same Idempotency-Key gives the first job. The request is kept as an operation of kind insight (the tasks, the types, the limit and the options; no text) and one audit entry is written (document.insight_requested: tasks, number of types, and for a summary the scope, length and save). Another tenant's document answers 404. Right documents:update.",
+        "description": "Queues a request for insights of one document and answers 202 with the job reference (read it back with the operation status route). Body: tasks (a list of classification, summary and/or entities; other tasks follow with their stories). For classification: types [{name, category (optional), keywords (optional, at most 10 words of 3 to 32 characters)}] (1 to 20 types of the tenant, no name twice) and min_confidence (0 to 100, default 60). For entities: kinds (a list; default all) and flag_below (0 to 100, default 60). For summary: scope (document, pages or section; default document), pages (with scope pages), section_id (with scope section), length (short, medium, long), audience (general, executive, technical) and save (true to keep the summary with its model and date; default false, so a summary is kept only when the caller asks). A field outside the contract, a field that does not go with the tasks asked for, a task not yet available, or a wrong value gives 422 naming the field and nothing is queued. A repeat with the same Idempotency-Key gives the first job. The request is kept as an operation of kind insight (the tasks, the types, the limit and the options; no text) and one audit entry is written (document.insight_requested: tasks, number of types, and for a summary the scope, length and save). Another tenant's document answers 404. Right documents:update.",
         "x-contract-id": "API-CNT-10",
         "x-frd": [
           "FR-069",
@@ -4709,7 +4729,8 @@
                       "type": "string",
                       "enum": [
                         "classification",
-                        "summary"
+                        "summary",
+                        "entities"
                       ]
                     }
                   },
@@ -4783,6 +4804,27 @@
                   },
                   "save": {
                     "type": "boolean"
+                  },
+                  "kinds": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "person",
+                        "organisation",
+                        "date",
+                        "amount",
+                        "address",
+                        "identifier",
+                        "clause"
+                      ]
+                    }
+                  },
+                  "flag_below": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
                   }
                 }
               }

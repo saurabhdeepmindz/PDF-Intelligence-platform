@@ -535,3 +535,14 @@ Story US-INS01-002 added the summary model port, the options of a summary, the r
 | insights/insight-request | Tasks and the body of a request | AC-SEC-INS-02 |
 | services/document-summarisation.service | Summary with pointers back to the source | AC-INS-05 to AC-INS-08 |
 | services/document-insights.service | The two routes: read the tasks, queue a request | AC-INS-01, AC-SEC-INS-01 |
+
+### 6.1.3 Release R57, Sprint S129; 14 Dec 2026
+
+Story US-INS01-003 added the entity model port, the grouping, the options and the entity extraction service.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| insights/entity-model | Kinds, model port, stand-in extractor | AC-INS-10, AC-INS-11 |
+| insights/entity-grouping | Groups only when certain | AC-INS-13 |
+| insights/entity-options | Kinds wanted, flag limit | AC-INS-12 |
+| services/entity-extraction.service | Entities with pointers back to the source | AC-INS-10 to AC-INS-13 |

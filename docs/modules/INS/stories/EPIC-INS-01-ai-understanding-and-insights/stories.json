@@ -146,9 +146,21 @@
      "string (query)",
      "No",
      "general, executive or technical. Default general."
+    ],
+    [
+     "kinds",
+     "string (query)",
+     "No",
+     "With entities: kinds wanted (comma). Default all."
+    ],
+    [
+     "flag_below",
+     "integer (query)",
+     "No",
+     "With entities: 0 to 100 percent. Default 60."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope; data holds document_id, version, tasks, classification (null when not asked) {model, min_confidence, status, type, category, confidence, needs_review, reason, alternatives [{type, category, confidence}], generated_by, generated_at} and summary (null when not asked) {scope, pages, section_id, length, audience, text, sentences [{text, page, block_id, section_id, bbox}], sections, confidence, needs_review, note, generated_by, model, generated_at}.",
+   "response": "200 OK. Body: the standard envelope; data holds document_id, version, tasks, classification (null when not asked) {model, min_confidence, status, type, category, confidence, needs_review, reason, alternatives [{type, category, confidence}], generated_by, generated_at} and entities (null when not asked) {kinds, flag_below, flagged, truncated, note, model, generated_by, generated_at, entities [{entity_id, kind, text, normalized, page, block_id, section_id, bbox, start, end, confidence, needs_review, group_id}], groups [{group_id, kind, canonical, entity_ids, variants}]} and summary (null when not asked) {scope, pages, section_id, length, audience, text, sentences [{text, page, block_id, section_id, bbox}], sections, confidence, needs_review, note, generated_by, model, generated_at}.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -175,7 +187,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Detailed in S127 and S128 (R57). Called by consuming applications and the SDK; no screen story of this epic uses it. Right documents:read. Nothing is stored; no text is returned beyond the summary, and none is audited. The stand-in models (stand-in-classifier-1 counts the words of each type; stand-in-summariser-1 picks whole sentences of the document that use its most used words, with a lean to figures for an executive and technical words for a technical reader) answer until real models are connected through the model gateway; their confidence is low by design. Types are named in each request (Suggested: a stored list of types per tenant is a decision of the product owner).",
+   "notes": "Detailed in S127 to S129 (R57). Called by consuming applications and the SDK; no screen story of this epic uses it. Right documents:read. Nothing is stored; no text is returned beyond the summary, and none is audited. The stand-in models (stand-in-classifier-1 counts the words of each type; stand-in-entities-1 finds entities with patterns; stand-in-summariser-1 picks whole sentences of the document that use its most used words, with a lean to figures for an executive and technical words for a technical reader) answer until real models are connected through the model gateway; their confidence is low by design. Types are named in each request (Suggested: a stored list of types per tenant is a decision of the product owner).",
    "internal": true
   },
   {
@@ -201,7 +213,7 @@
      "body",
      "object",
      "Yes",
-     "{tasks: ['classification'|'summary'], types?, min_confidence? (with classification), scope?, pages?, section_id?, length?, audience?, save? (with summary)}. A field outside the contract, or one that does not go with the tasks, gives 422."
+     "{tasks: ['classification'|'summary'], types?, min_confidence? (with classification), scope?, pages?, section_id?, length?, audience?, save? (with summary), kinds?, flag_below? (with entities)}. A field outside the contract, or one that does not go with the tasks, gives 422."
     ]
    ],
    "response": "202 Accepted. Body: the standard envelope; data holds job_id and tasks (the tasks asked for, without repeats).",
@@ -231,7 +243,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Detailed in S127 and S128 (R57). Right documents:update (Suggested for KCHSL). The request is queued as an operation of kind insight; the worker that runs queued requests and keeps their results (table ai_results) follows in a later sprint, so the job stays queued until then. Other tasks are added by their stories.",
+   "notes": "Detailed in S127 to S129 (R57). Right documents:update (Suggested for KCHSL). The request is queued as an operation of kind insight; the worker that runs queued requests and keeps their results (table ai_results) follows in a later sprint, so the job stays queued until then. Other tasks are added by their stories.",
    "internal": true
   },
   {

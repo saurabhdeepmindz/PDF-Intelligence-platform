@@ -2295,6 +2295,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-295 | 14 Dec 2026 | S125 = US-RCH01-006: own reader for QR codes (versions 1 to 10), Code 128 and EAN-13, no new library (chosen by the product owner) | Product owner | RCH |
 | DEC-298 | 14 Dec 2026 | S127 = US-INS01-001: the tenant names its types in each request (query or body); the model sits behind a port with a stand-in classifier | Product owner | INS |
 | DEC-300 | 14 Dec 2026 | S128 = US-INS01-002: lengths 3, 6 and 12 sentences; a summary is kept only when the request says save | Product owner | INS |
+| DEC-301 | 14 Dec 2026 | S129 = US-INS01-003: dates are read day first; an entity is grouped with another only when certain; at most 500 entities | Product owner | INS |
 
 **Decisions pending or suggested (opened 14 Dec 2026)**
 

@@ -24,6 +24,7 @@
 
 import type { FieldRule } from '@pdf/security';
 import type { AuditPort, Caller, IdempotencyPort } from '@pdf/tenancy';
+import { entityOptions } from '../insights/entity-options';
 import { insightBody, tasksFromQuery } from '../insights/insight-request';
 import type { Task } from '../insights/insight-request';
 import { summaryOptions } from '../insights/summary-options';
@@ -33,6 +34,7 @@ import type { TenantStatusPort } from '../document-ports';
 import { refusing } from './content-refusal';
 import type { ClassificationAnswer, DocumentClassificationService } from './document-classification.service';
 import type { DocumentSummarisationService, Summary } from './document-summarisation.service';
+import type { EntityExtractionService, EntityResult } from './entity-extraction.service';
 import type { LayoutAnalysisService } from './layout-analysis.service';
 import { OperationSupport } from './operation-support';
 import type { OperationAccepted } from './operation-support';
@@ -41,9 +43,9 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const NAME = (max: number): FieldRule => ({ type: 'string', min: 1, max, optional: true });
 export const INSIGHT_QUERY: Readonly<Record<string, FieldRule>> = {
   tasks: NAME(40), types: NAME(1500), min_confidence: { type: 'string', min: 1, max: 3, pattern: /^(100|[1-9]?\d)$/, optional: true },
-  scope: NAME(10), pages: NAME(12), section_id: NAME(40), length: NAME(10), audience: NAME(10),
+  scope: NAME(10), pages: NAME(12), section_id: NAME(40), length: NAME(10), audience: NAME(10), kinds: NAME(120), flag_below: { type: 'string', min: 1, max: 3, pattern: /^(100|[1-9]?\d)$/, optional: true },
 };
-export interface InsightsAnswer { documentId: string; version: number; tasks: Task[]; classification: ClassificationAnswer | null; summary: Summary | null }
+export interface InsightsAnswer { documentId: string; version: number; tasks: Task[]; classification: ClassificationAnswer | null; summary: Summary | null; entities: EntityResult | null }
 export interface InsightRequestAccepted extends OperationAccepted { tasks: string[] }
 
 /**
@@ -66,6 +68,7 @@ export class DocumentInsightsService {
     private readonly layout: Pick<LayoutAnalysisService, 'getContentLayout'>,
     private readonly classifier: Pick<DocumentClassificationService, 'classify'>,
     private readonly summaries: Pick<DocumentSummarisationService, 'summarise'>,
+    private readonly entities: Pick<EntityExtractionService, 'extract'>,
     operations: DocumentOperationsRepository,
     private readonly documents: Pick<SingleFileUploadRepository, 'find'>,
     tenants: TenantStatusPort,
@@ -83,9 +86,12 @@ export class DocumentInsightsService {
       const tasks = tasksFromQuery(q.tasks);
       const options = tasks.includes('summary') ? summaryOptions(q) : null;
       if (Array.isArray(options)) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: options });
+      const wanted = tasks.includes('entities') ? entityOptions(q.kinds, q.flag_below === undefined ? undefined : Number(q.flag_below) / 100) : null;
+      if (Array.isArray(wanted)) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: wanted });
       const classification = tasks.includes('classification') ? await this.classifier.classify(caller, l.documentId, l.pages, q) : null;
       const summary = options ? await this.summaries.summarise(caller, params, options) : null;
-      return { documentId: l.documentId, version: l.version, tasks, classification, summary };
+      const entities = wanted ? await this.entities.extract(caller, params, wanted) : null;
+      return { documentId: l.documentId, version: l.version, tasks, classification, summary, entities };
     });
   }
 
@@ -96,7 +102,7 @@ export class DocumentInsightsService {
       const doc = UUID.test(documentId) ? await this.documents.find(caller.tenantId, documentId) : undefined;
       if (!doc) throw await this.gate.refused(caller, 'insight', 'NOT_FOUND');
       const body = await this.gate.checked(caller, 'insight', () => insightBody(input));
-      const done = await this.gate.queue(caller, 'insight', [doc.id], { tasks: body.tasks, types: body.types, min_confidence: body.minConfidence, summary: body.summary }, { tasks: body.tasks, types: body.types.length, ...(body.summary ? { scope: body.summary.scope, length: body.summary.length, save: body.summary.save } : {}) });
+      const done = await this.gate.queue(caller, 'insight', [doc.id], { tasks: body.tasks, types: body.types, min_confidence: body.minConfidence, summary: body.summary, entities: body.entities }, { tasks: body.tasks, types: body.types.length, ...(body.summary ? { scope: body.summary.scope, length: body.summary.length, save: body.summary.save } : {}), ...(body.entities ? { kinds: body.entities.kinds } : {}) });
       return { ...done, tasks: body.tasks };
     });
   }

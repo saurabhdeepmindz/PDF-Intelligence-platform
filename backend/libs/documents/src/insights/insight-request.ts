@@ -25,12 +25,14 @@
 import { DEFAULT_MIN_CONFIDENCE, isProblems, typesFromBody } from './type-definitions';
 import type { Problem } from './type-definitions';
 import type { TypeDefinition } from './classification-model';
+import { entityOptions } from './entity-options';
+import type { EntityOptions } from './entity-options';
 import { summaryOptions } from './summary-options';
 import type { SummaryOptions } from './summary-options';
 
-export const TASKS = ['classification', 'summary'] as const;
+export const TASKS = ['classification', 'summary', 'entities'] as const;
 export type Task = (typeof TASKS)[number];
-export interface InsightBody { tasks: Task[]; types: TypeDefinition[]; minConfidence: number; summary: SummaryOptions | null }
+export interface InsightBody { tasks: Task[]; types: TypeDefinition[]; minConfidence: number; summary: SummaryOptions | null; entities: EntityOptions | null }
 const available = `available now: ${TASKS.join(', ')}`;
 const fail = (fields: Problem[]): never => { throw Object.assign(new Error('VALIDATION_FAILED'), { fields }); };
 
@@ -47,7 +49,7 @@ export function tasksFromQuery(text: unknown): Task[] {
 export function insightBody(input: unknown): InsightBody {
   if (typeof input !== 'object' || input === null || Array.isArray(input)) return fail([{ field: 'body', problem: 'send an object with tasks' }]);
   const o = input as Record<string, unknown>;
-  const known = ['tasks', 'types', 'min_confidence', 'scope', 'pages', 'section_id', 'length', 'audience', 'save'];
+  const known = ['tasks', 'types', 'min_confidence', 'scope', 'pages', 'section_id', 'length', 'audience', 'save', 'kinds', 'flag_below'];
   const extra = Object.keys(o).filter((k) => !known.includes(k));
   if (extra.length) return fail([{ field: extra[0], problem: 'this field is not part of the contract' }]);
   const tasks = o.tasks;
@@ -61,5 +63,9 @@ export function insightBody(input: unknown): InsightBody {
   if (list.includes('classification')) { const t = typesFromBody(o.types); if (isProblems(t)) return fail(t); types = t; } else if (o.types !== undefined || m !== undefined) return fail([{ field: o.types !== undefined ? 'types' : 'min_confidence', problem: 'goes with the task classification' }]);
   let summary: SummaryOptions | null = null;
   if (list.includes('summary')) { const s = summaryOptions(o); if (Array.isArray(s)) return fail(s); summary = s; } else { const k = ['scope', 'pages', 'section_id', 'length', 'audience', 'save'].find((x) => o[x] !== undefined); if (k) return fail([{ field: k, problem: 'goes with the task summary' }]); }
-  return { tasks: list, types, minConfidence: m === undefined ? Math.round(DEFAULT_MIN_CONFIDENCE * 100) : (m as number), summary };
+  let entities: EntityOptions | null = null;
+  const fb = o.flag_below;
+  if (fb !== undefined && (typeof fb !== 'number' || !Number.isInteger(fb) || fb < 0 || fb > 100)) return fail([{ field: 'flag_below', problem: 'give a whole number from 0 to 100 (percent)' }]);
+  if (list.includes('entities')) { const e = entityOptions(o.kinds, fb === undefined ? undefined : (fb as number) / 100); if (Array.isArray(e)) return fail(e); entities = e; } else { const k = ['kinds', 'flag_below'].find((x) => o[x] !== undefined); if (k) return fail([{ field: k, problem: 'goes with the task entities' }]); }
+  return { tasks: list, types, minConfidence: m === undefined ? Math.round(DEFAULT_MIN_CONFIDENCE * 100) : (m as number), summary, entities };
 }
