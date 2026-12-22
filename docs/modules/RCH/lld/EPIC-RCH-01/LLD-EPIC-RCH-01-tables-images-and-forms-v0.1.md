@@ -463,3 +463,13 @@ Story US-RCH01-007 added the annotation reader and the marked text finder.
 | annotations/annotation-reader | Reads the annotations of the file, place, author, date, replies | AC-RCH-26, AC-RCH-27, AC-RCH-28 |
 | annotations/marked-text | Text under highlights | AC-RCH-27 |
 | services/form-field-extraction.service | Gives and narrows the annotations | AC-RCH-26 to AC-RCH-29 |
+
+### 6.6.1 Release R56, Sprint S124; 14 Dec 2026
+
+Story US-RCH01-005 added the chart finder, the model port with its stand-in, and the charts service.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| charts/chart-model | Model port and stand-in model | AC-RCH-19, AC-RCH-20, AC-RCH-21 |
+| charts/chart-finder | Finds charts from captions, gathers their words | AC-RCH-18 |
+| services/chart-understanding.service | Asks the model, marks estimates, flags, points back | AC-RCH-18 to AC-RCH-22 |

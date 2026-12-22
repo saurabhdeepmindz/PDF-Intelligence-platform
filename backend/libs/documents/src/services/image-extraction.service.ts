@@ -15,8 +15,8 @@
  * @lld-synced    v0.1
  * @status        built
  *
- * @story    US-RCH01-002
- * @ac       AC-RCH-06, AC-RCH-07, AC-RCH-08, AC-RCH-09
+ * @story    US-RCH01-002, US-RCH01-005
+ * @ac       AC-RCH-06, AC-RCH-07, AC-RCH-08, AC-RCH-09, AC-RCH-18, AC-RCH-19, AC-RCH-20, AC-RCH-21, AC-RCH-22
  * @contract API-CNT-04
  * @subtask  ST-RCH01-002-BE-01
  */
@@ -30,6 +30,7 @@ import type { PageImage } from '../images/image-reader';
 import { encodePng, shrink } from '../images/png';
 import type { BoundingBox } from '../extraction/content-model';
 import type { LaidBlock } from '../extraction/layout-analysis.policy';
+import type { ChartEntry, ChartUnderstandingService } from './chart-understanding.service';
 import type { SingleFileUploadRepository } from '../repositories/single-file-upload';
 import { parsePages } from '../structuring/regeneration';
 import type { LayoutAnalysisService } from './layout-analysis.service';
@@ -39,6 +40,8 @@ export const IMAGE_QUERY: Readonly<Record<string, FieldRule>> = {
   variant: { type: 'string', min: 1, max: 8, pattern: /^(original|preview)$/, optional: true },
   pages: { type: 'string', min: 1, max: 12, optional: true },
   previews: { type: 'string', min: 1, max: 5, pattern: /^(true|false)$/, optional: true },
+  charts: { type: 'string', min: 1, max: 5, pattern: /^(true|false)$/, optional: true },
+  flag_below: { type: 'string', min: 1, max: 3, pattern: /^(100|[1-9]?\d)$/, optional: true },
 };
 export const PREVIEW_SIDE = 96;
 const SMALL_JPEG = 16 * 1024;     // a JPEG this small is its own preview
@@ -51,7 +54,7 @@ export interface ImageEntry {
   preview: Piece | null; previewReason: string | null;
 }
 export interface ImageFile { imageId: string; variant: 'original' | 'preview'; fileName: string; piece: Piece }
-export interface ImageAnswer { documentId: string; version: number; images: ImageEntry[]; note: string | null; truncated: boolean; file: ImageFile | null }
+export interface ImageAnswer { documentId: string; version: number; images: ImageEntry[]; note: string | null; truncated: boolean; file: ImageFile | null; charts: ChartEntry[]; chartNote: string | null; chartsTruncated: boolean }
 const EXT: Record<string, string> = { jpeg: 'jpg', png: 'png', jp2: 'jp2' };
 
 const piece = (mediaType: string, bytes: Buffer, w: number | null, h: number | null, shrunk: boolean): Piece => ({ mediaType, encoding: 'base64', width: w, height: h, sizeBytes: bytes.length, content: bytes.toString('base64'), shrunk });
@@ -89,11 +92,12 @@ export class ImageExtractionService {
     private readonly layout: Pick<LayoutAnalysisService, 'getContentLayout'>,
     private readonly documents: Pick<SingleFileUploadRepository, 'find'>,
     private readonly storage: Pick<DocumentStoragePort, 'read'>,
+    private readonly charts: Pick<ChartUnderstandingService, 'read'>,
   ) {}
 
   /** @contract API-CNT-04 @ac AC-RCH-06, AC-RCH-07, AC-RCH-08, AC-RCH-09 */
   async getContentImages(caller: Caller, params: unknown, query: unknown): Promise<ImageAnswer> {
-    const q = (query ?? {}) as { image_id?: string; variant?: string; pages?: string; previews?: string };
+    const q = (query ?? {}) as { image_id?: string; variant?: string; pages?: string; previews?: string; charts?: string; flag_below?: string };
     const l = await this.layout.getContentLayout(caller, params, q, IMAGE_QUERY);   // access, tenant, validation and a readable file are checked here
     if (q.variant && !q.image_id) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'variant', problem: 'give image_id to say which picture' }] });
     const range = q.pages === undefined ? null : parsePages(q.pages, l.pageCount);
@@ -109,7 +113,9 @@ export class ImageExtractionService {
     const withPreview = q.previews !== 'false' && !q.variant;
     const images = chosen.map(([i, c]) => entry(i, c, withPreview));
     const file = q.variant ? this.fileOf(chosen[0][0], q.variant as 'original' | 'preview') : null;
-    return { documentId: l.documentId, version: l.version, images, truncated: read.truncated, file, note: read.images.length === 0 ? 'no picture was found in the document' : images.length === 0 ? 'no picture was found on these pages' : read.truncated ? `only the first ${MAX_IMAGES} pictures are listed` : null };
+    const wantCharts = q.charts === 'true' && !q.variant;
+    const c = wantCharts ? await this.charts.read(l.pages, all.map(([i, b]) => ({ id: `i${i.index}`, page: i.page, bbox: i.bbox, caption: b ? { text: b.text, blockId: b.id } : null })), range, q.flag_below === undefined ? undefined : Number(q.flag_below) / 100) : null;
+    return { charts: c?.charts ?? [], chartNote: c?.note ?? null, chartsTruncated: c?.truncated ?? false, documentId: l.documentId, version: l.version, images, truncated: read.truncated, file, note: read.images.length === 0 ? 'no picture was found in the document' : images.length === 0 ? 'no picture was found on these pages' : read.truncated ? `only the first ${MAX_IMAGES} pictures are listed` : null };
   }
 
   private fileOf(i: PageImage, variant: 'original' | 'preview'): ImageFile {

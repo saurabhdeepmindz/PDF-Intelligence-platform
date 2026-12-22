@@ -10,11 +10,11 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 5) |
 | User stories in the plan | 263 |
-| User stories built | 130 |
-| User stories pending | 133 |
-| Releases cut so far | 55 (R1 to R55) |
-| Sprints built so far | 122 (S01 to S123) |
-| Stories per release so far | 2.4 |
+| User stories built | 131 |
+| User stories pending | 132 |
+| Releases cut so far | 56 (R1 to R56) |
+| Sprints built so far | 123 (S01 to S124) |
+| Stories per release so far | 2.3 |
 | Releases still to come (estimate) | about 57 at the same pace |
 
 The estimate is stories pending divided by the pace so far. It is a guide, not a plan: security packs and client screens (built last) change the pace. Two sprints make a release.
@@ -39,7 +39,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 14 | EXT | 10 | 10 | 0 | 100% (Complete) | R44 to R47 | - |
 | 15 | OCR | 10 | 9 | 1 | 90% (In progress) | R47 to R50 | US-OCR01-001 Engines and Storage screen (screens last) |
 | 16 | STR | 12 | 12 | 0 | 100% (Complete) | R50 to R54 | - |
-| 17 | RCH | 8 | 5 | 3 | 62% (In progress) | R54 to R55 | US-RCH01-005 Charts & diagrams understanding: platform rules |
+| 17 | RCH | 8 | 6 | 2 | 75% (In progress) | R54 to R56 | US-RCH01-006 Barcode & QR code reading: platform rules |
 | 18 | INS | 11 | 0 | 11 | 0% (Not started) | - | US-INS01-001 Document classification: server rules |
 | 19 | SRC | 7 | 0 | 7 | 0% (Not started) | - | US-SRC01-001 Full-text search: server rules |
 | 20 | CMP | 6 | 0 | 6 | 0% (Not started) | - | US-CMP01-001 Version-to-version text diff: server rules |
@@ -110,6 +110,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R53 | S115, S116, S117 | US-STR01-009; US-STR01-010; US-STR01-011 |
 | R54 | S118, S119, S120 | US-STR01-012; US-RCH01-001; US-RCH01-002 |
 | R55 | S121, S122, S123 | US-RCH01-003; US-RCH01-004; US-RCH01-007 |
+| R56 | S124 | US-RCH01-005 |
 
 ## 4. User stories still to build
 
@@ -213,11 +214,10 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 |---|---|---|
 | US-OCR01-001 | Engines and Storage screen | FE |
 
-### RCH (3 pending)
+### RCH (2 pending)
 
 | Story | Name | Kind |
 |---|---|---|
-| US-RCH01-005 | Charts & diagrams understanding: platform rules | BE |
 | US-RCH01-006 | Barcode & QR code reading: platform rules | BE |
 | US-RCH01-008 | Check access, input limits and audit of tables, images, forms and rich element extraction end to end | INT |
 

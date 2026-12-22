@@ -4337,7 +4337,7 @@
           "Content and results"
         ],
         "summary": "Get extracted images and figures",
-        "description": "Gives the pictures and figures placed on the pages of a document. Each picture has image_id (i1, i2 ... in drawing order), page, its place (bbox in points from the top left corner, from the way the page positions it), width and height in pixels, color_space, bits_per_component, filter, kind (figure when a caption was found next to it, else image), caption {text, block_id}, format (jpeg, png or jp2), size_bytes and sha256 of the original, needs_review with a reason (a picture that cannot be opened, or whose place could not be worked out), and a small preview (a PNG of at most 96 pixels on the longer side; a JPEG of 16 KB or less is its own preview; a picture that cannot be made smaller says why in preview_reason). The original is given in its original quality: a JPEG as the very file, a plain grey or colour picture as a lossless PNG, a JPEG 2000 picture as it is; a picture in another format is listed but has no original. Query image_id with variant original or preview gives that one picture as a file (base64) in file; pages (4 or 3-5) narrows the answer; previews=false leaves the previews out. At most 500 pictures are listed (truncated says so), and the answer holds a note when no picture is found. Nothing is stored; the pictures are read from the document of the caller's own tenant.",
+        "description": "Gives the pictures and figures placed on the pages of a document. Each picture has image_id (i1, i2 ... in drawing order), page, its place (bbox in points from the top left corner, from the way the page positions it), width and height in pixels, color_space, bits_per_component, filter, kind (figure when a caption was found next to it, else image), caption {text, block_id}, format (jpeg, png or jp2), size_bytes and sha256 of the original, needs_review with a reason (a picture that cannot be opened, or whose place could not be worked out), and a small preview (a PNG of at most 96 pixels on the longer side; a JPEG of 16 KB or less is its own preview; a picture that cannot be made smaller says why in preview_reason). The original is given in its original quality: a JPEG as the very file, a plain grey or colour picture as a lossless PNG, a JPEG 2000 picture as it is; a picture in another format is listed but has no original. Query image_id with variant original or preview gives that one picture as a file (base64) in file; pages (4 or 3-5) narrows the answer; previews=false leaves the previews out. At most 500 pictures are listed (truncated says so), and the answer holds a note when no picture is found. Charts and diagrams (query charts=true; off by default because it calls the model): charts [chart_id, page, bbox, caption, image_id (the picture of the chart, or null for a drawn chart), chart_type (bar, line, pie, diagram, unknown; null when the model failed), description (text that points back to the page and place), data [{label, value, estimate true}], estimate (always true), confidence (0 to 1), needs_review (below flag_below, default 60%), reason, model (the id of the model that answered)] are found from the captions (Figure, Chart, Graph, Diagram, Exhibit), with chart_note when none is found and charts_truncated (at most 20). The model is reached through the model gateway and can be replaced; a stand-in model answers until a real one is connected, with a low confidence. A model that fails gives the chart with a reason and does not stop the answer. Nothing is stored; the pictures are read from the document of the caller's own tenant.",
         "x-contract-id": "API-CNT-04",
         "x-frd": [
           "FR-052"
@@ -4390,6 +4390,29 @@
               "type": "string"
             },
             "description": "Only pictures on these pages, as 4 or 3-5. A page outside the document answers 422."
+          },
+          {
+            "name": "charts",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "true also describes the charts and diagrams of the document (estimates with a confidence); default false."
+          },
+          {
+            "name": "flag_below",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(100|[1-9]?\\d)$"
+            },
+            "description": "With charts: confidence in percent below which a chart is flagged for review (default 60)."
           },
           {
             "name": "previews",

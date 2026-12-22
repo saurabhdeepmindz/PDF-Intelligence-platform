@@ -91,6 +91,9 @@ export type { LargeView, ChunkSettingsPort } from './services/large-document.ser
 export { StructuredOutputService, DEFAULT_STRUCTURE_SETTINGS } from './services/structured-output.service';
 export { TableExtractionService } from './services/table-extraction.service';
 export { ImageExtractionService } from './services/image-extraction.service';
+export { ChartUnderstandingService } from './services/chart-understanding.service';
+export { StandInChartModel } from './charts/chart-model';
+export type { ChartModelPort, ChartInput, ChartReading } from './charts/chart-model';
 export { FormFieldExtractionService } from './services/form-field-extraction.service';
 export type { FieldAnswer } from './services/form-field-extraction.service';
 export type { ImageAnswer, ImageEntry, ImageFile, Piece as ImagePiece } from './services/image-extraction.service';

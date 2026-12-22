@@ -4088,6 +4088,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-293",
+   "kind": "decision",
+   "title": "S124 = US-RCH01-005: charts go through a replaceable model port with a stand-in model (Option A, chosen by the product owner)",
+   "detail": "Real model to be chosen later through the gateway",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "RCH",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-294",
+   "kind": "decision",
+   "title": "S124: a real model for charts (and the picture sent to it) is not chosen",
+   "detail": "Product owner to choose a provider through the model gateway",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "RCH",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
