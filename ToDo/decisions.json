@@ -4116,6 +4116,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-295",
+   "kind": "decision",
+   "title": "S125 = US-RCH01-006: own reader for QR codes (versions 1 to 10), Code 128 and EAN-13, no new library (chosen by the product owner)",
+   "detail": "Wider coverage needs a library or more work; product owner decides later",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "RCH",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-296",
+   "kind": "decision",
+   "title": "S125: other code kinds (QR version 11 and above, Data Matrix, PDF417, Code 39) and codes in JPEG pictures are not read",
+   "detail": "Product owner to decide whether to add an image library or more readers",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "RCH",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

@@ -20,6 +20,7 @@ import { buildImagePdf, JPEG } from '../testing/image-pdf-builder';
 import type { ImagePage } from '../testing/image-pdf-builder';
 import { ADMIN, OTHER, TA, buildFrom, code } from '../testing/structure-fixture';
 import { StandInChartModel } from '../charts/chart-model';
+import { BarcodeReadingService } from './barcode-reading.service';
 import { ChartUnderstandingService } from './chart-understanding.service';
 import { ImageExtractionService } from './image-extraction.service';
 
@@ -29,7 +30,7 @@ const PAGES: ImagePage[] = [
 ];
 async function setup(pages = PAGES) {
   const s = await buildFrom(buildImagePdf(pages));
-  return { s, svc: new ImageExtractionService(s.layout, s.docs, s.storage, new ChartUnderstandingService(new StandInChartModel())) };
+  return { s, svc: new ImageExtractionService(s.layout, s.docs, s.storage, new ChartUnderstandingService(new StandInChartModel()), new BarcodeReadingService()) };
 }
 
 describe('ImageExtractionService (US-RCH01-002)', () => {

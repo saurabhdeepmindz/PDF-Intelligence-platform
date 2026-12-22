@@ -19,6 +19,7 @@ import type { ChartModelPort } from '../charts/chart-model';
 import { StandInChartModel } from '../charts/chart-model';
 import { buildImagePdf } from '../testing/image-pdf-builder';
 import { ADMIN, TA, buildFrom, code } from '../testing/structure-fixture';
+import { BarcodeReadingService } from './barcode-reading.service';
 import { ChartUnderstandingService } from './chart-understanding.service';
 import { ImageExtractionService } from './image-extraction.service';
 
@@ -26,7 +27,7 @@ const t = (x: number, y: number, text: string) => ({ x, y, text, size: 8 });
 const CHART = [t(100, 500, 'Q1'), t(100, 515, '120'), t(160, 500, 'Q2'), t(160, 515, '150'), t(220, 500, 'Q3'), t(220, 515, '90'), { x: 72, y: 470, text: 'Figure 1. Sales by quarter' }];
 async function setup(model: ChartModelPort = new StandInChartModel(), pages = [{ texts: [{ x: 72, y: 740, text: 'A report with a chart' }, ...CHART] }, { texts: [{ x: 72, y: 700, text: 'Nothing on this page' }] }]) {
   const s = await buildFrom(buildImagePdf(pages));
-  return { s, svc: new ImageExtractionService(s.layout, s.docs, s.storage, new ChartUnderstandingService(model)) };
+  return { s, svc: new ImageExtractionService(s.layout, s.docs, s.storage, new ChartUnderstandingService(model), new BarcodeReadingService()) };
 }
 const ask = (x: Awaited<ReturnType<typeof setup>>, q: Record<string, string>) => x.svc.getContentImages(TA, { document_id: x.s.id }, { charts: 'true', ...q });
 

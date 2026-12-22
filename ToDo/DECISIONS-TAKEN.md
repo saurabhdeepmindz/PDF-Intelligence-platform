@@ -1,6 +1,6 @@
 # Decisions taken - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 111 rows.
+Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 112 rows.
 
 ## Taken
 
@@ -117,3 +117,4 @@ Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Status
 | DEC-227 | S76 = US-OPS01-008: new route POST /documents/{id}/operations/pdfa added as API-DOC-37 (the story had no route) | Approved on 19 Dec 2026 as recommended | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-244 | S87 = US-DOC01-011: audit entries of delete, restore and legal hold keep only has_reason / has_comment, never the free text | Found by the security pack; follows the rule that hostile or private text is not recorded | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-293 | S124 = US-RCH01-005: charts go through a replaceable model port with a stand-in model (Option A, chosen by the product owner) | Real model to be chosen later through the gateway | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-295 | S125 = US-RCH01-006: own reader for QR codes (versions 1 to 10), Code 128 and EAN-13, no new library (chosen by the product owner) | Wider coverage needs a library or more work; product owner decides later | Product owner | 14 Dec 2026 | G1-09 | Taken |  |

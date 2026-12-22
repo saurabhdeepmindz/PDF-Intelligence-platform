@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 183 rows (61 pending, 122 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 184 rows (62 pending, 122 suggested).
 
 ## Design decisions
 
@@ -144,6 +144,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-291 | {blue}S122 = US-RCH01-004: pairs are on the fields route; labels are named in each request, flag below 70%{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-292 | {blue}S123 = US-RCH01-007: annotations are given on the fields route, marked text as whole blocks, source always 'file'{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-294 | S124: a real model for charts (and the picture sent to it) is not chosen | Pending |  |  | G1-09 | Product owner |  |
+| DEC-296 | S125: other code kinds (QR version 11 and above, Data Matrix, PDF417, Code 39) and codes in JPEG pictures are not read | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

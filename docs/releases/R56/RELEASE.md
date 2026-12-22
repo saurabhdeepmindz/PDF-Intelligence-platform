@@ -8,22 +8,30 @@ Charts and diagrams understanding (US-RCH01-005): the platform finds the charts 
 | Story | Sub-tasks | Sprint |
 |---|---|---|
 | US-RCH01-005 Charts and diagrams understanding: platform rules (API-CNT-04 (extended)) | ST-RCH01-005-BE-01, ST-RCH01-005-BE-02, ST-RCH01-005-BE-03, ST-RCH01-005-BE-05 | S124 |
+| US-RCH01-006 Barcode and QR code reading: platform rules (API-CNT-04 (extended)) | ST-RCH01-006-BE-01, ST-RCH01-006-BE-02, ST-RCH01-006-BE-03, ST-RCH01-006-BE-04, ST-RCH01-006-BE-05 | S125 |
 
 Next: US-RCH01-006 (barcodes, own decoder), then US-RCH01-008 (security pack).
 
 ## Sprints
 S124 (built and closed 14 Dec 2026; see `sprints/S124/test-results/summary.md`).
+S125 (built and closed 14 Dec 2026; see `sprints/S125/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
 | S124 | the previous closing run (1998 Jest, 1628 pytest) | `sprints/S124/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2009 Jest passed; 1632 pytest passed, 30 skipped |
+| S125 | the previous closing run (2009 Jest, 1632 pytest) | `sprints/S125/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2033 Jest passed; 1636 pytest passed, 30 skipped |
 
 ## Open in this release
 - A real model is not connected: the stand-in reads only the words and numbers printed on the chart (Pending: product owner to choose a model through the gateway).
 - A chart with no caption is not found; a chart drawn without printed values gives no values.
 - The picture of a chart is not sent to the model in this version (only its words), so a chart made of an image only is described from its caption.
 - Results are not stored; a stored copy belongs with the review module.
+- Rate limiting (429) is not wired into the test stack.
+- QR codes of version 11 and above, the Kanji and ECI modes, Micro QR, Data Matrix, PDF417 and Code 39 or ITF are not read yet (listed as not read when seen as a QR code; other kinds as bars that could not be read).
+- A code in a JPEG, CMYK or other picture that cannot be opened here is not searched (the note counts them); a code in a bent or perspective photograph is not read.
+- A code drawn with lines or curves instead of rectangles, or drawn rotated, is not found.
+- The place of a code inside a large picture is the place of the whole picture.
 - Rate limiting (429) is not wired into the test stack.
 
 ## Go / no-go

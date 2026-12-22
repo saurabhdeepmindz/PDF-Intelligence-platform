@@ -92,6 +92,7 @@ export { StructuredOutputService, DEFAULT_STRUCTURE_SETTINGS } from './services/
 export { TableExtractionService } from './services/table-extraction.service';
 export { ImageExtractionService } from './services/image-extraction.service';
 export { ChartUnderstandingService } from './services/chart-understanding.service';
+export { BarcodeReadingService } from './services/barcode-reading.service';
 export { StandInChartModel } from './charts/chart-model';
 export type { ChartModelPort, ChartInput, ChartReading } from './charts/chart-model';
 export { FormFieldExtractionService } from './services/form-field-extraction.service';

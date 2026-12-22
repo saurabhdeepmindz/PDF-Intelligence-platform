@@ -2292,6 +2292,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-227 | 14 Dec 2026 | S76 = US-OPS01-008: new route POST /documents/{id}/operations/pdfa added as API-DOC-37 (the story had no route) | Product owner | OPS |
 | DEC-244 | 14 Dec 2026 | S87 = US-DOC01-011: audit entries of delete, restore and legal hold keep only has_reason / has_comment, never the free text | Product owner | DOC |
 | DEC-293 | 14 Dec 2026 | S124 = US-RCH01-005: charts go through a replaceable model port with a stand-in model (Option A, chosen by the product owner) | Product owner | RCH |
+| DEC-295 | 14 Dec 2026 | S125 = US-RCH01-006: own reader for QR codes (versions 1 to 10), Code 128 and EAN-13, no new library (chosen by the product owner) | Product owner | RCH |
 
 **Decisions pending or suggested (opened 14 Dec 2026)**
 
@@ -2461,6 +2462,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-287 | Pending | S119: the 429 rate-limit answer of the tables route cannot be tested until rate limiting is wired | Product owner |
 | DEC-289 | Pending | S120: previews of larger JPEG, CMYK and CCITT pictures need an image library (not in the project) | Product owner |
 | DEC-294 | Pending | S124: a real model for charts (and the picture sent to it) is not chosen | Product owner |
+| DEC-296 | Pending | S125: other code kinds (QR version 11 and above, Data Matrix, PDF417, Code 39) and codes in JPEG pictures are not read | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

@@ -36,6 +36,8 @@ export const ImageExtractionDto = {
   toImages(a: ImageAnswer): Record<string, unknown> {
     return {
       document_id: a.documentId, version: a.version, image_count: a.images.length, truncated: a.truncated, note: a.note, images: a.images.map(entry),
+      barcode_note: a.barcodeNote, barcodes_truncated: a.barcodesTruncated,
+      barcodes: a.barcodes.map((b) => ({ barcode_id: b.id, type: b.type, text: b.text, decoded: b.decoded, page: b.page, bbox: b.bbox ? point(b.bbox) : null, source: b.source, image_id: b.imageId, reason: b.reason, version: b.version, repaired_codewords: b.repaired })),
       chart_note: a.chartNote, charts_truncated: a.chartsTruncated,
       charts: a.charts.map((c) => ({ chart_id: c.id, page: c.page, bbox: point(c.bbox), caption: c.caption, image_id: c.imageId, chart_type: c.chartType, description: c.description, data: c.data.map((d) => ({ label: d.label, value: d.value, estimate: d.estimate })), estimate: c.estimate, confidence: c.confidence, needs_review: c.needsReview, reason: c.reason, model: c.model })),
       file: a.file ? { image_id: a.file.imageId, variant: a.file.variant, file_name: a.file.fileName, ...piece(a.file.piece) } : null,

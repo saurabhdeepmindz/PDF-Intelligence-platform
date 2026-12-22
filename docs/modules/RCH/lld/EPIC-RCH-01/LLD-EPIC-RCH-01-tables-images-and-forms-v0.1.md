@@ -473,3 +473,15 @@ Story US-RCH01-005 added the chart finder, the model port with its stand-in, and
 | charts/chart-model | Model port and stand-in model | AC-RCH-19, AC-RCH-20, AC-RCH-21 |
 | charts/chart-finder | Finds charts from captions, gathers their words | AC-RCH-18 |
 | services/chart-understanding.service | Asks the model, marks estimates, flags, points back | AC-RCH-18 to AC-RCH-22 |
+
+### 6.7.1 Release R56, Sprint S125; 14 Dec 2026
+
+Story US-RCH01-006 added the code readers and the codes service.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| barcodes/gf-rs | Reed-Solomon repair | AC-RCH-24 |
+| barcodes/qr-layout and qr-decoder | QR layout, finders, sampling, decoding | AC-RCH-23, AC-RCH-24, AC-RCH-25 |
+| barcodes/linear-decoder | Code 128 and EAN-13 | AC-RCH-23, AC-RCH-25 |
+| barcodes/vector-shapes and binarize | Drawn codes and black and white pictures | AC-RCH-23 |
+| barcodes/barcode-finder and services/barcode-reading.service | Finds and lists codes with reasons | AC-RCH-23 to AC-RCH-25 |
