@@ -2296,6 +2296,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-298 | 14 Dec 2026 | S127 = US-INS01-001: the tenant names its types in each request (query or body); the model sits behind a port with a stand-in classifier | Product owner | INS |
 | DEC-300 | 14 Dec 2026 | S128 = US-INS01-002: lengths 3, 6 and 12 sentences; a summary is kept only when the request says save | Product owner | INS |
 | DEC-301 | 14 Dec 2026 | S129 = US-INS01-003: dates are read day first; an entity is grouped with another only when certain; at most 500 entities | Product owner | INS |
+| DEC-302 | 14 Dec 2026 | S130 = US-INS01-004: API-CNT-11 answers at once with 200 and the values (option 1) instead of a 202 job | Product owner | INS |
 
 **Decisions pending or suggested (opened 14 Dec 2026)**
 
@@ -2468,6 +2469,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-296 | Pending | S125: other code kinds (QR version 11 and above, Data Matrix, PDF417, Code 39) and codes in JPEG pictures are not read | Product owner |
 | DEC-297 | Pending | S126: the 429 rate-limit answer of the extraction routes cannot be tested until rate limiting is wired | Product owner |
 | DEC-299 | Pending | S127: right documents:update for the insight request, 60% default limit, and the worker that keeps results (ai_results) stay Suggested | Product owner |
+| DEC-303 | Pending | S130: right documents:read for the extraction and a flat schema (no lists or nested objects) stay Suggested | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

@@ -4214,6 +4214,34 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-302",
+   "kind": "decision",
+   "title": "S130 = US-INS01-004: API-CNT-11 answers at once with 200 and the values (option 1) instead of a 202 job",
+   "detail": "The worker and ai_results are not built; a queued form can be added later without breaking callers that read 200",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "INS",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
+  },
+  {
+   "id": "DEC-303",
+   "kind": "decision",
+   "title": "S130: right documents:read for the extraction and a flat schema (no lists or nested objects) stay Suggested",
+   "detail": "KCHSL to confirm",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "INS",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

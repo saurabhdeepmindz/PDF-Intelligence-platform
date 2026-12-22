@@ -4128,12 +4128,12 @@
           "Content and results"
         ],
         "summary": "Extract data to a schema the caller gives",
-        "description": "In plain words: extract data to a schema the caller gives. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Reads the values of a schema the caller gives from one document and answers at once with 200 (the values are not queued). Body: schema {properties (1 to 50 values, each named with a letter then letters, digits or underscores, up to 48): {type (string, number, integer, boolean or date), description (up to 200 characters), enum (strings only, 1 to 20 values), minLength and maxLength (strings), minimum and maximum (numbers)}, required (names of properties)} and flag_below (0 to 100 percent, default 60). For each value, in the order of the schema: name, type, value (typed: a date as an ISO date, a number as a number; null when there is none), status (found, not_found or rejected), reason (null when found; in plain words when not), confidence (0 to 1), needs_review (true when the confidence is below flag_below, and for every empty value) and citation {page, block_id, section_id, bbox (the block), start and end (the characters inside the block), text (as written)} or null. A value that is not in the document is returned empty (value null, status not_found, reason, confidence 0) and is never invented. A value found that does not fit the schema (not a number, not one of the enum values, outside the minimum or maximum, a date that does not exist) is checked before it is returned: it is returned empty with status rejected and the reason, and its citation shows where it was read. The answer also gives valid (true when every required value is filled), missing_required, flagged (the number of values to review), note (why nothing was read: no readable text, or the model failed), model, generated_by ai and generated_at. A field outside the contract answers 422 naming the field (for example schema.properties.total.pattern). One audit entry is written (document.extracted: model, number of values, number found, valid; never a value or text). Another tenant's document answers 404. Right documents:read.",
         "x-contract-id": "API-CNT-11",
         "x-frd": [
           "FR-072"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R2",
         "x-actors": [
           "A1",
@@ -4141,7 +4141,6 @@
           "A5",
           "A6"
         ],
-        "x-async": true,
         "parameters": [
           {
             "name": "document_id",
@@ -4156,12 +4155,12 @@
           }
         ],
         "responses": {
-          "202": {
-            "description": "Accepted. A job was started; follow it with the job reference.",
+          "200": {
+            "description": "OK. The values read from the document, each with its source.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobAccepted"
+                  "$ref": "#/components/schemas/Envelope"
                 }
               }
             }
@@ -4183,6 +4182,96 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "schema"
+                ],
+                "properties": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "properties"
+                    ],
+                    "properties": {
+                      "properties": {
+                        "type": "object",
+                        "minProperties": 1,
+                        "maxProperties": 50,
+                        "additionalProperties": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "type"
+                          ],
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "string",
+                                "number",
+                                "integer",
+                                "boolean",
+                                "date"
+                              ]
+                            },
+                            "description": {
+                              "type": "string",
+                              "maxLength": 200
+                            },
+                            "enum": {
+                              "type": "array",
+                              "minItems": 1,
+                              "maxItems": 20,
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 100
+                              }
+                            },
+                            "minLength": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 10000
+                            },
+                            "maxLength": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 10000
+                            },
+                            "minimum": {
+                              "type": "number"
+                            },
+                            "maximum": {
+                              "type": "number"
+                            }
+                          }
+                        }
+                      },
+                      "required": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "flag_below": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                }
+              }
+            }
           }
         }
       }

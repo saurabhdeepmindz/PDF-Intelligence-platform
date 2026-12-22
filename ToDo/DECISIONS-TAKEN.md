@@ -1,6 +1,6 @@
 # Decisions taken - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 115 rows.
+Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Statuses: Taken (final on our side), Superseded (replaced; kept for history). 116 rows.
 
 ## Taken
 
@@ -121,3 +121,4 @@ Made from `ToDo/decisions.json`. Do not edit by hand: use `decisions.py`. Status
 | DEC-298 | S127 = US-INS01-001: the tenant names its types in each request (query or body); the model sits behind a port with a stand-in classifier | A stored list of types per tenant needs its own route and screen; product owner decides later | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-300 | S128 = US-INS01-002: lengths 3, 6 and 12 sentences; a summary is kept only when the request says save | Suggested for KCHSL; the numbers can change without changing the contract | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
 | DEC-301 | S129 = US-INS01-003: dates are read day first; an entity is grouped with another only when certain; at most 500 entities | Suggested for KCHSL; can change without changing the contract | Product owner | 14 Dec 2026 | G1-09 | Taken |  |
+| DEC-302 | S130 = US-INS01-004: API-CNT-11 answers at once with 200 and the values (option 1) instead of a 202 job | The worker and ai_results are not built; a queued form can be added later without breaking callers that read 200 | Product owner | 14 Dec 2026 | G1-09 | Taken |  |

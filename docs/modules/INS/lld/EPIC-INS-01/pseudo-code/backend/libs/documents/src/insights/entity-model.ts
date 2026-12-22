@@ -40,9 +40,9 @@ const ORG_END = '(?:Ltd\\.?|Limited|Pvt\\.?(?:\\s+Ltd\\.?)?|Private Limited|Inc\
 const STREET = '(?:Road|Rd|Street|St|Lane|Avenue|Ave|Nagar|Marg|Colony|Sector|Floor|Block)';
 const LEGAL = /\b(shall|must|agrees?|hereby|indemnif\w*|terminat\w*|liabilit\w*|governing law|confidential\w*|warrant\w*)\b/gi;
 interface Rule { kind: EntityKind; re: RegExp; take?: number; confidence: number; normal: (m: RegExpExecArray) => string | null }
-const iso = (y: number, m: number, d: number): string | null => { const t = new Date(Date.UTC(y, m - 1, d)); return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d ? `${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}` : null; };
-const year = (y: string): number => (y.length === 2 ? 2000 + Number(y) : Number(y));
-const monthOf = (s: string): number => MONTHS.indexOf(s.slice(0, 3).toLowerCase()) + 1;
+export const iso = (y: number, m: number, d: number): string | null => { const t = new Date(Date.UTC(y, m - 1, d)); return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d ? `${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}` : null; };
+export const year = (y: string): number => (y.length === 2 ? 2000 + Number(y) : Number(y));
+export const monthOf = (s: string): number => MONTHS.indexOf(s.slice(0, 3).toLowerCase()) + 1;
 const money = (m: RegExpExecArray): string => { const cur = /₹|rs|inr|rupee/i.test(m[0]) ? 'INR' : /\$|usd|dollar/i.test(m[0]) ? 'USD' : /€|eur/i.test(m[0]) ? 'EUR' : /£|gbp/i.test(m[0]) ? 'GBP' : ''; const n = (/\d[\d,]*(?:\.\d+)?/.exec(m[0]) as RegExpExecArray)[0].replace(/,/g, ''); const k = /crore/i.test(m[0]) ? 1e7 : /lakh/i.test(m[0]) ? 1e5 : /billion|bn/i.test(m[0]) ? 1e9 : /million/i.test(m[0]) ? 1e6 : /thousand/i.test(m[0]) ? 1e3 : 1; return `${cur} ${Number(n) * k}`.trim(); };
 
 const RULES: Rule[] = [

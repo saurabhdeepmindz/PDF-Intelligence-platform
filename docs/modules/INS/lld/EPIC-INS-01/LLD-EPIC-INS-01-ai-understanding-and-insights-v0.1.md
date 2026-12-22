@@ -546,3 +546,14 @@ Story US-INS01-003 added the entity model port, the grouping, the options and th
 | insights/entity-grouping | Groups only when certain | AC-INS-13 |
 | insights/entity-options | Kinds wanted, flag limit | AC-INS-12 |
 | services/entity-extraction.service | Entities with pointers back to the source | AC-INS-10 to AC-INS-13 |
+
+### 6.1.4 Release R58, Sprint S130; 14 Dec 2026
+
+Story US-INS01-004 added the schema of an extraction, the extraction model port and the schema extraction service on API-CNT-11.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| insights/extraction-schema | Schema of a request, limits, check of a value against the schema | AC-INS-14, AC-INS-18, AC-SEC-INS-02 |
+| insights/extraction-model | Model port, stand-in reader of labelled values | AC-INS-15, AC-INS-16, AC-INS-17 |
+| services/schema-extraction.service | Fills the values with citation, never invents, flags, checks | AC-INS-14 to AC-INS-18 |
+| controllers and dto schema-extraction | Route API-CNT-11 | AC-INS-15, AC-SEC-INS-01 |

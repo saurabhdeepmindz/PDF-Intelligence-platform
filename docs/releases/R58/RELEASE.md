@@ -1,0 +1,30 @@
+# Release R58
+
+**Created 14 Dec 2026 by /prd. Draft; dates are filled at sprint planning.**
+
+## Scope
+Schema-driven data extraction (US-INS01-004, AI-04): the caller sends a target schema (the values wanted: name, type string, number, integer, boolean or date, a description, and limits such as an enum, a length, a minimum and a maximum, and which are required) to POST /content/extractions (API-CNT-11, right documents:read). The platform answers at once with 200 (the product owner chose this instead of the 202 of the first draft, because the worker and the table ai_results are not built; nothing is queued or stored). Each value is typed (a date as an ISO date, a number as a number) and carries a citation to its source (page, block, section, place, text as written) and a confidence, flagged for review below a limit (default 60%). A value that is not in the document is returned empty with a reason and is never invented. Every value found is checked against the supplied schema before it is returned; one that does not fit is returned empty with status rejected and the reason. The model sits behind a port with a stand-in that reads the value next to its label.
+
+| Story | Sub-tasks | Sprint |
+|---|---|---|
+| US-INS01-004 Schema-driven data extraction: platform rules (API-CNT-11) | ST-INS01-004-BE-01, ST-INS01-004-BE-02, ST-INS01-004-BE-03, ST-INS01-004-BE-04, ST-INS01-004-BE-05 | S130 |
+
+Next: US-INS01-005 (question answering, API-CNT-12).
+
+## Sprints
+S130 (built and closed 14 Dec 2026; see `sprints/S130/test-results/summary.md`).
+
+## Regression gate
+| Sprint | Baseline | Closing | Result |
+|---|---|---|---|
+| S130 | the previous closing run (2063 Jest, 1750 pytest) | `sprints/S130/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2072 Jest passed; 1756 pytest passed, 31 skipped |
+
+## Open in this release
+- A real extraction model is not connected; the stand-in reads the value that stands right after the name of the field (Invoice No: INV-1) and finds nothing without a label (low confidence by design).
+- The answer is given at once (200) instead of the 202 of the first draft: a worker and a result store (ai_results) can bring back the queued form later (decision of the product owner, option 1).
+- Right documents:read for API-CNT-11 is Suggested for KCHSL.
+- Values are single (no list or nested object in a schema); a schema with arrays or nested objects is a later extension.
+- Rate limiting (429) is not wired into the test stack.
+
+## Go / no-go
+Open until the release closes. The decision is the product owner's.

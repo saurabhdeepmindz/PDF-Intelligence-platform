@@ -53,10 +53,10 @@
      "body",
      "object",
      "Yes",
-     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+     "{schema: {properties: {name: {type, description?, enum?, minLength?, maxLength?, minimum?, maximum?}}, required?: [names]}, flag_below?}. A field outside the contract gives 422 naming the field."
     ]
    ],
-   "response": "202 Accepted. A job was started; follow it with the job reference. Body: the standard envelope with data and meta.",
+   "response": "200 OK. Body: the standard envelope; data holds document_id, version, model, flag_below, valid, missing_required, flagged, note, generated_by, generated_at and fields [{name, type, value, status (found, not_found, rejected), reason, confidence, needs_review, citation {page, block_id, section_id, bbox, start, end, text} or null}].",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -83,7 +83,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R2. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": "Detailed in S130 (R58). The first contract draft said 202 (a job started); the product owner chose to answer at once with 200, as the other insights do, because the worker that runs queued jobs and the table that keeps their results (ai_results) are not built; nothing is queued or stored here. The Idempotency-Key header is accepted and not needed, as a repeat only reads again. Right documents:read (Suggested for KCHSL). The stand-in model (stand-in-extraction-1) reads the value that stands right after the name of the field (Invoice No: INV-1) and finds nothing when the label is absent; its confidence is low by design, and a real model replaces it through the model gateway without a change of the contract.",
    "internal": true
   },
   {

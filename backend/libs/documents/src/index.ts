@@ -113,6 +113,10 @@ export { DocumentSummarisationService } from './services/document-summarisation.
 export type { Summary, SummarySentenceOut } from './services/document-summarisation.service';
 export { EntityExtractionService } from './services/entity-extraction.service';
 export type { EntityResult, EntityOut } from './services/entity-extraction.service';
+export { SchemaExtractionService } from './services/schema-extraction.service';
+export type { ExtractionResult, ExtractedField, Citation } from './services/schema-extraction.service';
+export { StandInExtractionModel } from './insights/extraction-model';
+export type { ExtractionModelPort, ExtractionInput, ExtractionReading, FoundValue } from './insights/extraction-model';
 export { StandInEntityExtractor } from './insights/entity-model';
 export type { EntityModelPort, EntityInput, EntityReading, EntityKind, FoundEntity } from './insights/entity-model';
 export { StandInSummariser } from './insights/summary-model';

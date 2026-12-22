@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 186 rows (64 pending, 122 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 187 rows (65 pending, 122 suggested).
 
 ## Design decisions
 
@@ -147,6 +147,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-296 | S125: other code kinds (QR version 11 and above, Data Matrix, PDF417, Code 39) and codes in JPEG pictures are not read | Pending |  |  | G1-09 | Product owner |  |
 | DEC-297 | S126: the 429 rate-limit answer of the extraction routes cannot be tested until rate limiting is wired | Pending |  |  | G1-09 | Product owner |  |
 | DEC-299 | S127: right documents:update for the insight request, 60% default limit, and the worker that keeps results (ai_results) stay Suggested | Pending |  |  | G1-09 | Product owner |  |
+| DEC-303 | S130: right documents:read for the extraction and a flat schema (no lists or nested objects) stay Suggested | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 
