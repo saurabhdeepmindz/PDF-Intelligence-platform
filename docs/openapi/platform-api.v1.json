@@ -14729,6 +14729,128 @@
           }
         }
       }
+    },
+    "/api/v1/documents/{document_id}/content/feedback": {
+      "post": {
+        "operationId": "analyseFeedback",
+        "tags": [
+          "Content and results"
+        ],
+        "summary": "Summarise and group the feedback received on one document",
+        "description": "Summarises and groups the feedback received on one document and answers at once with 200. The comments come in the body (the platform does not store comments yet: Suggested, KCHSL to confirm where comments are kept). Body: comments (1 to 500; each id of 1 to 64 letters, digits or . _ : -, text of 1 to 2000 characters, block_id (optional: a block of the document) and page (optional, from 1)), max_themes (optional, default 10, up to 20) and examples (optional, default 3, up to 5). data holds document_id, version, total, summary (one plain sentence), sentiment {counts {positive, neutral, negative}, overall, average (-1 to 1)}, themes [{label, count, sentiment {positive, neutral, negative}, examples [{id, text}], comment_ids, refers_to [{page, section_id, block_id, bbox}]}], comments [{id, sentiment, score (-1 to 1), page, section_id, block_id, bbox}], note, grounding {checked, dropped}, model, generated_by ai and generated_at. Each theme shows how many comments belong to it and a few examples; each comment belongs to at most one theme; comments with no common theme are in the theme other. Each comment and theme link back to the part of the document they refer to (a block_id that is not part of the document answers 422 naming comments[i].block_id). Only the document of the caller's own tenant is reached: another tenant's document answers 404, so the feedback of one tenant is never analysed with the document of another. What the model gives for a comment that was not sent, a mood that is not positive, neutral or negative, or a comment placed in two themes is left out and counted in grounding. A model that fails gives no themes and a note and never stops the call. Each analysis is recorded for audit with the user and the model (document.feedback_analysed: counts only, never the text of a comment). A field outside the contract answers 422 naming the field. Right documents:read.",
+        "x-contract-id": "API-CNT-13",
+        "x-frd": [
+          "FR-077"
+        ],
+        "x-status": "detailed",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A5",
+          "A6"
+        ],
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "comments"
+                ],
+                "properties": {
+                  "comments": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 500,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "text"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 2000
+                        },
+                        "block_id": {
+                          "type": "string"
+                        },
+                        "page": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      }
+                    }
+                  },
+                  "max_themes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 20
+                  },
+                  "examples": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "webhooks": {

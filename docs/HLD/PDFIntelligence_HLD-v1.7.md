@@ -2475,6 +2475,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-306 | Pending | S133 = US-INS01-007: the wording of the statement 'a reading of the text and not legal advice', 200 items at most and no comparison of deadlines with today's date stay Suggested | Product owner |
 | DEC-307 | Pending | S134 = US-INS01-008: the three reading levels (simple, standard, professional) and the reading measure (words per sentence) stay Suggested | Product owner |
 | DEC-308 | Pending | S135 = US-INS01-010: an untied statement is left out and counted (not shown as 'unsupported'); keeping citations with saved results waits for the result store | Product owner |
+| DEC-309 | Pending | S136 = US-INS01-009: feedback analytics gets a route (API-CNT-13) that takes the comments in the body; right documents:read and the 500-comment limit stay Suggested; stored comments wait for the FBK module | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

@@ -319,6 +319,62 @@
    ],
    "notes": "Detailed in S131 (R58). Right documents:read (Suggested for KCHSL). Nothing is stored. The question and the answer are recorded for audit as digests with the user and the model, not as text (Suggested: the text of a question can hold personal data; KCHSL to confirm whether the text itself must be kept). The stand-in model (stand-in-questions-1) answers with the sentences of the document that share the most words with the question and answers nothing when fewer than half of the words of the question are found; its confidence is low by design, and a real model replaces it through the model gateway without a change of the contract.",
    "internal": true
+  },
+  {
+   "id": "API-CNT-13",
+   "method": "POST",
+   "path": "/api/v1/documents/{document_id}/content/feedback",
+   "purpose": "Summarise and group the feedback received on one document",
+   "owner": "US-INS01-009",
+   "request": [
+    [
+     "document_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{comments (1 to 500: id, text, block_id?, page?), max_themes? (1 to 20, default 10), examples? (1 to 5, default 3)}. A field outside the contract gives 422 naming the field."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope; data holds document_id, version, total, summary, sentiment {counts, overall, average}, themes [{label, count, sentiment, examples, comment_ids, refers_to}], comments [{id, sentiment, score, page, section_id, block_id, bbox}], note, grounding {checked, dropped}, model, generated_by and generated_at.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Detailed in S136 (R60); a route added at the choice of the product owner (additive contract change; the story first had no route of its own). Right documents:read (Suggested for KCHSL). Nothing is stored: the comments are sent with each call because the feedback module (FBK) is not built; when it is, the same analysis can read the stored comments of the document. The stand-in model (stand-in-feedback-1) reads the mood from a short word list (a not before the word turns it round) and makes a theme of the word most of the remaining comments share; a real model replaces it through the model gateway without a change of the contract. The audit entry holds counts only.",
+   "internal": true
   }
  ],
  "stories": [
@@ -1247,18 +1303,20 @@
    "wf_steps": "W10 server-side steps",
    "screens": [],
    "pictures": [],
-   "owns": [],
+   "owns": [
+    "API-CNT-13"
+   ],
    "uses": [],
-   "platform": true,
+   "platform": false,
    "goal": "As an application developer, I want the platform to provide feedback analytics (AI-09), so that the platform will summarise and group the feedback received on a document (AI-09).",
    "actor": "Application developer",
-   "trigger": "A request reaches a rule of Feedback analytics inside another operation of this module.",
+   "trigger": "An application sends the comments received on a document and asks for them to be summarised and grouped.",
    "flow": [
-    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
-    "The platform must summarise and group the feedback received on a document (AI-09).",
-    "The platform must detect the sentiment and the recurring themes in the feedback (AI-09).",
-    "Each theme must show how many comments belong to it and a few examples.",
-    "Each theme must link back to the comments and the parts of the document they refer to."
+    "The application sends POST /api/v1/documents/{document_id}/content/feedback with the comments (id, text, and optionally the block or page each refers to).",
+    "The platform summarises and groups the feedback received on the document (AI-09) and answers at once with 200.",
+    "The platform detects the sentiment of each comment and of the feedback as a whole, and the recurring themes (AI-09).",
+    "Each theme shows how many comments belong to it and a few examples.",
+    "Each comment and theme links back to the comments and to the parts of the document they refer to."
    ],
    "alt": [
     "The caller lacks the permission: the server answers 403 and writes a security-log entry.",

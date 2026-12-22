@@ -335,7 +335,7 @@ sequenceDiagram
 
 ### 6.9 US-INS01-009 - Feedback analytics: platform rules (Backend)
 
-Contracts: owns none; uses none. Screens: none.
+Contracts: owns API-CNT-13; uses none. Screens: none.
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
@@ -428,6 +428,7 @@ sequenceDiagram
 | API-CNT-09 | getContentInsights | GET /api/v1/documents/{document_id}/content/insights | US-INS01-001 | consuming applications and SDK |
 | API-CNT-10 | createInsightRequest | POST /api/v1/documents/{document_id}/content/insights | US-INS01-001 | consuming applications and SDK |
 | API-CNT-12 | askDocument | POST /api/v1/documents/{document_id}/content/questions | US-INS01-005 | consuming applications and SDK |
+| API-CNT-13 | analyseFeedback | POST /api/v1/documents/{document_id}/content/feedback | US-INS01-009 | consuming applications and SDK |
 
 ## 7a. Security controls (OWASP control table)
 
@@ -608,3 +609,14 @@ Story US-INS01-010 added the grounding rule used by every task that cites the te
 |---|---|---|
 | insights/grounding | Ties a quote to its place, counts what is left out | AC-INS-41, AC-INS-42, AC-INS-43 |
 | services (summary, entities, key points, question, extraction) | Leave out untied statements and carry the count | AC-INS-41, AC-INS-42 |
+
+### 6.1.10 Release R60, Sprint S136; 14 Dec 2026
+
+Story US-INS01-009 added the feedback analysis on API-CNT-13.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| controller and dto feedback-analytics | Route API-CNT-13 | AC-INS-36, AC-SEC-INS-01 |
+| insights/feedback-request | Reads the comments and limits, refuses the rest | AC-INS-36, AC-SEC-INS-02 |
+| services/feedback-analytics | Summary, mood, themes, link back, tenant only | AC-INS-37, AC-INS-38, AC-INS-39, AC-INS-40 |
+| insights/feedback-model | Model port and stand-in | AC-INS-37, AC-INS-38 |

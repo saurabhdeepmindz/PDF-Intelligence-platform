@@ -130,6 +130,10 @@ export type { ExtractionResult, ExtractedField, Citation } from './services/sche
 export { QuestionAnsweringService } from './services/question-answering.service';
 export type { Answer, Source } from './services/question-answering.service';
 export { StandInQuestionModel } from './insights/question-model';
+export { FeedbackAnalyticsService } from './services/feedback-analytics.service';
+export type { FeedbackAnalysis, Theme, CommentReading, Where } from './services/feedback-analytics.service';
+export { StandInFeedbackModel } from './insights/feedback-model';
+export type { FeedbackModelPort, FeedbackInput, FeedbackReading, Mood } from './insights/feedback-model';
 export type { QuestionModelPort, QuestionInput, QuestionReading, QuestionPassage, Evidence } from './insights/question-model';
 export { StandInExtractionModel } from './insights/extraction-model';
 export type { ExtractionModelPort, ExtractionInput, ExtractionReading, FoundValue } from './insights/extraction-model';
