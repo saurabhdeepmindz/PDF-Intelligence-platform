@@ -7,3 +7,4 @@ Map only; the results live with the sprint and the release. One row per story: r
 | R60 | S138 | US-SRC01-001 | [Sprint S138 summary, 14 Dec 2026](../../../releases/R60/sprints/S138/test-results/summary.md) |
 | R61 | S139 | US-SRC01-002 | [Sprint S139 summary, 14 Dec 2026](../../../releases/R61/sprints/S139/test-results/summary.md) |
 | R61 | S140 | US-SRC01-003 | [Sprint S140 summary, 14 Dec 2026](../../../releases/R61/sprints/S140/test-results/summary.md) |
+| R61 | S141 | US-SRC01-004 | [Sprint S141 summary, 14 Dec 2026](../../../releases/R61/sprints/S141/test-results/summary.md) |

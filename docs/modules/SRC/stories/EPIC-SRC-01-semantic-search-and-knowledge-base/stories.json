@@ -87,16 +87,16 @@
      "limit",
      "integer (query)",
      "No",
-     "{blue}Default 25 and maximum 100 are suggested.{/blue}."
+     "1 to 100, default 20."
     ],
     [
      "cursor",
      "string (query)",
      "No",
-     "Opaque value from meta.next_cursor of the previous page."
+     "The next_cursor of the page before; a value that was not given by the platform gives 422."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. Body: {data: [collection], next_cursor}.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -111,11 +111,15 @@
      "More requests than the limit"
     ],
     [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
      "INTERNAL (5xx)",
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R2. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": " Detailed in S141 (R61). Rights: documents:read to read, documents:update to change (Suggested for KCHSL). The Idempotency-Key header of the draft is not used: a repeat of a create is answered by the name rule (422 COLLECTION_NAME_TAKEN) and a repeat of an add or a remove changes nothing. At most 100 collections for a tenant and 1000 documents in a collection (fixed limits, Suggested). A collection holds references to documents only; the documents are never changed or deleted by it. A document that was deleted stays on the list of the collection but is not searched; it is not shown as a result.",
    "internal": true
   },
   {
@@ -126,19 +130,13 @@
    "owner": "US-SRC01-004",
    "request": [
     [
-     "Idempotency-Key",
-     "string (header)",
-     "No",
-     "A repeat of the same write with the same key returns the first result (FR-151)."
-    ],
-    [
      "body",
      "object",
      "Yes",
-     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+     "{name (1 to 100 characters), description? (at most 500)}. A field outside the contract gives 422 naming the field."
     ]
    ],
-   "response": "201 Created. Body: the standard envelope with data and meta.",
+   "response": "201 Created. Body: the standard envelope; data is the collection.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -161,7 +159,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R2. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": " Detailed in S141 (R61). Rights: documents:read to read, documents:update to change (Suggested for KCHSL). The Idempotency-Key header of the draft is not used: a repeat of a create is answered by the name rule (422 COLLECTION_NAME_TAKEN) and a repeat of an add or a remove changes nothing. At most 100 collections for a tenant and 1000 documents in a collection (fixed limits, Suggested). A collection holds references to documents only; the documents are never changed or deleted by it. A document that was deleted stays on the list of the collection but is not searched; it is not shown as a result.",
    "internal": true
   },
   {
@@ -178,7 +176,7 @@
      "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. Body: the standard envelope; data is the collection with documents [{document_id, added_by, added_at}].",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -190,7 +188,11 @@
     ],
     [
      "NOT_FOUND (404)",
-     "The record does not exist for this tenant"
+     "The collection or the document is not one of this tenant's"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
     ],
     [
      "RATE_LIMITED (429)",
@@ -201,7 +203,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R2. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": " Detailed in S141 (R61). Rights: documents:read to read, documents:update to change (Suggested for KCHSL). The Idempotency-Key header of the draft is not used: a repeat of a create is answered by the name rule (422 COLLECTION_NAME_TAKEN) and a repeat of an add or a remove changes nothing. At most 100 collections for a tenant and 1000 documents in a collection (fixed limits, Suggested). A collection holds references to documents only; the documents are never changed or deleted by it. A document that was deleted stays on the list of the collection but is not searched; it is not shown as a result.",
    "internal": true
   },
   {
@@ -218,19 +220,13 @@
      "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
     ],
     [
-     "Idempotency-Key",
-     "string (header)",
-     "No",
-     "A repeat of the same write with the same key returns the first result (FR-151)."
-    ],
-    [
      "body",
      "object",
-     "No",
-     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+     "Yes",
+     "{name?, description?}: at least one; a field outside the contract gives 422 naming the field."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. Body: the standard envelope; data is the changed collection.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -242,7 +238,7 @@
     ],
     [
      "NOT_FOUND (404)",
-     "The record does not exist for this tenant"
+     "The collection or the document is not one of this tenant's"
     ],
     [
      "VALIDATION_FAILED (422)",
@@ -257,7 +253,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R2. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": " Detailed in S141 (R61). Rights: documents:read to read, documents:update to change (Suggested for KCHSL). The Idempotency-Key header of the draft is not used: a repeat of a create is answered by the name rule (422 COLLECTION_NAME_TAKEN) and a repeat of an add or a remove changes nothing. At most 100 collections for a tenant and 1000 documents in a collection (fixed limits, Suggested). A collection holds references to documents only; the documents are never changed or deleted by it. A document that was deleted stays on the list of the collection but is not searched; it is not shown as a result.",
    "internal": true
   },
   {
@@ -274,7 +270,7 @@
      "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
     ]
    ],
-   "response": "204 Done. No body. Body: the standard envelope with data and meta.",
+   "response": "204 No Content.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -286,7 +282,11 @@
     ],
     [
      "NOT_FOUND (404)",
-     "The record does not exist for this tenant"
+     "The collection or the document is not one of this tenant's"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
     ],
     [
      "RATE_LIMITED (429)",
@@ -297,7 +297,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R2. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": " Detailed in S141 (R61). Rights: documents:read to read, documents:update to change (Suggested for KCHSL). The Idempotency-Key header of the draft is not used: a repeat of a create is answered by the name rule (422 COLLECTION_NAME_TAKEN) and a repeat of an add or a remove changes nothing. At most 100 collections for a tenant and 1000 documents in a collection (fixed limits, Suggested). A collection holds references to documents only; the documents are never changed or deleted by it. A document that was deleted stays on the list of the collection but is not searched; it is not shown as a result.",
    "internal": true
   },
   {
@@ -318,21 +318,9 @@
      "string (identifier)",
      "Yes",
      "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
-    ],
-    [
-     "Idempotency-Key",
-     "string (header)",
-     "No",
-     "A repeat of the same write with the same key returns the first result (FR-151)."
-    ],
-    [
-     "body",
-     "object",
-     "Yes",
-     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. Body: the standard envelope; data {collection_id, document_id, added_by, added_at, added}.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -344,7 +332,7 @@
     ],
     [
      "NOT_FOUND (404)",
-     "The record does not exist for this tenant"
+     "The collection or the document is not one of this tenant's"
     ],
     [
      "VALIDATION_FAILED (422)",
@@ -359,7 +347,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R2. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": " Detailed in S141 (R61). Rights: documents:read to read, documents:update to change (Suggested for KCHSL). The Idempotency-Key header of the draft is not used: a repeat of a create is answered by the name rule (422 COLLECTION_NAME_TAKEN) and a repeat of an add or a remove changes nothing. At most 100 collections for a tenant and 1000 documents in a collection (fixed limits, Suggested). A collection holds references to documents only; the documents are never changed or deleted by it. A document that was deleted stays on the list of the collection but is not searched; it is not shown as a result.",
    "internal": true
   },
   {
@@ -382,7 +370,7 @@
      "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
     ]
    ],
-   "response": "204 Done. No body. Body: the standard envelope with data and meta.",
+   "response": "204 No Content.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -394,7 +382,11 @@
     ],
     [
      "NOT_FOUND (404)",
-     "The record does not exist for this tenant"
+     "The collection or the document is not one of this tenant's"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
     ],
     [
      "RATE_LIMITED (429)",
@@ -405,7 +397,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R2. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": " Detailed in S141 (R61). Rights: documents:read to read, documents:update to change (Suggested for KCHSL). The Idempotency-Key header of the draft is not used: a repeat of a create is answered by the name rule (422 COLLECTION_NAME_TAKEN) and a repeat of an add or a remove changes nothing. At most 100 collections for a tenant and 1000 documents in a collection (fixed limits, Suggested). A collection holds references to documents only; the documents are never changed or deleted by it. A document that was deleted stays on the list of the collection but is not searched; it is not shown as a result.",
    "internal": true
   },
   {
@@ -425,7 +417,7 @@
      "body",
      "object",
      "Yes",
-     "{query (1 to 200 characters), mode? (words, meaning or both), weights? (with both: {words, meaning}), limit? (1 to 50, default 10), document_id?, filters? {tags?, status?, document_type?, created_from?, created_to?}}. A field outside the contract gives 422 naming the field."
+     "{query (1 to 200 characters), mode? (words, meaning or both), weights? (with both: {words, meaning}), limit? (1 to 50, default 10), document_id?, collection_ids?, filters? {tags?, status?, document_type?, created_from?, created_to?}}. A field outside the contract gives 422 naming the field."
     ]
    ],
    "response": "200 OK. Body: the standard envelope; data holds query, mode, model, weights, total, limit, results [{document {id, title, version, document_type, tags}, page, section {id, number, title}, block_id, bbox, kind, score, scoring {words, meaning}, matched, extract, highlights [{start, end}]}], documents_searched, documents_skipped, truncated, hint, engine and generated_at.",
@@ -455,7 +447,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Detailed in S138 (R60); meaning mode added in S139 (R61); both (hybrid) in S140 (R61). Right documents:read (Suggested for KCHSL). Answers at once with 200 (additive change from the draft, as for API-CNT-11). The words are in the body (POST), never in the address. The largest number of results (50), the longest query (200 characters) and the number of documents searched (200) are fixed limits for now; setting them per tenant (AC-SRC-05) waits for a tenant setting (Suggested, product owner to confirm). The stand-in engine (stand-in-fulltext-1) scores passages by BM25 over the text that the platform already reads from each document; the text of a document is read the first time it is searched and kept in memory (a real engine such as a search index replaces it without a change of the contract, and a document appears in it only once it is processed). No index is stored in the database yet. The stand-in meaning model (stand-in-embedding-1) puts words of the same meaning in groups (pay, fee, salary; end, cancel, terminate; and so on, a short list) and spreads them over 1024 numbers; it knows only that list, so a real model replaces it through the gateway without a change of the contract (Suggested: the 0.2 floor is tuned with a real model). The numbers are kept in memory, not in the database, so they are made again after a restart. Permission by document or section and unpublished documents (US-SRC01-006) and collections (US-SRC01-004) are added by the later stories of the epic.",
+   "notes": "Detailed in S138 (R60); meaning mode added in S139 (R61); both (hybrid) in S140 (R61); collection_ids in S141 (R61). Right documents:read (Suggested for KCHSL). Answers at once with 200 (additive change from the draft, as for API-CNT-11). The words are in the body (POST), never in the address. The largest number of results (50), the longest query (200 characters) and the number of documents searched (200) are fixed limits for now; setting them per tenant (AC-SRC-05) waits for a tenant setting (Suggested, product owner to confirm). The stand-in engine (stand-in-fulltext-1) scores passages by BM25 over the text that the platform already reads from each document; the text of a document is read the first time it is searched and kept in memory (a real engine such as a search index replaces it without a change of the contract, and a document appears in it only once it is processed). No index is stored in the database yet. The stand-in meaning model (stand-in-embedding-1) puts words of the same meaning in groups (pay, fee, salary; end, cancel, terminate; and so on, a short list) and spreads them over 1024 numbers; it knows only that list, so a real model replaces it through the gateway without a change of the contract (Suggested: the 0.2 floor is tuned with a real model). The numbers are kept in memory, not in the database, so they are made again after a restart. Permission by document or section and unpublished documents (US-SRC01-006) and collections (US-SRC01-004) are added by the later stories of the epic.",
    "internal": true
   }
  ],

@@ -59,6 +59,7 @@ model Tenant {
   ocrResults              OcrResult[]
   structureVersions       StructureVersion[]
   structureProfiles       StructureProfile[]
+  searchCollections       SearchCollection[]
   structureLessons        StructureLesson[]
   documentLifecycleEvents DocumentLifecycleEvent[]
   documentUploads         DocumentUpload[]
@@ -985,4 +986,35 @@ model StructureLesson {
   @@unique([tenantId, docType, key])
   @@index([tenantId])
   @@map("structure_lessons")
+}
+
+/// US-SRC01-004: a named collection of documents (a knowledge space) of one tenant; deleting it never deletes the documents.
+model SearchCollection {
+  id          String                     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId    String                     @map("tenant_id") @db.Uuid
+  name        String
+  nameKey     String                     @map("name_key")
+  description String?
+  createdBy   String                     @map("created_by")
+  createdAt   DateTime                   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime                   @default(now()) @map("updated_at") @db.Timestamptz(6)
+  tenant      Tenant                     @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  documents   SearchCollectionDocument[]
+
+  @@unique([tenantId, nameKey])
+  @@map("search_collections")
+}
+
+/// US-SRC01-004: which documents are in which collection (the tenant is on every row).
+model SearchCollectionDocument {
+  collectionId String           @map("collection_id") @db.Uuid
+  documentId   String           @map("document_id") @db.Uuid
+  tenantId     String           @map("tenant_id") @db.Uuid
+  addedBy      String           @map("added_by")
+  addedAt      DateTime         @default(now()) @map("added_at") @db.Timestamptz(6)
+  collection   SearchCollection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+
+  @@id([collectionId, documentId])
+  @@index([tenantId, documentId])
+  @@map("search_collection_documents")
 }

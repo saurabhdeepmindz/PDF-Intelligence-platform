@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 197 rows (75 pending, 122 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 198 rows (76 pending, 122 suggested).
 
 ## Design decisions
 
@@ -158,6 +158,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-311 | S138 = US-SRC01-001: right documents:read, answer at once (200), fixed limits (50 results, 200 characters, 200 documents) and an in-memory stand-in engine stay Suggested; a stored index and per-tenant limits are open | Pending |  |  | G1-09 | Product owner |  |
 | DEC-312 | S139 = US-SRC01-002: the 0.2 closeness floor, numbers kept in memory and the model chosen when the service is built stay Suggested; a vector store and a per-tenant model setting are open | Pending |  |  | G1-09 | Product owner |  |
 | DEC-313 | S140 = US-SRC01-003: hybrid ranking as a weighted sum with default weights 0.5/0.5 set in the service; a tenant setting for the weights is open | Pending |  |  | G1-09 | Product owner |  |
+| DEC-314 | S141 = US-SRC01-004: rights documents:read / documents:update, fixed limits (100 collections, 1000 documents each) and no Idempotency-Key on collection routes stay Suggested | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

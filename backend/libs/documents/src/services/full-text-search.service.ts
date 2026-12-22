@@ -27,6 +27,7 @@ import type { AuditPort, Caller } from '@pdf/tenancy';
 import { decodeCursor } from '../catalogue-rules';
 import type { CatalogueQuery } from '../catalogue-rules';
 import type { BoundingBox } from '../extraction/content-model';
+import type { CollectionsRepository } from '../repositories/search-collections';
 import type { DocumentRow } from '../repositories/single-file-upload';
 import { StandInEmbeddingModel, similarity } from '../search/embedding';
 import type { EmbeddingModelPort } from '../search/embedding';
@@ -77,6 +78,7 @@ export class FullTextSearchService {
     private readonly audit: AuditPort,
     private readonly embedder: EmbeddingModelPort = new StandInEmbeddingModel(),
     private readonly defaultWeights: Weights = DEFAULT_WEIGHTS,
+    private readonly collections?: Pick<CollectionsRepository, 'documentsOf'>,
   ) {}
 
   /** Forgets what was read and the numbers made for the passages of a tenant (for instance when the meaning model is changed): they are made again at the next search. */
@@ -122,10 +124,21 @@ export class FullTextSearchService {
       && (!f.status || d.status === f.status) && f.tags.every((t) => d.tags.includes(t))
       && (!f.documentType || (d.classification ?? '').toLowerCase() === f.documentType.toLowerCase())
       && (!f.createdFrom || d.createdAt.toISOString().slice(0, 10) >= f.createdFrom) && (!f.createdTo || d.createdAt.toISOString().slice(0, 10) <= f.createdTo);
+    let inside: Set<string> | undefined;
+    if (q.collectionIds.length > 0) {   // a collection of another tenant is not found; only the documents that are in at least one of the collections are searched
+      const c = await this.collections?.documentsOf(caller.tenantId, q.collectionIds);
+      if (!c || c.found.length !== q.collectionIds.length) throw new Error('COLLECTION_NOT_FOUND');
+      inside = new Set(c.documentIds);
+    }
     if (q.documentId) {
       const d = await this.catalogue.find(caller.tenantId, q.documentId);
       if (!d || d.tenantId !== caller.tenantId) throw new Error('NOT_FOUND');
-      return { documents: keep(d) ? [d] : [], truncated: false };
+      return { documents: keep(d) && (!inside || inside.has(d.id)) ? [d] : [], truncated: false };
+    }
+    if (inside) {
+      const found: DocumentRow[] = [];
+      for (const id of [...inside].slice(0, MAX_DOCUMENTS)) { const d = await this.catalogue.find(caller.tenantId, id); if (d && d.tenantId === caller.tenantId && keep(d)) found.push(d); }
+      return { documents: found.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime()), truncated: inside.size > MAX_DOCUMENTS };
     }
     const documents: DocumentRow[] = [];
     let cursor: string | undefined;

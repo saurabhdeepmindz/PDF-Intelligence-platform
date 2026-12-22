@@ -135,6 +135,10 @@ export type { FeedbackAnalysis, Theme, CommentReading, Where } from './services/
 export { StandInFeedbackModel } from './insights/feedback-model';
 export { FullTextSearchService } from './services/full-text-search.service';
 export type { SearchAnswer, SearchResult, SearchCatalogue } from './services/full-text-search.service';
+export { SearchCollectionsService } from './services/search-collections.service';
+export type { CollectionView, CollectionPage, Membership } from './services/search-collections.service';
+export { PrismaCollectionsRepository } from './repositories/search-collections';
+export type { CollectionRow, CollectionsRepository } from './repositories/search-collections';
 export { StandInEmbeddingModel } from './search/embedding';
 export type { EmbeddingModelPort } from './search/embedding';
 export type { FeedbackModelPort, FeedbackInput, FeedbackReading, Mood } from './insights/feedback-model';

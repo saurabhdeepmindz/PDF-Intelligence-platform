@@ -424,3 +424,14 @@ Story US-SRC01-003 added the hybrid mode to the search route.
 |---|---|---|
 | search/hybrid | Puts the two scores into one by weights and keeps both parts | AC-SRC-11, AC-SRC-12, AC-SRC-14 |
 | services/full-text-search (both) | Mode both, weights for a request, scoring on each result | AC-SRC-11, AC-SRC-13 |
+
+### 6.4.1 Release R61, Sprint S141; 14 Dec 2026
+
+Story US-SRC01-004 added the collections, their store and the limit of a search to collections.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| controller and dto search-collections | Routes API-SRC-03 to API-SRC-09 | AC-SRC-15, AC-SEC-SRC-01 |
+| services/search-collections | Create, read, change, delete, add and remove documents, own tenant only, audit | AC-SRC-15, AC-SRC-16, AC-SRC-17, AC-SRC-19, AC-SEC-SRC-04 |
+| repositories/search-collections | The only code that touches the collection tables; the tenant on every row | AC-SRC-15, AC-SRC-18 |
+| services/full-text-search (collection_ids) | Search limited to the documents of collections | AC-SRC-18 |

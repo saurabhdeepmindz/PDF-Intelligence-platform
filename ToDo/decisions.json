@@ -4382,6 +4382,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-314",
+   "kind": "decision",
+   "title": "S141 = US-SRC01-004: rights documents:read / documents:update, fixed limits (100 collections, 1000 documents each) and no Idempotency-Key on collection routes stay Suggested",
+   "detail": "KCHSL to confirm rights and limits; sharing and rights by collection come with US-SRC01-006",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "SRC",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
