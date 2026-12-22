@@ -4,7 +4,7 @@ Built 2026-12-22 by `build_rtm.py` v1.1 (skill maintain-rtm). Do not edit by han
 
 ## Summary
 
-**33 rows: 17 Done - no workflow test, 16 In progress · open defects: 4 S3, 1 S4.** LLD used: `LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md`.
+**33 rows: 21 Done - no workflow test, 12 In progress · open defects: 4 S3, 1 S4.** LLD used: `LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md`.
 
 ## How to read
 
@@ -43,10 +43,10 @@ One row per FRD requirement and story. Status: Done, Done - no workflow test, In
 | FR-056.2 |  |  | EPIC-RCH-01 | W8 |  | US-RCH01-006 | BE | RCH01-006-A01, RCH01-006-A02, RCH01-006-A03, RCH01-006-A04 | - | LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-006-BE-01, ST-RCH01-006-BE-02, ST-RCH01-006-BE-03 | TC-RCH01-006-P01, TC-RCH01-006-P02, TC-RCH01-006-P03, TC-RCH01-006-P04 |  |  |  |  |  |  |  |  | In progress |
 | FR-056.3 |  |  | EPIC-RCH-01 | W8 |  | US-RCH01-006 | BE | RCH01-006-A01, RCH01-006-A02, RCH01-006-A03, RCH01-006-A04 | - | LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-006-BE-01, ST-RCH01-006-BE-02, ST-RCH01-006-BE-03 | TC-RCH01-006-P01, TC-RCH01-006-P02, TC-RCH01-006-P03, TC-RCH01-006-P04 |  |  |  |  |  |  |  |  | In progress |
 | FR-056.4 |  |  | EPIC-RCH-01 | W8 |  | US-RCH01-006 | BE | RCH01-006-A01, RCH01-006-A02, RCH01-006-A03, RCH01-006-A04 | - | LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-006-BE-01, ST-RCH01-006-BE-02, ST-RCH01-006-BE-03 | TC-RCH01-006-P01, TC-RCH01-006-P02, TC-RCH01-006-P03, TC-RCH01-006-P04 |  |  |  |  |  |  |  |  | In progress |
-| FR-057.1 |  |  | EPIC-RCH-01 | W8 |  | US-RCH01-007 | BE | RCH01-007-A01, RCH01-007-A02, RCH01-007-A03, RCH01-007-A04 | - | LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-007-BE-01, ST-RCH01-007-BE-02, ST-RCH01-007-BE-03 | TC-RCH01-007-P01, TC-RCH01-007-P02, TC-RCH01-007-P03, TC-RCH01-007-P04 |  |  |  |  |  |  |  |  | In progress |
-| FR-057.2 |  |  | EPIC-RCH-01 | W8 |  | US-RCH01-007 | BE | RCH01-007-A01, RCH01-007-A02, RCH01-007-A03, RCH01-007-A04 | - | LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-007-BE-01, ST-RCH01-007-BE-02, ST-RCH01-007-BE-03 | TC-RCH01-007-P01, TC-RCH01-007-P02, TC-RCH01-007-P03, TC-RCH01-007-P04 |  |  |  |  |  |  |  |  | In progress |
-| FR-057.3 |  |  | EPIC-RCH-01 | W8 |  | US-RCH01-007 | BE | RCH01-007-A01, RCH01-007-A02, RCH01-007-A03, RCH01-007-A04 | - | LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-007-BE-01, ST-RCH01-007-BE-02, ST-RCH01-007-BE-03 | TC-RCH01-007-P01, TC-RCH01-007-P02, TC-RCH01-007-P03, TC-RCH01-007-P04 |  |  |  |  |  |  |  |  | In progress |
-| FR-057.4 |  |  | EPIC-RCH-01 | W8 |  | US-RCH01-007 | BE | RCH01-007-A01, RCH01-007-A02, RCH01-007-A03, RCH01-007-A04 | - | LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-007-BE-01, ST-RCH01-007-BE-02, ST-RCH01-007-BE-03 | TC-RCH01-007-P01, TC-RCH01-007-P02, TC-RCH01-007-P03, TC-RCH01-007-P04 |  |  |  |  |  |  |  |  | In progress |
+| FR-057.1 |  |  | EPIC-RCH-01 | W8 |  | US-RCH01-007 | BE | RCH01-007-A01, RCH01-007-A02, RCH01-007-A03, RCH01-007-A04 | - | LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-007-BE-01, ST-RCH01-007-BE-02, ST-RCH01-007-BE-03 | TC-RCH01-007-P01, TC-RCH01-007-P02, TC-RCH01-007-P03, TC-RCH01-007-P04 |  |  |  | R55 | S123 | ../../../releases/R55/sprints/S123/test-results/summary.md |  |  | Done - no workflow test |
+| FR-057.2 |  |  | EPIC-RCH-01 | W8 |  | US-RCH01-007 | BE | RCH01-007-A01, RCH01-007-A02, RCH01-007-A03, RCH01-007-A04 | - | LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-007-BE-01, ST-RCH01-007-BE-02, ST-RCH01-007-BE-03 | TC-RCH01-007-P01, TC-RCH01-007-P02, TC-RCH01-007-P03, TC-RCH01-007-P04 |  |  |  | R55 | S123 | ../../../releases/R55/sprints/S123/test-results/summary.md |  |  | Done - no workflow test |
+| FR-057.3 |  |  | EPIC-RCH-01 | W8 |  | US-RCH01-007 | BE | RCH01-007-A01, RCH01-007-A02, RCH01-007-A03, RCH01-007-A04 | - | LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-007-BE-01, ST-RCH01-007-BE-02, ST-RCH01-007-BE-03 | TC-RCH01-007-P01, TC-RCH01-007-P02, TC-RCH01-007-P03, TC-RCH01-007-P04 |  |  |  | R55 | S123 | ../../../releases/R55/sprints/S123/test-results/summary.md |  |  | Done - no workflow test |
+| FR-057.4 |  |  | EPIC-RCH-01 | W8 |  | US-RCH01-007 | BE | RCH01-007-A01, RCH01-007-A02, RCH01-007-A03, RCH01-007-A04 | - | LLD-EPIC-RCH-01-tables-images-and-forms-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-RCH01-007-BE-01, ST-RCH01-007-BE-02, ST-RCH01-007-BE-03 | TC-RCH01-007-P01, TC-RCH01-007-P02, TC-RCH01-007-P03, TC-RCH01-007-P04 |  |  |  | R55 | S123 | ../../../releases/R55/sprints/S123/test-results/summary.md |  |  | Done - no workflow test |
 
 ## Gaps
 
@@ -65,10 +65,6 @@ One row per FRD requirement and story. Status: Done, Done - no workflow test, In
 - FR-056.3 / US-RCH01-006: no sprint, result
 - FR-056.4 / US-RCH01-006: no sprint, result
 - US-RCH01-006: no workflow test (WF-/IT- tag) for workflow W8
-- FR-057.1 / US-RCH01-007: no sprint, result
-- FR-057.2 / US-RCH01-007: no sprint, result
-- FR-057.3 / US-RCH01-007: no sprint, result
-- FR-057.4 / US-RCH01-007: no sprint, result
 - US-RCH01-007: no workflow test (WF-/IT- tag) for workflow W8
 - FR-051.1 / US-RCH01-008: no sprint, result
 - FR-051.2 / US-RCH01-008: no sprint, result

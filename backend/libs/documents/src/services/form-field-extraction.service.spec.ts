@@ -16,6 +16,7 @@
  */
 
 
+import { buildAnnotPdf } from '../testing/annotation-pdf-builder';
 import { buildFormPdf } from '../testing/form-pdf-builder';
 import { buildPdf } from '../testing/pdf-builder';
 import { ADMIN, OTHER, TA, buildFrom, code } from '../testing/structure-fixture';
@@ -92,5 +93,44 @@ describe('FormFieldExtractionService key-value pairs (US-RCH01-004)', () => {
       await expect(t.svc.getContentFields(TA, { document_id: t.s.id }, { labels })).rejects.toMatchObject({ fields: [{ field: 'labels' }] });
     }
     expect(await code(t.svc.getContentFields(TA, { document_id: t.s.id }, { flag_below: '101' }))).toBe('VALIDATION_FAILED');
+  });
+});
+
+describe('FormFieldExtractionService annotations (US-RCH01-007)', () => {
+  const marked = async () => {
+    const s = await buildFrom(buildAnnotPdf({
+      pages: [[{ x: 72, y: 700, text: 'Payment is due in thirty days.' }, { x: 72, y: 600, text: 'Interest applies after that.' }], [{ x: 72, y: 700, text: 'Second page text.' }]],
+      annots: [
+        { subtype: 'Highlight', quad: [70, 698, 250, 712], contents: 'Key term', author: 'Asha Rao', date: 'D:20261214' },
+        { subtype: 'Text', contents: 'Agreed?', author: 'Ravi', rect: [400, 300, 420, 320], replyTo: 1 },
+        { subtype: 'Square', page: 2, rect: [72, 600, 200, 650] },
+      ] }));
+    return { s, svc: new FormFieldExtractionService(s.layout, s.docs, s.storage) };
+  };
+  it('gives the annotations with page, place, author, date and the text a highlight marks (AC-RCH-26, AC-RCH-27)', async () => {
+    const t = await marked();
+    const r = await t.svc.getContentFields(TA, { document_id: t.s.id }, {});
+    expect(r.annotations.map((a) => [a.id, a.category, a.page, a.author, a.contents, a.markedText, a.inReplyTo, a.source])).toEqual([
+      ['a1', 'markup', 1, 'Asha Rao', 'Key term', 'Payment is due in thirty days.', null, 'file'], ['a2', 'comment', 1, 'Ravi', 'Agreed?', null, 'a1', 'file'], ['a3', 'drawing', 2, null, null, null, null, 'file']]);
+    expect(r.annotations[0]).toMatchObject({ modified: '2026-12-14', markedBlockIds: [expect.any(String)] });
+    expect(r.annotationNote).toBeNull();
+  });
+  it('narrows by page and by category, and says so when nothing is left (AC-RCH-26)', async () => {
+    const t = await marked();
+    const ask = async (q: Record<string, string>) => (await t.svc.getContentFields(TA, { document_id: t.s.id }, q)).annotations.map((a) => a.id);
+    expect(await ask({ pages: '2' })).toEqual(['a3']);
+    expect(await ask({ category: 'comment' })).toEqual(['a2']);
+    expect((await t.svc.getContentFields(TA, { document_id: t.s.id }, { category: 'stamp' })).annotationNote).toBe('no annotation was found for these pages or this category');
+    expect(await code(t.svc.getContentFields(TA, { document_id: t.s.id }, { category: 'other-thing' }))).toBe('VALIDATION_FAILED');
+  });
+  it('says so when the document has no annotations, and leaves the stored file as it was (AC-RCH-28, AC-RCH-29)', async () => {
+    const none = await buildFrom(buildAnnotPdf({ noAnnots: true }));
+    const svc = new FormFieldExtractionService(none.layout, none.docs, none.storage);
+    expect(await svc.getContentFields(TA, { document_id: none.id }, {})).toMatchObject({ annotations: [], annotationNote: 'the document has no annotations or comments' });
+    const t = await marked();
+    const doc = await t.s.docs.find(TA.tenantId, t.s.id);
+    const before = (await t.s.storage.read(TA.tenantId, doc?.storageKey as string)).toString('base64');
+    await t.svc.getContentFields(TA, { document_id: t.s.id }, {});
+    expect((await t.s.storage.read(TA.tenantId, doc?.storageKey as string)).toString('base64')).toBe(before);
   });
 });

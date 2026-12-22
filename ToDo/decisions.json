@@ -4074,6 +4074,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-292",
+   "kind": "decision",
+   "title": "S123 = US-RCH01-007: annotations are given on the fields route, marked text as whole blocks, source always 'file'",
+   "detail": "Product owner to confirm",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "RCH",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

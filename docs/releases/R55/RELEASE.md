@@ -9,18 +9,21 @@ Form field extraction (US-RCH01-003): the platform reads the fillable form of a 
 |---|---|---|
 | US-RCH01-003 Form field extraction: server rules (API-CNT-05 (detailed)) | ST-RCH01-003-BE-01, ST-RCH01-003-BE-02, ST-RCH01-003-BE-03, ST-RCH01-003-BE-04, ST-RCH01-003-BE-05 | S121 |
 | US-RCH01-004 Key-value pair extraction: platform rules (API-CNT-05 (extended)) | ST-RCH01-004-BE-01, ST-RCH01-004-BE-02, ST-RCH01-004-BE-03, ST-RCH01-004-BE-04, ST-RCH01-004-BE-05 | S122 |
+| US-RCH01-007 Annotation and comment extraction: platform rules (API-CNT-05 (extended)) | ST-RCH01-007-BE-01, ST-RCH01-007-BE-02, ST-RCH01-007-BE-03, ST-RCH01-007-BE-05 | S123 |
 
 Next: US-RCH01-004 (key-value pairs).
 
 ## Sprints
 S121 (built and closed 14 Dec 2026; see `sprints/S121/test-results/summary.md`).
 S122 (built and closed 14 Dec 2026; see `sprints/S122/test-results/summary.md`).
+S123 (built and closed 14 Dec 2026; see `sprints/S123/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
 | S121 | the previous closing run (1962 Jest, 1615 pytest) | `sprints/S121/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1977 Jest passed; 1622 pytest passed, 30 skipped |
 | S122 | the previous closing run (1977 Jest, 1622 pytest) | `sprints/S122/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1989 Jest passed; 1625 pytest passed, 30 skipped |
+| S123 | the previous closing run (1989 Jest, 1625 pytest) | `sprints/S123/test-results/regression/2026-12-14_closing/` | check.sh PASS; 1998 Jest passed; 1628 pytest passed, 30 skipped |
 
 ## Open in this release
 - Key-value pairs found in page text (US-RCH01-004) are not yet part of this route.
@@ -32,6 +35,11 @@ S122 (built and closed 14 Dec 2026; see `sprints/S122/test-results/summary.md`).
 - A label and its value in two columns of a table are read as a table (API-CNT-03), not as pairs.
 - A value that runs over several lines is read only on its first line when below a label.
 - Text of scanned pages needs OCR first.
+- Rate limiting (429) is not wired into the test stack.
+- Marked text is given as whole text blocks; the exact words under a highlight need word positions (open point).
+- The date is written as the file records it (zone kept when present); no conversion to the tenant's time zone.
+- Replies are linked one level (in_reply_to); a reply thread is built by the caller.
+- A stored copy of extracted annotations belongs with the review module (REV).
 - Rate limiting (429) is not wired into the test stack.
 
 ## Go / no-go

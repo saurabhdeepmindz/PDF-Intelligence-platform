@@ -453,3 +453,13 @@ Story US-RCH01-004 added the pair finder and put the pairs on the fields service
 |---|---|---|
 | pairs/key-value-pairs | Finds label and value pairs, place, confidence, flags, wanted labels | AC-RCH-14, AC-RCH-15, AC-RCH-16, AC-RCH-17 |
 | services/form-field-extraction.service | Gives the pairs, narrows by pages and labels | AC-RCH-14 to AC-RCH-17 |
+
+### 6.5.1 Release R55, Sprint S123; 14 Dec 2026
+
+Story US-RCH01-007 added the annotation reader and the marked text finder.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| annotations/annotation-reader | Reads the annotations of the file, place, author, date, replies | AC-RCH-26, AC-RCH-27, AC-RCH-28 |
+| annotations/marked-text | Text under highlights | AC-RCH-27 |
+| services/form-field-extraction.service | Gives and narrows the annotations | AC-RCH-26 to AC-RCH-29 |

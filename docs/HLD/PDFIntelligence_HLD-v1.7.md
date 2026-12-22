@@ -2418,6 +2418,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-288 | Suggested | {blue}S120 = US-RCH01-002: pictures are read from the page each time, a JPEG is given as the very file, plain pictures as lossless PNG, previews of 96 pixels{/blue} | Product owner |
 | DEC-290 | Suggested | {blue}S121 = US-RCH01-003: empty fields are listed and marked empty; password values and signature bytes are never returned; scripts never run{/blue} | Product owner |
 | DEC-291 | Suggested | {blue}S122 = US-RCH01-004: pairs are on the fields route; labels are named in each request, flag below 70%{/blue} | Product owner |
+| DEC-292 | Suggested | {blue}S123 = US-RCH01-007: annotations are given on the fields route, marked text as whole blocks, source always 'file'{/blue} | Product owner |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |
