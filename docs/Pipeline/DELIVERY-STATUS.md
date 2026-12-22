@@ -8,14 +8,14 @@ Written for: the product owner, to follow what is built and what is left.
 
 | Item | Count |
 |---|---|
-| Modules | 27 (complete 6) |
+| Modules | 27 (complete 7) |
 | User stories in the plan | 263 |
-| User stories built | 143 |
-| User stories pending | 120 |
+| User stories built | 144 |
+| User stories pending | 119 |
 | Releases cut so far | 60 (R1 to R60) |
-| Sprints built so far | 135 (S01 to S136) |
+| Sprints built so far | 136 (S01 to S137) |
 | Stories per release so far | 2.4 |
-| Releases still to come (estimate) | about 51 at the same pace |
+| Releases still to come (estimate) | about 50 at the same pace |
 
 The estimate is stories pending divided by the pace so far. It is a guide, not a plan: security packs and client screens (built last) change the pace. Two sprints make a release.
 
@@ -40,7 +40,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 15 | OCR | 10 | 9 | 1 | 90% (In progress) | R47 to R50 | US-OCR01-001 Engines and Storage screen (screens last) |
 | 16 | STR | 12 | 12 | 0 | 100% (Complete) | R50 to R54 | - |
 | 17 | RCH | 8 | 8 | 0 | 100% (Complete) | R54 to R56 | - |
-| 18 | INS | 11 | 10 | 1 | 90% (In progress) | R57 to R60 | US-INS01-011 Check access, input limits and audit of ai understanding, answers and insights end to end |
+| 18 | INS | 11 | 11 | 0 | 100% (Complete) | R57 to R60 | - |
 | 19 | SRC | 7 | 0 | 7 | 0% (Not started) | - | US-SRC01-001 Full-text search: server rules |
 | 20 | CMP | 6 | 0 | 6 | 0% (Not started) | - | US-CMP01-001 Version-to-version text diff: server rules |
 | 21 | REV | 9 | 0 | 9 | 0% (Not started) | - | US-REV01-001 Hierarchical structure editor: server rules |
@@ -114,7 +114,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R57 | S127, S128, S129 | US-INS01-001; US-INS01-002; US-INS01-003 |
 | R58 | S130, S131, S132 | US-INS01-004; US-INS01-005; US-INS01-006 |
 | R59 | S133, S134, S135 | US-INS01-007; US-INS01-008; US-INS01-010 |
-| R60 | S136 | US-INS01-009 |
+| R60 | S136, S137 | US-INS01-009; US-INS01-011 |
 
 ## 4. User stories still to build
 
@@ -217,12 +217,6 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | Story | Name | Kind |
 |---|---|---|
 | US-OCR01-001 | Engines and Storage screen | FE |
-
-### INS (1 pending)
-
-| Story | Name | Kind |
-|---|---|---|
-| US-INS01-011 | Check access, input limits and audit of ai understanding, answers and insights end to end | INT |
 
 ### SRC (7 pending)
 

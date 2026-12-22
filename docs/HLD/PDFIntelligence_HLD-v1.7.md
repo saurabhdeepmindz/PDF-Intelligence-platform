@@ -2476,6 +2476,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-307 | Pending | S134 = US-INS01-008: the three reading levels (simple, standard, professional) and the reading measure (words per sentence) stay Suggested | Product owner |
 | DEC-308 | Pending | S135 = US-INS01-010: an untied statement is left out and counted (not shown as 'unsupported'); keeping citations with saved results waits for the result store | Product owner |
 | DEC-309 | Pending | S136 = US-INS01-009: feedback analytics gets a route (API-CNT-13) that takes the comments in the body; right documents:read and the 500-comment limit stay Suggested; stored comments wait for the FBK module | Product owner |
+| DEC-310 | Pending | S137: the 429 rate-limit answer of the INS routes cannot be tested until rate limiting is wired | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

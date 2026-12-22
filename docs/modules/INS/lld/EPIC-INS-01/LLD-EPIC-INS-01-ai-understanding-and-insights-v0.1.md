@@ -620,3 +620,11 @@ Story US-INS01-009 added the feedback analysis on API-CNT-13.
 | insights/feedback-request | Reads the comments and limits, refuses the rest | AC-INS-36, AC-SEC-INS-02 |
 | services/feedback-analytics | Summary, mood, themes, link back, tenant only | AC-INS-37, AC-INS-38, AC-INS-39, AC-INS-40 |
 | insights/feedback-model | Model port and stand-in | AC-INS-37, AC-INS-38 |
+
+### 6.1.11 Release R60, Sprint S137; 14 Dec 2026
+
+Story US-INS01-011 added the security pack and no code.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| Security pack | The five routes of the epic by caller type, hostile input, hostile text and hostile files | AC-SEC-INS-01, AC-SEC-INS-02, AC-SEC-INS-03, AC-SEC-INS-04 |

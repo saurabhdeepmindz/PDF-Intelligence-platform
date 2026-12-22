@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 193 rows (71 pending, 122 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 194 rows (72 pending, 122 suggested).
 
 ## Design decisions
 
@@ -154,6 +154,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-307 | S134 = US-INS01-008: the three reading levels (simple, standard, professional) and the reading measure (words per sentence) stay Suggested | Pending |  |  | G1-09 | Product owner |  |
 | DEC-308 | S135 = US-INS01-010: an untied statement is left out and counted (not shown as 'unsupported'); keeping citations with saved results waits for the result store | Pending |  |  | G1-09 | Product owner |  |
 | DEC-309 | S136 = US-INS01-009: feedback analytics gets a route (API-CNT-13) that takes the comments in the body; right documents:read and the 500-comment limit stay Suggested; stored comments wait for the FBK module | Pending |  |  | G1-09 | Product owner |  |
+| DEC-310 | S137: the 429 rate-limit answer of the INS routes cannot be tested until rate limiting is wired | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 
