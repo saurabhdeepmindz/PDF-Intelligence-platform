@@ -4340,6 +4340,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-311",
+   "kind": "decision",
+   "title": "S138 = US-SRC01-001: right documents:read, answer at once (200), fixed limits (50 results, 200 characters, 200 documents) and an in-memory stand-in engine stay Suggested; a stored index and per-tenant limits are open",
+   "detail": "A real search engine and indexing by the worker replace the stand-in; KCHSL to confirm the right and the limits",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "SRC",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

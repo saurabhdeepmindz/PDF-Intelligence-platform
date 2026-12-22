@@ -10,12 +10,12 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 7) |
 | User stories in the plan | 263 |
-| User stories built | 144 |
-| User stories pending | 119 |
+| User stories built | 145 |
+| User stories pending | 118 |
 | Releases cut so far | 60 (R1 to R60) |
-| Sprints built so far | 136 (S01 to S137) |
+| Sprints built so far | 137 (S01 to S138) |
 | Stories per release so far | 2.4 |
-| Releases still to come (estimate) | about 50 at the same pace |
+| Releases still to come (estimate) | about 49 at the same pace |
 
 The estimate is stories pending divided by the pace so far. It is a guide, not a plan: security packs and client screens (built last) change the pace. Two sprints make a release.
 
@@ -41,7 +41,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 16 | STR | 12 | 12 | 0 | 100% (Complete) | R50 to R54 | - |
 | 17 | RCH | 8 | 8 | 0 | 100% (Complete) | R54 to R56 | - |
 | 18 | INS | 11 | 11 | 0 | 100% (Complete) | R57 to R60 | - |
-| 19 | SRC | 7 | 0 | 7 | 0% (Not started) | - | US-SRC01-001 Full-text search: server rules |
+| 19 | SRC | 7 | 1 | 6 | 14% (In progress) | R60 to R60 | US-SRC01-002 Semantic (vector) search: platform rules |
 | 20 | CMP | 6 | 0 | 6 | 0% (Not started) | - | US-CMP01-001 Version-to-version text diff: server rules |
 | 21 | REV | 9 | 0 | 9 | 0% (Not started) | - | US-REV01-001 Hierarchical structure editor: server rules |
 | 22 | PUB | 9 | 0 | 9 | 0% (Not started) | - | US-PUB01-001 Publish / unpublish: server rules |
@@ -114,7 +114,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R57 | S127, S128, S129 | US-INS01-001; US-INS01-002; US-INS01-003 |
 | R58 | S130, S131, S132 | US-INS01-004; US-INS01-005; US-INS01-006 |
 | R59 | S133, S134, S135 | US-INS01-007; US-INS01-008; US-INS01-010 |
-| R60 | S136, S137 | US-INS01-009; US-INS01-011 |
+| R60 | S136, S137, S138 | US-INS01-009; US-INS01-011; US-SRC01-001 |
 
 ## 4. User stories still to build
 
@@ -218,11 +218,10 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 |---|---|---|
 | US-OCR01-001 | Engines and Storage screen | FE |
 
-### SRC (7 pending)
+### SRC (6 pending)
 
 | Story | Name | Kind |
 |---|---|---|
-| US-SRC01-001 | Full-text search: server rules | BE |
 | US-SRC01-002 | Semantic (vector) search: platform rules | BE |
 | US-SRC01-003 | Hybrid ranking: platform rules | BE |
 | US-SRC01-004 | Collections / knowledge spaces: server rules | BE |

@@ -396,3 +396,13 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+### 6.1.1 Release R60, Sprint S138; 14 Dec 2026
+
+Story US-SRC01-001 added the word search on API-SRC-01.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| controller and dto full-text-search | Route API-SRC-01 | AC-SRC-01, AC-SEC-SRC-01 |
+| search/search-request | Reads the words, limits and filters, refuses the rest | AC-SRC-02, AC-SRC-05, AC-SEC-SRC-02 |
+| search/fulltext | Words, BM25 ranking, extract with marked words | AC-SRC-01, AC-SRC-03 |
+| services/full-text-search | Tenant-only search over the documents, results with place, audit as digest | AC-SRC-01, AC-SRC-02, AC-SRC-04, AC-SEC-SRC-04 |
