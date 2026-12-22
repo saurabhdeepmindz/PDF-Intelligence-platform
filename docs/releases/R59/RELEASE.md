@@ -9,18 +9,21 @@ Key points, obligations and risks (US-INS01-007, AI-07): the platform identifies
 |---|---|---|
 | US-INS01-007 Key points, obligations & risks: platform rules (API-CNT-09, API-CNT-10 (extended)) | ST-INS01-007-BE-01, ST-INS01-007-BE-02, ST-INS01-007-BE-03 | S133 |
 | US-INS01-008 Plain-language rewrite: platform rules (API-CNT-09, API-CNT-10 (extended)) | ST-INS01-007-BE-01, ST-INS01-007-BE-02, ST-INS01-007-BE-03 | S134 |
+| US-INS01-010 Source citations & grounding: platform rules (API-CNT-09, API-CNT-10, API-CNT-11, API-CNT-12 (extended)) | ST-INS01-010-BE-01 | S135 |
 
 Next: US-INS01-008 (plain-language rewrite).
 
 ## Sprints
 S133 (built and closed 14 Dec 2026; see `sprints/S133/test-results/summary.md`).
 S134 (built and closed 14 Dec 2026; see `sprints/S134/test-results/summary.md`).
+S135 (built and closed 14 Dec 2026; see `sprints/S135/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
 | S133 | the previous closing run (2090 Jest, 1767 pytest) | `sprints/S133/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2099 Jest passed; 1773 pytest passed, 31 skipped |
 | S134 | the previous closing run (2099 Jest, 1773 pytest) | `sprints/S134/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2109 Jest passed; 1779 pytest passed, 31 skipped |
+| S135 | the previous closing run (2109 Jest, 1779 pytest) | `sprints/S135/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2116 Jest passed; 1782 pytest passed, 31 skipped |
 
 ## Open in this release
 - A real model is not connected; the stand-in reads the words of each sentence (shall, must, penalty, by a date, within N days) and finds a key point only as the first sentence of a section (low confidence by design).
@@ -31,6 +34,9 @@ S134 (built and closed 14 Dec 2026; see `sprints/S134/test-results/summary.md`).
 - A real rewriting model is not connected; the stand-in writes at the simple and standard levels only (a small list of legal words and phrases, and cuts of long sentences) with low confidence by design; the professional level is said not to be offered.
 - The reading measure is words per sentence only; no grade-level formula is used.
 - A rewrite is not kept by these routes (no ai_results table yet).
+- Rate limiting (429) is not wired into the test stack.
+- Keeping the citations with a saved result (AC-INS-44) needs the table ai_results and the worker, which are not built; today no result is kept, so nothing can be checked later from a store (the citations are in each answer).
+- The check ties a statement to a place in the text; it cannot judge whether a paraphrased answer is faithful to that text (a model task for the evaluation set).
 - Rate limiting (429) is not wired into the test stack.
 
 ## Go / no-go

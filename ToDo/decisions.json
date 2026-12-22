@@ -4298,6 +4298,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-308",
+   "kind": "decision",
+   "title": "S135 = US-INS01-010: an untied statement is left out and counted (not shown as 'unsupported'); keeping citations with saved results waits for the result store",
+   "detail": "The rule allows either; leaving it out is the safer reading for a consuming application; product owner can choose to show it marked instead",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "INS",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

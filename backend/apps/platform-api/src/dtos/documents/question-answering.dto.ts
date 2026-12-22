@@ -28,7 +28,7 @@ export const QuestionAnsweringDto = {
   toAnswer(a: Answer): Record<string, unknown> {
     return {
       document_id: a.documentId, version: a.version, question: a.question, answered: a.answered, answer: a.answer, reason: a.reason, language: a.language,
-      confidence: a.confidence, needs_review: a.needsReview, note: a.note,
+      confidence: a.confidence, needs_review: a.needsReview, note: a.note, grounding: { ...a.grounding },
       sources: a.sources.map((s) => ({ page: s.page, section_id: s.sectionId, block_id: s.blockId, bbox: { ...s.bbox }, start: s.start, end: s.end, text: s.text })),
       generated_by: a.generatedBy, model: a.model, generated_at: a.generatedAt.toISOString(),
     };

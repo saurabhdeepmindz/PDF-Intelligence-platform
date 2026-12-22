@@ -599,3 +599,12 @@ Story US-INS01-008 added the rewrite options, the rewrite model port and the rew
 | insights/rewrite-options | Reading level and scope | AC-INS-32, AC-INS-35, AC-SEC-INS-02 |
 | insights/rewrite-model | Model port, stand-in rewriter | AC-INS-32, AC-INS-33, AC-INS-35 |
 | services/rewrite.service | Rewrites, labels, links to the original, never changes it | AC-INS-32 to AC-INS-35 |
+
+### 6.1.9 Release R59, Sprint S135; 14 Dec 2026
+
+Story US-INS01-010 added the grounding rule used by every task that cites the text.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| insights/grounding | Ties a quote to its place, counts what is left out | AC-INS-41, AC-INS-42, AC-INS-43 |
+| services (summary, entities, key points, question, extraction) | Leave out untied statements and carry the count | AC-INS-41, AC-INS-42 |

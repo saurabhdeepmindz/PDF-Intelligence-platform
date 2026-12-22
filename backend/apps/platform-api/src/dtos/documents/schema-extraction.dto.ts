@@ -28,7 +28,7 @@ export const SchemaExtractionDto = {
   toExtraction(r: ExtractionResult): Record<string, unknown> {
     return {
       document_id: r.documentId, version: r.version, model: r.model, flag_below: Math.round(r.flagBelow * 100),
-      valid: r.valid, missing_required: r.missingRequired, flagged: r.flagged, note: r.note,
+      valid: r.valid, missing_required: r.missingRequired, flagged: r.flagged, note: r.note, grounding: { ...r.grounding },
       fields: r.fields.map((f) => ({ name: f.name, type: f.type, value: f.value, status: f.status, reason: f.reason, confidence: f.confidence, needs_review: f.needsReview, citation: f.citation ? { page: f.citation.page, block_id: f.citation.blockId, section_id: f.citation.sectionId, bbox: { ...f.citation.bbox }, start: f.citation.start, end: f.citation.end, text: f.citation.text } : null })),
       generated_by: r.generatedBy, generated_at: r.generatedAt.toISOString(),
     };

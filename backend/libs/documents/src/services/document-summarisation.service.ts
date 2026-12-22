@@ -24,6 +24,8 @@
 
 import type { Caller } from '@pdf/tenancy';
 import type { BoundingBox } from '../extraction/content-model';
+import { NOT_TIED, locate, tally } from '../insights/grounding';
+import type { Grounding } from '../insights/grounding';
 import { LENGTHS } from '../insights/summary-model';
 import type { Passage, SummariserPort } from '../insights/summary-model';
 import type { SummaryOptions } from '../insights/summary-options';
@@ -32,11 +34,11 @@ import { pagesOfSection, parsePages } from '../structuring/regeneration';
 import type { StructuredOutputService } from './structured-output.service';
 
 const TEXT_BLOCKS = new Set(['paragraph', 'list']);
-export interface SummarySentenceOut { text: string; page: number; blockId: string; sectionId: string | null; bbox: BoundingBox }
+export interface SummarySentenceOut { text: string; page: number; blockId: string; sectionId: string | null; bbox: BoundingBox; start: number; end: number }
 export interface Summary {
   scope: SummaryOptions['scope']; pages: [number, number] | null; sectionId: string | null; length: SummaryOptions['length']; audience: SummaryOptions['audience'];
   text: string; sentences: SummarySentenceOut[]; sections: string[]; confidence: number; needsReview: boolean; note: string | null;
-  generatedBy: 'ai'; model: string; generatedAt: Date;
+  grounding: Grounding; generatedBy: 'ai'; model: string; generatedAt: Date;
 }
 
 const sectionsOf = (d: CanonicalDocument, id: string): CanonicalSection[] => {
@@ -67,14 +69,15 @@ export class DocumentSummarisationService {
     const mine = o.scope === 'section' ? sectionsOf(doc, o.sectionId as string) : doc.sections;
     const passages: Passage[] = mine.flatMap((s) => s.blocks.filter((b) => TEXT_BLOCKS.has(b.type) && (!range || (b.page >= range[0] && b.page <= range[1]))).map((b) => ({ id: b.blockId, page: b.page, sectionId: s.sectionId, text: b.text })));
     const base = { scope: o.scope, pages: range, sectionId: o.sectionId, length: o.length, audience: o.audience, generatedBy: 'ai' as const, model: this.model.id, generatedAt: new Date() };
-    const none = (note: string, review: boolean): Summary => ({ ...base, text: '', sentences: [], sections: [], confidence: 0, needsReview: review, note });
+    const none = (note: string, review: boolean): Summary => ({ ...base, text: '', sentences: [], sections: [], confidence: 0, needsReview: review, note, grounding: { checked: 0, dropped: 0 } });
     if (passages.every((p) => !p.text.trim())) return none('there is no readable text to summarise in this scope', true);
     try {
       const r = await this.model.summarise({ passages, sentences: LENGTHS[o.length], audience: o.audience });
       const byId = new Map(mine.flatMap((s) => s.blocks.map((b) => [b.blockId, { b, section: s.sectionId }] as const)));
-      const sentences = r.sentences.flatMap((x) => { const f = byId.get(x.passageId); return f ? [{ text: x.text, page: f.b.page, blockId: f.b.blockId, sectionId: f.section, bbox: f.b.bbox }] : []; });
-      if (sentences.length === 0) return none('the model gave no summary', true);
-      return { ...base, text: sentences.map((s) => s.text).join(' '), sentences, sections: [...new Set(sentences.map((s) => s.sectionId).filter((x): x is string => !!x))], confidence: r.confidence, needsReview: r.confidence < 0.6, note: null };
+      const sentences = r.sentences.flatMap((x) => { const f = byId.get(x.passageId), at = f ? locate(f.b.text, x.text) : null; return f && at ? [{ text: x.text, page: f.b.page, blockId: f.b.blockId, sectionId: f.section, bbox: f.b.bbox, start: at[0], end: at[1] }] : []; });
+      const grounding = tally(r.sentences.length, sentences.length);
+      if (sentences.length === 0) return { ...none(r.sentences.length === 0 ? 'the model gave no summary' : NOT_TIED, true), grounding };
+      return { ...base, text: sentences.map((s) => s.text).join(' '), sentences, sections: [...new Set(sentences.map((s) => s.sectionId).filter((x): x is string => !!x))], confidence: r.confidence, needsReview: r.confidence < 0.6, note: grounding.dropped > 0 ? NOT_TIED : null, grounding };
     } catch (e) {
       return none(`the model could not answer: ${(e as Error).message || 'it failed'}`, true);
     }

@@ -73,7 +73,7 @@ describe('QuestionAnsweringService (US-INS01-005)', () => {
     expect((await ask(await setup(undefined, [{ items: [] }] as never), { question: 'Is it so?' })).note).toBe('there is no readable text in the document');
   });
   it('flags a weak answer for review and takes the language asked for (AC-INS-22)', async () => {
-    const weak: QuestionModelPort = { id: 'weak', answer: async ({ passages }) => ({ answered: true, answer: 'a', evidence: [{ passageId: passages[0].id, text: 'a', start: 0, end: 1 }], confidence: 0.4 }) };
+    const weak: QuestionModelPort = { id: 'weak', answer: async ({ passages }) => ({ answered: true, answer: 'a', evidence: [{ passageId: passages[0].id, text: passages[0].text.slice(0, 5), start: 0, end: 5 }], confidence: 0.4 }) };
     expect(await ask(await setup(weak), { question: 'Is it so?' })).toMatchObject({ answered: true, needsReview: true, confidence: 0.4 });
     const r = await ask(await setup(), { question: 'When may either party terminate the agreement?', language: 'hi' });
     expect(r).toMatchObject({ language: 'hi', note: 'the stand-in model answers in the language of the document' });

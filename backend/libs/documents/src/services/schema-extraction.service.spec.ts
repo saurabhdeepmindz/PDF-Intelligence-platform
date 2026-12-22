@@ -87,7 +87,7 @@ describe('SchemaExtractionService (US-INS01-004)', () => {
     expect(strict.flagged).toBeGreaterThan(1);
   });
   it('checks every value against the schema and refuses the one that does not fit, with the reason (AC-INS-18)', async () => {
-    const loose: ExtractionModelPort = { id: 'loose', extract: async ({ passages, fields }) => ({ values: fields.flatMap((f) => passages.flatMap((p) => { const m = new RegExp(`${f.name.split('_')[0]}[^:]*:\\s*(.+)`, 'i').exec(p.text); return m ? [{ field: f.name, raw: m[1], passageId: p.id, start: 0, end: m[1].length, confidence: 0.9 }] : []; })) }) };
+    const loose: ExtractionModelPort = { id: 'loose', extract: async ({ passages, fields }) => ({ values: fields.flatMap((f) => passages.flatMap((p) => { const m = new RegExp(`${f.name.split('_')[0]}[^:]*:\\s*(.+)`, 'i').exec(p.text); return m ? [{ field: f.name, raw: m[1], passageId: p.id, start: p.text.indexOf(m[1]), end: p.text.indexOf(m[1]) + m[1].length, confidence: 0.9 }] : []; })) }) };
     const r = await run(await setup(PAGES, loose), { schema: { properties: { customer: { type: 'number' }, status: { type: 'string', enum: ['Open', 'Closed'] }, total_amount: { type: 'number', maximum: 1000 }, quantity: { type: 'integer' }, invoice_date: { type: 'boolean' } } } });
     const by = Object.fromEntries(r.fields.map((f) => [f.name, f]));
     expect(by.customer).toMatchObject({ value: null, status: 'rejected', needsReview: true });

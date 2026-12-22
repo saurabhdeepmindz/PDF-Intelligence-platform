@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 191 rows (69 pending, 122 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 192 rows (70 pending, 122 suggested).
 
 ## Design decisions
 
@@ -152,6 +152,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-305 | S132 = US-INS01-006: human review of a translation is only requested (for_review kept with the job) until the review module exists; limits of 500 pieces and 60000 characters stay Suggested | Pending |  |  | G1-09 | Product owner |  |
 | DEC-306 | S133 = US-INS01-007: the wording of the statement 'a reading of the text and not legal advice', 200 items at most and no comparison of deadlines with today's date stay Suggested | Pending |  |  | G1-09 | Product owner |  |
 | DEC-307 | S134 = US-INS01-008: the three reading levels (simple, standard, professional) and the reading measure (words per sentence) stay Suggested | Pending |  |  | G1-09 | Product owner |  |
+| DEC-308 | S135 = US-INS01-010: an untied statement is left out and counted (not shown as 'unsupported'); keeping citations with saved results waits for the result store | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

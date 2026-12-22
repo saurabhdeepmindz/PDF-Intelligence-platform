@@ -24,6 +24,8 @@
 
 import type { AuditPort, Caller } from '@pdf/tenancy';
 import type { BoundingBox } from '../extraction/content-model';
+import { NOT_TIED, tally, tied } from '../insights/grounding';
+import type { Grounding } from '../insights/grounding';
 import type { ExtractionModelPort, ExtractionPassage, FoundValue } from '../insights/extraction-model';
 import { checkValue, extractionRequest } from '../insights/extraction-schema';
 import type { ExtractionRequest, FieldSpec, Value, ValueType } from '../insights/extraction-schema';
@@ -34,7 +36,7 @@ import type { StructuredOutputService } from './structured-output.service';
 const TEXT_BLOCKS = new Set(['paragraph', 'list', 'caption', 'footnote', 'title']);
 export interface Citation { page: number; blockId: string; sectionId: string | null; bbox: BoundingBox; start: number; end: number; text: string }
 export interface ExtractedField { name: string; type: ValueType; value: Value | null; status: 'found' | 'not_found' | 'rejected'; reason: string | null; confidence: number; needsReview: boolean; citation: Citation | null }
-export interface ExtractionResult { documentId: string; version: number; model: string; flagBelow: number; valid: boolean; missingRequired: string[]; flagged: number; note: string | null; fields: ExtractedField[]; generatedBy: 'ai'; generatedAt: Date }
+export interface ExtractionResult { documentId: string; version: number; model: string; flagBelow: number; valid: boolean; missingRequired: string[]; flagged: number; note: string | null; grounding: Grounding; fields: ExtractedField[]; generatedBy: 'ai'; generatedAt: Date }
 
 /**
  * SchemaExtractionService
@@ -66,23 +68,26 @@ export class SchemaExtractionService {
       const doc = (await this.structure.getContentStructure(caller, params, {})).document;
       const where = new Map(doc.sections.flatMap((s) => s.blocks.map((b) => [b.blockId, { b, section: s.sectionId }] as const)));
       const passages: ExtractionPassage[] = [...where.values()].filter(({ b }) => TEXT_BLOCKS.has(b.type) && b.text.trim()).map(({ b }) => ({ id: b.blockId, page: b.page, text: b.text }));
-      const { found, note } = await this.read(request, passages);
-      const fields = request.fields.map((f): ExtractedField => this.fill(f, found.get(f.name), where, request.flagBelow, note));
+      const { found, note, untied, grounding } = await this.read(request, passages);
+      const fields = request.fields.map((f): ExtractedField => this.fill(f, found.get(f.name), where, request.flagBelow, untied.has(f.name) ? NOT_TIED : note));
       const missingRequired = request.required.filter((n) => fields.find((f) => f.name === n)!.value === null);
-      const result: ExtractionResult = { documentId: l.documentId, version: l.version, model: this.model.id, flagBelow: request.flagBelow, valid: missingRequired.length === 0, missingRequired, flagged: fields.filter((f) => f.needsReview).length, note, fields, generatedBy: 'ai', generatedAt: new Date() };
+      const result: ExtractionResult = { documentId: l.documentId, version: l.version, model: this.model.id, flagBelow: request.flagBelow, valid: missingRequired.length === 0, missingRequired, flagged: fields.filter((f) => f.needsReview).length, note, grounding, fields, generatedBy: 'ai', generatedAt: new Date() };
       await this.audit.write({ actorId: caller.userId, action: 'document.extracted', tenantId: caller.tenantId, result: 'success', targetId: l.documentId, detail: { operation: 'extraction', model: this.model.id, fields: fields.length, found: fields.filter((f) => f.value !== null).length, valid: result.valid } });
       return result;
     });
   }
 
-  private async read(request: ExtractionRequest, passages: ExtractionPassage[]): Promise<{ found: Map<string, FoundValue>; note: string | null }> {
-    if (passages.length === 0) return { found: new Map(), note: 'there is no readable text to read values from' };
+  private async read(request: ExtractionRequest, passages: ExtractionPassage[]): Promise<{ found: Map<string, FoundValue>; note: string | null; untied: Set<string>; grounding: Grounding }> {
+    const empty = { untied: new Set<string>(), grounding: { checked: 0, dropped: 0 } };
+    if (passages.length === 0) return { found: new Map(), note: 'there is no readable text to read values from', ...empty };
     try {
-      const names = new Set(request.fields.map((f) => f.name)), ids = new Set(passages.map((p) => p.id));
+      const names = new Set(request.fields.map((f) => f.name)), text = new Map(passages.map((p) => [p.id, p.text] as const));
       const r = await this.model.extract({ passages, fields: request.fields });
-      return { found: new Map(r.values.filter((v) => names.has(v.field) && ids.has(v.passageId)).map((v) => [v.field, v] as const)), note: null };
+      const asked = r.values.filter((v) => names.has(v.field) && text.has(v.passageId));
+      const kept = asked.filter((v) => tied(text.get(v.passageId)!, v.start, v.end, v.raw));
+      return { found: new Map(kept.map((v) => [v.field, v] as const)), note: null, untied: new Set(asked.filter((v) => !kept.includes(v)).map((v) => v.field)), grounding: tally(asked.length, kept.length) };
     } catch (e) {
-      return { found: new Map(), note: `the model could not answer: ${(e as Error).message || 'it failed'}` };
+      return { found: new Map(), note: `the model could not answer: ${(e as Error).message || 'it failed'}`, ...empty };
     }
   }
 

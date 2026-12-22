@@ -25,6 +25,8 @@
 import { createHash } from 'node:crypto';
 import type { AuditPort, Caller } from '@pdf/tenancy';
 import type { BoundingBox } from '../extraction/content-model';
+import { NOT_TIED, tally, tied } from '../insights/grounding';
+import type { Grounding } from '../insights/grounding';
 import type { QuestionModelPort, QuestionPassage } from '../insights/question-model';
 import { questionRequest } from '../insights/question-request';
 import { refusing } from './content-refusal';
@@ -35,7 +37,7 @@ const TEXT_BLOCKS = new Set(['paragraph', 'list', 'caption', 'footnote', 'title'
 export const REVIEW_BELOW = 0.6;
 export const NOT_THERE = 'the document does not contain the answer to this question';
 export interface Source { page: number; sectionId: string | null; blockId: string; bbox: BoundingBox; start: number; end: number; text: string }
-export interface Answer { documentId: string; version: number; question: string; answered: boolean; answer: string | null; reason: string | null; language: string | null; confidence: number; needsReview: boolean; sources: Source[]; note: string | null; generatedBy: 'ai'; model: string; generatedAt: Date }
+export interface Answer { documentId: string; version: number; question: string; answered: boolean; answer: string | null; reason: string | null; language: string | null; confidence: number; needsReview: boolean; sources: Source[]; note: string | null; grounding: Grounding; generatedBy: 'ai'; model: string; generatedAt: Date }
 const digest = (t: string): string => createHash('sha256').update(t).digest('hex').slice(0, 16);
 
 /**
@@ -69,17 +71,17 @@ export class QuestionAnsweringService {
       const where = new Map(doc.sections.flatMap((s) => s.blocks.map((b) => [b.blockId, { b, section: s.sectionId }] as const)));
       const passages: QuestionPassage[] = [...where.values()].filter(({ b }) => TEXT_BLOCKS.has(b.type) && b.text.trim()).map(({ b }) => ({ id: b.blockId, page: b.page, text: b.text }));
       const base = { documentId: l.documentId, version: l.version, question: q.question, language: q.language, generatedBy: 'ai' as const, model: this.model.id, generatedAt: new Date() };
-      const none = (reason: string, note: string | null = null): Answer => ({ ...base, answered: false, answer: null, reason, confidence: 0, needsReview: true, sources: [], note });
+      const none = (reason: string, note: string | null = null): Answer => ({ ...base, answered: false, answer: null, reason, confidence: 0, needsReview: true, sources: [], note, grounding: { checked: 0, dropped: 0 } });
       let result: Answer;
       if (passages.length === 0) result = none(NOT_THERE, 'there is no readable text in the document');
       else {
         try {
           const r = await this.model.answer({ question: q.question, language: q.language, passages });
-          const sources = r.evidence.flatMap((e): Source[] => { const w = where.get(e.passageId); return w ? [{ page: w.b.page, sectionId: w.section, blockId: w.b.blockId, bbox: w.b.bbox, start: e.start, end: e.end, text: e.text }] : []; });
+          const sources = r.evidence.flatMap((e): Source[] => { const w = where.get(e.passageId); return w && tied(w.b.text, e.start, e.end, e.text) ? [{ page: w.b.page, sectionId: w.section, blockId: w.b.blockId, bbox: w.b.bbox, start: e.start, end: e.end, text: e.text }] : []; });
           const confidence = Math.max(0, Math.min(1, Math.round(r.confidence * 100) / 100));
           result = r.answered && r.answer.trim() && sources.length > 0   // only from the document: an answer with no source is not an answer
-            ? { ...base, answered: true, answer: r.answer.trim(), reason: null, confidence, needsReview: confidence < REVIEW_BELOW, sources, note: q.language ? 'the stand-in model answers in the language of the document' : null }
-            : none(NOT_THERE);
+            ? { ...base, answered: true, answer: r.answer.trim(), reason: null, confidence, needsReview: confidence < REVIEW_BELOW, sources, note: sources.length < r.evidence.length ? NOT_TIED : q.language ? 'the stand-in model answers in the language of the document' : null, grounding: tally(r.evidence.length, sources.length) }
+            : { ...none(NOT_THERE, r.answered && r.evidence.length > 0 && sources.length === 0 ? NOT_TIED : null), grounding: tally(r.evidence.length, sources.length) };
         } catch (e) {
           result = none('the model could not answer', `the model could not answer: ${(e as Error).message || 'it failed'}`);
         }
