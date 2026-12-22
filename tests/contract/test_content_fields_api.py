@@ -6,6 +6,7 @@
 @ac      AC-RCH-10, AC-RCH-11, AC-RCH-12, AC-RCH-13
 @subtask ST-RCH01-003-BE-05
 """
+from test_content_text_api import text_pdf
 from test_documents_merge_split_api import make
 from test_documents_upload_api import DOCS
 from test_tenants_api import UNKNOWN_ID, assert_error
@@ -123,3 +124,41 @@ def test_TC_RCH01_003_C07_another_tenant_no_sign_in_and_the_administrator_get_no
     assert "Asha" not in r.text
     assert_error(api.call("GET", fields_of(d), None), 401, "UNAUTHENTICATED")
     assert_error(api.call("GET", fields_of(d), api.admin), 403, "PERMISSION_DENIED")
+
+
+INVOICE = [(72, 740, "Invoice No: INV-2041"), (72, 720, "Customer: Asha Rao"), (72, 700, "Total: 9,000"), (72, 660, "Address:"), (72, 644, "12 MG Road, Pune")]
+
+
+def test_TC_RCH01_004_C01_label_and_value_pairs_are_read_with_page_place_and_confidence(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=text_pdf(INVOICE))
+    data = api.as_tenant(t, "GET", fields_of(d)).json()["data"]
+    by = {p["label"]: p for p in data["pairs"]}
+    assert list(by) == ["Invoice No", "Customer", "Total", "Address"]
+    assert (by["Invoice No"]["value"], by["Invoice No"]["page"], by["Invoice No"]["pattern"], by["Invoice No"]["confidence"]) == ("INV-2041", 1, "inline", 0.9)
+    assert by["Invoice No"]["bbox"]["width"] > 0 and by["Invoice No"]["needs_review"] is False
+    assert (by["Address"]["value"], by["Address"]["pattern"], by["Address"]["needs_review"]) == ("12 MG Road, Pune", "below", True)
+    assert data["pairs_flagged"] == 1 and data["pairs_flag_below"] == 0.7 and data["pair_note"] is None
+    assert data["note"] == "the document has no form fields"
+
+
+def test_TC_RCH01_004_C02_the_tenant_names_the_labels_it_cares_about(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=text_pdf(INVOICE))
+    data = api.as_tenant(t, "GET", fields_of(d) + "?labels=total,%20invoice%20no,Due%20date").json()["data"]
+    assert [(p["label"], p["wanted"]) for p in data["pairs"]] == [("Invoice No", True), ("Total", True)]
+    assert data["missing_labels"] == ["Due date"]
+    assert api.as_tenant(t, "GET", fields_of(d) + "?flag_below=95").json()["data"]["pairs_flagged"] == 4
+
+
+def test_TC_RCH01_004_C03_a_document_without_pairs_says_so_and_wrong_labels_get_a_422(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=text_pdf([(72, 700, "Just some words with no label in it")]))
+    assert api.as_tenant(t, "GET", fields_of(d)).json()["data"]["pair_note"] == "no key-value pair was found in the document"
+    d2 = make(api, t, content=text_pdf(INVOICE))
+    for q in ("?labels=%20,%20", "?labels=" + ",".join(f"L{i}" for i in range(21)), "?labels=" + "x" * 49, "?flag_below=101"):
+        assert_error(api.as_tenant(t, "GET", fields_of(d2) + q), 422, "VALIDATION_FAILED")
+    other = api.make_tenant()["id"]
+    r = api.as_tenant(other, "GET", fields_of(d2))
+    assert_error(r, 404, "NOT_FOUND")
+    assert "INV-2041" not in r.text

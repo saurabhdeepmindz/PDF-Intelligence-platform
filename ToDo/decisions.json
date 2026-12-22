@@ -4060,6 +4060,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-291",
+   "kind": "decision",
+   "title": "S122 = US-RCH01-004: pairs are on the fields route; labels are named in each request, flag below 70%",
+   "detail": "Product owner to confirm; a stored label list per document type is not built",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "RCH",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

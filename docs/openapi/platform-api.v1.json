@@ -4194,7 +4194,7 @@
           "Content and results"
         ],
         "summary": "Get form fields and key-value pairs",
-        "description": "Gives the fields of a fillable form in a document (AcroForm, or XFA read from its template and data). Each field has field_id, name (the full dotted name), kind (acroform or xfa), type (text, checkbox, radio, choice, list, button, signature, date, number or unknown), value (text, or null), values (all chosen values of a list), checked (checkbox and radio), default_value, empty (a field with no value is listed and marked empty), required, read_only, multiline, protected (a password field: its value is never given), signed (a signature field: true when signed; the signature bytes are never given), max_length, options [{value, label}], page and bbox (points from the top left corner). The form summary gives type (acroform, xfa or none), field_count, empty_count and required_count. A document with no form answers an empty list and the note 'the document has no form fields'. Scripts in a form are never run. Query type, pages (4 or 3-5) and empty (true or false) narrow the answer. Nothing is stored; the form is read from the document of the caller's own tenant.",
+        "description": "Gives the fields of a fillable form in a document (AcroForm, or XFA read from its template and data). Each field has field_id, name (the full dotted name), kind (acroform or xfa), type (text, checkbox, radio, choice, list, button, signature, date, number or unknown), value (text, or null), values (all chosen values of a list), checked (checkbox and radio), default_value, empty (a field with no value is listed and marked empty), required, read_only, multiline, protected (a password field: its value is never given), signed (a signature field: true when signed; the signature bytes are never given), max_length, options [{value, label}], page and bbox (points from the top left corner). The form summary gives type (acroform, xfa or none), field_count, empty_count and required_count. A document with no form answers an empty list and the note 'the document has no form fields'. Scripts in a form are never run. Query type, pages (4 or 3-5) and empty (true or false) narrow the answer. Key-value pairs: pairs [pair_id, label, value, page, pattern (inline 'Label: value', beside or below a label that stands alone), bbox (place of the value), label_bbox, confidence (0 to 1), needs_review (below flag_below, default 0.7), reason, wanted] are read from the page text, with pair_note when none is found, pairs_flagged, pairs_flag_below and missing_labels. Query labels (comma separated, at most 20, each at most 48 characters) names the labels the tenant cares about: only their pairs are given and the labels not found are listed in missing_labels. Nothing is stored; the form and the text are read from the document of the caller's own tenant.",
         "x-contract-id": "API-CNT-05",
         "x-frd": [
           "FR-053",
@@ -4246,6 +4246,26 @@
               "type": "string"
             },
             "description": "Only fields on these pages, as 4 or 3-5. A page outside the document answers 422."
+          },
+          {
+            "name": "labels",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 1000
+            },
+            "description": "Labels the tenant cares about, comma separated (at most 20, each at most 48 characters). Only the pairs of these labels are given; labels not found are listed in missing_labels."
+          },
+          {
+            "name": "flag_below",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(100|[1-9]?\\d)$"
+            },
+            "description": "Confidence in percent below which a pair is flagged for review (default 70)."
           },
           {
             "name": "empty",

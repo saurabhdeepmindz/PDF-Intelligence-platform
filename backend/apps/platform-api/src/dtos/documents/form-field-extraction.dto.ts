@@ -28,6 +28,8 @@ export const FormFieldExtractionDto = {
   toFields(a: FieldAnswer): Record<string, unknown> {
     return {
       document_id: a.documentId, version: a.version, note: a.note, problems: a.problems,
+      pair_note: a.pairNote, pairs_flagged: a.pairsFlagged, pairs_flag_below: a.pairsFlagBelow, missing_labels: a.missingLabels,
+      pairs: a.pairs.map((p) => ({ pair_id: p.id, label: p.label, value: p.value, page: p.page, pattern: p.pattern, bbox: { ...p.bbox }, label_bbox: { ...p.labelBbox }, confidence: p.confidence, needs_review: p.needsReview, reason: p.reason, wanted: p.wanted })),
       form: { type: a.form.type, field_count: a.form.fieldCount, empty_count: a.form.emptyCount, required_count: a.form.requiredCount },
       fields: a.fields.map((f) => ({
         field_id: f.id, name: f.name, kind: f.kind, type: f.type, value: f.value, values: f.values, checked: f.checked, default_value: f.defaultValue, empty: f.empty, required: f.required, read_only: f.readOnly,

@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 180 rows (60 pending, 120 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 181 rows (60 pending, 121 suggested).
 
 ## Design decisions
 
@@ -141,6 +141,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-288 | {blue}S120 = US-RCH01-002: pictures are read from the page each time, a JPEG is given as the very file, plain pictures as lossless PNG, previews of 96 pixels{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-289 | S120: previews of larger JPEG, CMYK and CCITT pictures need an image library (not in the project) | Pending |  |  | G1-09 | Product owner |  |
 | DEC-290 | {blue}S121 = US-RCH01-003: empty fields are listed and marked empty; password values and signature bytes are never returned; scripts never run{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-291 | {blue}S122 = US-RCH01-004: pairs are on the fields route; labels are named in each request, flag below 70%{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

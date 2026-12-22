@@ -17,6 +17,7 @@
 
 
 import { buildFormPdf } from '../testing/form-pdf-builder';
+import { buildPdf } from '../testing/pdf-builder';
 import { ADMIN, OTHER, TA, buildFrom, code } from '../testing/structure-fixture';
 import { FormFieldExtractionService } from './form-field-extraction.service';
 
@@ -57,5 +58,39 @@ describe('FormFieldExtractionService (US-RCH01-003)', () => {
     expect(await code(t.svc.getContentFields(OTHER, { document_id: t.s.id }, {}))).toBe('NOT_FOUND');
     expect(await code(t.svc.getContentFields(ADMIN, { document_id: t.s.id }, {}))).not.toBe('OK');
     expect(await code(t.svc.getContentFields(TA, { document_id: '00000000-0000-4000-8000-0000000000ff' }, {}))).toBe('NOT_FOUND');
+  });
+});
+
+describe('FormFieldExtractionService key-value pairs (US-RCH01-004)', () => {
+  const labelled = async () => {
+    const s = await buildFrom(buildPdf([{ items: [{ x: 72, y: 700, text: 'Invoice No: INV-1' }, { x: 72, y: 680, text: 'Customer: Asha Rao' }, { x: 72, y: 660, text: 'Total: 90' }] }]));
+    return { s, svc: new FormFieldExtractionService(s.layout, s.docs, s.storage) };
+  };
+  it('gives the pairs of the text with page, place and confidence beside the form fields (AC-RCH-14, AC-RCH-15, AC-RCH-16)', async () => {
+    const t = await labelled();
+    const r = await t.svc.getContentFields(TA, { document_id: t.s.id }, {});
+    expect(r.pairs.map((p) => [p.label, p.value, p.page, p.pattern, p.needsReview])).toEqual([['Invoice No', 'INV-1', 1, 'inline', false], ['Customer', 'Asha Rao', 1, 'inline', false], ['Total', '90', 1, 'inline', false]]);
+    expect(r.pairs[0].bbox.width).toBeGreaterThan(0);
+    expect(r).toMatchObject({ pairNote: null, pairsFlagged: 0, pairsFlagBelow: 0.7, missingLabels: [], note: 'the document has no form fields' });
+  });
+  it('gives only the pairs of the labels the tenant named, and names the labels it did not find (AC-RCH-17)', async () => {
+    const t = await labelled();
+    const r = await t.svc.getContentFields(TA, { document_id: t.s.id }, { labels: 'total, Invoice No, Due date' });
+    expect(r.pairs.map((p) => [p.label, p.wanted])).toEqual([['Invoice No', true], ['Total', true]]);
+    expect(r.missingLabels).toEqual(['Due date']);
+  });
+  it('says so when no pair is found, and flags with the confidence asked for (AC-RCH-16)', async () => {
+    const none = await setup();
+    expect((await none.svc.getContentFields(TA, { document_id: none.s.id }, {})).pairNote).toBe('no key-value pair was found in the document');
+    const t = await labelled();
+    expect((await t.svc.getContentFields(TA, { document_id: t.s.id }, { flag_below: '95' })).pairsFlagged).toBe(3);
+    expect((await t.svc.getContentFields(TA, { document_id: t.s.id }, { labels: 'Nothing' })).pairNote).toBe('no key-value pair was found for these pages or labels');
+  });
+  it('refuses labels that are empty, too many or too long, naming labels', async () => {
+    const t = await labelled();
+    for (const labels of [' , ', Array.from({ length: 21 }, (_, i) => `L${i}`).join(','), 'x'.repeat(49)]) {
+      await expect(t.svc.getContentFields(TA, { document_id: t.s.id }, { labels })).rejects.toMatchObject({ fields: [{ field: 'labels' }] });
+    }
+    expect(await code(t.svc.getContentFields(TA, { document_id: t.s.id }, { flag_below: '101' }))).toBe('VALIDATION_FAILED');
   });
 });

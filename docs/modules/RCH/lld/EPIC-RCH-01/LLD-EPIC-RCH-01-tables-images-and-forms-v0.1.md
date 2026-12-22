@@ -444,3 +444,12 @@ Story US-RCH01-003 added the form readers and the form fields service.
 | forms/form-reader | AcroForm fields, values, choices, flags, place | AC-RCH-10, AC-RCH-11, AC-RCH-12 |
 | forms/xfa-reader | XFA template fields and data values | AC-RCH-10 |
 | services/form-field-extraction.service | Lists and narrows the fields | AC-RCH-10 to AC-RCH-13 |
+
+### 6.4.1 Release R55, Sprint S122; 14 Dec 2026
+
+Story US-RCH01-004 added the pair finder and put the pairs on the fields service.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| pairs/key-value-pairs | Finds label and value pairs, place, confidence, flags, wanted labels | AC-RCH-14, AC-RCH-15, AC-RCH-16, AC-RCH-17 |
+| services/form-field-extraction.service | Gives the pairs, narrows by pages and labels | AC-RCH-14 to AC-RCH-17 |
