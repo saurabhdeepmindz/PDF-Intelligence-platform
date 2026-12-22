@@ -133,6 +133,6 @@ describe('key points on the insights route (US-INS01-007)', () => {
     expect(await ask({ tasks: ['key_points'], items: ['colour'] })).toEqual(['items[0]: give items from: key_point, obligation, deadline, risk, action_item']);
     expect(await ask({ tasks: ['entities'], items: ['risk'] })).toEqual(['items: goes with the task key_points']);
     expect(await ask({ tasks: ['summary'], flag_below: 50 })).toEqual(['flag_below: goes with the tasks entities and key_points']);
-    expect(await ask({ tasks: ['classification'], types: [{ name: 'a' }], scope: 'pages' })).toEqual(['scope: goes with the tasks summary, translation and key_points']);
+    expect(await ask({ tasks: ['classification'], types: [{ name: 'a' }], scope: 'pages' })).toEqual(['scope: goes with the tasks summary, translation, key_points and rewrite']);
   });
 });

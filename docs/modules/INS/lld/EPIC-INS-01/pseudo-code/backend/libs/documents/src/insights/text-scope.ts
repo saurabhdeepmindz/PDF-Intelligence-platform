@@ -79,3 +79,11 @@ export function scopedSections(d: CanonicalDocument, o: ScopeOptions, types: Rea
   }).filter((s) => s.title !== null || s.blocks.length > 0);
   return { sections, range };
 }
+
+/** The numbering in front of a text is the original's: a model that changes it, drops it or adds one is corrected. */
+export const keepNumbering = (source: string, translated: string): string => {
+  const own = NUMBERING.exec(source)?.[0].trim(), got = NUMBERING.exec(translated)?.[0];
+  if (own === got?.trim()) return translated;
+  const rest = (got ? translated.slice(got.length) : translated).trimStart();
+  return own ? `${own} ${rest}` : rest;
+};

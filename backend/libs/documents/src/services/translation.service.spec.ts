@@ -139,7 +139,7 @@ describe('translation on the insights route (US-INS01-006)', () => {
     const ask = (b: unknown) => fieldsOf(r.svc.createInsightRequest(TA, r.t.s.id, b));
     expect(await ask({ tasks: ['translation'], target_language: 'de', for_review: 'yes' })).toEqual(['for_review: give true or false']);
     expect(await ask({ tasks: ['entities'], target_language: 'de' })).toEqual(['target_language: goes with the task translation']);
-    expect(await ask({ tasks: ['entities'], scope: 'pages' })).toEqual(['scope: goes with the tasks summary, translation and key_points']);
+    expect(await ask({ tasks: ['entities'], scope: 'pages' })).toEqual(['scope: goes with the tasks summary, translation, key_points and rewrite']);
     expect(await ask({ tasks: ['translation'] })).toEqual(['target_language: give the language to translate into, as a code such as hi or es']);
   });
 });

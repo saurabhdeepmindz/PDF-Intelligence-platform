@@ -26,7 +26,7 @@ import type { AuditPort, Caller } from '@pdf/tenancy';
 import type { BoundingBox } from '../extraction/content-model';
 import type { TranslationModelPort, TranslationUnit } from '../insights/translation-model';
 import type { TranslationOptions } from '../insights/translation-options';
-import { NUMBERING, scopedSections } from '../insights/text-scope';
+import { keepNumbering, scopedSections } from '../insights/text-scope';
 import type { StructuredOutputService } from './structured-output.service';
 
 const TEXT_BLOCKS = new Set(['paragraph', 'list', 'caption', 'footnote', 'title']);
@@ -38,14 +38,6 @@ export interface Translation {
   original: { documentId: string; version: number; sectionIds: string[] }; sections: TranslatedSection[]; units: number; structurePreserved: boolean; truncated: boolean;
   confidence: number; needsReview: boolean; forReview: boolean; note: string | null; generatedBy: 'ai'; model: string; generatedAt: Date;
 }
-
-/** The numbering in front of a text is the original's: a model that changes it, drops it or adds one is corrected. */
-const keepNumbering = (source: string, translated: string): string => {
-  const own = NUMBERING.exec(source)?.[0].trim(), got = NUMBERING.exec(translated)?.[0];
-  if (own === got?.trim()) return translated;
-  const rest = (got ? translated.slice(got.length) : translated).trimStart();
-  return own ? `${own} ${rest}` : rest;
-};
 
 /**
  * TranslationService

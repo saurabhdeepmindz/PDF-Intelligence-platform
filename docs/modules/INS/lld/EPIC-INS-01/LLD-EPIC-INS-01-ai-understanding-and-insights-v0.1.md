@@ -589,3 +589,13 @@ Story US-INS01-007 added the key points options, the key points model port and t
 | insights/key-points-options | Kinds of item, scope and flag limit | AC-INS-28, AC-SEC-INS-02 |
 | insights/key-points-model | Model port, stand-in reader of obligations, deadlines, risks and actions | AC-INS-28, AC-INS-30 |
 | services/key-points.service | Items with page and clause, deadlines as dates, statement not legal advice | AC-INS-28 to AC-INS-31 |
+
+### 6.1.8 Release R59, Sprint S134; 14 Dec 2026
+
+Story US-INS01-008 added the rewrite options, the rewrite model port and the rewrite service.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| insights/rewrite-options | Reading level and scope | AC-INS-32, AC-INS-35, AC-SEC-INS-02 |
+| insights/rewrite-model | Model port, stand-in rewriter | AC-INS-32, AC-INS-33, AC-INS-35 |
+| services/rewrite.service | Rewrites, labels, links to the original, never changes it | AC-INS-32 to AC-INS-35 |

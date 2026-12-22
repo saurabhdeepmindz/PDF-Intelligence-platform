@@ -2473,6 +2473,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-304 | Pending | S131 = US-INS01-005: right documents:read, answer at once (200), and the question and answer audited as digests (not text) stay Suggested | Product owner |
 | DEC-305 | Pending | S132 = US-INS01-006: human review of a translation is only requested (for_review kept with the job) until the review module exists; limits of 500 pieces and 60000 characters stay Suggested | Product owner |
 | DEC-306 | Pending | S133 = US-INS01-007: the wording of the statement 'a reading of the text and not legal advice', 200 items at most and no comparison of deadlines with today's date stay Suggested | Product owner |
+| DEC-307 | Pending | S134 = US-INS01-008: the three reading levels (simple, standard, professional) and the reading measure (words per sentence) stay Suggested | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 
