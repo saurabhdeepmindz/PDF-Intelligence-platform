@@ -2470,6 +2470,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-297 | Pending | S126: the 429 rate-limit answer of the extraction routes cannot be tested until rate limiting is wired | Product owner |
 | DEC-299 | Pending | S127: right documents:update for the insight request, 60% default limit, and the worker that keeps results (ai_results) stay Suggested | Product owner |
 | DEC-303 | Pending | S130: right documents:read for the extraction and a flat schema (no lists or nested objects) stay Suggested | Product owner |
+| DEC-304 | Pending | S131 = US-INS01-005: right documents:read, answer at once (200), and the question and answer audited as digests (not text) stay Suggested | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

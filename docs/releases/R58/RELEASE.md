@@ -8,22 +8,30 @@ Schema-driven data extraction (US-INS01-004, AI-04): the caller sends a target s
 | Story | Sub-tasks | Sprint |
 |---|---|---|
 | US-INS01-004 Schema-driven data extraction: platform rules (API-CNT-11) | ST-INS01-004-BE-01, ST-INS01-004-BE-02, ST-INS01-004-BE-03, ST-INS01-004-BE-04, ST-INS01-004-BE-05 | S130 |
+| US-INS01-005 Question answering over a document: platform rules (API-CNT-12) | ST-INS01-005-BE-01, ST-INS01-005-BE-02, ST-INS01-005-BE-03, ST-INS01-005-BE-04, ST-INS01-005-BE-05 | S131 |
 
 Next: US-INS01-005 (question answering, API-CNT-12).
 
 ## Sprints
 S130 (built and closed 14 Dec 2026; see `sprints/S130/test-results/summary.md`).
+S131 (built and closed 14 Dec 2026; see `sprints/S131/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
 | S130 | the previous closing run (2063 Jest, 1750 pytest) | `sprints/S130/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2072 Jest passed; 1756 pytest passed, 31 skipped |
+| S131 | the previous closing run (2072 Jest, 1756 pytest) | `sprints/S131/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2080 Jest passed; 1761 pytest passed, 31 skipped |
 
 ## Open in this release
 - A real extraction model is not connected; the stand-in reads the value that stands right after the name of the field (Invoice No: INV-1) and finds nothing without a label (low confidence by design).
 - The answer is given at once (200) instead of the 202 of the first draft: a worker and a result store (ai_results) can bring back the queued form later (decision of the product owner, option 1).
 - Right documents:read for API-CNT-11 is Suggested for KCHSL.
 - Values are single (no list or nested object in a schema); a schema with arrays or nested objects is a later extension.
+- Rate limiting (429) is not wired into the test stack.
+- A real question-answering model is not connected; the stand-in answers with the sentences that share the most words with the question (low confidence by design) and does not combine facts from several places.
+- The stand-in answers in the language of the document; answering in the language of the question needs the real model.
+- The question and the answer are audited as digests, not as text (Suggested: KCHSL to confirm whether the text must be kept).
+- Right documents:read for API-CNT-12 is Suggested for KCHSL.
 - Rate limiting (429) is not wired into the test stack.
 
 ## Go / no-go

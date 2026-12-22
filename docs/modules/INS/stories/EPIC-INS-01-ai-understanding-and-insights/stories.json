@@ -269,10 +269,10 @@
      "body",
      "object",
      "Yes",
-     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+     "{question (1 to 1000 characters), language? (a code such as en or hi)}. A field outside the contract gives 422 naming the field."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. Body: the standard envelope; data holds document_id, version, question, answered, answer, reason, language, confidence, needs_review, note, model, generated_by, generated_at and sources [{page, section_id, block_id, bbox, start, end, text}].",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -299,7 +299,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R2. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": "Detailed in S131 (R58). Right documents:read (Suggested for KCHSL). Nothing is stored. The question and the answer are recorded for audit as digests with the user and the model, not as text (Suggested: the text of a question can hold personal data; KCHSL to confirm whether the text itself must be kept). The stand-in model (stand-in-questions-1) answers with the sentences of the document that share the most words with the question and answers nothing when fewer than half of the words of the question are found; its confidence is low by design, and a real model replaces it through the model gateway without a change of the contract.",
    "internal": true
   }
  ],

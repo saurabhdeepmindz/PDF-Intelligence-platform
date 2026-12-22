@@ -5786,13 +5786,13 @@
           "Content and results"
         ],
         "summary": "Ask a question about one document",
-        "description": "In plain words: ask a question about one document. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Answers a question about one document in words and answers at once with 200. Body: question (1 to 1000 characters) and language (optional code such as en or hi). The answer is taken only from the content of the document: data holds document_id, version, question, answered, answer (the text; null when not answered), reason (null when answered; 'the document does not contain the answer to this question' when not), language (as asked, or null), confidence (0 to 1), needs_review (true when not answered or when the confidence is below 60%), note, model, generated_by ai, generated_at and sources [{page, section_id, block_id, bbox (the block), start and end (the characters inside the block), text}], each answer citing the page and section it rests on. When the document does not hold the answer, the platform says so (answered false, no answer, no source) and never guesses; an answer the model gives with no source in the document is not given. A document with no readable text, or a model that fails, gives answered false with a note and never stops the call. Language: the answer is given in the language of the question where the model supports it; the stand-in model answers in the language of the document and says so in note. Each question and answer is recorded for audit with the user and the model used (document.question_asked: model, answered, number of sources, length of the question and a digest of the question and of the answer; never the text itself). A field outside the contract answers 422 naming the field. Another tenant's document answers 404. Right documents:read.",
         "x-contract-id": "API-CNT-12",
         "x-frd": [
           "FR-073",
           "FR-078"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R2",
         "x-actors": [
           "A1",
@@ -5841,6 +5841,31 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "question"
+                ],
+                "properties": {
+                  "question": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  "language": {
+                    "type": "string",
+                    "pattern": "^[a-z]{2,3}(-[A-Za-z]{2,4})?$"
+                  }
+                }
+              }
+            }
           }
         }
       }

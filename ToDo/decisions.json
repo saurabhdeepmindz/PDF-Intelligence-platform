@@ -4242,6 +4242,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-304",
+   "kind": "decision",
+   "title": "S131 = US-INS01-005: right documents:read, answer at once (200), and the question and answer audited as digests (not text) stay Suggested",
+   "detail": "KCHSL to confirm; keeping the text of questions can be added without changing the contract",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "INS",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

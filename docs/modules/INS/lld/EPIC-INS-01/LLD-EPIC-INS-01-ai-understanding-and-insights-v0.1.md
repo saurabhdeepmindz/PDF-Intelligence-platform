@@ -557,3 +557,14 @@ Story US-INS01-004 added the schema of an extraction, the extraction model port 
 | insights/extraction-model | Model port, stand-in reader of labelled values | AC-INS-15, AC-INS-16, AC-INS-17 |
 | services/schema-extraction.service | Fills the values with citation, never invents, flags, checks | AC-INS-14 to AC-INS-18 |
 | controllers and dto schema-extraction | Route API-CNT-11 | AC-INS-15, AC-SEC-INS-01 |
+
+### 6.1.5 Release R58, Sprint S131; 14 Dec 2026
+
+Story US-INS01-005 added the question request, the question model port and the question answering service on API-CNT-12.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| insights/question-request | Body of a question and the language | AC-INS-19, AC-INS-22, AC-SEC-INS-02 |
+| insights/question-model | Model port, stand-in answerer | AC-INS-19, AC-INS-20, AC-INS-21 |
+| services/question-answering.service | Answers only from the document with sources, audits as digests | AC-INS-19 to AC-INS-23 |
+| controllers and dto question-answering | Route API-CNT-12 | AC-INS-20, AC-SEC-INS-01 |
