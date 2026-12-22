@@ -28,8 +28,10 @@ import { decodeCursor } from '../catalogue-rules';
 import type { CatalogueQuery } from '../catalogue-rules';
 import type { BoundingBox } from '../extraction/content-model';
 import type { DocumentRow } from '../repositories/single-file-upload';
+import { StandInEmbeddingModel, similarity } from '../search/embedding';
+import type { EmbeddingModelPort } from '../search/embedding';
 import { mark, queryTerms, rank } from '../search/fulltext';
-import type { Passage } from '../search/fulltext';
+import type { Hit, Passage } from '../search/fulltext';
 import { searchRequest } from '../search/search-request';
 import type { SearchMode, SearchRequest } from '../search/search-request';
 import { refusing } from './content-refusal';
@@ -41,13 +43,14 @@ const CACHE = 500;
 const TEXT_BLOCKS = new Set(['paragraph', 'list', 'caption', 'footnote', 'title']);
 const GONE = new Set(['deleting', 'removed']);
 export const ENGINE = 'stand-in-fulltext-1';
+export const MEANING_FLOOR = 0.2;
 /** What the search needs of the catalogue of documents: the documents of one tenant, newest first, in pages. */
 export interface SearchCatalogue {
   list(tenantId: string, q: CatalogueQuery): Promise<{ items: DocumentRow[]; nextCursor?: string }>;
   find(tenantId: string, id: string): Promise<DocumentRow | undefined>;
 }
 export interface SearchResult { documentId: string; title: string; version: number; documentType: string | null; tags: string[]; page: number; sectionId: string | null; sectionNumber: string | null; sectionTitle: string | null; blockId: string; bbox: BoundingBox | null; kind: 'heading' | 'text'; score: number; matched: string[]; extract: string; highlights: Array<{ start: number; end: number }> }
-export interface SearchAnswer { query: string; mode: SearchMode; results: SearchResult[]; total: number; limit: number; documentsSearched: number; documentsSkipped: number; truncated: boolean; hint: string | null; engine: string; generatedAt: Date }
+export interface SearchAnswer { query: string; mode: SearchMode; model: string | null; results: SearchResult[]; total: number; limit: number; documentsSearched: number; documentsSkipped: number; truncated: boolean; hint: string | null; engine: string; generatedAt: Date }
 interface Indexed extends Passage { bbox: BoundingBox | null; sectionNumber: string | null; sectionTitle: string | null }
 const digest = (t: string): string => createHash('sha256').update(t).digest('hex').slice(0, 16);
 
@@ -65,12 +68,16 @@ const digest = (t: string): string => createHash('sha256').update(t).digest('hex
  * @owasp   A09 AC-SEC-SRC-04
  */
 export class FullTextSearchService {
-  private readonly cache = new Map<string, Map<string, Indexed[]>>();
+  private readonly cache = new Map<string, Map<string, { passages: Indexed[]; vectors: Map<string, number[][]> }>>();
   constructor(
     private readonly catalogue: SearchCatalogue,
     private readonly structure: Pick<StructuredOutputService, 'getContentStructure'>,
     private readonly audit: AuditPort,
+    private readonly embedder: EmbeddingModelPort = new StandInEmbeddingModel(),
   ) {}
+
+  /** Forgets what was read and the numbers made for the passages of a tenant (for instance when the meaning model is changed): they are made again at the next search. */
+  rebuild(tenantId: string): void { this.cache.delete(tenantId); }
 
   /** @contract API-SRC-01 @ac AC-SRC-01, AC-SRC-02, AC-SRC-03, AC-SRC-04, AC-SRC-05 */
   async searchDocuments(caller: Caller, input: unknown): Promise<SearchAnswer> {
@@ -81,21 +88,24 @@ export class FullTextSearchService {
       if (terms.length === 0) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'query', problem: 'give at least one word of two or more letters that is not a very common word' }] });
       const { documents, truncated } = await this.candidates(caller, q);
       const passages: Indexed[] = [];
+      const vectors: number[][] = [];
       let skipped = 0;
       for (const d of documents) {
-        const p = await this.passagesOf(caller, d);
-        if (p) passages.push(...p); else skipped += 1;
+        const e = await this.entryOf(caller, d);
+        if (!e) { skipped += 1; continue; }
+        passages.push(...e.passages);
+        if (q.mode === 'meaning') vectors.push(...await this.vectorsOf(e));
       }
       const meta = new Map(documents.map((d) => [d.id, d] as const));
-      const hits = rank(passages, terms);
+      const hits = q.mode === 'meaning' ? await this.byMeaning(q.query, passages, vectors) : rank(passages, terms);
       const results = hits.slice(0, q.limit).map((h): SearchResult => {
         const p = h.passage as Indexed;
         const d = meta.get(p.documentId)!;
-        const m = mark(p.text, terms);
+        const m = mark(p.text, terms, q.mode === 'meaning');
         return { documentId: d.id, title: d.title, version: d.version, documentType: d.classification ?? null, tags: [...d.tags], page: p.page, sectionId: p.sectionId, sectionNumber: p.sectionNumber, sectionTitle: p.sectionTitle, blockId: p.blockId, bbox: p.bbox, kind: p.kind, score: h.score, matched: h.matched, extract: m.extract, highlights: m.highlights };
       });
-      const out: SearchAnswer = { query: q.query, mode: q.mode, results, total: hits.length, limit: q.limit, documentsSearched: documents.length - skipped, documentsSkipped: skipped, truncated, hint: hits.length === 0 ? 'nothing matched: try fewer or other words, or widen the filters' : null, engine: ENGINE, generatedAt: new Date() };
-      await this.audit.write({ actorId: caller.userId, action: 'search.performed', tenantId: caller.tenantId, result: 'success', detail: { operation: 'search', mode: q.mode, engine: ENGINE, query_length: q.query.length, query_digest: digest(q.query), results: results.length, total: out.total, documents_searched: out.documentsSearched } });
+      const out: SearchAnswer = { query: q.query, mode: q.mode, model: q.mode === 'meaning' ? this.embedder.id : null, results, total: hits.length, limit: q.limit, documentsSearched: documents.length - skipped, documentsSkipped: skipped, truncated, hint: hits.length === 0 ? 'nothing matched: try fewer or other words, or widen the filters' : null, engine: q.mode === 'meaning' ? this.embedder.id : ENGINE, generatedAt: new Date() };
+      await this.audit.write({ actorId: caller.userId, action: 'search.performed', tenantId: caller.tenantId, result: 'success', detail: { operation: 'search', mode: q.mode, engine: q.mode === 'meaning' ? this.embedder.id : ENGINE, query_length: q.query.length, query_digest: digest(q.query), results: results.length, total: out.total, documents_searched: out.documentsSearched } });
       return out;
     });
   }
@@ -123,9 +133,25 @@ export class FullTextSearchService {
     return { documents: documents.slice(0, MAX_DOCUMENTS), truncated: documents.length > MAX_DOCUMENTS || (more && documents.length >= MAX_DOCUMENTS) };
   }
 
+  /** The passages of the documents by how close their meaning is to the query, the closest first; a passage below the floor is not a match. */
+  private async byMeaning(query: string, passages: Indexed[], vectors: number[][]): Promise<Hit[]> {
+    if (passages.length === 0) return [];
+    const [qv] = await this.embedder.embed([query]);
+    return passages.map((p, i) => ({ passage: p as Passage, score: Math.round(similarity(qv, vectors[i]) * 10000) / 10000, matched: [] as string[] })).filter((h) => h.score >= MEANING_FLOOR)
+      .sort((a, b) => b.score - a.score || a.passage.page - b.passage.page || a.passage.blockId.localeCompare(b.passage.blockId));
+  }
+
+  private async vectorsOf(e: { passages: Indexed[]; vectors: Map<string, number[][]> }): Promise<number[][]> {
+    const known = e.vectors.get(this.embedder.id);
+    if (known) return known;
+    const made = await this.embedder.embed(e.passages.map((p) => p.text));
+    e.vectors.set(this.embedder.id, made);
+    return made;
+  }
+
   /** The passages of one document version; read once and kept. A document that cannot be read (not processed yet, broken) gives none and is counted as skipped. */
-  private async passagesOf(caller: Caller, d: DocumentRow): Promise<Indexed[] | undefined> {
-    const mine = this.cache.get(caller.tenantId) ?? new Map<string, Indexed[]>();
+  private async entryOf(caller: Caller, d: DocumentRow): Promise<{ passages: Indexed[]; vectors: Map<string, number[][]> } | undefined> {
+    const mine = this.cache.get(caller.tenantId) ?? new Map<string, { passages: Indexed[]; vectors: Map<string, number[][]> }>();
     this.cache.set(caller.tenantId, mine);
     const key = `${d.id}:${d.version}:${d.contentHash}`;
     const known = mine.get(key);
@@ -139,8 +165,9 @@ export class FullTextSearchService {
         for (const b of s.blocks) if (TEXT_BLOCKS.has(b.type) && b.text.trim()) out.push({ ...base, blockId: b.blockId, page: b.page, text: b.text, kind: 'text', bbox: b.bbox });
       }
       if (mine.size >= CACHE) mine.delete(mine.keys().next().value as string);
-      mine.set(key, out);
-      return out;
+      const entry = { passages: out, vectors: new Map<string, number[][]>() };
+      mine.set(key, entry);
+      return entry;
     } catch {
       return undefined;
     }

@@ -425,10 +425,10 @@
      "body",
      "object",
      "Yes",
-     "{query (1 to 200 characters), mode? (words), limit? (1 to 50, default 10), document_id?, filters? {tags?, status?, document_type?, created_from?, created_to?}}. A field outside the contract gives 422 naming the field."
+     "{query (1 to 200 characters), mode? (words or meaning), limit? (1 to 50, default 10), document_id?, filters? {tags?, status?, document_type?, created_from?, created_to?}}. A field outside the contract gives 422 naming the field."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope; data holds query, mode, total, limit, results [{document {id, title, version, document_type, tags}, page, section {id, number, title}, block_id, bbox, kind, score, matched, extract, highlights [{start, end}]}], documents_searched, documents_skipped, truncated, hint, engine and generated_at.",
+   "response": "200 OK. Body: the standard envelope; data holds query, mode, model, total, limit, results [{document {id, title, version, document_type, tags}, page, section {id, number, title}, block_id, bbox, kind, score, matched, extract, highlights [{start, end}]}], documents_searched, documents_skipped, truncated, hint, engine and generated_at.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -455,7 +455,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Detailed in S138 (R60). Right documents:read (Suggested for KCHSL). Answers at once with 200 (additive change from the draft, as for API-CNT-11). The words are in the body (POST), never in the address. The largest number of results (50), the longest query (200 characters) and the number of documents searched (200) are fixed limits for now; setting them per tenant (AC-SRC-05) waits for a tenant setting (Suggested, product owner to confirm). The stand-in engine (stand-in-fulltext-1) scores passages by BM25 over the text that the platform already reads from each document; the text of a document is read the first time it is searched and kept in memory (a real engine such as a search index replaces it without a change of the contract, and a document appears in it only once it is processed). No index is stored in the database yet. Permission by document or section and unpublished documents (US-SRC01-006) and collections (US-SRC01-004) are added by the later stories of the epic.",
+   "notes": "Detailed in S138 (R60); meaning mode added in S139 (R61). Right documents:read (Suggested for KCHSL). Answers at once with 200 (additive change from the draft, as for API-CNT-11). The words are in the body (POST), never in the address. The largest number of results (50), the longest query (200 characters) and the number of documents searched (200) are fixed limits for now; setting them per tenant (AC-SRC-05) waits for a tenant setting (Suggested, product owner to confirm). The stand-in engine (stand-in-fulltext-1) scores passages by BM25 over the text that the platform already reads from each document; the text of a document is read the first time it is searched and kept in memory (a real engine such as a search index replaces it without a change of the contract, and a document appears in it only once it is processed). No index is stored in the database yet. The stand-in meaning model (stand-in-embedding-1) puts words of the same meaning in groups (pay, fee, salary; end, cancel, terminate; and so on, a short list) and spreads them over 1024 numbers; it knows only that list, so a real model replaces it through the gateway without a change of the contract (Suggested: the 0.2 floor is tuned with a real model). The numbers are kept in memory, not in the database, so they are made again after a restart. Permission by document or section and unpublished documents (US-SRC01-006) and collections (US-SRC01-004) are added by the later stories of the epic.",
    "internal": true
   }
  ],

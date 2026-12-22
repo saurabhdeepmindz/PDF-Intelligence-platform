@@ -135,6 +135,8 @@ export type { FeedbackAnalysis, Theme, CommentReading, Where } from './services/
 export { StandInFeedbackModel } from './insights/feedback-model';
 export { FullTextSearchService } from './services/full-text-search.service';
 export type { SearchAnswer, SearchResult, SearchCatalogue } from './services/full-text-search.service';
+export { StandInEmbeddingModel } from './search/embedding';
+export type { EmbeddingModelPort } from './search/embedding';
 export type { FeedbackModelPort, FeedbackInput, FeedbackReading, Mood } from './insights/feedback-model';
 export type { QuestionModelPort, QuestionInput, QuestionReading, QuestionPassage, Evidence } from './insights/question-model';
 export { StandInExtractionModel } from './insights/extraction-model';

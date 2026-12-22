@@ -27,7 +27,7 @@ import type { SearchAnswer } from '@pdf/documents';
 export const FullTextSearchDto = {
   toAnswer(a: SearchAnswer): Record<string, unknown> {
     return {
-      query: a.query, mode: a.mode, total: a.total, limit: a.limit,
+      query: a.query, mode: a.mode, model: a.model, total: a.total, limit: a.limit,
       results: a.results.map((r) => ({
         document: { id: r.documentId, title: r.title, version: r.version, document_type: r.documentType, tags: [...r.tags] },
         page: r.page, section: { id: r.sectionId, number: r.sectionNumber, title: r.sectionTitle }, block_id: r.blockId, bbox: r.bbox ? { ...r.bbox } : null, kind: r.kind,

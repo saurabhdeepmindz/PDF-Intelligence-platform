@@ -4354,6 +4354,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-312",
+   "kind": "decision",
+   "title": "S139 = US-SRC01-002: the 0.2 closeness floor, numbers kept in memory and the model chosen when the service is built stay Suggested; a vector store and a per-tenant model setting are open",
+   "detail": "A real model and a vector store replace the stand-in; KCHSL to confirm whether meaning search must run inside its own environment",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "SRC",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

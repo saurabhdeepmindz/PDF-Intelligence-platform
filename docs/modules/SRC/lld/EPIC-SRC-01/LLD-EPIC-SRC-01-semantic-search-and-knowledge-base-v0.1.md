@@ -406,3 +406,12 @@ Story US-SRC01-001 added the word search on API-SRC-01.
 | search/search-request | Reads the words, limits and filters, refuses the rest | AC-SRC-02, AC-SRC-05, AC-SEC-SRC-02 |
 | search/fulltext | Words, BM25 ranking, extract with marked words | AC-SRC-01, AC-SRC-03 |
 | services/full-text-search | Tenant-only search over the documents, results with place, audit as digest | AC-SRC-01, AC-SRC-02, AC-SRC-04, AC-SEC-SRC-04 |
+
+### 6.2.1 Release R61, Sprint S139; 14 Dec 2026
+
+Story US-SRC01-002 added the meaning mode to the search route.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| search/embedding | Meaning model port, stand-in model, closeness | AC-SRC-06, AC-SRC-08, AC-SRC-10 |
+| services/full-text-search (meaning) | Closest passages above the floor, tenant/document limits, numbers kept per model, rebuild | AC-SRC-07, AC-SRC-09 |

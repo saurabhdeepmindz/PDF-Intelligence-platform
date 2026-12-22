@@ -16,8 +16,10 @@
  */
 
 
+import { StandInEmbeddingModel, similarity } from '../search/embedding';
 import { mark, queryTerms, rank } from '../search/fulltext';
 import { OTHER, TA, code } from '../testing/structure-fixture';
+import type { EmbeddingModelPort } from '../search/embedding';
 import { FullTextSearchService } from './full-text-search.service';
 
 const D1 = '11111111-1111-4111-8111-111111111111';
@@ -140,7 +142,7 @@ describe('FullTextSearchService (US-SRC01-001)', () => {
     expect(await fieldsOf(search(t, {}))).toEqual(['query: give words of 1 to 200 characters']);
     expect(await fieldsOf(search(t, { query: 5 }))).toEqual(['query: give words of 1 to 200 characters']);
     expect(await fieldsOf(search(t, { query: 'a of the' }))).toEqual(['query: give at least one word of two or more letters that is not a very common word']);
-    expect(await fieldsOf(search(t, { query: 'payment', mode: 'meaning' }))).toEqual(['mode: give words; the other modes are not available yet']);
+    expect(await fieldsOf(search(t, { query: 'payment', mode: 'both' }))).toEqual(['mode: give words or meaning; both is not available yet']);
     expect(await fieldsOf(search(t, { query: 'payment', document_id: 'x' }))).toEqual(['document_id: give the identifier of a document']);
     expect(await fieldsOf(search(t, { query: 'payment', top: 3 }))).toEqual(['top: this field is not part of the contract']);
     expect(await fieldsOf(search(t, { query: 'payment', filters: { color: 'red' } }))).toEqual(['filters.color: this field is not part of the contract']);
@@ -149,5 +151,56 @@ describe('FullTextSearchService (US-SRC01-001)', () => {
     expect(await fieldsOf(search(t, { query: 'payment', filters: { created_from: '2026-02-30' } }))).toEqual(['filters.created_from: give a day as YYYY-MM-DD']);
     expect(await fieldsOf(search(t, { query: 'payment', filters: { created_from: '2026-12-02', created_to: '2026-12-01' } }))).toEqual(['filters.created_from: must not be after created_to']);
     expect(t.written.some((e) => (e as { action?: string }).action === 'document.refused')).toBe(true);
+  });
+});
+
+describe('meaning search (US-SRC01-002)', () => {
+  const SIMILAR = (a: string, b: string) => StandInEmbeddingModel.prototype.embed.call(new StandInEmbeddingModel(), [a, b]).then(([x, y]) => similarity(x, y));
+  it('puts texts of the same meaning close and unrelated texts far (AC-SRC-06)', async () => {
+    expect(await SIMILAR('salary of the employee', 'remuneration paid to staff')).toBeGreaterThan(0.5);
+    expect(await SIMILAR('salary of the employee', 'the weather was mild and green')).toBeLessThan(0.1);
+    expect(await SIMILAR('payment due', 'payment due')).toBeCloseTo(1, 5);
+  });
+  it('finds passages by meaning when no word is the same, within the tenant (AC-SRC-06, AC-SRC-07)', async () => {
+    const t = setup();
+    const r = await search(t, { query: 'cancel the contract', mode: 'meaning' });
+    expect(r).toMatchObject({ mode: 'meaning', model: 'stand-in-embedding-1', engine: 'stand-in-embedding-1' });
+    expect(r.results[0]).toMatchObject({ documentId: D1, matched: [] });
+    const body = r.results.find((x) => x.blockId === 'b3')!;
+    expect(body.extract).toContain('terminate this agreement');
+    expect(body.highlights).toEqual([]);
+    expect(r.results[0].score).toBeGreaterThan(0.2);
+    expect(r.results.every((x) => x.score >= 0.2)).toBe(true);
+    const sc = r.results.map((x) => x.score);
+    expect(sc).toEqual([...sc].sort((a, b) => b - a));
+    expect((await search(t, { query: 'cancel the contract', mode: 'meaning' }, OTHER)).results).toEqual([]);
+    expect((await search(t, { query: 'zebra quartz', mode: 'meaning' })).results).toEqual([]);
+  });
+  it('limits a meaning search to one document and keeps the filters (AC-SRC-07)', async () => {
+    const t = setup();
+    expect([...new Set((await search(t, { query: 'fee for the year', mode: 'meaning', document_id: D2 })).results.map((x) => x.documentId))]).toEqual([D2]);
+    expect((await search(t, { query: 'fee for the year', mode: 'meaning', filters: { document_type: 'order' } })).results.every((x) => x.documentId === D3)).toBe(true);
+  });
+  it('uses the model that is set, makes the numbers once for each model and again after a rebuild (AC-SRC-08, AC-SRC-09)', async () => {
+    const calls: number[] = [];
+    const make = (id: string): EmbeddingModelPort => ({ id, embed: async (ts) => { calls.push(ts.length); return ts.map((x) => { const v = new Array<number>(256).fill(0); v[x.length % 256] = 1; return v; }); } });
+    const t = setup();
+    const svc = (m: EmbeddingModelPort) => new FullTextSearchService({ list: async (tn: string) => ({ items: [row(D1)].filter((r) => r.tenantId === tn) }), find: async () => undefined } as never, { getContentStructure: async (_c: unknown, p: { document_id: string }) => ({ document: { sections: DOCS[p.document_id] } }) } as never, { write: async () => undefined } as never, m);
+    const a = svc(make('model-a'));
+    await a.searchDocuments(TA, { query: 'payment', mode: 'meaning' });
+    const first = calls.length;
+    await a.searchDocuments(TA, { query: 'payment due', mode: 'meaning' });
+    expect(calls.length).toBe(first + 1);   // only the new query is made: the passages are kept
+    a.rebuild(TA.tenantId);
+    await a.searchDocuments(TA, { query: 'payment', mode: 'meaning' });
+    expect(calls.length).toBe(first + 1 + 2);   // the passages are made again, then the query
+    expect((await svc(make('model-b')).searchDocuments(TA, { query: 'payment', mode: 'meaning' })).model).toBe('model-b');
+    expect(t.written).toEqual([]);
+  });
+  it('records a meaning search with the model and never the words (AC-SEC-SRC-04)', async () => {
+    const t = setup();
+    await search(t, { query: 'cancel the contract', mode: 'meaning' });
+    expect(t.written.at(-1)).toMatchObject({ action: 'search.performed', detail: { mode: 'meaning', engine: 'stand-in-embedding-1' } });
+    expect(JSON.stringify(t.written)).not.toMatch(/cancel|contract/i);
   });
 });

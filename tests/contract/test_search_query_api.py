@@ -4,7 +4,7 @@
 @description Contract tests of API-SRC-01 (US-SRC01-001): the words asked for are found in the text and the sections of the documents of the caller's own tenant, with document, page, section and the marked words; filters; limits; the refusals.
 @story   US-SRC01-001
 @ac      AC-SRC-01, AC-SRC-02, AC-SRC-03, AC-SRC-04, AC-SRC-05, AC-SEC-SRC-01, AC-SEC-SRC-02, AC-SEC-SRC-04
-@subtask ST-SRC01-001-BE-05
+@subtask ST-SRC01-001-BE-05, ST-SRC01-002-BE-03
 """
 from test_content_text_api import text_pdf
 from test_documents_merge_split_api import make
@@ -62,7 +62,7 @@ def test_TC_SRC01_001_C04_the_number_of_results_and_the_length_of_the_query_are_
 
 def test_TC_SRC01_001_C05_a_wrong_body_is_refused_with_a_422_naming_the_field(api):
     t = api.make_tenant()["id"]
-    for body in ({}, {"query": ""}, {"query": 5}, {"query": "the of a"}, {"query": "payment", "mode": "meaning"}, {"query": "payment", "document_id": "x"}, {"query": "payment", "top": 3},
+    for body in ({}, {"query": ""}, {"query": 5}, {"query": "the of a"}, {"query": "payment", "mode": "both"}, {"query": "payment", "document_id": "x"}, {"query": "payment", "top": 3},
                  {"query": "payment", "filters": {"tags": []}}, {"query": "payment", "filters": {"created_from": "2026-13-01"}}, {"query": "payment", "filters": {"color": "red"}}):
         assert_error(api.as_tenant(t, "POST", SEARCH, body), 422, "VALIDATION_FAILED")
     assert "top" in api.as_tenant(t, "POST", SEARCH, {"query": "payment", "top": 3}).text
@@ -87,3 +87,29 @@ def test_TC_SRC01_001_C07_a_deleted_document_is_no_longer_found(api):
     assert api.as_tenant(t, "POST", SEARCH, {"query": "payment"}).json()["data"]["results"]
     assert api.as_tenant(t, "DELETE", f"{DOCS}/{d}").status_code == 204
     assert api.as_tenant(t, "POST", SEARCH, {"query": "payment"}).json()["data"]["results"] == []
+
+
+def test_TC_SRC01_002_C01_passages_are_found_by_meaning_when_no_word_is_the_same(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=CONTRACT)
+    a = api.as_tenant(t, "POST", SEARCH, {"query": "cancel the contract", "mode": "meaning"}).json()["data"]
+    assert a["mode"] == "meaning" and a["model"] == "stand-in-embedding-1" and a["engine"] == "stand-in-embedding-1"
+    assert a["results"] and all(r["score"] >= 0.2 and r["matched"] == [] for r in a["results"])
+    assert any("terminate" in r["extract"] and r["document"]["id"] == d for r in a["results"])
+    scores = [r["score"] for r in a["results"]]
+    assert scores == sorted(scores, reverse=True)
+    words = api.as_tenant(t, "POST", SEARCH, {"query": "cancel the contract"}).json()["data"]
+    assert words["mode"] == "words" and words["model"] is None and words["results"] == []
+
+
+def test_TC_SRC01_002_C02_a_meaning_search_stays_in_the_tenant_and_can_be_limited_to_one_document(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    d1, d2 = make(api, a, content=CONTRACT), make(api, a, content=NOTES)
+    q = {"query": "fee for the year", "mode": "meaning"}
+    both = api.as_tenant(a, "POST", SEARCH, q).json()["data"]
+    assert {r["document"]["id"] for r in both["results"]} <= {d1, d2} and both["documents_searched"] == 2
+    one = api.as_tenant(a, "POST", SEARCH, {**q, "document_id": d2}).json()["data"]
+    assert one["results"] and {r["document"]["id"] for r in one["results"]} == {d2}
+    other = api.as_tenant(b, "POST", SEARCH, q)
+    assert other.status_code == 200 and other.json()["data"]["results"] == [] and d1 not in other.text and d2 not in other.text
+    assert_error(api.as_tenant(b, "POST", SEARCH, {**q, "document_id": d2}), 404, "NOT_FOUND")

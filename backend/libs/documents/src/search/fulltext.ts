@@ -67,10 +67,10 @@ export function rank(passages: readonly Passage[], terms: readonly string[]): Hi
 
 const WINDOW = 240;
 /** A short extract of the passage around the first matching word, with the places (start and end, inside the extract) of every matching word. */
-export function mark(text: string, terms: readonly string[]): Marked {
+export function mark(text: string, terms: readonly string[], wholeStart = false): Marked {
   const set = new Set(terms);
   const found = words(text).filter((w) => set.has(w.term));
-  const first = found[0]?.start ?? 0;
+  const first = wholeStart ? 0 : found[0]?.start ?? 0;
   const from = text.length <= WINDOW ? 0 : Math.max(0, Math.min(first - Math.floor(WINDOW / 4), text.length - WINDOW));
   const to = Math.min(text.length, from + WINDOW);
   return { extract: text.slice(from, to), highlights: found.filter((w) => w.start >= from && w.end <= to).map((w) => ({ start: w.start - from, end: w.end - from })) };

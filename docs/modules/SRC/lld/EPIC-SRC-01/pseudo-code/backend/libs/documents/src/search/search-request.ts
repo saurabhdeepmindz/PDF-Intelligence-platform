@@ -27,7 +27,7 @@ import type { Problem } from '../insights/type-definitions';
 export const MAX_QUERY = 200;
 export const MAX_RESULTS = 50;
 export const DEFAULT_RESULTS = 10;
-export const MODES = ['words'] as const;
+export const MODES = ['words', 'meaning'] as const;
 export type SearchMode = (typeof MODES)[number];
 export interface SearchFilters { tags: string[]; status: string | null; documentType: string | null; createdFrom: string | null; createdTo: string | null }
 export interface SearchRequest { query: string; mode: SearchMode; limit: number; documentId: string | null; filters: SearchFilters }
@@ -37,14 +37,14 @@ const STATUSES = ['Uploaded', 'Queued', 'Processing', 'Needs Review', 'Completed
 const bad = (field: string, problem: string): Problem[] => [{ field, problem }];
 const day = (v: unknown): boolean => typeof v === 'string' && DAY.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)) && new Date(`${v}T00:00:00Z`).toISOString().startsWith(v);
 
-/** The body of a search: query (1 to 200 characters), mode (words), limit (1 to 50, default 10), document_id (one document) and filters {tags, status, document_type, created_from, created_to}. */
+/** The body of a search: query (1 to 200 characters), mode (words or meaning), limit (1 to 50, default 10), document_id (one document) and filters {tags, status, document_type, created_from, created_to}. */
 export function searchRequest(input: unknown): SearchRequest | Problem[] {
   if (typeof input !== 'object' || input === null || Array.isArray(input)) return bad('body', 'send an object with a query');
   const o = input as Record<string, unknown>;
   const extra = Object.keys(o).find((k) => !['query', 'mode', 'limit', 'document_id', 'filters'].includes(k));
   if (extra) return bad(extra, 'this field is not part of the contract');
   if (typeof o.query !== 'string' || o.query.trim().length === 0 || o.query.length > MAX_QUERY) return bad('query', `give words of 1 to ${MAX_QUERY} characters`);
-  if (o.mode !== undefined && !(typeof o.mode === 'string' && (MODES as readonly string[]).includes(o.mode))) return bad('mode', `give ${MODES.join(' or ')}; the other modes are not available yet`);
+  if (o.mode !== undefined && !(typeof o.mode === 'string' && (MODES as readonly string[]).includes(o.mode))) return bad('mode', `give ${MODES.join(' or ')}; both is not available yet`);
   if (o.limit !== undefined && !(Number.isInteger(o.limit) && (o.limit as number) >= 1 && (o.limit as number) <= MAX_RESULTS)) return bad('limit', `give a whole number from 1 to ${MAX_RESULTS}`);
   if (o.document_id !== undefined && !(typeof o.document_id === 'string' && UUID.test(o.document_id))) return bad('document_id', 'give the identifier of a document');
   const f = o.filters === undefined ? {} : o.filters;
