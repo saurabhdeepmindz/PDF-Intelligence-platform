@@ -22,10 +22,11 @@
  */
 
 
-export type ReviewTarget = 'getReview' | 'editNode' | 'operateNodes';
+export type ReviewTarget = 'listQueue' | 'getReview' | 'editNode' | 'operateNodes';
 const ID = '([^/]+)';
 
 export const REVIEW_ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: ReviewTarget; param?: string; param2?: string }> = [
+  { method: 'GET', pattern: /^\/api\/v1\/reviews\/queue$/, target: 'listQueue' },
   { method: 'GET', pattern: new RegExp(`^/api/v1/reviews/${ID}$`), target: 'getReview', param: 'review_id' },
   { method: 'PATCH', pattern: new RegExp(`^/api/v1/reviews/${ID}/nodes/${ID}$`), target: 'editNode', param: 'review_id', param2: 'node_id' },
   { method: 'POST', pattern: new RegExp(`^/api/v1/reviews/${ID}/node-operations$`), target: 'operateNodes', param: 'review_id' },

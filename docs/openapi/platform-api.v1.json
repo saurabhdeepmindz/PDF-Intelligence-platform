@@ -10778,7 +10778,7 @@
           "Review and publishing"
         ],
         "summary": "List documents waiting for review",
-        "description": "In plain words: list documents waiting for review. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "In plain words: list documents waiting for review. REVIEW QUEUE (S154): lists the reviews of the tenant that wait for a human, oldest first. Query: status (open | in_progress | returned | approved), confidence (0 to 1: only reviews whose lowest confidence is at or below it), limit (1 to 100, default 25) and cursor (meta.next_cursor). Each item gives id (= document_id), document_id, title, version, stale, status, revision, claimed_by, assigned_to, held (true when another reviewer has held it for less than 30 minutes), summary {nodes, flagged, min_confidence, review_required, reason, threshold}, created_at, updated_at; the nodes are not part of the list. data also gives counts {waiting (open and returned), in_progress, done (approved)} for the whole tenant and threshold, the tenant setting below which a section is flagged (the existing structure setting, in percent / 100). On the first page, up to 10 documents with the status Needs Review that have no review yet get their review opened first. Right review:read. 422 for an unknown filter or a damaged cursor; nothing is stored.",
         "x-contract-id": "API-REV-01",
         "x-frd": [
           "FR-093"

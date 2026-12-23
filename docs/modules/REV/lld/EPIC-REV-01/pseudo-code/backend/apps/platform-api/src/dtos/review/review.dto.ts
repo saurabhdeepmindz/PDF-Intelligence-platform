@@ -22,7 +22,7 @@
  */
 
 
-import type { ReviewView } from '@pdf/documents';
+import type { QueueAnswer, ReviewView } from '@pdf/documents';
 
 type Node = ReviewView['row']['nodes'][number];
 const nodeOf = (n: Node): Record<string, unknown> => ({
@@ -33,6 +33,17 @@ const nodeOf = (n: Node): Record<string, unknown> => ({
 });
 
 export const ReviewDto = {
+  /** The answer of the queue: the items (without their nodes), how many wait, are in progress and are done, and the confidence below which a section is flagged. */
+  toQueue(a: QueueAnswer): Record<string, unknown> {
+    return {
+      items: a.items.map(({ item: r, title, stale, held }) => ({
+        id: r.id, document_id: r.documentId, title, version: r.version, stale, status: r.status, revision: r.revision, claimed_by: r.claimedBy, assigned_to: r.assignedTo, held,
+        summary: { nodes: r.summary.nodes, flagged: r.summary.flagged, min_confidence: r.summary.minConfidence, review_required: r.summary.reviewRequired, reason: r.summary.reason, threshold: r.summary.threshold },
+        created_at: r.createdAt.toISOString(), updated_at: r.updatedAt.toISOString(),
+      })),
+      counts: a.counts, threshold: a.threshold,
+    };
+  },
   /** The answer to an operation on the tree: the new revision and the whole tree as it is now. */
   toOperation(r: ReviewView['row'], operation: string, changed: number): Record<string, unknown> {
     return { id: r.id, revision: r.revision, status: r.status, claimed_by: r.claimedBy, updated_at: r.updatedAt.toISOString(), operation, changed, summary: { nodes: r.summary.nodes, flagged: r.summary.flagged, min_confidence: r.summary.minConfidence, review_required: r.summary.reviewRequired, reason: r.summary.reason, threshold: r.summary.threshold }, nodes: r.nodes.map(nodeOf) };

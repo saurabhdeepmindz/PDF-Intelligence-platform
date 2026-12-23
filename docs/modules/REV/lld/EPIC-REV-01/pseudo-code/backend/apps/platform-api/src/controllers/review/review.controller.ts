@@ -22,7 +22,7 @@
  */
 
 
-import type { ReviewEditingService, ReviewNodeOperationsService, ReviewStructureService } from '@pdf/documents';
+import type { ReviewEditingService, ReviewNodeOperationsService, ReviewQueueService, ReviewStructureService } from '@pdf/documents';
 import type { Session } from '../../guards/access.guard';
 import { ReviewDto as Dto } from '../../dtos/review/review.dto';
 import { failureAnswer } from '../../http/api-failure';
@@ -30,7 +30,15 @@ import type { ApiAnswer, ApiCall } from '../../http/api-failure';
 import type { GuardPort } from '../tenancy/tenant-level-configuration.controller';
 
 export class ReviewController {
-  constructor(private readonly guard: GuardPort, private readonly structure: ReviewStructureService, private readonly editing: ReviewEditingService, private readonly operations: ReviewNodeOperationsService) {}
+  constructor(private readonly guard: GuardPort, private readonly structure: ReviewStructureService, private readonly editing: ReviewEditingService, private readonly operations: ReviewNodeOperationsService, private readonly queue: ReviewQueueService) {}
+
+  /** GET /api/v1/reviews/queue (API-REV-01), right review:read. Answers 200 with the items, the counts and meta.next_cursor. */
+  listQueue(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'review:read', async (who) => {
+      const a = await this.queue.queue(who, call.query);
+      return { status: 200, body: { data: Dto.toQueue(a), meta: { next_cursor: a.nextCursor } } };
+    });
+  }
 
   /** GET /api/v1/reviews/{review_id} (API-REV-02), right review:read. Answers 200 with the review and the structure to edit. */
   getReview(call: ApiCall): Promise<ApiAnswer> { return this.run(call, 'review:read', async (who) => ({ status: 200, body: { data: Dto.toReview(await this.structure.getReview(who, call.params)) } })); }

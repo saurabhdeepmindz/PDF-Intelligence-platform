@@ -15,9 +15,9 @@
  * @lld-synced    v0.1
  * @status        built
  *
- * @story    US-REV01-001
- * @ac       AC-REV-01
- * @contract API-REV-02
+ * @story    US-REV01-001, US-REV01-004
+ * @ac       AC-REV-01, AC-REV-16
+ * @contract API-REV-02, API-REV-01
  * @subtask  ST-REV01-001-BE-03
  */
 
@@ -41,7 +41,16 @@ export type NewReviewEvent = Pick<ReviewEventRow, 'actorId' | 'kind' | 'nodeId' 
 /** The draft after a change, written together with its event in one step, only when the review is still at the revision the caller read. */
 export interface ReviewChange { tenantId: string; reviewId: string; expectedRevision: number; nodes: ReviewNode[]; summary: DraftSummary; status: ReviewStatus; claimedBy: string | null; claimedAt: Date | null; event: NewReviewEvent }
 
+/** A review without its nodes: what the queue shows. */
+export type QueueItemRow = Omit<ReviewRow, 'nodes'>;
+/** Which reviews of a tenant to list: by status, by lowest confidence at or below a value, oldest first, `limit` of them after the place given. */
+export interface QueueFilter { status?: ReviewStatus; maxConfidence?: number; limit: number; after?: { at: Date; id: string } }
+
 export interface ReviewsRepository {
+  /** The reviews of this tenant, oldest first, one page (without their nodes). */
+  queue(tenantId: string, f: QueueFilter): Promise<QueueItemRow[]>;
+  /** How many reviews of this tenant are in each status. */
+  counts(tenantId: string): Promise<Record<ReviewStatus, number>>;
   /** The review of this tenant for this document, or nothing (also when it belongs to another tenant). */
   find(tenantId: string, documentId: string): Promise<ReviewRow | undefined>;
   /** Opens the review; when two callers open it at once, the first one wins and both get it. */

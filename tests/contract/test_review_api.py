@@ -190,3 +190,61 @@ def test_TC_REV01_003_S01_hostile_input_other_tenants_and_no_sign_in_change_noth
     assert op(api, a, d, good).status_code == 200
     rows = [x for x in api.as_tenant(a, "GET", "/api/v1/audit/events?limit=100").json()["data"] if x["action"] == "review.nodes_changed"]
     assert len(rows) == 1 and rows[0]["detail"]["operation"] == "add" and "SECRETSECTION" not in str(rows)
+
+
+QUEUE = f"{REVIEWS}/queue"
+
+
+def test_TC_REV01_004_C01_the_queue_lists_the_opened_reviews_oldest_first_with_the_counts_and_the_threshold(api):
+    t = api.make_tenant()["id"]
+    assert api.as_tenant(t, "GET", QUEUE).json()["data"]["items"] == []
+    d1, _, fees = opened(api, t)
+    d2 = make(api, t, content=H1)
+    assert api.as_tenant(t, "GET", f"{REVIEWS}/{d2}").status_code == 200
+    r = api.as_tenant(t, "GET", QUEUE)
+    assert r.status_code == 200, r.text
+    data = r.json()["data"]
+    assert [i["id"] for i in data["items"]] == [d1, d2] and r.json()["meta"]["next_cursor"] is None
+    first = data["items"][0]
+    assert first["document_id"] == d1 and first["title"] and first["status"] == "open" and first["held"] is False and first["stale"] is False and first["summary"]["nodes"] >= 2 and "nodes" not in first
+    assert data["counts"] == {"waiting": 2, "in_progress": 0, "done": 0} and 0 < data["threshold"] <= 1
+    assert api.as_tenant(t, "PATCH", f"{REVIEWS}/{d1}/nodes/{fees['id']}", {"base_revision": 1, "title": "Charges"}).status_code == 200
+    data = api.as_tenant(t, "GET", QUEUE).json()["data"]
+    assert data["counts"] == {"waiting": 1, "in_progress": 1, "done": 0}
+    assert [i["status"] for i in data["items"]] == ["in_progress", "open"] and data["items"][0]["claimed_by"]
+
+
+def test_TC_REV01_004_C02_the_queue_is_filtered_by_status_and_confidence_and_paged(api):
+    t = api.make_tenant()["id"]
+    ids = []
+    for _ in range(3):
+        d = make(api, t, content=H1)
+        assert api.as_tenant(t, "GET", f"{REVIEWS}/{d}").status_code == 200
+        ids.append(d)
+    node = api.as_tenant(t, "GET", f"{REVIEWS}/{ids[1]}").json()["data"]["nodes"][0]["id"]
+    assert api.as_tenant(t, "PATCH", f"{REVIEWS}/{ids[1]}/nodes/{node}", {"base_revision": 1, "text": "Changed."}).status_code == 200
+    assert [i["id"] for i in api.as_tenant(t, "GET", f"{QUEUE}?status=in_progress").json()["data"]["items"]] == [ids[1]]
+    assert api.as_tenant(t, "GET", f"{QUEUE}?status=approved").json()["data"]["items"] == []
+    assert len(api.as_tenant(t, "GET", f"{QUEUE}?confidence=1").json()["data"]["items"]) == 3
+    assert api.as_tenant(t, "GET", f"{QUEUE}?confidence=0").json()["data"]["items"] == []
+    seen, cursor = [], None
+    for _ in range(4):
+        r = api.as_tenant(t, "GET", f"{QUEUE}?limit=2" + (f"&cursor={cursor}" if cursor else ""))
+        assert r.status_code == 200, r.text
+        seen += [i["id"] for i in r.json()["data"]["items"]]
+        cursor = r.json()["meta"]["next_cursor"]
+        if not cursor:
+            break
+    assert seen == ids
+
+
+def test_TC_REV01_004_S01_other_tenants_bad_filters_and_no_sign_in(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    d, _, _ = opened(api, a)
+    assert api.as_tenant(b, "GET", QUEUE).json()["data"]["items"] == []
+    assert api.as_tenant(b, "GET", QUEUE).json()["data"]["counts"] == {"waiting": 0, "in_progress": 0, "done": 0}
+    for q in ("status=done", "confidence=2", "confidence=abc", "limit=0", "limit=101", "limit=x", "cursor=garbage", "sort=x", f"tenant_id={b}", "status=open&status=x"):
+        assert_error(api.as_tenant(a, "GET", f"{QUEUE}?{q}"), 422, "VALIDATION_FAILED")
+    assert_error(api.call("GET", QUEUE, None), 401, "UNAUTHENTICATED")
+    assert_error(api.as_admin("GET", QUEUE), 403, "PERMISSION_DENIED")
+    assert [i["id"] for i in api.as_tenant(a, "GET", QUEUE).json()["data"]["items"]] == [d]

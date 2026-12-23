@@ -17,7 +17,7 @@
 
 
 import { randomUUID } from 'node:crypto';
-import type { NewReview, ReviewChange, ReviewEventRow, ReviewRow, ReviewsRepository } from '../repositories/document-reviews';
+import type { QueueFilter, QueueItemRow, ReviewStatus, NewReview, ReviewChange, ReviewEventRow, ReviewRow, ReviewsRepository } from '../repositories/document-reviews';
 
 export class InMemoryReviews implements ReviewsRepository {
   readonly store = new Map<string, ReviewRow>();
@@ -26,6 +26,21 @@ export class InMemoryReviews implements ReviewsRepository {
   async find(tenantId: string, documentId: string): Promise<ReviewRow | undefined> {
     const r = this.store.get(documentId);
     return r && r.tenantId === tenantId ? r : undefined;
+  }
+
+  async queue(tenantId: string, f: QueueFilter): Promise<QueueItemRow[]> {
+    const rows = [...this.store.values()].filter((r) => r.tenantId === tenantId && (!f.status || r.status === f.status)
+      && (f.maxConfidence === undefined || (r.summary.minConfidence !== null && r.summary.minConfidence <= f.maxConfidence)))
+      .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || (a.id < b.id ? -1 : 1));
+    const after = f.after;
+    const rest = after ? rows.filter((r) => r.createdAt.getTime() > after.at.getTime() || (r.createdAt.getTime() === after.at.getTime() && r.id > after.id)) : rows;
+    return rest.slice(0, f.limit).map(({ nodes: _nodes, ...item }) => item);
+  }
+
+  async counts(tenantId: string): Promise<Record<ReviewStatus, number>> {
+    const out: Record<ReviewStatus, number> = { open: 0, in_progress: 0, returned: 0, approved: 0 };
+    for (const r of this.store.values()) if (r.tenantId === tenantId) out[r.status] += 1;
+    return out;
   }
 
   async open(n: NewReview): Promise<{ row: ReviewRow; created: boolean }> {

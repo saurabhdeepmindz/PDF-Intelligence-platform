@@ -62,7 +62,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | US-REV01-001 | `reviews`, `approvals` | `document_reviews` (opened on first read) | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-002 | `document_reviews` | `document_reviews`, `review_events` (the change and its record in one transaction) | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-003 | `document_reviews` | `document_reviews`, `review_events` (the change and its record in one transaction) | Every row carries the tenant identifier; changes in one transaction |
-| US-REV01-004 | `reviews`, `approvals` | none | Every row carries the tenant identifier; changes in one transaction |
+| US-REV01-004 | `document_reviews` | none | Every row carries the tenant identifier; the queue reads without the nodes |
 | US-REV01-005 | `reviews`, `approvals` | `reviews`, `approvals` | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-006 | `reviews`, `approvals` | none | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-007 | `reviews`, `approvals` | `reviews`, `approvals` | Every row carries the tenant identifier; changes in one transaction |
@@ -488,3 +488,13 @@ Story US-REV01-003 added the operations on the tree.
 | review/node-operation-request | Reads and checks the body of an operation | AC-REV-10, AC-SEC-REV-02 |
 | review/node-operations | Adds, removes, restores, moves, merges and splits; renumbers; keeps the source links | AC-REV-10, AC-REV-11, AC-REV-12, AC-REV-13, AC-REV-14 |
 | services/review-node-operations | Checks revision, holding and approval; saves the tree and its record together | AC-REV-10, AC-REV-14 |
+
+### 6.4.1 Release R66, Sprint S154; 14 Dec 2026
+
+Story US-REV01-004 added the review queue.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| review/review-queue-request | Reads the query and the cursor of the queue | AC-REV-17, AC-SEC-REV-02 |
+| services/review-queue | Lists the reviews of the tenant, counts them, shows holds, opens the review of waiting documents | AC-REV-16, AC-REV-17, AC-REV-18, AC-REV-19, AC-REV-20 |
+| repositories/document-reviews | queue() and counts() read reviews without their nodes | AC-REV-16, AC-REV-19 |

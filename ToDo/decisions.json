@@ -4564,6 +4564,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-327",
+   "kind": "decision",
+   "title": "S154 = US-REV01-004: queue order, the meaning of waiting and done, the 30 minute hold and the threshold from the structure setting stay Suggested",
+   "detail": "KCHSL to confirm how the queue is ordered and counted, and whether items are assigned to named reviewers",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "REV",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

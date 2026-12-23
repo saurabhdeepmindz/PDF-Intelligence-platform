@@ -83,6 +83,30 @@ describeWithDatabase('PrismaReviewsRepository', () => {
     expect(await repo.find(t1, randomUUID())).toBeUndefined();
   });
 
+  it('lists the reviews of a tenant oldest first by status and lowest confidence, one page at a time, and counts them (AC-REV-16, AC-REV-17, AC-REV-19)', async () => {
+    const ids: string[] = [];
+    for (const [n, min] of [[30, 0.3], [31, 0.9], [32, 0.5]] as const) {
+      const d = await docs.save(doc(t1, n));
+      await repo.open({ id: d.id, tenantId: t1, documentId: d.id, version: 1, structureVersion: null, nodes: [node], summary: { ...summary, minConfidence: min }, openedBy: actor });
+      ids.push(d.id);
+    }
+    await db.documentReview.updateMany({ where: { id: ids[1] }, data: { status: 'approved' } });
+    const mine = (rows: { id: string }[]) => rows.map((r) => r.id).filter((i) => ids.includes(i));
+    expect(mine(await repo.queue(t1, { limit: 100 }))).toEqual(ids);
+    expect(mine(await repo.queue(t1, { limit: 100, status: 'approved' }))).toEqual([ids[1]]);
+    expect(mine(await repo.queue(t1, { limit: 100, maxConfidence: 0.5 }))).toEqual([ids[0], ids[2]]);
+    const page = await repo.queue(t1, { limit: 100 });
+    const at = page.findIndex((r) => r.id === ids[0]);
+    const next = await repo.queue(t1, { limit: 1, after: { at: page[at].createdAt, id: page[at].id } });
+    expect(next).toHaveLength(1);
+    expect(next[0].id).toBe(page[at + 1].id);
+    expect('nodes' in page[0]).toBe(false);
+    const counts = await repo.counts(t1);
+    expect(counts.approved).toBeGreaterThanOrEqual(1);
+    expect(await repo.queue(t2, { limit: 100 })).toEqual([]);
+    expect(await repo.counts(t2)).toEqual({ open: 0, in_progress: 0, returned: 0, approved: 0 });
+  });
+
   const change = (tenantId: string, id: string, expectedRevision: number, title: string) => ({ tenantId, reviewId: id, expectedRevision, nodes: [{ ...node, title, edited: true }], summary, status: 'in_progress' as const, claimedBy: actor, claimedAt: new Date(), event: { actorId: actor, kind: 'edit_node' as const, nodeId: 's1', before: { title: 'Fees' }, after: { title } } });
   const openFor = async (n: number) => { const d = await docs.save(doc(t1, n)); await repo.open({ id: d.id, tenantId: t1, documentId: d.id, version: 1, structureVersion: null, nodes: [node], summary, openedBy: actor }); return d.id; };
 

@@ -23,7 +23,7 @@
 
 
 import type { Prisma, PrismaClient } from '@pdf/db';
-import type { ReviewRow, ReviewsRepository, NewReview, ReviewChange } from './contract';
+import type { ReviewRow, ReviewsRepository, NewReview, ReviewChange, QueueFilter, QueueItemRow, ReviewStatus } from './contract';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 type Data = Omit<ReviewRow, 'nodes' | 'summary' | 'status'> & { nodes: unknown; summary: unknown; status: string };
@@ -36,6 +36,21 @@ export class PrismaReviewsRepository implements ReviewsRepository {
     if (!UUID.test(documentId)) return undefined;
     const r = await this.db.documentReview.findFirst({ where: { id: documentId, tenantId } });
     return r ? rowOf(r) : undefined;
+  }
+
+  async queue(tenantId: string, f: QueueFilter): Promise<QueueItemRow[]> {
+    const where: Prisma.DocumentReviewWhereInput = { tenantId };
+    if (f.status) where.status = f.status;
+    if (f.maxConfidence !== undefined) where.summary = { path: ['minConfidence'], lte: f.maxConfidence };
+    if (f.after) where.OR = [{ createdAt: { gt: f.after.at } }, { createdAt: f.after.at, id: { gt: f.after.id } }];
+    const rows = await this.db.documentReview.findMany({ where, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }], take: f.limit, select: { id: true, tenantId: true, documentId: true, version: true, structureVersion: true, status: true, revision: true, summary: true, openedBy: true, claimedBy: true, claimedAt: true, assignedTo: true, createdAt: true, updatedAt: true } });
+    return rows.map((r) => ({ ...r, status: r.status as ReviewStatus, summary: r.summary as unknown as QueueItemRow['summary'] }));
+  }
+
+  async counts(tenantId: string): Promise<Record<ReviewStatus, number>> {
+    const out: Record<ReviewStatus, number> = { open: 0, in_progress: 0, returned: 0, approved: 0 };
+    for (const g of await this.db.documentReview.groupBy({ by: ['status'], where: { tenantId }, _count: { _all: true } })) if (g.status in out) out[g.status as ReviewStatus] = g._count._all;
+    return out;
   }
 
   async open(row: NewReview): Promise<{ row: ReviewRow; created: boolean }> {
