@@ -256,7 +256,7 @@
      "Opaque value from meta.next_cursor of the previous page."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. Body: the standard envelope with data = {review_id, items [{seq, kind, actor_id, node_id, before, after, undo_of, undone, at}]} and meta.next_cursor.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -279,7 +279,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it. S156 (R66): history: query limit, cursor; answers {review_id, items [{seq, kind, actor_id, node_id, before, after, undo_of, undone, at}]} and meta.next_cursor. Suggested for KCHSL: newest first, the right review:read for reading, undo as an operation of API-REV-04 (the contract has no separate undo route), an undo only when no later change touched the same sections, an undo cannot be undone (the change is made again instead).",
    "internal": true
   },
   {
@@ -335,7 +335,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it. S153 (R66): operations on the tree: body {base_revision, operation, ...}; answers {id, revision, status, claimed_by, updated_at, operation, changed, summary, nodes}. Suggested for KCHSL: renumbering of numbered sections by their place, merge only between sections of the same parent, a split keeps the link to the whole source region of the old section, the limit of 2000 sections.",
+   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it. S153 (R66): operations on the tree: body {base_revision, operation, ...}; answers {id, revision, status, claimed_by, updated_at, operation, changed, summary, nodes}. Suggested for KCHSL: renumbering of numbered sections by their place, merge only between sections of the same parent, a split keeps the link to the whole source region of the old section, the limit of 2000 sections. S156 (R66): the operation undo with seq inside this contract (see API-REV-06).",
    "internal": true
   },
   {

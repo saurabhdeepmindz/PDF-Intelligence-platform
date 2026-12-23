@@ -62,6 +62,18 @@ export class InMemoryReviews implements ReviewsRepository {
     return next;
   }
 
+  async history(tenantId: string, reviewId: string, f: { limit: number; before?: number }): Promise<ReviewEventRow[]> {
+    return this.events.filter((e) => e.tenantId === tenantId && e.reviewId === reviewId && (f.before === undefined || e.seq < f.before)).sort((a, b) => b.seq - a.seq).slice(0, f.limit);
+  }
+
+  async eventAt(tenantId: string, reviewId: string, seq: number): Promise<ReviewEventRow | undefined> {
+    return this.events.find((e) => e.tenantId === tenantId && e.reviewId === reviewId && e.seq === seq);
+  }
+
+  async undone(tenantId: string, reviewId: string): Promise<number[]> {
+    return this.events.filter((e) => e.tenantId === tenantId && e.reviewId === reviewId && e.undoOf !== null).map((e) => e.undoOf as number);
+  }
+
   async approvals(tenantId: string, reviewId: string): Promise<ReviewApprovalRow[]> {
     return this.decisions.filter((d) => d.tenantId === tenantId && d.reviewId === reviewId);
   }

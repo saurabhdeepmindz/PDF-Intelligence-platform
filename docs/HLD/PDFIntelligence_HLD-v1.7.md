@@ -2495,6 +2495,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-326 | Pending | S153 = US-REV01-003: renumbering by place, merge within one parent and a split that keeps the whole source region stay Suggested | Product owner |
 | DEC-327 | Pending | S154 = US-REV01-004: queue order, the meaning of waiting and done, the 30 minute hold and the threshold from the structure setting stay Suggested | Product owner |
 | DEC-328 | Pending | S155 = US-REV01-005: 1 to 3 approval levels per tenant, a different approver at each level and a restart after an edit or a return stay Suggested | Product owner |
+| DEC-329 | Pending | S156 = US-REV01-006: undo as an operation of API-REV-04, only when no later change touched the same sections, stays Suggested | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

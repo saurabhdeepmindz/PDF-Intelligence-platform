@@ -23,11 +23,13 @@
 
 
 import type { Prisma, PrismaClient } from '@pdf/db';
-import type { ReviewRow, ReviewsRepository, NewReview, ReviewChange, QueueFilter, QueueItemRow, ReviewStatus, ReviewApprovalRow } from './contract';
+import type { ReviewRow, ReviewsRepository, NewReview, ReviewChange, QueueFilter, QueueItemRow, ReviewStatus, ReviewApprovalRow, ReviewEventRow } from './contract';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 type Data = Omit<ReviewRow, 'nodes' | 'summary' | 'status'> & { nodes: unknown; summary: unknown; status: string };
 const rowOf = (r: Data): ReviewRow => ({ ...r, status: r.status as ReviewRow['status'], nodes: r.nodes as ReviewRow['nodes'], summary: r.summary as ReviewRow['summary'] });
+
+const eventOf = (r: { id: string; tenantId: string; reviewId: string; seq: number; actorId: string; kind: string; nodeId: string | null; before: unknown; after: unknown; undoOf: number | null; at: Date }): ReviewEventRow => ({ ...r, kind: r.kind as ReviewEventRow['kind'], before: r.before as Record<string, unknown>, after: r.after as Record<string, unknown> });
 
 export class PrismaReviewsRepository implements ReviewsRepository {
   constructor(private readonly db: PrismaClient) {}
@@ -45,6 +47,24 @@ export class PrismaReviewsRepository implements ReviewsRepository {
     if (f.after) where.OR = [{ createdAt: { gt: f.after.at } }, { createdAt: f.after.at, id: { gt: f.after.id } }];
     const rows = await this.db.documentReview.findMany({ where, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }], take: f.limit, select: { id: true, tenantId: true, documentId: true, version: true, structureVersion: true, status: true, revision: true, summary: true, openedBy: true, claimedBy: true, claimedAt: true, assignedTo: true, approvalLevel: true, createdAt: true, updatedAt: true } });
     return rows.map((r) => ({ ...r, status: r.status as ReviewStatus, summary: r.summary as unknown as QueueItemRow['summary'] }));
+  }
+
+  async history(tenantId: string, reviewId: string, f: { limit: number; before?: number }): Promise<ReviewEventRow[]> {
+    if (!UUID.test(reviewId)) return [];
+    const rows = await this.db.reviewEvent.findMany({ where: { tenantId, reviewId, ...(f.before !== undefined ? { seq: { lt: f.before } } : {}) }, orderBy: { seq: 'desc' }, take: f.limit });
+    return rows.map(eventOf);
+  }
+
+  async eventAt(tenantId: string, reviewId: string, seq: number): Promise<ReviewEventRow | undefined> {
+    if (!UUID.test(reviewId)) return undefined;
+    const r = await this.db.reviewEvent.findFirst({ where: { tenantId, reviewId, seq } });
+    return r ? eventOf(r) : undefined;
+  }
+
+  async undone(tenantId: string, reviewId: string): Promise<number[]> {
+    if (!UUID.test(reviewId)) return [];
+    const rows = await this.db.reviewEvent.findMany({ where: { tenantId, reviewId, undoOf: { not: null } }, select: { undoOf: true } });
+    return rows.map((r) => r.undoOf as number);
   }
 
   async approvals(tenantId: string, reviewId: string): Promise<ReviewApprovalRow[]> {

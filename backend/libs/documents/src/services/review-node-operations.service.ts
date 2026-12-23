@@ -26,6 +26,7 @@ import type { AuditPort, Caller } from '@pdf/tenancy';
 import type { DraftSummary, ReviewNode } from '../review/draft';
 import { nodeOperationRequest } from '../review/node-operation-request';
 import { applyOperation } from '../review/node-operations';
+import { undoChange } from '../review/undo';
 import type { ReviewRow, ReviewsRepository } from '../repositories/document-reviews';
 import type { DocumentRow } from '../repositories/single-file-upload';
 import { heldByAnother, ownReview } from './review-access';
@@ -67,6 +68,7 @@ export class ReviewNodeOperationsService {
     const now = this.now();
     if (heldByAnother(row, caller, now)) throw Object.assign(new Error('REVIEW_CLAIMED'), { hint: `It is being edited by ${row.claimedBy}.` });
     if (row.revision !== q.baseRevision) throw Object.assign(new Error('REVIEW_CHANGED'), { hint: `The review is now at revision ${row.revision}; read it again.` });
+    if (q.operation === 'undo') return this.undo(caller, row, q.seq as number, now);
     const done = applyOperation(row.nodes, q);
     const was = new Map(row.nodes.map((n) => [n.id, n]));
     const now2 = new Map(done.nodes.map((n) => [n.id, n]));
@@ -80,5 +82,22 @@ export class ReviewNodeOperationsService {
     if (!saved) throw Object.assign(new Error('REVIEW_CHANGED'), { hint: 'The review was changed by someone else; read it again.' });
     await this.audit.write({ actorId: caller.userId, action: 'review.nodes_changed', tenantId: caller.tenantId, result: 'success', targetId: row.id, detail: { operation: q.operation, node_id: done.primary || null, nodes_changed: done.changed.length, revision: saved.revision } });
     return { row: saved, operation: q.operation, changed: done.changed.length };
+  }
+
+  /** Puts back what one recorded change touched, and records the undo as a change of its own. */
+  private async undo(caller: Caller, row: ReviewRow, seq: number, now: Date): Promise<{ row: ReviewRow; operation: string; changed: number }> {
+    const ev = await this.reviews.eventAt(caller.tenantId, row.id, seq);
+    if (!ev) throw new Error('EVENT_NOT_FOUND');
+    if (ev.kind !== 'edit_node' && ev.kind !== 'node_operation') throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'seq', problem: 'only an edit or a change of the tree can be undone' }] });
+    if ((await this.reviews.undone(caller.tenantId, row.id)).includes(seq)) throw Object.assign(new Error('UNDO_BLOCKED'), { hint: 'This change was already undone.' });
+    const u = undoChange(row.nodes, ev);
+    const saved = await this.reviews.change({
+      tenantId: caller.tenantId, reviewId: row.id, expectedRevision: row.revision, nodes: u.nodes, summary: summaryOf(row.summary, u.nodes), status: row.status === 'open' || row.status === 'returned' ? 'in_progress' : row.status,
+      claimedBy: caller.userId, claimedAt: now, ...(row.approvalLevel > 0 ? { approvalLevel: 0 } : {}),
+      event: { actorId: caller.userId, kind: 'undo', nodeId: ev.nodeId, before: { operation: 'undo', seq, nodes: u.before }, after: { operation: 'undo', seq, nodes: u.after }, undoOf: seq },
+    });
+    if (!saved) throw Object.assign(new Error('REVIEW_CHANGED'), { hint: 'The review was changed by someone else; read it again.' });
+    await this.audit.write({ actorId: caller.userId, action: 'review.change_undone', tenantId: caller.tenantId, result: 'success', targetId: row.id, detail: { undo_of: seq, nodes_changed: u.changed.length, revision: saved.revision } });
+    return { row: saved, operation: 'undo', changed: u.changed.length };
   }
 }

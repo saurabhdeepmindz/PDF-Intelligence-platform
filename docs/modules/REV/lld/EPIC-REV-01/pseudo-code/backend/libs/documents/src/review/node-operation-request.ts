@@ -25,7 +25,7 @@
 import type { Problem } from '../insights/type-definitions';
 import { NODE_ID } from './node-edit-request';
 
-export const OPERATIONS = ['add', 'remove', 'restore', 'move', 'merge', 'split'] as const;
+export const OPERATIONS = ['add', 'remove', 'restore', 'move', 'merge', 'split', 'undo'] as const;
 export type OperationName = (typeof OPERATIONS)[number];
 export interface NodeOperation {
   baseRevision: number; operation: OperationName;
@@ -35,9 +35,11 @@ export interface NodeOperation {
   /** add and move: the sibling after which the node goes (null for the first place); undefined means the last place. */
   afterId?: string | null;
   number?: string | null; title?: string; text?: string; at?: number;
+  /** undo: the revision made by the change to undo (the seq of its entry in the history). */
+  seq?: number;
 }
 const ALLOWED: Record<OperationName, readonly string[]> = {
-  add: ['parent_id', 'after_id', 'number', 'title', 'text'], remove: ['node_id'], restore: ['node_id'], move: ['node_id', 'parent_id', 'after_id'], merge: ['node_id', 'into_id'], split: ['node_id', 'at', 'title', 'number'],
+  add: ['parent_id', 'after_id', 'number', 'title', 'text'], remove: ['node_id'], restore: ['node_id'], move: ['node_id', 'parent_id', 'after_id'], merge: ['node_id', 'into_id'], split: ['node_id', 'at', 'title', 'number'], undo: ['seq'],
 };
 const bad = (field: string, problem: string): Problem[] => [{ field, problem }];
 const id = (v: unknown): v is string => typeof v === 'string' && NODE_ID.test(v);
@@ -60,7 +62,8 @@ export function nodeOperationRequest(input: unknown): NodeOperation | Problem[] 
   if (o.number !== undefined) { if (o.number !== null && (typeof o.number !== 'string' || o.number.trim().length === 0 || o.number.length > 40 || /[\u0000-\u001f\u007f]/.test(o.number))) return bad('number', 'give a number of 1 to 40 characters, or null'); out.number = o.number === null ? null : o.number.trim(); }
   if (o.text !== undefined) { if (typeof o.text !== 'string' || o.text.length > 200000 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(o.text)) return bad('text', 'give the text (up to 200000 characters, no control characters)'); out.text = o.text; }
   if (o.at !== undefined) { if (typeof o.at !== 'number' || !Number.isInteger(o.at) || o.at < 1 || o.at > 200000) return bad('at', 'give the place in the text where it is split (a whole number from 1)'); out.at = o.at; }
-  const need: Record<OperationName, string[]> = { add: ['title'], remove: ['node_id'], restore: ['node_id'], move: ['node_id'], merge: ['node_id', 'into_id'], split: ['node_id', 'at', 'title'] };
+  if (o.seq !== undefined) { if (typeof o.seq !== 'number' || !Number.isInteger(o.seq) || o.seq < 2 || o.seq > 1000000) return bad('seq', 'give the revision made by the change to undo (a whole number from 2)'); out.seq = o.seq; }
+  const need: Record<OperationName, string[]> = { add: ['title'], remove: ['node_id'], restore: ['node_id'], move: ['node_id'], merge: ['node_id', 'into_id'], split: ['node_id', 'at', 'title'], undo: ['seq'] };
   const have = (f: string): boolean => o[f] !== undefined;
   const missing = need[name].find((f) => !have(f));
   return missing ? bad(missing, `the operation ${name} needs this field`) : out;

@@ -22,7 +22,7 @@
  */
 
 
-export type ReviewTarget = 'listQueue' | 'approveReview' | 'rejectReview' | 'getReview' | 'editNode' | 'operateNodes';
+export type ReviewTarget = 'listQueue' | 'getHistory' | 'approveReview' | 'rejectReview' | 'getReview' | 'editNode' | 'operateNodes';
 const ID = '([^/]+)';
 
 export const REVIEW_ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: ReviewTarget; param?: string; param2?: string }> = [
@@ -30,6 +30,7 @@ export const REVIEW_ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; tar
   { method: 'GET', pattern: new RegExp(`^/api/v1/reviews/${ID}$`), target: 'getReview', param: 'review_id' },
   { method: 'PATCH', pattern: new RegExp(`^/api/v1/reviews/${ID}/nodes/${ID}$`), target: 'editNode', param: 'review_id', param2: 'node_id' },
   { method: 'POST', pattern: new RegExp(`^/api/v1/reviews/${ID}/node-operations$`), target: 'operateNodes', param: 'review_id' },
+  { method: 'GET', pattern: new RegExp(`^/api/v1/reviews/${ID}/history$`), target: 'getHistory', param: 'review_id' },
   { method: 'POST', pattern: new RegExp(`^/api/v1/reviews/${ID}/approve$`), target: 'approveReview', param: 'review_id' },
   { method: 'POST', pattern: new RegExp(`^/api/v1/reviews/${ID}/reject$`), target: 'rejectReview', param: 'review_id' },
 ];

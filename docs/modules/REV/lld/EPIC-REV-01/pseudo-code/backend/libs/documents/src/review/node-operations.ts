@@ -39,7 +39,7 @@ function subtree(nodes: readonly ReviewNode[], rootId: string): ReviewNode[] {
   return out;
 }
 /** Puts the nodes in reading order (each parent before its children, siblings by their place), gives each its level and order. */
-function arranged(nodes: ReviewNode[], sibling: Map<string, number>): ReviewNode[] {
+export function arranged(nodes: ReviewNode[], sibling: Map<string, number>): ReviewNode[] {
   const out: ReviewNode[] = [];
   const walk = (parent: string | null, level: number): void => {
     const kids = nodes.filter((n) => n.parentId === parent).sort((a, b) => (sibling.get(a.id) ?? 0) - (sibling.get(b.id) ?? 0));
@@ -82,6 +82,7 @@ export function applyOperation(before: readonly ReviewNode[], op: NodeOperation)
     const hi = prev + 1 < kids.length ? (sibling.get(kids[prev + 1].id) ?? 0) : lo + 4;
     sibling.set(n.id, lo + (hi - lo) / 2);
   };
+  if (op.operation === 'undo') fail('VALIDATION_FAILED', 'an undo is not a change of the tree');
   let primary = op.nodeId ?? '';
   if (op.operation === 'add') {
     if (nodes.length >= MAX_NODES) fail('VALIDATION_FAILED', `a review holds at most ${MAX_NODES} sections`);

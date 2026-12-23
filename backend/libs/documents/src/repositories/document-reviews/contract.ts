@@ -36,7 +36,7 @@ export interface ReviewRow {
 }
 export type NewReview = Pick<ReviewRow, 'id' | 'tenantId' | 'documentId' | 'version' | 'structureVersion' | 'nodes' | 'summary' | 'openedBy'>;
 
-export type EventKind = 'edit_node' | 'node_operation' | 'approve' | 'return';
+export type EventKind = 'edit_node' | 'node_operation' | 'approve' | 'return' | 'undo';
 /** One decision of an approver: the level, approved or returned, who, the reason (for a return) and the revision it was given on. */
 export interface ReviewApprovalRow { id: string; tenantId: string; reviewId: string; level: number; decision: 'approved' | 'returned'; actorId: string; reason: string | null; revision: number; at: Date }
 export type NewApproval = Pick<ReviewApprovalRow, 'level' | 'decision' | 'actorId' | 'reason'>;
@@ -58,6 +58,12 @@ export interface QueueFilter { status?: ReviewStatus; maxConfidence?: number; li
 export interface ReviewsRepository {
   /** The reviews of this tenant, oldest first, one page (without their nodes). */
   queue(tenantId: string, f: QueueFilter): Promise<QueueItemRow[]>;
+  /** The changes of a review, newest first: `limit` of them with a revision below `before`. */
+  history(tenantId: string, reviewId: string, f: { limit: number; before?: number }): Promise<ReviewEventRow[]>;
+  /** One change of a review, by its revision. */
+  eventAt(tenantId: string, reviewId: string, seq: number): Promise<ReviewEventRow | undefined>;
+  /** The revisions of the changes that were undone. */
+  undone(tenantId: string, reviewId: string): Promise<number[]>;
   /** The decisions of the approvers of a review, oldest first. */
   approvals(tenantId: string, reviewId: string): Promise<ReviewApprovalRow[]>;
   /** How many reviews of this tenant are in each status. */

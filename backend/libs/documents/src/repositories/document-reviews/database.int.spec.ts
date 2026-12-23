@@ -160,4 +160,19 @@ describeWithDatabase('PrismaReviewsRepository', () => {
     expect(await repo.approvals(t2, id)).toEqual([]);
     expect(await repo.approvals(t1, 'bad')).toEqual([]);
   });
+  it('gives the changes newest first, one page at a time, one change by its revision, and the revisions that were undone (AC-REV-26, AC-REV-28)', async () => {
+    const id = await openFor(50);
+    await repo.change(change(t1, id, 1, 'a'));
+    await repo.change(change(t1, id, 2, 'b'));
+    await repo.change({ ...change(t1, id, 3, 'c'), event: { actorId: actor, kind: 'undo', nodeId: 's1', before: {}, after: {}, undoOf: 2 } });
+    expect((await repo.history(t1, id, { limit: 10 })).map((e) => [e.seq, e.kind, e.undoOf])).toEqual([[4, 'undo', 2], [3, 'edit_node', null], [2, 'edit_node', null]]);
+    expect((await repo.history(t1, id, { limit: 1, before: 4 })).map((e) => e.seq)).toEqual([3]);
+    expect((await repo.eventAt(t1, id, 3))!.after).toEqual({ title: 'b' });
+    expect(await repo.eventAt(t1, id, 99)).toBeUndefined();
+    expect(await repo.undone(t1, id)).toEqual([2]);
+    expect(await repo.history(t2, id, { limit: 10 })).toEqual([]);
+    expect(await repo.eventAt(t2, id, 3)).toBeUndefined();
+    expect(await repo.undone(t2, id)).toEqual([]);
+    expect(await repo.history(t1, 'bad', { limit: 10 })).toEqual([]);
+  });
 });

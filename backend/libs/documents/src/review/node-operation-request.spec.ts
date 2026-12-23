@@ -54,4 +54,8 @@ describe('nodeOperationRequest (US-REV01-003)', () => {
       expect(field(nodeOperationRequest({ ...R, operation: op, ...base, [k]: v }))).toBe(k);
     }
   });
+  it('reads an undo with the revision of the change and refuses anything else (US-REV01-006)', () => {
+    expect(nodeOperationRequest({ base_revision: 4, operation: 'undo', seq: 3 })).toEqual({ baseRevision: 4, operation: 'undo', seq: 3 });
+    for (const [body, field] of [[{ base_revision: 4, operation: 'undo' }, 'seq'], [{ base_revision: 4, operation: 'undo', seq: 1 }, 'seq'], [{ base_revision: 4, operation: 'undo', seq: '3' }, 'seq'], [{ base_revision: 4, operation: 'undo', seq: 3, node_id: 'a' }, 'node_id'], [{ base_revision: 4, operation: 'remove', node_id: 'a', seq: 3 }, 'seq']] as const) expect(nodeOperationRequest(body)).toEqual([{ field, problem: expect.any(String) }]);
+  });
 });

@@ -22,7 +22,7 @@
  */
 
 
-import type { ApprovalAnswer, QueueAnswer, ReviewView } from '@pdf/documents';
+import type { HistoryAnswer, ApprovalAnswer, QueueAnswer, ReviewView } from '@pdf/documents';
 
 type Node = ReviewView['row']['nodes'][number];
 const nodeOf = (n: Node): Record<string, unknown> => ({
@@ -33,6 +33,10 @@ const nodeOf = (n: Node): Record<string, unknown> => ({
 });
 
 export const ReviewDto = {
+  /** The answer of the history: each change with who, what (before and after), when and whether it was undone; newest first. */
+  toHistory(a: HistoryAnswer): Record<string, unknown> {
+    return { review_id: a.reviewId, items: a.items.map(({ event: e, undone }) => ({ seq: e.seq, kind: e.kind, actor_id: e.actorId, node_id: e.nodeId, before: e.before, after: e.after, undo_of: e.undoOf, undone, at: e.at.toISOString() })) };
+  },
   /** The answer to an approval or a return: the status, the level reached of the levels needed, and every decision so far. */
   toApproval(a: ApprovalAnswer): Record<string, unknown> {
     const r = a.row;

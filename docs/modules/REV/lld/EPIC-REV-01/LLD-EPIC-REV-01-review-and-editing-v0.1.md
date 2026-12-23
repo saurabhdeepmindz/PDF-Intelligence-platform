@@ -64,7 +64,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | US-REV01-003 | `document_reviews` | `document_reviews`, `review_events` (the change and its record in one transaction) | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-004 | `document_reviews` | none | Every row carries the tenant identifier; the queue reads without the nodes |
 | US-REV01-005 | `document_reviews`, `review_approvals`, `review_events` | `document_reviews`, `review_approvals`, `review_events` | Every row carries the tenant identifier; changes in one transaction |
-| US-REV01-006 | `reviews`, `approvals` | none | Every row carries the tenant identifier; changes in one transaction |
+| US-REV01-006 | `review_events` | none | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-007 | `reviews`, `approvals` | `reviews`, `approvals` | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-008 | `reviews`, `approvals` | `reviews`, `approvals` | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-009 | test data only | test data only | Seed and reset scripts of the project |
@@ -508,3 +508,13 @@ Story US-REV01-005 added the approval workflow.
 | review/approval-request | Reads the body of an approval and of a return | AC-REV-23, AC-SEC-REV-02 |
 | services/review-approval | Gives the next level, refuses the same approver twice, closes the review at the last level, sends back with a reason | AC-REV-21, AC-REV-22, AC-REV-23, AC-REV-24, AC-REV-25 |
 | repositories/document-reviews | approvals() and the decision saved together with the change | AC-REV-25 |
+
+### 6.6.1 Release R66, Sprint S156; 14 Dec 2026
+
+Story US-REV01-006 added the change history and the undo.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| review/history-request | Reads the query of the history | AC-REV-28, AC-SEC-REV-02 |
+| review/undo | Puts the sections of one change back, or says why not | AC-REV-26, AC-REV-27 |
+| services/review-history | Gives the changes of a review newest first; read only | AC-REV-26, AC-REV-28, AC-REV-29 |

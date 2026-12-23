@@ -326,3 +326,73 @@ def test_TC_REV01_005_S01_stale_revisions_bad_bodies_other_tenants_and_no_sign_i
     assert_error(decide(api, a, "not-an-id", "approve", {"base_revision": 1}), 404, "NOT_FOUND")
     got = api.as_tenant(a, "GET", f"{REVIEWS}/{d}").json()["data"]
     assert got["status"] == "open" and got["revision"] == 1 and got["approval_level"] == 0
+
+
+def history(api, t, d, q=""):
+    return api.as_tenant(t, "GET", f"{REVIEWS}/{d}/history{q}")
+
+
+def test_TC_REV01_006_C01_every_change_is_listed_newest_first_with_who_what_and_when(api):
+    t = api.make_tenant()["id"]
+    d, v, fees = opened(api, t)
+    assert history(api, t, d).json()["data"]["items"] == []
+    assert api.as_tenant(t, "PATCH", f"{REVIEWS}/{d}/nodes/{fees['id']}", {"base_revision": 1, "title": "Charges"}).status_code == 200
+    wid = by_title(v)["Warranty"]["id"]
+    assert op(api, t, d, {"base_revision": 2, "operation": "remove", "node_id": wid}).status_code == 200
+    r = history(api, t, d)
+    assert r.status_code == 200, r.text
+    items = r.json()["data"]["items"]
+    assert r.json()["data"]["review_id"] == d and r.json()["meta"]["next_cursor"] is None
+    assert [(i["seq"], i["kind"]) for i in items] == [(3, "node_operation"), (2, "edit_node")]
+    assert items[1]["actor_id"] and items[1]["node_id"] == fees["id"] and items[1]["before"] == {"title": "Fees"} and items[1]["after"] == {"title": "Charges"} and items[1]["at"] and items[1]["undone"] is False and items[1]["undo_of"] is None
+    assert wid in items[0]["after"]["nodes"] and items[0]["after"]["operation"] == "remove"
+    page = history(api, t, d, "?limit=1").json()
+    assert [i["seq"] for i in page["data"]["items"]] == [3] and page["meta"]["next_cursor"]
+    assert [i["seq"] for i in history(api, t, d, f"?limit=1&cursor={page['meta']['next_cursor']}").json()["data"]["items"]] == [2]
+
+
+def test_TC_REV01_006_C02_a_change_is_undone_and_the_undo_is_recorded_as_a_change(api):
+    t = api.make_tenant()["id"]
+    d, v, fees = opened(api, t)
+    assert api.as_tenant(t, "PATCH", f"{REVIEWS}/{d}/nodes/{fees['id']}", {"base_revision": 1, "title": "Charges"}).status_code == 200
+    r = op(api, t, d, {"base_revision": 2, "operation": "undo", "seq": 2})
+    assert r.status_code == 200, r.text
+    data = r.json()["data"]
+    assert data["operation"] == "undo" and data["changed"] == 1 and data["revision"] == 3
+    assert next(n for n in data["nodes"] if n["id"] == fees["id"])["title"] == "Fees" and next(n for n in data["nodes"] if n["id"] == fees["id"])["edited"] is False
+    items = history(api, t, d).json()["data"]["items"]
+    assert [(i["seq"], i["kind"], i["undo_of"], i["undone"]) for i in items] == [(3, "undo", 2, False), (2, "edit_node", None, True)]
+    assert_error(op(api, t, d, {"base_revision": 3, "operation": "undo", "seq": 2}), 409, "CONFLICT")
+    assert_error(op(api, t, d, {"base_revision": 3, "operation": "undo", "seq": 3}), 422, "VALIDATION_FAILED")
+    assert_error(op(api, t, d, {"base_revision": 3, "operation": "undo", "seq": 99}), 404, "NOT_FOUND")
+    rows = [x for x in api.as_tenant(t, "GET", "/api/v1/audit/events?limit=100").json()["data"] if x["action"] == "review.change_undone"]
+    assert len(rows) == 1 and rows[0]["detail"]["undo_of"] == 2 and "Charges" not in str(rows)
+
+
+def test_TC_REV01_006_C03_a_change_that_later_changes_touched_cannot_be_undone_on_its_own(api):
+    t = api.make_tenant()["id"]
+    d, _, fees = opened(api, t)
+    for rev, title in ((1, "Charges"), (2, "Costs")):
+        assert api.as_tenant(t, "PATCH", f"{REVIEWS}/{d}/nodes/{fees['id']}", {"base_revision": rev, "title": title}).status_code == 200
+    assert_error(op(api, t, d, {"base_revision": 3, "operation": "undo", "seq": 2}), 409, "CONFLICT")
+    assert op(api, t, d, {"base_revision": 3, "operation": "undo", "seq": 3}).status_code == 200
+    assert op(api, t, d, {"base_revision": 4, "operation": "undo", "seq": 2}).status_code == 200
+    assert api.as_tenant(t, "GET", f"{REVIEWS}/{d}").json()["data"]["revision"] == 5
+
+
+def test_TC_REV01_006_S01_the_history_cannot_be_changed_and_other_tenants_never_see_it(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    d, _, fees = opened(api, a)
+    assert api.as_tenant(a, "PATCH", f"{REVIEWS}/{d}/nodes/{fees['id']}", {"base_revision": 1, "title": "Charges"}).status_code == 200
+    for m in ("POST", "PUT", "PATCH", "DELETE"):
+        assert api.as_tenant(a, m, f"{REVIEWS}/{d}/history", {"seq": 2}).status_code in (404, 405)
+        assert api.as_tenant(a, m, f"{REVIEWS}/{d}/history/2", {}).status_code in (404, 405)
+    assert len(history(api, a, d).json()["data"]["items"]) == 1
+    assert_error(history(api, b, d), 404, "NOT_FOUND")
+    assert_error(api.call("GET", f"{REVIEWS}/{d}/history", None), 401, "UNAUTHENTICATED")
+    assert_error(api.as_admin("GET", f"{REVIEWS}/{d}/history"), 403, "PERMISSION_DENIED")
+    assert_error(history(api, a, "not-an-id"), 404, "NOT_FOUND")
+    for q in ("limit=0", "limit=101", "limit=x", "cursor=garbage", "sort=x", f"tenant_id={b}"):
+        assert_error(history(api, a, d, f"?{q}"), 422, "VALIDATION_FAILED")
+    assert_error(op(api, b, d, {"base_revision": 2, "operation": "undo", "seq": 2}), 404, "NOT_FOUND")
+    assert_error(op(api, a, d, {"base_revision": 2, "operation": "undo", "seq": 1}), 422, "VALIDATION_FAILED")

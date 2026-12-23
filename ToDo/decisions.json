@@ -4592,6 +4592,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-329",
+   "kind": "decision",
+   "title": "S156 = US-REV01-006: undo as an operation of API-REV-04, only when no later change touched the same sections, stays Suggested",
+   "detail": "KCHSL to confirm how undo should behave when later changes exist",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "REV",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

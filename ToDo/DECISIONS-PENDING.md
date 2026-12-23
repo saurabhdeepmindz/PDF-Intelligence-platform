@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 212 rows (90 pending, 122 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 213 rows (91 pending, 122 suggested).
 
 ## Design decisions
 
@@ -173,6 +173,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-326 | S153 = US-REV01-003: renumbering by place, merge within one parent and a split that keeps the whole source region stay Suggested | Pending |  |  | G1-09 | Product owner |  |
 | DEC-327 | S154 = US-REV01-004: queue order, the meaning of waiting and done, the 30 minute hold and the threshold from the structure setting stay Suggested | Pending |  |  | G1-09 | Product owner |  |
 | DEC-328 | S155 = US-REV01-005: 1 to 3 approval levels per tenant, a different approver at each level and a restart after an edit or a return stay Suggested | Pending |  |  | G1-09 | Product owner |  |
+| DEC-329 | S156 = US-REV01-006: undo as an operation of API-REV-04, only when no later change touched the same sections, stays Suggested | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 
