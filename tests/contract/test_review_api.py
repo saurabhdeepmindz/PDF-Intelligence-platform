@@ -62,3 +62,61 @@ def test_TC_REV01_001_S01_other_tenants_unknown_ids_and_no_sign_in_never_reach_t
     assert_error(api.as_admin("GET", f"{REVIEWS}/{d}"), 403, "PERMISSION_DENIED")
     assert api.as_tenant(a, "DELETE", f"{DOCS}/{d}").status_code == 204
     assert_error(api.as_tenant(a, "GET", f"{REVIEWS}/{d}"), 404, "NOT_FOUND")
+
+
+def opened(api, t):
+    d = make(api, t, content=H1)
+    v = api.as_tenant(t, "GET", f"{REVIEWS}/{d}").json()["data"]
+    fees = next(n for n in v["nodes"] if n["title"] == "Fees")
+    return d, v, fees
+
+
+def test_TC_REV01_002_C01_a_heading_and_its_text_are_changed_and_the_machine_output_is_kept_beside_them(api):
+    t = api.make_tenant()["id"]
+    d, v, fees = opened(api, t)
+    r = api.as_tenant(t, "PATCH", f"{REVIEWS}/{d}/nodes/{fees['id']}", {"base_revision": v["revision"], "title": "Late fees", "number": "1.1", "text": "The late fee is ten percent."})
+    assert r.status_code == 200, r.text
+    c = r.json()["data"]
+    assert c["id"] == d and c["revision"] == 2 and c["status"] == "in_progress" and c["claimed_by"] and c["updated_at"]
+    assert c["node"]["title"] == "Late fees" and c["node"]["number"] == "1.1" and c["node"]["text"] == "The late fee is ten percent." and c["node"]["edited"] is True
+    assert c["node"]["original"] == {"number": "1.", "title": "Fees", "text": fees["text"]} and c["node"]["source"] == fees["source"]
+    again = api.as_tenant(t, "GET", f"{REVIEWS}/{d}").json()["data"]
+    assert again["revision"] == 2 and again["status"] == "in_progress"
+    kept = next(n for n in again["nodes"] if n["id"] == fees["id"])
+    assert kept == c["node"] and all(not n["edited"] for n in again["nodes"] if n["id"] != fees["id"])
+
+
+def test_TC_REV01_002_C02_a_change_made_on_an_old_revision_is_refused_and_overwrites_nothing(api):
+    t = api.make_tenant()["id"]
+    d, v, fees = opened(api, t)
+    url = f"{REVIEWS}/{d}/nodes/{fees['id']}"
+    assert api.as_tenant(t, "PATCH", url, {"base_revision": 1, "title": "First"}).status_code == 200
+    r = api.as_tenant(t, "PATCH", url, {"base_revision": 1, "title": "Second"})
+    e = assert_error(r, 409, "CONFLICT")
+    assert "revision 2" in e["message"]
+    assert next(n for n in api.as_tenant(t, "GET", f"{REVIEWS}/{d}").json()["data"]["nodes"] if n["id"] == fees["id"])["title"] == "First"
+
+
+def test_TC_REV01_002_C03_a_change_is_recorded_without_any_text(api):
+    t = api.make_tenant()["id"]
+    d, v, fees = opened(api, t)
+    api.as_tenant(t, "PATCH", f"{REVIEWS}/{d}/nodes/{fees['id']}", {"base_revision": 1, "title": "SECRETHEADING"})
+    rows = [x for x in api.as_tenant(t, "GET", "/api/v1/audit/events?limit=100").json()["data"] if x["action"] == "review.node_edited"]
+    assert len(rows) == 1 and rows[0]["detail"] == {"node_id": fees["id"], "fields": ["title"], "revision": 2} and rows[0]["result"] == "success"
+    assert "SECRETHEADING" not in str(rows)
+
+
+def test_TC_REV01_002_S01_hostile_or_wrong_input_other_tenants_and_no_sign_in_change_nothing(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    d, v, fees = opened(api, a)
+    url = f"{REVIEWS}/{d}/nodes/{fees['id']}"
+    good = {"base_revision": 1, "title": "X"}
+    assert_error(api.as_tenant(b, "PATCH", url, good), 404, "NOT_FOUND")
+    assert_error(api.call("PATCH", url, None, good), 401, "UNAUTHENTICATED")
+    assert_error(api.as_admin("PATCH", url, good), 403, "PERMISSION_DENIED")
+    assert_error(api.as_tenant(a, "PATCH", f"{REVIEWS}/{d}/nodes/nope", good), 404, "NOT_FOUND")
+    assert_error(api.as_tenant(a, "PATCH", f"{REVIEWS}/{UNKNOWN_ID}/nodes/{fees['id']}", good), 404, "NOT_FOUND")
+    for bad in ({}, {"title": "X"}, {"base_revision": 1}, {"base_revision": 0, "title": "X"}, {"base_revision": 1, "title": 5}, {"base_revision": 1, "title": ""}, {"base_revision": 1, "id": "n9"}, {"base_revision": 1, "title": "x" * 501}, {"base_revision": 1, "text": "a\u0000b"}, [], "text"):
+        assert_error(api.as_tenant(a, "PATCH", url, bad), 422, "VALIDATION_FAILED")
+    after = api.as_tenant(a, "GET", f"{REVIEWS}/{d}").json()["data"]
+    assert after["revision"] == 1 and all(not n["edited"] for n in after["nodes"])

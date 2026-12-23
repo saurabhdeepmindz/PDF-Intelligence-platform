@@ -4536,6 +4536,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-325",
+   "kind": "decision",
+   "title": "S152 = US-REV01-002: review:approve is the right to edit and an item is held for 30 minutes",
+   "detail": "KCHSL to confirm the right for editing and how long an item stays with a reviewer",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "REV",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

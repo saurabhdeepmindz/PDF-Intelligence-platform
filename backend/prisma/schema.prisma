@@ -62,6 +62,7 @@ model Tenant {
   searchCollections       SearchCollection[]
   documentComparisons     DocumentComparison[]
   documentReviews         DocumentReview[]
+  reviewEvents            ReviewEvent[]
   structureLessons        StructureLesson[]
   documentLifecycleEvents DocumentLifecycleEvent[]
   documentUploads         DocumentUpload[]
@@ -1064,7 +1065,28 @@ model DocumentReview {
   updatedAt        DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
   tenant           Tenant    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
   document         Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  events           ReviewEvent[]
 
   @@index([tenantId, status, updatedAt])
   @@map("document_reviews")
+}
+
+model ReviewEvent {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId  String   @map("tenant_id") @db.Uuid
+  reviewId  String   @map("review_id") @db.Uuid
+  seq       Int
+  actorId   String   @map("actor_id")
+  kind      String
+  nodeId    String?  @map("node_id")
+  before    Json
+  after     Json
+  undoOf    Int?     @map("undo_of")
+  at        DateTime @default(now()) @db.Timestamptz(6)
+  tenant    Tenant         @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  review    DocumentReview @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+
+  @@unique([reviewId, seq])
+  @@index([tenantId, reviewId, seq])
+  @@map("review_events")
 }

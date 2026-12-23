@@ -82,4 +82,43 @@ describeWithDatabase('PrismaReviewsRepository', () => {
     expect(await repo.find(t1, 'not-an-id')).toBeUndefined();
     expect(await repo.find(t1, randomUUID())).toBeUndefined();
   });
+
+  const change = (tenantId: string, id: string, expectedRevision: number, title: string) => ({ tenantId, reviewId: id, expectedRevision, nodes: [{ ...node, title, edited: true }], summary, status: 'in_progress' as const, claimedBy: actor, claimedAt: new Date(), event: { actorId: actor, kind: 'edit_node' as const, nodeId: 's1', before: { title: 'Fees' }, after: { title } } });
+  const openFor = async (n: number) => { const d = await docs.save(doc(t1, n)); await repo.open({ id: d.id, tenantId: t1, documentId: d.id, version: 1, structureVersion: null, nodes: [node], summary, openedBy: actor }); return d.id; };
+
+  it('saves a change and its event together and raises the revision (AC-REV-05)', async () => {
+    const id = await openFor(10);
+    const saved = await repo.change(change(t1, id, 1, 'Late fees'));
+    expect(saved).toMatchObject({ revision: 2, status: 'in_progress', claimedBy: actor });
+    expect(saved!.nodes[0].title).toBe('Late fees');
+    const events = await db.reviewEvent.findMany({ where: { reviewId: id } });
+    expect(events).toEqual([expect.objectContaining({ seq: 2, tenantId: t1, actorId: actor, kind: 'edit_node', nodeId: 's1', before: { title: 'Fees' }, after: { title: 'Late fees' }, undoOf: null })]);
+  });
+  it('writes nothing when the review was changed meanwhile (AC-REV-07)', async () => {
+    const id = await openFor(11);
+    expect(await repo.change(change(t1, id, 1, 'First'))).toBeDefined();
+    expect(await repo.change(change(t1, id, 1, 'Second'))).toBeUndefined();
+    expect((await repo.find(t1, id))!.nodes[0].title).toBe('First');
+    expect(await db.reviewEvent.count({ where: { reviewId: id } })).toBe(1);
+  });
+  it('lets only one of two changes at the same revision win', async () => {
+    const id = await openFor(12);
+    const [a, b] = await Promise.all([repo.change(change(t1, id, 1, 'A')), repo.change(change(t1, id, 1, 'B'))]);
+    expect([a, b].filter(Boolean)).toHaveLength(1);
+    expect((await repo.find(t1, id))!.revision).toBe(2);
+    expect(await db.reviewEvent.count({ where: { reviewId: id } })).toBe(1);
+  });
+  it('leaves the review as it was when the event cannot be written (rollback)', async () => {
+    const id = await openFor(13);
+    await db.reviewEvent.create({ data: { tenantId: t1, reviewId: id, seq: 2, actorId: actor, kind: 'edit_node', before: {}, after: {} } });   // the place of the next event is taken
+    await expect(repo.change(change(t1, id, 1, 'Lost'))).rejects.toBeDefined();
+    const kept = (await repo.find(t1, id))!;
+    expect(kept.revision).toBe(1);
+    expect(kept.nodes[0].title).toBe('Fees');
+  });
+  it('never changes the review of another tenant', async () => {
+    const id = await openFor(14);
+    expect(await repo.change(change(t2, id, 1, 'Mine'))).toBeUndefined();
+    expect((await repo.find(t1, id))!.revision).toBe(1);
+  });
 });

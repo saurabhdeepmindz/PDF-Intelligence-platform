@@ -22,7 +22,7 @@
  */
 
 
-import type { ReviewStructureService } from '@pdf/documents';
+import type { ReviewEditingService, ReviewStructureService } from '@pdf/documents';
 import type { Session } from '../../guards/access.guard';
 import { ReviewDto as Dto } from '../../dtos/review/review.dto';
 import { failureAnswer } from '../../http/api-failure';
@@ -30,10 +30,18 @@ import type { ApiAnswer, ApiCall } from '../../http/api-failure';
 import type { GuardPort } from '../tenancy/tenant-level-configuration.controller';
 
 export class ReviewController {
-  constructor(private readonly guard: GuardPort, private readonly structure: ReviewStructureService) {}
+  constructor(private readonly guard: GuardPort, private readonly structure: ReviewStructureService, private readonly editing: ReviewEditingService) {}
 
   /** GET /api/v1/reviews/{review_id} (API-REV-02), right review:read. Answers 200 with the review and the structure to edit. */
   getReview(call: ApiCall): Promise<ApiAnswer> { return this.run(call, 'review:read', async (who) => ({ status: 200, body: { data: Dto.toReview(await this.structure.getReview(who, call.params)) } })); }
+
+  /** PATCH /api/v1/reviews/{review_id}/nodes/{node_id} (API-REV-03), right review:approve. Answers 200 with the new revision and the node. */
+  editNode(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'review:approve', async (who) => {
+      const row = await this.editing.editNode(who, call.params, call.body);
+      return { status: 200, body: { data: Dto.toEdit(row, String(call.params?.node_id)) } };
+    });
+  }
 
   private async run(call: ApiCall, permission: string, work: (who: Session) => Promise<ApiAnswer>): Promise<ApiAnswer> {
     try {

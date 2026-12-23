@@ -10,12 +10,12 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 9) |
 | User stories in the plan | 263 |
-| User stories built | 158 |
-| User stories pending | 105 |
+| User stories built | 159 |
+| User stories pending | 104 |
 | Releases cut so far | 65 (R1 to R65) |
-| Sprints built so far | 150 (S01 to S151) |
+| Sprints built so far | 151 (S01 to S152) |
 | Stories per release so far | 2.4 |
-| Releases still to come (estimate) | about 44 at the same pace |
+| Releases still to come (estimate) | about 43 at the same pace |
 
 The estimate is stories pending divided by the pace so far. It is a guide, not a plan: security packs and client screens (built last) change the pace. Two sprints make a release.
 
@@ -43,7 +43,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 18 | INS | 11 | 11 | 0 | 100% (Complete) | R57 to R60 | - |
 | 19 | SRC | 7 | 7 | 0 | 100% (Complete) | R60 to R63 | - |
 | 20 | CMP | 6 | 6 | 0 | 100% (Complete) | R63 to R65 | - |
-| 21 | REV | 9 | 1 | 8 | 11% (In progress) | R65 to R65 | US-REV01-002 Edit headings & content: server rules |
+| 21 | REV | 9 | 2 | 7 | 22% (In progress) | R65 to R65 | US-REV01-003 Add, remove, reorder, merge, split nodes: server rules |
 | 22 | PUB | 9 | 0 | 9 | 0% (Not started) | - | US-PUB01-001 Publish / unpublish: server rules |
 | 23 | GEN | 6 | 0 | 6 | 0% (Not started) | - | US-GEN01-001 Export structured output: server rules |
 | 24 | RDX | 7 | 0 | 7 | 0% (Not started) | - | US-RDX01-001 PII / sensitive data detection: server rules |
@@ -119,7 +119,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R62 | S142, S143 | US-SRC01-005; US-SRC01-006 |
 | R63 | S144, S145, S146 | US-SRC01-007; US-CMP01-001; US-CMP01-002 |
 | R64 | S147, S148, S149 | US-CMP01-003; US-CMP01-004; US-CMP01-005 |
-| R65 | S150, S151 | US-CMP01-006; US-REV01-001 |
+| R65 | S150, S151, S152 | US-CMP01-006; US-REV01-001; US-REV01-002 |
 
 ## 4. User stories still to build
 
@@ -223,11 +223,10 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 |---|---|---|
 | US-OCR01-001 | Engines and Storage screen | FE |
 
-### REV (8 pending)
+### REV (7 pending)
 
 | Story | Name | Kind |
 |---|---|---|
-| US-REV01-002 | Edit headings & content: server rules | BE |
 | US-REV01-003 | Add, remove, reorder, merge, split nodes: server rules | BE |
 | US-REV01-004 | Review queue: server rules | BE |
 | US-REV01-005 | Approval workflow: server rules | BE |

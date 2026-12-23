@@ -370,7 +370,7 @@
      "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. Body: the standard envelope with data = {id, revision, status, claimed_by, updated_at, node {id, parent_id, level, order, number, title, text, page, source, has_source, confidence, needs_review, reason, edited, removed, original}}.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -397,7 +397,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it. S152 (R65): edit of a node: body {base_revision, number?, title?, text?}; answers {id, revision, status, claimed_by, updated_at, node}; 409 CONFLICT for a stale revision, a held item and an approved review. Suggested for KCHSL: the right review:approve for editing, 30 minutes of holding an item, the limits of 500 characters for a title and 200000 for a text; the Idempotency-Key header is not used yet.",
    "internal": true
   },
   {

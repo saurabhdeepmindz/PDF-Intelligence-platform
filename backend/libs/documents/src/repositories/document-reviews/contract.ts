@@ -34,9 +34,18 @@ export interface ReviewRow {
 }
 export type NewReview = Pick<ReviewRow, 'id' | 'tenantId' | 'documentId' | 'version' | 'structureVersion' | 'nodes' | 'summary' | 'openedBy'>;
 
+export type EventKind = 'edit_node';
+/** One change made during a review: who made it, what it was (the values before and after) and when. `seq` is the revision of the review after the change. */
+export interface ReviewEventRow { id: string; tenantId: string; reviewId: string; seq: number; actorId: string; kind: EventKind; nodeId: string | null; before: Record<string, unknown>; after: Record<string, unknown>; undoOf: number | null; at: Date }
+export type NewReviewEvent = Pick<ReviewEventRow, 'actorId' | 'kind' | 'nodeId' | 'before' | 'after'> & { undoOf?: number | null };
+/** The draft after a change, written together with its event in one step, only when the review is still at the revision the caller read. */
+export interface ReviewChange { tenantId: string; reviewId: string; expectedRevision: number; nodes: ReviewNode[]; summary: DraftSummary; status: ReviewStatus; claimedBy: string | null; claimedAt: Date | null; event: NewReviewEvent }
+
 export interface ReviewsRepository {
   /** The review of this tenant for this document, or nothing (also when it belongs to another tenant). */
   find(tenantId: string, documentId: string): Promise<ReviewRow | undefined>;
   /** Opens the review; when two callers open it at once, the first one wins and both get it. */
   open(row: NewReview): Promise<{ row: ReviewRow; created: boolean }>;
+  /** Saves the change and its event in one transaction and raises the revision by one; gives nothing when the review was changed by someone else meanwhile (nothing is written then). */
+  change(c: ReviewChange): Promise<ReviewRow | undefined>;
 }

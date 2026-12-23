@@ -23,7 +23,7 @@
 
 
 import type { Prisma, PrismaClient } from '@pdf/db';
-import type { ReviewRow, ReviewsRepository, NewReview } from './contract';
+import type { ReviewRow, ReviewsRepository, NewReview, ReviewChange } from './contract';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 type Data = Omit<ReviewRow, 'nodes' | 'summary' | 'status'> & { nodes: unknown; summary: unknown; status: string };
@@ -43,5 +43,18 @@ export class PrismaReviewsRepository implements ReviewsRepository {
     const found = await this.find(row.tenantId, row.id);
     if (!found) throw new Error('REVIEW_NOT_STORED');
     return { row: found, created: made.count === 1 };
+  }
+
+  async change(c: ReviewChange): Promise<ReviewRow | undefined> {
+    return this.db.$transaction(async (tx) => {
+      const done = await tx.documentReview.updateMany({
+        where: { id: c.reviewId, tenantId: c.tenantId, revision: c.expectedRevision },
+        data: { nodes: c.nodes as unknown as Prisma.InputJsonValue, summary: c.summary as unknown as Prisma.InputJsonValue, status: c.status, claimedBy: c.claimedBy, claimedAt: c.claimedAt, revision: { increment: 1 }, updatedAt: new Date() },
+      });
+      if (done.count === 0) return undefined;
+      await tx.reviewEvent.create({ data: { tenantId: c.tenantId, reviewId: c.reviewId, seq: c.expectedRevision + 1, actorId: c.event.actorId, kind: c.event.kind, nodeId: c.event.nodeId, before: c.event.before as Prisma.InputJsonValue, after: c.event.after as Prisma.InputJsonValue, undoOf: c.event.undoOf ?? null } });
+      const r = await tx.documentReview.findFirst({ where: { id: c.reviewId, tenantId: c.tenantId } });
+      return r ? rowOf(r) : undefined;
+    });
   }
 }

@@ -21,7 +21,8 @@
 
 import { randomUUID } from 'node:crypto';
 import type { CanonicalDocument } from '../structuring/canonical-output';
-import type { ReviewRow, ReviewsRepository } from '../repositories/document-reviews';
+import type { ReviewsRepository } from '../repositories/document-reviews';
+import { InMemoryReviews } from '../testing/in-memory-reviews';
 import { ADMIN, OTHER, TA, code } from '../testing/structure-fixture';
 import { ReviewStructureService } from './review-structure.service';
 
@@ -39,12 +40,10 @@ const canonical = (): CanonicalDocument => ({
 function setup(status = 'Completed', version = 1) {
   const written: Record<string, unknown>[] = [];
   const audit = { write: async (e: unknown) => { written.push(e as Record<string, unknown>); } } as never;
-  const store = new Map<string, ReviewRow>();
+  const mem = new InMemoryReviews();
+  const store = mem.store;
   let built = 0;
-  const reviews: ReviewsRepository = {
-    find: async (t, d) => { const r = store.get(d); return r && r.tenantId === t ? r : undefined; },
-    open: async (n) => { const had = store.get(n.id); if (had) return { row: had, created: false }; const row: ReviewRow = { ...n, status: 'open', revision: 1, claimedBy: null, claimedAt: null, assignedTo: null, createdAt: new Date(), updatedAt: new Date() }; store.set(n.id, row); return { row, created: true }; },
-  };
+  const reviews: ReviewsRepository = mem;
   const doc = { id: DOC, tenantId: TA.tenantId, title: 'Contract', version, status };
   const svc = new ReviewStructureService(
     { find: async (t: string, id: string) => (id === DOC && t === TA.tenantId ? (doc as never) : undefined) },

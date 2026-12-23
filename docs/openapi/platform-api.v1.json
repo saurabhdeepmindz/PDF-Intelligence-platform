@@ -11268,7 +11268,7 @@
           "Review and publishing"
         ],
         "summary": "Edit a heading or content",
-        "description": "In plain words: edit a heading or content. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "In plain words: edit a heading or content. EDIT OF A NODE (S152): changes the number, title and text of one section of the working draft. Body: base_revision (the revision of the review the reviewer read, whole number from 1, required) and at least one of number (up to 40 characters or null), title (up to 500 or null), text (up to 200000, no control characters); nothing else is accepted. The machine output stays unchanged in original and edited is true while the value differs from it. The change is saved in one step with its record (who, which fields, the values before and after, when) and the revision goes up by one. Answers 200 with {id, revision, status in_progress, claimed_by, updated_at, node}. 409 CONFLICT when the review was changed by someone else since it was read (the message names the current revision), when another reviewer holds the item (a reviewer keeps it for 30 minutes after the last change) and when the review is approved. 404 when the review is not opened or the node is not in it. A change that alters nothing saves nothing. The right review:approve is needed.",
         "x-contract-id": "API-REV-03",
         "x-frd": [
           "FR-091"

@@ -60,7 +60,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | Story | Reads | Writes | Note |
 |---|---|---|---|
 | US-REV01-001 | `reviews`, `approvals` | `document_reviews` (opened on first read) | Every row carries the tenant identifier; changes in one transaction |
-| US-REV01-002 | `reviews`, `approvals` | `reviews`, `approvals` | Every row carries the tenant identifier; changes in one transaction |
+| US-REV01-002 | `document_reviews` | `document_reviews`, `review_events` (the change and its record in one transaction) | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-003 | `reviews`, `approvals` | `reviews`, `approvals` | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-004 | `reviews`, `approvals` | none | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-005 | `reviews`, `approvals` | `reviews`, `approvals` | Every row carries the tenant identifier; changes in one transaction |
@@ -467,3 +467,14 @@ Story US-REV01-001 opened the review module.
 | review/draft | Builds the nodes of the working draft from the canonical structure, with flags and sources | AC-REV-01, AC-REV-02 |
 | services/review-structure | Opens and gives the review of a document of the caller's tenant | AC-REV-01, AC-REV-04 |
 | repositories/document-reviews | Keeps the review in the table document_reviews | AC-REV-01 |
+
+### 6.2.1 Release R65, Sprint S152; 14 Dec 2026
+
+Story US-REV01-002 added the edit of a node.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| review/node-edit-request | Reads and checks the body of an edit | AC-REV-05, AC-SEC-REV-02 |
+| services/review-editing | Changes a node, keeps the original, refuses a stale or held edit, records the change | AC-REV-05, AC-REV-06, AC-REV-07, AC-REV-09 |
+| services/review-access | Finds the review of the caller's tenant; holding of an item | AC-REV-07 |
+| repositories/document-reviews (change) | Saves the draft and its record of change in one transaction at the revision read | AC-REV-06, AC-REV-07 |
