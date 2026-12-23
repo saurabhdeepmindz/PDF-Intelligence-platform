@@ -388,3 +388,11 @@ Story US-CMP01-005 added the visual data to the comparison.
 |---|---|---|
 | compare/visual | Builds the regions that differ page by page, with box, share of the page and alignment | AC-CMP-18, AC-CMP-19, AC-CMP-20 |
 | services/document-comparison | Reads the page sizes and keeps the visual data with the comparison | AC-CMP-18, AC-CMP-21 |
+
+### 6.6.1 Release R65, Sprint S150; 14 Dec 2026
+
+Story US-CMP01-006 added the security pack; no change to the product code.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| tests/security/cmp | The security pack of the epic | AC-SEC-CMP-01, AC-SEC-CMP-02, AC-SEC-CMP-03, AC-SEC-CMP-04 |

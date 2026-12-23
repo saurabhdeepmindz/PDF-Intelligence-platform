@@ -4508,6 +4508,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-323",
+   "kind": "decision",
+   "title": "S150 = US-CMP01-006: the 429 rate limit of the comparison routes cannot be tested until rate limiting is wired",
+   "detail": "Product owner to decide when rate limiting is wired into the platform stack",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "CMP",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
