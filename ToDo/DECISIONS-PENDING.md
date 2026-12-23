@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 214 rows (92 pending, 122 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 215 rows (93 pending, 122 suggested).
 
 ## Design decisions
 
@@ -175,6 +175,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-328 | S155 = US-REV01-005: 1 to 3 approval levels per tenant, a different approver at each level and a restart after an edit or a return stay Suggested | Pending |  |  | G1-09 | Product owner |  |
 | DEC-329 | S156 = US-REV01-006: undo as an operation of API-REV-04, only when no later change touched the same sections, stays Suggested | Pending |  |  | G1-09 | Product owner |  |
 | DEC-330 | S157 = US-REV01-007: a split part keeping the region of the whole old section stays Suggested | Pending |  |  | G1-09 | Product owner |  |
+| DEC-331 | S158 = US-REV01-008: which corrections of a table are allowed (cell text, deleting rows and columns) stays Suggested | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

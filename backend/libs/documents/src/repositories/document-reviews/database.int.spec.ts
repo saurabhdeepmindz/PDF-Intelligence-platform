@@ -175,4 +175,17 @@ describeWithDatabase('PrismaReviewsRepository', () => {
     expect(await repo.undone(t2, id)).toEqual([]);
     expect(await repo.history(t1, 'bad', { limit: 10 })).toEqual([]);
   });
+  it('keeps the machine value from the first correction on and the latest corrected value, with who verified it, in the same step as the change (AC-REV-35, AC-REV-36)', async () => {
+    const id = await openFor(60);
+    const fix = (value: string, by: string) => ({ extractionId: 'f1', kind: 'field' as const, original: { label: 'name', value: 'Asha' }, current: { label: 'name', value }, verifiedBy: by });
+    expect(await repo.change({ ...change(t1, id, 9, 'x'), correction: fix('stale', actor) })).toBeUndefined();
+    expect(await repo.corrections(t1, id)).toEqual([]);
+    await repo.change({ ...change(t1, id, 1, 'x'), correction: fix('Asha R', actor) });
+    await repo.change({ ...change(t1, id, 2, 'y'), correction: { ...fix('Asha Rao', 'b'), original: { label: 'name', value: 'other' } } });
+    const [k] = await repo.corrections(t1, id);
+    expect(k).toMatchObject({ extractionId: 'f1', kind: 'field', current: { value: 'Asha Rao' }, original: { value: 'Asha' }, verifiedBy: 'b' });
+    expect(await repo.corrections(t1, id)).toHaveLength(1);
+    expect(await repo.corrections(t2, id)).toEqual([]);
+    expect(await repo.corrections(t1, 'bad')).toEqual([]);
+  });
 });

@@ -46,6 +46,7 @@ const KNOWN: Record<string, { status: number; code: string; message: string; fie
   REVIEW_CLOSED: { status: 409, code: 'CONFLICT', message: 'The review is approved and can no longer be changed.' },
   UNDO_BLOCKED: { status: 409, code: 'CONFLICT', message: 'This change cannot be undone.' },
   EVENT_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'That change was not found in the history of this review.' },
+  EXTRACTION_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'That table, field or pair was not found in this document.' },
   APPROVER_REPEATED: { status: 409, code: 'CONFLICT', message: 'Each level of approval needs a different approver.' },
   NODE_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The section was not found in this review.' },
   PIPELINE_CHANGED: { status: 409, code: 'CONFLICT', message: 'The pipeline was changed by someone else. Read it again and try again.' },

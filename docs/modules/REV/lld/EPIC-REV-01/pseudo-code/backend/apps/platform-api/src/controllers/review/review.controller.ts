@@ -22,7 +22,7 @@
  */
 
 
-import type { ReviewHistoryService, ReviewApprovalService, ReviewEditingService, ReviewNodeOperationsService, ReviewQueueService, ReviewStructureService } from '@pdf/documents';
+import type { ReviewCorrectionService, ReviewHistoryService, ReviewApprovalService, ReviewEditingService, ReviewNodeOperationsService, ReviewQueueService, ReviewStructureService } from '@pdf/documents';
 import type { Session } from '../../guards/access.guard';
 import { ReviewDto as Dto } from '../../dtos/review/review.dto';
 import { failureAnswer } from '../../http/api-failure';
@@ -30,7 +30,10 @@ import type { ApiAnswer, ApiCall } from '../../http/api-failure';
 import type { GuardPort } from '../tenancy/tenant-level-configuration.controller';
 
 export class ReviewController {
-  constructor(private readonly guard: GuardPort, private readonly structure: ReviewStructureService, private readonly editing: ReviewEditingService, private readonly operations: ReviewNodeOperationsService, private readonly queue: ReviewQueueService, private readonly approval: ReviewApprovalService, private readonly history: ReviewHistoryService) {}
+  constructor(private readonly guard: GuardPort, private readonly structure: ReviewStructureService, private readonly editing: ReviewEditingService, private readonly operations: ReviewNodeOperationsService, private readonly queue: ReviewQueueService, private readonly approval: ReviewApprovalService, private readonly history: ReviewHistoryService, private readonly corrections: ReviewCorrectionService) {}
+
+  /** PATCH /api/v1/reviews/{review_id}/extractions/{extraction_id} (API-REV-05), right review:approve. Answers 200 with the corrected value (human-verified) and the machine value. */
+  correctExtraction(call: ApiCall): Promise<ApiAnswer> { return this.run(call, 'review:approve', async (who) => ({ status: 200, body: { data: Dto.toCorrection(await this.corrections.correct(who, call.params, call.body)) } })); }
 
   /** GET /api/v1/reviews/{review_id}/history (API-REV-06), right review:read. Answers 200 with the changes, newest first, and meta.next_cursor. */
   getHistory(call: ApiCall): Promise<ApiAnswer> {

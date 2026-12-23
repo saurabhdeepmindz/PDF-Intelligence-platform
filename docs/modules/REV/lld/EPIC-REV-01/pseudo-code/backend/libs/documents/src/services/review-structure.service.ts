@@ -24,7 +24,7 @@
 
 import type { AuditPort, Caller } from '@pdf/tenancy';
 import type { DocumentRow } from '../repositories/single-file-upload';
-import type { ReviewRow, ReviewsRepository } from '../repositories/document-reviews';
+import type { ReviewCorrectionRow, ReviewRow, ReviewsRepository } from '../repositories/document-reviews';
 import { unusable } from '../operations/merge-split-rules';
 import { draftOf } from '../review/draft';
 import { refusing } from './content-refusal';
@@ -33,7 +33,7 @@ import type { StructureAnswer } from './structured-output.service';
 export const REVIEW_ROLES: ReadonlySet<string> = new Set(['A1', 'A2', 'A4', 'A5', 'A6']);
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** What the answer shows besides the row: the draft is stale when the document has a newer version than the one the review was opened on. */
-export interface ReviewView { row: ReviewRow; stale: boolean; title: string }
+export interface ReviewView { row: ReviewRow; stale: boolean; title: string; corrections: ReviewCorrectionRow[] }
 
 /**
  * ReviewStructureService
@@ -63,12 +63,12 @@ export class ReviewStructureService {
       const why = unusable(doc.status);
       if (why) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'review_id', problem: why }] });
       const found = await this.reviews.find(caller.tenantId, doc.id);
-      if (found) return { row: found, stale: found.version !== doc.version, title: doc.title };
+      if (found) return { row: found, stale: found.version !== doc.version, title: doc.title, corrections: await this.reviews.corrections(caller.tenantId, found.id) };
       const built = await this.structure.getContentStructure(caller, { document_id: doc.id }, {});
       const { nodes, summary } = draftOf(built.document, built.review.threshold);
       const { row, created } = await this.reviews.open({ id: doc.id, tenantId: caller.tenantId, documentId: doc.id, version: doc.version, structureVersion: built.generated?.number ?? null, nodes, summary, openedBy: caller.userId });
       if (created) await this.audit.write({ actorId: caller.userId, action: 'review.opened', tenantId: caller.tenantId, result: 'success', targetId: doc.id, detail: { nodes: summary.nodes, flagged: summary.flagged, version: doc.version } });
-      return { row, stale: row.version !== doc.version, title: doc.title };
+      return { row, stale: row.version !== doc.version, title: doc.title, corrections: [] };
     });
   }
 

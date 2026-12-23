@@ -66,7 +66,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | US-REV01-005 | `document_reviews`, `review_approvals`, `review_events` | `document_reviews`, `review_approvals`, `review_events` | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-006 | `review_events` | none | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-007 | `document_reviews` | `document_reviews` | Every row carries the tenant identifier; changes in one transaction |
-| US-REV01-008 | `reviews`, `approvals` | `reviews`, `approvals` | Every row carries the tenant identifier; changes in one transaction |
+| US-REV01-008 | `document_reviews`, `review_corrections`, `review_events` | `document_reviews`, `review_corrections`, `review_events` | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-009 | test data only | test data only | Seed and reset scripts of the project |
 
 ## 6. Slices
@@ -527,3 +527,13 @@ Story US-REV01-007 added the rule for the source of a section.
 |---|---|---|
 | review/source-region | Gives a region only when it is a real place of the file; says why when there is none | AC-REV-30, AC-REV-32 |
 | review/draft | Builds the draft with the rule | AC-REV-30, AC-REV-32 |
+
+### 6.8.1 Release R67, Sprint S158; 14 Dec 2026
+
+Story US-REV01-008 added the correction of tables and fields.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| review/extraction-correction-request | Reads the body of a correction of a table, field or pair | AC-REV-34, AC-REV-35, AC-SEC-REV-02 |
+| review/extraction-correction | Changes cells, deletes rows and columns, changes label and value; keeps locked values | AC-REV-34, AC-REV-35 |
+| services/review-correction | Keeps the machine value, marks the corrected value human-verified, records the change | AC-REV-36, AC-SEC-REV-04 |

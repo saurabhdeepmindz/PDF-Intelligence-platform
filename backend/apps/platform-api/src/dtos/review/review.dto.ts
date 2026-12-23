@@ -23,7 +23,7 @@
 
 
 import { sourceStatus } from '@pdf/documents';
-import type { HistoryAnswer, ApprovalAnswer, QueueAnswer, ReviewView } from '@pdf/documents';
+import type { CorrectionAnswer, HistoryAnswer, ApprovalAnswer, QueueAnswer, ReviewView } from '@pdf/documents';
 
 type Node = ReviewView['row']['nodes'][number];
 const nodeOf = (n: Node): Record<string, unknown> => ({
@@ -34,6 +34,11 @@ const nodeOf = (n: Node): Record<string, unknown> => ({
 });
 
 export const ReviewDto = {
+  /** The answer to a correction: the corrected value (marked human-verified), the machine value kept beside it, and the new revision. */
+  toCorrection(a: CorrectionAnswer): Record<string, unknown> {
+    const k = a.correction;
+    return { id: k.extractionId, kind: k.kind, revision: a.row.revision, status: a.row.status, changed: a.changed, human_verified: true, verified_by: k.verifiedBy, verified_at: k.verifiedAt.toISOString(), value: k.current, original: k.original, updated_at: a.row.updatedAt.toISOString() };
+  },
   /** The answer of the history: each change with who, what (before and after), when and whether it was undone; newest first. */
   toHistory(a: HistoryAnswer): Record<string, unknown> {
     return { review_id: a.reviewId, items: a.items.map(({ event: e, undone }) => ({ seq: e.seq, kind: e.kind, actor_id: e.actorId, node_id: e.nodeId, before: e.before, after: e.after, undo_of: e.undoOf, undone, at: e.at.toISOString() })) };
@@ -72,6 +77,7 @@ export const ReviewDto = {
       status: r.status, revision: r.revision, claimed_by: r.claimedBy, assigned_to: r.assignedTo, approval_level: r.approvalLevel, opened_by: r.openedBy,
       summary: { nodes: r.summary.nodes, flagged: r.summary.flagged, min_confidence: r.summary.minConfidence, review_required: r.summary.reviewRequired, reason: r.summary.reason, threshold: r.summary.threshold },
       nodes: r.nodes.map(nodeOf),
+      corrections: v.corrections.map((k) => ({ extraction_id: k.extractionId, kind: k.kind, human_verified: true, verified_by: k.verifiedBy, verified_at: k.verifiedAt.toISOString() })),
       created_at: r.createdAt.toISOString(), updated_at: r.updatedAt.toISOString(),
     };
   },

@@ -36,7 +36,12 @@ export interface ReviewRow {
 }
 export type NewReview = Pick<ReviewRow, 'id' | 'tenantId' | 'documentId' | 'version' | 'structureVersion' | 'nodes' | 'summary' | 'openedBy'>;
 
-export type EventKind = 'edit_node' | 'node_operation' | 'approve' | 'return' | 'undo';
+export type EventKind = 'edit_node' | 'node_operation' | 'approve' | 'return' | 'undo' | 'correct_extraction';
+/** The kinds of extracted content a reviewer corrects: a table, a form field or a key-value pair. */
+export type ExtractionKind = 'table' | 'field' | 'pair';
+/** The correction of one extraction: the machine value kept as it was, the corrected value, and who verified it and when. */
+export interface ReviewCorrectionRow { id: string; tenantId: string; reviewId: string; extractionId: string; kind: ExtractionKind; original: Record<string, unknown>; current: Record<string, unknown>; verifiedBy: string; verifiedAt: Date }
+export type NewCorrection = Pick<ReviewCorrectionRow, 'extractionId' | 'kind' | 'original' | 'current' | 'verifiedBy'>;
 /** One decision of an approver: the level, approved or returned, who, the reason (for a return) and the revision it was given on. */
 export interface ReviewApprovalRow { id: string; tenantId: string; reviewId: string; level: number; decision: 'approved' | 'returned'; actorId: string; reason: string | null; revision: number; at: Date }
 export type NewApproval = Pick<ReviewApprovalRow, 'level' | 'decision' | 'actorId' | 'reason'>;
@@ -48,7 +53,9 @@ export interface ReviewChange { tenantId: string; reviewId: string; expectedRevi
   /** The approval level after the change; left as it is when not given. */
   approvalLevel?: number;
   /** A decision to record in the same step. */
-  approval?: NewApproval }
+  approval?: NewApproval;
+  /** A correction to keep in the same step (the machine value is kept from the first correction on). */
+  correction?: NewCorrection }
 
 /** A review without its nodes: what the queue shows. */
 export type QueueItemRow = Omit<ReviewRow, 'nodes'>;
@@ -64,6 +71,8 @@ export interface ReviewsRepository {
   eventAt(tenantId: string, reviewId: string, seq: number): Promise<ReviewEventRow | undefined>;
   /** The revisions of the changes that were undone. */
   undone(tenantId: string, reviewId: string): Promise<number[]>;
+  /** The corrections of a review, by extraction. */
+  corrections(tenantId: string, reviewId: string): Promise<ReviewCorrectionRow[]>;
   /** The decisions of the approvers of a review, oldest first. */
   approvals(tenantId: string, reviewId: string): Promise<ReviewApprovalRow[]>;
   /** How many reviews of this tenant are in each status. */

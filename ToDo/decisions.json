@@ -4620,6 +4620,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-331",
+   "kind": "decision",
+   "title": "S158 = US-REV01-008: which corrections of a table are allowed (cell text, deleting rows and columns) stays Suggested",
+   "detail": "KCHSL to confirm whether rows and columns must also be insertable and merged cells splittable",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "REV",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

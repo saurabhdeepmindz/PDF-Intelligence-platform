@@ -64,6 +64,7 @@ model Tenant {
   documentReviews         DocumentReview[]
   reviewEvents            ReviewEvent[]
   reviewApprovals         ReviewApproval[]
+  reviewCorrections       ReviewCorrection[]
   structureLessons        StructureLesson[]
   documentLifecycleEvents DocumentLifecycleEvent[]
   documentUploads         DocumentUpload[]
@@ -1069,6 +1070,7 @@ model DocumentReview {
   document         Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
   events           ReviewEvent[]
   approvals        ReviewApproval[]
+  corrections      ReviewCorrection[]
 
   @@index([tenantId, status, updatedAt])
   @@map("document_reviews")
@@ -1109,4 +1111,22 @@ model ReviewApproval {
 
   @@index([tenantId, reviewId, at])
   @@map("review_approvals")
+}
+
+model ReviewCorrection {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId     String   @map("tenant_id") @db.Uuid
+  reviewId     String   @map("review_id") @db.Uuid
+  extractionId String   @map("extraction_id")
+  kind         String
+  original     Json
+  current      Json
+  verifiedBy   String   @map("verified_by")
+  verifiedAt   DateTime @default(now()) @map("verified_at") @db.Timestamptz(6)
+  tenant       Tenant         @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  review       DocumentReview @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+
+  @@unique([reviewId, extractionId])
+  @@index([tenantId, reviewId])
+  @@map("review_corrections")
 }

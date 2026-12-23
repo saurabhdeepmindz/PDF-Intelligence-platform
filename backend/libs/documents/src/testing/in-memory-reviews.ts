@@ -17,12 +17,13 @@
 
 
 import { randomUUID } from 'node:crypto';
-import type { ReviewApprovalRow, QueueFilter, QueueItemRow, ReviewStatus, NewReview, ReviewChange, ReviewEventRow, ReviewRow, ReviewsRepository } from '../repositories/document-reviews';
+import type { ReviewCorrectionRow, ReviewApprovalRow, QueueFilter, QueueItemRow, ReviewStatus, NewReview, ReviewChange, ReviewEventRow, ReviewRow, ReviewsRepository } from '../repositories/document-reviews';
 
 export class InMemoryReviews implements ReviewsRepository {
   readonly store = new Map<string, ReviewRow>();
   readonly events: ReviewEventRow[] = [];
   readonly decisions: ReviewApprovalRow[] = [];
+  readonly fixes = new Map<string, ReviewCorrectionRow>();
 
   async find(tenantId: string, documentId: string): Promise<ReviewRow | undefined> {
     const r = this.store.get(documentId);
@@ -59,7 +60,15 @@ export class InMemoryReviews implements ReviewsRepository {
     this.store.set(c.reviewId, next);
     this.events.push({ id: randomUUID(), tenantId: c.tenantId, reviewId: c.reviewId, seq: next.revision, actorId: c.event.actorId, kind: c.event.kind, nodeId: c.event.nodeId, before: c.event.before, after: c.event.after, undoOf: c.event.undoOf ?? null, at: new Date() });
     if (c.approval) this.decisions.push({ id: randomUUID(), tenantId: c.tenantId, reviewId: c.reviewId, level: c.approval.level, decision: c.approval.decision, actorId: c.approval.actorId, reason: c.approval.reason, revision: next.revision, at: new Date() });
+    if (c.correction) {
+      const k = c.correction; const key = `${c.reviewId}/${k.extractionId}`; const had = this.fixes.get(key);
+      this.fixes.set(key, { id: had?.id ?? randomUUID(), tenantId: c.tenantId, reviewId: c.reviewId, extractionId: k.extractionId, kind: k.kind, original: had?.original ?? k.original, current: k.current, verifiedBy: k.verifiedBy, verifiedAt: new Date() });
+    }
     return next;
+  }
+
+  async corrections(tenantId: string, reviewId: string): Promise<ReviewCorrectionRow[]> {
+    return [...this.fixes.values()].filter((f) => f.tenantId === tenantId && f.reviewId === reviewId).sort((a, b) => (a.extractionId < b.extractionId ? -1 : 1));
   }
 
   async history(tenantId: string, reviewId: string, f: { limit: number; before?: number }): Promise<ReviewEventRow[]> {

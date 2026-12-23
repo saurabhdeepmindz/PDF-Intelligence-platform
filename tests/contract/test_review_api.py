@@ -8,7 +8,9 @@
 """
 from test_content_text_api import text_pdf
 from test_documents_merge_split_api import make
+from test_content_fields_api import FIELDS, SECRET, form_pdf
 from test_content_structure_api import CURRENT
+from test_content_tables_api import SALES
 from test_documents_upload_api import DOCS
 from test_tenants_api import UNKNOWN_ID, assert_error
 
@@ -425,3 +427,70 @@ def test_TC_REV01_007_C02_the_source_given_by_the_queue_review_and_history_never
     assert [(n["id"], n["source"]) for n in got["nodes"]] == [(n["id"], n["source"]) for n in v["nodes"]]
     assert all(n["source_status"] in ("found", "added", "none") for n in got["nodes"])
     assert all((n["source"] is None) == (n["has_source"] is False) == (n["page"] is None) for n in got["nodes"])
+
+
+INVOICE_TABLE = SALES + [(72, 600, "Invoice No: INV-2041")]
+
+
+def fix(api, t, d, ex, body):
+    return api.as_tenant(t, "PATCH", f"{REVIEWS}/{d}/extractions/{ex}", body)
+
+
+def test_TC_REV01_008_C01_cells_and_rows_of_a_table_are_corrected_and_the_machine_table_is_kept(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=text_pdf(INVOICE_TABLE))
+    assert api.as_tenant(t, "GET", f"{REVIEWS}/{d}").status_code == 200
+    r = fix(api, t, d, "t1", {"base_revision": 1, "cells": [{"row": 2, "column": 2, "text": "13"}]})
+    assert r.status_code == 200, r.text
+    a = r.json()["data"]
+    assert a["id"] == "t1" and a["kind"] == "table" and a["human_verified"] is True and a["verified_by"] and a["verified_at"] and a["revision"] == 2 and a["changed"] is True
+    val = {(c["row"], c["column"]): c["text"] for c in a["value"]["cells"]}
+    orig = {(c["row"], c["column"]): c["text"] for c in a["original"]["cells"]}
+    assert val[(2, 2)] == "13" and orig[(2, 2)] == "12" and (a["value"]["rowCount"], a["value"]["columnCount"]) == (3, 3)
+    b = fix(api, t, d, "t1", {"base_revision": 2, "delete_rows": [3], "delete_columns": [3]}).json()["data"]
+    assert (b["value"]["rowCount"], b["value"]["columnCount"]) == (2, 2) and (b["original"]["rowCount"], b["original"]["columnCount"]) == (3, 3)
+    assert {(c["row"], c["column"]): c["text"] for c in b["value"]["cells"]}[(2, 2)] == "13"
+    got = api.as_tenant(t, "GET", f"{REVIEWS}/{d}").json()["data"]
+    assert [(c["extraction_id"], c["kind"], c["human_verified"]) for c in got["corrections"]] == [("t1", "table", True)]
+    ev = [i for i in api.as_tenant(t, "GET", f"{REVIEWS}/{d}/history").json()["data"]["items"] if i["kind"] == "correct_extraction"]
+    assert [i["seq"] for i in ev] == [3, 2] and ev[1]["before"]["value"]["rowCount"] == 3 and ev[1]["after"]["extraction_id"] == "t1"
+    rows = [x for x in api.as_tenant(t, "GET", "/api/v1/audit/events?limit=100").json()["data"] if x["action"] == "review.extraction_corrected"]
+    assert len(rows) == 2 and "Apples" not in str(rows) and "13" not in str([r["detail"].get("extraction_id") for r in rows]).replace("t1", "")
+
+
+def test_TC_REV01_008_C02_the_label_and_value_of_a_form_field_and_of_a_pair_are_corrected_and_a_secret_is_not(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=form_pdf(FIELDS))
+    assert api.as_tenant(t, "GET", f"{REVIEWS}/{d}").status_code == 200
+    a = fix(api, t, d, "f1", {"base_revision": 1, "value": "Asha R. Rao"}).json()["data"]
+    assert a["kind"] == "field" and a["value"]["value"] == "Asha R. Rao" and a["original"]["value"] == "Asha Rao" and a["human_verified"] is True
+    b = fix(api, t, d, "f1", {"base_revision": 2, "label": "Full name"}).json()["data"]
+    assert b["value"] == {"kind": "field", "label": "Full name", "value": "Asha R. Rao", "locked": False} and b["original"]["label"] == "full_name"
+    assert_error(fix(api, t, d, "f5", {"base_revision": 3, "value": "1234"}), 422, "VALIDATION_FAILED")
+    assert_error(fix(api, t, d, "f6", {"base_revision": 3, "value": "x"}), 422, "VALIDATION_FAILED")
+    assert SECRET not in api.as_tenant(t, "GET", f"{REVIEWS}/{d}/history").text
+    d2 = make(api, t, content=text_pdf(INVOICE_TABLE))
+    api.as_tenant(t, "GET", f"{REVIEWS}/{d2}")
+    p = fix(api, t, d2, "k1", {"base_revision": 1, "value": "INV-2042"}).json()["data"]
+    assert p["kind"] == "pair" and p["value"]["value"] == "INV-2042" and p["original"] == {"kind": "pair", "label": "Invoice No", "value": "INV-2041", "locked": False}
+
+
+def test_TC_REV01_008_S01_stale_revisions_unknown_extractions_hostile_bodies_other_tenants_and_no_sign_in_change_nothing(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    d = make(api, a, content=text_pdf(INVOICE_TABLE))
+    assert api.as_tenant(a, "GET", f"{REVIEWS}/{d}").status_code == 200
+    ok = {"base_revision": 1, "cells": [{"row": 1, "column": 1, "text": "SECRETCELL"}]}
+    assert_error(fix(api, a, d, "t1", {**ok, "base_revision": 7}), 409, "CONFLICT")
+    for ex, body in (("t9", ok), ("f1", {"base_revision": 1, "value": "x"}), ("k9", {"base_revision": 1, "value": "x"}), ("x1", ok), ("t1; DROP", ok), ("../t1", ok)):
+        assert_error(fix(api, a, d, ex, body), 404, "NOT_FOUND")
+    for bad in ({}, {"base_revision": 1}, {"base_revision": 1, "value": "x"}, {**ok, "tenant_id": b}, {"base_revision": 1, "cells": []}, {"base_revision": 1, "cells": [{"row": 0, "column": 1, "text": "x"}]},
+                {"base_revision": 1, "cells": [{"row": 99, "column": 1, "text": "x"}]}, {"base_revision": 1, "delete_rows": [1, 2, 3]}, {"base_revision": 1, "delete_rows": [9]}, {"base_revision": 1, "cells": [{"row": 1, "column": 1, "text": "x\u0000"}]}):
+        assert_error(fix(api, a, d, "t1", bad), 422, "VALIDATION_FAILED")
+    assert_error(fix(api, b, d, "t1", ok), 404, "NOT_FOUND")
+    assert_error(api.call("PATCH", f"{REVIEWS}/{d}/extractions/t1", None, ok), 401, "UNAUTHENTICATED")
+    assert_error(api.as_admin("PATCH", f"{REVIEWS}/{d}/extractions/t1", ok), 403, "PERMISSION_DENIED")
+    got = api.as_tenant(a, "GET", f"{REVIEWS}/{d}").json()["data"]
+    assert got["revision"] == 1 and got["corrections"] == []
+    assert fix(api, a, d, "t1", ok).status_code == 200
+    rows = [x for x in api.as_tenant(a, "GET", "/api/v1/audit/events?limit=100").json()["data"] if x["action"] == "review.extraction_corrected"]
+    assert len(rows) == 1 and "SECRETCELL" not in str(rows)
