@@ -4410,6 +4410,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-316",
+   "kind": "decision",
+   "title": "S143 = US-SRC01-006: usable statuses stand for visible and rights by section/collection/sharing are not built; both stay Suggested",
+   "detail": "KCHSL to confirm what 'unpublished' means and whether rights by section or sharing are needed",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "SRC",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

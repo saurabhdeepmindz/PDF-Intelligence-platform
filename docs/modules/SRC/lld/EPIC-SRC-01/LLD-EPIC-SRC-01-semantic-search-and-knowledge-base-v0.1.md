@@ -446,3 +446,12 @@ Story US-SRC01-005 added the questions across collections.
 | services/collection-chat | Search, read the best passages, answer only with tied sources, follow-up, audit | AC-SRC-20, AC-SRC-21, AC-SRC-22, AC-SRC-23, AC-SEC-SRC-04 |
 | search/ask-request | The body: question, collections, history, language | AC-SEC-SRC-02 |
 | services/full-text-search (retrieve) | The passages and their documents for a search, shared by search and ask | AC-SRC-20 |
+
+### 6.6.1 Release R62, Sprint S143; 14 Dec 2026
+
+Story US-SRC01-006 added the rule of who sees what.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| search/visibility | VisibilityPort and the rule of today (own tenant, usable status, not deleted) | AC-SRC-25, AC-SRC-27, AC-SRC-28 |
+| services/full-text-search (candidates) | Asks the rule for every candidate on every request; the same candidates feed results, counts, extracts, highlights and answers | AC-SRC-25, AC-SRC-26, AC-SRC-27 |

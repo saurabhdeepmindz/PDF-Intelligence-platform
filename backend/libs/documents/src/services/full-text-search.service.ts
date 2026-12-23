@@ -35,6 +35,8 @@ import { mark, queryTerms, rank } from '../search/fulltext';
 import { DEFAULT_WEIGHTS, fuse } from '../search/hybrid';
 import type { Scored, Weights } from '../search/hybrid';
 import type { Hit, Passage } from '../search/fulltext';
+import { TenantVisibility } from '../search/visibility';
+import type { VisibilityPort } from '../search/visibility';
 import { searchRequest } from '../search/search-request';
 import type { SearchMode, SearchRequest } from '../search/search-request';
 import { refusing } from './content-refusal';
@@ -44,7 +46,6 @@ export const MAX_DOCUMENTS = 200;
 const PAGE = 100;
 const CACHE = 500;
 const TEXT_BLOCKS = new Set(['paragraph', 'list', 'caption', 'footnote', 'title']);
-const GONE = new Set(['deleting', 'removed']);
 export const ENGINE = 'stand-in-fulltext-1';
 export const MEANING_FLOOR = 0.2;
 /** What the search needs of the catalogue of documents: the documents of one tenant, newest first, in pages. */
@@ -79,6 +80,7 @@ export class FullTextSearchService {
     private readonly embedder: EmbeddingModelPort = new StandInEmbeddingModel(),
     private readonly defaultWeights: Weights = DEFAULT_WEIGHTS,
     private readonly collections?: Pick<CollectionsRepository, 'documentsOf'>,
+    private readonly visibility: VisibilityPort = new TenantVisibility(),
   ) {}
 
   /** Forgets what was read and the numbers made for the passages of a tenant (for instance when the meaning model is changed): they are made again at the next search. */
@@ -126,10 +128,10 @@ export class FullTextSearchService {
 
   private async candidates(caller: Caller, q: SearchRequest): Promise<{ documents: DocumentRow[]; truncated: boolean }> {
     const f = q.filters;
-    const keep = (d: DocumentRow): boolean => !GONE.has(String(d.status)) && !d.lifecycleState?.startsWith('deleted')
-      && (!f.status || d.status === f.status) && f.tags.every((t) => d.tags.includes(t))
+    const filtered = (d: DocumentRow): boolean => (!f.status || d.status === f.status) && f.tags.every((t) => d.tags.includes(t))
       && (!f.documentType || (d.classification ?? '').toLowerCase() === f.documentType.toLowerCase())
       && (!f.createdFrom || d.createdAt.toISOString().slice(0, 10) >= f.createdFrom) && (!f.createdTo || d.createdAt.toISOString().slice(0, 10) <= f.createdTo);
+    const keep = async (d: DocumentRow): Promise<boolean> => filtered(d) && d.tenantId === caller.tenantId && await this.visibility.canSee(caller, d);   // asked on every request: a change of rights acts at once
     let inside: Set<string> | undefined;
     if (q.collectionIds.length > 0) {   // a collection of another tenant is not found; only the documents that are in at least one of the collections are searched
       const c = await this.collections?.documentsOf(caller.tenantId, q.collectionIds);
@@ -139,11 +141,11 @@ export class FullTextSearchService {
     if (q.documentId) {
       const d = await this.catalogue.find(caller.tenantId, q.documentId);
       if (!d || d.tenantId !== caller.tenantId) throw new Error('NOT_FOUND');
-      return { documents: keep(d) && (!inside || inside.has(d.id)) ? [d] : [], truncated: false };
+      return { documents: await keep(d) && (!inside || inside.has(d.id)) ? [d] : [], truncated: false };
     }
     if (inside) {
       const found: DocumentRow[] = [];
-      for (const id of [...inside].slice(0, MAX_DOCUMENTS)) { const d = await this.catalogue.find(caller.tenantId, id); if (d && d.tenantId === caller.tenantId && keep(d)) found.push(d); }
+      for (const id of [...inside].slice(0, MAX_DOCUMENTS)) { const d = await this.catalogue.find(caller.tenantId, id); if (d && d.tenantId === caller.tenantId && await keep(d)) found.push(d); }
       return { documents: found.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime()), truncated: inside.size > MAX_DOCUMENTS };
     }
     const documents: DocumentRow[] = [];
@@ -151,7 +153,7 @@ export class FullTextSearchService {
     let more = false;
     do {
       const page = await this.catalogue.list(caller.tenantId, { limit: PAGE, ...(cursor ? { cursor: decodeCursor(cursor, '-created_at') } : {}), ...(f.status ? { status: f.status } : {}), ...(f.tags[0] ? { tag: f.tags[0] } : {}), sort: '-created_at' });
-      for (const d of page.items) if (d.tenantId === caller.tenantId && keep(d)) documents.push(d);
+      for (const d of page.items) if (await keep(d)) documents.push(d);
       cursor = page.nextCursor;
       more = Boolean(cursor);
     } while (cursor && documents.length < MAX_DOCUMENTS);

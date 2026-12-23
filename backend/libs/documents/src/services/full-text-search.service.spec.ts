@@ -34,7 +34,7 @@ const DOCS: Record<string, unknown[]> = {
   [D2]: [sec('t1', null, null, [['c1', 1, 'The weather was mild and the garden was green all week.'], ['c2', 3, 'Payment of the annual fee is made in advance.']])],
   [D3]: [sec('u1', '1', 'Delivery', [['e1', 1, 'The supplier shall deliver the goods within thirty days.']])],
 };
-function setup(rows: Array<ReturnType<typeof row>> = [row(D1, { title: 'Contract', tags: ['legal'], classification: 'contract' }), row(D2, { title: 'Notes', tags: ['misc'], createdAt: new Date('2026-11-01T10:00:00Z') }), row(D3, { title: 'Order', tags: ['legal'], classification: 'order', status: 'Needs Review' })]) {
+function setup(rows: Array<ReturnType<typeof row>> = [row(D1, { title: 'Contract', tags: ['legal'], classification: 'contract' }), row(D2, { title: 'Notes', tags: ['misc'], createdAt: new Date('2026-11-01T10:00:00Z') }), row(D3, { title: 'Order', tags: ['legal'], classification: 'order' })]) {
   const written: Record<string, unknown>[] = [];
   const reads: string[] = [];
   const audit = { write: async (e: unknown) => { written.push(e as Record<string, unknown>); } } as never;
@@ -86,7 +86,8 @@ describe('FullTextSearchService (US-SRC01-001)', () => {
     expect(await ids({ query: 'thirty days' })).toEqual([D1, D3]);
     expect(await ids({ query: 'thirty days', filters: { tags: ['legal'] } })).toEqual([D1, D3]);
     expect(await ids({ query: 'thirty days', filters: { document_type: 'CONTRACT' } })).toEqual([D1]);
-    expect(await ids({ query: 'thirty days', filters: { status: 'Needs Review' } })).toEqual([D3]);
+    expect(await ids({ query: 'thirty days', filters: { status: 'Completed' } })).toEqual([D1, D3]);
+    expect(await ids({ query: 'thirty days', filters: { status: 'Failed' } })).toEqual([]);
     expect(await ids({ query: 'payment', filters: { created_from: '2026-12-01' } })).toEqual([D1]);
     expect(await ids({ query: 'payment', filters: { created_to: '2026-11-30' } })).toEqual([D2]);
     expect(await ids({ query: 'payment', document_id: D2 })).toEqual([D2]);

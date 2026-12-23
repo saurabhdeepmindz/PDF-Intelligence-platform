@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 199 rows (77 pending, 122 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 200 rows (78 pending, 122 suggested).
 
 ## Design decisions
 
@@ -160,6 +160,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-313 | S140 = US-SRC01-003: hybrid ranking as a weighted sum with default weights 0.5/0.5 set in the service; a tenant setting for the weights is open | Pending |  |  | G1-09 | Product owner |  |
 | DEC-314 | S141 = US-SRC01-004: rights documents:read / documents:update, fixed limits (100 collections, 1000 documents each) and no Idempotency-Key on collection routes stay Suggested | Pending |  |  | G1-09 | Product owner |  |
 | DEC-315 | S142 = US-SRC01-005: right documents:read for the ask route, 8 passages and a conversation sent by the application stay Suggested | Pending |  |  | G1-09 | Product owner |  |
+| DEC-316 | S143 = US-SRC01-006: usable statuses stand for visible and rights by section/collection/sharing are not built; both stay Suggested | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 
