@@ -145,4 +145,19 @@ describeWithDatabase('PrismaReviewsRepository', () => {
     expect(await repo.change(change(t2, id, 1, 'Mine'))).toBeUndefined();
     expect((await repo.find(t1, id))!.revision).toBe(1);
   });
+  it('saves an approval with the change and reads the decisions back in order; nothing is kept when the revision is stale (AC-REV-21, AC-REV-25)', async () => {
+    const id = await openFor(40);
+    const base = change(t1, id, 1, 'x');
+    expect(await repo.change({ ...base, expectedRevision: 5, approvalLevel: 1, approval: { level: 1, decision: 'approved', actorId: actor, reason: null } })).toBeUndefined();
+    expect(await repo.approvals(t1, id)).toEqual([]);
+    const one = await repo.change({ ...base, status: 'in_progress', approvalLevel: 1, approval: { level: 1, decision: 'approved', actorId: actor, reason: 'ok' }, event: { actorId: actor, kind: 'approve', nodeId: null, before: {}, after: {} } });
+    expect(one).toMatchObject({ approvalLevel: 1, revision: 2 });
+    const two = await repo.change({ ...base, expectedRevision: 2, status: 'returned', approvalLevel: 0, approval: { level: 2, decision: 'returned', actorId: 'b', reason: 'wrong' }, event: { actorId: 'b', kind: 'return', nodeId: null, before: {}, after: {} } });
+    expect(two).toMatchObject({ approvalLevel: 0, revision: 3 });
+    const kept = await repo.change({ ...base, expectedRevision: 3 });
+    expect(kept!.approvalLevel).toBe(0);
+    expect((await repo.approvals(t1, id)).map((a) => [a.level, a.decision, a.actorId, a.reason, a.revision])).toEqual([[1, 'approved', actor, 'ok', 2], [2, 'returned', 'b', 'wrong', 3]]);
+    expect(await repo.approvals(t2, id)).toEqual([]);
+    expect(await repo.approvals(t1, 'bad')).toEqual([]);
+  });
 });

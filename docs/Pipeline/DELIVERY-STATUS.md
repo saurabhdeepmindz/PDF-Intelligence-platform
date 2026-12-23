@@ -10,11 +10,11 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 9) |
 | User stories in the plan | 263 |
-| User stories built | 161 |
-| User stories pending | 102 |
+| User stories built | 162 |
+| User stories pending | 101 |
 | Releases cut so far | 66 (R1 to R66) |
-| Sprints built so far | 153 (S01 to S154) |
-| Stories per release so far | 2.4 |
+| Sprints built so far | 154 (S01 to S155) |
+| Stories per release so far | 2.5 |
 | Releases still to come (estimate) | about 42 at the same pace |
 
 The estimate is stories pending divided by the pace so far. It is a guide, not a plan: security packs and client screens (built last) change the pace. Two sprints make a release.
@@ -43,7 +43,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 18 | INS | 11 | 11 | 0 | 100% (Complete) | R57 to R60 | - |
 | 19 | SRC | 7 | 7 | 0 | 100% (Complete) | R60 to R63 | - |
 | 20 | CMP | 6 | 6 | 0 | 100% (Complete) | R63 to R65 | - |
-| 21 | REV | 9 | 4 | 5 | 44% (In progress) | R65 to R66 | US-REV01-005 Approval workflow: server rules |
+| 21 | REV | 9 | 5 | 4 | 55% (In progress) | R65 to R66 | US-REV01-006 Change history: server rules |
 | 22 | PUB | 9 | 0 | 9 | 0% (Not started) | - | US-PUB01-001 Publish / unpublish: server rules |
 | 23 | GEN | 6 | 0 | 6 | 0% (Not started) | - | US-GEN01-001 Export structured output: server rules |
 | 24 | RDX | 7 | 0 | 7 | 0% (Not started) | - | US-RDX01-001 PII / sensitive data detection: server rules |
@@ -120,7 +120,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R63 | S144, S145, S146 | US-SRC01-007; US-CMP01-001; US-CMP01-002 |
 | R64 | S147, S148, S149 | US-CMP01-003; US-CMP01-004; US-CMP01-005 |
 | R65 | S150, S151, S152 | US-CMP01-006; US-REV01-001; US-REV01-002 |
-| R66 | S153, S154 | US-REV01-003; US-REV01-004 |
+| R66 | S153, S154, S155 | US-REV01-003; US-REV01-004; US-REV01-005 |
 
 ## 4. User stories still to build
 
@@ -224,11 +224,10 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 |---|---|---|
 | US-OCR01-001 | Engines and Storage screen | FE |
 
-### REV (5 pending)
+### REV (4 pending)
 
 | Story | Name | Kind |
 |---|---|---|
-| US-REV01-005 | Approval workflow: server rules | BE |
 | US-REV01-006 | Change history: server rules | BE |
 | US-REV01-007 | Side-by-side source verification: platform rules | BE |
 | US-REV01-008 | Extraction correction (tables, fields): server rules | BE |

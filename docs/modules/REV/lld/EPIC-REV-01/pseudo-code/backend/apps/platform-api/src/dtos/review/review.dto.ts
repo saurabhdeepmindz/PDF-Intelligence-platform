@@ -22,7 +22,7 @@
  */
 
 
-import type { QueueAnswer, ReviewView } from '@pdf/documents';
+import type { ApprovalAnswer, QueueAnswer, ReviewView } from '@pdf/documents';
 
 type Node = ReviewView['row']['nodes'][number];
 const nodeOf = (n: Node): Record<string, unknown> => ({
@@ -33,11 +33,19 @@ const nodeOf = (n: Node): Record<string, unknown> => ({
 });
 
 export const ReviewDto = {
+  /** The answer to an approval or a return: the status, the level reached of the levels needed, and every decision so far. */
+  toApproval(a: ApprovalAnswer): Record<string, unknown> {
+    const r = a.row;
+    return {
+      id: r.id, revision: r.revision, status: r.status, approval_level: r.approvalLevel, required_levels: a.requiredLevels, approved: r.status === 'approved', updated_at: r.updatedAt.toISOString(),
+      approvals: a.approvals.map((p) => ({ level: p.level, decision: p.decision, actor_id: p.actorId, reason: p.reason, revision: p.revision, at: p.at.toISOString() })),
+    };
+  },
   /** The answer of the queue: the items (without their nodes), how many wait, are in progress and are done, and the confidence below which a section is flagged. */
   toQueue(a: QueueAnswer): Record<string, unknown> {
     return {
       items: a.items.map(({ item: r, title, stale, held }) => ({
-        id: r.id, document_id: r.documentId, title, version: r.version, stale, status: r.status, revision: r.revision, claimed_by: r.claimedBy, assigned_to: r.assignedTo, held,
+        id: r.id, document_id: r.documentId, title, version: r.version, stale, status: r.status, revision: r.revision, claimed_by: r.claimedBy, assigned_to: r.assignedTo, approval_level: r.approvalLevel, held,
         summary: { nodes: r.summary.nodes, flagged: r.summary.flagged, min_confidence: r.summary.minConfidence, review_required: r.summary.reviewRequired, reason: r.summary.reason, threshold: r.summary.threshold },
         created_at: r.createdAt.toISOString(), updated_at: r.updatedAt.toISOString(),
       })),
@@ -56,7 +64,7 @@ export const ReviewDto = {
     const r = v.row;
     return {
       id: r.id, document_id: r.documentId, title: v.title, version: r.version, structure_version: r.structureVersion, stale: v.stale,
-      status: r.status, revision: r.revision, claimed_by: r.claimedBy, assigned_to: r.assignedTo, opened_by: r.openedBy,
+      status: r.status, revision: r.revision, claimed_by: r.claimedBy, assigned_to: r.assignedTo, approval_level: r.approvalLevel, opened_by: r.openedBy,
       summary: { nodes: r.summary.nodes, flagged: r.summary.flagged, min_confidence: r.summary.minConfidence, review_required: r.summary.reviewRequired, reason: r.summary.reason, threshold: r.summary.threshold },
       nodes: r.nodes.map(nodeOf),
       created_at: r.createdAt.toISOString(), updated_at: r.updatedAt.toISOString(),

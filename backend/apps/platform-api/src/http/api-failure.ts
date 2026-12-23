@@ -44,6 +44,7 @@ const KNOWN: Record<string, { status: number; code: string; message: string; fie
   REVIEW_CHANGED: { status: 409, code: 'CONFLICT', message: 'Someone else changed this review since you read it.' },
   REVIEW_CLAIMED: { status: 409, code: 'CONFLICT', message: 'Another reviewer holds this item.' },
   REVIEW_CLOSED: { status: 409, code: 'CONFLICT', message: 'The review is approved and can no longer be changed.' },
+  APPROVER_REPEATED: { status: 409, code: 'CONFLICT', message: 'Each level of approval needs a different approver.' },
   NODE_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The section was not found in this review.' },
   PIPELINE_CHANGED: { status: 409, code: 'CONFLICT', message: 'The pipeline was changed by someone else. Read it again and try again.' },
   COLLECTION_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The collection was not found.' },

@@ -22,7 +22,7 @@
  */
 
 
-import type { ReviewEditingService, ReviewNodeOperationsService, ReviewQueueService, ReviewStructureService } from '@pdf/documents';
+import type { ReviewApprovalService, ReviewEditingService, ReviewNodeOperationsService, ReviewQueueService, ReviewStructureService } from '@pdf/documents';
 import type { Session } from '../../guards/access.guard';
 import { ReviewDto as Dto } from '../../dtos/review/review.dto';
 import { failureAnswer } from '../../http/api-failure';
@@ -30,7 +30,13 @@ import type { ApiAnswer, ApiCall } from '../../http/api-failure';
 import type { GuardPort } from '../tenancy/tenant-level-configuration.controller';
 
 export class ReviewController {
-  constructor(private readonly guard: GuardPort, private readonly structure: ReviewStructureService, private readonly editing: ReviewEditingService, private readonly operations: ReviewNodeOperationsService, private readonly queue: ReviewQueueService) {}
+  constructor(private readonly guard: GuardPort, private readonly structure: ReviewStructureService, private readonly editing: ReviewEditingService, private readonly operations: ReviewNodeOperationsService, private readonly queue: ReviewQueueService, private readonly approval: ReviewApprovalService) {}
+
+  /** POST /api/v1/reviews/{review_id}/approve (API-REV-07), right review:approve. Answers 200 with the review status and the level reached. */
+  approveReview(call: ApiCall): Promise<ApiAnswer> { return this.run(call, 'review:approve', async (who) => ({ status: 200, body: { data: Dto.toApproval(await this.approval.approve(who, call.params, call.body)) } })); }
+
+  /** POST /api/v1/reviews/{review_id}/reject (API-REV-08), right review:approve. Answers 200 with the review sent back. */
+  rejectReview(call: ApiCall): Promise<ApiAnswer> { return this.run(call, 'review:approve', async (who) => ({ status: 200, body: { data: Dto.toApproval(await this.approval.sendBack(who, call.params, call.body)) } })); }
 
   /** GET /api/v1/reviews/queue (API-REV-01), right review:read. Answers 200 with the items, the counts and meta.next_cursor. */
   listQueue(call: ApiCall): Promise<ApiAnswer> {

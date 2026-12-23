@@ -10889,7 +10889,7 @@
           "Review and publishing"
         ],
         "summary": "Approve a review",
-        "description": "In plain words: approve a review. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "In plain words: approve a review. APPROVAL (S155): gives the next level of approval. Body: base_revision (required) and comment (optional, up to 2000 characters). The number of levels is a tenant setting, review_approval_levels (1 to 3, default 1, set with the settings route of the tenant and shown as settings.review.approval_levels). Each level must be given by a different person than the earlier levels of the same round. When the last level is given the status of the review becomes approved, the review can no longer be changed and the document may be published; before that the status is in_progress. A change to the draft after a level was given, and a return, start the levels again. Answers 200 with {id, revision, status, approval_level, required_levels, approved, updated_at, approvals [{level, decision, actor_id, reason, revision, at}]}. 409 CONFLICT for a stale revision, an item held by another reviewer, an approved review and a level that needs another approver; 422 for a body outside the contract; 404 for an unknown review. The right review:approve is needed. The audit trail records level and result, never the text of the comment.",
         "x-contract-id": "API-REV-07",
         "x-frd": [
           "FR-094"
@@ -11402,7 +11402,7 @@
           "Review and publishing"
         ],
         "summary": "Send a review back",
-        "description": "In plain words: send a review back. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "In plain words: send a review back. RETURN (S155): sends the review back. Body: base_revision (required) and reason (required, 1 to 2000 characters). The status becomes returned, the levels given so far are void, the item is free for any reviewer, and the reason is kept with who, the level and the time. Answers 200 with the same fields as the approval. 409 and 422 as for the approval. The right review:approve is needed. The audit trail records the level and the length of the reason, never the reason.",
         "x-contract-id": "API-REV-08",
         "x-frd": [
           "FR-094"

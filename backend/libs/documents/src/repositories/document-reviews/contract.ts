@@ -30,16 +30,25 @@ export interface ReviewRow {
   id: string; tenantId: string; documentId: string; version: number; structureVersion: number | null;
   status: ReviewStatus; revision: number; nodes: ReviewNode[]; summary: DraftSummary;
   openedBy: string; claimedBy: string | null; claimedAt: Date | null; assignedTo: string | null;
+  /** How many levels of approval have been given in this round (0 when none; a change to the draft or a return starts the round again). */
+  approvalLevel: number;
   createdAt: Date; updatedAt: Date;
 }
 export type NewReview = Pick<ReviewRow, 'id' | 'tenantId' | 'documentId' | 'version' | 'structureVersion' | 'nodes' | 'summary' | 'openedBy'>;
 
-export type EventKind = 'edit_node' | 'node_operation';
+export type EventKind = 'edit_node' | 'node_operation' | 'approve' | 'return';
+/** One decision of an approver: the level, approved or returned, who, the reason (for a return) and the revision it was given on. */
+export interface ReviewApprovalRow { id: string; tenantId: string; reviewId: string; level: number; decision: 'approved' | 'returned'; actorId: string; reason: string | null; revision: number; at: Date }
+export type NewApproval = Pick<ReviewApprovalRow, 'level' | 'decision' | 'actorId' | 'reason'>;
 /** One change made during a review: who made it, what it was (the values before and after) and when. `seq` is the revision of the review after the change. */
 export interface ReviewEventRow { id: string; tenantId: string; reviewId: string; seq: number; actorId: string; kind: EventKind; nodeId: string | null; before: Record<string, unknown>; after: Record<string, unknown>; undoOf: number | null; at: Date }
 export type NewReviewEvent = Pick<ReviewEventRow, 'actorId' | 'kind' | 'nodeId' | 'before' | 'after'> & { undoOf?: number | null };
 /** The draft after a change, written together with its event in one step, only when the review is still at the revision the caller read. */
-export interface ReviewChange { tenantId: string; reviewId: string; expectedRevision: number; nodes: ReviewNode[]; summary: DraftSummary; status: ReviewStatus; claimedBy: string | null; claimedAt: Date | null; event: NewReviewEvent }
+export interface ReviewChange { tenantId: string; reviewId: string; expectedRevision: number; nodes: ReviewNode[]; summary: DraftSummary; status: ReviewStatus; claimedBy: string | null; claimedAt: Date | null; event: NewReviewEvent;
+  /** The approval level after the change; left as it is when not given. */
+  approvalLevel?: number;
+  /** A decision to record in the same step. */
+  approval?: NewApproval }
 
 /** A review without its nodes: what the queue shows. */
 export type QueueItemRow = Omit<ReviewRow, 'nodes'>;
@@ -49,6 +58,8 @@ export interface QueueFilter { status?: ReviewStatus; maxConfidence?: number; li
 export interface ReviewsRepository {
   /** The reviews of this tenant, oldest first, one page (without their nodes). */
   queue(tenantId: string, f: QueueFilter): Promise<QueueItemRow[]>;
+  /** The decisions of the approvers of a review, oldest first. */
+  approvals(tenantId: string, reviewId: string): Promise<ReviewApprovalRow[]>;
   /** How many reviews of this tenant are in each status. */
   counts(tenantId: string): Promise<Record<ReviewStatus, number>>;
   /** The review of this tenant for this document, or nothing (also when it belongs to another tenant). */

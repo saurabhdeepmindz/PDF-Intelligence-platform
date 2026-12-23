@@ -62,6 +62,7 @@ export class TenantLevelConfigurationDto {
         ingestion: { default_profile: v.default_profile, max_upload_mb: v.max_upload_mb, duplicate_policy: v.duplicate_policy, reuse_duplicate_results: v.reuse_duplicate_results, allowed_source_hosts: v.allowed_source_hosts, max_batch_files: v.max_batch_files, max_batch_mb: v.max_batch_mb, max_pages: v.max_pages, conformance_standards: v.conformance_standards, conformance_block: v.conformance_block },
         ocr: { languages: v.ocr_languages, engine: v.ocr_engine, allow_cloud: v.ocr_allow_cloud, flag_below: v.ocr_flag_below },
         structure: { ai_limit_per_document: v.structure_ai_limit, chunk_pages: v.structure_chunk_pages, chunk_overlap_pages: v.structure_chunk_overlap, chunk_retries: v.structure_chunk_retries, flag_below: v.structure_flag_below, learning: v.structure_learning },
+        review: { approval_levels: v.review_approval_levels },
         setting_sources: c.settings.sources,
         updated_at: c.settings.updatedAt?.toISOString() ?? null,
       },

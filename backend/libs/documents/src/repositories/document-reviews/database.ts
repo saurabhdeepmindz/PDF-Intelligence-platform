@@ -23,7 +23,7 @@
 
 
 import type { Prisma, PrismaClient } from '@pdf/db';
-import type { ReviewRow, ReviewsRepository, NewReview, ReviewChange, QueueFilter, QueueItemRow, ReviewStatus } from './contract';
+import type { ReviewRow, ReviewsRepository, NewReview, ReviewChange, QueueFilter, QueueItemRow, ReviewStatus, ReviewApprovalRow } from './contract';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 type Data = Omit<ReviewRow, 'nodes' | 'summary' | 'status'> & { nodes: unknown; summary: unknown; status: string };
@@ -43,8 +43,14 @@ export class PrismaReviewsRepository implements ReviewsRepository {
     if (f.status) where.status = f.status;
     if (f.maxConfidence !== undefined) where.summary = { path: ['minConfidence'], lte: f.maxConfidence };
     if (f.after) where.OR = [{ createdAt: { gt: f.after.at } }, { createdAt: f.after.at, id: { gt: f.after.id } }];
-    const rows = await this.db.documentReview.findMany({ where, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }], take: f.limit, select: { id: true, tenantId: true, documentId: true, version: true, structureVersion: true, status: true, revision: true, summary: true, openedBy: true, claimedBy: true, claimedAt: true, assignedTo: true, createdAt: true, updatedAt: true } });
+    const rows = await this.db.documentReview.findMany({ where, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }], take: f.limit, select: { id: true, tenantId: true, documentId: true, version: true, structureVersion: true, status: true, revision: true, summary: true, openedBy: true, claimedBy: true, claimedAt: true, assignedTo: true, approvalLevel: true, createdAt: true, updatedAt: true } });
     return rows.map((r) => ({ ...r, status: r.status as ReviewStatus, summary: r.summary as unknown as QueueItemRow['summary'] }));
+  }
+
+  async approvals(tenantId: string, reviewId: string): Promise<ReviewApprovalRow[]> {
+    if (!UUID.test(reviewId)) return [];
+    const rows = await this.db.reviewApproval.findMany({ where: { tenantId, reviewId }, orderBy: [{ at: 'asc' }, { id: 'asc' }] });
+    return rows.map((r) => ({ ...r, decision: r.decision as ReviewApprovalRow['decision'] }));
   }
 
   async counts(tenantId: string): Promise<Record<ReviewStatus, number>> {
@@ -64,10 +70,11 @@ export class PrismaReviewsRepository implements ReviewsRepository {
     return this.db.$transaction(async (tx) => {
       const done = await tx.documentReview.updateMany({
         where: { id: c.reviewId, tenantId: c.tenantId, revision: c.expectedRevision },
-        data: { nodes: c.nodes as unknown as Prisma.InputJsonValue, summary: c.summary as unknown as Prisma.InputJsonValue, status: c.status, claimedBy: c.claimedBy, claimedAt: c.claimedAt, revision: { increment: 1 }, updatedAt: new Date() },
+        data: { nodes: c.nodes as unknown as Prisma.InputJsonValue, summary: c.summary as unknown as Prisma.InputJsonValue, status: c.status, claimedBy: c.claimedBy, claimedAt: c.claimedAt, ...(c.approvalLevel !== undefined ? { approvalLevel: c.approvalLevel } : {}), revision: { increment: 1 }, updatedAt: new Date() },
       });
       if (done.count === 0) return undefined;
       await tx.reviewEvent.create({ data: { tenantId: c.tenantId, reviewId: c.reviewId, seq: c.expectedRevision + 1, actorId: c.event.actorId, kind: c.event.kind, nodeId: c.event.nodeId, before: c.event.before as Prisma.InputJsonValue, after: c.event.after as Prisma.InputJsonValue, undoOf: c.event.undoOf ?? null } });
+      if (c.approval) await tx.reviewApproval.create({ data: { tenantId: c.tenantId, reviewId: c.reviewId, level: c.approval.level, decision: c.approval.decision, actorId: c.approval.actorId, reason: c.approval.reason, revision: c.expectedRevision + 1 } });
       const r = await tx.documentReview.findFirst({ where: { id: c.reviewId, tenantId: c.tenantId } });
       return r ? rowOf(r) : undefined;
     });

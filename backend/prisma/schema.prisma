@@ -63,6 +63,7 @@ model Tenant {
   documentComparisons     DocumentComparison[]
   documentReviews         DocumentReview[]
   reviewEvents            ReviewEvent[]
+  reviewApprovals         ReviewApproval[]
   structureLessons        StructureLesson[]
   documentLifecycleEvents DocumentLifecycleEvent[]
   documentUploads         DocumentUpload[]
@@ -1061,11 +1062,13 @@ model DocumentReview {
   claimedBy        String?   @map("claimed_by")
   claimedAt        DateTime? @map("claimed_at") @db.Timestamptz(6)
   assignedTo       String?   @map("assigned_to")
+  approvalLevel    Int       @default(0) @map("approval_level")
   createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt        DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
   tenant           Tenant    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
   document         Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
   events           ReviewEvent[]
+  approvals        ReviewApproval[]
 
   @@index([tenantId, status, updatedAt])
   @@map("document_reviews")
@@ -1089,4 +1092,21 @@ model ReviewEvent {
   @@unique([reviewId, seq])
   @@index([tenantId, reviewId, seq])
   @@map("review_events")
+}
+
+model ReviewApproval {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId  String   @map("tenant_id") @db.Uuid
+  reviewId  String   @map("review_id") @db.Uuid
+  level     Int
+  decision  String
+  actorId   String   @map("actor_id")
+  reason    String?
+  revision  Int
+  at        DateTime @default(now()) @db.Timestamptz(6)
+  tenant    Tenant         @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  review    DocumentReview @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, reviewId, at])
+  @@map("review_approvals")
 }

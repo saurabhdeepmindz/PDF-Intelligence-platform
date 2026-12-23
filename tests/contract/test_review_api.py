@@ -8,6 +8,7 @@
 """
 from test_content_text_api import text_pdf
 from test_documents_merge_split_api import make
+from test_content_structure_api import CURRENT
 from test_documents_upload_api import DOCS
 from test_tenants_api import UNKNOWN_ID, assert_error
 
@@ -248,3 +249,80 @@ def test_TC_REV01_004_S01_other_tenants_bad_filters_and_no_sign_in(api):
     assert_error(api.call("GET", QUEUE, None), 401, "UNAUTHENTICATED")
     assert_error(api.as_admin("GET", QUEUE), 403, "PERMISSION_DENIED")
     assert [i["id"] for i in api.as_tenant(a, "GET", QUEUE).json()["data"]["items"]] == [d]
+
+
+def decide(api, t, d, what, body):
+    return api.as_tenant(t, "POST", f"{REVIEWS}/{d}/{what}", body)
+
+
+def test_TC_REV01_005_C01_a_review_with_one_level_is_approved_and_can_no_longer_be_changed(api):
+    t = api.make_tenant()["id"]
+    d, v, fees = opened(api, t)
+    r = decide(api, t, d, "approve", {"base_revision": 1, "comment": "Checked."})
+    assert r.status_code == 200, r.text
+    a = r.json()["data"]
+    assert a["status"] == "approved" and a["approved"] is True and a["approval_level"] == 1 and a["required_levels"] == 1 and a["revision"] == 2
+    assert [(x["level"], x["decision"], x["reason"]) for x in a["approvals"]] == [(1, "approved", "Checked.")] and a["approvals"][0]["actor_id"] and a["approvals"][0]["at"]
+    got = api.as_tenant(t, "GET", f"{REVIEWS}/{d}").json()["data"]
+    assert got["status"] == "approved" and got["approval_level"] == 1
+    assert_error(api.as_tenant(t, "PATCH", f"{REVIEWS}/{d}/nodes/{fees['id']}", {"base_revision": 2, "title": "Late"}), 409, "CONFLICT")
+    assert_error(decide(api, t, d, "approve", {"base_revision": 2}), 409, "CONFLICT")
+    assert_error(decide(api, t, d, "reject", {"base_revision": 2, "reason": "No"}), 409, "CONFLICT")
+    q = api.as_tenant(t, "GET", QUEUE).json()["data"]
+    assert q["counts"] == {"waiting": 0, "in_progress": 0, "done": 1} and q["items"][0]["approval_level"] == 1
+    rows = [x for x in api.as_tenant(t, "GET", "/api/v1/audit/events?limit=100").json()["data"] if x["action"] == "review.approved"]
+    assert len(rows) == 1 and rows[0]["detail"]["final"] is True and "Checked" not in str(rows)
+
+
+def test_TC_REV01_005_C02_with_two_levels_the_same_person_cannot_give_both_and_the_level_is_set_per_tenant(api):
+    t = api.make_tenant()["id"]
+    assert api.as_tenant(t, "GET", CURRENT).json()["data"]["settings"]["review"]["approval_levels"] == 1
+    assert api.as_tenant(t, "PATCH", CURRENT, {"review_approval_levels": 2}).status_code == 200
+    assert api.as_tenant(t, "GET", CURRENT).json()["data"]["settings"]["review"]["approval_levels"] == 2
+    d, _, _ = opened(api, t)
+    a = decide(api, t, d, "approve", {"base_revision": 1}).json()["data"]
+    assert a["status"] == "in_progress" and a["approval_level"] == 1 and a["required_levels"] == 2 and a["approved"] is False
+    assert_error(decide(api, t, d, "approve", {"base_revision": 2}), 409, "CONFLICT")
+    assert api.as_tenant(t, "GET", f"{REVIEWS}/{d}").json()["data"]["status"] == "in_progress"
+
+
+def test_TC_REV01_005_C03_a_review_is_sent_back_with_a_reason_and_the_approvals_start_again(api):
+    t = api.make_tenant()["id"]
+    api.as_tenant(t, "PATCH", CURRENT, {"review_approval_levels": 2})
+    d, _, fees = opened(api, t)
+    assert decide(api, t, d, "approve", {"base_revision": 1}).status_code == 200
+    r = decide(api, t, d, "reject", {"base_revision": 2, "reason": "The late fee is wrong."})
+    assert r.status_code == 200, r.text
+    a = r.json()["data"]
+    assert a["status"] == "returned" and a["approval_level"] == 0 and a["approved"] is False
+    assert [(x["level"], x["decision"], x["reason"]) for x in a["approvals"]] == [(1, "approved", None), (2, "returned", "The late fee is wrong.")]
+    assert api.as_tenant(t, "GET", QUEUE).json()["data"]["counts"]["waiting"] == 1
+    assert api.as_tenant(t, "PATCH", f"{REVIEWS}/{d}/nodes/{fees['id']}", {"base_revision": 3, "title": "Late fee"}).status_code == 200
+    rows = [x for x in api.as_tenant(t, "GET", "/api/v1/audit/events?limit=100").json()["data"] if x["action"] == "review.returned"]
+    assert len(rows) == 1 and rows[0]["detail"]["reason_length"] == 22 and "late fee is wrong" not in str(rows)
+
+
+def test_TC_REV01_005_C04_an_edit_after_a_level_was_given_starts_the_approvals_again(api):
+    t = api.make_tenant()["id"]
+    api.as_tenant(t, "PATCH", CURRENT, {"review_approval_levels": 2})
+    d, _, fees = opened(api, t)
+    assert decide(api, t, d, "approve", {"base_revision": 1}).status_code == 200
+    assert api.as_tenant(t, "GET", f"{REVIEWS}/{d}").json()["data"]["approval_level"] == 1
+    assert api.as_tenant(t, "PATCH", f"{REVIEWS}/{d}/nodes/{fees['id']}", {"base_revision": 2, "title": "Charges"}).status_code == 200
+    assert api.as_tenant(t, "GET", f"{REVIEWS}/{d}").json()["data"]["approval_level"] == 0
+
+
+def test_TC_REV01_005_S01_stale_revisions_bad_bodies_other_tenants_and_no_sign_in_change_nothing(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    d, _, _ = opened(api, a)
+    assert_error(decide(api, a, d, "approve", {"base_revision": 5}), 409, "CONFLICT")
+    for what, bad in (("approve", {}), ("approve", {"base_revision": 1, "reason": "x"}), ("approve", {"base_revision": 1, "tenant_id": b}), ("approve", {"base_revision": "1"}), ("approve", {"base_revision": 1, "comment": "x" * 2001}),
+                      ("reject", {"base_revision": 1}), ("reject", {"base_revision": 1, "reason": "  "}), ("reject", {"base_revision": 1, "reason": "x" * 2001}), ("reject", {"base_revision": 1, "comment": "x"})):
+        assert_error(decide(api, a, d, what, bad), 422, "VALIDATION_FAILED")
+    for what in ("approve", "reject"):
+        assert_error(decide(api, b, d, what, {"base_revision": 1, "reason": "x"}), 404, "NOT_FOUND")
+        assert_error(api.call("POST", f"{REVIEWS}/{d}/{what}", None, {"base_revision": 1, "reason": "x"}), 401, "UNAUTHENTICATED")
+        assert_error(api.as_admin("POST", f"{REVIEWS}/{d}/{what}", {"base_revision": 1, "reason": "x"}), 403, "PERMISSION_DENIED")
+    assert_error(decide(api, a, "not-an-id", "approve", {"base_revision": 1}), 404, "NOT_FOUND")
+    got = api.as_tenant(a, "GET", f"{REVIEWS}/{d}").json()["data"]
+    assert got["status"] == "open" and got["revision"] == 1 and got["approval_level"] == 0

@@ -74,7 +74,7 @@ export class ReviewNodeOperationsService {
     const after = Object.fromEntries(done.changed.map((id) => [id, now2.get(id) ?? null]));
     const saved = await this.reviews.change({
       tenantId: caller.tenantId, reviewId: row.id, expectedRevision: row.revision, nodes: done.nodes, summary: summaryOf(row.summary, done.nodes), status: row.status === 'open' || row.status === 'returned' ? 'in_progress' : row.status,
-      claimedBy: caller.userId, claimedAt: now,
+      claimedBy: caller.userId, claimedAt: now, ...(row.approvalLevel > 0 ? { approvalLevel: 0 } : {}),
       event: { actorId: caller.userId, kind: 'node_operation', nodeId: done.primary || null, before: { operation: q.operation, nodes: before }, after: { operation: q.operation, nodes: after } },
     });
     if (!saved) throw Object.assign(new Error('REVIEW_CHANGED'), { hint: 'The review was changed by someone else; read it again.' });

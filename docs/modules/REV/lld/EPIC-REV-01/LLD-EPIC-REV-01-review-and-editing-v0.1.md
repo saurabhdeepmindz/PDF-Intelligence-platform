@@ -63,7 +63,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | US-REV01-002 | `document_reviews` | `document_reviews`, `review_events` (the change and its record in one transaction) | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-003 | `document_reviews` | `document_reviews`, `review_events` (the change and its record in one transaction) | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-004 | `document_reviews` | none | Every row carries the tenant identifier; the queue reads without the nodes |
-| US-REV01-005 | `reviews`, `approvals` | `reviews`, `approvals` | Every row carries the tenant identifier; changes in one transaction |
+| US-REV01-005 | `document_reviews`, `review_approvals`, `review_events` | `document_reviews`, `review_approvals`, `review_events` | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-006 | `reviews`, `approvals` | none | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-007 | `reviews`, `approvals` | `reviews`, `approvals` | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-008 | `reviews`, `approvals` | `reviews`, `approvals` | Every row carries the tenant identifier; changes in one transaction |
@@ -498,3 +498,13 @@ Story US-REV01-004 added the review queue.
 | review/review-queue-request | Reads the query and the cursor of the queue | AC-REV-17, AC-SEC-REV-02 |
 | services/review-queue | Lists the reviews of the tenant, counts them, shows holds, opens the review of waiting documents | AC-REV-16, AC-REV-17, AC-REV-18, AC-REV-19, AC-REV-20 |
 | repositories/document-reviews | queue() and counts() read reviews without their nodes | AC-REV-16, AC-REV-19 |
+
+### 6.5.1 Release R66, Sprint S155; 14 Dec 2026
+
+Story US-REV01-005 added the approval workflow.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| review/approval-request | Reads the body of an approval and of a return | AC-REV-23, AC-SEC-REV-02 |
+| services/review-approval | Gives the next level, refuses the same approver twice, closes the review at the last level, sends back with a reason | AC-REV-21, AC-REV-22, AC-REV-23, AC-REV-24, AC-REV-25 |
+| repositories/document-reviews | approvals() and the decision saved together with the change | AC-REV-25 |

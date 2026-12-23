@@ -17,11 +17,12 @@
 
 
 import { randomUUID } from 'node:crypto';
-import type { QueueFilter, QueueItemRow, ReviewStatus, NewReview, ReviewChange, ReviewEventRow, ReviewRow, ReviewsRepository } from '../repositories/document-reviews';
+import type { ReviewApprovalRow, QueueFilter, QueueItemRow, ReviewStatus, NewReview, ReviewChange, ReviewEventRow, ReviewRow, ReviewsRepository } from '../repositories/document-reviews';
 
 export class InMemoryReviews implements ReviewsRepository {
   readonly store = new Map<string, ReviewRow>();
   readonly events: ReviewEventRow[] = [];
+  readonly decisions: ReviewApprovalRow[] = [];
 
   async find(tenantId: string, documentId: string): Promise<ReviewRow | undefined> {
     const r = this.store.get(documentId);
@@ -46,7 +47,7 @@ export class InMemoryReviews implements ReviewsRepository {
   async open(n: NewReview): Promise<{ row: ReviewRow; created: boolean }> {
     const had = this.store.get(n.id);
     if (had) return { row: had, created: false };
-    const row: ReviewRow = { ...n, status: 'open', revision: 1, claimedBy: null, claimedAt: null, assignedTo: null, createdAt: new Date(), updatedAt: new Date() };
+    const row: ReviewRow = { ...n, status: 'open', revision: 1, claimedBy: null, claimedAt: null, assignedTo: null, approvalLevel: 0, createdAt: new Date(), updatedAt: new Date() };
     this.store.set(n.id, row);
     return { row, created: true };
   }
@@ -54,9 +55,14 @@ export class InMemoryReviews implements ReviewsRepository {
   async change(c: ReviewChange): Promise<ReviewRow | undefined> {
     const r = this.store.get(c.reviewId);
     if (!r || r.tenantId !== c.tenantId || r.revision !== c.expectedRevision) return undefined;
-    const next: ReviewRow = { ...r, nodes: c.nodes, summary: c.summary, status: c.status, claimedBy: c.claimedBy, claimedAt: c.claimedAt, revision: r.revision + 1, updatedAt: new Date() };
+    const next: ReviewRow = { ...r, nodes: c.nodes, summary: c.summary, status: c.status, claimedBy: c.claimedBy, claimedAt: c.claimedAt, approvalLevel: c.approvalLevel ?? r.approvalLevel, revision: r.revision + 1, updatedAt: new Date() };
     this.store.set(c.reviewId, next);
     this.events.push({ id: randomUUID(), tenantId: c.tenantId, reviewId: c.reviewId, seq: next.revision, actorId: c.event.actorId, kind: c.event.kind, nodeId: c.event.nodeId, before: c.event.before, after: c.event.after, undoOf: c.event.undoOf ?? null, at: new Date() });
+    if (c.approval) this.decisions.push({ id: randomUUID(), tenantId: c.tenantId, reviewId: c.reviewId, level: c.approval.level, decision: c.approval.decision, actorId: c.approval.actorId, reason: c.approval.reason, revision: next.revision, at: new Date() });
     return next;
+  }
+
+  async approvals(tenantId: string, reviewId: string): Promise<ReviewApprovalRow[]> {
+    return this.decisions.filter((d) => d.tenantId === tenantId && d.reviewId === reviewId);
   }
 }
