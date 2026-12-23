@@ -61,7 +61,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 |---|---|---|---|
 | US-REV01-001 | `reviews`, `approvals` | `document_reviews` (opened on first read) | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-002 | `document_reviews` | `document_reviews`, `review_events` (the change and its record in one transaction) | Every row carries the tenant identifier; changes in one transaction |
-| US-REV01-003 | `reviews`, `approvals` | `reviews`, `approvals` | Every row carries the tenant identifier; changes in one transaction |
+| US-REV01-003 | `document_reviews` | `document_reviews`, `review_events` (the change and its record in one transaction) | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-004 | `reviews`, `approvals` | none | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-005 | `reviews`, `approvals` | `reviews`, `approvals` | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-006 | `reviews`, `approvals` | none | Every row carries the tenant identifier; changes in one transaction |
@@ -478,3 +478,13 @@ Story US-REV01-002 added the edit of a node.
 | services/review-editing | Changes a node, keeps the original, refuses a stale or held edit, records the change | AC-REV-05, AC-REV-06, AC-REV-07, AC-REV-09 |
 | services/review-access | Finds the review of the caller's tenant; holding of an item | AC-REV-07 |
 | repositories/document-reviews (change) | Saves the draft and its record of change in one transaction at the revision read | AC-REV-06, AC-REV-07 |
+
+### 6.3.1 Release R66, Sprint S153; 14 Dec 2026
+
+Story US-REV01-003 added the operations on the tree.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| review/node-operation-request | Reads and checks the body of an operation | AC-REV-10, AC-SEC-REV-02 |
+| review/node-operations | Adds, removes, restores, moves, merges and splits; renumbers; keeps the source links | AC-REV-10, AC-REV-11, AC-REV-12, AC-REV-13, AC-REV-14 |
+| services/review-node-operations | Checks revision, holding and approval; saves the tree and its record together | AC-REV-10, AC-REV-14 |

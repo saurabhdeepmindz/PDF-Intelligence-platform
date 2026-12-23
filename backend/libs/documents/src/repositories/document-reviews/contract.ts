@@ -34,7 +34,7 @@ export interface ReviewRow {
 }
 export type NewReview = Pick<ReviewRow, 'id' | 'tenantId' | 'documentId' | 'version' | 'structureVersion' | 'nodes' | 'summary' | 'openedBy'>;
 
-export type EventKind = 'edit_node';
+export type EventKind = 'edit_node' | 'node_operation';
 /** One change made during a review: who made it, what it was (the values before and after) and when. `seq` is the revision of the review after the change. */
 export interface ReviewEventRow { id: string; tenantId: string; reviewId: string; seq: number; actorId: string; kind: EventKind; nodeId: string | null; before: Record<string, unknown>; after: Record<string, unknown>; undoOf: number | null; at: Date }
 export type NewReviewEvent = Pick<ReviewEventRow, 'actorId' | 'kind' | 'nodeId' | 'before' | 'after'> & { undoOf?: number | null };

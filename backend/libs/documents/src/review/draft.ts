@@ -35,6 +35,12 @@ export interface ReviewNode {
   source: NodeSource | null;
   confidence: number; needsReview: boolean; reason: string | null;
   original: NodeOriginal; edited: boolean; removed: boolean;
+  /** Set when the node was added by a reviewer (it has no machine output). */
+  added?: boolean;
+  /** For a removed node: the node whose removal took it away (itself, or the ancestor removed with it), or merge:<id> when it was merged. */
+  removedWith?: string | null;
+  /** The other source regions of a node made by a merge, so that no link to the page is lost. */
+  extraSources?: NodeSource[];
 }
 export interface DraftSummary { nodes: number; flagged: number; minConfidence: number | null; reviewRequired: boolean; reason: string | null; threshold: number }
 export const MAX_NODES = 2000;

@@ -4550,6 +4550,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-326",
+   "kind": "decision",
+   "title": "S153 = US-REV01-003: renumbering by place, merge within one parent and a split that keeps the whole source region stay Suggested",
+   "detail": "KCHSL to confirm how sections are numbered after a change",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "REV",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

@@ -120,3 +120,73 @@ def test_TC_REV01_002_S01_hostile_or_wrong_input_other_tenants_and_no_sign_in_ch
         assert_error(api.as_tenant(a, "PATCH", url, bad), 422, "VALIDATION_FAILED")
     after = api.as_tenant(a, "GET", f"{REVIEWS}/{d}").json()["data"]
     assert after["revision"] == 1 and all(not n["edited"] for n in after["nodes"])
+
+
+def op(api, t, d, body):
+    return api.as_tenant(t, "POST", f"{REVIEWS}/{d}/node-operations", body)
+
+
+def by_title(v):
+    return {n["title"]: n for n in v["nodes"] if n["title"]}
+
+
+def test_TC_REV01_003_C01_a_section_is_added_removed_restored_and_the_others_are_renumbered(api):
+    t = api.make_tenant()["id"]
+    d, v, fees = opened(api, t)
+    assert by_title(v)["Warranty"]["number"] == "2."
+    r = op(api, t, d, {"base_revision": 1, "operation": "remove", "node_id": fees["id"]})
+    assert r.status_code == 200, r.text
+    c = r.json()["data"]
+    assert c["revision"] == 2 and c["operation"] == "remove" and c["changed"] >= 2 and c["status"] == "in_progress" and c["summary"]["nodes"] == v["summary"]["nodes"] - 1
+    n = by_title(c)
+    assert n["Fees"]["removed"] is True and n["Fees"]["removed_with"] == fees["id"] and n["Warranty"]["number"] == "1." and n["Warranty"]["removed"] is False
+    back = op(api, t, d, {"base_revision": 2, "operation": "restore", "node_id": fees["id"]}).json()["data"]
+    assert by_title(back)["Fees"]["removed"] is False and by_title(back)["Warranty"]["number"] == "2." and back["revision"] == 3
+    added = op(api, t, d, {"base_revision": 3, "operation": "add", "title": "Definitions", "parent_id": None, "after_id": None, "text": "Words used."}).json()["data"]
+    new = by_title(added)["Definitions"]
+    assert new["added"] is True and new["edited"] is True and new["source"] is None and new["has_source"] is False and new["order"] == 1 and new["id"]
+    assert api.as_tenant(t, "GET", f"{REVIEWS}/{d}").json()["data"]["revision"] == 4
+
+
+def test_TC_REV01_003_C02_sections_are_moved_merged_and_split_and_keep_their_link_to_the_page(api):
+    t = api.make_tenant()["id"]
+    d, v, fees = opened(api, t)
+    wid = by_title(v)["Warranty"]["id"]
+    moved = op(api, t, d, {"base_revision": 1, "operation": "move", "node_id": wid, "after_id": None}).json()["data"]
+    top = [n["title"] for n in moved["nodes"] if n["parent_id"] is None]
+    assert top[0] == "Warranty" and by_title(moved)["Warranty"]["number"] == "1." and by_title(moved)["Fees"]["number"] == "2."
+    merged = op(api, t, d, {"base_revision": 2, "operation": "merge", "node_id": fees["id"], "into_id": wid}).json()["data"]
+    w = by_title(merged)["Warranty"]
+    assert "late fee" in w["text"] and "warranty period" in w["text"] and len(w["extra_sources"]) == 1 and w["extra_sources"][0]["page"] == 1 and w["source"]["page"] == 1
+    assert by_title(merged)["Fees"]["removed"] is True and by_title(merged)["Fees"]["removed_with"] == f"merge:{wid}"
+    split = op(api, t, d, {"base_revision": 3, "operation": "split", "node_id": wid, "at": 20, "title": "Second part"}).json()["data"]
+    s = by_title(split)
+    assert s["Second part"]["added"] is True and s["Second part"]["source"] == w["source"] and s["Warranty"]["text"] != w["text"] and (s["Warranty"]["text"] + " " + s["Second part"]["text"]).replace("\n", " ").split() == w["text"].replace("\n", " ").split()
+
+
+def test_TC_REV01_003_C03_a_stale_revision_or_a_forbidden_move_is_refused_and_changes_nothing(api):
+    t = api.make_tenant()["id"]
+    d, v, fees = opened(api, t)
+    wid = by_title(v)["Warranty"]["id"]
+    assert op(api, t, d, {"base_revision": 1, "operation": "remove", "node_id": wid}).status_code == 200
+    assert_error(op(api, t, d, {"base_revision": 1, "operation": "remove", "node_id": fees["id"]}), 409, "CONFLICT")
+    assert_error(op(api, t, d, {"base_revision": 2, "operation": "move", "node_id": fees["id"], "parent_id": fees["id"]}), 422, "VALIDATION_FAILED")
+    assert_error(op(api, t, d, {"base_revision": 2, "operation": "merge", "node_id": fees["id"], "into_id": fees["id"]}), 422, "VALIDATION_FAILED")
+    assert_error(op(api, t, d, {"base_revision": 2, "operation": "remove", "node_id": "nope"}), 404, "NOT_FOUND")
+    assert api.as_tenant(t, "GET", f"{REVIEWS}/{d}").json()["data"]["revision"] == 2
+
+
+def test_TC_REV01_003_S01_hostile_input_other_tenants_and_no_sign_in_change_nothing_and_the_record_holds_no_text(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    d, v, fees = opened(api, a)
+    good = {"base_revision": 1, "operation": "add", "title": "SECRETSECTION"}
+    assert_error(op(api, b, d, good), 404, "NOT_FOUND")
+    assert_error(api.call("POST", f"{REVIEWS}/{d}/node-operations", None, good), 401, "UNAUTHENTICATED")
+    assert_error(api.as_admin("POST", f"{REVIEWS}/{d}/node-operations", good), 403, "PERMISSION_DENIED")
+    for bad in ({}, {"operation": "add", "title": "x"}, {"base_revision": 1, "operation": "drop"}, {"base_revision": 1, "operation": "add"}, {"base_revision": 1, "operation": "remove", "node_id": fees["id"], "title": "x"},
+                {"base_revision": 1, "operation": "add", "title": "x", "tenant_id": b}, {"base_revision": 1, "operation": "split", "node_id": fees["id"], "at": 0, "title": "x"}, {"base_revision": 1, "operation": "remove", "node_id": "x'; DROP TABLE x; --"}, [], "text"):
+        assert api.as_tenant(a, "POST", f"{REVIEWS}/{d}/node-operations", bad).status_code in (404, 422)
+    assert api.as_tenant(a, "GET", f"{REVIEWS}/{d}").json()["data"]["revision"] == 1
+    assert op(api, a, d, good).status_code == 200
+    rows = [x for x in api.as_tenant(a, "GET", "/api/v1/audit/events?limit=100").json()["data"] if x["action"] == "review.nodes_changed"]
+    assert len(rows) == 1 and rows[0]["detail"]["operation"] == "add" and "SECRETSECTION" not in str(rows)

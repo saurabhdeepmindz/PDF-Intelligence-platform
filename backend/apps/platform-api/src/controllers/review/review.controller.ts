@@ -22,7 +22,7 @@
  */
 
 
-import type { ReviewEditingService, ReviewStructureService } from '@pdf/documents';
+import type { ReviewEditingService, ReviewNodeOperationsService, ReviewStructureService } from '@pdf/documents';
 import type { Session } from '../../guards/access.guard';
 import { ReviewDto as Dto } from '../../dtos/review/review.dto';
 import { failureAnswer } from '../../http/api-failure';
@@ -30,7 +30,7 @@ import type { ApiAnswer, ApiCall } from '../../http/api-failure';
 import type { GuardPort } from '../tenancy/tenant-level-configuration.controller';
 
 export class ReviewController {
-  constructor(private readonly guard: GuardPort, private readonly structure: ReviewStructureService, private readonly editing: ReviewEditingService) {}
+  constructor(private readonly guard: GuardPort, private readonly structure: ReviewStructureService, private readonly editing: ReviewEditingService, private readonly operations: ReviewNodeOperationsService) {}
 
   /** GET /api/v1/reviews/{review_id} (API-REV-02), right review:read. Answers 200 with the review and the structure to edit. */
   getReview(call: ApiCall): Promise<ApiAnswer> { return this.run(call, 'review:read', async (who) => ({ status: 200, body: { data: Dto.toReview(await this.structure.getReview(who, call.params)) } })); }
@@ -40,6 +40,14 @@ export class ReviewController {
     return this.run(call, 'review:approve', async (who) => {
       const row = await this.editing.editNode(who, call.params, call.body);
       return { status: 200, body: { data: Dto.toEdit(row, String(call.params?.node_id)) } };
+    });
+  }
+
+  /** POST /api/v1/reviews/{review_id}/node-operations (API-REV-04), right review:approve. Answers 200 with the new revision and the tree. */
+  operateNodes(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, 'review:approve', async (who) => {
+      const done = await this.operations.operate(who, call.params, call.body);
+      return { status: 200, body: { data: Dto.toOperation(done.row, done.operation, done.changed) } };
     });
   }
 

@@ -2492,6 +2492,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-323 | Pending | S150 = US-CMP01-006: the 429 rate limit of the comparison routes cannot be tested until rate limiting is wired | Product owner |
 | DEC-324 | Pending | S151 = US-REV01-001: one review per document, with the document identifier as review_id, is Suggested | Product owner |
 | DEC-325 | Pending | S152 = US-REV01-002: review:approve is the right to edit and an item is held for 30 minutes | Product owner |
+| DEC-326 | Pending | S153 = US-REV01-003: renumbering by place, merge within one parent and a split that keeps the whole source region stay Suggested | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

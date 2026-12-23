@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 209 rows (87 pending, 122 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 210 rows (88 pending, 122 suggested).
 
 ## Design decisions
 
@@ -170,6 +170,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-323 | S150 = US-CMP01-006: the 429 rate limit of the comparison routes cannot be tested until rate limiting is wired | Pending |  |  | G1-09 | Product owner |  |
 | DEC-324 | S151 = US-REV01-001: one review per document, with the document identifier as review_id, is Suggested | Pending |  |  | G1-09 | Product owner |  |
 | DEC-325 | S152 = US-REV01-002: review:approve is the right to edit and an item is held for 30 minutes | Pending |  |  | G1-09 | Product owner |  |
+| DEC-326 | S153 = US-REV01-003: renumbering by place, merge within one parent and a split that keeps the whole source region stay Suggested | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

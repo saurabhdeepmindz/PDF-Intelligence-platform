@@ -140,6 +140,7 @@ export type { SearchAnswer, SearchResult, SearchCatalogue } from './services/ful
 export { DocumentComparisonService } from './services/document-comparison.service';
 export { ReviewStructureService } from './services/review-structure.service';
 export { ReviewEditingService } from './services/review-editing.service';
+export { ReviewNodeOperationsService } from './services/review-node-operations.service';
 export type { ReviewView } from './services/review-structure.service';
 export { PrismaReviewsRepository } from './repositories/document-reviews';
 export type { ReviewRow, ReviewsRepository } from './repositories/document-reviews';

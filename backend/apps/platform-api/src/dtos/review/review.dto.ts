@@ -28,10 +28,15 @@ type Node = ReviewView['row']['nodes'][number];
 const nodeOf = (n: Node): Record<string, unknown> => ({
   id: n.id, parent_id: n.parentId, level: n.level, order: n.order, number: n.number, title: n.title, text: n.text, page: n.source?.page ?? null,
   source: n.source ? { page: n.source.page, bbox: { ...n.source.bbox } } : null, has_source: n.source !== null,
-  confidence: n.confidence, needs_review: n.needsReview, reason: n.reason, edited: n.edited, removed: n.removed, original: { number: n.original.number, title: n.original.title, text: n.original.text },
+  confidence: n.confidence, needs_review: n.needsReview, reason: n.reason, edited: n.edited, removed: n.removed, added: n.added === true, removed_with: n.removedWith ?? null,
+  extra_sources: (n.extraSources ?? []).map((s) => ({ page: s.page, bbox: { ...s.bbox } })), original: { number: n.original.number, title: n.original.title, text: n.original.text },
 });
 
 export const ReviewDto = {
+  /** The answer to an operation on the tree: the new revision and the whole tree as it is now. */
+  toOperation(r: ReviewView['row'], operation: string, changed: number): Record<string, unknown> {
+    return { id: r.id, revision: r.revision, status: r.status, claimed_by: r.claimedBy, updated_at: r.updatedAt.toISOString(), operation, changed, summary: { nodes: r.summary.nodes, flagged: r.summary.flagged, min_confidence: r.summary.minConfidence, review_required: r.summary.reviewRequired, reason: r.summary.reason, threshold: r.summary.threshold }, nodes: r.nodes.map(nodeOf) };
+  },
   /** The answer to a change of one node: the new revision and the node as it is now. */
   toEdit(r: ReviewView['row'], nodeId: string): Record<string, unknown> {
     return { id: r.id, revision: r.revision, status: r.status, claimed_by: r.claimedBy, updated_at: r.updatedAt.toISOString(), node: nodeOf(r.nodes.find((n) => n.id === nodeId) as Node) };

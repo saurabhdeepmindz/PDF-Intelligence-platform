@@ -308,7 +308,7 @@
      "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. Body: the standard envelope with data = {id, revision, status, claimed_by, updated_at, operation, changed, summary, nodes [{... added, removed, removed_with, extra_sources}]}.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -335,7 +335,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it. S153 (R66): operations on the tree: body {base_revision, operation, ...}; answers {id, revision, status, claimed_by, updated_at, operation, changed, summary, nodes}. Suggested for KCHSL: renumbering of numbered sections by their place, merge only between sections of the same parent, a split keeps the link to the whole source region of the old section, the limit of 2000 sections.",
    "internal": true
   },
   {
