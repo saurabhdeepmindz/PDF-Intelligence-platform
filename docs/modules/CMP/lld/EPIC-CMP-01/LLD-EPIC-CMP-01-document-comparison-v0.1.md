@@ -62,7 +62,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 
 | Story | Reads | Writes | Note |
 |---|---|---|---|
-| US-CMP01-001 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
+| US-CMP01-001 | Documents, versions and the files of the versions | `document_comparisons` (the result of one comparison: versions, options, numbers and changes) | Every row carries the tenant identifier; changes in one transaction |
 | US-CMP01-002 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-CMP01-003 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-CMP01-004 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
@@ -339,3 +339,13 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+### 6.1.1 Release R63, Sprint S145; 14 Dec 2026
+
+Story US-CMP01-001 built the text diff of two versions, kept in the table document_comparisons.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| controller and dto document-comparison | Routes API-DOC-32 and API-DOC-33 | AC-CMP-01, AC-SEC-CMP-01 |
+| services/document-comparison | Reads the two versions, compares, keeps and gives back the result, audit | AC-CMP-01, AC-CMP-02, AC-CMP-04, AC-CMP-05, AC-SEC-CMP-04 |
+| compare/ (diff, text-units, compare-units, comparison-request) | Blocks, words, alignment and the body | AC-CMP-01, AC-CMP-03, AC-SEC-CMP-02 |
+| repositories/document-comparisons | The only code that touches the table document_comparisons | AC-CMP-04 |

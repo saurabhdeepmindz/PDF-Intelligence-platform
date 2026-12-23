@@ -42,6 +42,16 @@ describeWithDatabase('PrismaAuditTrailRepository', () => {
     expect(await repo.tail(t1)).toBe('a2');
     expect(await repo.tail(t2)).toBeUndefined();
   });
+  it('finds the end of the chain by the links and not by the time, so that entries of the same moment do not stop the chain', async () => {
+    for (let n = 0; n < 12; n += 1) {   // the ids are random: half of the pairs would end in the wrong order if the end were found by time
+      const t = `${t1}-tie-${n}`;
+      const same = { at: Date.UTC(2026, 11, 5) };
+      expect(await repo.append(rec(t, 'genesis', `x${n}a`, same), undefined)).toBe(true);
+      expect(await repo.append(rec(t, `x${n}a`, `x${n}b`, same), `x${n}a`)).toBe(true);
+      expect(await repo.append(rec(t, `x${n}b`, `x${n}c`, { at: Date.UTC(2026, 11, 4) }), `x${n}b`)).toBe(true);   // stored last although it took its time earlier
+      expect(await repo.tail(t)).toBe(`x${n}c`);
+    }
+  });
   it('refuses to change or delete a line, whoever asks', async () => {
     const row = await db.auditEvent.findFirstOrThrow({ where: { tenantId: t1, hash: 'a1' } });
     await expect(db.auditEvent.update({ where: { id: row.id }, data: { action: 'changed' } })).rejects.toThrow(/cannot be changed or deleted/);

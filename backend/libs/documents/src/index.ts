@@ -135,6 +135,9 @@ export type { FeedbackAnalysis, Theme, CommentReading, Where } from './services/
 export { StandInFeedbackModel } from './insights/feedback-model';
 export { FullTextSearchService } from './services/full-text-search.service';
 export type { SearchAnswer, SearchResult, SearchCatalogue } from './services/full-text-search.service';
+export { DocumentComparisonService } from './services/document-comparison.service';
+export { PrismaComparisonsRepository } from './repositories/document-comparisons';
+export type { ComparisonRow, ComparisonsRepository } from './repositories/document-comparisons';
 export { TenantVisibility, VISIBLE_STATUSES } from './search/visibility';
 export type { VisibilityPort } from './search/visibility';
 export { CollectionChatService } from './services/collection-chat.service';

@@ -60,6 +60,7 @@ model Tenant {
   structureVersions       StructureVersion[]
   structureProfiles       StructureProfile[]
   searchCollections       SearchCollection[]
+  documentComparisons     DocumentComparison[]
   structureLessons        StructureLesson[]
   documentLifecycleEvents DocumentLifecycleEvent[]
   documentUploads         DocumentUpload[]
@@ -717,6 +718,7 @@ model Document {
   tenant               Tenant                   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
   statusEvents         DocumentStatusEvent[]
   versions             DocumentVersion[]
+  comparisons          DocumentComparison[]
   extractedContent     ExtractedContent[]
   ocrResults           OcrResult[]
   structureVersions    StructureVersion[]
@@ -1017,4 +1019,23 @@ model SearchCollectionDocument {
   @@id([collectionId, documentId])
   @@index([tenantId, documentId])
   @@map("search_collection_documents")
+}
+
+/// US-CMP01-001: the result of comparing two versions of one document, kept so that it can be read again by its identifier.
+model DocumentComparison {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId    String   @map("tenant_id") @db.Uuid
+  documentId  String   @map("document_id") @db.Uuid
+  fromVersion Int      @map("from_version")
+  toVersion   Int      @map("to_version")
+  options     Json
+  stats       Json
+  changes     Json
+  createdBy   String   @map("created_by")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  document    Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, documentId, createdAt])
+  @@map("document_comparisons")
 }

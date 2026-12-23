@@ -2484,6 +2484,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-315 | Pending | S142 = US-SRC01-005: right documents:read for the ask route, 8 passages and a conversation sent by the application stay Suggested | Product owner |
 | DEC-316 | Pending | S143 = US-SRC01-006: usable statuses stand for visible and rights by section/collection/sharing are not built; both stay Suggested | Product owner |
 | DEC-317 | Pending | S144 = US-SRC01-007: the 429 rate limit of the search routes cannot be tested until rate limiting is wired | Product owner |
+| DEC-318 | Pending | S145 = US-CMP01-001: right documents:read, 201 at once (no job) and the limit of 2000 blocks stay Suggested | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

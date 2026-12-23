@@ -1,0 +1,122 @@
+/**
+ * @file    document-comparison.service.spec.ts
+ * @module  EPIC-CMP-01 Document comparison and change detection
+ *
+ * @description
+ * Tests of the comparison of two versions (US-CMP01-001): added, deleted and changed text with page and place, the same version, the tenant wall, the limits and the audit record.
+ *
+ * @author  Deepmindz presales
+ * @version 0.1.0
+ * @since   2026-12-23
+ *
+ * @lld           LLD-EPIC-CMP-01-document-comparison-v0.1.md
+ * @lld-file      docs/modules/CMP/lld/EPIC-CMP-01/LLD-EPIC-CMP-01-document-comparison-v0.1.md
+ * @pseudo-source docs/modules/CMP/lld/EPIC-CMP-01/pseudo-code/backend/libs/documents/src/services/document-comparison.service.spec.ts
+ * @lld-synced    v0.1
+ * @status        built
+ *
+ * @story    US-CMP01-001
+ * @ac       AC-CMP-01, AC-CMP-02, AC-CMP-03, AC-CMP-04, AC-CMP-05, AC-SEC-CMP-01, AC-SEC-CMP-02, AC-SEC-CMP-04
+ * @contract API-DOC-32, API-DOC-33
+ * @subtask  ST-CMP01-001-BE-02
+ */
+
+
+import { randomUUID } from 'node:crypto';
+import { ContentUnreadable } from '../extraction/content-model';
+import type { ContentExtractorPort } from '../extraction/content-model';
+import type { ComparisonRow } from '../repositories/document-comparisons';
+import { OTHER, TA, code } from '../testing/structure-fixture';
+import { DocumentComparisonService, MAX_UNITS } from './document-comparison.service';
+
+const DOC = '11111111-1111-4111-8111-111111111111';
+const BOX = { x: 1, y: 2, width: 3, height: 4 };
+const TEXTS: Record<string, string[][]> = {
+  'k/v1': [['Introduction to the agreement.', 'The late fee is five percent of the invoice.'], ['Old clause to be removed completely.']],
+  'k/v2': [['Introduction to the agreement.', 'The late fee is ten percent of the invoice.'], ['A brand new warranty clause appears here.']],
+  'k/same': [['Introduction to the agreement.', 'The late fee is five percent of the invoice.'], ['Old clause to be removed completely.']],
+};
+const extractor: ContentExtractorPort = {
+  engine: 'fake',
+  extract: async (bytes) => {
+    const key = bytes.toString();
+    if (key === 'k/locked') throw new ContentUnreadable('the file is protected by a password');
+    if (key === 'k/huge') return { engine: 'fake', pages: [{ page: 1, width: 1, height: 1, blocks: Array.from({ length: MAX_UNITS + 1 }, (_, i) => ({ text: `block ${i}`, bbox: BOX, size: 1, font: { typeface: 'a', bold: false, italic: false, color: '#000' } })) }] };
+    return { engine: 'fake', pages: TEXTS[key].map((blocks, i) => ({ page: i + 1, width: 600, height: 800, blocks: blocks.map((text) => ({ text, bbox: BOX, size: 10, font: { typeface: 'a', bold: false, italic: false, color: '#000' } })) })), extras: { outline: { source: 'bookmarks', items: [{ title: 'Terms', level: 1, page: 1 }], tagged: false, tagHeadings: [] } } };
+  },
+};
+
+function setup() {
+  const written: Record<string, unknown>[] = [];
+  const audit = { write: async (e: unknown) => { written.push(e as Record<string, unknown>); } } as never;
+  const saved: ComparisonRow[] = [];
+  const doc = { id: DOC, tenantId: TA.tenantId, version: 2, storageKey: 'k/v2', status: 'Completed' };
+  const versions = new Map([[1, { storageKey: 'k/v1' }], [3, { storageKey: 'k/same' }], [4, { storageKey: 'k/locked' }], [5, { storageKey: 'k/huge' }]]);
+  const svc = new DocumentComparisonService(
+    { find: async (t: string, id: string) => (id === DOC && t === TA.tenantId ? (doc as never) : undefined) },
+    { find: async (_t: string, _d: string, v: number) => (versions.get(v) as never) },
+    { read: async (_t: string, key: string) => Buffer.from(key) },
+    extractor,
+    { save: async (r) => { const row = { ...r, id: randomUUID(), createdAt: new Date() }; saved.push(row); return row; }, find: async (t, d, id) => saved.find((s) => s.id === id && s.tenantId === t && s.documentId === d) },
+    audit);
+  return { svc, written, saved };
+}
+const fieldsOf = (p: Promise<unknown>) => p.then(() => [], (e: { fields?: { field: string; problem: string }[] }) => (e.fields ?? []).map((f) => `${f.field}: ${f.problem}`));
+const P = { document_id: DOC };
+
+describe('DocumentComparisonService (US-CMP01-001)', () => {
+  it('lists what was added, deleted and changed with page, place and section (AC-CMP-01, AC-CMP-02)', async () => {
+    const { svc } = setup();
+    const r = await svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 2 });
+    expect(r).toMatchObject({ documentId: DOC, fromVersion: 1, toVersion: 2, createdBy: TA.userId, stats: { added: 1, deleted: 1, changed: 1, unchanged: 1, identical: false, pagesFrom: 2, pagesTo: 2 } });
+    expect(r.changes.map((c) => c.kind)).toEqual(['changed', 'deleted', 'added']);
+    expect(r.changes[0]).toMatchObject({ from: { page: 1, ref: 'p1b2', section: 'Terms', bbox: BOX }, to: { page: 1, ref: 'p1b2' } });
+    expect(r.changes[0].segments.map((s) => s.op)).toEqual(['equal', 'delete', 'insert', 'equal']);
+  });
+  it('reports no changes for two versions with the same text, and for the same version (AC-CMP-01)', async () => {
+    const { svc } = setup();
+    expect((await svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 3 })).stats).toMatchObject({ identical: true, added: 0, deleted: 0, changed: 0, unchanged: 3 });
+    expect((await svc.compareDocumentVersions(TA, P, { from_version: 2, to_version: 2 })).stats.identical).toBe(true);
+  });
+  it('reads the comparison again by its identifier, only for its own tenant and document (AC-CMP-01, AC-CMP-04)', async () => {
+    const { svc } = setup();
+    const r = await svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 2 });
+    expect((await svc.getComparison(TA, { ...P, comparison_id: r.id })).id).toBe(r.id);
+    expect(await code(svc.getComparison(OTHER, { ...P, comparison_id: r.id }))).toBe('NOT_FOUND');
+    expect(await code(svc.getComparison(TA, { document_id: '22222222-2222-4222-8222-222222222222', comparison_id: r.id }))).toBe('NOT_FOUND');
+    for (const bad of ['x', '', randomUUID(), "x' OR '1'='1", '../x']) expect(await code(svc.getComparison(TA, { ...P, comparison_id: bad }))).toBe('NOT_FOUND');
+  });
+  it('does not find the document of another tenant or an identifier that is not one (AC-CMP-04, AC-SEC-CMP-01)', async () => {
+    const { svc } = setup();
+    expect(await code(svc.compareDocumentVersions(OTHER, P, { from_version: 1, to_version: 2 }))).toBe('NOT_FOUND');
+    for (const bad of ['x', '', "x' OR '1'='1"]) expect(await code(svc.compareDocumentVersions(TA, { document_id: bad }, { from_version: 1, to_version: 2 }))).toBe('NOT_FOUND');
+  });
+  it('refuses a version that is not there, one that cannot be read and one that is too large (AC-CMP-05, AC-SEC-CMP-02)', async () => {
+    const { svc } = setup();
+    expect(await fieldsOf(svc.compareDocumentVersions(TA, P, { from_version: 9, to_version: 2 }))).toEqual(['from_version: version 9 is not a version of this document']);
+    expect(await fieldsOf(svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 4 }))).toEqual(['to_version: the file is protected by a password']);
+    expect((await fieldsOf(svc.compareDocumentVersions(TA, P, { from_version: 5, to_version: 2 })))[0]).toMatch(/^from_version: the version has more than 2000 blocks/);
+  });
+  it('refuses a body outside the contract with the field named (AC-SEC-CMP-02)', async () => {
+    const { svc } = setup();
+    expect(await fieldsOf(svc.compareDocumentVersions(TA, P, null))).toEqual(['body: send an object with from_version and to_version']);
+    expect((await fieldsOf(svc.compareDocumentVersions(TA, P, {})))[0]).toMatch(/^from_version:/);
+    for (const v of [0, -1, 1.5, '1', null, 100001]) expect((await fieldsOf(svc.compareDocumentVersions(TA, P, { from_version: v, to_version: 2 })))[0]).toMatch(/^from_version:/);
+    expect((await fieldsOf(svc.compareDocumentVersions(TA, P, { from_version: 1 })))[0]).toMatch(/^to_version:/);
+    expect(await fieldsOf(svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 2, extra: 1 }))).toEqual(['extra: this field is not part of the contract']);
+    expect(await fieldsOf(svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 2, ignore_case: 'yes' }))).toEqual(['ignore_case: give true or false']);
+  });
+  it('can ignore the letter case and keeps the options with the result (AC-CMP-03)', async () => {
+    const { svc } = setup();
+    const r = await svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 3, ignore_case: true, ignore_whitespace: false });
+    expect(r.options).toEqual({ ignoreWhitespace: false, ignoreCase: true });
+  });
+  it('records the comparison as numbers and never as text, and a refusal with its code only (AC-SEC-CMP-04)', async () => {
+    const { svc, written } = setup();
+    await svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 2 });
+    await code(svc.compareDocumentVersions(TA, P, { from_version: 0, to_version: 2 }));
+    expect(written[0]).toMatchObject({ action: 'document.compared', result: 'success', tenantId: TA.tenantId, actorId: TA.userId, targetId: DOC, detail: { from_version: 1, to_version: 2, added: 1, deleted: 1, changed: 1 } });
+    expect(JSON.stringify(written)).not.toMatch(/late fee|warranty|Introduction/);
+    expect(written[1]).toMatchObject({ action: 'document.refused', result: 'refused', detail: { code: 'VALIDATION_FAILED', operation: 'content' } });
+  });
+});

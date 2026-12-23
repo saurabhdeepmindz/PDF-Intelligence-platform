@@ -110,6 +110,12 @@ describe('AuditWriter', () => {
     expect(rows[2].prevHash).toBe(rows[1].hash);
   });
 
+  it('TC-PLT00-004-S04 keeps the chain whole when many writers race at once (a burst of background events)', async () => {
+    const { writer, rows } = build();
+    await Promise.all(Array.from({ length: 12 }, (_, i) => writer.write({ actorId: `u${i}`, action: 'event', tenantId: 't1', result: 'success' })));
+    expect(rows).toHaveLength(12);
+    rows.slice(1).forEach((r, i) => expect(r.prevHash).toBe(rows[i].hash));
+  });
   it('TC-PLT00-004-S01 the stored chain is whole for the checker and breaks if any entry is changed', async () => {
     const { writer, rows } = build();
     for (let i = 0; i < 3; i += 1) await writer.write({ actorId: 'u1', action: `a${i}`, tenantId: 't1', result: 'success', detail: { n: i } });

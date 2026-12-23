@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 201 rows (79 pending, 122 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 202 rows (80 pending, 122 suggested).
 
 ## Design decisions
 
@@ -162,6 +162,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-315 | S142 = US-SRC01-005: right documents:read for the ask route, 8 passages and a conversation sent by the application stay Suggested | Pending |  |  | G1-09 | Product owner |  |
 | DEC-316 | S143 = US-SRC01-006: usable statuses stand for visible and rights by section/collection/sharing are not built; both stay Suggested | Pending |  |  | G1-09 | Product owner |  |
 | DEC-317 | S144 = US-SRC01-007: the 429 rate limit of the search routes cannot be tested until rate limiting is wired | Pending |  |  | G1-09 | Product owner |  |
+| DEC-318 | S145 = US-CMP01-001: right documents:read, 201 at once (no job) and the limit of 2000 blocks stay Suggested | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

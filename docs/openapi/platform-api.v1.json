@@ -3993,13 +3993,13 @@
           "Documents"
         ],
         "summary": "Compare two versions",
-        "description": "In plain words: compare two versions. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Compares two versions of one document of the caller's own tenant and answers at once with 201. Body: from_version and to_version (numbers of versions of the document, from 1; the current one is the number shown on the document), ignore_whitespace (default true: spaces and line breaks are not differences) and ignore_case (default false). The versions may be given in either direction and may be the same.\n\nHOW: the platform reads the text of each version (the current one from the document, an earlier one from its own stored file), lines up the blocks of text that did not change, pairs a deleted block with an added one when they share at least half of their words (a changed block), and lists the rest as deleted or added. The result is kept and can be read again by its identifier (API-DOC-33).\n\ndata holds id, document_id, from_version, to_version, options {ignore_whitespace, ignore_case}, summary {added, deleted, changed, unchanged, identical, pages_from, pages_to}, changes and created_by, created_at. Each change is {id, type (added, deleted or changed), from, to, similarity, segments}. from and to are {block_id, page, section, bbox, text} (null when the block is only in the other version; section is the title of the last bookmark of the document that begins on or before the page, or null). segments are the words of the change as pieces {op (equal, insert or delete), text}, so that a viewer can draw them with highlighting. Changes follow the order of the new version; a deleted block stands where it was.\n\nA version that is not a version of the document answers 422 naming from_version or to_version, and so does a version that cannot be read (for example one with a password) or that has more than 2000 blocks of text (the largest that can be compared at once; Suggested for KCHSL, to be set per tenant later). A document that is not the tenant's own answers 404. The call is recorded for audit (document.compared: the versions and the numbers of changes, never the text). Right documents:read (Suggested for KCHSL). Without a structure of the versions, only the text is compared; section matching comes with the structure-aware comparison (US-CMP01-002).",
         "x-contract-id": "API-DOC-32",
         "x-frd": [
           "FR-085",
           "FR-086"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R2",
         "x-actors": [
           "A1",
@@ -4016,14 +4016,11 @@
             "schema": {
               "type": "string"
             }
-          },
-          {
-            "$ref": "#/components/parameters/IdempotencyKey"
           }
         ],
         "responses": {
-          "202": {
-            "description": "Accepted. A job was started; follow it with the job reference.",
+          "201": {
+            "description": "Created. The comparison of the two versions.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4050,6 +4047,39 @@
           "default": {
             "$ref": "#/components/responses/ServerError"
           }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "from_version",
+                  "to_version"
+                ],
+                "properties": {
+                  "from_version": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "to_version": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "ignore_whitespace": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "ignore_case": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -4060,13 +4090,13 @@
           "Documents"
         ],
         "summary": "Get a comparison result",
-        "description": "In plain words: get a comparison result. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Gives a comparison made by API-DOC-32 again, as it was made (the same data). The comparison must belong to the document of the path and to the caller's own tenant; any other identifier answers 404. Right documents:read (Suggested for KCHSL).",
         "x-contract-id": "API-DOC-33",
         "x-frd": [
           "FR-085",
           "FR-086"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R2",
         "x-actors": [
           "A1",

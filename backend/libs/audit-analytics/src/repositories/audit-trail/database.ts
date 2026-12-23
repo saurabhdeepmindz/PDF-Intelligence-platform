@@ -42,8 +42,10 @@ export class PrismaAuditTrailRepository implements AuditTrailRepository {
   constructor(private readonly db: PrismaClient) {}
 
   async tail(tenantId: string): Promise<string | undefined> {
-    const row = await this.db.auditEvent.findFirst({ where: { tenantId }, orderBy: [{ at: 'desc' }, { id: 'desc' }], select: { hash: true } });
-    return row?.hash;
+    // The head of the chain is the entry that no other entry names as its predecessor. Time alone cannot be used: two entries written in the same millisecond, or one that took its time before another but was stored after it, would put a wrong entry at the end and stop every later write of the tenant. The head is always among the latest few entries.
+    const latest = await this.db.auditEvent.findMany({ where: { tenantId }, orderBy: [{ at: 'desc' }, { id: 'desc' }], take: 50, select: { hash: true, prevHash: true } });
+    const named = new Set(latest.map((r) => r.prevHash));
+    return (latest.find((r) => !named.has(r.hash)) ?? latest[0])?.hash;
   }
 
   async append(r: AuditRecord, expectedPrevHash: string | undefined): Promise<boolean> {

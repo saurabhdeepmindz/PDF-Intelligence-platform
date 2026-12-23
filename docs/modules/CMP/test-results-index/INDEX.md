@@ -1,0 +1,7 @@
+# Test results index - module CMP
+
+Map only; the results live with the sprint and the release. One row per story: release, sprint, story, link to the sprint summary.
+
+| Release | Sprint | Story | Result |
+|---|---|---|---|
+| R63 | S145 | US-CMP01-001 | [Sprint S145 summary, 14 Dec 2026](../../../releases/R63/sprints/S145/test-results/summary.md) |
