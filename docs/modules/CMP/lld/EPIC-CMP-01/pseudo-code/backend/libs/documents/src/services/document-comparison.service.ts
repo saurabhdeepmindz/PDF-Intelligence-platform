@@ -26,14 +26,18 @@ import { createHash } from 'node:crypto';
 import type { AuditPort, Caller } from '@pdf/tenancy';
 import { compareUnits } from '../compare/compare-units';
 import { comparisonRequest } from '../compare/comparison-request';
-import { unitsOf } from '../compare/text-units';
-import type { Unit } from '../compare/text-units';
+import { matchSections } from '../compare/match-sections';
+import { MAX_SECTIONS, structureOf } from '../compare/structure';
+import type { Structure } from '../compare/structure';
 import type { DocumentStoragePort } from '../document-ports';
 import { ContentUnreadable } from '../extraction/content-model';
 import type { ContentExtractorPort } from '../extraction/content-model';
+import { layoutOf } from '../extraction/layout-analysis.policy';
 import type { ComparisonRow, ComparisonsRepository } from '../repositories/document-comparisons';
 import type { DocumentRow } from '../repositories/single-file-upload';
 import type { VersionManagementRepository } from '../repositories/version-management';
+import { detectHeadings } from '../structuring/heading-hierarchy';
+import { FontStyleSignalsRules } from './font-style-signals.rules';
 import { refusing } from './content-refusal';
 
 export const MAX_UNITS = 2000;
@@ -55,6 +59,8 @@ const digest = (t: string): string => createHash('sha256').update(t).digest('hex
  * @owasp   A09 AC-SEC-CMP-04
  */
 export class DocumentComparisonService {
+  private readonly fonts = new FontStyleSignalsRules();
+
   constructor(
     private readonly documents: { find(tenantId: string, id: string): Promise<DocumentRow | undefined> },
     private readonly versions: Pick<VersionManagementRepository, 'find'>,
@@ -71,11 +77,18 @@ export class DocumentComparisonService {
       const q = comparisonRequest(input);
       if (Array.isArray(q)) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: q });
       const [from, to] = await Promise.all([this.unitsOfVersion(caller, doc, q.fromVersion, 'from_version'), this.unitsOfVersion(caller, doc, q.toVersion, 'to_version')]);
-      const done = compareUnits(from.units, to.units, q.options);
+      const done = compareUnits(from.structure.units, to.structure.units, q.options);
       const count = (k: string): number => done.changes.filter((c) => c.kind === k).length;
-      const stats = { added: count('added'), deleted: count('deleted'), changed: count('changed'), unchanged: done.unchanged, identical: done.changes.length === 0, pagesFrom: from.pages, pagesTo: to.pages };
-      const row = await this.comparisons.save({ tenantId: caller.tenantId, documentId: doc.id, fromVersion: q.fromVersion, toVersion: q.toVersion, options: q.options, stats, changes: done.changes, createdBy: caller.userId });
-      await this.audit.write({ actorId: caller.userId, action: 'document.compared', tenantId: caller.tenantId, result: 'success', targetId: doc.id, detail: { comparison_id: row.id, from_version: q.fromVersion, to_version: q.toVersion, added: stats.added, deleted: stats.deleted, changed: stats.changed, digest: digest(JSON.stringify(done.changes.map((c) => [c.kind, c.from?.ref, c.to?.ref]))) } });
+      // the sections are matched by their content when at least one version has headings; a version with none is one whole section
+      const sections = from.structure.structured || to.structure.structured ? matchSections(from.structure.sections, to.structure.sections, q.options) : [];
+      const sc = (s: string): number => sections.filter((p) => p.status === s).length;
+      const stats = {
+        added: count('added'), deleted: count('deleted'), changed: count('changed'), unchanged: done.unchanged, identical: done.changes.length === 0, pagesFrom: from.pages, pagesTo: to.pages,
+        structured: { from: from.structure.structured, to: to.structure.structured },
+        sections: { added: sc('added'), removed: sc('removed'), changed: sc('changed'), unchanged: sc('unchanged'), moved: sections.filter((p) => p.moved).length, renumbered: sections.filter((p) => p.renumbered).length, needsReview: sections.filter((p) => p.needsReview).length },
+      };
+      const row = await this.comparisons.save({ tenantId: caller.tenantId, documentId: doc.id, fromVersion: q.fromVersion, toVersion: q.toVersion, options: q.options, stats, changes: done.changes, sections, createdBy: caller.userId });
+      await this.audit.write({ actorId: caller.userId, action: 'document.compared', tenantId: caller.tenantId, result: 'success', targetId: doc.id, detail: { comparison_id: row.id, from_version: q.fromVersion, to_version: q.toVersion, added: stats.added, deleted: stats.deleted, changed: stats.changed, sections_added: stats.sections.added, sections_removed: stats.sections.removed, sections_moved: stats.sections.moved, digest: digest(JSON.stringify(done.changes.map((c) => [c.kind, c.from?.ref, c.to?.ref]))) } });
       return row;
     });
   }
@@ -103,7 +116,7 @@ export class DocumentComparisonService {
   }
 
   /** The blocks of one version: the current one from the document, an earlier one from its own stored file. A version that is not there is not found. */
-  private async unitsOfVersion(caller: Caller, doc: DocumentRow, version: number, field: string): Promise<{ units: Unit[]; pages: number }> {
+  private async unitsOfVersion(caller: Caller, doc: DocumentRow, version: number, field: string): Promise<{ structure: Structure; pages: number }> {
     const key = version === doc.version ? (doc.repairedStorageKey ?? doc.storageKey) : await this.versions.find(caller.tenantId, doc.id, version).then((v) => (v ? (v.repairedStorageKey ?? v.storageKey) : undefined));
     if (!key) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field, problem: `version ${version} is not a version of this document` }] });
     let read;
@@ -111,8 +124,10 @@ export class DocumentComparisonService {
       if (e instanceof ContentUnreadable) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field, problem: e.reason }] });
       throw e;
     }
-    const units = unitsOf(read.pages, read.extras?.outline?.items ?? []);
-    if (units.length > MAX_UNITS) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field, problem: `the version has more than ${MAX_UNITS} blocks of text, which is the most that can be compared at once` }] });
-    return { units, pages: read.pages.length };
+    const laid = layoutOf(read.pages.map((p) => this.fonts.withCues(p)));
+    const structure = structureOf(laid, detectHeadings(laid, read.extras?.outline));
+    if (structure.sections.length > MAX_SECTIONS) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field, problem: `the version has more than ${MAX_SECTIONS} sections, which is the most that can be compared at once` }] });
+    if (structure.units.length > MAX_UNITS) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field, problem: `the version has more than ${MAX_UNITS} blocks of text, which is the most that can be compared at once` }] });
+    return { structure, pages: read.pages.length };
   }
 }

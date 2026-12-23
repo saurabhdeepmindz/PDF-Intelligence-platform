@@ -9,18 +9,21 @@ Security pack of the epic (US-SRC01-007, INT): the nine routes of the epic are c
 |---|---|---|
 | US-SRC01-007 Security pack of semantic search and the knowledge base (API-SRC-01 to API-SRC-09 (all of the epic)) | ST-SRC01-007-IN-01 | S144 |
 | US-CMP01-001 Version-to-version text diff: server rules (API-DOC-32, API-DOC-33) | ST-CMP01-001-BE-01, ST-CMP01-001-BE-02, ST-CMP01-001-BE-03, ST-CMP01-001-BE-04 | S145 |
+| US-CMP01-002 Structure-aware comparison: platform rules (API-DOC-32, API-DOC-33 (rule inside)) | ST-CMP01-002-BE-01, ST-CMP01-002-BE-02, ST-CMP01-002-BE-03 | S146 |
 
 Next: module 20 CMP (comparison), after the product owner's go-ahead on the push of S143 and S144.
 
 ## Sprints
 S144 (built and closed 14 Dec 2026; see `sprints/S144/test-results/summary.md`).
 S145 (built and closed 14 Dec 2026; see `sprints/S145/test-results/summary.md`).
+S146 (built and closed 14 Dec 2026; see `sprints/S146/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
 | S144 | the previous closing run (2187 Jest, 1965 pytest) | `sprints/S144/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2187 Jest passed; 2105 pytest passed, 33 skipped |
 | S145 | the previous closing run (2187 Jest, 2105 pytest) | `sprints/S145/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2211 Jest passed; 2112 pytest passed, 33 skipped |
+| S146 | the previous closing run (2211 Jest, 2112 pytest) | `sprints/S146/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2224 Jest passed; 2115 pytest passed, 33 skipped |
 
 ## Open in this release
 - The 429 rate-limit answer cannot be tested: rate limiting is not wired into the test stack (skipped, owner: product owner).
@@ -31,6 +34,10 @@ S145 (built and closed 14 Dec 2026; see `sprints/S145/test-results/summary.md`).
 - Section of a change is known only from the bookmarks of the file; sections matched by content come with US-CMP01-002.
 - Scanned versions are compared by the text of the file only; text recognised by OCR is not used yet.
 - The audit export reads entries by time; where two entries share a moment the order of the export can differ from the order of the chain (the chain itself is now safe).
+- Rate limiting (429) is not wired into the test stack.
+- The match rule (at least half of the words in common, body 75% and title 25%), the doubtful limit 0.8 and the limit of 500 sections per version are Suggested for KCHSL.
+- Headings are found by the rules of the structuring module (size, bold, numbering, bookmarks); the model that settles doubtful headings is not used for versions that are compared, so a doubtful heading may be missed.
+- Scanned versions are compared by the text of the file only; text recognised by OCR is not used yet.
 - Rate limiting (429) is not wired into the test stack.
 
 ## Go / no-go

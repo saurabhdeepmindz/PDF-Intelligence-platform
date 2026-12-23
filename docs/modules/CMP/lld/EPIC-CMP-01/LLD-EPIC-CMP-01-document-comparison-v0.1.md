@@ -63,7 +63,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | Story | Reads | Writes | Note |
 |---|---|---|---|
 | US-CMP01-001 | Documents, versions and the files of the versions | `document_comparisons` (the result of one comparison: versions, options, numbers and changes) | Every row carries the tenant identifier; changes in one transaction |
-| US-CMP01-002 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
+| US-CMP01-002 | The text and headings of two versions (read through the comparison) | The matched sections, kept in `document_comparisons.sections` with the comparison | Every row carries the tenant identifier; changes in one transaction |
 | US-CMP01-003 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-CMP01-004 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-CMP01-005 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
@@ -349,3 +349,13 @@ Story US-CMP01-001 built the text diff of two versions, kept in the table docume
 | services/document-comparison | Reads the two versions, compares, keeps and gives back the result, audit | AC-CMP-01, AC-CMP-02, AC-CMP-04, AC-CMP-05, AC-SEC-CMP-04 |
 | compare/ (diff, text-units, compare-units, comparison-request) | Blocks, words, alignment and the body | AC-CMP-01, AC-CMP-03, AC-SEC-CMP-02 |
 | repositories/document-comparisons | The only code that touches the table document_comparisons | AC-CMP-04 |
+
+### 6.2.1 Release R63, Sprint S146; 14 Dec 2026
+
+Story US-CMP01-002 added the sections to the comparison.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| compare/structure | Cuts the blocks of a version into sections at its headings | AC-CMP-06 |
+| compare/match-sections | Matches the sections by content; moved, renumbered, retitled, score, changes inside | AC-CMP-06, AC-CMP-07, AC-CMP-08, AC-CMP-09 |
+| services/document-comparison | Builds the layout and headings of each version and keeps the sections with the comparison | AC-CMP-06, AC-CMP-09 |

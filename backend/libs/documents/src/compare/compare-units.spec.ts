@@ -18,13 +18,12 @@
 
 import { compareUnits } from './compare-units';
 import { lcsPairs, likeness, wordSegments } from './diff';
-import { keyOf, unitsOf } from './text-units';
-import type { CompareOptions } from './text-units';
+import { keyOf } from './text-units';
+import type { CompareOptions, Unit } from './text-units';
 
 const O: CompareOptions = { ignoreWhitespace: true, ignoreCase: false };
 const BOX = { x: 0, y: 0, width: 1, height: 1 };
-const pages = (...texts: string[][]) => texts.map((blocks, i) => ({ page: i + 1, width: 600, height: 800, blocks: blocks.map((text) => ({ text, bbox: BOX, size: 10, font: { typeface: 'a', bold: false, italic: false, color: '#000' } })) }));
-const units = (...t: string[][]) => unitsOf(pages(...t), []);
+const units = (...pages: string[][]): Unit[] => pages.flatMap((blocks, p) => blocks.map((text, i) => ({ ref: `p${p + 1}b${i + 1}`, page: p + 1, index: i + 1, text, bbox: BOX, section: null })));
 
 describe('lcsPairs and likeness', () => {
   it('matches the longest common run', () => {
@@ -76,11 +75,6 @@ describe('compareUnits', () => {
     expect(compareUnits(units(['a   b  c d.']), units(['a b c d.']), { ignoreWhitespace: false, ignoreCase: false }).changes).toHaveLength(1);
     expect(compareUnits(units(['Alpha Beta Gamma.']), units(['alpha beta gamma.']), { ...O, ignoreCase: true }).changes).toEqual([]);
     expect(keyOf('  A  B ', O)).toBe('A B');
-  });
-  it('gives the section from the outline where it is known', () => {
-    const u = unitsOf(pages(['x one'], ['y two']), [{ title: 'Terms', level: 1, page: 1 }, { title: 'Fees', level: 1, page: 2 }]);
-    expect(u.map((x) => x.section)).toEqual(['Terms', 'Fees']);
-    expect(units(['z'])[0].section).toBeNull();
   });
   it('compares a long list quickly', () => {
     const a = Array.from({ length: 1500 }, (_, i) => `block number ${i} of text`);

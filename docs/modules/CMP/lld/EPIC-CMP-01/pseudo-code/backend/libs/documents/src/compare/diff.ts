@@ -54,6 +54,21 @@ export function lcsPairs<T>(a: readonly T[], b: readonly T[], same: (x: T, y: T)
   return out;
 }
 
+/** The words of a text counted, made once so that many texts can be compared with many. */
+export type Bag = ReadonlyMap<string, number>;
+export function bagOf(text: string): { words: number; bag: Bag } {
+  const bag = new Map<string, number>();
+  const words = wordsOf(text);
+  for (const w of words) bag.set(w, (bag.get(w) ?? 0) + 1);
+  return { words: words.length, bag };
+}
+export function bagLikeness(a: { words: number; bag: Bag }, b: { words: number; bag: Bag }): number {
+  if (a.words === 0 && b.words === 0) return 1;
+  let shared = 0;
+  for (const [w, n] of a.bag) shared += Math.min(n, b.bag.get(w) ?? 0);
+  return (2 * shared) / (a.words + b.words);
+}
+
 /** How alike two texts are, from 0 to 1 (the share of their words that they have in common). */
 export function likeness(a: string, b: string): number {
   const x = wordsOf(a);

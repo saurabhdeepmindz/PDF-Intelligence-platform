@@ -34,6 +34,8 @@ const BOX = { x: 1, y: 2, width: 3, height: 4 };
 const TEXTS: Record<string, string[][]> = {
   'k/v1': [['Introduction to the agreement.', 'The late fee is five percent of the invoice.'], ['Old clause to be removed completely.']],
   'k/v2': [['Introduction to the agreement.', 'The late fee is ten percent of the invoice.'], ['A brand new warranty clause appears here.']],
+  'k/h1': [['# 1. Fees', 'The late fee is five percent of the invoice and is paid with the next instalment.', '# 2. Warranty', 'The warranty period is twelve months from the date of delivery of the goods.']],
+  'k/h2': [['# 1. Warranty', 'The warranty period is twelve months from the date of delivery of the goods.', '# 2. Fees', 'The late fee is ten percent of the invoice and is paid with the next instalment.', '# 3. Termination', 'Either party may end the agreement with thirty days of written notice.']],
   'k/same': [['Introduction to the agreement.', 'The late fee is five percent of the invoice.'], ['Old clause to be removed completely.']],
 };
 const extractor: ContentExtractorPort = {
@@ -42,7 +44,7 @@ const extractor: ContentExtractorPort = {
     const key = bytes.toString();
     if (key === 'k/locked') throw new ContentUnreadable('the file is protected by a password');
     if (key === 'k/huge') return { engine: 'fake', pages: [{ page: 1, width: 1, height: 1, blocks: Array.from({ length: MAX_UNITS + 1 }, (_, i) => ({ text: `block ${i}`, bbox: BOX, size: 1, font: { typeface: 'a', bold: false, italic: false, color: '#000' } })) }] };
-    return { engine: 'fake', pages: TEXTS[key].map((blocks, i) => ({ page: i + 1, width: 600, height: 800, blocks: blocks.map((text) => ({ text, bbox: BOX, size: 10, font: { typeface: 'a', bold: false, italic: false, color: '#000' } })) })), extras: { outline: { source: 'bookmarks', items: [{ title: 'Terms', level: 1, page: 1 }], tagged: false, tagHeadings: [] } } };
+    return { engine: 'fake', pages: TEXTS[key].map((blocks, i) => ({ page: i + 1, width: 600, height: 800, blocks: blocks.map((t, n) => ({ text: t.replace(/^# /, ''), bbox: { x: 72, y: 150 + 50 * n, width: 400, height: 20 }, size: t.startsWith('# ') ? 14 : 10, font: { typeface: 'a', bold: t.startsWith('# '), italic: false, color: '#000' } })) })), extras: { outline: { source: 'bookmarks', items: [{ title: 'Terms', level: 1, page: 1 }], tagged: false, tagHeadings: [] } } };
   },
 };
 
@@ -51,7 +53,7 @@ function setup() {
   const audit = { write: async (e: unknown) => { written.push(e as Record<string, unknown>); } } as never;
   const saved: ComparisonRow[] = [];
   const doc = { id: DOC, tenantId: TA.tenantId, version: 2, storageKey: 'k/v2', status: 'Completed' };
-  const versions = new Map([[1, { storageKey: 'k/v1' }], [3, { storageKey: 'k/same' }], [4, { storageKey: 'k/locked' }], [5, { storageKey: 'k/huge' }]]);
+  const versions = new Map([[1, { storageKey: 'k/v1' }], [6, { storageKey: 'k/h1' }], [7, { storageKey: 'k/h2' }], [3, { storageKey: 'k/same' }], [4, { storageKey: 'k/locked' }], [5, { storageKey: 'k/huge' }]]);
   const svc = new DocumentComparisonService(
     { find: async (t: string, id: string) => (id === DOC && t === TA.tenantId ? (doc as never) : undefined) },
     { find: async (_t: string, _d: string, v: number) => (versions.get(v) as never) },
@@ -70,8 +72,26 @@ describe('DocumentComparisonService (US-CMP01-001)', () => {
     const r = await svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 2 });
     expect(r).toMatchObject({ documentId: DOC, fromVersion: 1, toVersion: 2, createdBy: TA.userId, stats: { added: 1, deleted: 1, changed: 1, unchanged: 1, identical: false, pagesFrom: 2, pagesTo: 2 } });
     expect(r.changes.map((c) => c.kind)).toEqual(['changed', 'deleted', 'added']);
-    expect(r.changes[0]).toMatchObject({ from: { page: 1, ref: 'p1b2', section: 'Terms', bbox: BOX }, to: { page: 1, ref: 'p1b2' } });
+    expect(r.changes[0]).toMatchObject({ from: { page: 1, ref: 'p1b2', section: 'whole document', bbox: { x: 72, y: 200, width: 400, height: 20 } }, to: { page: 1, ref: 'p1b2' } });
     expect(r.changes[0].segments.map((s) => s.op)).toEqual(['equal', 'delete', 'insert', 'equal']);
+  });
+  it('matches the sections by their content when a version has headings: moved, renumbered, changed and added (AC-CMP-06, AC-CMP-07, AC-CMP-08, AC-CMP-09)', async () => {
+    const { svc } = setup();
+    const r = await svc.compareDocumentVersions(TA, P, { from_version: 6, to_version: 7 });
+    expect(r.stats.structured).toEqual({ from: true, to: true });
+    expect(r.stats.sections).toMatchObject({ added: 1, removed: 0, changed: 1, unchanged: 1, renumbered: 2 });
+    const by = (t: string) => r.sections.find((p) => p.to?.title === t)!;
+    expect(by('Warranty')).toMatchObject({ status: 'unchanged', score: 1, renumbered: true, from: { number: '2', title: 'Warranty' }, to: { number: '1' } });
+    expect(by('Fees')).toMatchObject({ status: 'changed', renumbered: true });
+    expect(by('Fees').changes[0].segments.some((s) => s.op === 'insert' && s.text === 'ten')).toBe(true);
+    expect(by('Termination')).toMatchObject({ status: 'added', from: null });
+    expect(r.changes.some((c) => c.to?.section === '2 Fees')).toBe(true);
+  });
+  it('compares only the text, with no sections, when neither version has headings (AC-CMP-06)', async () => {
+    const { svc } = setup();
+    const r = await svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 2 });
+    expect(r.stats.structured).toEqual({ from: false, to: false });
+    expect(r.sections).toEqual([]);
   });
   it('reports no changes for two versions with the same text, and for the same version (AC-CMP-01)', async () => {
     const { svc } = setup();

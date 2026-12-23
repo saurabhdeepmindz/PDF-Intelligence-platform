@@ -25,15 +25,15 @@
 import type { Prisma, PrismaClient } from '@pdf/db';
 import type { ComparisonRow, ComparisonsRepository, NewComparison } from './contract';
 
-type Data = { id: string; tenantId: string; documentId: string; fromVersion: number; toVersion: number; options: unknown; stats: unknown; changes: unknown; createdBy: string; createdAt: Date };
-const rowOf = (r: Data): ComparisonRow => ({ id: r.id, tenantId: r.tenantId, documentId: r.documentId, fromVersion: r.fromVersion, toVersion: r.toVersion, options: r.options as ComparisonRow['options'], stats: r.stats as ComparisonRow['stats'], changes: r.changes as ComparisonRow['changes'], createdBy: r.createdBy, createdAt: r.createdAt });
+type Data = { id: string; tenantId: string; documentId: string; fromVersion: number; toVersion: number; options: unknown; stats: unknown; changes: unknown; sections: unknown; createdBy: string; createdAt: Date };
+const rowOf = (r: Data): ComparisonRow => ({ id: r.id, tenantId: r.tenantId, documentId: r.documentId, fromVersion: r.fromVersion, toVersion: r.toVersion, options: r.options as ComparisonRow['options'], stats: r.stats as ComparisonRow['stats'], changes: r.changes as ComparisonRow['changes'], sections: r.sections as ComparisonRow['sections'], createdBy: r.createdBy, createdAt: r.createdAt });
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export class PrismaComparisonsRepository implements ComparisonsRepository {
   constructor(private readonly db: PrismaClient) {}
 
   async save(row: NewComparison): Promise<ComparisonRow> {
-    return rowOf(await this.db.documentComparison.create({ data: { tenantId: row.tenantId, documentId: row.documentId, fromVersion: row.fromVersion, toVersion: row.toVersion, options: row.options as Prisma.InputJsonValue, stats: row.stats as unknown as Prisma.InputJsonValue, changes: row.changes as unknown as Prisma.InputJsonValue, createdBy: row.createdBy } }));
+    return rowOf(await this.db.documentComparison.create({ data: { tenantId: row.tenantId, documentId: row.documentId, fromVersion: row.fromVersion, toVersion: row.toVersion, options: row.options as Prisma.InputJsonValue, stats: row.stats as unknown as Prisma.InputJsonValue, changes: row.changes as unknown as Prisma.InputJsonValue, sections: row.sections as unknown as Prisma.InputJsonValue, createdBy: row.createdBy } }));
   }
 
   async find(tenantId: string, documentId: string, id: string): Promise<ComparisonRow | undefined> {

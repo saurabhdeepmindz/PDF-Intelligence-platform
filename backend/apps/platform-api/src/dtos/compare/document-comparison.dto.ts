@@ -25,6 +25,8 @@
 import type { ComparisonRow } from '@pdf/documents';
 
 type Place = NonNullable<ComparisonRow['changes'][number]['from']>;
+type Ref = NonNullable<ComparisonRow['sections'][number]['from']>;
+const ref = (s: Ref | null): Record<string, unknown> | null => (s ? { section_id: s.id, number: s.number, title: s.title, level: s.level, page: s.page } : null);
 const place = (p: Place | null): Record<string, unknown> | null => (p ? { block_id: p.ref, page: p.page, section: p.section, bbox: { ...p.bbox }, text: p.text } : null);
 
 export const DocumentComparisonDto = {
@@ -32,8 +34,9 @@ export const DocumentComparisonDto = {
     return {
       id: r.id, document_id: r.documentId, from_version: r.fromVersion, to_version: r.toVersion,
       options: { ignore_whitespace: r.options.ignoreWhitespace, ignore_case: r.options.ignoreCase },
-      summary: { added: r.stats.added, deleted: r.stats.deleted, changed: r.stats.changed, unchanged: r.stats.unchanged, identical: r.stats.identical, pages_from: r.stats.pagesFrom, pages_to: r.stats.pagesTo },
+      summary: { added: r.stats.added, deleted: r.stats.deleted, changed: r.stats.changed, unchanged: r.stats.unchanged, identical: r.stats.identical, pages_from: r.stats.pagesFrom, pages_to: r.stats.pagesTo, structured: { from: r.stats.structured.from, to: r.stats.structured.to }, sections: { added: r.stats.sections.added, removed: r.stats.sections.removed, changed: r.stats.sections.changed, unchanged: r.stats.sections.unchanged, moved: r.stats.sections.moved, renumbered: r.stats.sections.renumbered, needs_review: r.stats.sections.needsReview } },
       changes: r.changes.map((c, i) => ({ id: i + 1, type: c.kind, from: place(c.from), to: place(c.to), similarity: c.similarity, segments: c.segments.map((s) => ({ op: s.op, text: s.text })) })),
+      sections: r.sections.map((p, i) => ({ id: i + 1, status: p.status, from: ref(p.from), to: ref(p.to), score: p.score, needs_review: p.needsReview, moved: p.moved, renumbered: p.renumbered, retitled: p.retitled, changes: p.changes.map((c, k) => ({ id: k + 1, type: c.kind, from: place(c.from), to: place(c.to), similarity: c.similarity, segments: c.segments.map((x) => ({ op: x.op, text: x.text })) })) })),
       created_by: r.createdBy, created_at: r.createdAt.toISOString(),
     };
   },

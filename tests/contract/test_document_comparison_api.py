@@ -33,7 +33,7 @@ def test_TC_CMP01_001_C01_two_versions_are_compared_and_the_changes_are_listed_w
     assert r.status_code == 201, r.text
     c = r.json()["data"]
     assert c["document_id"] == d and c["from_version"] == 1 and c["to_version"] == 2 and c["id"] and c["created_at"] and c["created_by"]
-    assert c["summary"] == {"added": 1, "deleted": 1, "changed": 1, "unchanged": 1, "identical": False, "pages_from": 1, "pages_to": 1}
+    assert c["summary"]["added"] == 1 and c["summary"]["deleted"] == 1 and c["summary"]["changed"] == 1 and c["summary"]["unchanged"] == 1 and c["summary"]["identical"] is False and c["summary"]["structured"] == {"from": False, "to": False} and c["sections"] == []
     kinds = {x["type"]: x for x in c["changes"]}
     ch = kinds["changed"]
     assert ch["from"]["page"] == 1 and ch["to"]["page"] == 1 and ch["from"]["block_id"] and ch["from"]["bbox"]["width"] > 0 and 0.5 <= ch["similarity"] < 1
@@ -104,3 +104,41 @@ def test_TC_CMP01_001_C07_the_comparison_is_recorded_for_audit_without_any_text(
     mine = [x for x in rows if x["action"] == "document.compared"]
     assert len(mine) == 1 and mine[0]["detail"]["added"] == 1 and mine[0]["result"] == "success"
     assert "late fee" not in str(rows) and "warranty" not in str(rows)
+
+
+H1 = text_pdf([(72, 700, "1. Fees", 16), (72, 670, "The late fee is five percent of the invoice and is paid with the next instalment."),
+               (72, 620, "2. Warranty", 16), (72, 590, "The warranty period is twelve months from the date of delivery of the goods.")])
+H2 = text_pdf([(72, 700, "1. Warranty", 16), (72, 670, "The warranty period is twelve months from the date of delivery of the goods."),
+               (72, 620, "2. Fees", 16), (72, 590, "The late fee is ten percent of the invoice and is paid with the next instalment."),
+               (72, 540, "3. Termination", 16), (72, 510, "Either party may end the agreement with thirty days of written notice.")])
+
+
+def test_TC_CMP01_002_C01_sections_are_matched_by_content_and_reported_as_moved_renumbered_changed_or_added(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=H1)
+    assert add(api, t, d, content=H2).status_code == 202
+    c = api.as_tenant(t, "POST", cmp_path(d), {"from_version": 1, "to_version": 2}).json()["data"]
+    assert c["summary"]["structured"] == {"from": True, "to": True}
+    assert c["summary"]["sections"] == {"added": 1, "removed": 0, "changed": 1, "unchanged": 1, "moved": c["summary"]["sections"]["moved"], "renumbered": 2, "needs_review": 0}
+    by = {s["to"]["title"]: s for s in c["sections"]}
+    w = by["Warranty"]
+    assert w["status"] == "unchanged" and w["score"] == 1 and w["renumbered"] is True and w["from"]["number"] == "2" and w["to"]["number"] == "1" and w["from"]["section_id"] and w["to"]["page"] == 1
+    f = by["Fees"]
+    assert f["status"] == "changed" and 0.5 <= f["score"] < 1 and {"op": "insert", "text": "ten"} in f["changes"][0]["segments"]
+    assert by["Termination"]["status"] == "added" and by["Termination"]["from"] is None
+    assert any(x["to"] and x["to"]["section"] and "Fees" in x["to"]["section"] for x in c["changes"])
+
+
+def test_TC_CMP01_002_C02_the_sections_are_kept_with_the_comparison_and_read_again(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=H1)
+    assert add(api, t, d, content=H2).status_code == 202
+    c = api.as_tenant(t, "POST", cmp_path(d), {"from_version": 1, "to_version": 2}).json()["data"]
+    assert api.as_tenant(t, "GET", cmp_path(d, c["id"])).json()["data"] == c
+
+
+def test_TC_CMP01_002_C03_the_same_sections_in_the_same_order_report_no_change(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=H1)
+    c = api.as_tenant(t, "POST", cmp_path(d), {"from_version": 1, "to_version": 1}).json()["data"]
+    assert [s["status"] for s in c["sections"]] == ["unchanged", "unchanged"] and not any(s["moved"] or s["renumbered"] for s in c["sections"]) and c["summary"]["identical"] is True

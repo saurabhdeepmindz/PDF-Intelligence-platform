@@ -24,11 +24,13 @@
 
 import type { Segment } from '../../compare/diff';
 import type { Change } from '../../compare/compare-units';
+import type { SectionPair } from '../../compare/match-sections';
 
-export interface ComparisonStats { added: number; deleted: number; changed: number; unchanged: number; identical: boolean; pagesFrom: number; pagesTo: number }
-export interface ComparisonRow { id: string; tenantId: string; documentId: string; fromVersion: number; toVersion: number; options: { ignoreWhitespace: boolean; ignoreCase: boolean }; stats: ComparisonStats; changes: Change[]; createdBy: string; createdAt: Date }
+export interface SectionStats { added: number; removed: number; changed: number; unchanged: number; moved: number; renumbered: number; needsReview: number }
+export interface ComparisonStats { added: number; deleted: number; changed: number; unchanged: number; identical: boolean; pagesFrom: number; pagesTo: number; structured: { from: boolean; to: boolean }; sections: SectionStats }
+export interface ComparisonRow { id: string; tenantId: string; documentId: string; fromVersion: number; toVersion: number; options: { ignoreWhitespace: boolean; ignoreCase: boolean }; stats: ComparisonStats; changes: Change[]; sections: SectionPair[]; createdBy: string; createdAt: Date }
 export type NewComparison = Omit<ComparisonRow, 'id' | 'createdAt'>;
-export type { Change, Segment };
+export type { Change, Segment, SectionPair };
 
 export interface ComparisonsRepository {
   save(row: NewComparison): Promise<ComparisonRow>;
