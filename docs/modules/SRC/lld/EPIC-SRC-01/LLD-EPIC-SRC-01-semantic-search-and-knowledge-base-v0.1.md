@@ -455,3 +455,12 @@ Story US-SRC01-006 added the rule of who sees what.
 |---|---|---|
 | search/visibility | VisibilityPort and the rule of today (own tenant, usable status, not deleted) | AC-SRC-25, AC-SRC-27, AC-SRC-28 |
 | services/full-text-search (candidates) | Asks the rule for every candidate on every request; the same candidates feed results, counts, extracts, highlights and answers | AC-SRC-25, AC-SRC-26, AC-SRC-27 |
+
+### 6.7.1 Release R63, Sprint S144; 14 Dec 2026
+
+Story US-SRC01-007 added the security pack; one fix in services/search-collections (identifier checked before the store).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| tests/security/src | The security pack of the epic | AC-SEC-SRC-01, AC-SEC-SRC-02, AC-SEC-SRC-03, AC-SEC-SRC-04 |
+| services/search-collections (removeDocument) | A malformed document identifier is answered 404 and never sent to the store | AC-SEC-SRC-02 |

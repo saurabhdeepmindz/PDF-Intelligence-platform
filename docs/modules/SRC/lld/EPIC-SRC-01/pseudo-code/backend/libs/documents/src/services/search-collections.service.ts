@@ -155,6 +155,7 @@ export class SearchCollectionsService {
     return this.run(caller, 'remove_document', async () => {
       const c = await this.mine(caller, params);
       const id = this.ids(params).document;
+      if (!id) throw new Error('DOCUMENT_NOT_FOUND');   // an identifier that is not one is never sent to the store
       const gone = await this.repo.removeDocument(caller.tenantId, c.id, id);
       if (gone === undefined) throw new Error('COLLECTION_NOT_FOUND');
       if (!gone) throw new Error('DOCUMENT_NOT_FOUND');

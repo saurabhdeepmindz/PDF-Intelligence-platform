@@ -78,6 +78,7 @@ describe('SearchCollectionsService (US-SRC01-004)', () => {
     await svc.removeDocument(TA, { collection_id: c.id, document_id: D1 });
     expect((await svc.getCollection(TA, { collection_id: c.id })).documentCount).toBe(0);
     expect(await code(svc.removeDocument(TA, { collection_id: c.id, document_id: D1 }))).toBe('DOCUMENT_NOT_FOUND');
+    for (const bad of ['x', '', "x' OR '1'='1", '../../x', '%00']) expect(await code(svc.removeDocument(TA, { collection_id: c.id, document_id: bad }))).toBe('DOCUMENT_NOT_FOUND');   // found by the security pack: such an identifier gave a 500
     expect(docs.get(D1)).toBeDefined();
   });
   it('deleting a collection never deletes the documents in it (AC-SRC-19)', async () => {

@@ -4424,6 +4424,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-317",
+   "kind": "decision",
+   "title": "S144 = US-SRC01-007: the 429 rate limit of the search routes cannot be tested until rate limiting is wired",
+   "detail": "Product owner to decide when rate limiting is wired into the platform stack",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "SRC",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
