@@ -1,0 +1,42 @@
+/**
+ * @file    review.dto.ts
+ * @module  EPIC-REV-01 Human review and editing
+ *
+ * @description
+ * The shape of the review in the answers. In plain words: turns the stored review into the fields of the contract.
+ *
+ * @author  Deepmindz presales
+ * @version 0.1.0
+ * @since   2026-12-23
+ *
+ * @lld           LLD-EPIC-REV-01-review-and-editing-v0.1.md
+ * @lld-file      docs/modules/REV/lld/EPIC-REV-01/LLD-EPIC-REV-01-review-and-editing-v0.1.md
+ * @pseudo-source docs/modules/REV/lld/EPIC-REV-01/pseudo-code/backend/apps/platform-api/src/dtos/review/review.dto.ts
+ * @lld-synced    v0.1
+ * @status        built
+ *
+ * @story    US-REV01-001
+ * @ac       AC-REV-01, AC-REV-02
+ * @contract API-REV-02
+ * @subtask  ST-REV01-001-BE-04
+ */
+
+
+import type { ReviewView } from '@pdf/documents';
+
+export const ReviewDto = {
+  toReview(v: ReviewView): Record<string, unknown> {
+    const r = v.row;
+    return {
+      id: r.id, document_id: r.documentId, title: v.title, version: r.version, structure_version: r.structureVersion, stale: v.stale,
+      status: r.status, revision: r.revision, claimed_by: r.claimedBy, assigned_to: r.assignedTo, opened_by: r.openedBy,
+      summary: { nodes: r.summary.nodes, flagged: r.summary.flagged, min_confidence: r.summary.minConfidence, review_required: r.summary.reviewRequired, reason: r.summary.reason, threshold: r.summary.threshold },
+      nodes: r.nodes.map((n) => ({
+        id: n.id, parent_id: n.parentId, level: n.level, order: n.order, number: n.number, title: n.title, text: n.text, page: n.source?.page ?? null,
+        source: n.source ? { page: n.source.page, bbox: { ...n.source.bbox } } : null, has_source: n.source !== null,
+        confidence: n.confidence, needs_review: n.needsReview, reason: n.reason, edited: n.edited, removed: n.removed, original: { number: n.original.number, title: n.original.title, text: n.original.text },
+      })),
+      created_at: r.createdAt.toISOString(), updated_at: r.updatedAt.toISOString(),
+    };
+  },
+};

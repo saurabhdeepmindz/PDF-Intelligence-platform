@@ -59,7 +59,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 
 | Story | Reads | Writes | Note |
 |---|---|---|---|
-| US-REV01-001 | `reviews`, `approvals` | none | Every row carries the tenant identifier; changes in one transaction |
+| US-REV01-001 | `reviews`, `approvals` | `document_reviews` (opened on first read) | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-002 | `reviews`, `approvals` | `reviews`, `approvals` | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-003 | `reviews`, `approvals` | `reviews`, `approvals` | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-004 | `reviews`, `approvals` | none | Every row carries the tenant identifier; changes in one transaction |
@@ -458,3 +458,12 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+### 6.1.1 Release R65, Sprint S151; 14 Dec 2026
+
+Story US-REV01-001 opened the review module.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| review/draft | Builds the nodes of the working draft from the canonical structure, with flags and sources | AC-REV-01, AC-REV-02 |
+| services/review-structure | Opens and gives the review of a document of the caller's tenant | AC-REV-01, AC-REV-04 |
+| repositories/document-reviews | Keeps the review in the table document_reviews | AC-REV-01 |

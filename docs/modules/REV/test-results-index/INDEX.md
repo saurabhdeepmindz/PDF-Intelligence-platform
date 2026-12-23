@@ -1,0 +1,7 @@
+# Test results index - module REV
+
+Map only; the results live with the sprint and the release. One row per story: release, sprint, story, link to the sprint summary.
+
+| Release | Sprint | Story | Result |
+|---|---|---|---|
+| R65 | S151 | US-REV01-001 | [Sprint S151 summary, 14 Dec 2026](../../../releases/R65/sprints/S151/test-results/summary.md) |

@@ -61,6 +61,7 @@ model Tenant {
   structureProfiles       StructureProfile[]
   searchCollections       SearchCollection[]
   documentComparisons     DocumentComparison[]
+  documentReviews         DocumentReview[]
   structureLessons        StructureLesson[]
   documentLifecycleEvents DocumentLifecycleEvent[]
   documentUploads         DocumentUpload[]
@@ -719,6 +720,7 @@ model Document {
   statusEvents         DocumentStatusEvent[]
   versions             DocumentVersion[]
   comparisons          DocumentComparison[]
+  reviews              DocumentReview[]
   extractedContent     ExtractedContent[]
   ocrResults           OcrResult[]
   structureVersions    StructureVersion[]
@@ -1042,4 +1044,27 @@ model DocumentComparison {
 
   @@index([tenantId, documentId, createdAt])
   @@map("document_comparisons")
+}
+
+model DocumentReview {
+  id               String    @id @db.Uuid
+  tenantId         String    @map("tenant_id") @db.Uuid
+  documentId       String    @map("document_id") @db.Uuid
+  version          Int
+  structureVersion Int?      @map("structure_version")
+  status           String    @default("open")
+  revision         Int       @default(1)
+  nodes            Json
+  summary          Json
+  openedBy         String    @map("opened_by")
+  claimedBy        String?   @map("claimed_by")
+  claimedAt        DateTime? @map("claimed_at") @db.Timestamptz(6)
+  assignedTo       String?   @map("assigned_to")
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+  tenant           Tenant    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  document         Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, status, updatedAt])
+  @@map("document_reviews")
 }

@@ -4522,6 +4522,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-324",
+   "kind": "decision",
+   "title": "S151 = US-REV01-001: one review per document, with the document identifier as review_id, is Suggested",
+   "detail": "KCHSL to confirm how reviews are created (the contract has no create route)",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "REV",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

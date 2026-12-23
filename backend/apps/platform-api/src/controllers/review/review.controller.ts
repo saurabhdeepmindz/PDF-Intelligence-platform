@@ -1,0 +1,45 @@
+/**
+ * @file    review.controller.ts
+ * @module  EPIC-REV-01 Human review and editing
+ *
+ * @description
+ * Takes the calls of the human review. In plain words: checks the sign-in and the right, hands the call to the service and gives back the answer; no rule lives here.
+ *
+ * @author  Deepmindz presales
+ * @version 0.1.0
+ * @since   2026-12-23
+ *
+ * @lld           LLD-EPIC-REV-01-review-and-editing-v0.1.md
+ * @lld-file      docs/modules/REV/lld/EPIC-REV-01/LLD-EPIC-REV-01-review-and-editing-v0.1.md
+ * @pseudo-source docs/modules/REV/lld/EPIC-REV-01/pseudo-code/backend/apps/platform-api/src/controllers/review/review.controller.ts
+ * @lld-synced    v0.1
+ * @status        built
+ *
+ * @story    US-REV01-001
+ * @ac       AC-REV-01, AC-REV-04
+ * @contract API-REV-02
+ * @subtask  ST-REV01-001-BE-01
+ */
+
+
+import type { ReviewStructureService } from '@pdf/documents';
+import type { Session } from '../../guards/access.guard';
+import { ReviewDto as Dto } from '../../dtos/review/review.dto';
+import { failureAnswer } from '../../http/api-failure';
+import type { ApiAnswer, ApiCall } from '../../http/api-failure';
+import type { GuardPort } from '../tenancy/tenant-level-configuration.controller';
+
+export class ReviewController {
+  constructor(private readonly guard: GuardPort, private readonly structure: ReviewStructureService) {}
+
+  /** GET /api/v1/reviews/{review_id} (API-REV-02), right review:read. Answers 200 with the review and the structure to edit. */
+  getReview(call: ApiCall): Promise<ApiAnswer> { return this.run(call, 'review:read', async (who) => ({ status: 200, body: { data: Dto.toReview(await this.structure.getReview(who, call.params)) } })); }
+
+  private async run(call: ApiCall, permission: string, work: (who: Session) => Promise<ApiAnswer>): Promise<ApiAnswer> {
+    try {
+      return await work((await this.guard.canActivate({ method: call.method, path: call.path, credential: call.credential, permission })) as Session);
+    } catch (e) {
+      return failureAnswer(e, call.requestId);
+    }
+  }
+}

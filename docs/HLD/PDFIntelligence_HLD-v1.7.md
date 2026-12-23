@@ -2490,6 +2490,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-321 | Pending | S148 = US-CMP01-004: feedback is sent with the request until module 25 stores it; limits stay Suggested | Product owner |
 | DEC-322 | Pending | S149 = US-CMP01-005: page pictures only for the current version; pages paired by number stay Suggested | Product owner |
 | DEC-323 | Pending | S150 = US-CMP01-006: the 429 rate limit of the comparison routes cannot be tested until rate limiting is wired | Product owner |
+| DEC-324 | Pending | S151 = US-REV01-001: one review per document, with the document identifier as review_id, is Suggested | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 
