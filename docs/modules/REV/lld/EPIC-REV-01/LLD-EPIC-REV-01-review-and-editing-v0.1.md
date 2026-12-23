@@ -65,7 +65,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | US-REV01-004 | `document_reviews` | none | Every row carries the tenant identifier; the queue reads without the nodes |
 | US-REV01-005 | `document_reviews`, `review_approvals`, `review_events` | `document_reviews`, `review_approvals`, `review_events` | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-006 | `review_events` | none | Every row carries the tenant identifier; changes in one transaction |
-| US-REV01-007 | `reviews`, `approvals` | `reviews`, `approvals` | Every row carries the tenant identifier; changes in one transaction |
+| US-REV01-007 | `document_reviews` | `document_reviews` | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-008 | `reviews`, `approvals` | `reviews`, `approvals` | Every row carries the tenant identifier; changes in one transaction |
 | US-REV01-009 | test data only | test data only | Seed and reset scripts of the project |
 
@@ -518,3 +518,12 @@ Story US-REV01-006 added the change history and the undo.
 | review/history-request | Reads the query of the history | AC-REV-28, AC-SEC-REV-02 |
 | review/undo | Puts the sections of one change back, or says why not | AC-REV-26, AC-REV-27 |
 | services/review-history | Gives the changes of a review newest first; read only | AC-REV-26, AC-REV-28, AC-REV-29 |
+
+### 6.7.1 Release R67, Sprint S157; 14 Dec 2026
+
+Story US-REV01-007 added the rule for the source of a section.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| review/source-region | Gives a region only when it is a real place of the file; says why when there is none | AC-REV-30, AC-REV-32 |
+| review/draft | Builds the draft with the rule | AC-REV-30, AC-REV-32 |

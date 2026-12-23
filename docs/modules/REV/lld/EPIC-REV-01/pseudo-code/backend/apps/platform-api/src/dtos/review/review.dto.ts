@@ -22,12 +22,13 @@
  */
 
 
+import { sourceStatus } from '@pdf/documents';
 import type { HistoryAnswer, ApprovalAnswer, QueueAnswer, ReviewView } from '@pdf/documents';
 
 type Node = ReviewView['row']['nodes'][number];
 const nodeOf = (n: Node): Record<string, unknown> => ({
   id: n.id, parent_id: n.parentId, level: n.level, order: n.order, number: n.number, title: n.title, text: n.text, page: n.source?.page ?? null,
-  source: n.source ? { page: n.source.page, bbox: { ...n.source.bbox } } : null, has_source: n.source !== null,
+  source: n.source ? { page: n.source.page, bbox: { ...n.source.bbox } } : null, has_source: n.source !== null, source_status: sourceStatus(n),
   confidence: n.confidence, needs_review: n.needsReview, reason: n.reason, edited: n.edited, removed: n.removed, added: n.added === true, removed_with: n.removedWith ?? null,
   extra_sources: (n.extraSources ?? []).map((s) => ({ page: s.page, bbox: { ...s.bbox } })), original: { number: n.original.number, title: n.original.title, text: n.original.text },
 });

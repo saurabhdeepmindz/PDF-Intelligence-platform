@@ -141,6 +141,7 @@ export { DocumentComparisonService } from './services/document-comparison.servic
 export { ReviewStructureService } from './services/review-structure.service';
 export { ReviewEditingService } from './services/review-editing.service';
 export { ReviewNodeOperationsService } from './services/review-node-operations.service';
+export { sourceStatus } from './review/source-region';
 export { ReviewHistoryService } from './services/review-history.service';
 export type { HistoryAnswer, HistoryEntry } from './services/review-history.service';
 export { ReviewApprovalService } from './services/review-approval.service';

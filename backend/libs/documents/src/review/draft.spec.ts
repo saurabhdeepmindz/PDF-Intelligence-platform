@@ -54,6 +54,12 @@ describe('draftOf (US-REV01-001)', () => {
     expect(n.source).toBeNull();
     expect(n.title).toBeNull();
   });
+  it('gives no source for a region that is not a real place of the file, instead of a wrong one (US-REV01-007, AC-REV-32)', () => {
+    const outside = block('a', 'x', { page: 9 });
+    const flat = block('b', 'y', { bbox: { x: 1, y: 2, width: 0, height: 5 } });
+    const nodes = draftOf(doc([section('s1', null, null, null, 0.99, [outside], false), section('s2', null, null, null, 0.99, [flat], false)]), 0.8).nodes;
+    expect(nodes.map((n) => n.source)).toEqual([null, null]);
+  });
   it('uses the first block as the source when the section has no heading', () => {
     const [n] = draftOf(doc([section('s1', null, null, null, 0.99, [block('a', 'Opening text')], false)]), 0.8).nodes;
     expect(n.source).toEqual({ page: 1, bbox: BOX });

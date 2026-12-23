@@ -4606,6 +4606,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-330",
+   "kind": "decision",
+   "title": "S157 = US-REV01-007: a split part keeping the region of the whole old section stays Suggested",
+   "detail": "KCHSL to confirm what a split part should point to",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "REV",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

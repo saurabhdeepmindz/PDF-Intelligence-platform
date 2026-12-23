@@ -24,6 +24,7 @@
 
 import type { BoundingBox } from '../extraction/content-model';
 import type { CanonicalDocument } from '../structuring/canonical-output';
+import { verifiedSource } from './source-region';
 
 /** What the machine found for a node; it is kept unchanged beside the corrected value. */
 export interface NodeOriginal { number: string | null; title: string | null; text: string }
@@ -56,7 +57,7 @@ export function draftOf(doc: CanonicalDocument, flagBelow: number): { nodes: Rev
     const number = s.number?.printed ?? null;
     return {
       id: s.sectionId, parentId: s.parentId, level: s.level, order: i + 1, number, title: s.title, text,
-      source: first ? { page: first.page, bbox: { ...first.bbox } } : null,
+      source: verifiedSource(first, doc.document.pageCount),
       confidence: round(s.confidence), needsReview: low || !!blockFlag,
       reason: low ? 'the platform is not sure of this heading' : blockFlag ? (blockFlag.reason ?? 'a block of this section is doubtful') : null,
       original: { number, title: s.title, text }, edited: false, removed: false,

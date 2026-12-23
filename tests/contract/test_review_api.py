@@ -396,3 +396,32 @@ def test_TC_REV01_006_S01_the_history_cannot_be_changed_and_other_tenants_never_
         assert_error(history(api, a, d, f"?{q}"), 422, "VALIDATION_FAILED")
     assert_error(op(api, b, d, {"base_revision": 2, "operation": "undo", "seq": 2}), 404, "NOT_FOUND")
     assert_error(op(api, a, d, {"base_revision": 2, "operation": "undo", "seq": 1}), 422, "VALIDATION_FAILED")
+
+
+def test_TC_REV01_007_C01_each_section_says_where_it_comes_from_and_a_section_without_a_place_says_so(api):
+    t = api.make_tenant()["id"]
+    d, v, fees = opened(api, t)
+    found = [n for n in v["nodes"] if n["has_source"]]
+    assert found and all(n["source_status"] == "found" and n["page"] >= 1 and n["source"]["bbox"]["width"] > 0 and n["source"]["bbox"]["height"] > 0 for n in found)
+    r = op(api, t, d, {"base_revision": 1, "operation": "add", "title": "Own section", "text": "Written by the reviewer."})
+    assert r.status_code == 200, r.text
+    added = next(n for n in r.json()["data"]["nodes"] if n["title"] == "Own section")
+    assert added["has_source"] is False and added["source"] is None and added["page"] is None and added["source_status"] == "added"
+    s = op(api, t, d, {"base_revision": 2, "operation": "split", "node_id": fees["id"], "at": 8, "title": "Second part"})
+    assert s.status_code == 200, s.text
+    part = next(n for n in s.json()["data"]["nodes"] if n["title"] == "Second part")
+    assert part["source_status"] == "found" and part["source"] == next(n for n in s.json()["data"]["nodes"] if n["id"] == fees["id"])["source"]
+    m = op(api, t, d, {"base_revision": 3, "operation": "merge", "node_id": part["id"], "into_id": fees["id"]})
+    into = next(n for n in m.json()["data"]["nodes"] if n["id"] == fees["id"])
+    assert into["source_status"] == "found" and len(into["extra_sources"]) == 1 and into["extra_sources"][0] == part["source"]
+
+
+def test_TC_REV01_007_C02_the_source_given_by_the_queue_review_and_history_never_points_outside_the_file(api):
+    t = api.make_tenant()["id"]
+    d, v, _ = opened(api, t)
+    pages = {n["page"] for n in v["nodes"] if n["has_source"]}
+    assert pages and all(isinstance(p, int) and p >= 1 for p in pages)
+    got = api.as_tenant(t, "GET", f"{REVIEWS}/{d}").json()["data"]
+    assert [(n["id"], n["source"]) for n in got["nodes"]] == [(n["id"], n["source"]) for n in v["nodes"]]
+    assert all(n["source_status"] in ("found", "added", "none") for n in got["nodes"])
+    assert all((n["source"] is None) == (n["has_source"] is False) == (n["page"] is None) for n in got["nodes"])
