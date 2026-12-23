@@ -54,7 +54,7 @@ export interface SearchCatalogue {
 }
 export interface SearchResult { documentId: string; title: string; version: number; documentType: string | null; tags: string[]; page: number; sectionId: string | null; sectionNumber: string | null; sectionTitle: string | null; blockId: string; bbox: BoundingBox | null; kind: 'heading' | 'text'; score: number; scoring: { words: number | null; meaning: number | null }; matched: string[]; extract: string; highlights: Array<{ start: number; end: number }> }
 export interface SearchAnswer { query: string; mode: SearchMode; model: string | null; weights: Weights | null; results: SearchResult[]; total: number; limit: number; documentsSearched: number; documentsSkipped: number; truncated: boolean; hint: string | null; engine: string; generatedAt: Date }
-interface Indexed extends Passage { bbox: BoundingBox | null; sectionNumber: string | null; sectionTitle: string | null }
+export interface Indexed extends Passage { bbox: BoundingBox | null; sectionNumber: string | null; sectionTitle: string | null }
 const digest = (t: string): string => createHash('sha256').update(t).digest('hex').slice(0, 16);
 
 /**
@@ -91,31 +91,37 @@ export class FullTextSearchService {
       if (Array.isArray(q)) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: q });
       const terms = queryTerms(q.query);
       if (terms.length === 0) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'query', problem: 'give at least one word of two or more letters that is not a very common word' }] });
-      const { documents, truncated } = await this.candidates(caller, q);
-      const passages: Indexed[] = [];
-      const vectors: number[][] = [];
-      let skipped = 0;
-      for (const d of documents) {
-        const e = await this.entryOf(caller, d);
-        if (!e) { skipped += 1; continue; }
-        passages.push(...e.passages);
-        if (q.mode !== 'words') vectors.push(...await this.vectorsOf(e));
-      }
-      const meta = new Map(documents.map((d) => [d.id, d] as const));
-      const weights = q.mode === 'both' ? (q.weights ?? this.defaultWeights) : null;
-      const byWords = q.mode === 'meaning' ? [] : rank(passages, terms);
-      const byMeaning = q.mode === 'words' ? [] : await this.byMeaning(q.query, passages, vectors);
-      const hits: Scored[] = weights ? fuse(byWords, byMeaning, weights) : q.mode === 'words' ? byWords.map((h) => ({ ...h, words: h.score, meaning: null })) : byMeaning.map((h) => ({ ...h, words: null, meaning: h.score }));
+      const { hits, meta, weights, documentsSearched, skipped, truncated } = await this.retrieve(caller, q);
       const results = hits.slice(0, q.limit).map((h): SearchResult => {
         const p = h.passage as Indexed;
         const d = meta.get(p.documentId)!;
         const m = mark(p.text, terms, h.matched.length === 0);
         return { documentId: d.id, title: d.title, version: d.version, documentType: d.classification ?? null, tags: [...d.tags], page: p.page, sectionId: p.sectionId, sectionNumber: p.sectionNumber, sectionTitle: p.sectionTitle, blockId: p.blockId, bbox: p.bbox, kind: p.kind, score: h.score, scoring: { words: h.words, meaning: h.meaning }, matched: h.matched, extract: m.extract, highlights: m.highlights };
       });
-      const out: SearchAnswer = { query: q.query, mode: q.mode, model: q.mode === 'words' ? null : this.embedder.id, weights, results, total: hits.length, limit: q.limit, documentsSearched: documents.length - skipped, documentsSkipped: skipped, truncated, hint: hits.length === 0 ? 'nothing matched: try fewer or other words, or widen the filters' : null, engine: q.mode === 'meaning' ? this.embedder.id : q.mode === 'both' ? `hybrid(${ENGINE}+${this.embedder.id})` : ENGINE, generatedAt: new Date() };
+      const out: SearchAnswer = { query: q.query, mode: q.mode, model: q.mode === 'words' ? null : this.embedder.id, weights, results, total: hits.length, limit: q.limit, documentsSearched, documentsSkipped: skipped, truncated, hint: hits.length === 0 ? 'nothing matched: try fewer or other words, or widen the filters' : null, engine: q.mode === 'meaning' ? this.embedder.id : q.mode === 'both' ? `hybrid(${ENGINE}+${this.embedder.id})` : ENGINE, generatedAt: new Date() };
       await this.audit.write({ actorId: caller.userId, action: 'search.performed', tenantId: caller.tenantId, result: 'success', detail: { operation: 'search', mode: q.mode, engine: q.mode === 'meaning' ? this.embedder.id : q.mode === 'both' ? 'hybrid' : ENGINE, ...(weights ? { weights } : {}), query_length: q.query.length, query_digest: digest(q.query), results: results.length, total: out.total, documents_searched: out.documentsSearched } });
       return out;
     });
+  }
+
+  /** The passages that match a request, best first, with the documents they come from: the same for a search and for a question. */
+  async retrieve(caller: Caller, q: SearchRequest): Promise<{ hits: Scored[]; meta: Map<string, DocumentRow>; weights: Weights | null; documentsSearched: number; skipped: number; truncated: boolean }> {
+    const terms = queryTerms(q.query);
+    const { documents, truncated } = await this.candidates(caller, q);
+    const passages: Indexed[] = [];
+    const vectors: number[][] = [];
+    let skipped = 0;
+    for (const d of documents) {
+      const e = await this.entryOf(caller, d);
+      if (!e) { skipped += 1; continue; }
+      passages.push(...e.passages);
+      if (q.mode !== 'words') vectors.push(...await this.vectorsOf(e));
+    }
+    const weights = q.mode === 'both' ? (q.weights ?? this.defaultWeights) : null;
+    const byWords = q.mode === 'meaning' ? [] : rank(passages, terms);
+    const byMeaning = q.mode === 'words' ? [] : await this.byMeaning(q.query, passages, vectors);
+    const hits: Scored[] = weights ? fuse(byWords, byMeaning, weights) : q.mode === 'words' ? byWords.map((h) => ({ ...h, words: h.score, meaning: null })) : byMeaning.map((h) => ({ ...h, words: null, meaning: h.score }));
+    return { hits, meta: new Map(documents.map((d) => [d.id, d] as const)), weights, documentsSearched: documents.length - skipped, skipped, truncated };
   }
 
   private async candidates(caller: Caller, q: SearchRequest): Promise<{ documents: DocumentRow[]; truncated: boolean }> {

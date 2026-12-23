@@ -435,3 +435,14 @@ Story US-SRC01-004 added the collections, their store and the limit of a search 
 | services/search-collections | Create, read, change, delete, add and remove documents, own tenant only, audit | AC-SRC-15, AC-SRC-16, AC-SRC-17, AC-SRC-19, AC-SEC-SRC-04 |
 | repositories/search-collections | The only code that touches the collection tables; the tenant on every row | AC-SRC-15, AC-SRC-18 |
 | services/full-text-search (collection_ids) | Search limited to the documents of collections | AC-SRC-18 |
+
+### 6.5.1 Release R62, Sprint S142; 14 Dec 2026
+
+Story US-SRC01-005 added the questions across collections.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| controller and dto collection-chat | Route API-SRC-02 | AC-SRC-20, AC-SEC-SRC-01 |
+| services/collection-chat | Search, read the best passages, answer only with tied sources, follow-up, audit | AC-SRC-20, AC-SRC-21, AC-SRC-22, AC-SRC-23, AC-SEC-SRC-04 |
+| search/ask-request | The body: question, collections, history, language | AC-SEC-SRC-02 |
+| services/full-text-search (retrieve) | The passages and their documents for a search, shared by search and ask | AC-SRC-20 |

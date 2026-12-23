@@ -4396,6 +4396,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-315",
+   "kind": "decision",
+   "title": "S142 = US-SRC01-005: right documents:read for the ask route, 8 passages and a conversation sent by the application stay Suggested",
+   "detail": "KCHSL to confirm the right and whether the platform should store conversations",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "SRC",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

@@ -11561,23 +11561,19 @@
           "Search and collections"
         ],
         "summary": "Ask a question across a collection",
-        "description": "In plain words: ask a question across a collection. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "Answers a question in plain language only from the documents of the collections chosen, with the sources, and answers at once with 200. Body: question (1 to 1000 characters), collection_ids (1 to 10 identifiers of the collections of the tenant), history (up to 10 earlier turns {question, answer or null}, for a follow-up question) and language (optional, the language of the answer).\n\nHOW: the platform searches the documents of the collections with the words and the meaning together (as API-SRC-01 mode both), reads the 8 best passages and asks the answering model of the model gateway to answer only from them. Every answer rests on sources: a sentence of a passage, tied to the text word for word. An answer that has no tied source is not given: answered is false, answer is null and reason says that the documents do not contain the answer.\n\nFOLLOW-UP: a short question that leans on the one before (for example 'and the termination notice?') is searched together with the last earlier question of history; follow_up is true and searched_as shows the text that was searched. The platform keeps no conversation: the application sends history with each call.\n\ndata holds question, searched_as, follow_up, collection_ids, answered, answer, reason, language, confidence (0 to 1), needs_review (true below 0.6 or when not answered), note, grounding {checked, dropped}, passages_read, documents_searched, sources [{document {id, title}, page, section {id, number, title}, block_id, bbox, start, end, text}], generated_by (ai), model and generated_at.\n\nA collection that is not the tenant's own (or does not exist) answers 404. Only documents of the caller's own tenant are read. The call is recorded for audit (search.asked: counts and digests of the question and the answer; never the words). A field outside the contract answers 422 naming the field. Right documents:read (Suggested for KCHSL).",
         "x-contract-id": "API-SRC-02",
         "x-frd": [
           "FR-083"
         ],
-        "x-status": "draft",
+        "x-status": "detailed",
         "x-release": "R3+",
         "x-actors": [
           "A1",
           "A2",
           "A6"
         ],
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/IdempotencyKey"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "OK.",
@@ -11595,6 +11591,9 @@
           "403": {
             "$ref": "#/components/responses/Forbidden"
           },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
           "422": {
             "$ref": "#/components/responses/ValidationFailed"
           },
@@ -11603,6 +11602,61 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "question",
+                  "collection_ids"
+                ],
+                "properties": {
+                  "question": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  "collection_ids": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 10,
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "history": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "question"
+                      ],
+                      "properties": {
+                        "question": {
+                          "type": "string"
+                        },
+                        "answer": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "language": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
           }
         }
       }

@@ -135,6 +135,8 @@ export type { FeedbackAnalysis, Theme, CommentReading, Where } from './services/
 export { StandInFeedbackModel } from './insights/feedback-model';
 export { FullTextSearchService } from './services/full-text-search.service';
 export type { SearchAnswer, SearchResult, SearchCatalogue } from './services/full-text-search.service';
+export { CollectionChatService } from './services/collection-chat.service';
+export type { CollectionAnswer, CitedSource } from './services/collection-chat.service';
 export { SearchCollectionsService } from './services/search-collections.service';
 export type { CollectionView, CollectionPage, Membership } from './services/search-collections.service';
 export { PrismaCollectionsRepository } from './repositories/search-collections';

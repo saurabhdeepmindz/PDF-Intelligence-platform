@@ -11,14 +11,15 @@
  *
  * @story    US-SRC01-001
  * @ac       AC-SRC-01
- * @contract API-SRC-01, API-SRC-03, API-SRC-04, API-SRC-05, API-SRC-06, API-SRC-07, API-SRC-08, API-SRC-09
+ * @contract API-SRC-01, API-SRC-02, API-SRC-03, API-SRC-04, API-SRC-05, API-SRC-06, API-SRC-07, API-SRC-08, API-SRC-09
  */
 
 
-export type SearchTarget = 'searchDocuments' | 'listCollections' | 'createCollection' | 'getCollection' | 'updateCollection' | 'deleteCollection' | 'addToCollection' | 'removeFromCollection';
+export type SearchTarget = 'searchDocuments' | 'askCollection' | 'listCollections' | 'createCollection' | 'getCollection' | 'updateCollection' | 'deleteCollection' | 'addToCollection' | 'removeFromCollection';
 const ID = '([^/]+)';
 export const SEARCH_ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: SearchTarget; param?: string; param2?: string }> = [
   { method: 'POST', pattern: /^\/api\/v1\/search\/query$/, target: 'searchDocuments' },
+  { method: 'POST', pattern: /^\/api\/v1\/search\/ask$/, target: 'askCollection' },
   { method: 'GET', pattern: /^\/api\/v1\/search\/collections$/, target: 'listCollections' },
   { method: 'POST', pattern: /^\/api\/v1\/search\/collections$/, target: 'createCollection' },
   { method: 'GET', pattern: new RegExp(`^/api/v1/search/collections/${ID}$`), target: 'getCollection', param: 'collection_id' },
