@@ -537,3 +537,11 @@ Story US-REV01-008 added the correction of tables and fields.
 | review/extraction-correction-request | Reads the body of a correction of a table, field or pair | AC-REV-34, AC-REV-35, AC-SEC-REV-02 |
 | review/extraction-correction | Changes cells, deletes rows and columns, changes label and value; keeps locked values | AC-REV-34, AC-REV-35 |
 | services/review-correction | Keeps the machine value, marks the corrected value human-verified, records the change | AC-REV-36, AC-SEC-REV-04 |
+
+### 6.9.1 Release R67, Sprint S159; 14 Dec 2026
+
+Story US-REV01-009 added the security pack; no change to the product code.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| tests/security/rev | The security pack of the epic | AC-SEC-REV-01, AC-SEC-REV-02, AC-SEC-REV-03, AC-SEC-REV-04 |

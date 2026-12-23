@@ -8,12 +8,12 @@ Written for: the product owner, to follow what is built and what is left.
 
 | Item | Count |
 |---|---|
-| Modules | 27 (complete 9) |
+| Modules | 27 (complete 10) |
 | User stories in the plan | 263 |
-| User stories built | 165 |
-| User stories pending | 98 |
+| User stories built | 166 |
+| User stories pending | 97 |
 | Releases cut so far | 67 (R1 to R67) |
-| Sprints built so far | 157 (S01 to S158) |
+| Sprints built so far | 158 (S01 to S159) |
 | Stories per release so far | 2.5 |
 | Releases still to come (estimate) | about 40 at the same pace |
 
@@ -43,7 +43,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 18 | INS | 11 | 11 | 0 | 100% (Complete) | R57 to R60 | - |
 | 19 | SRC | 7 | 7 | 0 | 100% (Complete) | R60 to R63 | - |
 | 20 | CMP | 6 | 6 | 0 | 100% (Complete) | R63 to R65 | - |
-| 21 | REV | 9 | 8 | 1 | 88% (In progress) | R65 to R67 | US-REV01-009 Check access, input limits and audit of human review and editing (apis) end to end |
+| 21 | REV | 9 | 9 | 0 | 100% (Complete) | R65 to R67 | - |
 | 22 | PUB | 9 | 0 | 9 | 0% (Not started) | - | US-PUB01-001 Publish / unpublish: server rules |
 | 23 | GEN | 6 | 0 | 6 | 0% (Not started) | - | US-GEN01-001 Export structured output: server rules |
 | 24 | RDX | 7 | 0 | 7 | 0% (Not started) | - | US-RDX01-001 PII / sensitive data detection: server rules |
@@ -121,7 +121,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R64 | S147, S148, S149 | US-CMP01-003; US-CMP01-004; US-CMP01-005 |
 | R65 | S150, S151, S152 | US-CMP01-006; US-REV01-001; US-REV01-002 |
 | R66 | S153, S154, S155, S156 | US-REV01-003; US-REV01-004; US-REV01-005; US-REV01-006 |
-| R67 | S157, S158 | US-REV01-007; US-REV01-008 |
+| R67 | S157, S158, S159 | US-REV01-007; US-REV01-008; US-REV01-009 |
 
 ## 4. User stories still to build
 
@@ -224,12 +224,6 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | Story | Name | Kind |
 |---|---|---|
 | US-OCR01-001 | Engines and Storage screen | FE |
-
-### REV (1 pending)
-
-| Story | Name | Kind |
-|---|---|---|
-| US-REV01-009 | Check access, input limits and audit of human review and editing (apis) end to end | INT |
 
 ### PUB (9 pending)
 

@@ -4634,6 +4634,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-332",
+   "kind": "decision",
+   "title": "S159 = US-REV01-009: the 429 rate limit cannot be tested until rate limiting is wired, and the 64 KB body limit is below the 200000 characters of a section text",
+   "detail": "Product owner to decide when rate limiting is wired, and with KCHSL how long a section text can be (the limit of the body for these routes follows)",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "REV",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

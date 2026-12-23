@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 215 rows (93 pending, 122 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 216 rows (94 pending, 122 suggested).
 
 ## Design decisions
 
@@ -176,6 +176,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-329 | S156 = US-REV01-006: undo as an operation of API-REV-04, only when no later change touched the same sections, stays Suggested | Pending |  |  | G1-09 | Product owner |  |
 | DEC-330 | S157 = US-REV01-007: a split part keeping the region of the whole old section stays Suggested | Pending |  |  | G1-09 | Product owner |  |
 | DEC-331 | S158 = US-REV01-008: which corrections of a table are allowed (cell text, deleting rows and columns) stays Suggested | Pending |  |  | G1-09 | Product owner |  |
+| DEC-332 | S159 = US-REV01-009: the 429 rate limit cannot be tested until rate limiting is wired, and the 64 KB body limit is below the 200000 characters of a section text | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

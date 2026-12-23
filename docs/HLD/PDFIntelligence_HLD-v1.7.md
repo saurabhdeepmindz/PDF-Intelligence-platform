@@ -2498,6 +2498,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-329 | Pending | S156 = US-REV01-006: undo as an operation of API-REV-04, only when no later change touched the same sections, stays Suggested | Product owner |
 | DEC-330 | Pending | S157 = US-REV01-007: a split part keeping the region of the whole old section stays Suggested | Product owner |
 | DEC-331 | Pending | S158 = US-REV01-008: which corrections of a table are allowed (cell text, deleting rows and columns) stays Suggested | Product owner |
+| DEC-332 | Pending | S159 = US-REV01-009: the 429 rate limit cannot be tested until rate limiting is wired, and the 64 KB body limit is below the 200000 characters of a section text | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 
