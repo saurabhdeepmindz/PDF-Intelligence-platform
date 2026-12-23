@@ -25,13 +25,14 @@
 import type { Segment } from '../../compare/diff';
 import type { Change } from '../../compare/compare-units';
 import type { SectionPair } from '../../compare/match-sections';
+import type { CarriedFeedback } from '../../compare/carry-forward';
 import type { Statement } from '../../compare/summary-model';
 
 export interface SectionStats { added: number; removed: number; changed: number; unchanged: number; moved: number; renumbered: number; needsReview: number }
 export interface ComparisonStats { added: number; deleted: number; changed: number; unchanged: number; identical: boolean; pagesFrom: number; pagesTo: number; structured: { from: boolean; to: boolean }; sections: SectionStats }
 /** The summary of the changes. It is machine-written until a person approves it; `dropped` counts the statements that the platform left out because nothing in the comparison supports them. */
 export interface StoredSummary { status: 'machine_written' | 'approved'; model: string; generatedAt: string; approvedBy: string | null; approvedAt: string | null; statements: Statement[]; dropped: number; note: string | null }
-export interface ComparisonRow { id: string; tenantId: string; documentId: string; fromVersion: number; toVersion: number; options: { ignoreWhitespace: boolean; ignoreCase: boolean }; stats: ComparisonStats; changes: Change[]; sections: SectionPair[]; summary: StoredSummary | null; createdBy: string; createdAt: Date }
+export interface ComparisonRow { id: string; tenantId: string; documentId: string; fromVersion: number; toVersion: number; options: { ignoreWhitespace: boolean; ignoreCase: boolean }; stats: ComparisonStats; changes: Change[]; sections: SectionPair[]; summary: StoredSummary | null; carried: CarriedFeedback[]; createdBy: string; createdAt: Date }
 export type NewComparison = Omit<ComparisonRow, 'id' | 'createdAt'>;
 export type { Change, Segment, SectionPair };
 

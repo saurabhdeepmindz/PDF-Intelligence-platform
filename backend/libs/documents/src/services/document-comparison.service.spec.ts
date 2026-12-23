@@ -182,3 +182,34 @@ describe('summary of the changes inside the comparison (US-CMP01-003)', () => {
     expect(JSON.stringify(written)).not.toMatch(/late fee|warranty|Introduction/);
   });
 });
+
+describe('feedback carried inside the comparison (US-CMP01-004)', () => {
+  const FB = [{ id: 'f1', section_id: 's1', text: 'The fee wording is unclear.' }, { id: 'f2', section_id: 's2', text: 'Check the warranty period.' }, { id: 'f3', section_id: null, text: 'General remark.' }];
+  it('maps feedback of the earlier version to the matched sections and flags the rest (AC-CMP-14, AC-CMP-15, AC-CMP-16)', async () => {
+    const { svc } = setup();
+    const r = await svc.compareDocumentVersions(TA, P, { from_version: 6, to_version: 7, feedback: FB });
+    expect(r.carried).toHaveLength(3);
+    const by = Object.fromEntries(r.carried.map((c) => [c.feedbackId, c]));
+    expect(by.f1).toMatchObject({ status: 'carried', cameFromVersion: 6, carriedToVersion: 7, fromSection: { title: 'Fees' }, toSection: { title: 'Fees' } });
+    expect(by.f2).toMatchObject({ status: 'carried', toSection: { title: 'Warranty', number: '1' }, fromSection: { number: '2' } });
+    expect(by.f3.status).toBe('needs_decision');
+  });
+  it('keeps nothing when no feedback is sent and refuses a wrong list with the field named (AC-SEC-CMP-02)', async () => {
+    const { svc } = setup();
+    expect((await svc.compareDocumentVersions(TA, P, { from_version: 6, to_version: 7 })).carried).toEqual([]);
+    const f = (feedback: unknown) => fieldsOf(svc.compareDocumentVersions(TA, P, { from_version: 6, to_version: 7, feedback }));
+    expect(await f('x')).toEqual(['feedback: send a list of at most 200 items']);
+    expect(await f(Array.from({ length: 201 }, (_, i) => ({ id: `i${i}`, section_id: null, text: 't' })))).toHaveLength(1);
+    expect((await f([{ id: 'a', section_id: null, text: '' }]))[0]).toMatch(/^feedback\[0\]\.text/);
+    expect((await f([{ id: 'a', section_id: null, text: 't' }, { id: 'a', section_id: null, text: 't' }]))[0]).toMatch(/^feedback\[1\]\.id: this identifier is used twice/);
+    expect((await f([{ id: 'a b', section_id: null, text: 't' }]))[0]).toMatch(/^feedback\[0\]\.id/);
+    expect((await f([{ id: 'a', text: 't' }]))[0]).toMatch(/section_id/);
+    expect((await f([{ id: 'a', section_id: null, text: 't', extra: 1 }]))[0]).toMatch(/^feedback\[0\]/);
+  });
+  it('records only the numbers of the feedback, never its text', async () => {
+    const { svc, written } = setup();
+    await svc.compareDocumentVersions(TA, P, { from_version: 6, to_version: 7, feedback: FB });
+    expect(written[0]).toMatchObject({ detail: { feedback_carried: 2, feedback_open: 1 } });
+    expect(JSON.stringify(written)).not.toMatch(/unclear|General remark|warranty period/);
+  });
+});

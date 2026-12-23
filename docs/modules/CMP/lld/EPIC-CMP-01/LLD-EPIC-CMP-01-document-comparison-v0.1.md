@@ -65,7 +65,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | US-CMP01-001 | Documents, versions and the files of the versions | `document_comparisons` (the result of one comparison: versions, options, numbers and changes) | Every row carries the tenant identifier; changes in one transaction |
 | US-CMP01-002 | The text and headings of two versions (read through the comparison) | The matched sections, kept in `document_comparisons.sections` with the comparison | Every row carries the tenant identifier; changes in one transaction |
 | US-CMP01-003 | The changes and sections of the comparison | The summary, kept in `document_comparisons.summary` with the comparison | Every row carries the tenant identifier; changes in one transaction |
-| US-CMP01-004 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
+| US-CMP01-004 | The sections of the comparison and the feedback sent with the request | The carried feedback, kept in `document_comparisons.carried` with the comparison | Every row carries the tenant identifier; changes in one transaction |
 | US-CMP01-005 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-CMP01-006 | test data only | test data only | Seed and reset scripts of the project |
 
@@ -369,3 +369,13 @@ Story US-CMP01-003 added the summary to the comparison.
 | compare/summary-model | The port of the model and a stand-in that writes plain sentences | AC-CMP-10, AC-CMP-13 |
 | compare/change-summary | Numbers the changes and sections, keeps only supported statements, marks the summary machine-written | AC-CMP-11, AC-CMP-12 |
 | services/document-comparison | Asks for the summary after matching and keeps it with the comparison | AC-CMP-10 |
+
+### 6.4.1 Release R64, Sprint S148; 14 Dec 2026
+
+Story US-CMP01-004 added the carried feedback to the comparison.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| compare/carry-forward | Maps feedback of the earlier version to the matched sections; flags what cannot be matched | AC-CMP-14, AC-CMP-15, AC-CMP-16, AC-CMP-17 |
+| compare/comparison-request | Reads and checks the feedback list | AC-CMP-14 |
+| services/document-comparison | Keeps the carried feedback with the comparison | AC-CMP-14, AC-CMP-17 |

@@ -175,3 +175,41 @@ def test_TC_CMP01_003_C03_no_summary_when_switched_off_when_nothing_changed_or_w
     assert same["ai_summary"] is None
     for extra in ({"summary": "yes"}, {"language": "English please"}):
         assert_error(api.as_tenant(t, "POST", cmp_path(d), {"from_version": 1, "to_version": 2, **extra}), 422, "VALIDATION_FAILED")
+
+
+def test_TC_CMP01_004_C01_feedback_of_the_earlier_version_follows_its_section_and_the_rest_is_flagged(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=H1)
+    assert add(api, t, d, content=H2).status_code == 202
+    first = api.as_tenant(t, "POST", cmp_path(d), {"from_version": 1, "to_version": 2}).json()["data"]
+    assert first["carried_feedback"] == {"carried": 0, "needs_decision": 0, "items": []}
+    ids = {s["from"]["title"]: s["from"]["section_id"] for s in first["sections"] if s["from"]}
+    fb = [{"id": "f1", "section_id": ids["Warranty"], "text": "Warranty period is unclear."}, {"id": "f2", "section_id": ids["Fees"], "text": "Fee too high."},
+          {"id": "f3", "section_id": None, "text": "General remark."}, {"id": "f4", "section_id": "nope", "text": "Unknown place."}]
+    r = api.as_tenant(t, "POST", cmp_path(d), {"from_version": 1, "to_version": 2, "feedback": fb})
+    assert r.status_code == 201, r.text
+    c = r.json()["data"]["carried_feedback"]
+    assert c["carried"] == 2 and c["needs_decision"] == 2 and len(c["items"]) == 4
+    by = {i["feedback_id"]: i for i in c["items"]}
+    assert by["f1"]["status"] == "carried" and by["f1"]["to_section"]["title"] == "Warranty" and by["f1"]["to_section"]["number"] == "1" and by["f1"]["from_section"]["number"] == "2"
+    assert by["f1"]["came_from_version"] == 1 and by["f1"]["carried_to_version"] == 2 and by["f1"]["text"] == "Warranty period is unclear." and by["f1"]["confirm"] is False
+    assert by["f2"]["status"] == "carried" and by["f2"]["section_changed"] is True
+    assert by["f3"]["status"] == "needs_decision" and by["f3"]["to_section"] is None and by["f4"]["status"] == "needs_decision" and by["f4"]["reason"]
+
+
+def test_TC_CMP01_004_C02_carried_feedback_is_kept_with_the_comparison_and_read_again(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=H1)
+    assert add(api, t, d, content=H2).status_code == 202
+    c = api.as_tenant(t, "POST", cmp_path(d), {"from_version": 1, "to_version": 2, "feedback": [{"id": "x1", "section_id": None, "text": "Kept."}]}).json()["data"]
+    got = api.as_tenant(t, "GET", cmp_path(d, c["id"])).json()["data"]
+    assert got == c and got["carried_feedback"]["needs_decision"] == 1
+
+
+def test_TC_CMP01_004_C03_a_wrong_feedback_list_is_refused_and_a_version_without_headings_flags_everything(api):
+    t = api.make_tenant()["id"]
+    d = two(api, t)
+    for bad in ("x", [{"id": "a", "section_id": None, "text": ""}], [{"id": "a", "section_id": None, "text": "t"}, {"id": "a", "section_id": None, "text": "t"}], [{"id": "a b", "section_id": None, "text": "t"}]):
+        assert_error(api.as_tenant(t, "POST", cmp_path(d), {"from_version": 1, "to_version": 2, "feedback": bad}), 422, "VALIDATION_FAILED")
+    c = api.as_tenant(t, "POST", cmp_path(d), {"from_version": 1, "to_version": 2, "feedback": [{"id": "a", "section_id": "s1", "text": "t"}]}).json()["data"]["carried_feedback"]
+    assert c["carried"] == 0 and c["needs_decision"] == 1 and "no headings" in c["items"][0]["reason"]

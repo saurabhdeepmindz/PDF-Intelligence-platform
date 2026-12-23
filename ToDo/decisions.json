@@ -4480,6 +4480,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-321",
+   "kind": "decision",
+   "title": "S148 = US-CMP01-004: feedback is sent with the request until module 25 stores it; limits stay Suggested",
+   "detail": "KCHSL to confirm where feedback is kept and who settles flagged items",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "CMP",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

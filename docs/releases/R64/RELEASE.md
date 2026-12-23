@@ -8,21 +8,28 @@ AI change summary (US-CMP01-003, CMP-03): a platform rule inside the comparison,
 | Story | Sub-tasks | Sprint |
 |---|---|---|
 | US-CMP01-003 AI change summary: platform rules (API-DOC-32, API-DOC-33 (rule inside)) | ST-CMP01-003-BE-01, ST-CMP01-003-BE-02, ST-CMP01-003-BE-03 | S147 |
+| US-CMP01-004 Feedback carry-forward: platform rules (API-DOC-32, API-DOC-33 (rule inside)) | ST-CMP01-004-BE-01, ST-CMP01-004-BE-02, ST-CMP01-004-BE-03 | S148 |
 
 Next: US-CMP01-004 (carry the feedback of the old version forward).
 
 ## Sprints
 S147 (built and closed 14 Dec 2026; see `sprints/S147/test-results/summary.md`).
+S148 (built and closed 14 Dec 2026; see `sprints/S148/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
 | S147 | the previous closing run (2224 Jest, 2115 pytest) | `sprints/S147/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2236 Jest passed; 2118 pytest passed, 33 skipped |
+| S148 | the previous closing run (2236 Jest, 2118 pytest) | `sprints/S148/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2245 Jest passed; 2121 pytest passed, 33 skipped |
 
 ## Open in this release
 - The stand-in model writes statements from the numbers only; a real model through the gateway is not connected yet.
 - There is no route yet to approve a summary, so it stays machine-written.
 - The limit of 12 statements, the right documents:read and the order of the statements are Suggested for KCHSL.
+- Rate limiting (429) is not wired into the test stack.
+- The feedback is sent with the request until the feedback module (module 25) stores it; then the platform reads it from the store.
+- The limits (200 items, 2000 characters, identifiers of 64 characters) and the right documents:read are Suggested for KCHSL.
+- A person cannot yet settle a flagged item through a route.
 - Rate limiting (429) is not wired into the test stack.
 
 ## Go / no-go

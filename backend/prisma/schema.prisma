@@ -1033,6 +1033,7 @@ model DocumentComparison {
   changes     Json
   sections    Json     @default("[]")
   summary     Json?
+  carried     Json     @default("[]")
   createdBy   String   @map("created_by")
   createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
