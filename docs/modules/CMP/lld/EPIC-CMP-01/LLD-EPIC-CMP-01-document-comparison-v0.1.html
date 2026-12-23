@@ -13,7 +13,7 @@ nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 1
 nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
-.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-CMP-01 Document comparison and change detection</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-cmp01-001-version-to-version-text-diff-server-rules-backend'>6.1 US-CMP01-001 - Version-to-version text diff: server rules (Backend)</a></li><li><a href='#62-us-cmp01-002-structure-aware-comparison-platform-rules-backend'>6.2 US-CMP01-002 - Structure-aware comparison: platform rules (Backend)</a></li><li><a href='#63-us-cmp01-003-ai-change-summary-platform-rules-backend'>6.3 US-CMP01-003 - AI change summary: platform rules (Backend)</a></li><li><a href='#64-us-cmp01-004-feedback-carry-forward-platform-rules-backend'>6.4 US-CMP01-004 - Feedback carry-forward: platform rules (Backend)</a></li><li><a href='#65-us-cmp01-005-visual-comparison-platform-rules-backend'>6.5 US-CMP01-005 - Visual comparison: platform rules (Backend)</a></li><li><a href='#66-us-cmp01-006-check-access-input-limits-and-audit-of-document-comparison-and-change-detection-end-to-end-integration'>6.6 US-CMP01-006 - Check access, input limits and audit of document comparison and change detection end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a><ul><li><a href='#621-release-r63-sprint-s146-14-dec-2026'>6.2.1 Release R63, Sprint S146; 14 Dec 2026</a></li><li><a href='#631-release-r64-sprint-s147-14-dec-2026'>6.3.1 Release R64, Sprint S147; 14 Dec 2026</a></li><li><a href='#641-release-r64-sprint-s148-14-dec-2026'>6.4.1 Release R64, Sprint S148; 14 Dec 2026</a></li></ul></li></ul></nav><div class='wrap'><h1 id="lld-epic-cmp-01-document-comparison-and-change-detection">LLD - EPIC-CMP-01 Document comparison and change detection</h1>
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-CMP-01 Document comparison and change detection</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-cmp01-001-version-to-version-text-diff-server-rules-backend'>6.1 US-CMP01-001 - Version-to-version text diff: server rules (Backend)</a></li><li><a href='#62-us-cmp01-002-structure-aware-comparison-platform-rules-backend'>6.2 US-CMP01-002 - Structure-aware comparison: platform rules (Backend)</a></li><li><a href='#63-us-cmp01-003-ai-change-summary-platform-rules-backend'>6.3 US-CMP01-003 - AI change summary: platform rules (Backend)</a></li><li><a href='#64-us-cmp01-004-feedback-carry-forward-platform-rules-backend'>6.4 US-CMP01-004 - Feedback carry-forward: platform rules (Backend)</a></li><li><a href='#65-us-cmp01-005-visual-comparison-platform-rules-backend'>6.5 US-CMP01-005 - Visual comparison: platform rules (Backend)</a></li><li><a href='#66-us-cmp01-006-check-access-input-limits-and-audit-of-document-comparison-and-change-detection-end-to-end-integration'>6.6 US-CMP01-006 - Check access, input limits and audit of document comparison and change detection end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a><ul><li><a href='#621-release-r63-sprint-s146-14-dec-2026'>6.2.1 Release R63, Sprint S146; 14 Dec 2026</a></li><li><a href='#631-release-r64-sprint-s147-14-dec-2026'>6.3.1 Release R64, Sprint S147; 14 Dec 2026</a></li><li><a href='#641-release-r64-sprint-s148-14-dec-2026'>6.4.1 Release R64, Sprint S148; 14 Dec 2026</a></li><li><a href='#651-release-r64-sprint-s149-14-dec-2026'>6.5.1 Release R64, Sprint S149; 14 Dec 2026</a></li></ul></li></ul></nav><div class='wrap'><h1 id="lld-epic-cmp-01-document-comparison-and-change-detection">LLD - EPIC-CMP-01 Document comparison and change detection</h1>
 <p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
 <h2 id="1-purpose-scope-and-status">1. Purpose, scope and status</h2>
 <p>This design turns the user stories of <strong>EPIC-CMP-01</strong> into classes, methods and files, so that sub-tasks can be written without a new design discussion. It does not repeat the stories or the contracts; it names them.</p>
@@ -181,8 +181,8 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>US-CMP01-005</td>
-<td>No table of its own; reads the records of the modules it works on</td>
-<td>No table of its own; reads the records of the modules it works on</td>
+<td>The changes of the comparison and the sizes of the pages</td>
+<td>The regions that differ, kept in <code>document_comparisons.visual</code> with the comparison</td>
 <td>Every row carries the tenant identifier; changes in one transaction</td>
 </tr>
 <tr>
@@ -1097,6 +1097,29 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>services/document-comparison</td>
 <td>Keeps the carried feedback with the comparison</td>
 <td>AC-CMP-14, AC-CMP-17</td>
+</tr>
+</tbody>
+</table>
+<h3 id="651-release-r64-sprint-s149-14-dec-2026">6.5.1 Release R64, Sprint S149; 14 Dec 2026</h3>
+<p>Story US-CMP01-005 added the visual data to the comparison.</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Added or decided</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>compare/visual</td>
+<td>Builds the regions that differ page by page, with box, share of the page and alignment</td>
+<td>AC-CMP-18, AC-CMP-19, AC-CMP-20</td>
+</tr>
+<tr>
+<td>services/document-comparison</td>
+<td>Reads the page sizes and keeps the visual data with the comparison</td>
+<td>AC-CMP-18, AC-CMP-21</td>
 </tr>
 </tbody>
 </table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>

@@ -213,3 +213,38 @@ def test_TC_CMP01_004_C03_a_wrong_feedback_list_is_refused_and_a_version_without
         assert_error(api.as_tenant(t, "POST", cmp_path(d), {"from_version": 1, "to_version": 2, "feedback": bad}), 422, "VALIDATION_FAILED")
     c = api.as_tenant(t, "POST", cmp_path(d), {"from_version": 1, "to_version": 2, "feedback": [{"id": "a", "section_id": "s1", "text": "t"}]}).json()["data"]["carried_feedback"]
     assert c["carried"] == 0 and c["needs_decision"] == 1 and "no headings" in c["items"][0]["reason"]
+
+
+def test_TC_CMP01_005_C01_the_regions_that_differ_are_given_page_by_page_with_position_for_a_viewer(api):
+    t = api.make_tenant()["id"]
+    d = two(api, t)
+    r = api.as_tenant(t, "POST", cmp_path(d), {"from_version": 1, "to_version": 2})
+    assert r.status_code == 201, r.text
+    v = r.json()["data"]["visual"]
+    assert v["unit"] == "pt" and v["origin"] == "top-left" and v["pages_with_differences"] >= 1 and v["region_count"] == 4
+    assert set(v["views"]) == {"side_by_side", "overlay"} and v["views"]["side_by_side"]["left"] == "from" and v["views"]["overlay"]["base"] == "to"
+    assert v["images"]["route"] == f"/api/v1/documents/{d}/pages/{{page_number}}/image" and v["images"]["from"]["available"] is False and v["images"]["to"]["available"] is True
+    regions = [x for p in v["pages"] for x in p["regions"]]
+    assert {x["type"] for x in regions} == {"added", "deleted", "changed"}
+    for p in v["pages"]:
+        assert p["from"]["width"] > 0 and p["to"]["height"] > 0 and p["aligned"] is True
+        for x in p["regions"]:
+            assert x["page"] == p["page"] and x["side"] in ("from", "to") and x["bbox"]["width"] > 0 and 0 <= x["relative"]["x"] <= 1 and 0 <= x["relative"]["y"] <= 1 and x["change_id"] >= 1
+    ch = [x for x in regions if x["type"] == "changed"]
+    assert {x["side"] for x in ch} == {"from", "to"} and len({x["change_id"] for x in ch}) == 1
+
+
+def test_TC_CMP01_005_C02_the_visual_data_is_kept_with_the_comparison_and_read_again(api):
+    t = api.make_tenant()["id"]
+    d = two(api, t)
+    c = api.as_tenant(t, "POST", cmp_path(d), {"from_version": 1, "to_version": 2}).json()["data"]
+    assert api.as_tenant(t, "GET", cmp_path(d, c["id"])).json()["data"] == c
+
+
+def test_TC_CMP01_005_C03_nothing_differs_switched_off_or_a_wrong_option(api):
+    t = api.make_tenant()["id"]
+    d = two(api, t)
+    same = api.as_tenant(t, "POST", cmp_path(d), {"from_version": 2, "to_version": 2}).json()["data"]["visual"]
+    assert same["region_count"] == 0 and same["pages"] == []
+    assert api.as_tenant(t, "POST", cmp_path(d), {"from_version": 1, "to_version": 2, "visual": False}).json()["data"]["visual"] is None
+    assert_error(api.as_tenant(t, "POST", cmp_path(d), {"from_version": 1, "to_version": 2, "visual": "no"}), 422, "VALIDATION_FAILED")

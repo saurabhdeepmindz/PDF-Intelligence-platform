@@ -10,12 +10,12 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 8) |
 | User stories in the plan | 263 |
-| User stories built | 155 |
-| User stories pending | 108 |
+| User stories built | 156 |
+| User stories pending | 107 |
 | Releases cut so far | 64 (R1 to R64) |
-| Sprints built so far | 147 (S01 to S148) |
+| Sprints built so far | 148 (S01 to S149) |
 | Stories per release so far | 2.4 |
-| Releases still to come (estimate) | about 45 at the same pace |
+| Releases still to come (estimate) | about 44 at the same pace |
 
 The estimate is stories pending divided by the pace so far. It is a guide, not a plan: security packs and client screens (built last) change the pace. Two sprints make a release.
 
@@ -42,7 +42,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 17 | RCH | 8 | 8 | 0 | 100% (Complete) | R54 to R56 | - |
 | 18 | INS | 11 | 11 | 0 | 100% (Complete) | R57 to R60 | - |
 | 19 | SRC | 7 | 7 | 0 | 100% (Complete) | R60 to R63 | - |
-| 20 | CMP | 6 | 4 | 2 | 66% (In progress) | R63 to R64 | US-CMP01-005 Visual comparison: platform rules |
+| 20 | CMP | 6 | 5 | 1 | 83% (In progress) | R63 to R64 | US-CMP01-006 Check access, input limits and audit of document comparison and change detection end to end |
 | 21 | REV | 9 | 0 | 9 | 0% (Not started) | - | US-REV01-001 Hierarchical structure editor: server rules |
 | 22 | PUB | 9 | 0 | 9 | 0% (Not started) | - | US-PUB01-001 Publish / unpublish: server rules |
 | 23 | GEN | 6 | 0 | 6 | 0% (Not started) | - | US-GEN01-001 Export structured output: server rules |
@@ -118,7 +118,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R61 | S139, S140, S141 | US-SRC01-002; US-SRC01-003; US-SRC01-004 |
 | R62 | S142, S143 | US-SRC01-005; US-SRC01-006 |
 | R63 | S144, S145, S146 | US-SRC01-007; US-CMP01-001; US-CMP01-002 |
-| R64 | S147, S148 | US-CMP01-003; US-CMP01-004 |
+| R64 | S147, S148, S149 | US-CMP01-003; US-CMP01-004; US-CMP01-005 |
 
 ## 4. User stories still to build
 
@@ -222,11 +222,10 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 |---|---|---|
 | US-OCR01-001 | Engines and Storage screen | FE |
 
-### CMP (2 pending)
+### CMP (1 pending)
 
 | Story | Name | Kind |
 |---|---|---|
-| US-CMP01-005 | Visual comparison: platform rules | BE |
 | US-CMP01-006 | Check access, input limits and audit of document comparison and change detection end to end | INT |
 
 ### REV (9 pending)

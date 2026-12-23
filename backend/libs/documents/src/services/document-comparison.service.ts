@@ -28,6 +28,8 @@ import { compareUnits } from '../compare/compare-units';
 import { comparisonRequest } from '../compare/comparison-request';
 import { carryForward } from '../compare/carry-forward';
 import { summarised } from '../compare/change-summary';
+import { visualOf } from '../compare/visual';
+import type { PageSize } from '../compare/visual';
 import { matchSections } from '../compare/match-sections';
 import type { ChangeSummaryModelPort } from '../compare/summary-model';
 import { MAX_SECTIONS, structureOf } from '../compare/structure';
@@ -91,7 +93,7 @@ export class DocumentComparisonService {
         structured: { from: from.structure.structured, to: to.structure.structured },
         sections: { added: sc('added'), removed: sc('removed'), changed: sc('changed'), unchanged: sc('unchanged'), moved: sections.filter((p) => p.moved).length, renumbered: sections.filter((p) => p.renumbered).length, needsReview: sections.filter((p) => p.needsReview).length },
       };
-      const row = await this.comparisons.save({ tenantId: caller.tenantId, documentId: doc.id, fromVersion: q.fromVersion, toVersion: q.toVersion, options: q.options, stats, changes: done.changes, sections, carried: carryForward(q.feedback, sections, q.fromVersion, q.toVersion), summary: q.summary ? await summarised(this.summaryModel, done.changes, sections, q.language, new Date()) : null, createdBy: caller.userId });
+      const row = await this.comparisons.save({ tenantId: caller.tenantId, documentId: doc.id, fromVersion: q.fromVersion, toVersion: q.toVersion, options: q.options, stats, changes: done.changes, sections, visual: q.visual ? visualOf(done.changes, from.sizes, to.sizes, q.fromVersion === doc.version, q.toVersion === doc.version) : null, carried: carryForward(q.feedback, sections, q.fromVersion, q.toVersion), summary: q.summary ? await summarised(this.summaryModel, done.changes, sections, q.language, new Date()) : null, createdBy: caller.userId });
       await this.audit.write({ actorId: caller.userId, action: 'document.compared', tenantId: caller.tenantId, result: 'success', targetId: doc.id, detail: { comparison_id: row.id, from_version: q.fromVersion, to_version: q.toVersion, added: stats.added, deleted: stats.deleted, changed: stats.changed, sections_added: stats.sections.added, sections_removed: stats.sections.removed, sections_moved: stats.sections.moved, feedback_carried: row.carried.filter((c) => c.status === 'carried').length, feedback_open: row.carried.filter((c) => c.status === 'needs_decision').length, digest: digest(JSON.stringify(done.changes.map((c) => [c.kind, c.from?.ref, c.to?.ref]))) } });
       return row;
     });
@@ -120,7 +122,7 @@ export class DocumentComparisonService {
   }
 
   /** The blocks of one version: the current one from the document, an earlier one from its own stored file. A version that is not there is not found. */
-  private async unitsOfVersion(caller: Caller, doc: DocumentRow, version: number, field: string): Promise<{ structure: Structure; pages: number }> {
+  private async unitsOfVersion(caller: Caller, doc: DocumentRow, version: number, field: string): Promise<{ structure: Structure; pages: number; sizes: PageSize[] }> {
     const key = version === doc.version ? (doc.repairedStorageKey ?? doc.storageKey) : await this.versions.find(caller.tenantId, doc.id, version).then((v) => (v ? (v.repairedStorageKey ?? v.storageKey) : undefined));
     if (!key) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field, problem: `version ${version} is not a version of this document` }] });
     let read;
@@ -132,6 +134,6 @@ export class DocumentComparisonService {
     const structure = structureOf(laid, detectHeadings(laid, read.extras?.outline));
     if (structure.sections.length > MAX_SECTIONS) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field, problem: `the version has more than ${MAX_SECTIONS} sections, which is the most that can be compared at once` }] });
     if (structure.units.length > MAX_UNITS) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field, problem: `the version has more than ${MAX_UNITS} blocks of text, which is the most that can be compared at once` }] });
-    return { structure, pages: read.pages.length };
+    return { structure, pages: read.pages.length, sizes: read.pages.map((p) => ({ width: p.width, height: p.height })) };
   }
 }

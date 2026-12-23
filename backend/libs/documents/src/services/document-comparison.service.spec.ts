@@ -213,3 +213,26 @@ describe('feedback carried inside the comparison (US-CMP01-004)', () => {
     expect(JSON.stringify(written)).not.toMatch(/unclear|General remark|warranty period/);
   });
 });
+
+describe('visual comparison inside the comparison (US-CMP01-005)', () => {
+  it('gives the regions that differ with page, box and the page sizes (AC-CMP-18, AC-CMP-20)', async () => {
+    const { svc, saved } = setup();
+    const r = await svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 2 });
+    expect(r.visual).toMatchObject({ unit: 'pt', origin: 'top-left', pagesWithDifferences: 2, imagesFrom: false, imagesTo: true });
+    expect(r.visual!.regionCount).toBe(r.changes.reduce((n, c) => n + (c.from ? 1 : 0) + (c.to ? 1 : 0), 0));
+    const first = r.visual!.pages[0];
+    expect(first.from).toEqual({ width: 600, height: 800 });
+    expect(first.aligned).toBe(true);
+    expect(first.regions[0].relative!.x).toBeGreaterThan(0);
+    expect(saved[0].visual).toEqual(r.visual);
+  });
+  it('can be switched off (AC-CMP-21)', async () => {
+    const { svc } = setup();
+    expect((await svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 2, visual: false })).visual).toBeNull();
+    expect((await fieldsOf(svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 2, visual: 'no' })))).toEqual(['visual: give true or false']);
+  });
+  it('has no regions when nothing changed', async () => {
+    const { svc } = setup();
+    expect((await svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 3 })).visual).toMatchObject({ regionCount: 0, pages: [] });
+  });
+});

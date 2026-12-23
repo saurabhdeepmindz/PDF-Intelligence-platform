@@ -4494,6 +4494,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-322",
+   "kind": "decision",
+   "title": "S149 = US-CMP01-005: page pictures only for the current version; pages paired by number stay Suggested",
+   "detail": "KCHSL to confirm whether pictures of earlier versions are needed",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "CMP",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
