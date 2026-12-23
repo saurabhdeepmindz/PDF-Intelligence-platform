@@ -64,7 +64,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 |---|---|---|---|
 | US-CMP01-001 | Documents, versions and the files of the versions | `document_comparisons` (the result of one comparison: versions, options, numbers and changes) | Every row carries the tenant identifier; changes in one transaction |
 | US-CMP01-002 | The text and headings of two versions (read through the comparison) | The matched sections, kept in `document_comparisons.sections` with the comparison | Every row carries the tenant identifier; changes in one transaction |
-| US-CMP01-003 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
+| US-CMP01-003 | The changes and sections of the comparison | The summary, kept in `document_comparisons.summary` with the comparison | Every row carries the tenant identifier; changes in one transaction |
 | US-CMP01-004 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-CMP01-005 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-CMP01-006 | test data only | test data only | Seed and reset scripts of the project |
@@ -359,3 +359,13 @@ Story US-CMP01-002 added the sections to the comparison.
 | compare/structure | Cuts the blocks of a version into sections at its headings | AC-CMP-06 |
 | compare/match-sections | Matches the sections by content; moved, renumbered, retitled, score, changes inside | AC-CMP-06, AC-CMP-07, AC-CMP-08, AC-CMP-09 |
 | services/document-comparison | Builds the layout and headings of each version and keeps the sections with the comparison | AC-CMP-06, AC-CMP-09 |
+
+### 6.3.1 Release R64, Sprint S147; 14 Dec 2026
+
+Story US-CMP01-003 added the summary to the comparison.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| compare/summary-model | The port of the model and a stand-in that writes plain sentences | AC-CMP-10, AC-CMP-13 |
+| compare/change-summary | Numbers the changes and sections, keeps only supported statements, marks the summary machine-written | AC-CMP-11, AC-CMP-12 |
+| services/document-comparison | Asks for the summary after matching and keeps it with the comparison | AC-CMP-10 |

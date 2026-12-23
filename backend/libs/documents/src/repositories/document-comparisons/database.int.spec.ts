@@ -39,7 +39,7 @@ describeWithDatabase('PrismaComparisonsRepository', () => {
   const planId = '00000000-0000-4000-8000-000000000003';
   const actor = '00000000-0000-4000-8000-0000000000cf';
   const doc = (tenantId: string, n: number) => ({ id: randomUUID(), tenantId, title: `C${n}`, tags: [], metadata: {}, profile: 'extract_and_structure', originalName: `d${n}.pdf`, contentType: 'application/pdf', sizeBytes: 100 + n, contentHash: String(n).padStart(64, '0'), storageKey: `k/${n}`, createdBy: actor });
-  const row = (tenantId: string, documentId: string) => ({ tenantId, documentId, fromVersion: 1, toVersion: 2, options: { ignoreWhitespace: true, ignoreCase: false }, stats: { added: 1, deleted: 0, changed: 0, unchanged: 3, identical: false, pagesFrom: 1, pagesTo: 1, structured: { from: true, to: true }, sections: { added: 0, removed: 0, changed: 1, unchanged: 0, moved: 0, renumbered: 0, needsReview: 0 } }, changes: [], sections: [{ status: 'changed' as const, from: { id: 's1', number: '1', title: 'Fees', level: 1, page: 1 }, to: { id: 's1', number: '1', title: 'Fees', level: 1, page: 1 }, score: 0.9, needsReview: false, moved: false, renumbered: false, retitled: false, changes: [] }], createdBy: 'u1' });
+  const row = (tenantId: string, documentId: string) => ({ tenantId, documentId, fromVersion: 1, toVersion: 2, options: { ignoreWhitespace: true, ignoreCase: false }, stats: { added: 1, deleted: 0, changed: 0, unchanged: 3, identical: false, pagesFrom: 1, pagesTo: 1, structured: { from: true, to: true }, sections: { added: 0, removed: 0, changed: 1, unchanged: 0, moved: 0, renumbered: 0, needsReview: 0 } }, changes: [], summary: null, sections: [{ status: 'changed' as const, from: { id: 's1', number: '1', title: 'Fees', level: 1, page: 1 }, to: { id: 's1', number: '1', title: 'Fees', level: 1, page: 1 }, score: 0.9, needsReview: false, moved: false, renumbered: false, retitled: false, changes: [] }], createdBy: 'u1' });
 
   beforeAll(async () => {
     db = createDatabaseClient(TEST_DATABASE_URL as string);
@@ -63,6 +63,7 @@ describeWithDatabase('PrismaComparisonsRepository', () => {
     const read = await repo.find(t1, d.id, saved.id);
     expect(read).toMatchObject({ fromVersion: 1, toVersion: 2, options: { ignoreWhitespace: true }, stats: { added: 1 }, createdBy: 'u1' });
     expect(read!.changes[0].kind).toBe('added');
+    expect(read!.summary).toBeNull();
     expect(read!.sections[0]).toMatchObject({ status: 'changed', score: 0.9, from: { title: 'Fees' } });
   });
   it('gives nothing to another tenant, for another document or for an identifier that is not one (AC-CMP-04)', async () => {

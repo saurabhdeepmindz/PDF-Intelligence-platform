@@ -50,7 +50,7 @@
      "{from_version, to_version, ignore_whitespace? (default true), ignore_case? (default false)}. A field outside the contract gives 422 naming the field."
     ]
    ],
-   "response": "201 Created. Body: the standard envelope; data holds id, document_id, from_version, to_version, options, summary {added, deleted, changed, unchanged, identical, pages_from, pages_to}, changes [{id, type, from, to, similarity, segments}], created_by, created_at.",
+   "response": "201 Created. Body: the standard envelope; data holds id, document_id, from_version, to_version, options, summary {added, deleted, changed, unchanged, identical, pages_from, pages_to}, changes [{id, type, from, to, similarity, segments}], ai_summary {status, machine_written, model, generated_at, approved_by, approved_at, note, dropped, statements [{text, change_ids, section_ids}]}, created_by, created_at.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -77,7 +77,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Detailed in S145 (R63). Answers 201 with the result at once (the draft said 202 with a job; the comparison of two versions is fast and the result is kept, so a job is not needed yet; additive change, Suggested for KCHSL). The Idempotency-Key header of the draft is not used. Right documents:read. The audit chain was made safe against two entries of the same moment (found while building this route). Section is known only from the bookmarks of the file; the structure-aware comparison (S146) matches sections.",
+   "notes": "Detailed in S145 (R63). Answers 201 with the result at once (the draft said 202 with a job; the comparison of two versions is fast and the result is kept, so a job is not needed yet; additive change, Suggested for KCHSL). The Idempotency-Key header of the draft is not used. Right documents:read. The audit chain was made safe against two entries of the same moment (found while building this route). Section is known only from the bookmarks of the file; the structure-aware comparison (S146) matches sections. S147 (R63 follow-on, R64): AI change summary: the body also takes summary (true by default) and language; the data also holds ai_summary {status, machine_written, model, generated_at, approved_by, approved_at, note, dropped, statements [{text, change_ids, section_ids}]}. Rights, the limit of 12 statements and the stand-in model are Suggested for KCHSL; there is no route yet to approve a summary.",
    "internal": true
   },
   {

@@ -133,6 +133,8 @@ export { StandInQuestionModel } from './insights/question-model';
 export { FeedbackAnalyticsService } from './services/feedback-analytics.service';
 export type { FeedbackAnalysis, Theme, CommentReading, Where } from './services/feedback-analytics.service';
 export { StandInFeedbackModel } from './insights/feedback-model';
+export { StandInChangeSummaryModel } from './compare/summary-model';
+export type { ChangeSummaryModelPort } from './compare/summary-model';
 export { FullTextSearchService } from './services/full-text-search.service';
 export type { SearchAnswer, SearchResult, SearchCatalogue } from './services/full-text-search.service';
 export { DocumentComparisonService } from './services/document-comparison.service';

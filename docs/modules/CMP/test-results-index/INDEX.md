@@ -6,3 +6,4 @@ Map only; the results live with the sprint and the release. One row per story: r
 |---|---|---|---|
 | R63 | S145 | US-CMP01-001 | [Sprint S145 summary, 14 Dec 2026](../../../releases/R63/sprints/S145/test-results/summary.md) |
 | R63 | S146 | US-CMP01-002 | [Sprint S146 summary, 14 Dec 2026](../../../releases/R63/sprints/S146/test-results/summary.md) |
+| R64 | S147 | US-CMP01-003 | [Sprint S147 summary, 14 Dec 2026](../../../releases/R64/sprints/S147/test-results/summary.md) |

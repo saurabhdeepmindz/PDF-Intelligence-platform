@@ -4466,6 +4466,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-320",
+   "kind": "decision",
+   "title": "S147 = US-CMP01-003: 12 statements at most and the right documents:read stay Suggested; no approve route yet",
+   "detail": "KCHSL to confirm who approves a summary and how",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "CMP",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

@@ -26,7 +26,9 @@ import { createHash } from 'node:crypto';
 import type { AuditPort, Caller } from '@pdf/tenancy';
 import { compareUnits } from '../compare/compare-units';
 import { comparisonRequest } from '../compare/comparison-request';
+import { summarised } from '../compare/change-summary';
 import { matchSections } from '../compare/match-sections';
+import type { ChangeSummaryModelPort } from '../compare/summary-model';
 import { MAX_SECTIONS, structureOf } from '../compare/structure';
 import type { Structure } from '../compare/structure';
 import type { DocumentStoragePort } from '../document-ports';
@@ -68,6 +70,7 @@ export class DocumentComparisonService {
     private readonly extractor: ContentExtractorPort,
     private readonly comparisons: ComparisonsRepository,
     private readonly audit: AuditPort,
+    private readonly summaryModel?: ChangeSummaryModelPort,
   ) {}
 
   /** @contract API-DOC-32 @ac AC-CMP-01, AC-CMP-02, AC-CMP-03, AC-CMP-04, AC-CMP-05 */
@@ -87,7 +90,7 @@ export class DocumentComparisonService {
         structured: { from: from.structure.structured, to: to.structure.structured },
         sections: { added: sc('added'), removed: sc('removed'), changed: sc('changed'), unchanged: sc('unchanged'), moved: sections.filter((p) => p.moved).length, renumbered: sections.filter((p) => p.renumbered).length, needsReview: sections.filter((p) => p.needsReview).length },
       };
-      const row = await this.comparisons.save({ tenantId: caller.tenantId, documentId: doc.id, fromVersion: q.fromVersion, toVersion: q.toVersion, options: q.options, stats, changes: done.changes, sections, createdBy: caller.userId });
+      const row = await this.comparisons.save({ tenantId: caller.tenantId, documentId: doc.id, fromVersion: q.fromVersion, toVersion: q.toVersion, options: q.options, stats, changes: done.changes, sections, summary: q.summary ? await summarised(this.summaryModel, done.changes, sections, q.language, new Date()) : null, createdBy: caller.userId });
       await this.audit.write({ actorId: caller.userId, action: 'document.compared', tenantId: caller.tenantId, result: 'success', targetId: doc.id, detail: { comparison_id: row.id, from_version: q.fromVersion, to_version: q.toVersion, added: stats.added, deleted: stats.deleted, changed: stats.changed, sections_added: stats.sections.added, sections_removed: stats.sections.removed, sections_moved: stats.sections.moved, digest: digest(JSON.stringify(done.changes.map((c) => [c.kind, c.from?.ref, c.to?.ref]))) } });
       return row;
     });

@@ -26,6 +26,8 @@ import { randomUUID } from 'node:crypto';
 import { ContentUnreadable } from '../extraction/content-model';
 import type { ContentExtractorPort } from '../extraction/content-model';
 import type { ComparisonRow } from '../repositories/document-comparisons';
+import { StandInChangeSummaryModel } from '../compare/summary-model';
+import type { ChangeSummaryModelPort } from '../compare/summary-model';
 import { OTHER, TA, code } from '../testing/structure-fixture';
 import { DocumentComparisonService, MAX_UNITS } from './document-comparison.service';
 
@@ -48,7 +50,7 @@ const extractor: ContentExtractorPort = {
   },
 };
 
-function setup() {
+function setup(model: ChangeSummaryModelPort | null = new StandInChangeSummaryModel()) {
   const written: Record<string, unknown>[] = [];
   const audit = { write: async (e: unknown) => { written.push(e as Record<string, unknown>); } } as never;
   const saved: ComparisonRow[] = [];
@@ -60,7 +62,8 @@ function setup() {
     { read: async (_t: string, key: string) => Buffer.from(key) },
     extractor,
     { save: async (r) => { const row = { ...r, id: randomUUID(), createdAt: new Date() }; saved.push(row); return row; }, find: async (t, d, id) => saved.find((s) => s.id === id && s.tenantId === t && s.documentId === d) },
-    audit);
+    audit,
+    model ?? undefined);
   return { svc, written, saved };
 }
 const fieldsOf = (p: Promise<unknown>) => p.then(() => [], (e: { fields?: { field: string; problem: string }[] }) => (e.fields ?? []).map((f) => `${f.field}: ${f.problem}`));
@@ -138,5 +141,44 @@ describe('DocumentComparisonService (US-CMP01-001)', () => {
     expect(written[0]).toMatchObject({ action: 'document.compared', result: 'success', tenantId: TA.tenantId, actorId: TA.userId, targetId: DOC, detail: { from_version: 1, to_version: 2, added: 1, deleted: 1, changed: 1 } });
     expect(JSON.stringify(written)).not.toMatch(/late fee|warranty|Introduction/);
     expect(written[1]).toMatchObject({ action: 'document.refused', result: 'refused', detail: { code: 'VALIDATION_FAILED', operation: 'content' } });
+  });
+});
+
+describe('summary of the changes inside the comparison (US-CMP01-003)', () => {
+  it('stores a machine-written summary whose statements point at changes and sections (AC-CMP-10, AC-CMP-11, AC-CMP-12)', async () => {
+    const { svc, saved } = setup();
+    const r = await svc.compareDocumentVersions(TA, P, { from_version: 6, to_version: 7 });
+    expect(r.summary).toMatchObject({ status: 'machine_written', approvedBy: null, dropped: 0 });
+    expect(r.summary!.statements.length).toBeGreaterThan(0);
+    for (const x of r.summary!.statements) expect(x.changeIds.every((n) => n < r.changes.length) && x.sectionIds.every((n) => n < r.sections.length)).toBe(true);
+    expect(saved[0].summary).toEqual(r.summary);
+  });
+  it('can be switched off, and is not made when nothing changed (AC-CMP-13)', async () => {
+    const { svc } = setup();
+    expect((await svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 2, summary: false })).summary).toBeNull();
+    expect((await svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 3 })).summary).toBeNull();
+  });
+  it('still gives the comparison when the model fails or there is no model (AC-CMP-13)', async () => {
+    const down: ChangeSummaryModelPort = { id: 'x', summarize: async () => { throw new Error('down'); } };
+    expect((await setup(down).svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 2 })).summary).toBeNull();
+    const r = await setup(null).svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 2 });
+    expect(r.summary).toBeNull();
+    expect(r.changes.length).toBeGreaterThan(0);
+  });
+  it('leaves out what the model says without support, and refuses a wrong option (AC-CMP-11, AC-SEC-CMP-02)', async () => {
+    const lying: ChangeSummaryModelPort = { id: 'x', summarize: async () => ({ statements: [{ text: 'Real.', changeIds: [0], sectionIds: [] }, { text: 'Invented.', changeIds: [99], sectionIds: [] }] }) };
+    const r = await setup(lying).svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 2 });
+    expect(r.summary!.statements.map((x) => x.text)).toEqual(['Real.']);
+    expect(r.summary!.dropped).toBe(1);
+    expect(await fieldsOf(setup().svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 2, summary: 'yes' }))).toEqual(['summary: give true or false']);
+    expect((await fieldsOf(setup().svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 2, language: 'English!' }))).length).toBe(1);
+  });
+  it('passes the language to the model and keeps the text of the statements out of the record of actions', async () => {
+    let seen: string | null = 'none';
+    const spy: ChangeSummaryModelPort = { id: 'x', summarize: async (i) => { seen = i.language; return { statements: [] }; } };
+    const { svc, written } = setup(spy);
+    await svc.compareDocumentVersions(TA, P, { from_version: 1, to_version: 2, language: 'hi' });
+    expect(seen).toBe('hi');
+    expect(JSON.stringify(written)).not.toMatch(/late fee|warranty|Introduction/);
   });
 });

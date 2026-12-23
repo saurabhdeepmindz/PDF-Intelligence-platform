@@ -142,3 +142,36 @@ def test_TC_CMP01_002_C03_the_same_sections_in_the_same_order_report_no_change(a
     d = make(api, t, content=H1)
     c = api.as_tenant(t, "POST", cmp_path(d), {"from_version": 1, "to_version": 1}).json()["data"]
     assert [s["status"] for s in c["sections"]] == ["unchanged", "unchanged"] and not any(s["moved"] or s["renumbered"] for s in c["sections"]) and c["summary"]["identical"] is True
+
+
+def test_TC_CMP01_003_C01_the_summary_is_machine_written_and_each_statement_points_at_changes_or_sections(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=H1)
+    assert add(api, t, d, content=H2).status_code == 202
+    c = api.as_tenant(t, "POST", cmp_path(d), {"from_version": 1, "to_version": 2}).json()["data"]
+    s = c["ai_summary"]
+    assert s["status"] == "machine_written" and s["machine_written"] is True and s["approved_by"] is None and s["approved_at"] is None
+    assert s["model"] and s["generated_at"] and "not yet checked by a person" in s["note"] and s["dropped"] == 0 and s["statements"]
+    for st in s["statements"]:
+        assert st["text"] and (st["change_ids"] or st["section_ids"])
+        assert all(1 <= n <= len(c["changes"]) for n in st["change_ids"]) and all(1 <= n <= len(c["sections"]) for n in st["section_ids"])
+    assert any("Termination" in st["text"] and "added" in st["text"] for st in s["statements"])
+
+
+def test_TC_CMP01_003_C02_the_summary_is_kept_with_the_comparison_and_read_again(api):
+    t = api.make_tenant()["id"]
+    d = two(api, t)
+    c = api.as_tenant(t, "POST", cmp_path(d), {"from_version": 1, "to_version": 2, "language": "en"}).json()["data"]
+    assert c["ai_summary"]["statements"]
+    assert api.as_tenant(t, "GET", cmp_path(d, c["id"])).json()["data"] == c
+
+
+def test_TC_CMP01_003_C03_no_summary_when_switched_off_when_nothing_changed_or_when_the_option_is_wrong(api):
+    t = api.make_tenant()["id"]
+    d = two(api, t)
+    off = api.as_tenant(t, "POST", cmp_path(d), {"from_version": 1, "to_version": 2, "summary": False}).json()["data"]
+    assert off["ai_summary"] is None and off["changes"]
+    same = api.as_tenant(t, "POST", cmp_path(d), {"from_version": 2, "to_version": 2}).json()["data"]
+    assert same["ai_summary"] is None
+    for extra in ({"summary": "yes"}, {"language": "English please"}):
+        assert_error(api.as_tenant(t, "POST", cmp_path(d), {"from_version": 1, "to_version": 2, **extra}), 422, "VALIDATION_FAILED")
