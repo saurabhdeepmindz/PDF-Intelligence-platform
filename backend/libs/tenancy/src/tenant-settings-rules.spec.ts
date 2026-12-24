@@ -17,7 +17,7 @@
  */
 
 import { RequestValidator } from '@pdf/security';
-import { checkSettingsPatch } from './tenant-settings-rules';
+import { checkSettingsPatch, PLATFORM_DEFAULTS } from './tenant-settings-rules';
 
 const v = new RequestValidator();
 const fieldsOf = (input: unknown, withName = false): string[] => {
@@ -70,6 +70,11 @@ describe('checkSettingsPatch', () => {
     for (const bad of [-1, 721, 1.5, '5']) expect(fieldsOf({ ai_cache_hours: bad })).toEqual(['ai_cache_hours']);
   });
 
+  it('US-GEN01-005: the setting that allows drafts to be re-assembled is a true or false value, off by default', () => {
+    expect(checkSettingsPatch(v, { allow_draft_assembly: true }, false).values).toMatchObject({ allow_draft_assembly: true });
+    expect(fieldsOf({ allow_draft_assembly: 'yes' })).toEqual(['allow_draft_assembly']);
+    expect(PLATFORM_DEFAULTS.allow_draft_assembly).toBe(false);
+  });
   it('US-PUB01-005: viewer theme fields are checked (colour shape, font list, https logo link)', () => {
     expect(checkSettingsPatch(v, { viewer_text_colour: '#102030', viewer_background_colour: '#FFFFFF', viewer_font: 'serif', viewer_logo_url: 'https://cdn.example.org/logo.png' }, false).values).toMatchObject({ viewer_font: 'serif' });
     expect(fieldsOf({ viewer_text_colour: 'red' })).toEqual(['viewer_text_colour']);

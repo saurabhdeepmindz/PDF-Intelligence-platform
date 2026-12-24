@@ -26,7 +26,12 @@ import type { ExportRow, ExportsRepository } from '../repositories/export-struct
 
 export class InMemoryExports implements ExportsRepository {
   readonly rows: ExportRow[] = [];
-  async save(row: ExportRow): Promise<ExportRow> { this.rows.push({ ...row }); return { ...row }; }
+  async save(row: ExportRow, assemble = false): Promise<ExportRow> {
+    const numbers = this.rows.filter((r) => r.tenantId === row.tenantId && r.documentId === row.documentId).map((r) => r.assemblyNo ?? 0);
+    const saved = { ...row, assemblyNo: assemble ? Math.max(0, ...numbers) + 1 : null, draft: row.draft ?? false };
+    this.rows.push(saved);
+    return { ...saved };
+  }
   async find(tenantId: string, documentId: string, id: string): Promise<ExportRow | undefined> {
     const r = this.rows.find((x) => x.id === id && x.tenantId === tenantId && x.documentId === documentId);
     return r ? { ...r } : undefined;

@@ -52,6 +52,17 @@ describeWithDatabase('PrismaAuditTrailRepository', () => {
       expect(await repo.tail(t)).toBe(`x${n}c`);
     }
   });
+  it('gives every one of twelve writers at once its own place in the chain, without a failed write (found at S172: eight tries were not enough)', async () => {
+    const writer = new AuditWriter(repo, { raise: async () => undefined }, { retentionDays: 30, failureThreshold: 99, windowSeconds: 600, alertOwner: 'o' });
+    const t = `${t1}-twelve`;
+    for (let round = 0; round < 3; round += 1) {
+      const done = await Promise.allSettled(Array.from({ length: 12 }, (_, i) => writer.write({ actorId: `u${i}`, action: 'x.done', tenantId: t, result: 'success' })));
+      expect(done.filter((d) => d.status === 'rejected')).toHaveLength(0);
+    }
+    const lines = (await repo.search({ tenantId: t, limit: 100 })).items;
+    expect(lines).toHaveLength(36);
+    expect(new Set(lines.map((l) => l.prevHash)).size).toBe(36);
+  });
   it('refuses to change or delete a line, whoever asks', async () => {
     const row = await db.auditEvent.findFirstOrThrow({ where: { tenantId: t1, hash: 'a1' } });
     await expect(db.auditEvent.update({ where: { id: row.id }, data: { action: 'changed' } })).rejects.toThrow(/cannot be changed or deleted/);

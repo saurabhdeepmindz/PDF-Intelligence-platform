@@ -4816,6 +4816,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-345",
+   "kind": "decision",
+   "title": "S172 = US-GEN01-005: re-assembly is the export with assemble true, needs an approved review unless the tenant setting allow_draft_assembly (off) is on, kept beside the original with its own number, stay Suggested",
+   "detail": "KCHSL to confirm, and to say whether a re-assembly should also appear in the version list of the document",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "GEN",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

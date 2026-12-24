@@ -18,7 +18,8 @@ import requests
 
 from test_documents_merge_split_api import make
 from test_documents_upload_api import DOCS, tenant_token
-from test_review_api import H1, REVIEWS, op
+from test_content_structure_api import CURRENT
+from test_review_api import H1, REVIEWS, decide, op, opened
 from test_tenants_api import UNKNOWN_ID, assert_error
 
 TYPES = {"json": "application/json", "markdown": "text/markdown", "html": "text/html", "text": "text/plain",
@@ -91,7 +92,7 @@ def test_TC_GEN01_001_S01_other_tenants_unknown_ids_no_sign_in_and_bad_bodies_ch
     assert_error(api.call("POST", f"{DOCS}/{d}/exports", None, {"format": "json"}), 401, "UNAUTHENTICATED")
     assert_error(api.call("GET", f"{DOCS}/{d}/exports/{e['id']}/file", None), 401, "UNAUTHENTICATED")
     assert_error(api.as_admin("POST", f"{DOCS}/{d}/exports", {"format": "json"}), 403, "PERMISSION_DENIED")
-    for bad in ({}, {"format": "pdf"}, {"format": "JSON"}, {"format": 5}, {"format": "json", "tenant_id": b}, {"format": "json", "path": "../x"}, [], "json"):
+    for bad in ({}, {"format": "rtf"}, {"format": "JSON"}, {"format": 5}, {"format": "json", "tenant_id": b}, {"format": "json", "path": "../x"}, [], "json"):
         assert_error(export(api, a, d, bad), 422, "VALIDATION_FAILED")
     assert len(events(api, a, "document.exported")) == 1
 
@@ -247,3 +248,62 @@ def test_TC_GEN01_004_S01_walls_sign_in_roles_and_bad_bodies(api):
     b = api.as_tenant(t, "POST", GENERATE, {"template_id": tid, "data": {"name": "A", "fee": 1}}, key)
     assert a.status_code == 202 and b.status_code == 202 and a.json()["data"]["documents"][0]["document_id"] == b.json()["data"]["documents"][0]["document_id"]
     assert len(api.as_tenant(t, "GET", DOCS).json()["data"]) == 1
+
+
+def test_TC_GEN01_005_C01_a_clean_pdf_or_docx_is_made_from_the_approved_review_and_kept_beside_the_original(api):
+    t = api.make_tenant()["id"]
+    d, v, fees = opened(api, t)
+    assert op(api, t, d, {"base_revision": v["revision"], "operation": "remove", "node_id": next(n["id"] for n in v["nodes"] if n["title"] == "Warranty")}).status_code == 200
+    rev = api.as_tenant(t, "GET", f"{REVIEWS}/{d}").json()["data"]["revision"]
+    assert decide(api, t, d, "approve", {"base_revision": rev}).json()["data"]["status"] == "approved"
+    before = api.as_tenant(t, "GET", f"{DOCS}/{d}").json()["data"]
+    a = export(api, t, d, {"format": "pdf", "assemble": True})
+    assert a.status_code == 201, a.text
+    ea = a.json()["data"]
+    assert ea["assembled"] is True and ea["assembly_number"] == 1 and ea["draft"] is False and ea["content_source"] == "review" and ea["review_revision"] == rev + 1 and ea["version"] == before["version"]
+    b = export(api, t, d, {"format": "docx", "assemble": True}).json()["data"]
+    assert b["assembly_number"] == 2 and b["content_type"] == TYPES["docx"]
+    plain = export(api, t, d, {"format": "pdf"}).json()["data"]
+    assert plain["assembled"] is False and plain["assembly_number"] is None
+    f = file_of(api, t, d, ea["id"])
+    assert f.status_code == 200 and f.content.startswith(b"%PDF-") and b"Fees" in f.content and b"Warranty" not in f.content and b"DRAFT" not in f.content
+    assert f.headers["Content-Type"] == "application/pdf" and "clean" in f.headers["Content-Disposition"]
+    z = zipfile.ZipFile(io.BytesIO(file_of(api, t, d, b["id"]).content))
+    assert z.testzip() is None and "Fees" in z.read("word/document.xml").decode("utf8")
+    after = api.as_tenant(t, "GET", f"{DOCS}/{d}").json()["data"]
+    assert after["version"] == before["version"] and after["title"] == before["title"]
+    assert len(api.as_tenant(t, "GET", DOCS).json()["data"]) == 1
+    ev = events(api, t, "document.assembled")
+    assert len(ev) == 2 and "Fees" not in json.dumps(ev)
+
+
+def test_TC_GEN01_005_C02_a_review_that_is_not_approved_is_refused_unless_the_tenant_allows_drafts(api):
+    t = api.make_tenant()["id"]
+    d, v, fees = opened(api, t)
+    r = export(api, t, d, {"format": "pdf", "assemble": True})
+    body = assert_error(r, 422, "VALIDATION_FAILED")
+    assert body["fields"][0]["name"] == "document_id" and "not approved" in body["fields"][0]["message"]
+    plain = make(api, t, content=H1)
+    assert "no review" in assert_error(export(api, t, plain, {"format": "docx", "assemble": True}), 422, "VALIDATION_FAILED")["fields"][0]["message"]
+    assert api.as_tenant(t, "GET", CURRENT).json()["data"]["settings"]["generation"]["allow_draft_assembly"] is False
+    assert api.as_tenant(t, "PATCH", CURRENT, {"allow_draft_assembly": True}).status_code == 200
+    e = export(api, t, d, {"format": "pdf", "assemble": True})
+    assert e.status_code == 201, e.text
+    assert e.json()["data"]["draft"] is True and e.json()["data"]["assembly_number"] == 1
+    assert b"DRAFT" in file_of(api, t, d, e.json()["data"]["id"]).content
+    assert api.as_tenant(t, "PATCH", CURRENT, {"reset": ["allow_draft_assembly"]}).json()["data"]["settings"]["generation"]["allow_draft_assembly"] is False
+    assert_error(export(api, t, d, {"format": "pdf", "assemble": True}), 422, "VALIDATION_FAILED")
+
+
+def test_TC_GEN01_005_S01_other_tenants_bad_bodies_and_the_setting_are_walled(api):
+    t, other = api.make_tenant()["id"], api.make_tenant()["id"]
+    d, v, fees = opened(api, t)
+    assert api.as_tenant(t, "PATCH", CURRENT, {"allow_draft_assembly": True}).status_code == 200
+    assert api.as_tenant(other, "GET", CURRENT).json()["data"]["settings"]["generation"]["allow_draft_assembly"] is False
+    assert_error(export(api, other, d, {"format": "pdf", "assemble": True}), 404, "NOT_FOUND")
+    assert_error(export(api, other, d, {"format": "pdf", "assemble": True}), 404, "NOT_FOUND")
+    for body in ({"format": "json", "assemble": True}, {"format": "html", "assemble": True}, {"format": "pdf", "assemble": "yes"}, {"format": "pdf", "assemble": True, "draft": True}):
+        assert_error(export(api, t, d, body), 422, "VALIDATION_FAILED")
+    assert_error(api.as_tenant(t, "PATCH", CURRENT, {"allow_draft_assembly": "yes"}), 422, "VALIDATION_FAILED")
+    assert requests.post(api.base + f"{DOCS}/{d}/exports", json={"format": "pdf", "assemble": True}, timeout=30).status_code == 401
+

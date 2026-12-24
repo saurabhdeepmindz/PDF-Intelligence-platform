@@ -62,7 +62,7 @@ export interface AuditSettings {
 
 const DAY_MS = 86_400_000;
 const RESULTS: readonly AuditResult[] = ['success', 'failure', 'refused'];
-const MAX_TRIES = 8;
+const MAX_TRIES = 40;
 const GENESIS = 'genesis';
 
 /**
@@ -123,7 +123,7 @@ export class AuditWriter {
       const prevHash = tail ?? GENESIS;
       const hash = createHash('sha256').update(prevHash).update(this.json.canonicalJson(entry)).digest('hex');
       if (await this.store.append({ ...entry, prevHash, hash }, tail)) return;
-      await new Promise((done) => setTimeout(done, randomInt(0, (attempt + 1) * 6 + 1)));   // writers that raced for the same place wait a little, each a different time, so that one of them wins each round
+      await new Promise((done) => setTimeout(done, randomInt(0, Math.min(attempt + 1, 10) * 6 + 1)));   // writers that raced for the same place wait a little, each a different time, so that one of them wins each round
     }
     throw new Error('AUDIT_APPEND_FAILED');
   }

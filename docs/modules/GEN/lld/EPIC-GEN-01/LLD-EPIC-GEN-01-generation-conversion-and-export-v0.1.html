@@ -13,7 +13,7 @@ nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 1
 nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
-.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-GEN-01 Generation, conversion and export</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-gen01-001-export-structured-output-server-rules-backend'>6.1 US-GEN01-001 - Export structured output: server rules (Backend)</a></li><li><a href='#62-us-gen01-002-pdf-to-office-formats-platform-rules-backend'>6.2 US-GEN01-002 - PDF to Office formats: platform rules (Backend)</a></li><li><a href='#63-us-gen01-003-officehtmlimages-to-pdf-server-rules-backend'>6.3 US-GEN01-003 - Office/HTML/images to PDF: server rules (Backend)</a></li><li><a href='#64-us-gen01-004-template-based-pdf-generation-server-rules-backend'>6.4 US-GEN01-004 - Template-based PDF generation: server rules (Backend)</a></li><li><a href='#65-us-gen01-005-re-assemble-edited-document-platform-rules-backend'>6.5 US-GEN01-005 - Re-assemble edited document: platform rules (Backend)</a></li><li><a href='#66-us-gen01-006-check-access-input-limits-and-audit-of-generation-conversion-and-export-end-to-end-integration'>6.6 US-GEN01-006 - Check access, input limits and audit of generation, conversion and export end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a><ul><li><a href='#631-release-r69-sprint-s170-14-dec-2026'>6.3.1 Release R69, Sprint S170; 14 Dec 2026</a></li><li><a href='#641-release-r69-sprint-s171-14-dec-2026'>6.4.1 Release R69, Sprint S171; 14 Dec 2026</a></li></ul></li></ul></nav><div class='wrap'><h1 id="lld-epic-gen-01-generation-conversion-and-export">LLD - EPIC-GEN-01 Generation, conversion and export</h1>
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-GEN-01 Generation, conversion and export</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-gen01-001-export-structured-output-server-rules-backend'>6.1 US-GEN01-001 - Export structured output: server rules (Backend)</a></li><li><a href='#62-us-gen01-002-pdf-to-office-formats-platform-rules-backend'>6.2 US-GEN01-002 - PDF to Office formats: platform rules (Backend)</a></li><li><a href='#63-us-gen01-003-officehtmlimages-to-pdf-server-rules-backend'>6.3 US-GEN01-003 - Office/HTML/images to PDF: server rules (Backend)</a></li><li><a href='#64-us-gen01-004-template-based-pdf-generation-server-rules-backend'>6.4 US-GEN01-004 - Template-based PDF generation: server rules (Backend)</a></li><li><a href='#65-us-gen01-005-re-assemble-edited-document-platform-rules-backend'>6.5 US-GEN01-005 - Re-assemble edited document: platform rules (Backend)</a></li><li><a href='#66-us-gen01-006-check-access-input-limits-and-audit-of-generation-conversion-and-export-end-to-end-integration'>6.6 US-GEN01-006 - Check access, input limits and audit of generation, conversion and export end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a><ul><li><a href='#631-release-r69-sprint-s170-14-dec-2026'>6.3.1 Release R69, Sprint S170; 14 Dec 2026</a></li><li><a href='#641-release-r69-sprint-s171-14-dec-2026'>6.4.1 Release R69, Sprint S171; 14 Dec 2026</a></li><li><a href='#651-release-r69-sprint-s172-14-dec-2026'>6.5.1 Release R69, Sprint S172; 14 Dec 2026</a></li></ul></li></ul></nav><div class='wrap'><h1 id="lld-epic-gen-01-generation-conversion-and-export">LLD - EPIC-GEN-01 Generation, conversion and export</h1>
 <p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
 <h2 id="1-purpose-scope-and-status">1. Purpose, scope and status</h2>
 <p>This design turns the user stories of <strong>EPIC-GEN-01</strong> into classes, methods and files, so that sub-tasks can be written without a new design discussion. It does not repeat the stories or the contracts; it names them.</p>
@@ -583,7 +583,7 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
   K--&gt;&gt;C: envelope or standard error
 </pre>
 <h3 id="65-us-gen01-005-re-assemble-edited-document-platform-rules-backend">6.5 US-GEN01-005 - Re-assemble edited document: platform rules (Backend)</h3>
-<p>Contracts: owns none; uses none. Screens: none.</p>
+<p>Contracts: owns none; uses API-DOC-26. Screens: none. Built at S172: the rules run inside the export operation (the caller asks for a clean document with assemble true); a new setting of the tenant, allow_draft_assembly, says whether drafts are allowed.</p>
 <table>
 <thead>
 <tr>
@@ -596,22 +596,43 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </thead>
 <tbody>
 <tr>
-<td>backend/libs/tenancy/src/services/re-assemble-edited-document.rules.ts</td>
-<td><code>ReAssembleEditedDocumentRules</code>: one method per requirement of the story (see the steps table)</td>
+<td>backend/libs/documents/src/services/export-structured-output.service.ts</td>
+<td><code>ExportStructuredOutputService</code>: createExport() applies the rules of the story when assemble is true (the decision, the draft mark, the number, the audit)</td>
 <td>US-GEN01-005</td>
 <td>-</td>
 <td>ST-GEN01-005-BE-01</td>
 </tr>
 <tr>
-<td>backend/libs/tenancy/src/policies/re-assemble-edited-document.policy.ts</td>
-<td><code>ReAssembleEditedDocumentPolicy</code>: the decision of each rule, no I/O</td>
+<td>backend/libs/documents/src/generation/assembly-policy.ts</td>
+<td><code>assemblyDecision()</code>, <code>ASSEMBLY_FORMATS</code>: the decision of each rule, no I/O</td>
 <td>US-GEN01-005</td>
 <td>-</td>
 <td>ST-GEN01-005-BE-02</td>
 </tr>
 <tr>
+<td>backend/libs/documents/src/generation/export-request.ts, export-writers.ts</td>
+<td><code>exportRequest()</code> reads assemble; <code>writeExport()</code> writes the clean PDF</td>
+<td>US-GEN01-005</td>
+<td>-</td>
+<td>ST-GEN01-005-BE-01</td>
+</tr>
+<tr>
+<td>backend/libs/documents/src/repositories/export-structured-output/contract.ts, database.ts</td>
+<td><code>ExportsRepository.save(row, assemble)</code>: the next assembly number of the document, columns assembly_no and draft</td>
+<td>US-GEN01-005</td>
+<td>-</td>
+<td>ST-GEN01-005-BE-01</td>
+</tr>
+<tr>
+<td>backend/libs/tenancy/src/tenant-settings-rules.ts</td>
+<td>the tenant setting <code>allow_draft_assembly</code> (off by default)</td>
+<td>US-GEN01-005</td>
+<td>-</td>
+<td>ST-GEN01-005-BE-01</td>
+</tr>
+<tr>
 <td><span class="blue">ai/libs/generation/re_assemble_edited_document_step.py</span></td>
-<td><span class="blue"><code>ReAssembleEditedDocumentStep</code>: run() (works through platform_client; never touches the database)</span></td>
+<td><span class="blue"><code>ReAssembleEditedDocumentStep</code>: run() (not built: the file is made in the request)</span></td>
 <td>US-GEN01-005</td>
 <td>-</td>
 <td>ST-GEN01-005-BE-03</td>
@@ -1178,6 +1199,39 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>services/template-based-pdf-generation</td>
 <td>One or many PDFs, taken in like an upload, removed again when one fails</td>
 <td>AC-GEN-14, AC-GEN-17, AC-GEN-18</td>
+</tr>
+</tbody>
+</table>
+<h3 id="651-release-r69-sprint-s172-14-dec-2026">6.5.1 Release R69, Sprint S172; 14 Dec 2026</h3>
+<p>Story US-GEN01-005 built the re-assembly of a clean document (no new contract; API-DOC-26 amended).</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Added or decided</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>generation/assembly-policy</td>
+<td>The decision: approved, or a draft when the tenant allows it</td>
+<td>AC-GEN-19, AC-GEN-22</td>
+</tr>
+<tr>
+<td>generation/export-request, export-writers</td>
+<td>assemble; the clean PDF</td>
+<td>AC-GEN-19</td>
+</tr>
+<tr>
+<td>services/export-structured-output</td>
+<td>Numbers the result, says the version, marks a draft, records document.assembled</td>
+<td>AC-GEN-20, AC-GEN-21, AC-SEC-GEN-04</td>
+</tr>
+<tr>
+<td>tenant setting allow_draft_assembly</td>
+<td>Off by default; drafts only when on</td>
+<td>AC-GEN-22</td>
 </tr>
 </tbody>
 </table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>

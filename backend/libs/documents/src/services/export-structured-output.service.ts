@@ -27,6 +27,8 @@ import type { AuditPort, Caller } from '@pdf/tenancy';
 import type { DocumentRow } from '../repositories/single-file-upload';
 import type { ExportRow, ExportsRepository } from '../repositories/export-structured-output';
 import type { ExportContent } from '../generation/export-model';
+import { assemblyDecision } from '../generation/assembly-policy';
+import { ConvertProblem } from '../generation/convert/text-model';
 import { exportRequest } from '../generation/export-request';
 import { writeExport } from '../generation/export-writers';
 import { unusable } from '../operations/merge-split-rules';
@@ -59,6 +61,7 @@ export class ExportStructuredOutputService {
     private readonly storage: { put(tenantId: string, id: string, bytes: Buffer): Promise<string>; read(tenantId: string, key: string): Promise<Buffer> },
     private readonly audit: AuditPort,
     private readonly now: () => Date = () => new Date(),
+    private readonly drafts: { allowed(tenantId: string): Promise<boolean> } = { allowed: async () => false },
   ) {}
 
   /** @contract API-DOC-26 @ac AC-GEN-01, AC-GEN-02, AC-GEN-03, AC-GEN-04, AC-GEN-05 */
@@ -69,13 +72,20 @@ export class ExportStructuredOutputService {
       if (Array.isArray(q)) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: q });
       const why = unusable(doc.status);
       if (why) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'document_id', problem: why }] });
-      const content = await this.content.of(caller, doc);
+      const found = await this.content.of(caller, doc);
+      const decision = q.assemble ? assemblyDecision(found.source, found.approved, await this.drafts.allowed(caller.tenantId)) : { allowed: true, draft: false };
+      if (!decision.allowed) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'document_id', problem: decision.problem }] });
+      const content = q.assemble && decision.draft ? { ...found, title: `DRAFT - ${found.title}` } : found;
       const at = this.now();
-      const file = writeExport(q.format, content, at);
+      let file: ReturnType<typeof writeExport>;
+      try { file = writeExport(q.format, content, at); } catch (e) {
+        if (e instanceof ConvertProblem) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'document_id', problem: e.problem }] });
+        throw e;
+      }
       const id = randomUUID();
       const key = await this.storage.put(caller.tenantId, id, file.bytes);
-      const row = await this.exports.save({ id, tenantId: caller.tenantId, documentId: doc.id, format: q.format, version: content.version, revision: content.revision, source: content.source, nodeCount: content.nodes.length, fileName: `${slug(doc.title)}-v${content.version}.${file.extension}`, contentType: file.contentType, sizeBytes: file.bytes.length, sha256: createHash('sha256').update(file.bytes).digest('hex'), storageKey: key, createdBy: caller.userId, createdAt: at });
-      await this.audit.write({ actorId: caller.userId, action: 'document.exported', tenantId: caller.tenantId, result: 'success', targetId: doc.id, detail: { format: q.format, version: content.version, revision: content.revision, source: content.source, nodes: content.nodes.length, bytes: file.bytes.length, export_id: id } });
+      const row = await this.exports.save({ id, tenantId: caller.tenantId, documentId: doc.id, format: q.format, version: content.version, revision: content.revision, source: content.source, nodeCount: content.nodes.length, fileName: `${slug(doc.title)}-v${content.version}${q.assemble ? '-clean' : ''}.${file.extension}`, contentType: file.contentType, sizeBytes: file.bytes.length, sha256: createHash('sha256').update(file.bytes).digest('hex'), storageKey: key, createdBy: caller.userId, createdAt: at, draft: decision.draft }, q.assemble);
+      await this.audit.write({ actorId: caller.userId, action: q.assemble ? 'document.assembled' : 'document.exported', tenantId: caller.tenantId, result: 'success', targetId: doc.id, detail: { format: q.format, version: content.version, revision: content.revision, source: content.source, nodes: content.nodes.length, bytes: file.bytes.length, export_id: id, ...(q.assemble ? { assembly_no: row.assemblyNo, draft: decision.draft } : {}) } });
       return row;
     });
   }

@@ -30,8 +30,17 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export class PrismaExportsRepository implements ExportsRepository {
   constructor(private readonly db: PrismaClient) {}
 
-  async save(row: ExportRow): Promise<ExportRow> {
-    return this.db.documentExport.create({ data: row });
+  async save(row: ExportRow, assemble = false): Promise<ExportRow> {
+    if (!assemble) return this.db.documentExport.create({ data: { ...row, assemblyNo: null, draft: row.draft ?? false } });
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const top = await this.db.documentExport.aggregate({ where: { tenantId: row.tenantId, documentId: row.documentId }, _max: { assemblyNo: true } });
+      try {
+        return await this.db.documentExport.create({ data: { ...row, assemblyNo: (top._max.assemblyNo ?? 0) + 1, draft: row.draft ?? false } });
+      } catch (e) {
+        if ((e as { code?: string }).code !== 'P2002') throw e;
+      }
+    }
+    throw new Error('INTERNAL');
   }
 
   async find(tenantId: string, documentId: string, id: string): Promise<ExportRow | undefined> {

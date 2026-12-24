@@ -22,16 +22,21 @@
  */
 
 
-export const EXPORT_FORMATS = ['json', 'markdown', 'html', 'text', 'docx'] as const;
+import { ASSEMBLY_FORMATS } from './assembly-policy';
+
+export const EXPORT_FORMATS = ['json', 'markdown', 'html', 'text', 'docx', 'pdf'] as const;
 export type ExportFormat = (typeof EXPORT_FORMATS)[number];
 export interface Problem { field: string; problem: string }
 
-/** The format of an export request, or the problems found; any other field is a problem. */
-export function exportRequest(input: unknown): { format: ExportFormat } | Problem[] {
+/** The format of an export request and whether a clean document is to be re-assembled (only pdf or docx), or the problems found; any other field is a problem. */
+export function exportRequest(input: unknown): { format: ExportFormat; assemble: boolean } | Problem[] {
   if (typeof input !== 'object' || input === null || Array.isArray(input)) return [{ field: '(body)', problem: 'must be an object with the field format' }];
   const body = input as Record<string, unknown>;
-  const problems: Problem[] = Object.keys(body).filter((k) => k !== 'format').map((field) => ({ field, problem: 'is not a field of this request' }));
+  const problems: Problem[] = Object.keys(body).filter((k) => k !== 'format' && k !== 'assemble').map((field) => ({ field, problem: 'is not a field of this request' }));
   const f = body.format;
   if (typeof f !== 'string' || !(EXPORT_FORMATS as readonly string[]).includes(f)) problems.push({ field: 'format', problem: `must be one of ${EXPORT_FORMATS.join(', ')}` });
-  return problems.length ? problems : { format: f as ExportFormat };
+  const a = body.assemble;
+  if (a !== undefined && typeof a !== 'boolean') problems.push({ field: 'assemble', problem: 'must be true or false' });
+  else if (a === true && !(ASSEMBLY_FORMATS as readonly string[]).includes(f as string) && problems.length === 0) problems.push({ field: 'format', problem: `must be ${ASSEMBLY_FORMATS.join(' or ')} when assemble is true` });
+  return problems.length ? problems : { format: f as ExportFormat, assemble: a === true };
 }

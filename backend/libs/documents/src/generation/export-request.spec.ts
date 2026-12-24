@@ -27,9 +27,17 @@ import { exportRequest } from './export-request';
 const fields = (i: unknown): string[] => { const r = exportRequest(i); return Array.isArray(r) ? r.map((p) => p.field) : []; };
 
 describe('exportRequest (US-GEN01-001)', () => {
-  it.each(['json', 'markdown', 'html', 'text', 'docx'])('accepts %s', (format) => { expect(exportRequest({ format })).toEqual({ format }); });
+  it.each(['json', 'markdown', 'html', 'text', 'docx', 'pdf'])('accepts %s', (format) => { expect(exportRequest({ format })).toEqual({ format, assemble: false }); });
+  it('asks for a clean document only in pdf or docx (US-GEN01-005, AC-GEN-19)', () => {
+    expect(exportRequest({ format: 'pdf', assemble: true })).toEqual({ format: 'pdf', assemble: true });
+    expect(exportRequest({ format: 'docx', assemble: true })).toEqual({ format: 'docx', assemble: true });
+    expect(exportRequest({ format: 'json', assemble: false })).toEqual({ format: 'json', assemble: false });
+    expect(fields({ format: 'json', assemble: true })).toEqual(['format']);
+    expect(fields({ format: 'html', assemble: true })).toEqual(['format']);
+    expect(fields({ format: 'pdf', assemble: 'yes' })).toEqual(['assemble']);
+  });
   it('refuses a missing, unknown or wrongly typed format (AC-GEN-02)', () => {
-    for (const bad of [{}, { format: 'pdf' }, { format: 'JSON' }, { format: 5 }, { format: null }, { format: ['json'] }, { format: 'json ' }]) expect(fields(bad)).toEqual(['format']);
+    for (const bad of [{}, { format: 'rtf' }, { format: 'JSON' }, { format: 5 }, { format: null }, { format: ['json'] }, { format: 'json ' }]) expect(fields(bad)).toEqual(['format']);
   });
   it('refuses any other field (AC-SEC-GEN-02)', () => {
     expect(fields({ format: 'json', tenant_id: 'x', path: '../x' })).toEqual(['tenant_id', 'path']);

@@ -27,10 +27,14 @@ export interface ExportRow {
   version: number; revision: number | null; source: string; nodeCount: number;
   fileName: string; contentType: string; sizeBytes: number; sha256: string; storageKey: string;
   createdBy: string; createdAt: Date;
+  /** The number of this re-assembly among those of the document (1, 2, ...); null for an ordinary export. */
+  assemblyNo?: number | null;
+  /** True when a clean document was made from a review that was not approved (the tenant allows drafts). */
+  draft?: boolean;
 }
 export interface ExportsRepository {
-  /** Keep a new export. */
-  save(row: ExportRow): Promise<ExportRow>;
+  /** Keep a new export; with assemble the repository gives it the next assembly number of the document. */
+  save(row: ExportRow, assemble?: boolean): Promise<ExportRow>;
   /** The export of this tenant and document, or nothing (also for another tenant or another document). */
   find(tenantId: string, documentId: string, id: string): Promise<ExportRow | undefined>;
 }

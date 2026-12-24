@@ -71,8 +71,16 @@ describe('writeExport (US-GEN01-001)', () => {
     expect(f).not.toContain('revision');
   });
   it('gives each format its own type and extension', () => {
-    expect(['json', 'markdown', 'html', 'text', 'docx'].map((f) => writeExport(f as 'json', C, AT).extension)).toEqual(['json', 'md', 'html', 'txt', 'docx']);
+    expect(['json', 'markdown', 'html', 'text', 'docx', 'pdf'].map((f) => writeExport(f as 'json', C, AT).extension)).toEqual(['json', 'md', 'html', 'txt', 'docx', 'pdf']);
+    expect(writeExport('pdf', C, AT).contentType).toBe('application/pdf');
     expect(writeExport('docx', C, AT).contentType).toBe('application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+  });
+  it('PDF is a clean file with the title, the version, the sections in order and no page marks (US-GEN01-005, AC-GEN-19)', () => {
+    const t = writeExport('pdf', C, AT).bytes.toString('latin1');
+    expect(t.startsWith('%PDF-')).toBe(true);
+    for (const part of ['Bye-laws & <rules>', 'version 3, review revision 7', '1. Scope', 'All members.', 'Second line.']) expect(t).toContain(part);
+    expect(t.indexOf('1. Scope')).toBeLessThan(t.indexOf('Second line.'));
+    expect(t).not.toContain('[page');
   });
   it('DOCX is a container with its parts, valid check numbers, escaped text and headings by level', () => {
     const z = writeExport('docx', C, AT).bytes;

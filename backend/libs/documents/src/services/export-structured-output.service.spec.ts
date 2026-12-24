@@ -36,11 +36,11 @@ const NOW = new Date('2026-12-24T10:00:00Z');
 const code = async (p: Promise<unknown>): Promise<string> => { try { await p; return 'none'; } catch (e) { return (e as Error).message; } };
 const fields = async (p: Promise<unknown>): Promise<string[]> => { try { await p; return []; } catch (e) { return ((e as { fields?: { field: string }[] }).fields ?? []).map((f) => f.field); } };
 
-function setup(status = 'Completed') {
+function setup(status = 'Completed', over: Partial<ExportContent> = {}, drafts = false) {
   const written: Record<string, unknown>[] = [];
   const audit = { write: async (e: unknown) => { written.push(e as Record<string, unknown>); } } as never;
   const blobs = new Map<string, Buffer>();
-  const content: ExportContent = { documentId: DOC, title: 'Fee policy', version: 2, revision: 4, source: 'review', approved: true, nodes: [{ id: 'n1', parentId: null, level: 1, order: 1, number: '1.', title: 'Fees', text: 'SECRET-TEXT five percent', page: 1 }] };
+  const content: ExportContent = { documentId: DOC, title: 'Fee policy', version: 2, revision: 4, source: 'review', approved: true, nodes: [{ id: 'n1', parentId: null, level: 1, order: 1, number: '1.', title: 'Fees', text: 'SECRET-TEXT five percent', page: 1 }], ...over };
   const doc = { id: DOC, tenantId: T1, title: 'Fee policy: 2026/27', status, version: 2 } as unknown as DocumentRow;
   const mem = new InMemoryExports();
   const svc = new ExportStructuredOutputService(
@@ -48,7 +48,7 @@ function setup(status = 'Completed') {
     { of: async () => content },
     mem,
     { put: async (t, id, b) => { const k = `${t}/${id}`; blobs.set(k, b); return k; }, read: async (t, k) => { if (!k.startsWith(`${t}/`)) throw new Error('FORBIDDEN'); return blobs.get(k) as Buffer; } },
-    audit, () => NOW);
+    audit, () => NOW, { allowed: async (t) => t === T1 && drafts });
   return { svc, mem, written, blobs };
 }
 const P = { document_id: DOC };
@@ -78,7 +78,7 @@ describe('ExportStructuredOutputService (US-GEN01-001)', () => {
   });
   it('refuses a bad body with the field named and stores nothing (AC-SEC-GEN-02)', async () => {
     const { svc, mem } = setup();
-    expect(await fields(svc.createExport(A, P, { format: 'pdf' }))).toEqual(['format']);
+    expect(await fields(svc.createExport(A, P, { format: 'rtf' }))).toEqual(['format']);
     expect(await fields(svc.createExport(A, P, { format: 'json', tenant_id: T2 }))).toEqual(['tenant_id']);
     expect(mem.rows).toHaveLength(0);
   });
@@ -88,6 +88,42 @@ describe('ExportStructuredOutputService (US-GEN01-001)', () => {
     expect(await code(svc.createExport(A, { document_id: '../x' }, { format: 'json' }))).toBe('NOT_FOUND');
     expect(await code(svc.createExport({ ...A, role: 'A3' }, P, { format: 'json' }))).toBe('FORBIDDEN');
     expect(await code(svc.getExportFile({ ...A, role: 'A3' }, P))).toBe('FORBIDDEN');
+  });
+  it('re-assembles a clean PDF or DOCX from an approved review, numbers it, and says which version it came from (AC-GEN-19, AC-GEN-20, AC-GEN-21)', async () => {
+    const { svc, mem, written, blobs } = setup();
+    const a = await svc.createExport(A, P, { format: 'pdf', assemble: true });
+    const b = await svc.createExport(A, P, { format: 'docx', assemble: true });
+    expect([a.assemblyNo, b.assemblyNo]).toEqual([1, 2]);
+    expect(a).toMatchObject({ version: 2, revision: 4, source: 'review', draft: false, contentType: 'application/pdf', fileName: 'Fee-policy-2026-27-v2-clean.pdf' });
+    expect(blobs.get(a.storageKey)?.toString('latin1')).toContain('review revision 4');
+    expect(blobs.get(a.storageKey)?.toString('latin1')).not.toContain('DRAFT');
+    expect(mem.rows).toHaveLength(2);
+    expect(written.map((w) => w.action)).toEqual(['document.assembled', 'document.assembled']);
+    expect(written[0]).toMatchObject({ detail: expect.objectContaining({ assembly_no: 1, draft: false, version: 2, revision: 4 }) });
+    expect(JSON.stringify(written)).not.toContain('SECRET-TEXT');
+  });
+  it('keeps the original export beside it: an ordinary export is not numbered (AC-GEN-21)', async () => {
+    const { svc } = setup();
+    const plain = await svc.createExport(A, P, { format: 'json' });
+    const clean = await svc.createExport(A, P, { format: 'pdf', assemble: true });
+    expect(plain.assemblyNo).toBeNull();
+    expect(clean.assemblyNo).toBe(1);
+    expect(clean.id).not.toBe(plain.id);
+  });
+  it('refuses a review that is not approved, or no review, unless the tenant allows drafts (AC-GEN-22)', async () => {
+    for (const over of [{ approved: false }, { approved: false, source: 'structure' as const, revision: null }]) {
+      const { svc, mem, written } = setup('Completed', over);
+      expect(await fields(svc.createExport(A, P, { format: 'pdf', assemble: true }))).toEqual(['document_id']);
+      expect(mem.rows).toHaveLength(0);
+      expect(written).toEqual([expect.objectContaining({ action: 'document.refused', result: 'refused' })]);
+    }
+  });
+  it('makes a marked draft when the tenant allows drafts (AC-GEN-22)', async () => {
+    const { svc, blobs, written } = setup('Completed', { approved: false }, true);
+    const r = await svc.createExport(A, P, { format: 'pdf', assemble: true });
+    expect(r).toMatchObject({ draft: true, assemblyNo: 1 });
+    expect(blobs.get(r.storageKey)?.toString('latin1')).toContain('DRAFT - Fee policy');
+    expect(written[0]).toMatchObject({ action: 'document.assembled', detail: expect.objectContaining({ draft: true }) });
   });
   it('does not give an export of another document, of another tenant, or an unknown one', async () => {
     const { svc } = setup();

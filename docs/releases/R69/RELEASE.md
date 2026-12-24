@@ -10,6 +10,7 @@ Generation, conversion and export of documents (module 23 GEN, epic EPIC-GEN-01)
 | US-GEN01-001 Export structured output: server rules (API-DOC-26 (answers 201), API-DOC-38 (new)) | ST-GEN01-001-BE-01, ST-GEN01-001-BE-02, ST-GEN01-001-BE-03, ST-GEN01-001-BE-04, ST-GEN01-001-BE-05 | S169 |
 | US-GEN01-003 Convert Office, HTML or images to PDF: server rules (API-DOC-27) | ST-GEN01-003-BE-01, ST-GEN01-003-BE-02, ST-GEN01-003-BE-03, ST-GEN01-003-BE-04, ST-GEN01-003-BE-05 | S170 |
 | US-GEN01-004 Template-based PDF generation: server rules (API-DOC-28, API-DOC-39, API-DOC-40) | ST-GEN01-004-BE-01, ST-GEN01-004-BE-02, ST-GEN01-004-BE-03, ST-GEN01-004-BE-04, ST-GEN01-004-BE-05 | S171 |
+| US-GEN01-005 Re-assemble edited document: platform rules (-) | ST-GEN01-005-BE-01, ST-GEN01-005-BE-02, ST-GEN01-005-BE-03 | S172 |
 
 Next: US-GEN01-003 (convert Office, HTML or images to PDF, API-DOC-27).
 
@@ -17,6 +18,7 @@ Next: US-GEN01-003 (convert Office, HTML or images to PDF, API-DOC-27).
 S169 (built and closed 14 Dec 2026; see `sprints/S169/test-results/summary.md`).
 S170 (built and closed 14 Dec 2026; see `sprints/S170/test-results/summary.md`).
 S171 (built and closed 14 Dec 2026; see `sprints/S171/test-results/summary.md`).
+S172 (built and closed 14 Dec 2026; see `sprints/S172/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
@@ -24,6 +26,7 @@ S171 (built and closed 14 Dec 2026; see `sprints/S171/test-results/summary.md`).
 | S169 | the previous closing run (2536 Jest, 2582 pytest) | `sprints/S169/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2563 Jest passed; 2585 pytest passed, 37 skipped |
 | S170 | the previous closing run (2563 Jest, 2585 pytest) | `sprints/S170/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2592 Jest passed; 2588 pytest passed, 37 skipped |
 | S171 | the previous closing run (2592 Jest, 2588 pytest) | `sprints/S171/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2619 Jest passed; 2592 pytest passed, 37 skipped |
+| S172 | the previous closing run (2619 Jest, 2592 pytest) | `sprints/S172/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2634 Jest passed; 2595 pytest passed, 37 skipped |
 
 ## Open in this release
 - API-DOC-26 answers 201 with the export instead of 202 with a job, because the export is made in the request; the file has its own route (API-DOC-38). {blue}Suggested; KCHSL to confirm.{/blue}
@@ -42,6 +45,12 @@ S171 (built and closed 14 Dec 2026; see `sprints/S171/test-results/summary.md`).
 - When one document of a list is refused, the ones already made are removed (soft delete) and the refusal is answered.
 - The Python step of the LLD is not built: the PDFs are made in the request.
 - The 429 rate-limit answer cannot be tested yet.
+- The clean file is a PDF or DOCX made from the sections of the review (no page marks); the layout of the original is not kept. {blue}Suggested; KCHSL to confirm.{/blue}
+- The rules run inside the export operation (API-DOC-26, assemble true); there is no route of its own. A review that is not approved, or no review, is refused unless the tenant setting allow_draft_assembly is on (off by default); a draft is marked DRAFT in its title. {blue}Suggested.{/blue}
+- Each re-assembly is kept beside the original with its own number (1, 2, 3 ...); it is not a new version of the document in the version list. {blue}Suggested: KCHSL to say if it should also be a new document version.{/blue}
+- The Python step of the LLD is not built: the file is made in the request.
+- The 429 rate-limit answer cannot be tested yet.
+- Audit writer: the retry was widened (8 to 40 tries) after a flaky 500 of PUB (AUDIT_APPEND_FAILED under load). The audit lines of one tenant are still written one after another in one chain, so a very busy tenant can still wait; a faster design (chain per batch) is a later decision. The copy of the writer in the PLT pseudo-code folder was already behind the built file and was not changed.
 
 ## Go / no-go
 Open until the release closes. The decision is the product owner's.

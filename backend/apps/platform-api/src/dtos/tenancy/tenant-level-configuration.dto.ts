@@ -64,6 +64,7 @@ export class TenantLevelConfigurationDto {
         structure: { ai_limit_per_document: v.structure_ai_limit, chunk_pages: v.structure_chunk_pages, chunk_overlap_pages: v.structure_chunk_overlap, chunk_retries: v.structure_chunk_retries, flag_below: v.structure_flag_below, learning: v.structure_learning },
         review: { approval_levels: v.review_approval_levels },
         viewer: { text_colour: v.viewer_text_colour, background_colour: v.viewer_background_colour, font: v.viewer_font, logo_url: v.viewer_logo_url },
+        generation: { allow_draft_assembly: v.allow_draft_assembly },
         setting_sources: c.settings.sources,
         updated_at: c.settings.updatedAt?.toISOString() ?? null,
       },

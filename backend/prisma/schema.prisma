@@ -1192,9 +1192,12 @@ model DocumentExport {
   storageKey  String   @map("storage_key")
   createdBy   String   @map("created_by")
   createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  assemblyNo  Int?     @map("assembly_no")
+  draft       Boolean  @default(false)
   tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
   document    Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
 
+  @@unique([tenantId, documentId, assemblyNo])
   @@index([tenantId, documentId, createdAt])
   @@map("document_exports")
 }

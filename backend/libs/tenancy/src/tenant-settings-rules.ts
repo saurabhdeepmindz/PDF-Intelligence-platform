@@ -28,7 +28,7 @@ export const SETTING_NAMES = [
   'audit_retention_years', 'restore_window_days', 'product_name', 'main_colour', 'time_zone', 'ai_private_models_only', 'ai_cache_hours',
   'default_profile', 'max_upload_mb', 'duplicate_policy', 'reuse_duplicate_results', 'allowed_source_hosts', 'max_batch_files', 'max_batch_mb', 'max_pages', 'conformance_standards', 'conformance_block', 'ocr_languages', 'ocr_engine', 'ocr_allow_cloud', 'ocr_flag_below',
   'structure_ai_limit', 'structure_chunk_pages', 'structure_chunk_overlap', 'structure_chunk_retries', 'structure_flag_below', 'structure_learning', 'review_approval_levels',
-  'viewer_text_colour', 'viewer_background_colour', 'viewer_font', 'viewer_logo_url',
+  'viewer_text_colour', 'viewer_background_colour', 'viewer_font', 'viewer_logo_url', 'allow_draft_assembly',
 ] as const;
 export type SettingName = (typeof SETTING_NAMES)[number];
 export interface SettingValues {
@@ -88,6 +88,8 @@ export interface SettingValues {
   viewer_text_colour: string;
   viewer_background_colour: string;
   viewer_font: 'system' | 'sans' | 'serif' | 'mono';
+  /** True when a clean document may be re-assembled from a review that is not approved yet (US-GEN01-005); the file is then marked as a draft. */
+  allow_draft_assembly: boolean;
   viewer_logo_url: string;
 }
 
@@ -130,6 +132,7 @@ export const PLATFORM_DEFAULTS: Readonly<SettingValues> = Object.freeze({
   viewer_text_colour: '#1A1A1A',
   viewer_background_colour: '#FFFFFF',
   viewer_font: 'system',
+  allow_draft_assembly: false,
   viewer_logo_url: '',
 });
 
@@ -168,6 +171,7 @@ const SCALARS: Readonly<Record<string, FieldRule>> = {
   viewer_text_colour: { type: 'string', min: 7, max: 7, pattern: /^#[0-9A-Fa-f]{6}$/, optional: true },
   viewer_background_colour: { type: 'string', min: 7, max: 7, pattern: /^#[0-9A-Fa-f]{6}$/, optional: true },
   viewer_font: { type: 'enum', values: ['system', 'sans', 'serif', 'mono'], optional: true },
+  allow_draft_assembly: { type: 'bool', optional: true },
   viewer_logo_url: { type: 'string', min: 12, max: 500, pattern: /^https:\/\/[A-Za-z0-9._~:\/?#@!$&()*+,;=%-]+$/, optional: true },
 };
 /** API-TEN-10 body (own tenant) and API-TEN-04 body (any tenant, adds `name`). Lists are checked by hand: the validator reads scalars. */

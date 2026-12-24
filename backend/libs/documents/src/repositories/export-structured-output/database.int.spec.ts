@@ -72,6 +72,17 @@ describeWithDatabase('PrismaExportsRepository', () => {
     expect(await repo.find(t1, 'x', saved.id)).toBeUndefined();
     expect(await repo.find(t1, d.id, 'y')).toBeUndefined();
   });
+  it('numbers the clean documents of a document 1, 2, 3 and leaves ordinary exports without a number (US-GEN01-005, AC-GEN-21)', async () => {
+    const d = await docs.save(doc(t1, 5));
+    const other = await docs.save(doc(t2, 6));
+    const plain = await repo.save(row(t1, d.id));
+    const one = await repo.save({ ...row(t1, d.id), draft: true }, true);
+    const two = await repo.save(row(t1, d.id), true);
+    const unrelated = await repo.save(row(t2, other.id), true);
+    expect([plain.assemblyNo, one.assemblyNo, two.assemblyNo, unrelated.assemblyNo]).toEqual([null, 1, 2, 1]);
+    expect([plain.draft, one.draft, two.draft]).toEqual([false, true, false]);
+    expect(await repo.find(t1, d.id, two.id)).toMatchObject({ assemblyNo: 2, draft: false });
+  });
   it('is removed with its document', async () => {
     const d = await docs.save(doc(t1, 4));
     const saved = await repo.save(row(t1, d.id));

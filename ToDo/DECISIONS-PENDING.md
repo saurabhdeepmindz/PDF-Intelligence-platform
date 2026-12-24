@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 227 rows (99 pending, 128 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 228 rows (99 pending, 129 suggested).
 
 ## Design decisions
 
@@ -188,6 +188,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-342 | {blue}S169 = US-GEN01-001: the export is made in the request and answers 201 (not a job), the right documents:download, and documents that are not usable are refused stay Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-343 | {blue}S170 = US-GEN01-003: stand-in converter written for the platform (text kept as text pages), answers 202 like an upload, roles A1 A2 A4, stay Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-344 | {blue}S171 = US-GEN01-004: templates are text with named blanks, two contracts added (make and list), 100 rows at most, 202 like an upload, roles A1 A2 A4, stay Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-345 | {blue}S172 = US-GEN01-005: re-assembly is the export with assemble true, needs an approved review unless the tenant setting allow_draft_assembly (off) is on, kept beside the original with its own number, stay Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

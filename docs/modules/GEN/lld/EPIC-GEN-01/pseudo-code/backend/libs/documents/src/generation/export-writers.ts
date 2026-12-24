@@ -24,6 +24,7 @@
 
 import type { ExportContent, ExportFile, ExportNode } from './export-model';
 import type { ExportFormat } from './export-request';
+import { textPdf } from './convert/pdf-writer';
 import { docxOf } from './docx-writer';
 
 const label = (n: ExportNode): string => [n.number, n.title].filter((x) => x && x.length > 0).join(' ');
@@ -74,7 +75,7 @@ function plain(c: ExportContent): string {
   return out.join('\n');
 }
 
-const TYPES: Readonly<Record<Exclude<ExportFormat, 'docx'>, { contentType: string; extension: string }>> = {
+const TYPES: Readonly<Record<Exclude<ExportFormat, 'docx' | 'pdf'>, { contentType: string; extension: string }>> = {
   json: { contentType: 'application/json', extension: 'json' },
   markdown: { contentType: 'text/markdown', extension: 'md' },
   html: { contentType: 'text/html', extension: 'html' },
@@ -82,7 +83,21 @@ const TYPES: Readonly<Record<Exclude<ExportFormat, 'docx'>, { contentType: strin
 };
 
 /** The file of an export in the format asked for. */
+/** A clean PDF: the title, the version line and the sections in order, with no page marks. */
+function pdf(c: ExportContent): Buffer {
+  const title = c.title.replace(/\r?\n/g, ' ');
+  const lines = [title, '='.repeat(Math.min(Math.max(title.length, 3), 60)), meta(c), ''];
+  for (const n of c.nodes) {
+    const l = label(n);
+    if (l) lines.push(l.replace(/\r?\n/g, ' '));
+    if (n.text) lines.push(...n.text.split(/\r?\n/));
+    lines.push('');
+  }
+  return textPdf([lines]).bytes;
+}
+
 export function writeExport(format: ExportFormat, c: ExportContent, at: Date): ExportFile {
+  if (format === 'pdf') return { bytes: pdf(c), contentType: 'application/pdf', extension: 'pdf' };
   if (format === 'docx') return { bytes: docxOf(c, at), contentType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', extension: 'docx' };
   const text = format === 'json' ? json(c, at) : format === 'markdown' ? markdown(c) : format === 'html' ? html(c) : plain(c);
   return { bytes: Buffer.from(text, 'utf8'), ...TYPES[format] };

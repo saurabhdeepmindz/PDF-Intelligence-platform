@@ -216,13 +216,16 @@ sequenceDiagram
 
 ### 6.5 US-GEN01-005 - Re-assemble edited document: platform rules (Backend)
 
-Contracts: owns none; uses none. Screens: none.
+Contracts: owns none; uses API-DOC-26. Screens: none. Built at S172: the rules run inside the export operation (the caller asks for a clean document with assemble true); a new setting of the tenant, allow_draft_assembly, says whether drafts are allowed.
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
-| backend/libs/tenancy/src/services/re-assemble-edited-document.rules.ts | `ReAssembleEditedDocumentRules`: one method per requirement of the story (see the steps table) | US-GEN01-005 | - | ST-GEN01-005-BE-01 |
-| backend/libs/tenancy/src/policies/re-assemble-edited-document.policy.ts | `ReAssembleEditedDocumentPolicy`: the decision of each rule, no I/O | US-GEN01-005 | - | ST-GEN01-005-BE-02 |
-| {blue}ai/libs/generation/re_assemble_edited_document_step.py{/blue} | {blue}`ReAssembleEditedDocumentStep`: run() (works through platform_client; never touches the database){/blue} | US-GEN01-005 | - | ST-GEN01-005-BE-03 |
+| backend/libs/documents/src/services/export-structured-output.service.ts | `ExportStructuredOutputService`: createExport() applies the rules of the story when assemble is true (the decision, the draft mark, the number, the audit) | US-GEN01-005 | - | ST-GEN01-005-BE-01 |
+| backend/libs/documents/src/generation/assembly-policy.ts | `assemblyDecision()`, `ASSEMBLY_FORMATS`: the decision of each rule, no I/O | US-GEN01-005 | - | ST-GEN01-005-BE-02 |
+| backend/libs/documents/src/generation/export-request.ts, export-writers.ts | `exportRequest()` reads assemble; `writeExport()` writes the clean PDF | US-GEN01-005 | - | ST-GEN01-005-BE-01 |
+| backend/libs/documents/src/repositories/export-structured-output/contract.ts, database.ts | `ExportsRepository.save(row, assemble)`: the next assembly number of the document, columns assembly_no and draft | US-GEN01-005 | - | ST-GEN01-005-BE-01 |
+| backend/libs/tenancy/src/tenant-settings-rules.ts | the tenant setting `allow_draft_assembly` (off by default) | US-GEN01-005 | - | ST-GEN01-005-BE-01 |
+| {blue}ai/libs/generation/re_assemble_edited_document_step.py{/blue} | {blue}`ReAssembleEditedDocumentStep`: run() (not built: the file is made in the request){/blue} | US-GEN01-005 | - | ST-GEN01-005-BE-03 |
 
 | Method | Steps (control steps named) | Depends on |
 |---|---|---|
@@ -392,3 +395,14 @@ Story US-GEN01-004 built the generation from templates (one contract updated, tw
 | repositories/document-templates | Table templates, one name once per tenant | AC-GEN-16 |
 | services/document-templates | Makes and lists the templates of the own tenant | AC-GEN-15, AC-GEN-16, AC-SEC-GEN-01 |
 | services/template-based-pdf-generation | One or many PDFs, taken in like an upload, removed again when one fails | AC-GEN-14, AC-GEN-17, AC-GEN-18 |
+
+### 6.5.1 Release R69, Sprint S172; 14 Dec 2026
+
+Story US-GEN01-005 built the re-assembly of a clean document (no new contract; API-DOC-26 amended).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| generation/assembly-policy | The decision: approved, or a draft when the tenant allows it | AC-GEN-19, AC-GEN-22 |
+| generation/export-request, export-writers | assemble; the clean PDF | AC-GEN-19 |
+| services/export-structured-output | Numbers the result, says the version, marks a draft, records document.assembled | AC-GEN-20, AC-GEN-21, AC-SEC-GEN-04 |
+| tenant setting allow_draft_assembly | Off by default; drafts only when on | AC-GEN-22 |
