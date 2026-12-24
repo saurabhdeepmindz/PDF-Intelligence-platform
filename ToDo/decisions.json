@@ -4732,6 +4732,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-339",
+   "kind": "decision",
+   "title": "S166 = US-PUB01-003: reader roles and groups come in the request, the right documents:read, and a successful read is not recorded (only refusals) stay Suggested",
+   "detail": "KCHSL to confirm how the consuming application tells the platform who the reader is",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "PUB",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

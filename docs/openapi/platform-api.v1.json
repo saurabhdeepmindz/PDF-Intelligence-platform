@@ -15221,6 +15221,85 @@
           }
         }
       }
+    },
+    "/api/v1/published/{document_id}": {
+      "get": {
+        "operationId": "getPublishedDocument",
+        "tags": [
+          "Review and publishing"
+        ],
+        "summary": "Read a published document",
+        "description": "In plain words: read a published document. READ A PUBLISHED DOCUMENT (S166): gives a reader the kept sections of a document that is published now, with what the reader may do and the look of the viewer. document_id is the document identifier. The right documents:read is needed. Query reader_roles and reader_groups (optional): the roles and groups of the reader as the consuming application knows them, names joined by commas (up to 50 names of 1 to 100 characters each: letters, digits, spaces and . _ : / @ -); any other query field is 422. Answers 200 with data {id, document_id, title, version, revision, published_at, nodes [{id, parent_id, level, order, number, title, text, page}], controls {download, print, copy}, theme {text_colour, background_colour, font, logo_url, product_name, main_colour}}. Removed sections are left out. Answers 404 NOT_FOUND when the document is not published now (never published, taken off, expired, or no longer the approved version that was published) and 403 FORBIDDEN when the reader is not in the audience; the refusal is recorded with counts only. The publication, the expiry, the audience, the controls and the theme are read again for every request, so a change counts at once. {blue}Reading by a role list sent in the request, and the refusal answers, are suggestions; KCHSL to confirm.{/blue}",
+        "x-contract-id": "API-REV-14",
+        "x-frd": [
+          "FR-100"
+        ],
+        "x-status": "draft",
+        "x-release": "R1",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "reader_roles",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "reader_groups",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
     }
   },
   "webhooks": {

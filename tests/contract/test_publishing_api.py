@@ -344,3 +344,81 @@ def test_TC_PUB01_005_S01_unreadable_colours_bad_fonts_and_unsafe_logo_links_are
     assert api.as_tenant(t, "GET", CURRENT).json()["data"]["settings"]["viewer"]["text_colour"] == "#1A1A1A"
     theme(api, t, {"viewer_text_colour": "#FFFFFF", "viewer_background_colour": "#000000"})
     assert_error(theme(api, t, {"reset": ["viewer_text_colour"]}), 422, "VALIDATION_FAILED")
+
+
+PUBLISHED = "/api/v1/published"
+
+
+def read(api, t, d, query="", anon=False):
+    path = f"{PUBLISHED}/{d}" + (f"?{query}" if query else "")
+    return api.call("GET", path) if anon else api.as_tenant(t, "GET", path)
+
+
+def test_TC_PUB01_003_C01_a_published_document_is_read_with_its_sections_controls_and_theme(api):
+    t = api.make_tenant()["id"]
+    d, fees = approved(api, t)
+    assert publish(api, t, d).status_code == 200
+    r = read(api, t, d)
+    assert r.status_code == 200, r.text
+    v = r.json()["data"]
+    assert v["id"] == d and v["document_id"] == d and v["version"] >= 1 and v["revision"] >= 1 and v["published_at"]
+    ids = {n["id"] for n in v["nodes"]}
+    assert fees["id"] in ids and all(n["parent_id"] is None or n["parent_id"] in ids for n in v["nodes"])
+    assert [n["order"] for n in v["nodes"]] == sorted(n["order"] for n in v["nodes"])
+    assert set(v["nodes"][0]) == {"id", "parent_id", "level", "order", "number", "title", "text", "page"}
+    assert v["controls"] == {"download": True, "print": True, "copy": True}
+    assert v["theme"]["text_colour"] == "#1A1A1A" and v["theme"]["background_colour"] == "#FFFFFF" and v["theme"]["font"] == "system"
+
+
+def test_TC_PUB01_003_C02_a_document_not_published_now_is_not_found_and_is_found_again_when_published(api):
+    t = api.make_tenant()["id"]
+    d, _ = approved(api, t)
+    assert_error(read(api, t, d), 404, "NOT_FOUND")
+    publish(api, t, d)
+    assert read(api, t, d).status_code == 200
+    unpublish(api, t, d)
+    assert_error(read(api, t, d), 404, "NOT_FOUND")
+    publish(api, t, d)
+    assert read(api, t, d).status_code == 200
+
+
+def test_TC_PUB01_003_C03_a_reader_outside_the_audience_is_refused_and_the_change_counts_at_once(api):
+    t = api.make_tenant()["id"]
+    d, _ = approved(api, t)
+    publish(api, t, d)
+    assert audience(api, t, d, {"mode": "selected", "roles": ["Doctor"], "groups": ["Ward 7"]}).status_code == 200
+    assert_error(read(api, t, d), 403, "FORBIDDEN")
+    assert_error(read(api, t, d, "reader_roles=Visitor&reader_groups=Front%20desk"), 403, "FORBIDDEN")
+    assert read(api, t, d, "reader_roles=Visitor,Doctor").status_code == 200
+    assert read(api, t, d, "reader_groups=Ward%207").status_code == 200
+    audience(api, t, d, {"mode": "all"})
+    assert read(api, t, d).status_code == 200
+    refused = events(api, t, "publication.read_refused")
+    assert len(refused) == 2 and all(e["result"] == "refused" and e["detail"]["code"] == "FORBIDDEN" for e in refused)
+    assert "Visitor" not in str(refused) and "Front" not in str(refused)
+
+
+def test_TC_PUB01_003_C04_the_controls_and_the_theme_of_the_moment_are_shown(api):
+    t = api.make_tenant()["id"]
+    d, _ = approved(api, t)
+    publish(api, t, d)
+    controls(api, t, d, {"download": False, "copy": False})
+    assert api.as_tenant(t, "PATCH", CURRENT, {"viewer_text_colour": "#000000", "viewer_background_colour": "#FFF8E7", "viewer_font": "serif", "viewer_logo_url": "https://cdn.example.org/logo.png"}).status_code == 200
+    v = read(api, t, d).json()["data"]
+    assert v["controls"] == {"download": False, "print": True, "copy": False}
+    assert v["theme"]["font"] == "serif" and v["theme"]["background_colour"] == "#FFF8E7" and v["theme"]["logo_url"] == "https://cdn.example.org/logo.png"
+    controls(api, t, d, {"download": True})
+    assert read(api, t, d).json()["data"]["controls"]["download"] is True
+
+
+def test_TC_PUB01_003_S01_other_tenants_unknown_ids_no_sign_in_and_hostile_queries_give_nothing(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    d, _ = approved(api, a)
+    publish(api, a, d)
+    assert_error(read(api, b, d), 404, "NOT_FOUND")
+    for bad in (UNKNOWN_ID, "not-an-id", "..%2F..%2Fetc%2Fpasswd", "%00"):
+        assert_error(read(api, a, bad), 404, "NOT_FOUND")
+    assert_error(read(api, a, d, anon=True), 401, "UNAUTHENTICATED")
+    for q in ("tenant_id=" + b, "role=A1", "reader_roles=%3Cscript%3E", "reader_roles=A,,B", "reader_groups=" + ",".join(f"g{i}" for i in range(51)), "reader_roles=" + "a" * 101):
+        assert_error(read(api, a, d, q), 422, "VALIDATION_FAILED")
+    assert read(api, a, d).status_code == 200

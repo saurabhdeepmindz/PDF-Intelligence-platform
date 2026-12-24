@@ -28,7 +28,7 @@ export interface AudienceInput { mode: AudienceMode; roles: string[]; groups: st
 export const MAX_NAMES = 50;
 export const MAX_NAME = 100;
 /** A role or group name as the consuming application writes it: letters, digits, spaces and . _ : / @ - . */
-const NAME = /^[\p{L}\p{N}][\p{L}\p{N} ._:/@-]*$/u;
+export const NAME = /^[\p{L}\p{N}][\p{L}\p{N} ._:/@-]*$/u;
 
 function names(field: string, v: unknown): string[] | Problem {
   if (v === undefined || v === null) return [];

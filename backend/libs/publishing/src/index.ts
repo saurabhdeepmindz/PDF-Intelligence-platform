@@ -36,3 +36,6 @@ export type { ControlsAnswer } from './services/download-export-controls.service
 export { PrismaControlsRepository, ALLOW_ALL } from './repositories/download-export-controls';
 export type { Controls, ControlsRow, ControlsRepository } from './repositories/download-export-controls';
 export { InMemoryControls } from './testing/in-memory-controls';
+export { ReadPublishedDocumentService } from './services/read-published-document.service';
+export type { PublishedAnswer, PublishedContent, ApprovedContent, ViewerNode, ViewerTheme, ThemeSource } from './services/read-published-document.service';
+export { viewerQuery } from './viewer-query';
