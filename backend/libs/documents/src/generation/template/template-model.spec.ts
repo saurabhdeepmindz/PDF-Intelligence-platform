@@ -86,6 +86,11 @@ describe('fillRows (AC-GEN-18)', () => {
     const r = fillRows(['a'], [{ a: { x: 1 }, zz: 1 }, { a: 'x'.repeat(2001) }, { a: Infinity }], true).problems;
     expect(r.map((p) => `${p.field}: ${p.problem}`)).toEqual(['rows[0].zz: is not a blank of the template', 'rows[0].a: must be text, a number or true or false', 'rows[1].a: is longer than 2000 characters', 'rows[2].a: must be text, a number or true or false']);
   });
+  it('refuses a value that holds control characters but keeps a line break and a tab', () => {
+    const r = fillRows(['a'], [{ a: 'x\u0000y' }, { a: 'x\u001by' }, { a: 'line\nnext\ttab' }], true);
+    expect(r.problems).toEqual([{ field: 'rows[0].a', problem: 'must not hold control characters' }, { field: 'rows[1].a', problem: 'must not hold control characters' }]);
+    expect(r.values[2]).toEqual({ a: 'line\nnext\ttab' });
+  });
   it('does not read a name from the prototype and cuts a very long list of problems', () => {
     expect(fillRows(['constructor'], [{}], false).problems).toEqual([{ field: 'data.constructor', problem: 'is missing' }]);
     expect(fillRows(['a'], Array.from({ length: 100 }, () => ({})), true).problems).toHaveLength(50);

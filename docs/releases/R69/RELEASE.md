@@ -12,6 +12,7 @@ Generation, conversion and export of documents (module 23 GEN, epic EPIC-GEN-01)
 | US-GEN01-004 Template-based PDF generation: server rules (API-DOC-28, API-DOC-39, API-DOC-40) | ST-GEN01-004-BE-01, ST-GEN01-004-BE-02, ST-GEN01-004-BE-03, ST-GEN01-004-BE-04, ST-GEN01-004-BE-05 | S171 |
 | US-GEN01-005 Re-assemble edited document: platform rules (-) | ST-GEN01-005-BE-01, ST-GEN01-005-BE-02, ST-GEN01-005-BE-03 | S172 |
 | US-GEN01-002 PDF to Office formats: platform rules (-) | ST-GEN01-002-BE-01, ST-GEN01-002-BE-02, ST-GEN01-002-BE-03 | S173 |
+| US-GEN01-006 Security pack of generation, conversion and export (API-DOC-26, API-DOC-27, API-DOC-28, API-DOC-38, API-DOC-39, API-DOC-40 (all routes of the epic)) | ST-GEN01-006-IN-01 | S174 |
 
 Next: US-GEN01-003 (convert Office, HTML or images to PDF, API-DOC-27).
 
@@ -21,6 +22,7 @@ S170 (built and closed 14 Dec 2026; see `sprints/S170/test-results/summary.md`).
 S171 (built and closed 14 Dec 2026; see `sprints/S171/test-results/summary.md`).
 S172 (built and closed 14 Dec 2026; see `sprints/S172/test-results/summary.md`).
 S173 (built and closed 14 Dec 2026; see `sprints/S173/test-results/summary.md`).
+S174 (built and closed 14 Dec 2026; see `sprints/S174/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
@@ -30,6 +32,7 @@ S173 (built and closed 14 Dec 2026; see `sprints/S173/test-results/summary.md`).
 | S171 | the previous closing run (2592 Jest, 2588 pytest) | `sprints/S171/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2619 Jest passed; 2592 pytest passed, 37 skipped |
 | S172 | the previous closing run (2619 Jest, 2592 pytest) | `sprints/S172/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2634 Jest passed; 2595 pytest passed, 37 skipped |
 | S173 | the previous closing run (2634 Jest, 2595 pytest) | `sprints/S173/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2650 Jest passed; 2598 pytest passed, 37 skipped |
+| S174 | the previous closing run (2650 Jest, 2598 pytest) | `sprints/S174/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2651 Jest passed; 2658 pytest passed, 38 skipped |
 
 ## Open in this release
 - API-DOC-26 answers 201 with the export instead of 202 with a job, because the export is made in the request; the file has its own route (API-DOC-38). {blue}Suggested; KCHSL to confirm.{/blue}
@@ -59,6 +62,12 @@ S173 (built and closed 14 Dec 2026; see `sprints/S173/test-results/summary.md`).
 - The Excel file uses the workbook writer of the tables, which has no default style entry (a spreadsheet program may show a harmless warning); the files were read back by independent libraries (python-docx, openpyxl, python-pptx) and not yet opened in Word, Excel or PowerPoint themselves.
 - The Python step of the LLD is not built: the file is made in the request.
 - The 429 rate-limit answer cannot be tested yet.
+- The pack found one defect: a value for a blank of a template could hold control characters (for example a NUL); it is now refused with 422 naming the value (the template body already refused them). Fixed in this sprint, with a unit test.
+- A body above the size of the whole request (25 MB and a little more) is refused by the router before it is read, so the caller may see the connection closed instead of the 413 answer; a file between the file limit and that size gets the 413 answer and a refusal entry. This is the same on every upload route.
+- Six clean copies of one document made at once got six different numbers and six audit entries: no defect.
+- The 429 rate-limit answer cannot be tested yet.
+- The Python steps (BE-05 or BE-03) of the GEN stories are not built; converters and writers are stand-ins; AC-GEN-09 (background job) is not used; the audit chain is still one-at-a-time per tenant.
+- All GEN defaults are Suggested for KCHSL.
 
 ## Go / no-go
 Open until the release closes. The decision is the product owner's.

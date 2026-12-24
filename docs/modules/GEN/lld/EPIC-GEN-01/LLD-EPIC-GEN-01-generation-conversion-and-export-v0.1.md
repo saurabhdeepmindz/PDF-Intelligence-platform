@@ -420,3 +420,12 @@ Story US-GEN01-002 built the Office formats of the export (no new contract; API-
 | generation/docx-writer, xlsx-writer, pptx-writer | Word tables, Excel sheets, PowerPoint slides | AC-GEN-06, AC-GEN-07 |
 | generation/export-content | Tables and pictures of the document for the Office formats | AC-GEN-07, AC-GEN-08 |
 | services/export-structured-output | Gives the list unconverted and the status | AC-GEN-08, AC-GEN-09 |
+
+### 6.6 Release R69, Sprint S174; 14 Dec 2026
+
+Story US-GEN01-006 added the security pack of the epic.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| tests/security/gen | Security pack of the six routes of the epic | AC-SEC-GEN-01, AC-SEC-GEN-02, AC-SEC-GEN-03, AC-SEC-GEN-04 |
+| generation/template/template-model.ts (fillRows) | A value for a blank that holds control characters is refused (a line break and a tab stay allowed) | AC-SEC-GEN-02 |

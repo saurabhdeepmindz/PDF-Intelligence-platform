@@ -95,6 +95,7 @@ export function fillRows(names: string[], rows: Array<Record<string, unknown>>, 
       else if (!kindOk) problems.push({ field: prefix + n, problem: 'must be text, a number or true or false' });
       else if (String(v).trim() === '') problems.push({ field: prefix + n, problem: 'is missing' });
       else if (String(v).length > MAX_VALUE_CHARS) problems.push({ field: prefix + n, problem: `is longer than ${MAX_VALUE_CHARS} characters` });
+      else if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(String(v))) problems.push({ field: prefix + n, problem: 'must not hold control characters' });
       else out[n] = String(v);
     }
     values.push(out);
