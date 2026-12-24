@@ -105,3 +105,76 @@ def test_TC_PUB01_001_S01_other_tenants_unknown_ids_roles_bad_bodies_and_no_sign
     assert api.as_tenant(b, "GET", f"{REVIEWS}/{d}").status_code == 404
     assert unpublish(api, a, d).json()["data"]["status"] == "unpublished"
     assert events(api, a, "publication.published") == []
+
+
+def audience(api, t, d, body=None, get=False):
+    return api.as_tenant(t, "GET" if get else "PUT", f"{REVIEWS}/{d}/audience", None if get else body)
+
+
+def test_TC_PUB01_002_C01_a_document_never_given_an_audience_is_open_to_all_users(api):
+    t = api.make_tenant()["id"]
+    d, _ = approved(api, t)
+    r = audience(api, t, d, get=True)
+    assert r.status_code == 200, r.text
+    a = r.json()["data"]
+    assert a["id"] == d and a["document_id"] == d and a["mode"] == "all" and a["roles"] == [] and a["groups"] == []
+    assert a["set_by"] is None and a["set_at"] is None and a["published"] is False and a["changed"] is False
+
+
+def test_TC_PUB01_002_C02_chosen_roles_and_groups_are_set_read_back_and_recorded_without_the_names(api):
+    t = api.make_tenant()["id"]
+    d, _ = approved(api, t)
+    r = audience(api, t, d, {"mode": "selected", "roles": ["Clinician", "Auditor"], "groups": ["ward-7"]})
+    assert r.status_code == 200, r.text
+    a = r.json()["data"]
+    assert a["mode"] == "selected" and a["roles"] == ["Clinician", "Auditor"] and a["groups"] == ["ward-7"] and a["changed"] is True and a["set_by"] and a["set_at"]
+    got = audience(api, t, d, get=True).json()["data"]
+    assert got["mode"] == "selected" and got["roles"] == ["Clinician", "Auditor"] and got["set_at"] == a["set_at"] and got["changed"] is False
+    rows = events(api, t, "publication.audience_set")
+    assert len(rows) == 1 and rows[0]["detail"]["roles"] == 2 and rows[0]["detail"]["groups"] == 1 and "Clinician" not in str(rows) and "ward-7" not in str(rows)
+
+
+def test_TC_PUB01_002_C03_a_change_counts_at_once_and_a_repeat_changes_nothing(api):
+    t = api.make_tenant()["id"]
+    d, _ = approved(api, t)
+    audience(api, t, d, {"mode": "selected", "roles": ["A"]})
+    again = audience(api, t, d, {"mode": "selected", "roles": ["A"]}).json()["data"]
+    assert again["changed"] is False
+    assert audience(api, t, d, {"mode": "selected", "roles": ["A", "B"]}).json()["data"]["changed"] is True
+    assert audience(api, t, d, get=True).json()["data"]["roles"] == ["A", "B"]
+    assert audience(api, t, d, {"mode": "all"}).json()["data"]["roles"] == []
+    assert audience(api, t, d, get=True).json()["data"]["mode"] == "all"
+    assert len(events(api, t, "publication.audience_set")) == 3
+
+
+def test_TC_PUB01_002_C04_the_audience_stays_when_the_document_is_published_and_taken_off(api):
+    t = api.make_tenant()["id"]
+    d, _ = approved(api, t)
+    audience(api, t, d, {"mode": "selected", "groups": ["ward-7"]})
+    assert publish(api, t, d).json()["data"]["status"] == "published"
+    a = audience(api, t, d, get=True).json()["data"]
+    assert a["published"] is True and a["groups"] == ["ward-7"]
+    assert unpublish(api, t, d).json()["data"]["status"] == "unpublished"
+    a = audience(api, t, d, get=True).json()["data"]
+    assert a["published"] is False and a["groups"] == ["ward-7"]
+    assert audience(api, t, d, {"mode": "all"}).json()["data"]["published"] is False
+
+
+def test_TC_PUB01_002_S01_other_tenants_unknown_ids_roles_and_hostile_bodies_change_nothing(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    d, _ = approved(api, a)
+    audience(api, a, d, {"mode": "selected", "roles": ["Keep"]})
+    for get in (True, False):
+        assert_error(audience(api, b, d, {"mode": "all"}, get=get), 404, "NOT_FOUND")
+        assert_error(audience(api, a, UNKNOWN_ID, {"mode": "all"}, get=get), 404, "NOT_FOUND")
+        assert_error(audience(api, a, "not-an-id", {"mode": "all"}, get=get), 404, "NOT_FOUND")
+        m = "GET" if get else "PUT"
+        assert_error(api.call(m, f"{REVIEWS}/{d}/audience", None, None if get else {"mode": "all"}), 401, "UNAUTHENTICATED")
+        assert_error(api.as_admin(m, f"{REVIEWS}/{d}/audience", None if get else {"mode": "all"}), 403, "PERMISSION_DENIED")
+    for bad in ({}, {"mode": "everyone"}, {"mode": "all", "roles": ["A"]}, {"mode": "selected"}, {"mode": "selected", "roles": []}, {"mode": "selected", "roles": "Admin"},
+                {"mode": "selected", "roles": ["<script>"]}, {"mode": "selected", "roles": ["x" * 101]}, {"mode": "selected", "roles": [str(i) for i in range(51)]},
+                {"mode": "all", "tenant_id": b}, {"mode": "all", "published": True}, [1]):
+        assert_error(audience(api, a, d, bad), 422, "VALIDATION_FAILED")
+    got = audience(api, a, d, get=True).json()["data"]
+    assert got["mode"] == "selected" and got["roles"] == ["Keep"]
+    assert audience(api, b, d, get=True).status_code == 404

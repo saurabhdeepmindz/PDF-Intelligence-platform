@@ -25,7 +25,7 @@
 import type { Caller } from '@pdf/tenancy';
 import { InMemoryPublications } from '../testing/in-memory-publications';
 import { PublishUnpublishService } from './publish-unpublish.service';
-import type { PublishableDocument } from './publish-unpublish.service';
+import type { PublishableDocument } from './publishing-access';
 
 const DOC = '11111111-1111-4111-8111-111111111111';
 const T1 = '22222222-2222-4222-8222-222222222222';

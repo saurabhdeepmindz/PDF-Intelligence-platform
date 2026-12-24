@@ -25,15 +25,9 @@
 import type { AuditPort, Caller } from '@pdf/tenancy';
 import type { PublicationRow, PublicationsRepository } from '../repositories/publish-unpublish';
 import { publicationRequest } from '../publication-request';
+import { ownDocument, refusing } from './publishing-access';
+import type { PublishableSource } from './publishing-access';
 
-/** The roles that may publish: the platform and tenant roles that work on the content (the right publish:publish is checked by the guard). */
-export const PUBLISH_ROLES: ReadonlySet<string> = new Set(['A1', 'A2', 'A4', 'A5', 'A6']);
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const RECORDED = new Set(['VALIDATION_FAILED', 'NOT_FOUND', 'NOT_APPROVED']);
-
-/** What the review of a document says about it (the module of the review gives it through this port). */
-export interface PublishableDocument { documentId: string; version: number; revision: number; status: string }
-export interface PublishableSource { find(tenantId: string, documentId: string): Promise<PublishableDocument | undefined> }
 export interface PublicationAnswer { documentId: string; status: 'published' | 'unpublished'; version: number | null; revision: number | null; note: string | null; publishedBy: string | null; publishedAt: Date | null; unpublishedBy: string | null; unpublishedAt: Date | null; changed: boolean }
 
 const answerOf = (r: PublicationRow, changed: boolean): PublicationAnswer => ({ documentId: r.documentId, status: r.status, version: r.version, revision: r.revision, note: r.note, publishedBy: r.publishedBy, publishedAt: r.publishedAt, unpublishedBy: r.unpublishedBy, unpublishedAt: r.unpublishedAt, changed });
@@ -61,8 +55,8 @@ export class PublishUnpublishService {
 
   /** @contract API-REV-09 @ac AC-PUB-01, AC-PUB-03, AC-PUB-04, AC-PUB-05 */
   async publishDocument(caller: Caller, params: unknown, input: unknown): Promise<PublicationAnswer> {
-    return this.refusing(caller, async () => {
-      const doc = await this.own(caller, params);
+    return refusing(this.audit, caller, async () => {
+      const doc = await ownDocument(this.source, caller, params);
       const q = publicationRequest(input);
       if (Array.isArray(q)) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: q });
       if (doc.status !== 'approved') throw Object.assign(new Error('NOT_APPROVED'), { hint: 'Only a review that has completed all its approvals can be published.' });
@@ -78,8 +72,8 @@ export class PublishUnpublishService {
 
   /** @contract API-REV-10 @ac AC-PUB-02, AC-PUB-04 */
   async unpublishDocument(caller: Caller, params: unknown, input: unknown): Promise<PublicationAnswer> {
-    return this.refusing(caller, async () => {
-      const doc = await this.own(caller, params);
+    return refusing(this.audit, caller, async () => {
+      const doc = await ownDocument(this.source, caller, params);
       const q = publicationRequest(input);
       if (Array.isArray(q)) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: q });
       const had = await this.publications.find(caller.tenantId, doc.documentId);
@@ -89,24 +83,5 @@ export class PublishUnpublishService {
       await this.audit.write({ actorId: caller.userId, action: 'publication.unpublished', tenantId: caller.tenantId, result: 'success', targetId: doc.documentId, detail: { version: had.version, revision: had.revision, note_length: (q.note ?? '').length } });
       return answerOf(row, true);
     });
-  }
-
-  /** The document of the path (the identifier of the review is the one of the document) when it is the caller's own and has a review; anything else is not found. */
-  private async own(caller: Caller, params: unknown): Promise<PublishableDocument> {
-    const id = (params as Record<string, unknown> | undefined)?.review_id;
-    const doc = typeof id === 'string' && UUID.test(id) ? await this.source.find(caller.tenantId, id.toLowerCase()) : undefined;
-    if (!doc) throw new Error('NOT_FOUND');
-    return doc;
-  }
-
-  private async refusing<T>(caller: Caller, run: () => Promise<T>): Promise<T> {
-    if (!PUBLISH_ROLES.has(caller.role)) throw new Error('FORBIDDEN');
-    try {
-      return await run();
-    } catch (e) {
-      const code = (e as Error).message;
-      if (RECORDED.has(code)) await this.audit.write({ actorId: caller.userId, action: 'publication.refused', tenantId: caller.tenantId, result: 'refused', detail: { code } });
-      throw e;
-    }
   }
 }

@@ -22,10 +22,12 @@
  */
 
 
-export type PublishingTarget = 'publishDocument' | 'unpublishDocument';
+export type PublishingTarget = 'publishDocument' | 'unpublishDocument' | 'getAudience' | 'setAudience';
 const ID = '([^/]+)';
 
 export const PUBLISHING_ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: PublishingTarget; param?: string }> = [
   { method: 'POST', pattern: new RegExp(`^/api/v1/reviews/${ID}/publish$`), target: 'publishDocument', param: 'review_id' },
   { method: 'POST', pattern: new RegExp(`^/api/v1/reviews/${ID}/unpublish$`), target: 'unpublishDocument', param: 'review_id' },
+  { method: 'GET', pattern: new RegExp(`^/api/v1/reviews/${ID}/audience$`), target: 'getAudience', param: 'review_id' },
+  { method: 'PUT', pattern: new RegExp(`^/api/v1/reviews/${ID}/audience$`), target: 'setAudience', param: 'review_id' },
 ];

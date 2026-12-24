@@ -10,12 +10,12 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 10) |
 | User stories in the plan | 263 |
-| User stories built | 167 |
-| User stories pending | 96 |
+| User stories built | 168 |
+| User stories pending | 95 |
 | Releases cut so far | 68 (R1 to R68) |
-| Sprints built so far | 159 (S01 to S160) |
+| Sprints built so far | 160 (S01 to S161) |
 | Stories per release so far | 2.5 |
-| Releases still to come (estimate) | about 40 at the same pace |
+| Releases still to come (estimate) | about 39 at the same pace |
 
 The estimate is stories pending divided by the pace so far. It is a guide, not a plan: security packs and client screens (built last) change the pace. Two sprints make a release.
 
@@ -44,7 +44,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 19 | SRC | 7 | 7 | 0 | 100% (Complete) | R60 to R63 | - |
 | 20 | CMP | 6 | 6 | 0 | 100% (Complete) | R63 to R65 | - |
 | 21 | REV | 9 | 9 | 0 | 100% (Complete) | R65 to R67 | - |
-| 22 | PUB | 9 | 1 | 8 | 11% (In progress) | R68 to R68 | US-PUB01-002 Audience & access rules: server rules |
+| 22 | PUB | 9 | 2 | 7 | 22% (In progress) | R68 to R68 | US-PUB01-003 Structured document viewer component: platform rules |
 | 23 | GEN | 6 | 0 | 6 | 0% (Not started) | - | US-GEN01-001 Export structured output: server rules |
 | 24 | RDX | 7 | 0 | 7 | 0% (Not started) | - | US-RDX01-001 PII / sensitive data detection: server rules |
 | 25 | FBK | 13 | 0 | 13 | 0% (Not started) | - | US-FBK01-002 Anchored feedback: server rules |
@@ -122,7 +122,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R65 | S150, S151, S152 | US-CMP01-006; US-REV01-001; US-REV01-002 |
 | R66 | S153, S154, S155, S156 | US-REV01-003; US-REV01-004; US-REV01-005; US-REV01-006 |
 | R67 | S157, S158, S159 | US-REV01-007; US-REV01-008; US-REV01-009 |
-| R68 | S160 | US-PUB01-001 |
+| R68 | S160, S161 | US-PUB01-001; US-PUB01-002 |
 
 ## 4. User stories still to build
 
@@ -226,11 +226,10 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 |---|---|---|
 | US-OCR01-001 | Engines and Storage screen | FE |
 
-### PUB (8 pending)
+### PUB (7 pending)
 
 | Story | Name | Kind |
 |---|---|---|
-| US-PUB01-002 | Audience & access rules: server rules | BE |
 | US-PUB01-003 | Structured document viewer component: platform rules | BE |
 | US-PUB01-004 | Original PDF viewer component: platform rules | BE |
 | US-PUB01-005 | Theming & white-labelling: platform rules | BE |

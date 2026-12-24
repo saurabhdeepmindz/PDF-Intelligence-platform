@@ -11,8 +11,17 @@
  *
  * @status  skeleton
  */
-export { PublishUnpublishService, PUBLISH_ROLES } from './services/publish-unpublish.service';
-export type { PublishableDocument, PublishableSource, PublicationAnswer } from './services/publish-unpublish.service';
+export { PublishUnpublishService } from './services/publish-unpublish.service';
+export type { PublicationAnswer } from './services/publish-unpublish.service';
+export { PUBLISH_ROLES } from './services/publishing-access';
+export type { PublishableDocument, PublishableSource } from './services/publishing-access';
+export { AudienceAccessRulesService } from './services/audience-access-rules.service';
+export type { AudienceAnswer } from './services/audience-access-rules.service';
+export { PrismaAudienceRepository } from './repositories/audience-access-rules';
+export type { AudienceRow, AudienceRepository } from './repositories/audience-access-rules';
+export { mayRead, EVERYONE } from './audience-policy';
+export type { Audience, Reader } from './audience-policy';
+export { InMemoryAudience } from './testing/in-memory-audience';
 export { PrismaPublicationsRepository } from './repositories/publish-unpublish';
 export type { PublicationRow, PublicationStatus, PublicationsRepository } from './repositories/publish-unpublish';
 export { InMemoryPublications } from './testing/in-memory-publications';

@@ -10952,7 +10952,7 @@
           "Review and publishing"
         ],
         "summary": "Read who may see the published document",
-        "description": "In plain words: read who may see the published document. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "In plain words: read who may see the published document. READ THE AUDIENCE (S161): who may see the document once it is published. review_id is the document identifier; an identifier that is not the caller's own is NOT_FOUND. Answers 200 with {id, document_id, mode, roles, groups, set_by, set_at, published, changed}: mode is all (every user of the consuming application) or selected (only readers who hold one of the roles or belong to one of the groups); a document whose audience was never set is all users. The audience is kept apart from the publication: it can be set before the document is published and stays when a newer version replaces the old one or the document is taken off. The right publish:publish is needed.",
         "x-contract-id": "API-REV-11",
         "x-frd": [
           "FR-099"
@@ -11007,7 +11007,7 @@
           "Review and publishing"
         ],
         "summary": "Set who may see the published document",
-        "description": "In plain words: set who may see the published document. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "In plain words: set who may see the published document. SET THE AUDIENCE (S161): body {mode, roles, groups}. mode is all or selected (required). For selected give roles and/or groups, at least one name in all; for all give no names. A name is the name the consuming application uses for a role or group: 1 to 100 characters, letters, digits, spaces and . _ : / @ -, up to 50 names in each list, repeats are dropped, names are compared exactly (case counts). Any other field is 422. The audience counts for the next request: the platform reads it again every time a document is opened, not only when it is listed. A repeat of the same audience, in any order of names, changes nothing and answers changed false. Answers 200 with the same shape as the read. The right publish:publish is needed. The audit trail records who, the mode and how many roles and groups, never the names.",
         "x-contract-id": "API-REV-12",
         "x-frd": [
           "FR-099"

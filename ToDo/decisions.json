@@ -4662,6 +4662,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-334",
+   "kind": "decision",
+   "title": "S161 = US-PUB01-002: names compared exactly, all users until set, and a selected audience needing at least one name stay Suggested",
+   "detail": "KCHSL to say how the host application writes its roles and groups and whether a document must be closed to everyone until an audience is chosen",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "PUB",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

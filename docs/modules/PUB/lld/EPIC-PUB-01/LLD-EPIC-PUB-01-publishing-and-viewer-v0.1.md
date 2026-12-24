@@ -60,7 +60,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | Story | Reads | Writes | Note |
 |---|---|---|---|
 | US-PUB01-001 | `document_reviews` (status and revision, read only), `document_publications` | `document_publications` | One row for each document, so one published version at a time; every row carries the tenant identifier |
-| US-PUB01-002 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
+| US-PUB01-002 | `document_publications` (audience columns) | `document_publications` (audience columns) | Same record as the publication, so the audience survives a newer version; every row carries the tenant identifier |
 | US-PUB01-003 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-PUB01-004 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-PUB01-005 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
@@ -448,3 +448,15 @@ Story US-PUB01-001 built publish and unpublish.
 | services/publish-unpublish.service | Publishes only an approved review, one version at a time, records who and when, repeats change nothing | AC-PUB-01, AC-PUB-02, AC-PUB-03, AC-PUB-04, AC-PUB-05 |
 | repositories/publish-unpublish | Table document_publications, one row for each document | AC-PUB-05 |
 | http/publishing-routes | POST publish and unpublish | AC-PUB-01, AC-PUB-02 |
+
+### 6.2.1 Release R68, Sprint S161; 14 Dec 2026
+
+Story US-PUB01-002 built the audience.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| audience-request | Reads the body: all users, or chosen roles and groups | AC-PUB-06, AC-PUB-07, AC-SEC-PUB-02 |
+| audience-policy | Decides whether a reader is in the audience | AC-PUB-08 |
+| services/audience-access-rules.service | Reads and sets the audience; mayOpen checks it at every opening | AC-PUB-06, AC-PUB-07, AC-PUB-08, AC-PUB-09 |
+| services/publishing-access | Roles, the document of the path and the record of a refusal, shared with publish | AC-SEC-PUB-01, AC-SEC-PUB-04 |
+| repositories/audience-access-rules | Audience columns of document_publications | AC-PUB-09 |
