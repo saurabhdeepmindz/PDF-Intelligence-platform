@@ -445,6 +445,62 @@
    ],
    "notes": "Contract draft v1.0.0-draft.1; release R1 (S166).",
    "internal": true
+  },
+  {
+   "id": "API-REV-15",
+   "method": "GET",
+   "path": "/api/v1/published/{document_id}/file",
+   "purpose": "Download the original file of a published document",
+   "owner": "US-PUB01-004",
+   "request": [
+    [
+     "document_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "reader_roles",
+     "string (query)",
+     "No",
+     "Roles of the reader, names joined by commas (up to 50 names)."
+    ],
+    [
+     "reader_groups",
+     "string (query)",
+     "No",
+     "Groups of the reader, names joined by commas (up to 50 names)."
+    ]
+   ],
+   "response": "200 OK. Body: the original PDF file (application/pdf) as an attachment; no envelope.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1 (S167).",
+   "internal": true
   }
  ],
  "stories": [
@@ -844,7 +900,9 @@
    "wf_steps": "W14 server-side steps",
    "screens": [],
    "pictures": [],
-   "owns": [],
+   "owns": [
+    "API-REV-15"
+   ],
    "uses": [],
    "platform": true,
    "goal": "As a content reviewer / publisher, I want the platform to provide original PDF viewer component (VIEW-04), so that the platform will provide an embeddable viewer for the original PDF with zoom, search and page navigation (VIEW-04).",

@@ -422,3 +422,62 @@ def test_TC_PUB01_003_S01_other_tenants_unknown_ids_no_sign_in_and_hostile_queri
     for q in ("tenant_id=" + b, "role=A1", "reader_roles=%3Cscript%3E", "reader_roles=A,,B", "reader_groups=" + ",".join(f"g{i}" for i in range(51)), "reader_roles=" + "a" * 101):
         assert_error(read(api, a, d, q), 422, "VALIDATION_FAILED")
     assert read(api, a, d).status_code == 200
+
+
+def fetch_file(api, t, d, query="", anon=False):
+    path = f"{PUBLISHED}/{d}/file" + (f"?{query}" if query else "")
+    return api.call("GET", path) if anon else api.as_tenant(t, "GET", path)
+
+
+def test_TC_PUB01_004_C01_the_original_pdf_is_downloaded_as_a_file_and_each_download_is_recorded(api):
+    t = api.make_tenant()["id"]
+    d, _ = approved(api, t)
+    assert_error(fetch_file(api, t, d), 404, "NOT_FOUND")
+    publish(api, t, d)
+    r = fetch_file(api, t, d)
+    assert r.status_code == 200, r.text[:200]
+    assert r.content.startswith(b"%PDF") and r.headers["Content-Type"] == "application/pdf"
+    assert r.headers["Content-Disposition"].startswith("attachment; filename=") and r.headers["X-Content-Type-Options"] == "nosniff"
+    assert int(r.headers["Content-Length"]) == len(r.content)
+    fetch_file(api, t, d)
+    got = events(api, t, "publication.downloaded")
+    assert len(got) == 2 and all(e["result"] == "success" and e["target_id"] == d and e["detail"]["bytes"] == len(r.content) for e in got)
+
+
+def test_TC_PUB01_004_C02_a_blocked_download_is_refused_by_the_platform_and_allowed_again_at_once(api):
+    t = api.make_tenant()["id"]
+    d, _ = approved(api, t)
+    publish(api, t, d)
+    controls(api, t, d, {"download": False})
+    r = fetch_file(api, t, d)
+    assert_error(r, 403, "FORBIDDEN")
+    assert not r.content.startswith(b"%PDF")
+    assert read(api, t, d).status_code == 200
+    assert len(events(api, t, "publication.download_refused")) == 1 and not events(api, t, "publication.downloaded")
+    controls(api, t, d, {"download": True})
+    assert fetch_file(api, t, d).status_code == 200
+
+
+def test_TC_PUB01_004_C03_the_file_follows_publication_and_audience(api):
+    t = api.make_tenant()["id"]
+    d, _ = approved(api, t)
+    publish(api, t, d)
+    audience(api, t, d, {"mode": "selected", "roles": ["Doctor"], "groups": []})
+    assert_error(fetch_file(api, t, d), 403, "FORBIDDEN")
+    assert fetch_file(api, t, d, "reader_roles=Doctor").status_code == 200
+    unpublish(api, t, d)
+    assert_error(fetch_file(api, t, d, "reader_roles=Doctor"), 404, "NOT_FOUND")
+
+
+def test_TC_PUB01_004_S01_other_tenants_unknown_ids_no_sign_in_and_hostile_queries_give_nothing(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    d, _ = approved(api, a)
+    publish(api, a, d)
+    assert_error(fetch_file(api, b, d), 404, "NOT_FOUND")
+    for bad in (UNKNOWN_ID, "not-an-id", "..%2F..%2Fetc%2Fpasswd", "%00"):
+        assert_error(fetch_file(api, a, bad), 404, "NOT_FOUND")
+    assert_error(fetch_file(api, a, d, anon=True), 401, "UNAUTHENTICATED")
+    for q in ("tenant_id=" + b, "reader_roles=%3Cscript%3E", "reader_roles=A,,B", "format=zip"):
+        assert_error(fetch_file(api, a, d, q), 422, "VALIDATION_FAILED")
+    assert not events(api, a, "publication.downloaded")
+    assert fetch_file(api, a, d).status_code == 200

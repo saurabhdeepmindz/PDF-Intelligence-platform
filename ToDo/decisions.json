@@ -4746,6 +4746,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-340",
+   "kind": "decision",
+   "title": "S167 = US-PUB01-004: a blocked download answers 403, each download is recorded, and only the stored original is offered stay Suggested",
+   "detail": "KCHSL to confirm the answer for a blocked download and whether a repaired copy may be offered",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "PUB",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

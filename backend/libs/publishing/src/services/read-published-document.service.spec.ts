@@ -25,6 +25,7 @@
 import type { Caller } from '@pdf/tenancy';
 import type { PublicationRow } from '../repositories/publish-unpublish';
 import type { ScheduleRow } from '../repositories/scheduled-publishing-expiry';
+import { PublishedGate } from './published-gate';
 import { ReadPublishedDocumentService } from './read-published-document.service';
 import type { ApprovedContent } from './read-published-document.service';
 
@@ -46,14 +47,16 @@ function setup() {
     content: { status: 'approved', version: 2, revision: 5, title: 'Bye-laws', nodes: [{ id: 'n1', parentId: null, level: 1, order: 1, number: '1', title: 'Scope', text: 'All members.', page: 1 }] } as ApprovedContent | undefined,
     allowed: true, controls: { download: true, print: false, copy: true }, asked: [] as unknown[],
   };
-  const svc = new ReadPublishedDocumentService(
+  const gate = new PublishedGate(
     { find: async (t: string, id: string) => (t === T1 && id === DOC ? (state.publication as PublicationRow | undefined) : undefined), save: async () => undefined },
     { find: async (t: string, id: string) => (t === T1 && id === DOC ? (state.schedule as ScheduleRow | undefined) : undefined) } as never,
-    { find: async (t: string, id: string) => (t === T1 && id === DOC ? state.content : undefined) },
     { mayOpen: async (...a: unknown[]) => { state.asked.push(a); return state.allowed; } },
-    { of: async () => state.controls },
-    { of: async () => ({ textColour: '#1A1A1A', backgroundColour: '#FFFFFF', font: 'serif', logoUrl: '', productName: 'PDF Intelligence', mainColour: '#00646B' }) },
     audit, () => NOW);
+  const svc = new ReadPublishedDocumentService(
+    gate,
+    { find: async (t: string, id: string) => (t === T1 && id === DOC ? state.content : undefined) },
+    { of: async () => state.controls },
+    { of: async () => ({ textColour: '#1A1A1A', backgroundColour: '#FFFFFF', font: 'serif', logoUrl: '', productName: 'PDF Intelligence', mainColour: '#00646B' }) });
   return { svc, state, written };
 }
 

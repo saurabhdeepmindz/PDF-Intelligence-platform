@@ -14,6 +14,7 @@ Publishing of documents (module 22 PUB, epic EPIC-PUB-01): publish an approved r
 | US-PUB01-006 Download and export controls: server rules (API-REV-16, API-REV-17 (new)) | ST-PUB01-006-BE-01, ST-PUB01-006-BE-02, ST-PUB01-006-BE-03, ST-PUB01-006-BE-04, ST-PUB01-006-BE-05 | S164 |
 | US-PUB01-005 Theme of the viewer: tenant settings (API-TEN-10, API-TEN-04 (settings extended); viewer read follows (API-REV-14)) | ST-PUB01-005-BE-01, ST-PUB01-005-BE-02 | S165 |
 | US-PUB01-003 Read a published document: server rules (API-REV-14 (new)) | ST-PUB01-003-BE-01, ST-PUB01-003-BE-02 | S166 |
+| US-PUB01-004 Original file of a published document: server rules (API-REV-15 (new)) | ST-PUB01-004-BE-01, ST-PUB01-004-BE-02 | S167 |
 
 Next: US-PUB01-002 (audience and access rules, API-REV-11, API-REV-12).
 
@@ -25,6 +26,7 @@ S163 (built and closed 14 Dec 2026; see `sprints/S163/test-results/summary.md`).
 S164 (built and closed 14 Dec 2026; see `sprints/S164/test-results/summary.md`).
 S165 (built and closed 14 Dec 2026; see `sprints/S165/test-results/summary.md`).
 S166 (built and closed 14 Dec 2026; see `sprints/S166/test-results/summary.md`).
+S167 (built and closed 14 Dec 2026; see `sprints/S167/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
@@ -36,6 +38,7 @@ S166 (built and closed 14 Dec 2026; see `sprints/S166/test-results/summary.md`).
 | S164 | the previous closing run (2490 Jest, 2469 pytest) | `sprints/S164/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2501 Jest passed; 2473 pytest passed, 36 skipped |
 | S165 | the previous closing run (2501 Jest, 2473 pytest) | `sprints/S165/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2512 Jest passed; 2475 pytest passed, 36 skipped |
 | S166 | the previous closing run (2512 Jest, 2475 pytest) | `sprints/S166/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2526 Jest passed; 2480 pytest passed, 36 skipped |
+| S167 | the previous closing run (2526 Jest, 2480 pytest) | `sprints/S167/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2536 Jest passed; 2484 pytest passed, 36 skipped |
 
 ## Open in this release
 - All PUB defaults are Suggested for KCHSL: the right publish:publish (Publisher role), a note of up to 500 characters, a repeat answers 200 with changed false, a newer version replaces the published one.
@@ -61,6 +64,9 @@ S166 (built and closed 14 Dec 2026; see `sprints/S166/test-results/summary.md`).
 - The 429 rate-limit answer is not wired into the test stack.
 - The reader roles and groups are sent in the request by the consuming application; the platform does not know them itself. {blue}Suggested; KCHSL to confirm.{/blue}
 - Every successful read is not written to the audit trail (only refusals), to keep the trail small; the download of the original file will be recorded (next sprint).
+- The 429 rate-limit answer is not wired into the test stack.
+- The file is sent from the stored original; a repaired copy is not offered here. {blue}Suggested; KCHSL to confirm.{/blue}
+- Print and copy are enforced by the viewer (client-side stream) using the controls the read returns; the platform can only enforce download.
 - The 429 rate-limit answer is not wired into the test stack.
 
 ## Go / no-go

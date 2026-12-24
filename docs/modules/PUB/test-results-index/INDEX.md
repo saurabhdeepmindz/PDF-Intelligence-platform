@@ -11,3 +11,4 @@ Map only; the results live with the sprint and the release. One row per story: r
 | R68 | S164 | US-PUB01-006 | [Sprint S164 summary, 14 Dec 2026](../../../releases/R68/sprints/S164/test-results/summary.md) |
 | R68 | S165 | US-PUB01-005 | [Sprint S165 summary, 14 Dec 2026](../../../releases/R68/sprints/S165/test-results/summary.md) |
 | R68 | S166 | US-PUB01-003 | [Sprint S166 summary, 14 Dec 2026](../../../releases/R68/sprints/S166/test-results/summary.md) |
+| R68 | S167 | US-PUB01-004 | [Sprint S167 summary, 14 Dec 2026](../../../releases/R68/sprints/S167/test-results/summary.md) |

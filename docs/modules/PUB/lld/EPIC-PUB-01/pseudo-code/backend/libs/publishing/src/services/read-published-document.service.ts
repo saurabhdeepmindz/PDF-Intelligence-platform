@@ -22,14 +22,10 @@
  */
 
 
-import type { AuditPort, Caller } from '@pdf/tenancy';
-import type { PublicationsRepository } from '../repositories/publish-unpublish';
-import type { ScheduleRepository } from '../repositories/scheduled-publishing-expiry';
+import type { Caller } from '@pdf/tenancy';
 import type { Controls } from '../repositories/download-export-controls';
-import type { Reader } from '../audience-policy';
-import { viewerQuery } from '../viewer-query';
+import type { PublishedGate } from './published-gate';
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** One section of a published document. `page` is the page of the original file it comes from, or null. */
 export interface ViewerNode { id: string; parentId: string | null; level: number; order: number; number: string | null; title: string | null; text: string; page: number | null }
 /** The approved content of a document (the module of the review gives it through this port). */
@@ -55,41 +51,17 @@ export interface PublishedAnswer { documentId: string; title: string; version: n
  */
 export class ReadPublishedDocumentService {
   constructor(
-    private readonly publications: PublicationsRepository,
-    private readonly schedules: ScheduleRepository,
+    private readonly gate: PublishedGate,
     private readonly content: PublishedContent,
-    private readonly audiences: { mayOpen(tenantId: string, documentId: string, reader: Reader): Promise<boolean> },
     private readonly controls: { of(tenantId: string, documentId: string): Promise<Controls> },
     private readonly theme: ThemeSource,
-    private readonly audit: AuditPort,
-    private readonly now: () => Date = () => new Date(),
   ) {}
 
   /** @contract API-REV-14 @ac AC-PUB-10, AC-PUB-11, AC-PUB-12, AC-PUB-13, AC-PUB-14 */
   async readPublished(caller: Caller, params: unknown, query: unknown): Promise<PublishedAnswer> {
-    if (!caller.tenantId) throw new Error('FORBIDDEN');
-    const id = (params as Record<string, unknown> | undefined)?.document_id;
-    if (typeof id !== 'string' || !UUID.test(id)) throw new Error('NOT_FOUND');
-    const documentId = id.toLowerCase();
-    const reader = viewerQuery(query);
-    if (Array.isArray(reader)) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: reader });
-    const live = await this.live(caller.tenantId, documentId);
-    if (!live) throw new Error('NOT_FOUND');
-    if (!(await this.audiences.mayOpen(caller.tenantId, documentId, reader))) {
-      await this.audit.write({ actorId: caller.userId, action: 'publication.read_refused', tenantId: caller.tenantId, result: 'refused', targetId: documentId, detail: { code: 'FORBIDDEN', roles: reader.roles.length, groups: reader.groups.length } });
-      throw new Error('FORBIDDEN');
-    }
-    const found = await this.content.find(caller.tenantId, documentId);
+    const live = await this.gate.open(caller, params, query, 'publication.read_refused');
+    const found = await this.content.find(caller.tenantId, live.documentId);
     if (!found || found.status !== 'approved' || found.version !== live.version || found.revision !== live.revision) throw new Error('NOT_FOUND');
-    return { documentId, title: found.title, version: found.version, revision: found.revision, publishedAt: live.publishedAt, nodes: found.nodes, controls: await this.controls.of(caller.tenantId, documentId), theme: await this.theme.of(caller.tenantId) };
-  }
-
-  /** The publication when the document is published now: status published and the expiry moment, if any, not yet reached (an expiry is honoured even before the scheduled job has marked it). */
-  private async live(tenantId: string, documentId: string): Promise<{ version: number; revision: number; publishedAt: Date | null } | undefined> {
-    const p = await this.publications.find(tenantId, documentId);
-    if (!p || p.status !== 'published' || p.version === null || p.revision === null) return undefined;
-    const s = await this.schedules.find(tenantId, documentId);
-    if (s?.expireAt && s.expireAt.getTime() <= this.now().getTime()) return undefined;
-    return { version: p.version, revision: p.revision, publishedAt: p.publishedAt };
+    return { documentId: live.documentId, title: found.title, version: found.version, revision: found.revision, publishedAt: live.publishedAt, nodes: found.nodes, controls: await this.controls.of(caller.tenantId, live.documentId), theme: await this.theme.of(caller.tenantId) };
   }
 }

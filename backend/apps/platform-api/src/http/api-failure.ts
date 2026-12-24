@@ -33,7 +33,8 @@ export interface ApiCall {
   clientAddress?: string;
   requestId: string;
 }
-export interface ApiAnswer { status: number; body: unknown }
+/** An answer is JSON, or (when `file` is set) a file: the router sends the bytes with the type and a download name, never as a page. */
+export interface ApiAnswer { status: number; body: unknown; file?: { contentType: string; name: string; bytes: Buffer } }
 
 const KNOWN: Record<string, { status: number; code: string; message: string; field?: { name: string; message: string } }> = {
   NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'The tenant was not found.' },
@@ -44,6 +45,7 @@ const KNOWN: Record<string, { status: number; code: string; message: string; fie
   REVIEW_CHANGED: { status: 409, code: 'CONFLICT', message: 'Someone else changed this review since you read it.' },
   REVIEW_CLAIMED: { status: 409, code: 'CONFLICT', message: 'Another reviewer holds this item.' },
   PUBLICATION_CHANGED: { status: 409, code: 'CONFLICT', message: 'The publication was changed by someone else. Read it again.' },
+  DOWNLOAD_BLOCKED: { status: 403, code: 'FORBIDDEN', message: 'The publisher has blocked download of this document.' },
   NOT_APPROVED: { status: 409, code: 'CONFLICT', message: 'The review has not completed all its approvals, so the document cannot be published.' },
   REVIEW_CLOSED: { status: 409, code: 'CONFLICT', message: 'The review is approved and can no longer be changed.' },
   UNDO_BLOCKED: { status: 409, code: 'CONFLICT', message: 'This change cannot be undone.' },

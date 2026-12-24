@@ -2427,6 +2427,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-292 | Suggested | {blue}S123 = US-RCH01-007: annotations are given on the fields route, marked text as whole blocks, source always 'file'{/blue} | Product owner |
 | DEC-338 | Suggested | {blue}S165 = US-PUB01-005: viewer defaults (#1A1A1A on #FFFFFF, system font), font list, https logo and the 4.5 to 1 contrast limit stay Suggested{/blue} | Product owner |
 | DEC-339 | Suggested | {blue}S166 = US-PUB01-003: reader roles and groups come in the request, the right documents:read, and a successful read is not recorded (only refusals) stay Suggested{/blue} | Product owner |
+| DEC-340 | Suggested | {blue}S167 = US-PUB01-004: a blocked download answers 403, each download is recorded, and only the stored original is offered stay Suggested{/blue} | Product owner |
 | DEC-128 | Pending | Real token signing and the guard check of a token; signed requests; rate limit and lock after repeated failed key attempts | Product owner |
 | DEC-131 | Pending | Real ending of sessions after a role change and making of users (federation story) are stand-ins in test mode; correction: application key endpoints API-ACC-09 to 12 belong to epic DEV-01, not US-IDN01-009 | Product owner |
 | DEC-134 | Pending | Permissions on collections, documents, versions and sections, narrowing and widening, and search and export respecting them (AC-IDN-09 to 11, and who can reach an item and why) wait for the document module | Product owner |

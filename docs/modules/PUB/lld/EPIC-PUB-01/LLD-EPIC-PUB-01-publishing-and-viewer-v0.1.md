@@ -62,7 +62,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | US-PUB01-001 | `document_reviews` (status and revision, read only), `document_publications` | `document_publications` | One row for each document, so one published version at a time; every row carries the tenant identifier |
 | US-PUB01-002 | `document_publications` (audience columns) | `document_publications` (audience columns) | Same record as the publication, so the audience survives a newer version; every row carries the tenant identifier |
 | US-PUB01-003 | No table of its own; reads the publication, schedule, audience and controls records and the approved review | Same | Every row carries the tenant identifier; every condition is read again for each request |
-| US-PUB01-004 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
+| US-PUB01-004 | No table of its own; reads the publication, audience and controls records and the stored file | Same | Every row carries the tenant identifier; the block and the publication are read again for each request |
 | US-PUB01-005 | No table of its own; four tenant settings keys (viewer_*) in `tenant_settings.limits` | Same | Every row carries the tenant identifier; the colours are checked for contrast on the saved result |
 | US-PUB01-006 | `document_publications` (controls columns) | `document_publications` (controls columns) | Same record as the publication; everything allowed until blocked; every row carries the tenant identifier |
 | US-PUB01-007 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
@@ -150,6 +150,7 @@ Contracts: owns API-REV-14 (added at S166, with the viewer routes); uses none. S
 | backend/apps/platform-api/src/controllers/publishing/read-published-document.controller.ts | `ReadPublishedDocumentController`: getPublished() | US-PUB01-003 | API-REV-14 | ST-PUB01-003-BE-01 |
 | backend/apps/platform-api/src/dtos/publishing/read-published-document.dto.ts | `ReadPublishedDocumentDto`: toPublished() | US-PUB01-003 | API-REV-14 | ST-PUB01-003-BE-01 |
 | backend/libs/publishing/src/viewer-query.ts | `viewerQuery()`: reads reader_roles and reader_groups, refuses anything else | US-PUB01-003 | API-REV-14 | ST-PUB01-003-BE-01 |
+| backend/libs/publishing/src/services/published-gate.ts | `PublishedGate`: open() - published now, not expired, reader in the audience (shared with API-REV-15) | US-PUB01-003 | API-REV-14, API-REV-15 | ST-PUB01-003-BE-02 |
 | backend/libs/publishing/src/services/read-published-document.service.ts | `ReadPublishedDocumentService`: readPublished() | US-PUB01-003 | API-REV-14 | ST-PUB01-003-BE-02 |
 
 | Method | Steps (control steps named) | Depends on |
@@ -173,14 +174,14 @@ sequenceDiagram
   R-->>O: result
 ```
 
-### 6.4 US-PUB01-004 - Original PDF viewer component: platform rules (Backend)
+### 6.4 US-PUB01-004 - Original PDF viewer component: server rules (Backend)
 
-Contracts: owns none; uses none. Screens: none.
+Contracts: owns API-REV-15 (added at S167, with the viewer routes); uses API-REV-17 (the download block). Screens: none.
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
-| backend/libs/publishing/src/services/original-pdf-viewer-component.rules.ts | `OriginalPDFViewerComponentRules`: one method per requirement of the story (see the steps table) | US-PUB01-004 | - | ST-PUB01-004-BE-01 |
-| backend/libs/publishing/src/policies/original-pdf-viewer-component.policy.ts | `OriginalPDFViewerComponentPolicy`: the decision of each rule, no I/O | US-PUB01-004 | - | ST-PUB01-004-BE-02 |
+| backend/apps/platform-api/src/controllers/publishing/download-published-file.controller.ts | `DownloadPublishedFileController`: getPublishedFile() | US-PUB01-004 | API-REV-15 | ST-PUB01-004-BE-01 |
+| backend/libs/publishing/src/services/download-published-file.service.ts | `DownloadPublishedFileService`: downloadFile() | US-PUB01-004 | API-REV-15 | ST-PUB01-004-BE-02 |
 
 | Method | Steps (control steps named) | Depends on |
 |---|---|---|
@@ -368,6 +369,7 @@ sequenceDiagram
 | API-REV-16 | getControls | GET /api/v1/reviews/{review_id}/controls | US-PUB01-006 | consuming applications and SDK |
 | API-REV-17 | setControls | PUT /api/v1/reviews/{review_id}/controls | US-PUB01-006 | consuming applications and SDK |
 | API-REV-14 | getPublishedDocument | GET /api/v1/published/{document_id} | US-PUB01-003 | consuming applications and SDK |
+| API-REV-15 | downloadPublishedFile | GET /api/v1/published/{document_id}/file | US-PUB01-004 | consuming applications and SDK |
 | API-REV-10 | unpublishDocument | POST /api/v1/reviews/{review_id}/unpublish | US-PUB01-001 | consuming applications and SDK |
 
 ## 7a. Security controls (OWASP control table)
@@ -523,3 +525,12 @@ Story US-PUB01-003 built the read of a published document (one new contract).
 |---|---|---|
 | viewer-query | Reads reader_roles and reader_groups, refuses anything else | AC-PUB-13, AC-SEC-PUB-02 |
 | services/read-published-document | Opens a document published now: expiry, audience, approved version, controls, theme | AC-PUB-10, AC-PUB-11, AC-PUB-12, AC-PUB-13, AC-PUB-14 |
+
+### 6.4.1 Release R68, Sprint S167; 14 Dec 2026
+
+Story US-PUB01-004 built the download of the original file (one new contract) and the shared gate.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| services/published-gate | Published now, not expired, reader in the audience; used by both reader routes | AC-PUB-15, AC-PUB-18 |
+| services/download-published-file | Refuses a blocked download, gives the file, records each download | AC-PUB-15, AC-PUB-16, AC-PUB-17 |

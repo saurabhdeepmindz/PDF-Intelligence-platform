@@ -39,3 +39,6 @@ export { InMemoryControls } from './testing/in-memory-controls';
 export { ReadPublishedDocumentService } from './services/read-published-document.service';
 export type { PublishedAnswer, PublishedContent, ApprovedContent, ViewerNode, ViewerTheme, ThemeSource } from './services/read-published-document.service';
 export { viewerQuery } from './viewer-query';
+export { PublishedGate } from './services/published-gate';
+export { DownloadPublishedFileService } from './services/download-published-file.service';
+export type { PublishedFile, PublishedFileSource, FileAnswer } from './services/download-published-file.service';

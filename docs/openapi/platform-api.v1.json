@@ -15300,6 +15300,86 @@
           }
         }
       }
+    },
+    "/api/v1/published/{document_id}/file": {
+      "get": {
+        "operationId": "downloadPublishedFile",
+        "tags": [
+          "Review and publishing"
+        ],
+        "summary": "Download the original file of a published document",
+        "description": "In plain words: download the original file of a published document. DOWNLOAD THE ORIGINAL FILE (S167): gives a reader the original PDF, as it was uploaded, of a document that is published now. document_id is the document identifier. The right documents:read is needed. Query reader_roles and reader_groups as in API-REV-14; any other query field is 422. Answers 200 with the file itself (Content-Type application/pdf, Content-Disposition attachment with a safe name, X-Content-Type-Options nosniff, no-store), not the standard envelope. Answers 403 FORBIDDEN when the publisher has blocked download for the document (API-REV-17: the block is made by the platform, not only by hiding a button) or when the reader is not in the audience, and 404 NOT_FOUND when the document is not published now, has expired, or is no longer the approved version that was published. Each file given is recorded in the audit trail (who, which document, which version and revision, how many bytes, when); each refusal is recorded too; the file, its name and its text are never recorded. The block, the audience and the publication are read again for every request. {blue}The refusal answers are suggestions; KCHSL to confirm.{/blue}",
+        "x-contract-id": "API-REV-15",
+        "x-frd": [
+          "FR-101"
+        ],
+        "x-status": "draft",
+        "x-release": "R1",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "reader_roles",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "reader_groups",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK. The original file.",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
     }
   },
   "webhooks": {
