@@ -102,6 +102,17 @@ describe('ExportStructuredOutputService (US-GEN01-001)', () => {
     expect(written[0]).toMatchObject({ detail: expect.objectContaining({ assembly_no: 1, draft: false, version: 2, revision: 4 }) });
     expect(JSON.stringify(written)).not.toContain('SECRET-TEXT');
   });
+  it('makes an Excel or PowerPoint file and tells the caller which parts could not be held, with the page (US-GEN01-002, AC-GEN-06, AC-GEN-08)', async () => {
+    const unconverted = [{ part: 'picture', id: null, page: 1, reason: 'is not placed in the file' }, { part: 'table', id: 't1', page: 2, reason: 'was read with low confidence' }];
+    const { svc, written, blobs } = setup('Completed', { unconverted });
+    const x = await svc.createExport(A, P, { format: 'xlsx' });
+    const p = await svc.createExport(A, P, { format: 'pptx' });
+    expect(x).toMatchObject({ format: 'xlsx', contentType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', fileName: 'Fee-policy-2026-27-v2.xlsx', unconverted });
+    expect(p).toMatchObject({ format: 'pptx', unconverted });
+    expect(blobs.get(x.storageKey)?.subarray(0, 2).toString()).toBe('PK');
+    expect(written.map((w) => w.action)).toEqual(['document.exported', 'document.exported']);
+    expect(JSON.stringify(written)).not.toContain('low confidence');
+  });
   it('keeps the original export beside it: an ordinary export is not numbered (AC-GEN-21)', async () => {
     const { svc } = setup();
     const plain = await svc.createExport(A, P, { format: 'json' });

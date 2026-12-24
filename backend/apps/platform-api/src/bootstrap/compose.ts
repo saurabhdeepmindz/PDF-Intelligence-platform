@@ -248,7 +248,8 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   const structureVersions = new PrismaStructureVersionsRepository(input.db);
   const formFields = new FormFieldExtractionService(layoutReader, documentsRepo, documentStorage, audit);
   const sixtySeventh = new FormFieldExtractionController(guard, formFields);
-  const sixtySixth = new ImageExtractionController(guard, new ImageExtractionService(layoutReader, documentsRepo, documentStorage, new ChartUnderstandingService(new StandInChartModel()), new BarcodeReadingService(), audit));
+  const imageReader = new ImageExtractionService(layoutReader, documentsRepo, documentStorage, new ChartUnderstandingService(new StandInChartModel()), new BarcodeReadingService(), audit);
+  const sixtySixth = new ImageExtractionController(guard, imageReader);
   const tableReader = new TableExtractionService(layoutReader, audit);
   const sixtyFifth = new TableExtractionController(guard, tableReader);
   const structuredOutput = new StructuredOutputService(layoutReader, new LargeDocumentService(layoutReader, structureModel), structureSettings, undefined, structureVersions, structureLessons);
@@ -275,7 +276,7 @@ export function composePlatformApi(input: ComposeInput): HttpRouter {
   const publishedControls = new DownloadExportControlsService(publishable, new PrismaControlsRepository(input.db), audit);
   const eighty1st = new ReadPublishedDocumentController(guard, new ReadPublishedDocumentService(publishedGate, publishedContent, publishedControls, viewerTheme));
   const publishedFiles: PublishedFileSource = { find: async (tenantId, id) => { const d = await documentsRepo.find(tenantId, id); const r = d && d.tenantId === tenantId ? await reviewsRepo.find(tenantId, d.id) : undefined; return d && r ? { status: r.status, version: r.version, revision: r.revision, name: d.originalName, contentType: d.contentType, read: () => documentStorage.read(tenantId, d.storageKey) } : undefined; } };
-  const eighty3rd = new ExportStructuredOutputController(guard, new ExportStructuredOutputService(documentsRepo, new ExportContentSource(reviewsRepo, structuredOutput), new PrismaExportsRepository(input.db), documentStorage, audit, undefined, { allowed: async (tenantId: string) => effectiveSettings(await tenantSettingsRepo.find(tenantId)).values.allow_draft_assembly }));
+  const eighty3rd = new ExportStructuredOutputController(guard, new ExportStructuredOutputService(documentsRepo, new ExportContentSource(reviewsRepo, structuredOutput, { tables: async (who, id) => (await tableReader.getContentTables(who, { document_id: id }, {})).tables, pictures: async (who, id) => { const r = await imageReader.getContentImages(who, { document_id: id }, { previews: 'false', charts: 'true' }); return [...r.images.map((i) => ({ kind: 'picture' as const, page: i.page })), ...r.charts.map((k) => ({ kind: 'chart' as const, page: k.page }))]; } }), new PrismaExportsRepository(input.db), documentStorage, audit, undefined, { allowed: async (tenantId: string) => effectiveSettings(await tenantSettingsRepo.find(tenantId)).values.allow_draft_assembly }));
   const eighty5th = new TemplateBasedPdfGenerationController(guard, new DocumentTemplatesService(templatesRepo, audit), new TemplateBasedPdfGenerationService(templatesRepo, uploadService, documentsRepo, audit));
   const eighty4th = new ConvertToPdfController(guard, new ConvertToPdfService(uploadService, audit));
   const eighty2nd = new DownloadPublishedFileController(guard, new DownloadPublishedFileService(publishedGate, publishedFiles, publishedControls, audit));

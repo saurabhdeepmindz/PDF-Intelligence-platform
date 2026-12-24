@@ -11,6 +11,7 @@ Generation, conversion and export of documents (module 23 GEN, epic EPIC-GEN-01)
 | US-GEN01-003 Convert Office, HTML or images to PDF: server rules (API-DOC-27) | ST-GEN01-003-BE-01, ST-GEN01-003-BE-02, ST-GEN01-003-BE-03, ST-GEN01-003-BE-04, ST-GEN01-003-BE-05 | S170 |
 | US-GEN01-004 Template-based PDF generation: server rules (API-DOC-28, API-DOC-39, API-DOC-40) | ST-GEN01-004-BE-01, ST-GEN01-004-BE-02, ST-GEN01-004-BE-03, ST-GEN01-004-BE-04, ST-GEN01-004-BE-05 | S171 |
 | US-GEN01-005 Re-assemble edited document: platform rules (-) | ST-GEN01-005-BE-01, ST-GEN01-005-BE-02, ST-GEN01-005-BE-03 | S172 |
+| US-GEN01-002 PDF to Office formats: platform rules (-) | ST-GEN01-002-BE-01, ST-GEN01-002-BE-02, ST-GEN01-002-BE-03 | S173 |
 
 Next: US-GEN01-003 (convert Office, HTML or images to PDF, API-DOC-27).
 
@@ -19,6 +20,7 @@ S169 (built and closed 14 Dec 2026; see `sprints/S169/test-results/summary.md`).
 S170 (built and closed 14 Dec 2026; see `sprints/S170/test-results/summary.md`).
 S171 (built and closed 14 Dec 2026; see `sprints/S171/test-results/summary.md`).
 S172 (built and closed 14 Dec 2026; see `sprints/S172/test-results/summary.md`).
+S173 (built and closed 14 Dec 2026; see `sprints/S173/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
@@ -27,6 +29,7 @@ S172 (built and closed 14 Dec 2026; see `sprints/S172/test-results/summary.md`).
 | S170 | the previous closing run (2563 Jest, 2585 pytest) | `sprints/S170/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2592 Jest passed; 2588 pytest passed, 37 skipped |
 | S171 | the previous closing run (2592 Jest, 2588 pytest) | `sprints/S171/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2619 Jest passed; 2592 pytest passed, 37 skipped |
 | S172 | the previous closing run (2619 Jest, 2592 pytest) | `sprints/S172/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2634 Jest passed; 2595 pytest passed, 37 skipped |
+| S173 | the previous closing run (2634 Jest, 2595 pytest) | `sprints/S173/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2650 Jest passed; 2598 pytest passed, 37 skipped |
 
 ## Open in this release
 - API-DOC-26 answers 201 with the export instead of 202 with a job, because the export is made in the request; the file has its own route (API-DOC-38). {blue}Suggested; KCHSL to confirm.{/blue}
@@ -51,6 +54,11 @@ S172 (built and closed 14 Dec 2026; see `sprints/S172/test-results/summary.md`).
 - The Python step of the LLD is not built: the file is made in the request.
 - The 429 rate-limit answer cannot be tested yet.
 - Audit writer: the retry was widened (8 to 40 tries) after a flaky 500 of PUB (AUDIT_APPEND_FAILED under load). The audit lines of one tenant are still written one after another in one chain, so a very busy tenant can still wait; a faster design (chain per batch) is a later decision. The copy of the writer in the PLT pseudo-code folder was already behind the built file and was not changed.
+- AC-GEN-09 asks for a background job with the same status tracking as other jobs; the Office files are made in the request (as the other export formats) and the answer says status completed. {blue}Suggested; KCHSL or the product owner to confirm, or to ask for a job.{/blue}
+- The Word, Excel and PowerPoint files hold the sections and the tables (cells kept, merged cells kept in Excel); fonts, colours, layout and pictures of the PDF are not kept, and each picture, chart, table of low confidence and merged cell (in Word and PowerPoint) is listed in the answer with its page. {blue}Suggested; KCHSL to confirm or to choose a conversion engine.{/blue}
+- The Excel file uses the workbook writer of the tables, which has no default style entry (a spreadsheet program may show a harmless warning); the files were read back by independent libraries (python-docx, openpyxl, python-pptx) and not yet opened in Word, Excel or PowerPoint themselves.
+- The Python step of the LLD is not built: the file is made in the request.
+- The 429 rate-limit answer cannot be tested yet.
 
 ## Go / no-go
 Open until the release closes. The decision is the product owner's.

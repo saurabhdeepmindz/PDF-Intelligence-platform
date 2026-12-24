@@ -23,7 +23,11 @@
 
 
 /** One section of a document as it is exported; `page` is the page of the original file it comes from, or null when none is known. */
+import type { DetectedTable } from '../tables/table-detection';
+
 export interface ExportNode { id: string; parentId: string | null; level: number; order: number; number: string | null; title: string | null; text: string; page: number | null }
 /** What an export is made from: the document, its version, the review revision (null when no review exists) and where the sections came from. */
-export interface ExportContent { documentId: string; title: string; version: number; revision: number | null; source: 'review' | 'structure'; approved: boolean; nodes: ExportNode[] }
+/** A part of the document that an Office file cannot hold faithfully, with its place and the reason. */
+export interface Unconverted { part: string; id: string | null; page: number | null; reason: string }
+export interface ExportContent { documentId: string; title: string; version: number; revision: number | null; source: 'review' | 'structure'; approved: boolean; nodes: ExportNode[]; tables?: DetectedTable[]; unconverted?: Unconverted[] }
 export interface ExportFile { bytes: Buffer; contentType: string; extension: string }

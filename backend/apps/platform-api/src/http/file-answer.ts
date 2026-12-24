@@ -16,7 +16,7 @@
 import type { ServerResponse } from 'http';
 
 /** The types a file answer may carry: the original PDF and the formats of an export; anything else goes out as plain bytes. */
-const FILE_TYPES: ReadonlySet<string> = new Set(['application/pdf', 'application/json', 'text/markdown', 'text/html', 'text/plain', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document']);
+const FILE_TYPES: ReadonlySet<string> = new Set(['application/pdf', 'application/json', 'text/markdown', 'text/html', 'text/plain', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.openxmlformats-officedocument.presentationml.presentation']);
 
 /** The response headers of a file answer (before the security headers are added). */
 export function fileHeaders(file: { contentType: string; name: string; bytes: Buffer }, close: boolean): Record<string, string> {

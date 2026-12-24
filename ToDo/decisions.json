@@ -4830,6 +4830,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-346",
+   "kind": "decision",
+   "title": "S173 = US-GEN01-002: Office files are the export formats docx, xlsx and pptx, made in the request (not a background job), text and tables only, the parts not held are listed with their page, stay Suggested",
+   "detail": "KCHSL or the product owner to confirm, or to ask for a background job and a conversion engine",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "GEN",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

@@ -28,18 +28,47 @@ import type { ReviewsRepository } from '../repositories/document-reviews';
 import type { StructureAnswer } from '../services/structured-output.service';
 import { draftOf } from '../review/draft';
 import type { ReviewNode } from '../review/draft';
+import type { DetectedTable } from '../tables/table-detection';
 import type { ExportContent, ExportNode } from './export-model';
+import type { ExportFormat } from './export-request';
+import { OFFICE_FORMATS, unconvertedOf } from './office-tables';
+import type { Picture } from './office-tables';
 
 const nodeOf = (n: ReviewNode): ExportNode => ({ id: n.id, parentId: n.parentId, level: n.level, order: n.order, number: n.number, title: n.title, text: n.text, page: n.source ? n.source.page : null });
+
+/** Where the tables and the pictures of a document come from, for the Office files. */
+export interface OfficeParts {
+  tables(caller: Caller, documentId: string): Promise<DetectedTable[]>;
+  pictures(caller: Caller, documentId: string): Promise<Picture[]>;
+}
 
 export class ExportContentSource {
   constructor(
     private readonly reviews: Pick<ReviewsRepository, 'find'>,
     private readonly structure: { getContentStructure(caller: Caller, params: unknown, query: unknown): Promise<StructureAnswer> },
+    private readonly parts?: OfficeParts,
   ) {}
 
   /** The sections of the document: from its review when there is one, otherwise from its structure. */
-  async of(caller: Caller, doc: DocumentRow): Promise<ExportContent> {
+  async of(caller: Caller, doc: DocumentRow, format?: ExportFormat): Promise<ExportContent> {
+    const base = await this.sections(caller, doc);
+    if (!format || !OFFICE_FORMATS.includes(format) || !this.parts) return base;
+    return { ...base, ...(await this.office(caller, doc.id, format)) };
+  }
+
+  /** The tables and the list of what the file cannot hold; a part that cannot be read is named, not hidden. */
+  private async office(caller: Caller, id: string, format: ExportFormat): Promise<Pick<ExportContent, 'tables' | 'unconverted'>> {
+    const parts = this.parts as OfficeParts;
+    let tables: DetectedTable[] = [];
+    let pictures: Picture[] = [];
+    let tablesRead = true;
+    let picturesRead = true;
+    try { tables = await parts.tables(caller, id); } catch { tablesRead = false; }
+    try { pictures = await parts.pictures(caller, id); } catch { picturesRead = false; }
+    return { tables, unconverted: unconvertedOf(format, tables, pictures, tablesRead, picturesRead) };
+  }
+
+  private async sections(caller: Caller, doc: DocumentRow): Promise<ExportContent> {
     const review = await this.reviews.find(caller.tenantId, doc.id);
     if (review) return { documentId: doc.id, title: doc.title, version: review.version, revision: review.revision, source: 'review', approved: review.status === 'approved', nodes: review.nodes.filter((n) => !n.removed).map(nodeOf) };
     const built = await this.structure.getContentStructure(caller, { document_id: doc.id }, {});

@@ -113,13 +113,16 @@ sequenceDiagram
 
 ### 6.2 US-GEN01-002 - PDF to Office formats: platform rules (Backend)
 
-Contracts: owns none; uses none. Screens: none.
+Contracts: owns none; uses API-DOC-26. Screens: none. Built at S173: the rules run inside the export operation (the caller asks for docx, xlsx or pptx); the files are written by own code on the standard library (text and tables only; a full-fidelity engine can replace it).
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
-| backend/libs/tenancy/src/services/pdf-to-office-formats.rules.ts | `PDFToOfficeFormatsRules`: one method per requirement of the story (see the steps table) | US-GEN01-002 | - | ST-GEN01-002-BE-01 |
-| backend/libs/tenancy/src/policies/pdf-to-office-formats.policy.ts | `PDFToOfficeFormatsPolicy`: the decision of each rule, no I/O | US-GEN01-002 | - | ST-GEN01-002-BE-02 |
-| {blue}ai/libs/generation/pdf_to_office_formats_step.py{/blue} | {blue}`PDFToOfficeFormatsStep`: run() (works through platform_client; never touches the database){/blue} | US-GEN01-002 | - | ST-GEN01-002-BE-03 |
+| backend/libs/documents/src/services/export-structured-output.service.ts | `ExportStructuredOutputService`: createExport() asks for the tables and gives back the list of parts not converted | US-GEN01-002 | - | ST-GEN01-002-BE-01 |
+| backend/libs/documents/src/generation/export-content.ts | `ExportContentSource`: `of(caller, doc, format)` adds the tables and the parts not converted for the Office formats | US-GEN01-002 | - | ST-GEN01-002-BE-01 |
+| backend/libs/documents/src/generation/office-tables.ts | `unconvertedOf()`, `tablesBefore()`, `OFFICE_FORMATS`: what cannot be held, and where a table goes among the sections | US-GEN01-002 | - | ST-GEN01-002-BE-02 |
+| backend/libs/documents/src/generation/docx-writer.ts, xlsx-writer.ts, pptx-writer.ts | `docxOf()` (with Word tables), `xlsxOf()` (sheet Content and one sheet for each table), `pptxOf()` (slides, tables on their own slides) | US-GEN01-002 | - | ST-GEN01-002-BE-02 |
+| backend/libs/documents/src/generation/export-request.ts, export-writers.ts, export-model.ts | the formats xlsx and pptx; `ExportContent.tables`, `unconverted` | US-GEN01-002 | - | ST-GEN01-002-BE-01 |
+| {blue}ai/libs/generation/pdf_to_office_formats_step.py{/blue} | {blue}`PDFToOfficeFormatsStep`: run() (not built: the file is made in the request){/blue} | US-GEN01-002 | - | ST-GEN01-002-BE-03 |
 
 | Method | Steps (control steps named) | Depends on |
 |---|---|---|
@@ -406,3 +409,14 @@ Story US-GEN01-005 built the re-assembly of a clean document (no new contract; A
 | generation/export-request, export-writers | assemble; the clean PDF | AC-GEN-19 |
 | services/export-structured-output | Numbers the result, says the version, marks a draft, records document.assembled | AC-GEN-20, AC-GEN-21, AC-SEC-GEN-04 |
 | tenant setting allow_draft_assembly | Off by default; drafts only when on | AC-GEN-22 |
+
+### 6.2.1 Release R69, Sprint S173; 14 Dec 2026
+
+Story US-GEN01-002 built the Office formats of the export (no new contract; API-DOC-26 amended).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| generation/office-tables | Where a table goes; the parts that cannot be held, with page and reason | AC-GEN-07, AC-GEN-08 |
+| generation/docx-writer, xlsx-writer, pptx-writer | Word tables, Excel sheets, PowerPoint slides | AC-GEN-06, AC-GEN-07 |
+| generation/export-content | Tables and pictures of the document for the Office formats | AC-GEN-07, AC-GEN-08 |
+| services/export-structured-output | Gives the list unconverted and the status | AC-GEN-08, AC-GEN-09 |

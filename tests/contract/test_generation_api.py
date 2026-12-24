@@ -14,11 +14,15 @@ import uuid
 import zipfile
 import zlib
 
+import openpyxl
 import requests
 
 from test_documents_merge_split_api import make
 from test_documents_upload_api import DOCS, tenant_token
+from test_content_images_api import PAGES as PICTURE_PAGES, image_pdf
 from test_content_structure_api import CURRENT
+from test_content_tables_api import SALES
+from test_content_text_api import text_pdf
 from test_review_api import H1, REVIEWS, decide, op, opened
 from test_tenants_api import UNKNOWN_ID, assert_error
 
@@ -306,4 +310,48 @@ def test_TC_GEN01_005_S01_other_tenants_bad_bodies_and_the_setting_are_walled(ap
         assert_error(export(api, t, d, body), 422, "VALIDATION_FAILED")
     assert_error(api.as_tenant(t, "PATCH", CURRENT, {"allow_draft_assembly": "yes"}), 422, "VALIDATION_FAILED")
     assert requests.post(api.base + f"{DOCS}/{d}/exports", json={"format": "pdf", "assemble": True}, timeout=30).status_code == 401
+
+
+def test_TC_GEN01_002_C01_a_pdf_becomes_a_word_excel_or_powerpoint_file_and_its_table_stays_a_table(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=text_pdf(SALES))
+    made = {}
+    for fmt, ctype in (("docx", TYPES["docx"]), ("xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"), ("pptx", "application/vnd.openxmlformats-officedocument.presentationml.presentation")):
+        r = export(api, t, d, {"format": fmt})
+        assert r.status_code == 201, r.text
+        e = r.json()["data"]
+        assert e["format"] == fmt and e["content_type"] == ctype and e["status"] == "completed" and e["assembled"] is False and isinstance(e["unconverted"], list)
+        f = file_of(api, t, d, e["id"])
+        assert f.status_code == 200 and f.headers["Content-Type"] == ctype and f.content[:2] == b"PK"
+        made[fmt] = f.content
+    word = zipfile.ZipFile(io.BytesIO(made["docx"]))
+    xml = word.read("word/document.xml").decode("utf8")
+    assert word.testzip() is None and xml.count("<w:tbl>") == 1 and all(w in xml for w in ("Apples", "12", "3.50", "Pears", "4.25"))
+    book = openpyxl.load_workbook(io.BytesIO(made["xlsx"]))
+    assert book.sheetnames[0] == "Content" and len(book.sheetnames) == 2
+    grid = [[c.value for c in r] for r in book[book.sheetnames[1]].iter_rows()]
+    assert grid == [["Item", "Qty", "Price"], ["Apples", 12, 3.5], ["Pears", 7, 4.25]]
+    slides = zipfile.ZipFile(io.BytesIO(made["pptx"]))
+    assert slides.testzip() is None
+    table_slides = [n for n in slides.namelist() if n.startswith("ppt/slides/slide") and "<a:tbl>" in slides.read(n).decode("utf8")]
+    assert len(table_slides) == 1 and "Pears" in slides.read(table_slides[0]).decode("utf8")
+    assert len(events(api, t, "document.exported")) == 3
+
+
+def test_TC_GEN01_002_C02_pictures_that_cannot_be_held_are_named_with_their_page(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=image_pdf(PICTURE_PAGES))
+    e = export(api, t, d, {"format": "docx"}).json()["data"]
+    pictures = [u for u in e["unconverted"] if u["part"] == "picture"]
+    assert pictures and all(isinstance(u["page"], int) and u["page"] >= 1 and "not placed" in u["reason"] for u in pictures)
+    assert not [u for u in export(api, t, d, {"format": "json"}).json()["data"]["unconverted"]]
+
+
+def test_TC_GEN01_002_S01_other_tenants_and_bad_formats_get_nothing(api):
+    t, other = api.make_tenant()["id"], api.make_tenant()["id"]
+    d = make(api, t, content=text_pdf(SALES))
+    assert_error(export(api, other, d, {"format": "xlsx"}), 404, "NOT_FOUND")
+    for body in ({"format": "xls"}, {"format": "ppt"}, {"format": "XLSX"}, {"format": "xlsx", "assemble": True}, {"format": "pptx", "sheets": 1}):
+        assert_error(export(api, t, d, body), 422, "VALIDATION_FAILED")
+    assert requests.post(api.base + f"{DOCS}/{d}/exports", json={"format": "xlsx"}, timeout=30).status_code == 401
 

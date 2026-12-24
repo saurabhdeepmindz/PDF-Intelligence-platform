@@ -24,7 +24,7 @@
 
 import { ASSEMBLY_FORMATS } from './assembly-policy';
 
-export const EXPORT_FORMATS = ['json', 'markdown', 'html', 'text', 'docx', 'pdf'] as const;
+export const EXPORT_FORMATS = ['json', 'markdown', 'html', 'text', 'docx', 'pdf', 'xlsx', 'pptx'] as const;
 export type ExportFormat = (typeof EXPORT_FORMATS)[number];
 export interface Problem { field: string; problem: string }
 

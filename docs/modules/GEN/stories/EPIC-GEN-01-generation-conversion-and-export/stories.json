@@ -183,10 +183,10 @@
      "body",
      "object",
      "Yes",
-     "{format, assemble?}: format is one of json, markdown, html, text, docx, pdf; assemble is true or false (true needs pdf or docx and an approved review, or a tenant that allows drafts); any other field is 422."
+     "{format, assemble?}: format is one of json, markdown, html, text, docx, pdf, xlsx, pptx; assemble is true or false (true needs pdf or docx and an approved review, or a tenant that allows drafts); any other field is 422."
     ]
    ],
-   "response": "201 Created. Body: the standard envelope with data (the export: id, document_id, format, version, review_revision, content_source, section_count, file_name, content_type, size_bytes, sha256, created_by, created_at, file_path, assembled, assembly_number, draft) and meta.",
+   "response": "201 Created. Body: the standard envelope with data (the export: id, document_id, format, version, review_revision, content_source, section_count, file_name, content_type, size_bytes, sha256, created_by, created_at, file_path, assembled, assembly_number, draft, status, unconverted) and meta.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -213,7 +213,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R1 (S169: made in the request, answers 201; the file is fetched with API-DOC-38). {blue}Suggested; KCHSL to confirm.{/blue} S172: assemble true makes a clean PDF or DOCX from an approved review (US-GEN01-005); {blue}Suggested; KCHSL to confirm.{/blue}",
+   "notes": "Contract draft v1.0.0-draft.1; release R1 (S169: made in the request, answers 201; the file is fetched with API-DOC-38). {blue}Suggested; KCHSL to confirm.{/blue} S172: assemble true makes a clean PDF or DOCX from an approved review (US-GEN01-005); {blue}Suggested; KCHSL to confirm.{/blue} S173: xlsx and pptx, tables kept as tables, the list unconverted (US-GEN01-002); {blue}Suggested: made in the request, not as a background job; KCHSL to confirm.{/blue}",
    "internal": true
   },
   {
@@ -520,7 +520,7 @@
    "actor": "Application developer",
    "trigger": "A request reaches a rule of PDF to Office formats inside another operation of this module.",
    "flow": [
-    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
+    "Platform rule with no route of its own: it runs inside the export operation (API-DOC-26) when the caller asks for docx, xlsx or pptx.",
     "The platform must convert a PDF into an editable Word, Excel or PowerPoint file (GEN-02).",
     "Tables must become tables in the converted file, with the cell contents kept.",
     "The platform must tell the caller which parts could not be converted faithfully.",
@@ -530,8 +530,8 @@
     "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
     "A field is wrong: the server answers 422 and names the field; nothing is saved.",
     "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
-    "The format is not supported, so the platform lists the formats that are.",
-    "Export is switched off for the document, so the request is refused."
+    "The format is not DOCX, XLSX or PPTX (or PDF, JSON, Markdown, HTML, text): the server answers 422 and lists the formats that are.",
+    "A picture, a chart, a table read with low confidence or a merged cell cannot be held faithfully: the answer lists it with its page."
    ],
    "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
    "fields": [],

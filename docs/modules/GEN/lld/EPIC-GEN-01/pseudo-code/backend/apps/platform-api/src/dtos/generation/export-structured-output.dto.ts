@@ -30,7 +30,7 @@ export const ExportStructuredOutputDto = {
     return {
       id: r.id, document_id: r.documentId, format: r.format, version: r.version, review_revision: r.revision, content_source: r.source, section_count: r.nodeCount,
       file_name: r.fileName, content_type: r.contentType, size_bytes: r.sizeBytes, sha256: r.sha256, created_by: r.createdBy, created_at: r.createdAt.toISOString(),
-      assembled: r.assemblyNo !== null && r.assemblyNo !== undefined, assembly_number: r.assemblyNo ?? null, draft: r.draft ?? false,
+      status: 'completed', unconverted: r.unconverted ?? [], assembled: r.assemblyNo !== null && r.assemblyNo !== undefined, assembly_number: r.assemblyNo ?? null, draft: r.draft ?? false,
       file_path: `/api/v1/documents/${r.documentId}/exports/${r.id}/file`,
     };
   },

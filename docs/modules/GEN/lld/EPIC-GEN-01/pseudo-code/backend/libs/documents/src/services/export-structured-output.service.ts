@@ -30,12 +30,14 @@ import type { ExportContent } from '../generation/export-model';
 import { assemblyDecision } from '../generation/assembly-policy';
 import { ConvertProblem } from '../generation/convert/text-model';
 import { exportRequest } from '../generation/export-request';
+import type { ExportFormat } from '../generation/export-request';
 import { writeExport } from '../generation/export-writers';
 import { unusable } from '../operations/merge-split-rules';
 import { refusing } from './content-refusal';
 
 export const EXPORT_ROLES: ReadonlySet<string> = new Set(['A1', 'A2', 'A4', 'A5', 'A6']);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export type { Unconverted } from '../generation/export-model';
 export interface ExportFileAnswer { name: string; contentType: string; bytes: Buffer }
 
 const slug = (t: string): string => t.normalize('NFKD').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'document';
@@ -56,7 +58,7 @@ const slug = (t: string): string => t.normalize('NFKD').replace(/[^A-Za-z0-9]+/g
 export class ExportStructuredOutputService {
   constructor(
     private readonly documents: { find(tenantId: string, id: string): Promise<DocumentRow | undefined> },
-    private readonly content: { of(caller: Caller, doc: DocumentRow): Promise<ExportContent> },
+    private readonly content: { of(caller: Caller, doc: DocumentRow, format?: ExportFormat): Promise<ExportContent> },
     private readonly exports: ExportsRepository,
     private readonly storage: { put(tenantId: string, id: string, bytes: Buffer): Promise<string>; read(tenantId: string, key: string): Promise<Buffer> },
     private readonly audit: AuditPort,
@@ -72,7 +74,7 @@ export class ExportStructuredOutputService {
       if (Array.isArray(q)) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: q });
       const why = unusable(doc.status);
       if (why) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'document_id', problem: why }] });
-      const found = await this.content.of(caller, doc);
+      const found = await this.content.of(caller, doc, q.format);
       const decision = q.assemble ? assemblyDecision(found.source, found.approved, await this.drafts.allowed(caller.tenantId)) : { allowed: true, draft: false };
       if (!decision.allowed) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'document_id', problem: decision.problem }] });
       const content = q.assemble && decision.draft ? { ...found, title: `DRAFT - ${found.title}` } : found;
@@ -86,7 +88,7 @@ export class ExportStructuredOutputService {
       const key = await this.storage.put(caller.tenantId, id, file.bytes);
       const row = await this.exports.save({ id, tenantId: caller.tenantId, documentId: doc.id, format: q.format, version: content.version, revision: content.revision, source: content.source, nodeCount: content.nodes.length, fileName: `${slug(doc.title)}-v${content.version}${q.assemble ? '-clean' : ''}.${file.extension}`, contentType: file.contentType, sizeBytes: file.bytes.length, sha256: createHash('sha256').update(file.bytes).digest('hex'), storageKey: key, createdBy: caller.userId, createdAt: at, draft: decision.draft }, q.assemble);
       await this.audit.write({ actorId: caller.userId, action: q.assemble ? 'document.assembled' : 'document.exported', tenantId: caller.tenantId, result: 'success', targetId: doc.id, detail: { format: q.format, version: content.version, revision: content.revision, source: content.source, nodes: content.nodes.length, bytes: file.bytes.length, export_id: id, ...(q.assemble ? { assembly_no: row.assemblyNo, draft: decision.draft } : {}) } });
-      return row;
+      return { ...row, unconverted: content.unconverted ?? [] };
     });
   }
 

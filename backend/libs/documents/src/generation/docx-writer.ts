@@ -22,13 +22,16 @@
  */
 
 
+import { matrixOf } from '../tables/table-export';
+import type { DetectedTable } from '../tables/table-detection';
 import type { ExportContent } from './export-model';
+import { tablesBefore } from './office-tables';
 import { zipStore } from './zip-store';
 
 const BAD = /[^\u0009\u000A\u000D\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu;
-const x = (s: string): string => s.replace(BAD, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const x = (s: string): string => s.replace(BAD, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
-const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+export const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
 
 const para = (text: string, style?: string, italic = false): string =>
   `<w:p>${style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : ''}<w:r>${italic ? '<w:rPr><w:i/></w:rPr>' : ''}<w:t xml:space="preserve">${x(text)}</w:t></w:r></w:p>`;
@@ -38,15 +41,29 @@ const styles = (): string => {
   return `${XML}<w:styles ${W}><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:qFormat/><w:rPr><w:b/><w:sz w:val="44"/></w:rPr></w:style>${heading}</w:styles>`;
 };
 
+const LINE = '<w:top w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:left w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:right w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="808080"/>';
+
+/** A table of the document as a Word table: the cells in their rows, the header rows in bold. */
+function table(t: DetectedTable): string {
+  const rows = matrixOf(t);
+  const cols = Math.max(1, t.columnCount);
+  const cell = (text: string, head: boolean): string => `<w:tc><w:tcPr><w:tcW w:w="0" w:type="auto"/></w:tcPr><w:p><w:r>${head ? '<w:rPr><w:b/></w:rPr>' : ''}<w:t xml:space="preserve">${x(text)}</w:t></w:r></w:p></w:tc>`;
+  const caption = para(`Table ${t.id}, page ${t.page}${t.caption ? `: ${t.caption}` : ''}`, undefined, true);
+  return `${caption}<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblBorders>${LINE}</w:tblBorders></w:tblPr><w:tblGrid>${Array.from({ length: cols }, () => '<w:gridCol/>').join('')}</w:tblGrid>${rows.map((r, i) => `<w:tr>${Array.from({ length: cols }, (_, j) => cell(r[j] ?? '', i < t.headerRows)).join('')}</w:tr>`).join('')}</w:tbl>${para('')}`;
+}
+
 /** The DOCX file of the content. */
 export function docxOf(c: ExportContent, at: Date): Buffer {
   const body: string[] = [para(c.title, 'Title'), para(`Document ${c.documentId}, version ${c.version}${c.revision !== null ? `, review revision ${c.revision}` : ''}`, undefined, true)];
+  const placed = new Set<string>();
   for (const n of c.nodes) {
+    for (const t of tablesBefore(c.tables ?? [], n.page, placed)) body.push(table(t));
     const label = [n.number, n.title].filter((v) => v && v.length > 0).join(' ');
     if (label) body.push(para(label.replace(/\r?\n/g, ' '), `Heading${Math.min(6, Math.max(1, n.level))}`));
     for (const p of n.text.split(/\r?\n/).filter((v) => v.length > 0)) body.push(para(p));
     if (n.page !== null) body.push(para(`Page ${n.page}`, undefined, true));
   }
+  for (const t of (c.tables ?? []).filter((q) => !placed.has(q.id))) body.push(table(t));
   const files = [
     { name: '[Content_Types].xml', data: `${XML}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>` },
     { name: '_rels/.rels', data: `${XML}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>` },

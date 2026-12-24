@@ -26,6 +26,8 @@ import type { ExportContent, ExportFile, ExportNode } from './export-model';
 import type { ExportFormat } from './export-request';
 import { textPdf } from './convert/pdf-writer';
 import { docxOf } from './docx-writer';
+import { pptxOf } from './pptx-writer';
+import { xlsxOf } from './xlsx-writer';
 
 const label = (n: ExportNode): string => [n.number, n.title].filter((x) => x && x.length > 0).join(' ');
 const level = (n: ExportNode): number => Math.min(6, Math.max(1, n.level));
@@ -75,7 +77,7 @@ function plain(c: ExportContent): string {
   return out.join('\n');
 }
 
-const TYPES: Readonly<Record<Exclude<ExportFormat, 'docx' | 'pdf'>, { contentType: string; extension: string }>> = {
+const TYPES: Readonly<Record<Exclude<ExportFormat, 'docx' | 'pdf' | 'xlsx' | 'pptx'>, { contentType: string; extension: string }>> = {
   json: { contentType: 'application/json', extension: 'json' },
   markdown: { contentType: 'text/markdown', extension: 'md' },
   html: { contentType: 'text/html', extension: 'html' },
@@ -98,6 +100,8 @@ function pdf(c: ExportContent): Buffer {
 
 export function writeExport(format: ExportFormat, c: ExportContent, at: Date): ExportFile {
   if (format === 'pdf') return { bytes: pdf(c), contentType: 'application/pdf', extension: 'pdf' };
+  if (format === 'xlsx') return { bytes: xlsxOf(c), contentType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', extension: 'xlsx' };
+  if (format === 'pptx') return { bytes: pptxOf(c, at), contentType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', extension: 'pptx' };
   if (format === 'docx') return { bytes: docxOf(c, at), contentType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', extension: 'docx' };
   const text = format === 'json' ? json(c, at) : format === 'markdown' ? markdown(c) : format === 'html' ? html(c) : plain(c);
   return { bytes: Buffer.from(text, 'utf8'), ...TYPES[format] };

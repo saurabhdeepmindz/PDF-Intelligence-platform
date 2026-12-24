@@ -31,6 +31,8 @@ export interface ExportRow {
   assemblyNo?: number | null;
   /** True when a clean document was made from a review that was not approved (the tenant allows drafts). */
   draft?: boolean;
+  /** Parts of the document that the Office file cannot hold faithfully; told in the answer of the request, not kept. */
+  unconverted?: Array<{ part: string; id: string | null; page: number | null; reason: string }>;
 }
 export interface ExportsRepository {
   /** Keep a new export; with assemble the repository gives it the next assembly number of the document. */
