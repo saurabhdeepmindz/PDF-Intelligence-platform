@@ -8,22 +8,30 @@ Generation, conversion and export of documents (module 23 GEN, epic EPIC-GEN-01)
 | Story | Sub-tasks | Sprint |
 |---|---|---|
 | US-GEN01-001 Export structured output: server rules (API-DOC-26 (answers 201), API-DOC-38 (new)) | ST-GEN01-001-BE-01, ST-GEN01-001-BE-02, ST-GEN01-001-BE-03, ST-GEN01-001-BE-04, ST-GEN01-001-BE-05 | S169 |
+| US-GEN01-003 Convert Office, HTML or images to PDF: server rules (API-DOC-27) | ST-GEN01-003-BE-01, ST-GEN01-003-BE-02, ST-GEN01-003-BE-03, ST-GEN01-003-BE-04, ST-GEN01-003-BE-05 | S170 |
 
 Next: US-GEN01-003 (convert Office, HTML or images to PDF, API-DOC-27).
 
 ## Sprints
 S169 (built and closed 14 Dec 2026; see `sprints/S169/test-results/summary.md`).
+S170 (built and closed 14 Dec 2026; see `sprints/S170/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
 | S169 | the previous closing run (2536 Jest, 2582 pytest) | `sprints/S169/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2563 Jest passed; 2585 pytest passed, 37 skipped |
+| S170 | the previous closing run (2563 Jest, 2585 pytest) | `sprints/S170/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2592 Jest passed; 2588 pytest passed, 37 skipped |
 
 ## Open in this release
 - API-DOC-26 answers 201 with the export instead of 202 with a job, because the export is made in the request; the file has its own route (API-DOC-38). {blue}Suggested; KCHSL to confirm.{/blue}
 - Large documents (up to 2000 sections) are exported in the request; a very long export would need a job. Not seen in tests.
 - The export of a document whose review is not approved is allowed (the sections as edited so far, with the review revision named); only quarantined, failed and unchecked documents are refused. {blue}Suggested; KCHSL to confirm.{/blue}
 - The Python step class of the LLD is not built: nothing in this story is done outside the platform.
+- The 429 rate-limit answer cannot be tested yet.
+- The converter is a stand-in: the text and the tables are kept as text pages in one font; the layout, fonts, colours and pictures of an Office file are not kept. {blue}Suggested; KCHSL to confirm or choose a full-fidelity engine.{/blue}
+- API-DOC-27 answers 202 and the document is taken in like an upload (the job is the upload job), roles A1, A2 and A4 (the contract named A5 too). {blue}Suggested.{/blue}
+- Only PNG without transparency or interlacing (8-bit grey, colour, palette) and baseline or progressive JPEG are placed; other pictures are refused with the reason.
+- The Python step of the LLD is not built: the conversion is made in the request.
 - The 429 rate-limit answer cannot be tested yet.
 
 ## Go / no-go

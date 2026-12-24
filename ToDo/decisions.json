@@ -4788,6 +4788,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-343",
+   "kind": "decision",
+   "title": "S170 = US-GEN01-003: stand-in converter written for the platform (text kept as text pages), answers 202 like an upload, roles A1 A2 A4, stay Suggested",
+   "detail": "KCHSL to confirm, or to choose a full-fidelity conversion engine",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "GEN",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

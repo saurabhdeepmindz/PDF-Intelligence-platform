@@ -13,7 +13,7 @@ nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 1
 nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
-.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-GEN-01 Generation, conversion and export</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-gen01-001-export-structured-output-server-rules-backend'>6.1 US-GEN01-001 - Export structured output: server rules (Backend)</a></li><li><a href='#62-us-gen01-002-pdf-to-office-formats-platform-rules-backend'>6.2 US-GEN01-002 - PDF to Office formats: platform rules (Backend)</a></li><li><a href='#63-us-gen01-003-officehtmlimages-to-pdf-server-rules-backend'>6.3 US-GEN01-003 - Office/HTML/images to PDF: server rules (Backend)</a></li><li><a href='#64-us-gen01-004-template-based-pdf-generation-server-rules-backend'>6.4 US-GEN01-004 - Template-based PDF generation: server rules (Backend)</a></li><li><a href='#65-us-gen01-005-re-assemble-edited-document-platform-rules-backend'>6.5 US-GEN01-005 - Re-assemble edited document: platform rules (Backend)</a></li><li><a href='#66-us-gen01-006-check-access-input-limits-and-audit-of-generation-conversion-and-export-end-to-end-integration'>6.6 US-GEN01-006 - Check access, input limits and audit of generation, conversion and export end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a></li></ul></nav><div class='wrap'><h1 id="lld-epic-gen-01-generation-conversion-and-export">LLD - EPIC-GEN-01 Generation, conversion and export</h1>
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-GEN-01 Generation, conversion and export</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-gen01-001-export-structured-output-server-rules-backend'>6.1 US-GEN01-001 - Export structured output: server rules (Backend)</a></li><li><a href='#62-us-gen01-002-pdf-to-office-formats-platform-rules-backend'>6.2 US-GEN01-002 - PDF to Office formats: platform rules (Backend)</a></li><li><a href='#63-us-gen01-003-officehtmlimages-to-pdf-server-rules-backend'>6.3 US-GEN01-003 - Office/HTML/images to PDF: server rules (Backend)</a></li><li><a href='#64-us-gen01-004-template-based-pdf-generation-server-rules-backend'>6.4 US-GEN01-004 - Template-based PDF generation: server rules (Backend)</a></li><li><a href='#65-us-gen01-005-re-assemble-edited-document-platform-rules-backend'>6.5 US-GEN01-005 - Re-assemble edited document: platform rules (Backend)</a></li><li><a href='#66-us-gen01-006-check-access-input-limits-and-audit-of-generation-conversion-and-export-end-to-end-integration'>6.6 US-GEN01-006 - Check access, input limits and audit of generation, conversion and export end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a><ul><li><a href='#631-release-r69-sprint-s170-14-dec-2026'>6.3.1 Release R69, Sprint S170; 14 Dec 2026</a></li></ul></li></ul></nav><div class='wrap'><h1 id="lld-epic-gen-01-generation-conversion-and-export">LLD - EPIC-GEN-01 Generation, conversion and export</h1>
 <p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
 <h2 id="1-purpose-scope-and-status">1. Purpose, scope and status</h2>
 <p>This design turns the user stories of <strong>EPIC-GEN-01</strong> into classes, methods and files, so that sub-tasks can be written without a new design discussion. It does not repeat the stories or the contracts; it names them.</p>
@@ -169,9 +169,9 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>US-GEN01-003</td>
-<td><code>templates</code></td>
-<td><code>templates</code></td>
-<td>Every row carries the tenant identifier; changes in one transaction</td>
+<td><code>documents</code></td>
+<td><code>documents</code></td>
+<td>Every row carries the tenant identifier; the converted PDF is a new document kept by the upload</td>
 </tr>
 <tr>
 <td>US-GEN01-004</td>
@@ -384,7 +384,7 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
   R--&gt;&gt;O: result
 </pre>
 <h3 id="63-us-gen01-003-officehtmlimages-to-pdf-server-rules-backend">6.3 US-GEN01-003 - Office/HTML/images to PDF: server rules (Backend)</h3>
-<p>Contracts: owns API-DOC-27; uses none. Screens: none.</p>
+<p>Contracts: owns API-DOC-27; uses none. Screens: none. Built at S170 with a stand-in converter (own code, standard library only); a full-fidelity engine can replace it later.</p>
 <table>
 <thead>
 <tr>
@@ -397,36 +397,57 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </thead>
 <tbody>
 <tr>
-<td>backend/apps/platform-api/src/controllers/tenancy/office-html-images-to-pdf.controller.ts</td>
-<td><code>OfficeHTMLImagesToPDFController</code>: convertToPdf()</td>
+<td>backend/apps/platform-api/src/controllers/generation/convert-to-pdf.controller.ts</td>
+<td><code>ConvertToPdfController</code>: convertToPdf()</td>
 <td>US-GEN01-003</td>
 <td>API-DOC-27</td>
 <td>ST-GEN01-003-BE-01</td>
 </tr>
 <tr>
-<td>backend/libs/tenancy/src/services/office-html-images-to-pdf.service.ts</td>
-<td><code>OfficeHTMLImagesToPDFService</code>: convertToPdf()</td>
+<td>backend/libs/documents/src/services/convert-to-pdf.service.ts</td>
+<td><code>ConvertToPdfService</code>: convert() (role, conversion, hands the PDF to the upload, audit)</td>
 <td>US-GEN01-003</td>
 <td>API-DOC-27</td>
 <td>ST-GEN01-003-BE-02</td>
 </tr>
 <tr>
-<td>backend/libs/tenancy/src/repositories/office-html-images-to-pdf/contract.ts, database.ts, index.ts</td>
-<td><code>OfficeHTMLImagesToPDFRepository</code>: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5)</td>
+<td>backend/libs/documents/src/generation/convert/convert-to-pdf.ts</td>
+<td><code>detect()</code>, <code>convertToPdf()</code>: the format by content, then the converter</td>
+<td>US-GEN01-003</td>
+<td>API-DOC-27</td>
+<td>ST-GEN01-003-BE-02</td>
+</tr>
+<tr>
+<td>backend/libs/documents/src/generation/convert/office-zip.ts, office-text.ts, html-text.ts, text-model.ts</td>
+<td><code>readParts()</code>, <code>docxText()</code>, <code>xlsxText()</code>, <code>pptxText()</code>, <code>htmlText()</code>: the text of the source, with limits on a ZIP</td>
+<td>US-GEN01-003</td>
+<td>API-DOC-27</td>
+<td>ST-GEN01-003-BE-02</td>
+</tr>
+<tr>
+<td>backend/libs/documents/src/generation/convert/pdf-writer.ts</td>
+<td><code>textPdf()</code>, <code>picturePdf()</code>, <code>jpegPicture()</code>, <code>pngPicture()</code>: the PDF with its cross-reference table</td>
+<td>US-GEN01-003</td>
+<td>API-DOC-27</td>
+<td>ST-GEN01-003-BE-02</td>
+</tr>
+<tr>
+<td>backend/libs/documents/src/repositories/single-file-upload/contract.ts, database.ts, index.ts</td>
+<td><code>SingleFileUploadRepository</code> (already built): keeps the converted PDF as a document; this story adds no table of its own</td>
 <td>US-GEN01-003</td>
 <td>-</td>
 <td>ST-GEN01-003-BE-03</td>
 </tr>
 <tr>
-<td>backend/apps/platform-api/src/dtos/tenancy/office-html-images-to-pdf.dto.ts</td>
-<td><code>OfficeHTMLImagesToPDFDto</code>: one request and one response shape per contract</td>
+<td>backend/apps/platform-api/src/dtos/generation/convert-to-pdf.dto.ts</td>
+<td><code>ConvertToPdfDto</code>: fromParts(), toAccepted()</td>
 <td>US-GEN01-003</td>
 <td>API-DOC-27</td>
 <td>ST-GEN01-003-BE-04</td>
 </tr>
 <tr>
 <td><span class="blue">ai/libs/storage/office_html_images_to_pdf_step.py</span></td>
-<td><span class="blue"><code>OfficeHTMLImagesToPDFStep</code>: run() (works through platform_client; never touches the database)</span></td>
+<td><span class="blue"><code>OfficeHTMLImagesToPDFStep</code>: run() (not built: the conversion is made in the request)</span></td>
 <td>US-GEN01-003</td>
 <td>-</td>
 <td>ST-GEN01-003-BE-05</td>
@@ -1063,6 +1084,39 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>repositories/export-structured-output</td>
 <td>Table document_exports</td>
 <td>AC-GEN-03</td>
+</tr>
+</tbody>
+</table>
+<h3 id="631-release-r69-sprint-s170-14-dec-2026">6.3.1 Release R69, Sprint S170; 14 Dec 2026</h3>
+<p>Story US-GEN01-003 built the conversion to PDF (one contract updated).</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Added or decided</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>generation/convert/office-zip, office-text, html-text</td>
+<td>The text of DOCX, XLSX, PPTX and HTML, with limits on the ZIP</td>
+<td>AC-GEN-10</td>
+</tr>
+<tr>
+<td>generation/convert/pdf-writer</td>
+<td>Text pages and one picture page, with a proper cross-reference table</td>
+<td>AC-GEN-10</td>
+</tr>
+<tr>
+<td>generation/convert/convert-to-pdf</td>
+<td>The format by content; refusal naming the format and the supported ones</td>
+<td>AC-GEN-10, AC-GEN-12</td>
+</tr>
+<tr>
+<td>services/convert-to-pdf</td>
+<td>Hands the PDF to the upload; keeps the original name and the date</td>
+<td>AC-GEN-11, AC-GEN-13, AC-SEC-GEN-01</td>
 </tr>
 </tbody>
 </table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>

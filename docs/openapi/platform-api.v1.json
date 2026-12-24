@@ -3179,7 +3179,7 @@
           "Documents"
         ],
         "summary": "Convert Office, HTML or images to PDF",
-        "description": "In plain words: convert Office, HTML or images to PDF. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "In plain words: convert a file to PDF. CONVERT (S170): the body is multipart/form-data like the upload (API-DOC-01): the part file is a DOCX, XLSX, PPTX, HTML, PNG or JPEG file (the format is told by its content; a legacy binary Office file, a PDF and any other format are refused with 422 naming the format and the formats that are supported: DOCX, XLSX, PPTX, HTML, PNG, JPEG), and the text parts are the fields of an upload (title, description, tags, metadata, profile). The platform makes a PDF with a stand-in converter (text and tables as text pages, a picture as one page; fonts, layout and colours of the source are not kept) and takes it in like an upload, so it goes through the usual checking and processing and its job can be followed. The original file name and the date of conversion are kept in the metadata of the result as converted_from and converted_at; without a title the name of the file is the title. The answer is 202 with the document number, the job, converted_from, source_format and pages. A file over 25 MB is 413; a repeat with the same Idempotency-Key returns the first result. {blue}Suggested; KCHSL to confirm the stand-in converter (a full-fidelity engine can replace it).{/blue}",
         "x-contract-id": "API-DOC-27",
         "x-frd": [
           "FR-126"
@@ -3189,8 +3189,7 @@
         "x-actors": [
           "A1",
           "A2",
-          "A4",
-          "A5"
+          "A4"
         ],
         "x-async": true,
         "parameters": [
@@ -3223,6 +3222,44 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "metadata": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "profile": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
           }
         }
       }

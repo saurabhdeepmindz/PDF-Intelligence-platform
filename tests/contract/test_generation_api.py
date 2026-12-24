@@ -6,12 +6,18 @@
 @ac      AC-GEN-01, AC-GEN-02, AC-GEN-03, AC-GEN-04, AC-GEN-05, AC-SEC-GEN-01, AC-SEC-GEN-02, AC-SEC-GEN-04
 @subtask ST-GEN01-001-BE-05
 """
+import datetime
 import io
 import json
+import struct
+import uuid
 import zipfile
+import zlib
+
+import requests
 
 from test_documents_merge_split_api import make
-from test_documents_upload_api import DOCS
+from test_documents_upload_api import DOCS, tenant_token
 from test_review_api import H1, REVIEWS, op
 from test_tenants_api import UNKNOWN_ID, assert_error
 
@@ -88,3 +94,84 @@ def test_TC_GEN01_001_S01_other_tenants_unknown_ids_no_sign_in_and_bad_bodies_ch
     for bad in ({}, {"format": "pdf"}, {"format": "JSON"}, {"format": 5}, {"format": "json", "tenant_id": b}, {"format": "json", "path": "../x"}, [], "json"):
         assert_error(export(api, a, d, bad), 422, "VALIDATION_FAILED")
     assert len(events(api, a, "document.exported")) == 1
+
+
+# ---- US-GEN01-003: convert Office, HTML or images to PDF (API-DOC-27); sub-task ST-GEN01-003-BE-05, AC-GEN-10 to AC-GEN-13
+
+CONVERT = f"{DOCS}/convert"
+SUPPORTED = "DOCX, XLSX, PPTX, HTML, PNG, JPEG"
+
+
+def _zip(files):
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED) as z:
+        for n, d in files.items():
+            z.writestr(n, d)
+    return b.getvalue()
+
+
+def _png(w=8, h=8):
+    def chunk(k, d):
+        return struct.pack(">I", len(d)) + k + d + struct.pack(">I", zlib.crc32(k + d) & 0xFFFFFFFF)
+    rows = (b"\x00" + b"\x40" * (w * 3)) * h
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b"")
+
+
+SOURCES = {
+    "page.html": ("<html><body><h1>Fee notice</h1><p>Pay by <b>31 March</b></p></body></html>", "HTML"),
+    "letter.docx": (_zip({"[Content_Types].xml": "<Types/>", "word/document.xml": "<w:document><w:body><w:p><w:r><w:t>Dear parent</w:t></w:r></w:p></w:body></w:document>"}), "DOCX"),
+    "fees.xlsx": (_zip({"xl/workbook.xml": '<workbook><sheets><sheet name="Fees" r:id="rId1"/></sheets></workbook>', "xl/_rels/workbook.xml.rels": '<Relationships><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>', "xl/worksheets/sheet1.xml": '<worksheet><sheetData><row r="1"><c r="A1"><v>1200</v></c></row></sheetData></worksheet>'}), "XLSX"),
+    "scan.png": (_png(), "PNG"),
+}
+
+
+def convert(api, t, name, data, fields=None, headers=None, token=True):
+    parts = [(k, (None, v)) for k, v in (fields or {}).items()]
+    if data is not None:
+        parts.append(("file", (name, data, "application/octet-stream")))
+    h = {"Authorization": f"Bearer {tenant_token(api, t)}"} if token else {}
+    return requests.post(api.base + CONVERT, files=parts, headers={**h, **(headers or {})}, timeout=60)
+
+
+def test_TC_GEN01_003_C01_each_supported_format_becomes_a_pdf_document_with_its_original_name_and_date(api):
+    t = api.make_tenant()["id"]
+    today = datetime.date.today()
+    for name, (data, fmt) in SOURCES.items():
+        r = convert(api, t, name, data, {"description": "converted"})
+        assert r.status_code == 202, r.text
+        a = r.json()["data"]
+        assert a["converted_from"] == name and a["source_format"] == fmt and a["pages"] >= 1 and a["document_id"] and a["job_id"]
+        d = api.as_tenant(t, "GET", f"{DOCS}/{a['document_id']}")
+        assert d.status_code == 200, d.text
+        v = d.json()["data"]
+        assert v["title"] == name.rsplit(".", 1)[0] and v["description"] == "converted"
+        assert v["metadata"]["converted_from"] == name
+        assert abs((datetime.date.fromisoformat(v["metadata"]["converted_at"]) - today).days) <= 1
+        f = api.as_tenant(t, "GET", f"{DOCS}/{a['document_id']}/file")
+        assert f.status_code in (200, 404) and (f.status_code == 404 or f.content.startswith(b"%PDF-"))
+    ev = [x for x in api.as_tenant(t, "GET", "/api/v1/audit/events?limit=100").json()["data"] if x["action"] == "document.converted"]
+    assert len(ev) == 4 and "letter" not in json.dumps(ev) and "Dear parent" not in json.dumps(ev)
+
+
+def test_TC_GEN01_003_C02_a_format_that_is_not_supported_is_refused_naming_it_and_nothing_is_kept(api):
+    t = api.make_tenant()["id"]
+    r = convert(api, t, "notes.txt", b"plain text")
+    body = assert_error(r, 422, "VALIDATION_FAILED")
+    assert body["fields"][0]["name"] == "file" and "TXT" in body["fields"][0]["message"] and SUPPORTED in body["fields"][0]["message"]
+    for name, data in (("old.doc", b"\xd0\xcf\x11\xe0" + b"\x00" * 20), ("a.pdf", b"%PDF-1.7\n%%EOF\n"), ("broken.png", _png()[:40]), ("empty.docx", b""), ("x.zip", _zip({"a.txt": "x"}))):
+        assert_error(convert(api, t, name, data), 422, "VALIDATION_FAILED")
+    assert_error(convert(api, t, "x", None), 422, "VALIDATION_FAILED")
+    assert_error(convert(api, t, "a.html", b"<p>x</p>", {"colour": "red"}), 422, "VALIDATION_FAILED")
+    assert api.as_tenant(t, "GET", DOCS).json()["data"] == []
+
+
+def test_TC_GEN01_003_S01_walls_sign_in_and_repeat_with_the_same_key(api):
+    t, other = api.make_tenant()["id"], api.make_tenant()["id"]
+    assert convert(api, t, "page.html", b"<p>x</p>", token=False).status_code == 401
+    key = {"Idempotency-Key": uuid.uuid4().hex}
+    a = convert(api, t, "page.html", b"<p>one</p>", headers=key)
+    b = convert(api, t, "page.html", b"<p>one</p>", headers=key)
+    assert a.status_code == 202 and b.status_code == 202 and a.json()["data"]["document_id"] == b.json()["data"]["document_id"]
+    assert len(api.as_tenant(t, "GET", DOCS).json()["data"]) == 1
+    assert api.as_tenant(other, "GET", f"{DOCS}/{a.json()['data']['document_id']}").status_code == 404
+    assert api.as_tenant(other, "GET", DOCS).json()["data"] == []

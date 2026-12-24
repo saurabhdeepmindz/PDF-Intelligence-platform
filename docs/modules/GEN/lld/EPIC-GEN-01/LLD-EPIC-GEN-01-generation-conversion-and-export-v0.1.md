@@ -64,7 +64,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 |---|---|---|---|
 | US-GEN01-001 | `documents`, `document_reviews` | `document_exports` | Every row carries the tenant identifier; the file is kept in the document storage |
 | US-GEN01-002 | `templates` | `templates` | Every row carries the tenant identifier; changes in one transaction |
-| US-GEN01-003 | `templates` | `templates` | Every row carries the tenant identifier; changes in one transaction |
+| US-GEN01-003 | `documents` | `documents` | Every row carries the tenant identifier; the converted PDF is a new document kept by the upload |
 | US-GEN01-004 | `templates` | `templates` | Every row carries the tenant identifier; changes in one transaction |
 | US-GEN01-005 | `templates` | `templates` | Every row carries the tenant identifier; changes in one transaction |
 | US-GEN01-006 | test data only | test data only | Seed and reset scripts of the project |
@@ -143,15 +143,18 @@ sequenceDiagram
 
 ### 6.3 US-GEN01-003 - Office/HTML/images to PDF: server rules (Backend)
 
-Contracts: owns API-DOC-27; uses none. Screens: none.
+Contracts: owns API-DOC-27; uses none. Screens: none. Built at S170 with a stand-in converter (own code, standard library only); a full-fidelity engine can replace it later.
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
-| backend/apps/platform-api/src/controllers/tenancy/office-html-images-to-pdf.controller.ts | `OfficeHTMLImagesToPDFController`: convertToPdf() | US-GEN01-003 | API-DOC-27 | ST-GEN01-003-BE-01 |
-| backend/libs/tenancy/src/services/office-html-images-to-pdf.service.ts | `OfficeHTMLImagesToPDFService`: convertToPdf() | US-GEN01-003 | API-DOC-27 | ST-GEN01-003-BE-02 |
-| backend/libs/tenancy/src/repositories/office-html-images-to-pdf/contract.ts, database.ts, index.ts | `OfficeHTMLImagesToPDFRepository`: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5) | US-GEN01-003 | - | ST-GEN01-003-BE-03 |
-| backend/apps/platform-api/src/dtos/tenancy/office-html-images-to-pdf.dto.ts | `OfficeHTMLImagesToPDFDto`: one request and one response shape per contract | US-GEN01-003 | API-DOC-27 | ST-GEN01-003-BE-04 |
-| {blue}ai/libs/storage/office_html_images_to_pdf_step.py{/blue} | {blue}`OfficeHTMLImagesToPDFStep`: run() (works through platform_client; never touches the database){/blue} | US-GEN01-003 | - | ST-GEN01-003-BE-05 |
+| backend/apps/platform-api/src/controllers/generation/convert-to-pdf.controller.ts | `ConvertToPdfController`: convertToPdf() | US-GEN01-003 | API-DOC-27 | ST-GEN01-003-BE-01 |
+| backend/libs/documents/src/services/convert-to-pdf.service.ts | `ConvertToPdfService`: convert() (role, conversion, hands the PDF to the upload, audit) | US-GEN01-003 | API-DOC-27 | ST-GEN01-003-BE-02 |
+| backend/libs/documents/src/generation/convert/convert-to-pdf.ts | `detect()`, `convertToPdf()`: the format by content, then the converter | US-GEN01-003 | API-DOC-27 | ST-GEN01-003-BE-02 |
+| backend/libs/documents/src/generation/convert/office-zip.ts, office-text.ts, html-text.ts, text-model.ts | `readParts()`, `docxText()`, `xlsxText()`, `pptxText()`, `htmlText()`: the text of the source, with limits on a ZIP | US-GEN01-003 | API-DOC-27 | ST-GEN01-003-BE-02 |
+| backend/libs/documents/src/generation/convert/pdf-writer.ts | `textPdf()`, `picturePdf()`, `jpegPicture()`, `pngPicture()`: the PDF with its cross-reference table | US-GEN01-003 | API-DOC-27 | ST-GEN01-003-BE-02 |
+| backend/libs/documents/src/repositories/single-file-upload/contract.ts, database.ts, index.ts | `SingleFileUploadRepository` (already built): keeps the converted PDF as a document; this story adds no table of its own | US-GEN01-003 | - | ST-GEN01-003-BE-03 |
+| backend/apps/platform-api/src/dtos/generation/convert-to-pdf.dto.ts | `ConvertToPdfDto`: fromParts(), toAccepted() | US-GEN01-003 | API-DOC-27 | ST-GEN01-003-BE-04 |
+| {blue}ai/libs/storage/office_html_images_to_pdf_step.py{/blue} | {blue}`OfficeHTMLImagesToPDFStep`: run() (not built: the conversion is made in the request){/blue} | US-GEN01-003 | - | ST-GEN01-003-BE-05 |
 
 | Method | Steps (control steps named) | Depends on |
 |---|---|---|
@@ -363,3 +366,14 @@ Story US-GEN01-001 built the export of structured output (one new contract, one 
 | generation/export-content | The reviewed sections (removed left out), else the found sections | AC-GEN-03 |
 | services/export-structured-output | Makes, keeps and gives back exports; refuses documents not usable | AC-GEN-05, AC-SEC-GEN-01 |
 | repositories/export-structured-output | Table document_exports | AC-GEN-03 |
+
+### 6.3.1 Release R69, Sprint S170; 14 Dec 2026
+
+Story US-GEN01-003 built the conversion to PDF (one contract updated).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| generation/convert/office-zip, office-text, html-text | The text of DOCX, XLSX, PPTX and HTML, with limits on the ZIP | AC-GEN-10 |
+| generation/convert/pdf-writer | Text pages and one picture page, with a proper cross-reference table | AC-GEN-10 |
+| generation/convert/convert-to-pdf | The format by content; refusal naming the format and the supported ones | AC-GEN-10, AC-GEN-12 |
+| services/convert-to-pdf | Hands the PDF to the upload; keeps the original name and the date | AC-GEN-11, AC-GEN-13, AC-SEC-GEN-01 |

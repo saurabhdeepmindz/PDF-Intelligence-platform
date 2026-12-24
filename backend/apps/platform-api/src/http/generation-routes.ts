@@ -22,10 +22,15 @@
  */
 
 
-export type GenerationTarget = 'createDocumentExport' | 'getDocumentExportFile';
+import type { ExportStructuredOutputController } from '../controllers/generation/export-structured-output.controller';
+import type { ConvertToPdfController } from '../controllers/generation/convert-to-pdf.controller';
+
+export type GenerationTarget = 'createDocumentExport' | 'getDocumentExportFile' | 'convertToPdf';
+export type GenerationCalls = Pick<ExportStructuredOutputController, 'createDocumentExport' | 'getDocumentExportFile'> & Pick<ConvertToPdfController, 'convertToPdf'>;
 const ID = '([^/]+)';
 
-export const GENERATION_ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: GenerationTarget; param?: string; param2?: string }> = [
+export const GENERATION_ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: GenerationTarget; param?: string; param2?: string; upload?: 'form' }> = [
+  { method: 'POST', pattern: /^\/api\/v1\/documents\/convert$/, target: 'convertToPdf', upload: 'form' },
   { method: 'POST', pattern: new RegExp(`^/api/v1/documents/${ID}/exports$`), target: 'createDocumentExport', param: 'document_id' },
   { method: 'GET', pattern: new RegExp(`^/api/v1/documents/${ID}/exports/${ID}/file$`), target: 'getDocumentExportFile', param: 'document_id', param2: 'export_id' },
 ];

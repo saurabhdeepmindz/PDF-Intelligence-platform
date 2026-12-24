@@ -44,13 +44,19 @@
      "A repeat of the same write with the same key returns the first result (FR-151)."
     ],
     [
-     "body",
-     "object",
+     "file",
+     "binary (multipart part)",
      "Yes",
-     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+     "A DOCX, XLSX, PPTX, HTML, PNG or JPEG file of up to 25 MB."
+    ],
+    [
+     "title, description, tags, metadata, profile",
+     "multipart text parts",
+     "No",
+     "The fields of an upload (API-DOC-01); without a title the file name is the title."
     ]
    ],
-   "response": "202 Accepted. A job was started; follow it with the job reference. Body: the standard envelope with data and meta.",
+   "response": "202 Accepted. Body: the standard envelope with data (document_id, job_id, status_path, duplicate_of, linked, quarantined, converted_from, source_format, pages).",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -59,6 +65,10 @@
     [
      "FORBIDDEN (403)",
      "The caller's role does not allow this operation"
+    ],
+    [
+     "PAYLOAD_TOO_LARGE (413)",
+     "The file is over 25 MB"
     ],
     [
      "VALIDATION_FAILED (422)",
@@ -73,7 +83,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R2. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": "Contract draft v1.0.0-draft.1; release R2 (S170: stand-in converter, answers 202 like an upload). {blue}Suggested; KCHSL to confirm.{/blue} Called by consuming applications and the SDK; no screen story of this epic uses it.",
    "internal": true
   },
   {
@@ -493,7 +503,7 @@
     "A field is wrong: the server answers 422 and names the field; nothing is saved.",
     "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
     "The format is not supported, so the platform lists the formats that are.",
-    "Export is switched off for the document, so the request is refused."
+    "The file is damaged, too large to open or makes more than 2000 pages: the server answers 422 and names the cause."
    ],
    "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
    "fields": [],

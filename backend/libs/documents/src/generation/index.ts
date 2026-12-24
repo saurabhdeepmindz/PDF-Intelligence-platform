@@ -22,3 +22,7 @@ export type { ExportFormat } from './export-request';
 export { writeExport } from './export-writers';
 export type { ExportContent, ExportNode } from './export-model';
 export { crc32 } from './zip-store';
+export { ConvertToPdfService, CONVERT_ROLES } from '../services/convert-to-pdf.service';
+export type { ConvertAnswer } from '../services/convert-to-pdf.service';
+export { convertToPdf, detect, SOURCE_FORMATS } from './convert/convert-to-pdf';
+export type { Converted, SourceFormat } from './convert/convert-to-pdf';
