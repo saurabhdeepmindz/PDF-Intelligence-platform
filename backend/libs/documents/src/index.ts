@@ -246,4 +246,5 @@ export { PrismaLargeFileResumableUploadRepository } from './repositories/large-f
 export type { LargeFileResumableUploadRepository, UploadRow, PartRow } from './repositories/large-file-resumable-upload';
 export { InMemoryUploads } from './testing/in-memory-uploads';
 export type { IngestionSettingsPort } from './document-ports';
+export * from './generation';
 export { PLATFORM_MAX_FILE_BYTES, DEFAULT_PART_BYTES, MIN_PART_BYTES, MAX_PART_BYTES, UPLOAD_LIFETIME_HOURS, MAX_OPEN_UPLOADS, expectedPartSize, totalPartsOf, missingParts, firstMissing } from './resumable-rules';

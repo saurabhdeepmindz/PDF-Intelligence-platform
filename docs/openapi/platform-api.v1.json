@@ -6552,7 +6552,7 @@
           "Documents"
         ],
         "summary": "Export structured output or Office formats",
-        "description": "In plain words: export structured output or Office formats. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "In plain words: export the structured content of a document. EXPORT (S169): body {format}: one of json, markdown, html, text, docx; any other field is 422. The export is made from the sections a reviewer approved or edited when a review exists (removed sections left out), otherwise from the sections the platform found. It carries the document number and version (and the review revision), the order of the sections and the page each comes from, where the format allows it. A document that is in quarantine, failed or not yet checked is refused with 422 and the reason. The right documents:download is needed. Answers 201 with {id, document_id, format, version, review_revision, content_source (review or structure), section_count, file_name, content_type, size_bytes, sha256, created_by, created_at, file_path}; fetch the file with API-DOC-38. The export is made in the request (it is small), so no job is needed. The audit trail records the format and numbers, never the text or the name of the file. {blue}Answering 201 instead of 202 with a job, the right documents:download and the refusal of unchecked documents are suggestions; KCHSL to confirm.{/blue}",
         "x-contract-id": "API-DOC-26",
         "x-frd": [
           "FR-124",
@@ -6566,7 +6566,7 @@
           "A4",
           "A5"
         ],
-        "x-async": true,
+        "x-async": false,
         "parameters": [
           {
             "name": "document_id",
@@ -6581,8 +6581,8 @@
           }
         ],
         "responses": {
-          "202": {
-            "description": "Accepted. A job was started; follow it with the job reference.",
+          "201": {
+            "description": "Created. The export was made.",
             "content": {
               "application/json": {
                 "schema": {
@@ -15371,6 +15371,75 @@
           },
           "422": {
             "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/v1/documents/{document_id}/exports/{export_id}/file": {
+      "get": {
+        "operationId": "getDocumentExportFile",
+        "tags": [
+          "Documents"
+        ],
+        "summary": "Download the file of an export",
+        "description": "In plain words: download the file of an export. DOWNLOAD AN EXPORT (S169): gives the file of an export made with API-DOC-26: the bytes as they were made, with the Content-Type of the format (application/json, text/markdown, text/html, text/plain or the DOCX type), Content-Disposition attachment with a safe name, X-Content-Type-Options nosniff and no-store; not the standard envelope. document_id and export_id are identifiers; an export of another document or tenant is 404. The right documents:download is needed. Each download is recorded in the audit trail (format and size only).",
+        "x-contract-id": "API-DOC-38",
+        "x-frd": [
+          "FR-124"
+        ],
+        "x-status": "draft",
+        "x-release": "R1",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "export_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK. The original file.",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequests"

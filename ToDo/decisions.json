@@ -4774,6 +4774,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-342",
+   "kind": "decision",
+   "title": "S169 = US-GEN01-001: the export is made in the request and answers 201 (not a job), the right documents:download, and documents that are not usable are refused stay Suggested",
+   "detail": "KCHSL to confirm; a job can be added when exports become large",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "GEN",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

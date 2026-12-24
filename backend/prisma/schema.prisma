@@ -63,6 +63,7 @@ model Tenant {
   documentComparisons     DocumentComparison[]
   documentReviews         DocumentReview[]
   documentPublications    DocumentPublication[]
+  documentExports         DocumentExport[]
   reviewEvents            ReviewEvent[]
   reviewApprovals         ReviewApproval[]
   reviewCorrections       ReviewCorrection[]
@@ -726,6 +727,7 @@ model Document {
   comparisons          DocumentComparison[]
   reviews              DocumentReview[]
   publication          DocumentPublication?
+  exports              DocumentExport[]
   extractedContent     ExtractedContent[]
   ocrResults           OcrResult[]
   structureVersions    StructureVersion[]
@@ -1170,4 +1172,28 @@ model DocumentPublication {
   @@index([scheduledPublishAt])
   @@index([scheduledExpireAt])
   @@map("document_publications")
+}
+
+/// US-GEN01-001: one export of the structured content of a document (the file itself is kept in the document storage).
+model DocumentExport {
+  id          String   @id @db.Uuid
+  tenantId    String   @map("tenant_id") @db.Uuid
+  documentId  String   @map("document_id") @db.Uuid
+  format      String
+  version     Int
+  revision    Int?
+  source      String
+  nodeCount   Int      @map("node_count")
+  fileName    String   @map("file_name")
+  contentType String   @map("content_type")
+  sizeBytes   Int      @map("size_bytes")
+  sha256      String
+  storageKey  String   @map("storage_key")
+  createdBy   String   @map("created_by")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  document    Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, documentId, createdAt])
+  @@map("document_exports")
 }

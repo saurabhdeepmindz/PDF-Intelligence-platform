@@ -62,7 +62,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 
 | Story | Reads | Writes | Note |
 |---|---|---|---|
-| US-GEN01-001 | `templates` | `templates` | Every row carries the tenant identifier; changes in one transaction |
+| US-GEN01-001 | `documents`, `document_reviews` | `document_exports` | Every row carries the tenant identifier; the file is kept in the document storage |
 | US-GEN01-002 | `templates` | `templates` | Every row carries the tenant identifier; changes in one transaction |
 | US-GEN01-003 | `templates` | `templates` | Every row carries the tenant identifier; changes in one transaction |
 | US-GEN01-004 | `templates` | `templates` | Every row carries the tenant identifier; changes in one transaction |
@@ -75,15 +75,19 @@ One slice per story. Sub-task IDs are reserved here; the sub-task step adds deta
 
 ### 6.1 US-GEN01-001 - Export structured output: server rules (Backend)
 
-Contracts: owns API-DOC-26; uses none. Screens: none.
+Contracts: owns API-DOC-26, API-DOC-38 (added at S169); uses none. Screens: none.
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
-| backend/apps/platform-api/src/controllers/tenancy/export-structured-output.controller.ts | `ExportStructuredOutputController`: createDocumentExport() | US-GEN01-001 | API-DOC-26 | ST-GEN01-001-BE-01 |
-| backend/libs/tenancy/src/services/export-structured-output.service.ts | `ExportStructuredOutputService`: createDocumentExport() | US-GEN01-001 | API-DOC-26 | ST-GEN01-001-BE-02 |
-| backend/libs/tenancy/src/repositories/export-structured-output/contract.ts, database.ts, index.ts | `ExportStructuredOutputRepository`: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5) | US-GEN01-001 | - | ST-GEN01-001-BE-03 |
-| backend/apps/platform-api/src/dtos/tenancy/export-structured-output.dto.ts | `ExportStructuredOutputDto`: one request and one response shape per contract | US-GEN01-001 | API-DOC-26 | ST-GEN01-001-BE-04 |
-| {blue}ai/libs/generation/export_structured_output_step.py{/blue} | {blue}`ExportStructuredOutputStep`: run() (works through platform_client; never touches the database){/blue} | US-GEN01-001 | - | ST-GEN01-001-BE-05 |
+| backend/apps/platform-api/src/controllers/generation/export-structured-output.controller.ts | `ExportStructuredOutputController`: createDocumentExport(), getDocumentExportFile() | US-GEN01-001 | API-DOC-26, API-DOC-38 | ST-GEN01-001-BE-01 |
+| backend/libs/documents/src/services/export-structured-output.service.ts | `ExportStructuredOutputService`: createExport(), getExportFile() | US-GEN01-001 | API-DOC-26, API-DOC-38 | ST-GEN01-001-BE-02 |
+| backend/libs/documents/src/repositories/export-structured-output/contract.ts, database.ts, index.ts | `ExportsRepository`: save(), find() (the only code that touches PostgreSQL, rule B5) | US-GEN01-001 | - | ST-GEN01-001-BE-03 |
+| backend/apps/platform-api/src/dtos/generation/export-structured-output.dto.ts | `ExportStructuredOutputDto`: toExport() | US-GEN01-001 | API-DOC-26 | ST-GEN01-001-BE-04 |
+| backend/libs/documents/src/generation/export-request.ts | `exportRequest()`: reads the body {format} | US-GEN01-001 | API-DOC-26 | ST-GEN01-001-BE-02 |
+| backend/libs/documents/src/generation/export-writers.ts | `writeExport()`: JSON, Markdown, HTML, plain text, DOCX | US-GEN01-001 | API-DOC-26 | ST-GEN01-001-BE-02 |
+| backend/libs/documents/src/generation/docx-writer.ts, zip-store.ts | `docxOf()`, `zipStore()`, `crc32()`: the DOCX container with the standard library only | US-GEN01-001 | API-DOC-26 | ST-GEN01-001-BE-02 |
+| backend/libs/documents/src/generation/export-content.ts | `ExportContentSource`: the reviewed sections, else the found sections | US-GEN01-001 | API-DOC-26 | ST-GEN01-001-BE-02 |
+| {blue}ai/libs/generation/export_structured_output_step.py{/blue} | {blue}`ExportStructuredOutputStep`: run() (works through platform_client; never touches the database; not built, the export is made in the request){/blue} | US-GEN01-001 | - | ST-GEN01-001-BE-05 |
 
 | Method | Steps (control steps named) | Depends on |
 |---|---|---|
@@ -268,6 +272,7 @@ sequenceDiagram
 | API-DOC-27 | convertToPdf | POST /api/v1/documents/convert | US-GEN01-003 | consuming applications and SDK |
 | API-DOC-28 | generateDocument | POST /api/v1/documents/generate | US-GEN01-004 | consuming applications and SDK |
 | API-DOC-26 | createDocumentExport | POST /api/v1/documents/{document_id}/exports | US-GEN01-001 | consuming applications and SDK |
+| API-DOC-38 | getDocumentExportFile | GET /api/v1/documents/{document_id}/exports/{export_id}/file | US-GEN01-001 | consuming applications and SDK |
 
 ## 7a. Security controls (OWASP control table)
 
@@ -347,3 +352,14 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+### 6.1.1 Release R69, Sprint S169; 14 Dec 2026
+
+Story US-GEN01-001 built the export of structured output (one new contract, one updated).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| generation/export-request | Reads the body: the format | AC-GEN-02, AC-SEC-GEN-02 |
+| generation/export-writers, docx-writer, zip-store | JSON, Markdown, HTML, text and DOCX with number, version and page | AC-GEN-01, AC-GEN-03, AC-GEN-04 |
+| generation/export-content | The reviewed sections (removed left out), else the found sections | AC-GEN-03 |
+| services/export-structured-output | Makes, keeps and gives back exports; refuses documents not usable | AC-GEN-05, AC-SEC-GEN-01 |
+| repositories/export-structured-output | Table document_exports | AC-GEN-03 |

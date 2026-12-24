@@ -10,11 +10,11 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 10) |
 | User stories in the plan | 263 |
-| User stories built | 174 |
-| User stories pending | 89 |
-| Releases cut so far | 68 (R1 to R68) |
-| Sprints built so far | 167 (S01 to S168) |
-| Stories per release so far | 2.6 |
+| User stories built | 175 |
+| User stories pending | 88 |
+| Releases cut so far | 69 (R1 to R69) |
+| Sprints built so far | 168 (S01 to S169) |
+| Stories per release so far | 2.5 |
 | Releases still to come (estimate) | about 35 at the same pace |
 
 The estimate is stories pending divided by the pace so far. It is a guide, not a plan: security packs and client screens (built last) change the pace. Two sprints make a release.
@@ -45,7 +45,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 20 | CMP | 6 | 6 | 0 | 100% (Complete) | R63 to R65 | - |
 | 21 | REV | 9 | 9 | 0 | 100% (Complete) | R65 to R67 | - |
 | 22 | PUB | 9 | 8 | 1 | 88% (In progress) | R68 to R68 | US-PUB01-007 Accessibility: platform rules |
-| 23 | GEN | 6 | 0 | 6 | 0% (Not started) | - | US-GEN01-001 Export structured output: server rules |
+| 23 | GEN | 6 | 1 | 5 | 16% (In progress) | R69 to R69 | US-GEN01-002 PDF to Office formats: platform rules |
 | 24 | RDX | 7 | 0 | 7 | 0% (Not started) | - | US-RDX01-001 PII / sensitive data detection: server rules |
 | 25 | FBK | 13 | 0 | 13 | 0% (Not started) | - | US-FBK01-002 Anchored feedback: server rules |
 | 26 | NOT | 9 | 0 | 9 | 0% (Not started) | - | US-NOT01-002 Event catalogue: server rules |
@@ -123,6 +123,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R66 | S153, S154, S155, S156 | US-REV01-003; US-REV01-004; US-REV01-005; US-REV01-006 |
 | R67 | S157, S158, S159 | US-REV01-007; US-REV01-008; US-REV01-009 |
 | R68 | S160, S161, S162, S163, S164, S165, S166, S167, S168 | US-PUB01-001; US-PUB01-002; US-PUB01-008; US-PUB01-009; US-PUB01-006; US-PUB01-005; US-PUB01-003; US-PUB01-004 |
+| R69 | S169 | US-GEN01-001 |
 
 ## 4. User stories still to build
 
@@ -232,11 +233,10 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 |---|---|---|
 | US-PUB01-007 | Accessibility: platform rules | BE |
 
-### GEN (6 pending)
+### GEN (5 pending)
 
 | Story | Name | Kind |
 |---|---|---|
-| US-GEN01-001 | Export structured output: server rules | BE |
 | US-GEN01-002 | PDF to Office formats: platform rules | BE |
 | US-GEN01-003 | Office/HTML/images to PDF: server rules | BE |
 | US-GEN01-004 | Template-based PDF generation: server rules | BE |

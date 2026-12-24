@@ -1,0 +1,30 @@
+# Release R69
+
+**Created 14 Dec 2026 by /prd. Draft; dates are filled at sprint planning.**
+
+## Scope
+Generation, conversion and export of documents (module 23 GEN, epic EPIC-GEN-01): export the structured content in several formats, convert PDF to Office formats and Office, HTML or images to PDF, generate PDFs from templates, and re-assemble an edited document. Stories are built one by one in the order 001 export, 003 to PDF, 004 templates, 002 to Office formats, 005 re-assemble, then the security pack 006.
+
+| Story | Sub-tasks | Sprint |
+|---|---|---|
+| US-GEN01-001 Export structured output: server rules (API-DOC-26 (answers 201), API-DOC-38 (new)) | ST-GEN01-001-BE-01, ST-GEN01-001-BE-02, ST-GEN01-001-BE-03, ST-GEN01-001-BE-04, ST-GEN01-001-BE-05 | S169 |
+
+Next: US-GEN01-003 (convert Office, HTML or images to PDF, API-DOC-27).
+
+## Sprints
+S169 (built and closed 14 Dec 2026; see `sprints/S169/test-results/summary.md`).
+
+## Regression gate
+| Sprint | Baseline | Closing | Result |
+|---|---|---|---|
+| S169 | the previous closing run (2536 Jest, 2582 pytest) | `sprints/S169/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2563 Jest passed; 2585 pytest passed, 37 skipped |
+
+## Open in this release
+- API-DOC-26 answers 201 with the export instead of 202 with a job, because the export is made in the request; the file has its own route (API-DOC-38). {blue}Suggested; KCHSL to confirm.{/blue}
+- Large documents (up to 2000 sections) are exported in the request; a very long export would need a job. Not seen in tests.
+- The export of a document whose review is not approved is allowed (the sections as edited so far, with the review revision named); only quarantined, failed and unchecked documents are refused. {blue}Suggested; KCHSL to confirm.{/blue}
+- The Python step class of the LLD is not built: nothing in this story is done outside the platform.
+- The 429 rate-limit answer cannot be tested yet.
+
+## Go / no-go
+Open until the release closes. The decision is the product owner's.

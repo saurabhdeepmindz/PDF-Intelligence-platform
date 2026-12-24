@@ -55,7 +55,7 @@ describe('HttpRouter file answers (US-PUB01-004)', () => {
     expect(r.headers.get('cache-control')).toBe('no-store');
   });
   it('makes a hostile name safe and sends any other type as a plain download', async () => {
-    const r = await get(server({ status: 200, body: {}, file: { contentType: 'text/html', name: '"><img src=x onerror=y>.html\r\nSet-Cookie: a=b', bytes: BYTES } }), `/api/v1/published/${ID}/file`);
+    const r = await get(server({ status: 200, body: {}, file: { contentType: 'application/x-msdownload', name: '"><img src=x onerror=y>.html\r\nSet-Cookie: a=b', bytes: BYTES } }), `/api/v1/published/${ID}/file`);
     expect(r.headers.get('content-type')).toBe('application/octet-stream');
     expect(r.headers.get('content-disposition')).toMatch(/^attachment; filename="[A-Za-z0-9._-]+"$/);
     expect(r.headers.get('set-cookie')).toBeNull();

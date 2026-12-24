@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 224 rows (99 pending, 125 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 225 rows (99 pending, 126 suggested).
 
 ## Design decisions
 
@@ -185,6 +185,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-338 | {blue}S165 = US-PUB01-005: viewer defaults (#1A1A1A on #FFFFFF, system font), font list, https logo and the 4.5 to 1 contrast limit stay Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-339 | {blue}S166 = US-PUB01-003: reader roles and groups come in the request, the right documents:read, and a successful read is not recorded (only refusals) stay Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-340 | {blue}S167 = US-PUB01-004: a blocked download answers 403, each download is recorded, and only the stored original is offered stay Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-342 | {blue}S169 = US-GEN01-001: the export is made in the request and answers 201 (not a job), the right documents:download, and documents that are not usable are refused stay Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 
