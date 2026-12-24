@@ -293,6 +293,102 @@
    ],
    "notes": "Contract draft v1.0.0-draft.1; release R1. Called by consuming applications and the SDK; no screen story of this epic uses it. S160: unpublish keeps who published and who took it off; a document never published is answered as unpublished (changed false). Same answer shape as publish. S163: concurrent publish and unpublish are decided by a compare-and-set on state, version and revision; the loser answers as a repeat (changed false) or 409 PUBLICATION_CHANGED.",
    "internal": true
+  },
+  {
+   "id": "API-REV-16",
+   "method": "GET",
+   "path": "/api/v1/reviews/{review_id}/controls",
+   "purpose": "Read the download, print and copy controls",
+   "owner": "US-PUB01-006",
+   "request": [
+    [
+     "review_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1 (S164). Suggested for KCHSL: everything allowed until blocked; the right publish:publish.",
+   "internal": true
+  },
+  {
+   "id": "API-REV-17",
+   "method": "PUT",
+   "path": "/api/v1/reviews/{review_id}/controls",
+   "purpose": "Allow or block download, print and copy",
+   "owner": "US-PUB01-006",
+   "request": [
+    [
+     "review_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "Idempotency-Key",
+     "string (header)",
+     "No",
+     "A repeat of the same write with the same key returns the first result (FR-151)."
+    ],
+    [
+     "body",
+     "object",
+     "Yes",
+     "{download?, print?, copy?}: one or more, each true or false; any other field is 422."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract draft v1.0.0-draft.1; release R1 (S164).",
+   "internal": true
   }
  ],
  "stories": [
@@ -886,7 +982,10 @@
    "wf_steps": "W14 server-side steps",
    "screens": [],
    "pictures": [],
-   "owns": [],
+   "owns": [
+    "API-REV-16",
+    "API-REV-17"
+   ],
    "uses": [],
    "platform": true,
    "goal": "As a content reviewer / publisher, I want the platform to provide download & export controls (VIEW-06), so that the platform will let download, print and copy be allowed or blocked for each document (VIEW-06).",

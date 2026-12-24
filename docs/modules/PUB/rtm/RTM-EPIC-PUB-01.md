@@ -4,7 +4,7 @@ Built 2026-12-24 by `build_rtm.py` v1.1 (skill maintain-rtm). Do not edit by han
 
 ## Summary
 
-**38 rows: 17 Done - no workflow test, 21 In progress · open defects: 4 S3, 1 S4.** LLD used: `LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md`.
+**38 rows: 21 Done - no workflow test, 17 In progress · open defects: 4 S3, 1 S4.** LLD used: `LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md`.
 
 ## How to read
 
@@ -39,10 +39,10 @@ One row per FRD requirement and story. Status: Done, Done - no workflow test, In
 | FR-102.2 |  |  | EPIC-PUB-01 | W14 |  | US-PUB01-005 | BE | PUB01-005-A01, PUB01-005-A02, PUB01-005-A03, PUB01-005-A04 | - | LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-005-BE-01, ST-PUB01-005-BE-02 | TC-PUB01-005-P01, TC-PUB01-005-P02, TC-PUB01-005-P03, TC-PUB01-005-P04 |  |  |  |  |  |  |  |  | In progress |
 | FR-102.3 |  |  | EPIC-PUB-01 | W14 |  | US-PUB01-005 | BE | PUB01-005-A01, PUB01-005-A02, PUB01-005-A03, PUB01-005-A04 | - | LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-005-BE-01, ST-PUB01-005-BE-02 | TC-PUB01-005-P01, TC-PUB01-005-P02, TC-PUB01-005-P03, TC-PUB01-005-P04 |  |  |  |  |  |  |  |  | In progress |
 | FR-102.4 |  |  | EPIC-PUB-01 | W14 |  | US-PUB01-005 | BE | PUB01-005-A01, PUB01-005-A02, PUB01-005-A03, PUB01-005-A04 | - | LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-005-BE-01, ST-PUB01-005-BE-02 | TC-PUB01-005-P01, TC-PUB01-005-P02, TC-PUB01-005-P03, TC-PUB01-005-P04 |  |  |  |  |  |  |  |  | In progress |
-| FR-103.1 |  |  | EPIC-PUB-01 | W14 |  | US-PUB01-006 | BE | PUB01-006-A01, PUB01-006-A02, PUB01-006-A03, PUB01-006-A04 | - | LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-006-BE-01, ST-PUB01-006-BE-02 | TC-PUB01-006-P01, TC-PUB01-006-P02, TC-PUB01-006-P03, TC-PUB01-006-P04 |  |  |  |  |  |  |  |  | In progress |
-| FR-103.2 |  |  | EPIC-PUB-01 | W14 |  | US-PUB01-006 | BE | PUB01-006-A01, PUB01-006-A02, PUB01-006-A03, PUB01-006-A04 | - | LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-006-BE-01, ST-PUB01-006-BE-02 | TC-PUB01-006-P01, TC-PUB01-006-P02, TC-PUB01-006-P03, TC-PUB01-006-P04 |  |  |  |  |  |  |  |  | In progress |
-| FR-103.3 |  |  | EPIC-PUB-01 | W14 |  | US-PUB01-006 | BE | PUB01-006-A01, PUB01-006-A02, PUB01-006-A03, PUB01-006-A04 | - | LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-006-BE-01, ST-PUB01-006-BE-02 | TC-PUB01-006-P01, TC-PUB01-006-P02, TC-PUB01-006-P03, TC-PUB01-006-P04 |  |  |  |  |  |  |  |  | In progress |
-| FR-103.4 |  |  | EPIC-PUB-01 | W14 |  | US-PUB01-006 | BE | PUB01-006-A01, PUB01-006-A02, PUB01-006-A03, PUB01-006-A04 | - | LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-006-BE-01, ST-PUB01-006-BE-02 | TC-PUB01-006-P01, TC-PUB01-006-P02, TC-PUB01-006-P03, TC-PUB01-006-P04 |  |  |  |  |  |  |  |  | In progress |
+| FR-103.1 |  |  | EPIC-PUB-01 | W14 |  | US-PUB01-006 | BE | PUB01-006-A01, PUB01-006-A02, PUB01-006-A03, PUB01-006-A04 | - | LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-006-BE-01, ST-PUB01-006-BE-02 | TC-PUB01-006-P01, TC-PUB01-006-P02, TC-PUB01-006-P03, TC-PUB01-006-P04 |  |  |  | R68 | S164 | ../../../releases/R68/sprints/S164/test-results/summary.md |  |  | Done - no workflow test |
+| FR-103.2 |  |  | EPIC-PUB-01 | W14 |  | US-PUB01-006 | BE | PUB01-006-A01, PUB01-006-A02, PUB01-006-A03, PUB01-006-A04 | - | LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-006-BE-01, ST-PUB01-006-BE-02 | TC-PUB01-006-P01, TC-PUB01-006-P02, TC-PUB01-006-P03, TC-PUB01-006-P04 |  |  |  | R68 | S164 | ../../../releases/R68/sprints/S164/test-results/summary.md |  |  | Done - no workflow test |
+| FR-103.3 |  |  | EPIC-PUB-01 | W14 |  | US-PUB01-006 | BE | PUB01-006-A01, PUB01-006-A02, PUB01-006-A03, PUB01-006-A04 | - | LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-006-BE-01, ST-PUB01-006-BE-02 | TC-PUB01-006-P01, TC-PUB01-006-P02, TC-PUB01-006-P03, TC-PUB01-006-P04 |  |  |  | R68 | S164 | ../../../releases/R68/sprints/S164/test-results/summary.md |  |  | Done - no workflow test |
+| FR-103.4 |  |  | EPIC-PUB-01 | W14 |  | US-PUB01-006 | BE | PUB01-006-A01, PUB01-006-A02, PUB01-006-A03, PUB01-006-A04 | - | LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-006-BE-01, ST-PUB01-006-BE-02 | TC-PUB01-006-P01, TC-PUB01-006-P02, TC-PUB01-006-P03, TC-PUB01-006-P04 |  |  |  | R68 | S164 | ../../../releases/R68/sprints/S164/test-results/summary.md |  |  | Done - no workflow test |
 | FR-104.1 |  |  | EPIC-PUB-01 | W14 |  | US-PUB01-007 | BE | PUB01-007-A01, PUB01-007-A02, PUB01-007-A03, PUB01-007-A04 | - | LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-007-BE-01, ST-PUB01-007-BE-02 | TC-PUB01-007-P01, TC-PUB01-007-P02, TC-PUB01-007-P03, TC-PUB01-007-P04 |  |  |  |  |  |  |  |  | In progress |
 | FR-104.2 |  |  | EPIC-PUB-01 | W14 |  | US-PUB01-007 | BE | PUB01-007-A01, PUB01-007-A02, PUB01-007-A03, PUB01-007-A04 | - | LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-007-BE-01, ST-PUB01-007-BE-02 | TC-PUB01-007-P01, TC-PUB01-007-P02, TC-PUB01-007-P03, TC-PUB01-007-P04 |  |  |  |  |  |  |  |  | In progress |
 | FR-104.3 |  |  | EPIC-PUB-01 | W14 |  | US-PUB01-007 | BE | PUB01-007-A01, PUB01-007-A02, PUB01-007-A03, PUB01-007-A04 | - | LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md | v0.1 | ST-PLT00-001-BE-03, ST-PLT00-002-BE-03, ST-PLT00-004-BE-03, ST-PUB01-007-BE-01, ST-PUB01-007-BE-02 | TC-PUB01-007-P01, TC-PUB01-007-P02, TC-PUB01-007-P03, TC-PUB01-007-P04 |  |  |  |  |  |  |  |  | In progress |
@@ -73,10 +73,6 @@ One row per FRD requirement and story. Status: Done, Done - no workflow test, In
 - FR-102.3 / US-PUB01-005: no sprint, result
 - FR-102.4 / US-PUB01-005: no sprint, result
 - US-PUB01-005: no workflow test (WF-/IT- tag) for workflow W14
-- FR-103.1 / US-PUB01-006: no sprint, result
-- FR-103.2 / US-PUB01-006: no sprint, result
-- FR-103.3 / US-PUB01-006: no sprint, result
-- FR-103.4 / US-PUB01-006: no sprint, result
 - US-PUB01-006: no workflow test (WF-/IT- tag) for workflow W14
 - FR-104.1 / US-PUB01-007: no sprint, result
 - FR-104.2 / US-PUB01-007: no sprint, result

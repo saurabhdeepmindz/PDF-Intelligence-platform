@@ -31,3 +31,8 @@ export { PrismaScheduleRepository } from './repositories/scheduled-publishing-ex
 export type { ScheduleRow, ScheduleRepository } from './repositories/scheduled-publishing-expiry';
 export { localToUtc, utcToLocal } from './zoned-time';
 export { InMemorySchedule } from './testing/in-memory-schedule';
+export { DownloadExportControlsService } from './services/download-export-controls.service';
+export type { ControlsAnswer } from './services/download-export-controls.service';
+export { PrismaControlsRepository, ALLOW_ALL } from './repositories/download-export-controls';
+export type { Controls, ControlsRow, ControlsRepository } from './repositories/download-export-controls';
+export { InMemoryControls } from './testing/in-memory-controls';

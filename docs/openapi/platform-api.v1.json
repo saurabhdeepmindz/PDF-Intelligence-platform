@@ -15103,6 +15103,124 @@
           }
         }
       }
+    },
+    "/api/v1/reviews/{review_id}/controls": {
+      "get": {
+        "operationId": "getControls",
+        "tags": [
+          "Review and publishing"
+        ],
+        "summary": "Read the download, print and copy controls of a document",
+        "description": "In plain words: read the download, print and copy controls of a document. READ THE CONTROLS (S164) The controls decide what a reader may do with a published document: download, print and copy, each true (allowed) or false (blocked). Everything is allowed until a publisher blocks it. The platform refuses a blocked action itself, even if the viewer hides the button. review_id is the document identifier. The right publish:publish is needed. Answers 200 with {id, document_id, download, print, copy, set_by, set_at, changed}.",
+        "x-contract-id": "API-REV-16",
+        "x-frd": [
+          "FR-103"
+        ],
+        "x-status": "draft",
+        "x-release": "R1",
+        "x-actors": [
+          "A4",
+          "A5"
+        ],
+        "parameters": [
+          {
+            "name": "review_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "put": {
+        "operationId": "setControls",
+        "tags": [
+          "Review and publishing"
+        ],
+        "summary": "Allow or block download, print and copy for a document",
+        "description": "In plain words: allow or block download, print and copy for a document. SET THE CONTROLS (S164) The controls decide what a reader may do with a published document: download, print and copy, each true (allowed) or false (blocked). Everything is allowed until a publisher blocks it. The platform refuses a blocked action itself, even if the viewer hides the button. review_id is the document identifier. The right publish:publish is needed. Body {download, print, copy}: give one or more, each true or false; only the ones given change; any other field is 422. A repeat that changes nothing answers changed false and is not recorded again. Answers 200 with the controls as the read. The audit trail records who and the three values, never any text.",
+        "x-contract-id": "API-REV-17",
+        "x-frd": [
+          "FR-103"
+        ],
+        "x-status": "draft",
+        "x-release": "R1",
+        "x-actors": [
+          "A4",
+          "A5"
+        ],
+        "parameters": [
+          {
+            "name": "review_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
     }
   },
   "webhooks": {

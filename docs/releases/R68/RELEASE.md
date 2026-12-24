@@ -11,6 +11,7 @@ Publishing of documents (module 22 PUB, epic EPIC-PUB-01): publish an approved r
 | US-PUB01-002 Audience and access rules: server rules (API-REV-11, API-REV-12) | ST-PUB01-002-BE-01, ST-PUB01-002-BE-02, ST-PUB01-002-BE-03, ST-PUB01-002-BE-04, ST-PUB01-002-BE-05 | S161 |
 | US-PUB01-008 Scheduled publishing and expiry: server rules (API-REV-13) | ST-PUB01-008-BE-01, ST-PUB01-008-BE-02, ST-PUB01-008-BE-03, ST-PUB01-008-BE-04, ST-PUB01-008-BE-05 | S162 |
 | US-PUB01-009 Security pack of publishing (API-REV-09 to API-REV-13 (all routes of the epic)) | ST-PUB01-009-IN-01 | S163 |
+| US-PUB01-006 Download and export controls: server rules (API-REV-16, API-REV-17 (new)) | ST-PUB01-006-BE-01, ST-PUB01-006-BE-02, ST-PUB01-006-BE-03, ST-PUB01-006-BE-04, ST-PUB01-006-BE-05 | S164 |
 
 Next: US-PUB01-002 (audience and access rules, API-REV-11, API-REV-12).
 
@@ -19,6 +20,7 @@ S160 (built and closed 14 Dec 2026; see `sprints/S160/test-results/summary.md`).
 S161 (built and closed 14 Dec 2026; see `sprints/S161/test-results/summary.md`).
 S162 (built and closed 14 Dec 2026; see `sprints/S162/test-results/summary.md`).
 S163 (built and closed 14 Dec 2026; see `sprints/S163/test-results/summary.md`).
+S164 (built and closed 14 Dec 2026; see `sprints/S164/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
@@ -27,6 +29,7 @@ S163 (built and closed 14 Dec 2026; see `sprints/S163/test-results/summary.md`).
 | S161 | the previous closing run (2450 Jest, 2379 pytest) | `sprints/S161/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2467 Jest passed; 2384 pytest passed, 35 skipped |
 | S162 | the previous closing run (2467 Jest, 2384 pytest) | `sprints/S162/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2488 Jest passed; 2389 pytest passed, 35 skipped |
 | S163 | the previous closing run (2488 Jest, 2389 pytest) | `sprints/S163/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2490 Jest passed; 2469 pytest passed, 36 skipped |
+| S164 | the previous closing run (2490 Jest, 2469 pytest) | `sprints/S164/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2501 Jest passed; 2473 pytest passed, 36 skipped |
 
 ## Open in this release
 - All PUB defaults are Suggested for KCHSL: the right publish:publish (Publisher role), a note of up to 500 characters, a repeat answers 200 with changed false, a newer version replaces the published one.
@@ -43,6 +46,10 @@ S163 (built and closed 14 Dec 2026; see `sprints/S163/test-results/summary.md`).
 - Viewer stories US-PUB01-003 to 007 (structured viewer, original PDF viewer, theming, download and export controls, accessibility) have no route in the contract. Their server side (a read route that serves a published document and calls mayOpen with the reader's roles and groups, a download control with a record of each download, theming fields) needs a decision: add routes to the contract now, or build them with the client-side stream.
 - The scheduled job that calls runDue is not built; the 429 rate-limit answer cannot be tested yet.
 - All PUB defaults are Suggested for KCHSL.
+- The viewer routes were added to the contract at the product owner's go-ahead: API-REV-14 (read a published document), API-REV-15 (original file), API-REV-16 and API-REV-17 (controls, this sprint); the theme goes into the tenant settings.
+- The controls are enforced where a document is served (the file route, next sprints); until then they are stored and shown.
+- All PUB defaults are Suggested for KCHSL: everything allowed until blocked, the right publish:publish.
+- The 429 rate-limit answer is not wired into the test stack.
 
 ## Go / no-go
 Open until the release closes. The decision is the product owner's.

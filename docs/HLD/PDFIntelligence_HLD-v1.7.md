@@ -2503,6 +2503,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-334 | Pending | S161 = US-PUB01-002: names compared exactly, all users until set, and a selected audience needing at least one name stay Suggested | Product owner |
 | DEC-335 | Pending | S162 = US-PUB01-008: who runs the schedule every minute (the event worker has no scheduler yet) stays open | Product owner |
 | DEC-336 | Pending | S163 = US-PUB01-009: the server side of the viewer stories (read route for a published document, download control, theming) has no route in the contract: add routes now or build with the client-side stream | Product owner |
+| DEC-337 | Pending | S164 = US-PUB01-006: everything allowed until a publisher blocks it, and the right publish:publish for the controls stay Suggested | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

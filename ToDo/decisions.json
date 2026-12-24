@@ -4704,6 +4704,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-337",
+   "kind": "decision",
+   "title": "S164 = US-PUB01-006: everything allowed until a publisher blocks it, and the right publish:publish for the controls stay Suggested",
+   "detail": "KCHSL to say whether download should be blocked until a publisher allows it",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "PUB",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

@@ -64,7 +64,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | US-PUB01-003 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-PUB01-004 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-PUB01-005 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
-| US-PUB01-006 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
+| US-PUB01-006 | `document_publications` (controls columns) | `document_publications` (controls columns) | Same record as the publication; everything allowed until blocked; every row carries the tenant identifier |
 | US-PUB01-007 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-PUB01-008 | `document_publications` (schedule columns), `document_reviews` (status, read only) | `document_publications` (schedule, status, expired_at) | Same record as the publication; instants kept in UTC; every row carries the tenant identifier |
 | US-PUB01-009 | test data only | test data only | Seed and reset scripts of the project |
@@ -229,9 +229,18 @@ sequenceDiagram
   R-->>O: result
 ```
 
-### 6.6 US-PUB01-006 - Download & export controls: platform rules (Backend)
+### 6.6 US-PUB01-006 - Download & export controls: server rules (Backend)
 
-Contracts: owns none; uses none. Screens: none.
+Contracts: owns API-REV-16, API-REV-17 (added at S164, with the viewer routes); uses none. Screens: none.
+
+| File | Class and methods | Story | Contract | Sub-task |
+|---|---|---|---|---|
+| backend/apps/platform-api/src/controllers/publishing/download-export-controls.controller.ts | `DownloadExportControlsController`: getControls(), setControls() | US-PUB01-006 | API-REV-16, API-REV-17 | ST-PUB01-006-BE-01 |
+| backend/libs/publishing/src/services/download-export-controls.service.ts | `DownloadExportControlsService`: getControls(), setControls(), of() | US-PUB01-006 | API-REV-16, API-REV-17 | ST-PUB01-006-BE-02 |
+| backend/libs/publishing/src/repositories/download-export-controls/contract.ts, database.ts, index.ts | `ControlsRepository`: find(), save() (the only code that touches PostgreSQL, rule B5) | US-PUB01-006 | - | ST-PUB01-006-BE-03 |
+| backend/apps/platform-api/src/dtos/publishing/download-export-controls.dto.ts | `DownloadExportControlsDto`: one response shape for both contracts | US-PUB01-006 | API-REV-16, API-REV-17 | ST-PUB01-006-BE-04 |
+
+The rules and policy files named below are replaced by the service: the platform rule runs inside the operations that serve a document.
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
@@ -354,6 +363,8 @@ sequenceDiagram
 | API-REV-12 | setAudience | PUT /api/v1/reviews/{review_id}/audience | US-PUB01-002 | consuming applications and SDK |
 | API-REV-09 | publishDocument | POST /api/v1/reviews/{review_id}/publish | US-PUB01-001 | consuming applications and SDK |
 | API-REV-13 | setPublishSchedule | PUT /api/v1/reviews/{review_id}/schedule | US-PUB01-008 | consuming applications and SDK |
+| API-REV-16 | getControls | GET /api/v1/reviews/{review_id}/controls | US-PUB01-006 | consuming applications and SDK |
+| API-REV-17 | setControls | PUT /api/v1/reviews/{review_id}/controls | US-PUB01-006 | consuming applications and SDK |
 | API-REV-10 | unpublishDocument | POST /api/v1/reviews/{review_id}/unpublish | US-PUB01-001 | consuming applications and SDK |
 
 ## 7a. Security controls (OWASP control table)
@@ -480,3 +491,13 @@ Story US-PUB01-009 added the security pack and, through it, the compare-and-set 
 |---|---|---|
 | tests/security/pub | The security pack of the epic | AC-SEC-PUB-01, AC-SEC-PUB-02, AC-SEC-PUB-03, AC-SEC-PUB-04 |
 | repositories/publish-unpublish (save) | Saves only when nobody changed the publication since it was read; the loser answers as a repeat or PUBLICATION_CHANGED | AC-PUB-05 |
+
+### 6.6.1 Release R68, Sprint S164; 14 Dec 2026
+
+Story US-PUB01-006 built the controls (two new contracts).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| controls-request | Reads the body: download, print and copy as true or false | AC-PUB-23, AC-SEC-PUB-02 |
+| services/download-export-controls.service | Reads and sets the controls; `of` reads them again for each request | AC-PUB-23, AC-PUB-24 |
+| repositories/download-export-controls | Controls columns of document_publications | AC-PUB-23 |

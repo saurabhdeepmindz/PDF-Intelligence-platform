@@ -13,7 +13,7 @@ nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 1
 nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
-.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-PUB-01 Publishing and document viewer (APIs)</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-pub01-001-publish-unpublish-server-rules-backend'>6.1 US-PUB01-001 - Publish / unpublish: server rules (Backend)</a></li><li><a href='#62-us-pub01-002-audience-access-rules-server-rules-backend'>6.2 US-PUB01-002 - Audience &amp; access rules: server rules (Backend)</a></li><li><a href='#63-us-pub01-003-structured-document-viewer-component-platform-rules-backend'>6.3 US-PUB01-003 - Structured document viewer component: platform rules (Backend)</a></li><li><a href='#64-us-pub01-004-original-pdf-viewer-component-platform-rules-backend'>6.4 US-PUB01-004 - Original PDF viewer component: platform rules (Backend)</a></li><li><a href='#65-us-pub01-005-theming-white-labelling-platform-rules-backend'>6.5 US-PUB01-005 - Theming &amp; white-labelling: platform rules (Backend)</a></li><li><a href='#66-us-pub01-006-download-export-controls-platform-rules-backend'>6.6 US-PUB01-006 - Download &amp; export controls: platform rules (Backend)</a></li><li><a href='#67-us-pub01-007-accessibility-platform-rules-backend'>6.7 US-PUB01-007 - Accessibility: platform rules (Backend)</a></li><li><a href='#68-us-pub01-008-scheduled-publishing-expiry-server-rules-backend'>6.8 US-PUB01-008 - Scheduled publishing &amp; expiry: server rules (Backend)</a></li><li><a href='#69-us-pub01-009-check-access-input-limits-and-audit-of-publishing-and-document-viewer-apis-end-to-end-integration'>6.9 US-PUB01-009 - Check access, input limits and audit of publishing and document viewer (apis) end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a><ul><li><a href='#621-release-r68-sprint-s161-14-dec-2026'>6.2.1 Release R68, Sprint S161; 14 Dec 2026</a></li><li><a href='#681-release-r68-sprint-s162-14-dec-2026'>6.8.1 Release R68, Sprint S162; 14 Dec 2026</a></li><li><a href='#691-release-r68-sprint-s163-14-dec-2026'>6.9.1 Release R68, Sprint S163; 14 Dec 2026</a></li></ul></li></ul></nav><div class='wrap'><h1 id="lld-epic-pub-01-publishing-and-document-viewer-apis">LLD - EPIC-PUB-01 Publishing and document viewer (APIs)</h1>
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-PUB-01 Publishing and document viewer (APIs)</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-pub01-001-publish-unpublish-server-rules-backend'>6.1 US-PUB01-001 - Publish / unpublish: server rules (Backend)</a></li><li><a href='#62-us-pub01-002-audience-access-rules-server-rules-backend'>6.2 US-PUB01-002 - Audience &amp; access rules: server rules (Backend)</a></li><li><a href='#63-us-pub01-003-structured-document-viewer-component-platform-rules-backend'>6.3 US-PUB01-003 - Structured document viewer component: platform rules (Backend)</a></li><li><a href='#64-us-pub01-004-original-pdf-viewer-component-platform-rules-backend'>6.4 US-PUB01-004 - Original PDF viewer component: platform rules (Backend)</a></li><li><a href='#65-us-pub01-005-theming-white-labelling-platform-rules-backend'>6.5 US-PUB01-005 - Theming &amp; white-labelling: platform rules (Backend)</a></li><li><a href='#66-us-pub01-006-download-export-controls-server-rules-backend'>6.6 US-PUB01-006 - Download &amp; export controls: server rules (Backend)</a></li><li><a href='#67-us-pub01-007-accessibility-platform-rules-backend'>6.7 US-PUB01-007 - Accessibility: platform rules (Backend)</a></li><li><a href='#68-us-pub01-008-scheduled-publishing-expiry-server-rules-backend'>6.8 US-PUB01-008 - Scheduled publishing &amp; expiry: server rules (Backend)</a></li><li><a href='#69-us-pub01-009-check-access-input-limits-and-audit-of-publishing-and-document-viewer-apis-end-to-end-integration'>6.9 US-PUB01-009 - Check access, input limits and audit of publishing and document viewer (apis) end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a><ul><li><a href='#621-release-r68-sprint-s161-14-dec-2026'>6.2.1 Release R68, Sprint S161; 14 Dec 2026</a></li><li><a href='#681-release-r68-sprint-s162-14-dec-2026'>6.8.1 Release R68, Sprint S162; 14 Dec 2026</a></li><li><a href='#691-release-r68-sprint-s163-14-dec-2026'>6.9.1 Release R68, Sprint S163; 14 Dec 2026</a></li><li><a href='#661-release-r68-sprint-s164-14-dec-2026'>6.6.1 Release R68, Sprint S164; 14 Dec 2026</a></li></ul></li></ul></nav><div class='wrap'><h1 id="lld-epic-pub-01-publishing-and-document-viewer-apis">LLD - EPIC-PUB-01 Publishing and document viewer (APIs)</h1>
 <p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
 <h2 id="1-purpose-scope-and-status">1. Purpose, scope and status</h2>
 <p>This design turns the user stories of <strong>EPIC-PUB-01</strong> into classes, methods and files, so that sub-tasks can be written without a new design discussion. It does not repeat the stories or the contracts; it names them.</p>
@@ -174,9 +174,9 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>US-PUB01-006</td>
-<td>No table of its own; reads the records of the modules it works on</td>
-<td>No table of its own; reads the records of the modules it works on</td>
-<td>Every row carries the tenant identifier; changes in one transaction</td>
+<td><code>document_publications</code> (controls columns)</td>
+<td><code>document_publications</code> (controls columns)</td>
+<td>Same record as the publication; everything allowed until blocked; every row carries the tenant identifier</td>
 </tr>
 <tr>
 <td>US-PUB01-007</td>
@@ -578,8 +578,50 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
   R-&gt;&gt;A: write when it changes data
   R--&gt;&gt;O: result
 </pre>
-<h3 id="66-us-pub01-006-download-export-controls-platform-rules-backend">6.6 US-PUB01-006 - Download &amp; export controls: platform rules (Backend)</h3>
-<p>Contracts: owns none; uses none. Screens: none.</p>
+<h3 id="66-us-pub01-006-download-export-controls-server-rules-backend">6.6 US-PUB01-006 - Download &amp; export controls: server rules (Backend)</h3>
+<p>Contracts: owns API-REV-16, API-REV-17 (added at S164, with the viewer routes); uses none. Screens: none.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Class and methods</th>
+<th>Story</th>
+<th>Contract</th>
+<th>Sub-task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>backend/apps/platform-api/src/controllers/publishing/download-export-controls.controller.ts</td>
+<td><code>DownloadExportControlsController</code>: getControls(), setControls()</td>
+<td>US-PUB01-006</td>
+<td>API-REV-16, API-REV-17</td>
+<td>ST-PUB01-006-BE-01</td>
+</tr>
+<tr>
+<td>backend/libs/publishing/src/services/download-export-controls.service.ts</td>
+<td><code>DownloadExportControlsService</code>: getControls(), setControls(), of()</td>
+<td>US-PUB01-006</td>
+<td>API-REV-16, API-REV-17</td>
+<td>ST-PUB01-006-BE-02</td>
+</tr>
+<tr>
+<td>backend/libs/publishing/src/repositories/download-export-controls/contract.ts, database.ts, index.ts</td>
+<td><code>ControlsRepository</code>: find(), save() (the only code that touches PostgreSQL, rule B5)</td>
+<td>US-PUB01-006</td>
+<td>-</td>
+<td>ST-PUB01-006-BE-03</td>
+</tr>
+<tr>
+<td>backend/apps/platform-api/src/dtos/publishing/download-export-controls.dto.ts</td>
+<td><code>DownloadExportControlsDto</code>: one response shape for both contracts</td>
+<td>US-PUB01-006</td>
+<td>API-REV-16, API-REV-17</td>
+<td>ST-PUB01-006-BE-04</td>
+</tr>
+</tbody>
+</table>
+<p>The rules and policy files named below are replaced by the service: the platform rule runs inside the operations that serve a document.</p>
 <table>
 <thead>
 <tr>
@@ -883,6 +925,20 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>setPublishSchedule</td>
 <td>PUT /api/v1/reviews/{review_id}/schedule</td>
 <td>US-PUB01-008</td>
+<td>consuming applications and SDK</td>
+</tr>
+<tr>
+<td>API-REV-16</td>
+<td>getControls</td>
+<td>GET /api/v1/reviews/{review_id}/controls</td>
+<td>US-PUB01-006</td>
+<td>consuming applications and SDK</td>
+</tr>
+<tr>
+<td>API-REV-17</td>
+<td>setControls</td>
+<td>PUT /api/v1/reviews/{review_id}/controls</td>
+<td>US-PUB01-006</td>
 <td>consuming applications and SDK</td>
 </tr>
 <tr>
@@ -1352,6 +1408,34 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>repositories/publish-unpublish (save)</td>
 <td>Saves only when nobody changed the publication since it was read; the loser answers as a repeat or PUBLICATION_CHANGED</td>
 <td>AC-PUB-05</td>
+</tr>
+</tbody>
+</table>
+<h3 id="661-release-r68-sprint-s164-14-dec-2026">6.6.1 Release R68, Sprint S164; 14 Dec 2026</h3>
+<p>Story US-PUB01-006 built the controls (two new contracts).</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Added or decided</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>controls-request</td>
+<td>Reads the body: download, print and copy as true or false</td>
+<td>AC-PUB-23, AC-SEC-PUB-02</td>
+</tr>
+<tr>
+<td>services/download-export-controls.service</td>
+<td>Reads and sets the controls; <code>of</code> reads them again for each request</td>
+<td>AC-PUB-23, AC-PUB-24</td>
+</tr>
+<tr>
+<td>repositories/download-export-controls</td>
+<td>Controls columns of document_publications</td>
+<td>AC-PUB-23</td>
 </tr>
 </tbody>
 </table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>

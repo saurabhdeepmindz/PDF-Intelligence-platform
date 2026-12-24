@@ -22,7 +22,7 @@
  */
 
 
-export type PublishingTarget = 'publishDocument' | 'unpublishDocument' | 'getAudience' | 'setAudience' | 'setSchedule';
+export type PublishingTarget = 'publishDocument' | 'unpublishDocument' | 'getAudience' | 'setAudience' | 'setSchedule' | 'getControls' | 'setControls';
 const ID = '([^/]+)';
 
 export const PUBLISHING_ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: PublishingTarget; param?: string }> = [
@@ -31,4 +31,6 @@ export const PUBLISHING_ROUTES: ReadonlyArray<{ method: string; pattern: RegExp;
   { method: 'GET', pattern: new RegExp(`^/api/v1/reviews/${ID}/audience$`), target: 'getAudience', param: 'review_id' },
   { method: 'PUT', pattern: new RegExp(`^/api/v1/reviews/${ID}/audience$`), target: 'setAudience', param: 'review_id' },
   { method: 'PUT', pattern: new RegExp(`^/api/v1/reviews/${ID}/schedule$`), target: 'setSchedule', param: 'review_id' },
+  { method: 'GET', pattern: new RegExp(`^/api/v1/reviews/${ID}/controls$`), target: 'getControls', param: 'review_id' },
+  { method: 'PUT', pattern: new RegExp(`^/api/v1/reviews/${ID}/controls$`), target: 'setControls', param: 'review_id' },
 ];

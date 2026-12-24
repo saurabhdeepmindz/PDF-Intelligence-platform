@@ -260,3 +260,60 @@ def test_TC_PUB01_008_S01_past_times_wrong_order_hostile_bodies_other_tenants_an
     assert_error(api.call("PUT", f"{REVIEWS}/{d}/schedule", None, {"publish_at": good}), 401, "UNAUTHENTICATED")
     assert_error(api.as_admin("PUT", f"{REVIEWS}/{d}/schedule", {"publish_at": good}), 403, "PERMISSION_DENIED")
     assert schedule(api, a, d, {"publish_at": good}).json()["data"]["changed"] is False
+
+
+def controls(api, t, d, body=None, get=False):
+    return api.as_tenant(t, "GET" if get else "PUT", f"{REVIEWS}/{d}/controls", None if get else body)
+
+
+def test_TC_PUB01_006_C01_everything_is_allowed_until_a_publisher_blocks_it(api):
+    t = api.make_tenant()["id"]
+    d, _ = approved(api, t)
+    c = controls(api, t, d, get=True).json()["data"]
+    assert c["id"] == d and c["download"] is True and c["print"] is True and c["copy"] is True and c["set_by"] is None and c["set_at"] is None and c["changed"] is False
+
+
+def test_TC_PUB01_006_C02_download_print_and_copy_are_blocked_one_by_one_and_recorded(api):
+    t = api.make_tenant()["id"]
+    d, _ = approved(api, t)
+    r = controls(api, t, d, {"download": False})
+    assert r.status_code == 200, r.text
+    a = r.json()["data"]
+    assert a["download"] is False and a["print"] is True and a["copy"] is True and a["changed"] is True and a["set_by"] and a["set_at"]
+    b = controls(api, t, d, {"copy": False, "print": False}).json()["data"]
+    assert (b["download"], b["print"], b["copy"]) == (False, False, False)
+    got = controls(api, t, d, get=True).json()["data"]
+    assert (got["download"], got["print"], got["copy"]) == (False, False, False) and got["changed"] is False
+    rows = events(api, t, "publication.controls_set")
+    assert len(rows) == 2 and rows[0]["detail"] == {"download": False, "print": False, "copy": False} or rows[1]["detail"] == {"download": False, "print": False, "copy": False}
+
+
+def test_TC_PUB01_006_C03_a_repeat_changes_nothing_and_a_block_can_be_lifted_and_survives_publishing(api):
+    t = api.make_tenant()["id"]
+    d, _ = approved(api, t)
+    assert controls(api, t, d, {"download": True, "print": True}).json()["data"]["changed"] is False
+    controls(api, t, d, {"download": False})
+    assert controls(api, t, d, {"download": False}).json()["data"]["changed"] is False
+    assert publish(api, t, d).status_code == 200
+    assert controls(api, t, d, get=True).json()["data"]["download"] is False
+    assert unpublish(api, t, d).status_code == 200
+    assert controls(api, t, d, {"download": True}).json()["data"]["changed"] is True
+    assert len(events(api, t, "publication.controls_set")) == 2
+
+
+def test_TC_PUB01_006_S01_other_tenants_unknown_ids_roles_and_hostile_bodies_change_nothing(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    d, _ = approved(api, a)
+    controls(api, a, d, {"copy": False})
+    for get in (True, False):
+        assert_error(controls(api, b, d, {"copy": True}, get=get), 404, "NOT_FOUND")
+        assert_error(controls(api, a, UNKNOWN_ID, {"copy": True}, get=get), 404, "NOT_FOUND")
+        assert_error(controls(api, a, "not-an-id", {"copy": True}, get=get), 404, "NOT_FOUND")
+        m = "GET" if get else "PUT"
+        assert_error(api.call(m, f"{REVIEWS}/{d}/controls", None, None if get else {"copy": True}), 401, "UNAUTHENTICATED")
+        assert_error(api.as_admin(m, f"{REVIEWS}/{d}/controls", None if get else {"copy": True}), 403, "PERMISSION_DENIED")
+    for bad in ({}, {"download": "no"}, {"print": 0}, {"copy": None}, {"download": [True]}, {"download": False, "tenant_id": b}, {"status": "published"}, [True], "text"):
+        assert_error(controls(api, a, d, bad), 422, "VALIDATION_FAILED")
+    got = controls(api, a, d, get=True).json()["data"]
+    assert got["copy"] is False and got["download"] is True
+    assert controls(api, b, d, get=True).status_code == 404
