@@ -3,103 +3,43 @@
  * @module  EPIC-PUB-01 Publishing and document viewer (APIs)
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * The only code that touches PostgreSQL for publications. In plain words: this reads and saves the publication of a document and nothing else does.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-24
  *
  * @lld           LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md
  * @lld-file      docs/modules/PUB/lld/EPIC-PUB-01/LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md
  * @pseudo-source docs/modules/PUB/lld/EPIC-PUB-01/pseudo-code/backend/libs/publishing/src/repositories/publish-unpublish/database.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-PUB01-001
- * @subtask ST-PUB01-001-BE-03
- */
-
-/**
- * PublishUnpublishRepository
- * The only code that touches PostgreSQL for these records.
- * In plain words: this reads and saves the records and nothing else does.
- *
- * @rtm      epic EPIC-PUB-01; stories US-PUB01-001; workflows W14; frd FR-098.1, FR-098.2, FR-098.3, FR-098.4, FR-098.5; contracts none
  * @story    US-PUB01-001
- * @contract none
- * @ac       AC-PUB-01, AC-PUB-02, AC-PUB-03, AC-PUB-04, AC-PUB-05, AC-SEC-PUB-01, AC-SEC-PUB-02, AC-SEC-PUB-03, AC-SEC-PUB-04
+ * @ac       AC-PUB-01, AC-PUB-02, AC-PUB-03, AC-PUB-04, AC-PUB-05, AC-SEC-PUB-01, AC-SEC-PUB-02, AC-SEC-PUB-04
+ * @contract API-REV-09, API-REV-10
+ * @subtask  ST-PUB01-001-BE-03
  */
-export class PublishUnpublishRepository {
-  /**
-   * Find.
-   * In plain words: this reads and saves the records and nothing else does; this step is "find".
-   *
-   * @story    US-PUB01-001
-   * @subtask  ST-PUB01-001-BE-03
-   * @contract none
-   * @ac       AC-PUB-01, AC-PUB-02, AC-PUB-03, AC-PUB-04, AC-PUB-05
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  find(input: unknown): unknown {
-    // TODO: Read one row; the tenant filter is added by the base repository
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+
+
+import type { PrismaClient } from '@pdf/db';
+import type { PublicationChange, PublicationRow, PublicationsRepository, PublicationStatus } from './contract';
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const rowOf = (r: Omit<PublicationRow, 'status'> & { status: string }): PublicationRow => ({ ...r, status: r.status as PublicationStatus });
+
+export class PrismaPublicationsRepository implements PublicationsRepository {
+  constructor(private readonly db: PrismaClient) {}
+
+  async find(tenantId: string, documentId: string): Promise<PublicationRow | undefined> {
+    if (!UUID.test(documentId)) return undefined;
+    const r = await this.db.documentPublication.findFirst({ where: { id: documentId, tenantId } });
+    return r ? rowOf(r) : undefined;
   }
 
-  /**
-   * List.
-   * In plain words: this reads and saves the records and nothing else does; this step is "list".
-   *
-   * @story    US-PUB01-001
-   * @subtask  ST-PUB01-001-BE-03
-   * @contract API-REV-11
-   * @ac       AC-PUB-01, AC-PUB-02, AC-PUB-03, AC-PUB-04, AC-PUB-05
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  list(input: unknown): unknown {
-    // TODO: Read a page of rows of this tenant only; stable order; cursor
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
+  async save(c: PublicationChange): Promise<PublicationRow> {
+    const { tenantId, documentId, ...data } = c;
+    const r = await this.db.documentPublication.upsert({ where: { id: documentId }, create: { id: documentId, tenantId, documentId, ...data }, update: { ...data, updatedAt: new Date() } });
+    return rowOf(r);
   }
-
-  /**
-   * Save.
-   * In plain words: this reads and saves the records and nothing else does; this step is "save".
-   *
-   * @story    US-PUB01-001
-   * @subtask  ST-PUB01-001-BE-03
-   * @contract none
-   * @ac       AC-PUB-01, AC-PUB-02, AC-PUB-03, AC-PUB-04, AC-PUB-05
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  save(input: unknown): unknown {
-    // TODO: Write the row inside the caller's transaction; return the saved row
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
-
-  /**
-   * Remove.
-   * In plain words: this reads and saves the records and nothing else does; this step is "remove".
-   *
-   * @story    US-PUB01-001
-   * @subtask  ST-PUB01-001-BE-03
-   * @contract none
-   * @ac       AC-PUB-01, AC-PUB-02, AC-PUB-03, AC-PUB-04, AC-PUB-05
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  remove(input: unknown): unknown {
-    // TODO: Mark the row removed (soft delete) in the caller's transaction
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
-
 }

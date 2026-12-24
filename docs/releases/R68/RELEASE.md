@@ -1,0 +1,28 @@
+# Release R68
+
+**Created 14 Dec 2026 by /prd. Draft; dates are filled at sprint planning.**
+
+## Scope
+Publishing of documents (module 22 PUB, epic EPIC-PUB-01): publish an approved review, take it off publication, say who may see it, and publish or expire it on a date. Stories are built in the order 001 publish and unpublish, 002 audience, 008 schedule, then the viewer rules and the security pack. The viewer components themselves are built last, in the client-side stream.
+
+| Story | Sub-tasks | Sprint |
+|---|---|---|
+| US-PUB01-001 Publish and unpublish: server rules (API-REV-09, API-REV-10) | ST-PUB01-001-BE-01, ST-PUB01-001-BE-02, ST-PUB01-001-BE-03, ST-PUB01-001-BE-04, ST-PUB01-001-BE-05 | S160 |
+
+Next: US-PUB01-002 (audience and access rules, API-REV-11, API-REV-12).
+
+## Sprints
+S160 (built and closed 14 Dec 2026; see `sprints/S160/test-results/summary.md`).
+
+## Regression gate
+| Sprint | Baseline | Closing | Result |
+|---|---|---|---|
+| S160 | the previous closing run (2434 Jest, 2373 pytest) | `sprints/S160/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2450 Jest passed; 2379 pytest passed, 35 skipped |
+
+## Open in this release
+- All PUB defaults are Suggested for KCHSL: the right publish:publish (Publisher role), a note of up to 500 characters, a repeat answers 200 with changed false, a newer version replaces the published one.
+- Publishing reads the status approved of the review; a review that is changed after approval cannot happen (an approved review is closed), so the published revision stays the approved one.
+- The 429 rate-limit answer is not wired into the test stack.
+
+## Go / no-go
+Open until the release closes. The decision is the product owner's.

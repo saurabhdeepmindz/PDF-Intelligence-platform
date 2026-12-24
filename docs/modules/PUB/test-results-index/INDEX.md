@@ -1,0 +1,7 @@
+# Test results index - module PUB
+
+Map only; the results live with the sprint and the release. One row per story: release, sprint, story, link to the sprint summary.
+
+| Release | Sprint | Story | Result |
+|---|---|---|---|
+| R68 | S160 | US-PUB01-001 | [Sprint S160 summary, 14 Dec 2026](../../../releases/R68/sprints/S160/test-results/summary.md) |

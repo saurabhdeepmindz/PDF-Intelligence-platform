@@ -14,6 +14,7 @@ module.exports = {
     '^@pdf/plans-usage$': '<rootDir>/libs/plans-usage/src/index.ts',
     '^@pdf/developer$': '<rootDir>/libs/developer/src/index.ts',
     '^@pdf/documents$': '<rootDir>/libs/documents/src/index.ts',
+    '^@pdf/publishing$': '<rootDir>/libs/publishing/src/index.ts',
     '^@pdf/common$': '<rootDir>/libs/common/src/index.ts',
     '^@pdf/db$': '<rootDir>/libs/db/src/index.ts',
     '^@pdf/tenancy$': '<rootDir>/libs/tenancy/src/index.ts',

@@ -59,7 +59,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 
 | Story | Reads | Writes | Note |
 |---|---|---|---|
-| US-PUB01-001 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
+| US-PUB01-001 | `document_reviews` (status and revision, read only), `document_publications` | `document_publications` | One row for each document, so one published version at a time; every row carries the tenant identifier |
 | US-PUB01-002 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-PUB01-003 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-PUB01-004 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
@@ -438,3 +438,13 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+### 6.1.1 Release R68, Sprint S160; 14 Dec 2026
+
+Story US-PUB01-001 built publish and unpublish.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| publication-request | Reads the optional note of a publish or unpublish call | AC-SEC-PUB-02 |
+| services/publish-unpublish.service | Publishes only an approved review, one version at a time, records who and when, repeats change nothing | AC-PUB-01, AC-PUB-02, AC-PUB-03, AC-PUB-04, AC-PUB-05 |
+| repositories/publish-unpublish | Table document_publications, one row for each document | AC-PUB-05 |
+| http/publishing-routes | POST publish and unpublish | AC-PUB-01, AC-PUB-02 |

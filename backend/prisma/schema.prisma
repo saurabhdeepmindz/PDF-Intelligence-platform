@@ -62,6 +62,7 @@ model Tenant {
   searchCollections       SearchCollection[]
   documentComparisons     DocumentComparison[]
   documentReviews         DocumentReview[]
+  documentPublications    DocumentPublication[]
   reviewEvents            ReviewEvent[]
   reviewApprovals         ReviewApproval[]
   reviewCorrections       ReviewCorrection[]
@@ -724,6 +725,7 @@ model Document {
   versions             DocumentVersion[]
   comparisons          DocumentComparison[]
   reviews              DocumentReview[]
+  publication          DocumentPublication?
   extractedContent     ExtractedContent[]
   ocrResults           OcrResult[]
   structureVersions    StructureVersion[]
@@ -1129,4 +1131,26 @@ model ReviewCorrection {
   @@unique([reviewId, extractionId])
   @@index([tenantId, reviewId])
   @@map("review_corrections")
+}
+
+/// US-PUB01-001: the publication of a document. One row for each document, so only one version of it can be the published one at any time.
+model DocumentPublication {
+  id            String    @id @db.Uuid
+  tenantId      String    @map("tenant_id") @db.Uuid
+  documentId    String    @unique @map("document_id") @db.Uuid
+  status        String    @default("unpublished")
+  version       Int?
+  revision      Int?
+  note          String?
+  publishedBy   String?   @map("published_by")
+  publishedAt   DateTime? @map("published_at") @db.Timestamptz(6)
+  unpublishedBy String?   @map("unpublished_by")
+  unpublishedAt DateTime? @map("unpublished_at") @db.Timestamptz(6)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+  tenant        Tenant    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  document      Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, status])
+  @@map("document_publications")
 }

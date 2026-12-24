@@ -11,4 +11,8 @@
  *
  * @status  skeleton
  */
-export {};
+export { PublishUnpublishService, PUBLISH_ROLES } from './services/publish-unpublish.service';
+export type { PublishableDocument, PublishableSource, PublicationAnswer } from './services/publish-unpublish.service';
+export { PrismaPublicationsRepository } from './repositories/publish-unpublish';
+export type { PublicationRow, PublicationStatus, PublicationsRepository } from './repositories/publish-unpublish';
+export { InMemoryPublications } from './testing/in-memory-publications';

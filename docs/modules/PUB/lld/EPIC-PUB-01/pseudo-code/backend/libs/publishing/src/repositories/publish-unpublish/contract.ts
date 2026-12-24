@@ -3,103 +3,39 @@
  * @module  EPIC-PUB-01 Publishing and document viewer (APIs)
  *
  * @description
- * The only code that touches PostgreSQL for these records. In plain words: this reads and saves the records and nothing else does.
+ * The records of publication and the port to keep them. In plain words: what is saved about the publication of a document.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-24
  *
  * @lld           LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md
  * @lld-file      docs/modules/PUB/lld/EPIC-PUB-01/LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md
  * @pseudo-source docs/modules/PUB/lld/EPIC-PUB-01/pseudo-code/backend/libs/publishing/src/repositories/publish-unpublish/contract.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-PUB01-001
- * @subtask ST-PUB01-001-BE-03
- */
-
-/**
- * PublishUnpublishRepository
- * The only code that touches PostgreSQL for these records.
- * In plain words: this reads and saves the records and nothing else does.
- *
- * @rtm      epic EPIC-PUB-01; stories US-PUB01-001; workflows W14; frd FR-098.1, FR-098.2, FR-098.3, FR-098.4, FR-098.5; contracts none
  * @story    US-PUB01-001
- * @contract none
- * @ac       AC-PUB-01, AC-PUB-02, AC-PUB-03, AC-PUB-04, AC-PUB-05, AC-SEC-PUB-01, AC-SEC-PUB-02, AC-SEC-PUB-03, AC-SEC-PUB-04
+ * @ac       AC-PUB-01, AC-PUB-02, AC-PUB-03, AC-PUB-04, AC-PUB-05, AC-SEC-PUB-01, AC-SEC-PUB-02, AC-SEC-PUB-04
+ * @contract API-REV-09, API-REV-10
+ * @subtask  ST-PUB01-001-BE-03
  */
-export class PublishUnpublishRepository {
-  /**
-   * Find.
-   * In plain words: this reads and saves the records and nothing else does; this step is "find".
-   *
-   * @story    US-PUB01-001
-   * @subtask  ST-PUB01-001-BE-03
-   * @contract none
-   * @ac       AC-PUB-01, AC-PUB-02, AC-PUB-03, AC-PUB-04, AC-PUB-05
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  find(input: unknown): unknown {
-    // TODO: Read one row; the tenant filter is added by the base repository
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * List.
-   * In plain words: this reads and saves the records and nothing else does; this step is "list".
-   *
-   * @story    US-PUB01-001
-   * @subtask  ST-PUB01-001-BE-03
-   * @contract API-REV-11
-   * @ac       AC-PUB-01, AC-PUB-02, AC-PUB-03, AC-PUB-04, AC-PUB-05
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  list(input: unknown): unknown {
-    // TODO: Read a page of rows of this tenant only; stable order; cursor
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
 
-  /**
-   * Save.
-   * In plain words: this reads and saves the records and nothing else does; this step is "save".
-   *
-   * @story    US-PUB01-001
-   * @subtask  ST-PUB01-001-BE-03
-   * @contract none
-   * @ac       AC-PUB-01, AC-PUB-02, AC-PUB-03, AC-PUB-04, AC-PUB-05
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  save(input: unknown): unknown {
-    // TODO: Write the row inside the caller's transaction; return the saved row
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
+export type PublicationStatus = 'published' | 'unpublished';
+/** The publication of a document (one row for each document, so one published version at a time). The identifier is the one of the document. */
+export interface PublicationRow {
+  id: string; tenantId: string; documentId: string; status: PublicationStatus;
+  /** The version of the document and the revision of its review that are published (kept after an unpublish, for the record). */
+  version: number | null; revision: number | null; note: string | null;
+  publishedBy: string | null; publishedAt: Date | null; unpublishedBy: string | null; unpublishedAt: Date | null;
+  createdAt: Date; updatedAt: Date;
+}
+export type PublicationChange = Pick<PublicationRow, 'tenantId' | 'documentId' | 'status' | 'version' | 'revision' | 'note' | 'publishedBy' | 'publishedAt' | 'unpublishedBy' | 'unpublishedAt'>;
 
-  /**
-   * Remove.
-   * In plain words: this reads and saves the records and nothing else does; this step is "remove".
-   *
-   * @story    US-PUB01-001
-   * @subtask  ST-PUB01-001-BE-03
-   * @contract none
-   * @ac       AC-PUB-01, AC-PUB-02, AC-PUB-03, AC-PUB-04, AC-PUB-05
-   * @dependencies BaseRepository
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  remove(input: unknown): unknown {
-    // TODO: Mark the row removed (soft delete) in the caller's transaction
-    // TODO: No raw query outside this repository (rule B5)
-    throw new Error('NOT_IMPLEMENTED');
-  }
-
+export interface PublicationsRepository {
+  /** The publication of this tenant for this document, or nothing (also when the document belongs to another tenant). */
+  find(tenantId: string, documentId: string): Promise<PublicationRow | undefined>;
+  /** Keep the publication of a document (the first one creates it). */
+  save(change: PublicationChange): Promise<PublicationRow>;
 }

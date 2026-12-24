@@ -4648,6 +4648,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-333",
+   "kind": "decision",
+   "title": "S160 = US-PUB01-001: right publish:publish, note up to 500 characters, repeat answers 200 with changed false and a newer version replaces the published one stay Suggested",
+   "detail": "KCHSL to confirm who may publish and whether a repeat should be an error instead",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "PUB",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
