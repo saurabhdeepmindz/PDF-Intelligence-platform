@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 226 rows (99 pending, 127 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 227 rows (99 pending, 128 suggested).
 
 ## Design decisions
 
@@ -187,6 +187,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-340 | {blue}S167 = US-PUB01-004: a blocked download answers 403, each download is recorded, and only the stored original is offered stay Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-342 | {blue}S169 = US-GEN01-001: the export is made in the request and answers 201 (not a job), the right documents:download, and documents that are not usable are refused stay Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-343 | {blue}S170 = US-GEN01-003: stand-in converter written for the platform (text kept as text pages), answers 202 like an upload, roles A1 A2 A4, stay Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-344 | {blue}S171 = US-GEN01-004: templates are text with named blanks, two contracts added (make and list), 100 rows at most, 202 like an upload, roles A1 A2 A4, stay Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

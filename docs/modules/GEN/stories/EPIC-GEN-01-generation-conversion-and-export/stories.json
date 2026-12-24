@@ -100,13 +100,37 @@
      "A repeat of the same write with the same key returns the first result (FR-151)."
     ],
     [
-     "body",
-     "object",
+     "template_id",
+     "string (identifier)",
      "Yes",
-     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+     "A template of the tenant (API-DOC-39)."
+    ],
+    [
+     "data",
+     "object",
+     "One of data and rows",
+     "The values of the blanks for one document."
+    ],
+    [
+     "rows",
+     "list of objects",
+     "One of data and rows",
+     "1 to 100 rows; one document for each."
+    ],
+    [
+     "title",
+     "string",
+     "No",
+     "Up to 180 characters; with rows it is numbered (1 of n). Default: the name of the template."
+    ],
+    [
+     "metadata",
+     "object",
+     "No",
+     "Kept with each document beside template_id, template_name and generated_at."
     ]
    ],
-   "response": "202 Accepted. A job was started; follow it with the job reference. Body: the standard envelope with data and meta.",
+   "response": "202 Accepted. Body: the standard envelope with data (template_id, count, documents: a list of document_id, job_id, status_path, duplicate_of, linked, quarantined).",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -115,6 +139,10 @@
     [
      "FORBIDDEN (403)",
      "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The template does not exist for this tenant"
     ],
     [
      "VALIDATION_FAILED (422)",
@@ -129,7 +157,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R3+. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": "Contract draft v1.0.0-draft.1; release R2 (S171: roles A1, A2, A4; 202 like an upload). {blue}Suggested; KCHSL to confirm.{/blue} Called by consuming applications and the SDK; no screen story of this epic uses it.",
    "internal": true
   },
   {
@@ -232,6 +260,101 @@
     ]
    ],
    "notes": "Contract draft v1.0.0-draft.1; release R1 (S169).",
+   "internal": true
+  },
+  {
+   "id": "API-DOC-39",
+   "method": "POST",
+   "path": "/api/v1/document-templates",
+   "purpose": "Make a template for PDF generation",
+   "owner": "US-GEN01-004",
+   "request": [
+    [
+     "name",
+     "string",
+     "Yes",
+     "1 to 120 characters; used once per tenant."
+    ],
+    [
+     "kind",
+     "string",
+     "Yes",
+     "letter, certificate or report."
+    ],
+    [
+     "body",
+     "string",
+     "Yes",
+     "Text of 1 to 20000 characters with blanks written {{name}}."
+    ],
+    [
+     "description",
+     "string",
+     "No",
+     "Up to 500 characters."
+    ]
+   ],
+   "response": "201 Created. Body: the standard envelope with data (id, name, kind, description, body, placeholders, created_by, created_at).",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract added at S171 (release R2). {blue}Suggested; KCHSL to confirm.{/blue} Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "internal": true
+  },
+  {
+   "id": "API-DOC-40",
+   "method": "GET",
+   "path": "/api/v1/document-templates",
+   "purpose": "List the templates of the tenant",
+   "owner": "US-GEN01-004",
+   "request": [],
+   "response": "200 OK. Body: the standard envelope with data (a list of templates).",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract added at S171 (release R2). Called by consuming applications and the SDK; no screen story of this epic uses it.",
    "internal": true
   }
  ],
@@ -618,7 +741,9 @@
    "screens": [],
    "pictures": [],
    "owns": [
-    "API-DOC-28"
+    "API-DOC-28",
+    "API-DOC-39",
+    "API-DOC-40"
    ],
    "uses": [],
    "platform": false,
@@ -626,14 +751,16 @@
    "actor": "Application developer",
    "trigger": "A screen or a consuming application calls the operations of Template-based PDF generation.",
    "flow": [
-    "POST /api/v1/documents/generate: Generate a PDF from a template and data (API-DOC-28)."
+    "POST /api/v1/documents/generate: Generate a PDF from a template and data (API-DOC-28).",
+    "POST /api/v1/document-templates: Make a template (API-DOC-39).",
+    "GET /api/v1/document-templates: List the templates of the tenant (API-DOC-40)."
    ],
    "alt": [
     "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
     "A field is wrong: the server answers 422 and names the field; nothing is saved.",
     "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
-    "The format is not supported, so the platform lists the formats that are.",
-    "Export is switched off for the document, so the request is refused."
+    "A blank of the template has no data: the server answers 422 and names each missing item; nothing is made.",
+    "The template belongs to another tenant or does not exist: the server answers 404."
    ],
    "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
    "fields": [],

@@ -180,19 +180,21 @@ sequenceDiagram
 
 ### 6.4 US-GEN01-004 - Template-based PDF generation: server rules (Backend)
 
-Contracts: owns API-DOC-28; uses none. Screens: none.
+Contracts: owns API-DOC-28, API-DOC-39, API-DOC-40; uses none. Screens: none. Built at S171: a template is text with named blanks (no layout design); the PDF is written with the platform's own PDF writer.
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
-| backend/apps/platform-api/src/controllers/tenancy/template-based-pdf-generation.controller.ts | `TemplateBasedPDFGenerationController`: generateDocument() | US-GEN01-004 | API-DOC-28 | ST-GEN01-004-BE-01 |
-| backend/libs/tenancy/src/services/template-based-pdf-generation.service.ts | `TemplateBasedPDFGenerationService`: generateDocument() | US-GEN01-004 | API-DOC-28 | ST-GEN01-004-BE-02 |
-| backend/libs/tenancy/src/repositories/template-based-pdf-generation/contract.ts, database.ts, index.ts | `TemplateBasedPDFGenerationRepository`: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5) | US-GEN01-004 | - | ST-GEN01-004-BE-03 |
-| backend/apps/platform-api/src/dtos/tenancy/template-based-pdf-generation.dto.ts | `TemplateBasedPDFGenerationDto`: one request and one response shape per contract | US-GEN01-004 | API-DOC-28 | ST-GEN01-004-BE-04 |
-| {blue}ai/libs/generation/template_based_pdf_generation_step.py{/blue} | {blue}`TemplateBasedPDFGenerationStep`: run() (works through platform_client; never touches the database){/blue} | US-GEN01-004 | - | ST-GEN01-004-BE-05 |
+| backend/apps/platform-api/src/controllers/generation/template-based-pdf-generation.controller.ts | `TemplateBasedPdfGenerationController`: createTemplate(), listTemplates(), generateDocument() | US-GEN01-004 | API-DOC-28, API-DOC-39, API-DOC-40 | ST-GEN01-004-BE-01 |
+| backend/libs/documents/src/services/template-based-pdf-generation.service.ts | `TemplateBasedPdfGenerationService`: generate() (role, template of the tenant, data for every blank, one PDF each, taken in like an upload, removed again if one fails, audit) | US-GEN01-004 | API-DOC-28 | ST-GEN01-004-BE-02 |
+| backend/libs/documents/src/services/document-templates.service.ts | `DocumentTemplatesService`: create(), list() | US-GEN01-004 | API-DOC-39, API-DOC-40 | ST-GEN01-004-BE-02 |
+| backend/libs/documents/src/generation/template/template-model.ts, template-pdf.ts | `templateRequest()`, `generateRequest()`, `fillRows()`, `placeholders()`, `fill()`, `templatePdf()`: the rules of a template and of a request, the heading of each kind | US-GEN01-004 | API-DOC-28, API-DOC-39 | ST-GEN01-004-BE-02 |
+| backend/libs/documents/src/repositories/document-templates/contract.ts, database.ts, index.ts | `TemplatesRepository`: find(), findByName(), list(), save() (the only code that touches the table `templates`, rule B5) | US-GEN01-004 | - | ST-GEN01-004-BE-03 |
+| backend/apps/platform-api/src/dtos/generation/template-based-pdf-generation.dto.ts | `TemplateBasedPdfGenerationDto`: toTemplate(), toGenerated() | US-GEN01-004 | API-DOC-28, API-DOC-39, API-DOC-40 | ST-GEN01-004-BE-04 |
+| {blue}ai/libs/generation/template_based_pdf_generation_step.py{/blue} | {blue}`TemplateBasedPDFGenerationStep`: run() (not built: the PDFs are made in the request){/blue} | US-GEN01-004 | - | ST-GEN01-004-BE-05 |
 
 | Method | Steps (control steps named) | Depends on |
 |---|---|---|
-| TemplateBasedPDFGenerationService.generateDocument | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, TemplateBasedPDFGenerationRepository.save, AuditWriter.write |
+| TemplateBasedPdfGenerationService.generate | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, TemplateBasedPDFGenerationRepository.save, AuditWriter.write |
 
 ```mermaid
 sequenceDiagram
@@ -274,6 +276,8 @@ sequenceDiagram
 |---|---|---|---|---|
 | API-DOC-27 | convertToPdf | POST /api/v1/documents/convert | US-GEN01-003 | consuming applications and SDK |
 | API-DOC-28 | generateDocument | POST /api/v1/documents/generate | US-GEN01-004 | consuming applications and SDK |
+| API-DOC-39 | createDocumentTemplate | POST /api/v1/document-templates | US-GEN01-004 | consuming applications and SDK |
+| API-DOC-40 | listDocumentTemplates | GET /api/v1/document-templates | US-GEN01-004 | consuming applications and SDK |
 | API-DOC-26 | createDocumentExport | POST /api/v1/documents/{document_id}/exports | US-GEN01-001 | consuming applications and SDK |
 | API-DOC-38 | getDocumentExportFile | GET /api/v1/documents/{document_id}/exports/{export_id}/file | US-GEN01-001 | consuming applications and SDK |
 
@@ -377,3 +381,14 @@ Story US-GEN01-003 built the conversion to PDF (one contract updated).
 | generation/convert/pdf-writer | Text pages and one picture page, with a proper cross-reference table | AC-GEN-10 |
 | generation/convert/convert-to-pdf | The format by content; refusal naming the format and the supported ones | AC-GEN-10, AC-GEN-12 |
 | services/convert-to-pdf | Hands the PDF to the upload; keeps the original name and the date | AC-GEN-11, AC-GEN-13, AC-SEC-GEN-01 |
+
+### 6.4.1 Release R69, Sprint S171; 14 Dec 2026
+
+Story US-GEN01-004 built the generation from templates (one contract updated, two added).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| generation/template/template-model, template-pdf | Blanks, requests, data for every blank, heading by kind | AC-GEN-14, AC-GEN-15, AC-GEN-18 |
+| repositories/document-templates | Table templates, one name once per tenant | AC-GEN-16 |
+| services/document-templates | Makes and lists the templates of the own tenant | AC-GEN-15, AC-GEN-16, AC-SEC-GEN-01 |
+| services/template-based-pdf-generation | One or many PDFs, taken in like an upload, removed again when one fails | AC-GEN-14, AC-GEN-17, AC-GEN-18 |

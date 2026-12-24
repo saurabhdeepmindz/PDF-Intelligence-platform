@@ -13,7 +13,7 @@ nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 1
 nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
-.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-GEN-01 Generation, conversion and export</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-gen01-001-export-structured-output-server-rules-backend'>6.1 US-GEN01-001 - Export structured output: server rules (Backend)</a></li><li><a href='#62-us-gen01-002-pdf-to-office-formats-platform-rules-backend'>6.2 US-GEN01-002 - PDF to Office formats: platform rules (Backend)</a></li><li><a href='#63-us-gen01-003-officehtmlimages-to-pdf-server-rules-backend'>6.3 US-GEN01-003 - Office/HTML/images to PDF: server rules (Backend)</a></li><li><a href='#64-us-gen01-004-template-based-pdf-generation-server-rules-backend'>6.4 US-GEN01-004 - Template-based PDF generation: server rules (Backend)</a></li><li><a href='#65-us-gen01-005-re-assemble-edited-document-platform-rules-backend'>6.5 US-GEN01-005 - Re-assemble edited document: platform rules (Backend)</a></li><li><a href='#66-us-gen01-006-check-access-input-limits-and-audit-of-generation-conversion-and-export-end-to-end-integration'>6.6 US-GEN01-006 - Check access, input limits and audit of generation, conversion and export end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a><ul><li><a href='#631-release-r69-sprint-s170-14-dec-2026'>6.3.1 Release R69, Sprint S170; 14 Dec 2026</a></li></ul></li></ul></nav><div class='wrap'><h1 id="lld-epic-gen-01-generation-conversion-and-export">LLD - EPIC-GEN-01 Generation, conversion and export</h1>
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-GEN-01 Generation, conversion and export</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-gen01-001-export-structured-output-server-rules-backend'>6.1 US-GEN01-001 - Export structured output: server rules (Backend)</a></li><li><a href='#62-us-gen01-002-pdf-to-office-formats-platform-rules-backend'>6.2 US-GEN01-002 - PDF to Office formats: platform rules (Backend)</a></li><li><a href='#63-us-gen01-003-officehtmlimages-to-pdf-server-rules-backend'>6.3 US-GEN01-003 - Office/HTML/images to PDF: server rules (Backend)</a></li><li><a href='#64-us-gen01-004-template-based-pdf-generation-server-rules-backend'>6.4 US-GEN01-004 - Template-based PDF generation: server rules (Backend)</a></li><li><a href='#65-us-gen01-005-re-assemble-edited-document-platform-rules-backend'>6.5 US-GEN01-005 - Re-assemble edited document: platform rules (Backend)</a></li><li><a href='#66-us-gen01-006-check-access-input-limits-and-audit-of-generation-conversion-and-export-end-to-end-integration'>6.6 US-GEN01-006 - Check access, input limits and audit of generation, conversion and export end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a><ul><li><a href='#631-release-r69-sprint-s170-14-dec-2026'>6.3.1 Release R69, Sprint S170; 14 Dec 2026</a></li><li><a href='#641-release-r69-sprint-s171-14-dec-2026'>6.4.1 Release R69, Sprint S171; 14 Dec 2026</a></li></ul></li></ul></nav><div class='wrap'><h1 id="lld-epic-gen-01-generation-conversion-and-export">LLD - EPIC-GEN-01 Generation, conversion and export</h1>
 <p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
 <h2 id="1-purpose-scope-and-status">1. Purpose, scope and status</h2>
 <p>This design turns the user stories of <strong>EPIC-GEN-01</strong> into classes, methods and files, so that sub-tasks can be written without a new design discussion. It does not repeat the stories or the contracts; it names them.</p>
@@ -487,7 +487,7 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
   K--&gt;&gt;C: envelope or standard error
 </pre>
 <h3 id="64-us-gen01-004-template-based-pdf-generation-server-rules-backend">6.4 US-GEN01-004 - Template-based PDF generation: server rules (Backend)</h3>
-<p>Contracts: owns API-DOC-28; uses none. Screens: none.</p>
+<p>Contracts: owns API-DOC-28, API-DOC-39, API-DOC-40; uses none. Screens: none. Built at S171: a template is text with named blanks (no layout design); the PDF is written with the platform's own PDF writer.</p>
 <table>
 <thead>
 <tr>
@@ -500,36 +500,50 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </thead>
 <tbody>
 <tr>
-<td>backend/apps/platform-api/src/controllers/tenancy/template-based-pdf-generation.controller.ts</td>
-<td><code>TemplateBasedPDFGenerationController</code>: generateDocument()</td>
+<td>backend/apps/platform-api/src/controllers/generation/template-based-pdf-generation.controller.ts</td>
+<td><code>TemplateBasedPdfGenerationController</code>: createTemplate(), listTemplates(), generateDocument()</td>
 <td>US-GEN01-004</td>
-<td>API-DOC-28</td>
+<td>API-DOC-28, API-DOC-39, API-DOC-40</td>
 <td>ST-GEN01-004-BE-01</td>
 </tr>
 <tr>
-<td>backend/libs/tenancy/src/services/template-based-pdf-generation.service.ts</td>
-<td><code>TemplateBasedPDFGenerationService</code>: generateDocument()</td>
+<td>backend/libs/documents/src/services/template-based-pdf-generation.service.ts</td>
+<td><code>TemplateBasedPdfGenerationService</code>: generate() (role, template of the tenant, data for every blank, one PDF each, taken in like an upload, removed again if one fails, audit)</td>
 <td>US-GEN01-004</td>
 <td>API-DOC-28</td>
 <td>ST-GEN01-004-BE-02</td>
 </tr>
 <tr>
-<td>backend/libs/tenancy/src/repositories/template-based-pdf-generation/contract.ts, database.ts, index.ts</td>
-<td><code>TemplateBasedPDFGenerationRepository</code>: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5)</td>
+<td>backend/libs/documents/src/services/document-templates.service.ts</td>
+<td><code>DocumentTemplatesService</code>: create(), list()</td>
+<td>US-GEN01-004</td>
+<td>API-DOC-39, API-DOC-40</td>
+<td>ST-GEN01-004-BE-02</td>
+</tr>
+<tr>
+<td>backend/libs/documents/src/generation/template/template-model.ts, template-pdf.ts</td>
+<td><code>templateRequest()</code>, <code>generateRequest()</code>, <code>fillRows()</code>, <code>placeholders()</code>, <code>fill()</code>, <code>templatePdf()</code>: the rules of a template and of a request, the heading of each kind</td>
+<td>US-GEN01-004</td>
+<td>API-DOC-28, API-DOC-39</td>
+<td>ST-GEN01-004-BE-02</td>
+</tr>
+<tr>
+<td>backend/libs/documents/src/repositories/document-templates/contract.ts, database.ts, index.ts</td>
+<td><code>TemplatesRepository</code>: find(), findByName(), list(), save() (the only code that touches the table <code>templates</code>, rule B5)</td>
 <td>US-GEN01-004</td>
 <td>-</td>
 <td>ST-GEN01-004-BE-03</td>
 </tr>
 <tr>
-<td>backend/apps/platform-api/src/dtos/tenancy/template-based-pdf-generation.dto.ts</td>
-<td><code>TemplateBasedPDFGenerationDto</code>: one request and one response shape per contract</td>
+<td>backend/apps/platform-api/src/dtos/generation/template-based-pdf-generation.dto.ts</td>
+<td><code>TemplateBasedPdfGenerationDto</code>: toTemplate(), toGenerated()</td>
 <td>US-GEN01-004</td>
-<td>API-DOC-28</td>
+<td>API-DOC-28, API-DOC-39, API-DOC-40</td>
 <td>ST-GEN01-004-BE-04</td>
 </tr>
 <tr>
 <td><span class="blue">ai/libs/generation/template_based_pdf_generation_step.py</span></td>
-<td><span class="blue"><code>TemplateBasedPDFGenerationStep</code>: run() (works through platform_client; never touches the database)</span></td>
+<td><span class="blue"><code>TemplateBasedPDFGenerationStep</code>: run() (not built: the PDFs are made in the request)</span></td>
 <td>US-GEN01-004</td>
 <td>-</td>
 <td>ST-GEN01-004-BE-05</td>
@@ -546,7 +560,7 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </thead>
 <tbody>
 <tr>
-<td>TemplateBasedPDFGenerationService.generateDocument</td>
+<td>TemplateBasedPdfGenerationService.generate</td>
 <td>Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry</td>
 <td>AccessGuard.canActivate, RequestValidator.validate, TemplateBasedPDFGenerationRepository.save, AuditWriter.write</td>
 </tr>
@@ -719,6 +733,20 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>API-DOC-28</td>
 <td>generateDocument</td>
 <td>POST /api/v1/documents/generate</td>
+<td>US-GEN01-004</td>
+<td>consuming applications and SDK</td>
+</tr>
+<tr>
+<td>API-DOC-39</td>
+<td>createDocumentTemplate</td>
+<td>POST /api/v1/document-templates</td>
+<td>US-GEN01-004</td>
+<td>consuming applications and SDK</td>
+</tr>
+<tr>
+<td>API-DOC-40</td>
+<td>listDocumentTemplates</td>
+<td>GET /api/v1/document-templates</td>
 <td>US-GEN01-004</td>
 <td>consuming applications and SDK</td>
 </tr>
@@ -1117,6 +1145,39 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>services/convert-to-pdf</td>
 <td>Hands the PDF to the upload; keeps the original name and the date</td>
 <td>AC-GEN-11, AC-GEN-13, AC-SEC-GEN-01</td>
+</tr>
+</tbody>
+</table>
+<h3 id="641-release-r69-sprint-s171-14-dec-2026">6.4.1 Release R69, Sprint S171; 14 Dec 2026</h3>
+<p>Story US-GEN01-004 built the generation from templates (one contract updated, two added).</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Added or decided</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>generation/template/template-model, template-pdf</td>
+<td>Blanks, requests, data for every blank, heading by kind</td>
+<td>AC-GEN-14, AC-GEN-15, AC-GEN-18</td>
+</tr>
+<tr>
+<td>repositories/document-templates</td>
+<td>Table templates, one name once per tenant</td>
+<td>AC-GEN-16</td>
+</tr>
+<tr>
+<td>services/document-templates</td>
+<td>Makes and lists the templates of the own tenant</td>
+<td>AC-GEN-15, AC-GEN-16, AC-SEC-GEN-01</td>
+</tr>
+<tr>
+<td>services/template-based-pdf-generation</td>
+<td>One or many PDFs, taken in like an upload, removed again when one fails</td>
+<td>AC-GEN-14, AC-GEN-17, AC-GEN-18</td>
 </tr>
 </tbody>
 </table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>

@@ -64,6 +64,7 @@ model Tenant {
   documentReviews         DocumentReview[]
   documentPublications    DocumentPublication[]
   documentExports         DocumentExport[]
+  documentTemplates       DocumentTemplate[]
   reviewEvents            ReviewEvent[]
   reviewApprovals         ReviewApproval[]
   reviewCorrections       ReviewCorrection[]
@@ -1196,4 +1197,22 @@ model DocumentExport {
 
   @@index([tenantId, documentId, createdAt])
   @@map("document_exports")
+}
+
+/// US-GEN01-004: a template of a tenant (text with named blanks {{name}}) used to generate PDFs; the name is used once per tenant.
+model DocumentTemplate {
+  id           String   @id @db.Uuid
+  tenantId     String   @map("tenant_id") @db.Uuid
+  name         String
+  kind         String
+  body         String
+  placeholders String[]
+  description  String?
+  createdBy    String   @map("created_by")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  tenant       Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@unique([tenantId, name])
+  @@index([tenantId, createdAt])
+  @@map("templates")
 }

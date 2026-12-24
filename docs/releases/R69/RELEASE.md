@@ -9,18 +9,21 @@ Generation, conversion and export of documents (module 23 GEN, epic EPIC-GEN-01)
 |---|---|---|
 | US-GEN01-001 Export structured output: server rules (API-DOC-26 (answers 201), API-DOC-38 (new)) | ST-GEN01-001-BE-01, ST-GEN01-001-BE-02, ST-GEN01-001-BE-03, ST-GEN01-001-BE-04, ST-GEN01-001-BE-05 | S169 |
 | US-GEN01-003 Convert Office, HTML or images to PDF: server rules (API-DOC-27) | ST-GEN01-003-BE-01, ST-GEN01-003-BE-02, ST-GEN01-003-BE-03, ST-GEN01-003-BE-04, ST-GEN01-003-BE-05 | S170 |
+| US-GEN01-004 Template-based PDF generation: server rules (API-DOC-28, API-DOC-39, API-DOC-40) | ST-GEN01-004-BE-01, ST-GEN01-004-BE-02, ST-GEN01-004-BE-03, ST-GEN01-004-BE-04, ST-GEN01-004-BE-05 | S171 |
 
 Next: US-GEN01-003 (convert Office, HTML or images to PDF, API-DOC-27).
 
 ## Sprints
 S169 (built and closed 14 Dec 2026; see `sprints/S169/test-results/summary.md`).
 S170 (built and closed 14 Dec 2026; see `sprints/S170/test-results/summary.md`).
+S171 (built and closed 14 Dec 2026; see `sprints/S171/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
 | S169 | the previous closing run (2536 Jest, 2582 pytest) | `sprints/S169/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2563 Jest passed; 2585 pytest passed, 37 skipped |
 | S170 | the previous closing run (2563 Jest, 2585 pytest) | `sprints/S170/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2592 Jest passed; 2588 pytest passed, 37 skipped |
+| S171 | the previous closing run (2592 Jest, 2588 pytest) | `sprints/S171/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2619 Jest passed; 2592 pytest passed, 37 skipped |
 
 ## Open in this release
 - API-DOC-26 answers 201 with the export instead of 202 with a job, because the export is made in the request; the file has its own route (API-DOC-38). {blue}Suggested; KCHSL to confirm.{/blue}
@@ -32,6 +35,12 @@ S170 (built and closed 14 Dec 2026; see `sprints/S170/test-results/summary.md`).
 - API-DOC-27 answers 202 and the document is taken in like an upload (the job is the upload job), roles A1, A2 and A4 (the contract named A5 too). {blue}Suggested.{/blue}
 - Only PNG without transparency or interlacing (8-bit grey, colour, palette) and baseline or progressive JPEG are placed; other pictures are refused with the reason.
 - The Python step of the LLD is not built: the conversion is made in the request.
+- The 429 rate-limit answer cannot be tested yet.
+- A template is text with named blanks {{name}} (letters, certificates and reports); there is no layout design, and the PDF is text pages in one font; a certificate and a report carry the name of the template as a heading. {blue}Suggested; KCHSL to confirm or to choose a layout engine.{/blue}
+- Two contracts were added so that templates can be made and listed: API-DOC-39 (make) and API-DOC-40 (list); there is no change or delete of a template yet. {blue}Suggested.{/blue}
+- API-DOC-28 answers 202 like an upload and the documents are made in the request (no separate job), at most 100 rows, roles A1, A2, A4 (the contract had A5 too). {blue}Suggested.{/blue}
+- When one document of a list is refused, the ones already made are removed (soft delete) and the refusal is answered.
+- The Python step of the LLD is not built: the PDFs are made in the request.
 - The 429 rate-limit answer cannot be tested yet.
 
 ## Go / no-go

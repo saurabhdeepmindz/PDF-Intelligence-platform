@@ -3271,7 +3271,7 @@
           "Documents"
         ],
         "summary": "Generate a PDF from a template and data",
-        "description": "In plain words: generate a PDF from a template and data. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "In plain words: generate a PDF from a template and data. GENERATE (S171): body {template_id, data | rows, title?, metadata?}: template_id is a template of the tenant (API-DOC-39); give exactly one of data (an object of blank names and values: one document) and rows (a list of 1 to 100 such objects: one document for each row, in one request); values are text, numbers or true or false (up to 2000 characters); a name that is no blank of the template, a field outside the contract, both or neither of data and rows are 422. Every blank of the template needs data: a missing or empty value is refused with 422 naming each missing item (for example data.fee or rows[2].name) and nothing is made. A template of another tenant is 404. Each document is a PDF made from the template (a certificate and a report carry the name of the template as a heading) and is taken in like an upload, so it goes through the usual checking and processing; the template and the date are kept in its metadata (template_id, template_name, generated_at); with rows the titles are numbered (title (1 of n)). If one document cannot be taken in, the ones already made are removed and the refusal is answered. Answers 202 with {template_id, count, documents: [{document_id, job_id, status_path, duplicate_of, linked, quarantined}]}; a repeat with the same Idempotency-Key returns the first documents. The right documents:create is needed. The audit trail records the number of documents, pages and bytes, never the data. {blue}Suggested: 100 rows at most, 202 like an upload, the layout is text pages (a stand-in); KCHSL to confirm.{/blue}",
         "x-contract-id": "API-DOC-28",
         "x-frd": [
           "FR-127"
@@ -3281,10 +3281,8 @@
         "x-actors": [
           "A1",
           "A2",
-          "A4",
-          "A5"
+          "A4"
         ],
-        "x-async": true,
         "parameters": [
           {
             "$ref": "#/components/parameters/IdempotencyKey"
@@ -3292,11 +3290,11 @@
         ],
         "responses": {
           "202": {
-            "description": "Accepted. A job was started; follow it with the job reference.",
+            "description": "Accepted. The documents were taken in; follow each job.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobAccepted"
+                  "$ref": "#/components/schemas/Envelope"
                 }
               }
             }
@@ -3315,6 +3313,50 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "template_id"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "template_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "data": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "rows": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 180
+                  },
+                  "metadata": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -15465,6 +15507,149 @@
                 "schema": {
                   "type": "string",
                   "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/v1/document-templates": {
+      "post": {
+        "operationId": "createDocumentTemplate",
+        "tags": [
+          "Documents"
+        ],
+        "summary": "Make a template for PDF generation",
+        "description": "In plain words: make a template for PDF generation. TEMPLATE (S171): body {name, kind, body, description?}: name 1 to 120 characters, used once per tenant; kind is letter, certificate or report; body is text of up to 20000 characters with named blanks written {{name}} (letters, digits and _, starting with a letter); any other field is 422. Answers 201 with {id, name, kind, description, body, placeholders (the blanks in order), created_by, created_at}. The template belongs to the tenant of the caller and is seen only by it. The right documents:create is needed. {blue}Suggested: the platform keeps the templates as text with blanks (no layout design); KCHSL to confirm.{/blue}",
+        "x-contract-id": "API-DOC-39",
+        "x-frd": [
+          "FR-127"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          },
+          "201": {
+            "description": "Created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "kind",
+                  "body"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "letter",
+                      "certificate",
+                      "report"
+                    ]
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20000
+                  },
+                  "description": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listDocumentTemplates",
+        "tags": [
+          "Documents"
+        ],
+        "summary": "List the templates of the tenant",
+        "description": "In plain words: list the templates of the tenant. TEMPLATE (S171): answers 200 with the templates of the tenant of the caller by name (at most 200), each as in API-DOC-39. A template of another tenant is never listed. The right documents:read is needed.",
+        "x-contract-id": "API-DOC-40",
+        "x-frd": [
+          "FR-127"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
                 }
               }
             }

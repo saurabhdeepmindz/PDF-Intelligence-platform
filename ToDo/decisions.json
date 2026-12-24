@@ -4802,6 +4802,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-344",
+   "kind": "decision",
+   "title": "S171 = US-GEN01-004: templates are text with named blanks, two contracts added (make and list), 100 rows at most, 202 like an upload, roles A1 A2 A4, stay Suggested",
+   "detail": "KCHSL to confirm, or to choose a layout engine and the template management it needs",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "GEN",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

@@ -175,3 +175,75 @@ def test_TC_GEN01_003_S01_walls_sign_in_and_repeat_with_the_same_key(api):
     assert len(api.as_tenant(t, "GET", DOCS).json()["data"]) == 1
     assert api.as_tenant(other, "GET", f"{DOCS}/{a.json()['data']['document_id']}").status_code == 404
     assert api.as_tenant(other, "GET", DOCS).json()["data"] == []
+
+
+TEMPLATES = "/api/v1/document-templates"
+GENERATE = "/api/v1/documents/generate"
+
+
+def template(api, t, name="Fee letter", kind="letter", body="Dear {{name}}, your fee is {{fee}}.", **extra):
+    return api.as_tenant(t, "POST", TEMPLATES, {"name": name, "kind": kind, "body": body, **extra})
+
+
+def test_TC_GEN01_004_C01_a_template_makes_one_pdf_document_and_the_list_shows_it(api):
+    t = api.make_tenant()["id"]
+    for kind in ("letter", "certificate", "report"):
+        r = template(api, t, name=f"T {kind}", kind=kind, description="d")
+        assert r.status_code == 201, r.text
+        assert r.json()["data"]["kind"] == kind and r.json()["data"]["placeholders"] == ["name", "fee"]
+    listed = api.as_tenant(t, "GET", TEMPLATES)
+    assert listed.status_code == 200 and [x["name"] for x in listed.json()["data"]] == ["T certificate", "T letter", "T report"]
+    tid = listed.json()["data"][1]["id"]
+    g = api.as_tenant(t, "POST", GENERATE, {"template_id": tid, "data": {"name": "Asha", "fee": 1500}})
+    assert g.status_code == 202, g.text
+    out = g.json()["data"]
+    assert out["template_id"] == tid and out["count"] == 1 and out["documents"][0]["document_id"] and out["documents"][0]["job_id"]
+    v = api.as_tenant(t, "GET", f"{DOCS}/{out['documents'][0]['document_id']}").json()["data"]
+    assert v["title"] == "T letter" and v["metadata"]["template_id"] == tid and v["metadata"]["template_name"] == "T letter"
+    f = api.as_tenant(t, "GET", f"{DOCS}/{out['documents'][0]['document_id']}/file")
+    assert f.status_code in (200, 404) and (f.status_code == 404 or f.content.startswith(b"%PDF-"))
+    ev = [x for x in api.as_tenant(t, "GET", "/api/v1/audit/events?limit=100").json()["data"] if x["action"] in ("document.generated", "template.created")]
+    assert len(ev) == 4 and "Asha" not in json.dumps(ev) and "Dear" not in json.dumps(ev)
+
+
+def test_TC_GEN01_004_C02_a_list_of_rows_makes_many_documents_in_one_request(api):
+    t = api.make_tenant()["id"]
+    tid = template(api, t).json()["data"]["id"]
+    rows = [{"name": f"Parent {i}", "fee": 100 * i} for i in range(1, 6)]
+    g = api.as_tenant(t, "POST", GENERATE, {"template_id": tid, "title": "Fee notice", "rows": rows})
+    assert g.status_code == 202, g.text
+    docs = g.json()["data"]["documents"]
+    assert g.json()["data"]["count"] == 5 and len({d["document_id"] for d in docs}) == 5
+    titles = sorted(api.as_tenant(t, "GET", f"{DOCS}/{d['document_id']}").json()["data"]["title"] for d in docs)
+    assert titles == [f"Fee notice ({i} of 5)" for i in range(1, 6)]
+    assert len(api.as_tenant(t, "GET", DOCS).json()["data"]) == 5
+
+
+def test_TC_GEN01_004_C03_data_missing_for_a_blank_is_refused_naming_it_and_nothing_is_made(api):
+    t = api.make_tenant()["id"]
+    tid = template(api, t).json()["data"]["id"]
+    b = assert_error(api.as_tenant(t, "POST", GENERATE, {"template_id": tid, "data": {"name": "Asha"}}), 422, "VALIDATION_FAILED")
+    assert [f["name"] for f in b["fields"]] == ["data.fee"] and "missing" in b["fields"][0]["message"]
+    b = assert_error(api.as_tenant(t, "POST", GENERATE, {"template_id": tid, "rows": [{"name": "A", "fee": 1}, {"name": "B", "fee": ""}, {"fee": 3}]}), 422, "VALIDATION_FAILED")
+    assert [f["name"] for f in b["fields"]] == ["rows[1].fee", "rows[2].name"]
+    assert api.as_tenant(t, "GET", DOCS).json()["data"] == []
+
+
+def test_TC_GEN01_004_S01_walls_sign_in_roles_and_bad_bodies(api):
+    t, other = api.make_tenant()["id"], api.make_tenant()["id"]
+    tid = template(api, t).json()["data"]["id"]
+    assert requests.post(api.base + GENERATE, json={}, timeout=30).status_code == 401
+    assert requests.get(api.base + TEMPLATES, timeout=30).status_code == 401
+    assert api.as_tenant(other, "GET", TEMPLATES).json()["data"] == []
+    assert_error(api.as_tenant(other, "POST", GENERATE, {"template_id": tid, "data": {"name": "A", "fee": 1}}), 404, "NOT_FOUND")
+    assert template(api, other).status_code == 201
+    assert_error(template(api, t), 422, "VALIDATION_FAILED")
+    for body in ({"template_id": tid}, {"template_id": tid, "data": {}, "rows": []}, {"template_id": "x", "data": {}}, {"template_id": tid, "data": {"name": "A", "fee": 1, "extra": 1}}, {"template_id": tid, "data": {"name": "A", "fee": 1}, "colour": "red"}):
+        assert_error(api.as_tenant(t, "POST", GENERATE, body), 422, "VALIDATION_FAILED")
+    for body in ({"name": "x", "kind": "poster", "body": "y"}, {"name": "x", "kind": "letter", "body": "{{bad name}}"}, {"name": "x", "kind": "letter", "body": "y", "extra": 1}):
+        assert_error(api.as_tenant(t, "POST", TEMPLATES, body), 422, "VALIDATION_FAILED")
+    key = {"Idempotency-Key": uuid.uuid4().hex}
+    a = api.as_tenant(t, "POST", GENERATE, {"template_id": tid, "data": {"name": "A", "fee": 1}}, key)
+    b = api.as_tenant(t, "POST", GENERATE, {"template_id": tid, "data": {"name": "A", "fee": 1}}, key)
+    assert a.status_code == 202 and b.status_code == 202 and a.json()["data"]["documents"][0]["document_id"] == b.json()["data"]["documents"][0]["document_id"]
+    assert len(api.as_tenant(t, "GET", DOCS).json()["data"]) == 1
