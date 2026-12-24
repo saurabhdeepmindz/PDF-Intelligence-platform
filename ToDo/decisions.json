@@ -4760,6 +4760,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-341",
+   "kind": "decision",
+   "title": "S168 = US-PUB01-009: the viewer routes (read API-REV-14, file API-REV-15, controls API-REV-16/17) and the theme as tenant settings were added to the contract at the product owner go-ahead",
+   "detail": "Taken by the product owner on 2026-12-24 (Yes, push all three commits and add the viewer routes)",
+   "status": "Taken",
+   "by": "Product owner",
+   "date": "14 Dec 2026",
+   "source": "G1-09",
+   "affects": "PUB",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

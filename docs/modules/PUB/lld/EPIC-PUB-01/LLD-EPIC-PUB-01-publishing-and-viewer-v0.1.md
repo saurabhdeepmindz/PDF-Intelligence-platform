@@ -534,3 +534,11 @@ Story US-PUB01-004 built the download of the original file (one new contract) an
 |---|---|---|
 | services/published-gate | Published now, not expired, reader in the audience; used by both reader routes | AC-PUB-15, AC-PUB-18 |
 | services/download-published-file | Refuses a blocked download, gives the file, records each download | AC-PUB-15, AC-PUB-16, AC-PUB-17 |
+
+### 6.9.2 Release R68, Sprint S168; 14 Dec 2026
+
+Story US-PUB01-009 extended the security pack to the viewer routes.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| tests/security/pub (viewer) | Security pack of the read, the file, the controls and the theme | AC-SEC-PUB-01, AC-SEC-PUB-02, AC-SEC-PUB-03, AC-SEC-PUB-04 |

@@ -2297,6 +2297,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-300 | 14 Dec 2026 | S128 = US-INS01-002: lengths 3, 6 and 12 sentences; a summary is kept only when the request says save | Product owner | INS |
 | DEC-301 | 14 Dec 2026 | S129 = US-INS01-003: dates are read day first; an entity is grouped with another only when certain; at most 500 entities | Product owner | INS |
 | DEC-302 | 14 Dec 2026 | S130 = US-INS01-004: API-CNT-11 answers at once with 200 and the values (option 1) instead of a 202 job | Product owner | INS |
+| DEC-341 | 14 Dec 2026 | S168 = US-PUB01-009: the viewer routes (read API-REV-14, file API-REV-15, controls API-REV-16/17) and the theme as tenant settings were added to the contract at the product owner go-ahead | Product owner | PUB |
 
 **Decisions pending or suggested (opened 14 Dec 2026)**
 

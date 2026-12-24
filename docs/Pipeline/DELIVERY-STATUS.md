@@ -13,7 +13,7 @@ Written for: the product owner, to follow what is built and what is left.
 | User stories built | 174 |
 | User stories pending | 89 |
 | Releases cut so far | 68 (R1 to R68) |
-| Sprints built so far | 166 (S01 to S167) |
+| Sprints built so far | 167 (S01 to S168) |
 | Stories per release so far | 2.6 |
 | Releases still to come (estimate) | about 35 at the same pace |
 
@@ -122,7 +122,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R65 | S150, S151, S152 | US-CMP01-006; US-REV01-001; US-REV01-002 |
 | R66 | S153, S154, S155, S156 | US-REV01-003; US-REV01-004; US-REV01-005; US-REV01-006 |
 | R67 | S157, S158, S159 | US-REV01-007; US-REV01-008; US-REV01-009 |
-| R68 | S160, S161, S162, S163, S164, S165, S166, S167 | US-PUB01-001; US-PUB01-002; US-PUB01-008; US-PUB01-009; US-PUB01-006; US-PUB01-005; US-PUB01-003; US-PUB01-004 |
+| R68 | S160, S161, S162, S163, S164, S165, S166, S167, S168 | US-PUB01-001; US-PUB01-002; US-PUB01-008; US-PUB01-009; US-PUB01-006; US-PUB01-005; US-PUB01-003; US-PUB01-004 |
 
 ## 4. User stories still to build
 
