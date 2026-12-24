@@ -56,34 +56,47 @@ describeWithDatabase('PrismaPublicationsRepository', () => {
     await db.$disconnect();
   });
 
+  const put = async (c: ReturnType<typeof change>) => (await repo.save(c, await repo.find(c.tenantId, c.documentId)))!;
   const change = (tenantId: string, documentId: string, over: Record<string, unknown> = {}) => ({ tenantId, documentId, status: 'published' as const, version: 1, revision: 3, note: null, publishedBy: actor, publishedAt: new Date('2026-12-24T10:00:00Z'), unpublishedBy: null, unpublishedAt: null, ...over });
 
   it('keeps one row for each document and replaces the published version (AC-PUB-05)', async () => {
     const d = await docs.save(doc(t1, 1));
     expect(await repo.find(t1, d.id)).toBeUndefined();
-    const a = await repo.save(change(t1, d.id));
+    const a = await put(change(t1, d.id));
     expect(a).toMatchObject({ id: d.id, documentId: d.id, tenantId: t1, status: 'published', version: 1, revision: 3 });
-    const b = await repo.save(change(t1, d.id, { version: 2, revision: 7, note: 'newer' }));
+    const b = await put(change(t1, d.id, { version: 2, revision: 7, note: 'newer' }));
     expect(b).toMatchObject({ id: d.id, version: 2, revision: 7, note: 'newer' });
     expect(await db.documentPublication.count({ where: { documentId: d.id } })).toBe(1);
     expect(b.createdAt).toEqual(a.createdAt);
   });
   it('keeps who published and who took it off (AC-PUB-04)', async () => {
     const d = await docs.save(doc(t1, 2));
-    await repo.save(change(t1, d.id));
-    const off = await repo.save(change(t1, d.id, { status: 'unpublished', unpublishedBy: 'someone', unpublishedAt: new Date('2026-12-25T10:00:00Z') }));
+    await put(change(t1, d.id));
+    const off = await put(change(t1, d.id, { status: 'unpublished', unpublishedBy: 'someone', unpublishedAt: new Date('2026-12-25T10:00:00Z') }));
     expect(off).toMatchObject({ status: 'unpublished', publishedBy: actor, unpublishedBy: 'someone' });
     expect((await repo.find(t1, d.id))!.unpublishedAt).toEqual(new Date('2026-12-25T10:00:00Z'));
   });
   it('does not show the publication to another tenant or for a bad identifier (AC-SEC-PUB-01)', async () => {
     const d = await docs.save(doc(t1, 3));
-    await repo.save(change(t1, d.id));
+    await put(change(t1, d.id));
     expect(await repo.find(t2, d.id)).toBeUndefined();
     expect(await repo.find(t1, 'not-an-id')).toBeUndefined();
   });
+  it('saves only when nobody changed the publication since it was read, so two publishers cannot both win (AC-PUB-05)', async () => {
+    const d = await docs.save(doc(t1, 5));
+    const none = await repo.find(t1, d.id);
+    expect(await repo.save(change(t1, d.id), none)).toMatchObject({ status: 'published', version: 1 });
+    expect(await repo.save(change(t1, d.id, { version: 2 }), none)).toBeUndefined();   // created by someone else meanwhile
+    const read = (await repo.find(t1, d.id))!;
+    expect(await repo.save(change(t1, d.id, { version: 2, revision: 4 }), read)).toMatchObject({ version: 2, revision: 4 });
+    expect(await repo.save(change(t1, d.id, { version: 3, revision: 5 }), read)).toBeUndefined();   // changed by someone else meanwhile
+    expect((await repo.find(t1, d.id))!.version).toBe(2);
+    const results = await Promise.all([1, 2, 3, 4].map((n) => repo.save(change(t1, d.id, { version: 10 + n, revision: 1 }), read)));
+    expect(results.filter(Boolean).length).toBeLessThanOrEqual(1);
+  });
   it('goes away with its document', async () => {
     const d = await docs.save(doc(t1, 4));
-    await repo.save(change(t1, d.id));
+    await put(change(t1, d.id));
     await db.document.delete({ where: { id: d.id } });
     expect(await repo.find(t1, d.id)).toBeUndefined();
   });

@@ -70,7 +70,7 @@ describeWithDatabase('PrismaAudienceRepository', () => {
   it('keeps the audience when the document is published and the publication when the audience changes (AC-PUB-09)', async () => {
     const d = await docs.save(doc(t1, 2));
     await repo.save({ tenantId: t1, documentId: d.id, mode: 'selected', roles: ['A'], groups: [], setBy: actor, setAt: at });
-    await pubs.save({ tenantId: t1, documentId: d.id, status: 'published', version: 1, revision: 2, note: null, publishedBy: actor, publishedAt: at, unpublishedBy: null, unpublishedAt: null });
+    await pubs.save({ tenantId: t1, documentId: d.id, status: 'published', version: 1, revision: 2, note: null, publishedBy: actor, publishedAt: at, unpublishedBy: null, unpublishedAt: null }, await pubs.find(t1, d.id));
     expect(await repo.find(t1, d.id)).toMatchObject({ mode: 'selected', roles: ['A'], published: true });
     const b = await repo.save({ tenantId: t1, documentId: d.id, mode: 'all', roles: [], groups: [], setBy: 'someone', setAt: at });
     expect(b).toMatchObject({ mode: 'all', roles: [], setBy: 'someone', published: true });

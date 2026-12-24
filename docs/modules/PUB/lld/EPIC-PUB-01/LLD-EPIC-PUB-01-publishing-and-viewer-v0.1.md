@@ -471,3 +471,12 @@ Story US-PUB01-008 built the schedule.
 | schedule-request | Reads the body: local publish and expiry times, none cancels | AC-PUB-31, AC-PUB-32, AC-PUB-35 |
 | services/scheduled-publishing-expiry.service | Sets, changes and cancels the schedule; runDue publishes and expires what is due; an expired document stays stored | AC-PUB-31, AC-PUB-32, AC-PUB-34, AC-PUB-35 |
 | repositories/scheduled-publishing-expiry | Schedule columns and expired_at of document_publications | AC-PUB-34 |
+
+### 6.9.1 Release R68, Sprint S163; 14 Dec 2026
+
+Story US-PUB01-009 added the security pack and, through it, the compare-and-set of the publication.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| tests/security/pub | The security pack of the epic | AC-SEC-PUB-01, AC-SEC-PUB-02, AC-SEC-PUB-03, AC-SEC-PUB-04 |
+| repositories/publish-unpublish (save) | Saves only when nobody changed the publication since it was read; the loser answers as a repeat or PUBLICATION_CHANGED | AC-PUB-05 |

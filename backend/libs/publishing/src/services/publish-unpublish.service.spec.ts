@@ -129,4 +129,18 @@ describe('PublishUnpublishService (US-PUB01-001)', () => {
     expect(await code(svc.unpublishDocument(OTHER, P, {}))).toBe('NOT_FOUND');
     expect(mem.store.get(DOC)?.status).toBe('published');
   });
+
+  it('when another publisher wins the race, a call that wanted the same result is answered as a repeat and a different one is told to read again (AC-PUB-05)', async () => {
+    const { svc, mem, written, state } = setup();
+    const real = mem.save.bind(mem);
+    let rival: (() => Promise<void>) | undefined;
+    mem.save = async (c, had) => { if (rival) { const r = rival; rival = undefined; await r(); } return real(c, had); };
+    rival = async () => { await real({ tenantId: T1, documentId: DOC, status: 'published', version: 1, revision: 2, note: null, publishedBy: 'rival', publishedAt: new Date(), unpublishedBy: null, unpublishedAt: null }, undefined); };
+    expect(await svc.publishDocument(TA, P, {})).toMatchObject({ status: 'published', publishedBy: 'rival', changed: false });
+    expect(written).toEqual([]);
+    state.version = 2; state.revision = 6;
+    rival = async () => { await real({ tenantId: T1, documentId: DOC, status: 'published', version: 3, revision: 9, note: null, publishedBy: 'rival', publishedAt: new Date(), unpublishedBy: null, unpublishedAt: null }, mem.store.get(DOC)); };
+    expect(await code(svc.publishDocument(TA, P, {}))).toBe('PUBLICATION_CHANGED');
+    expect(mem.store.get(DOC)).toMatchObject({ version: 3 });
+  });
 });

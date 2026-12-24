@@ -37,9 +37,19 @@ export class PrismaPublicationsRepository implements PublicationsRepository {
     return r ? rowOf(r) : undefined;
   }
 
-  async save(c: PublicationChange): Promise<PublicationRow> {
-    const { tenantId, documentId, ...data } = c;
-    const r = await this.db.documentPublication.upsert({ where: { id: documentId }, create: { id: documentId, tenantId, documentId, ...data }, update: { ...data, updatedAt: new Date() } });
-    return rowOf(r);
+  async save(c: PublicationChange, had: PublicationRow | undefined): Promise<PublicationRow | undefined> {
+    const { tenantId, documentId, ...fields } = c;
+    const data = c.status === 'published' ? { ...fields, expiredAt: null } : fields;   // published again: the earlier expiry no longer applies
+    if (!had) {
+      try {
+        return rowOf(await this.db.documentPublication.create({ data: { id: documentId, tenantId, documentId, ...data } }));
+      } catch (e) {
+        if ((e as { code?: string }).code === 'P2002') return undefined;   // somebody created the record first
+        throw e;
+      }
+    }
+    const done = await this.db.documentPublication.updateMany({ where: { id: documentId, tenantId, status: had.status, version: had.version, revision: had.revision }, data: { ...data, updatedAt: new Date() } });
+    if (done.count === 0) return undefined;
+    return this.find(tenantId, documentId);
   }
 }

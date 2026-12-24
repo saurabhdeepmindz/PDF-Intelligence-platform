@@ -39,6 +39,6 @@ export type PublicationChange = Pick<PublicationRow, 'tenantId' | 'documentId' |
 export interface PublicationsRepository {
   /** The publication of this tenant for this document, or nothing (also when the document belongs to another tenant). */
   find(tenantId: string, documentId: string): Promise<PublicationRow | undefined>;
-  /** Keep the publication of a document (the first one creates it). */
-  save(change: PublicationChange): Promise<PublicationRow>;
+  /** Keep the publication of a document (the first one creates it), only when nobody changed it since `had` was read (the state, version and revision are compared); nothing is saved and nothing is returned when somebody did. */
+  save(change: PublicationChange, had: PublicationRow | undefined): Promise<PublicationRow | undefined>;
 }

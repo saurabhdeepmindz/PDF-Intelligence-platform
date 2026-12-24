@@ -32,10 +32,11 @@ export class InMemoryPublications implements PublicationsRepository {
     return r && r.tenantId === tenantId ? r : undefined;
   }
 
-  async save(c: PublicationChange): Promise<PublicationRow> {
+  async save(c: PublicationChange, read: PublicationRow | undefined): Promise<PublicationRow | undefined> {
     const had = this.store.get(c.documentId);
+    if (!!had !== !!read || (had && read && (had.status !== read.status || had.version !== read.version || had.revision !== read.revision))) return undefined;
     const { documentId, ...data } = c;
-    const row: PublicationRow = { ...data, id: documentId, documentId, expiredAt: had?.expiredAt ?? null, createdAt: had?.createdAt ?? new Date(), updatedAt: new Date() };
+    const row: PublicationRow = { ...data, id: documentId, documentId, expiredAt: c.status === 'published' ? null : had?.expiredAt ?? null, createdAt: had?.createdAt ?? new Date(), updatedAt: new Date() };
     this.store.set(documentId, row);
     return row;
   }

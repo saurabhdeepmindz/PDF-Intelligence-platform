@@ -4690,6 +4690,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-336",
+   "kind": "decision",
+   "title": "S163 = US-PUB01-009: the server side of the viewer stories (read route for a published document, download control, theming) has no route in the contract: add routes now or build with the client-side stream",
+   "detail": "Product owner to decide; the audience check mayOpen is ready for the read route",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "PUB",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

@@ -43,6 +43,7 @@ const KNOWN: Record<string, { status: number; code: string; message: string; fie
   PIPELINE_LIMIT_REACHED: { status: 422, code: 'PIPELINE_LIMIT_REACHED', message: 'You already keep the most pipelines allowed.', field: { name: 'name', message: 'the limit of pipelines is reached' } },
   REVIEW_CHANGED: { status: 409, code: 'CONFLICT', message: 'Someone else changed this review since you read it.' },
   REVIEW_CLAIMED: { status: 409, code: 'CONFLICT', message: 'Another reviewer holds this item.' },
+  PUBLICATION_CHANGED: { status: 409, code: 'CONFLICT', message: 'The publication was changed by someone else. Read it again.' },
   NOT_APPROVED: { status: 409, code: 'CONFLICT', message: 'The review has not completed all its approvals, so the document cannot be published.' },
   REVIEW_CLOSED: { status: 409, code: 'CONFLICT', message: 'The review is approved and can no longer be changed.' },
   UNDO_BLOCKED: { status: 409, code: 'CONFLICT', message: 'This change cannot be undone.' },

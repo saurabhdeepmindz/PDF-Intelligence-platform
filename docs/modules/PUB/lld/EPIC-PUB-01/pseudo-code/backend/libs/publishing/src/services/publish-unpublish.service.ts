@@ -64,7 +64,8 @@ export class PublishUnpublishService {
       if (had && had.status === 'published' && had.version === doc.version && had.revision === doc.revision) return answerOf(had, false);
       const replaced = !!had && had.status === 'published';
       const at = this.now();
-      const row = await this.publications.save({ tenantId: caller.tenantId, documentId: doc.documentId, status: 'published', version: doc.version, revision: doc.revision, note: q.note, publishedBy: caller.userId, publishedAt: at, unpublishedBy: had?.unpublishedBy ?? null, unpublishedAt: had?.unpublishedAt ?? null });
+      const row = await this.publications.save({ tenantId: caller.tenantId, documentId: doc.documentId, status: 'published', version: doc.version, revision: doc.revision, note: q.note, publishedBy: caller.userId, publishedAt: at, unpublishedBy: had?.unpublishedBy ?? null, unpublishedAt: had?.unpublishedAt ?? null }, had);
+      if (!row) return this.lost(caller, doc.documentId, (now) => now.status === 'published' && now.version === doc.version && now.revision === doc.revision);
       await this.audit.write({ actorId: caller.userId, action: 'publication.published', tenantId: caller.tenantId, result: 'success', targetId: doc.documentId, detail: { version: doc.version, revision: doc.revision, replaced, note_length: (q.note ?? '').length } });
       return answerOf(row, true);
     });
@@ -79,9 +80,17 @@ export class PublishUnpublishService {
       const had = await this.publications.find(caller.tenantId, doc.documentId);
       if (!had) return { documentId: doc.documentId, status: 'unpublished', version: null, revision: null, note: null, publishedBy: null, publishedAt: null, unpublishedBy: null, unpublishedAt: null, expiredAt: null, changed: false };
       if (had.status !== 'published') return answerOf(had, false);
-      const row = await this.publications.save({ tenantId: caller.tenantId, documentId: doc.documentId, status: 'unpublished', version: had.version, revision: had.revision, note: q.note, publishedBy: had.publishedBy, publishedAt: had.publishedAt, unpublishedBy: caller.userId, unpublishedAt: this.now() });
+      const row = await this.publications.save({ tenantId: caller.tenantId, documentId: doc.documentId, status: 'unpublished', version: had.version, revision: had.revision, note: q.note, publishedBy: had.publishedBy, publishedAt: had.publishedAt, unpublishedBy: caller.userId, unpublishedAt: this.now() }, had);
+      if (!row) return this.lost(caller, doc.documentId, (now) => now.status !== 'published');
       await this.audit.write({ actorId: caller.userId, action: 'publication.unpublished', tenantId: caller.tenantId, result: 'success', targetId: doc.documentId, detail: { version: had.version, revision: had.revision, note_length: (q.note ?? '').length } });
       return answerOf(row, true);
     });
+  }
+
+  /** Somebody else changed the publication between the read and the save: when it is now as this call wanted, answer it as a repeat; otherwise the caller reads again. */
+  private async lost(caller: Caller, documentId: string, wanted: (now: PublicationRow) => boolean): Promise<PublicationAnswer> {
+    const now = await this.publications.find(caller.tenantId, documentId);
+    if (now && wanted(now)) return answerOf(now, false);
+    throw Object.assign(new Error('PUBLICATION_CHANGED'), { hint: 'The publication was changed by someone else; read it again.' });
   }
 }
