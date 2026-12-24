@@ -28,6 +28,7 @@ export const SETTING_NAMES = [
   'audit_retention_years', 'restore_window_days', 'product_name', 'main_colour', 'time_zone', 'ai_private_models_only', 'ai_cache_hours',
   'default_profile', 'max_upload_mb', 'duplicate_policy', 'reuse_duplicate_results', 'allowed_source_hosts', 'max_batch_files', 'max_batch_mb', 'max_pages', 'conformance_standards', 'conformance_block', 'ocr_languages', 'ocr_engine', 'ocr_allow_cloud', 'ocr_flag_below',
   'structure_ai_limit', 'structure_chunk_pages', 'structure_chunk_overlap', 'structure_chunk_retries', 'structure_flag_below', 'structure_learning', 'review_approval_levels',
+  'viewer_text_colour', 'viewer_background_colour', 'viewer_font', 'viewer_logo_url',
 ] as const;
 export type SettingName = (typeof SETTING_NAMES)[number];
 export interface SettingValues {
@@ -83,6 +84,11 @@ export interface SettingValues {
   structure_learning: boolean;
   /** How many levels of approval a review needs before the document can be published (1 to 3). */
   review_approval_levels: number;
+  /** The published-document viewer theme (US-PUB01-005): text colour and background colour (`#RRGGBB`, readable together), a font from the allowed list, and an https link to a logo (empty means none). */
+  viewer_text_colour: string;
+  viewer_background_colour: string;
+  viewer_font: 'system' | 'sans' | 'serif' | 'mono';
+  viewer_logo_url: string;
 }
 
 export const KNOWN_MODULES = ['documents', 'search', 'ai', 'comparison', 'workflows', 'analytics'] as const;
@@ -121,6 +127,10 @@ export const PLATFORM_DEFAULTS: Readonly<SettingValues> = Object.freeze({
   structure_flag_below: 60,
   structure_learning: true,
   review_approval_levels: 1,
+  viewer_text_colour: '#1A1A1A',
+  viewer_background_colour: '#FFFFFF',
+  viewer_font: 'system',
+  viewer_logo_url: '',
 });
 
 const SCALARS: Readonly<Record<string, FieldRule>> = {
@@ -155,6 +165,10 @@ const SCALARS: Readonly<Record<string, FieldRule>> = {
   structure_flag_below: { type: 'int', min: 0, max: 100, optional: true },
   structure_learning: { type: 'bool', optional: true },
   review_approval_levels: { type: 'int', min: 1, max: 3, optional: true },
+  viewer_text_colour: { type: 'string', min: 7, max: 7, pattern: /^#[0-9A-Fa-f]{6}$/, optional: true },
+  viewer_background_colour: { type: 'string', min: 7, max: 7, pattern: /^#[0-9A-Fa-f]{6}$/, optional: true },
+  viewer_font: { type: 'enum', values: ['system', 'sans', 'serif', 'mono'], optional: true },
+  viewer_logo_url: { type: 'string', min: 12, max: 500, pattern: /^https:\/\/[A-Za-z0-9._~:\/?#@!$&()*+,;=%-]+$/, optional: true },
 };
 /** API-TEN-10 body (own tenant) and API-TEN-04 body (any tenant, adds `name`). Lists are checked by hand: the validator reads scalars. */
 export const SETTINGS_FIELD_RULES = { patch: SCALARS, patchWithName: { ...SCALARS, name: { ...TENANT_FIELD_RULES.create.name, optional: true } } as Readonly<Record<string, FieldRule>> };

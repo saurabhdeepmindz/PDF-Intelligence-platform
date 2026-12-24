@@ -18,7 +18,7 @@
  * @story    US-PUB01-006
  * @ac       AC-PUB-23, AC-PUB-24, AC-PUB-25, AC-PUB-26, AC-SEC-PUB-01, AC-SEC-PUB-02, AC-SEC-PUB-04
  * @contract API-REV-16, API-REV-17
- * @subtask  ST-PUB01-006-BE-04
+ * @subtask  ST-PUB01-006-BE-01
  */
 
 

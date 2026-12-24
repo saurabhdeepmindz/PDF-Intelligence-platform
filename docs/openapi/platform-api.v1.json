@@ -12479,7 +12479,7 @@
           "Tenants and settings"
         ],
         "summary": "Change the caller's own tenant settings",
-        "description": "In plain words: change the caller's own tenant settings. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "In plain words: change the caller's own tenant settings. VIEWER THEME (S165, US-PUB01-005): four more settings choose how a published document looks to readers: viewer_text_colour and viewer_background_colour (#RRGGBB, defaults #1A1A1A and #FFFFFF), viewer_font (system, sans, serif or mono, default system) and viewer_logo_url (an https link up to 500 characters, empty by default). The two colours must be readable together (contrast of at least 4.5 to 1, checked on the saved result, so a reset that would bring back an unreadable pair is refused with 400 VALIDATION_FAILED). They are shown under settings.viewer and can be reset like any other setting. {blue}Suggested defaults and the 4.5 to 1 limit; KCHSL to confirm.{/blue}",
         "x-contract-id": "API-TEN-10",
         "x-frd": [
           "FR-154"
@@ -12875,7 +12875,7 @@
           "Tenants and settings"
         ],
         "summary": "Change a tenant",
-        "description": "In plain words: change a tenant. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "In plain words: change a tenant. VIEWER THEME (S165, US-PUB01-005): four more settings choose how a published document looks to readers: viewer_text_colour and viewer_background_colour (#RRGGBB, defaults #1A1A1A and #FFFFFF), viewer_font (system, sans, serif or mono, default system) and viewer_logo_url (an https link up to 500 characters, empty by default). The two colours must be readable together (contrast of at least 4.5 to 1, checked on the saved result, so a reset that would bring back an unreadable pair is refused with 400 VALIDATION_FAILED). They are shown under settings.viewer and can be reset like any other setting. {blue}Suggested defaults and the 4.5 to 1 limit; KCHSL to confirm.{/blue}",
         "x-contract-id": "API-TEN-04",
         "x-frd": [
           "FR-154"

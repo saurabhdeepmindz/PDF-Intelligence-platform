@@ -63,7 +63,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | US-PUB01-002 | `document_publications` (audience columns) | `document_publications` (audience columns) | Same record as the publication, so the audience survives a newer version; every row carries the tenant identifier |
 | US-PUB01-003 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-PUB01-004 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
-| US-PUB01-005 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
+| US-PUB01-005 | No table of its own; four tenant settings keys (viewer_*) in `tenant_settings.limits` | Same | Every row carries the tenant identifier; the colours are checked for contrast on the saved result |
 | US-PUB01-006 | `document_publications` (controls columns) | `document_publications` (controls columns) | Same record as the publication; everything allowed until blocked; every row carries the tenant identifier |
 | US-PUB01-007 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-PUB01-008 | `document_publications` (schedule columns), `document_reviews` (status, read only) | `document_publications` (schedule, status, expired_at) | Same record as the publication; instants kept in UTC; every row carries the tenant identifier |
@@ -202,12 +202,12 @@ sequenceDiagram
 
 ### 6.5 US-PUB01-005 - Theming & white-labelling: platform rules (Backend)
 
-Contracts: owns none; uses none. Screens: none.
+Contracts: owns none; uses API-TEN-10 and API-TEN-04 (the viewer theme is four more tenant settings; the viewer read, API-REV-14, shows the effective theme). Screens: none.
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
-| backend/libs/publishing/src/services/theming-white-labelling.rules.ts | `ThemingWhiteLabellingRules`: one method per requirement of the story (see the steps table) | US-PUB01-005 | - | ST-PUB01-005-BE-01 |
-| backend/libs/publishing/src/policies/theming-white-labelling.policy.ts | `ThemingWhiteLabellingPolicy`: the decision of each rule, no I/O | US-PUB01-005 | - | ST-PUB01-005-BE-02 |
+| backend/libs/tenancy/src/viewer-contrast.ts | `readable()`, `contrastRatio()`: the 4.5 to 1 reading rule | US-PUB01-005 | - | ST-PUB01-005-BE-01 |
+| backend/libs/tenancy/src/tenant-settings-rules.ts | viewer_text_colour, viewer_background_colour, viewer_font, viewer_logo_url (names, defaults, field rules) | US-PUB01-005 | API-TEN-10, API-TEN-04 | ST-PUB01-005-BE-02 |
 
 | Method | Steps (control steps named) | Depends on |
 |---|---|---|
@@ -237,8 +237,8 @@ Contracts: owns API-REV-16, API-REV-17 (added at S164, with the viewer routes); 
 |---|---|---|---|---|
 | backend/apps/platform-api/src/controllers/publishing/download-export-controls.controller.ts | `DownloadExportControlsController`: getControls(), setControls() | US-PUB01-006 | API-REV-16, API-REV-17 | ST-PUB01-006-BE-01 |
 | backend/libs/publishing/src/services/download-export-controls.service.ts | `DownloadExportControlsService`: getControls(), setControls(), of() | US-PUB01-006 | API-REV-16, API-REV-17 | ST-PUB01-006-BE-02 |
-| backend/libs/publishing/src/repositories/download-export-controls/contract.ts, database.ts, index.ts | `ControlsRepository`: find(), save() (the only code that touches PostgreSQL, rule B5) | US-PUB01-006 | - | ST-PUB01-006-BE-03 |
-| backend/apps/platform-api/src/dtos/publishing/download-export-controls.dto.ts | `DownloadExportControlsDto`: one response shape for both contracts | US-PUB01-006 | API-REV-16, API-REV-17 | ST-PUB01-006-BE-04 |
+| backend/libs/publishing/src/repositories/download-export-controls/contract.ts, database.ts, index.ts | `ControlsRepository`: find(), save() (the only code that touches PostgreSQL, rule B5) | US-PUB01-006 | - | ST-PUB01-006-BE-02 |
+| backend/apps/platform-api/src/dtos/publishing/download-export-controls.dto.ts | `DownloadExportControlsDto`: one response shape for both contracts | US-PUB01-006 | API-REV-16, API-REV-17 | ST-PUB01-006-BE-01 |
 
 The rules and policy files named below are replaced by the service: the platform rule runs inside the operations that serve a document.
 
@@ -501,3 +501,13 @@ Story US-PUB01-006 built the controls (two new contracts).
 | controls-request | Reads the body: download, print and copy as true or false | AC-PUB-23, AC-SEC-PUB-02 |
 | services/download-export-controls.service | Reads and sets the controls; `of` reads them again for each request | AC-PUB-23, AC-PUB-24 |
 | repositories/download-export-controls | Controls columns of document_publications | AC-PUB-23 |
+
+### 6.5.1 Release R68, Sprint S165; 14 Dec 2026
+
+Story US-PUB01-005 built the theme as tenant settings (no new contract).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| viewer-contrast | Reading rule: contrast of at least 4.5 to 1 | AC-PUB-19 |
+| tenant-settings-rules | Four viewer_* settings, defaults and field rules | AC-PUB-19, AC-PUB-20 |
+| services/tenant-level-configuration | Checks the saved colour pair, also after a reset | AC-PUB-19 |

@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 221 rows (99 pending, 122 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 222 rows (99 pending, 123 suggested).
 
 ## Design decisions
 
@@ -182,6 +182,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-335 | S162 = US-PUB01-008: who runs the schedule every minute (the event worker has no scheduler yet) stays open | Pending |  |  | G1-09 | Product owner |  |
 | DEC-336 | S163 = US-PUB01-009: the server side of the viewer stories (read route for a published document, download control, theming) has no route in the contract: add routes now or build with the client-side stream | Pending |  |  | G1-09 | Product owner |  |
 | DEC-337 | S164 = US-PUB01-006: everything allowed until a publisher blocks it, and the right publish:publish for the controls stay Suggested | Pending |  |  | G1-09 | Product owner |  |
+| DEC-338 | {blue}S165 = US-PUB01-005: viewer defaults (#1A1A1A on #FFFFFF, system font), font list, https logo and the 4.5 to 1 contrast limit stay Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

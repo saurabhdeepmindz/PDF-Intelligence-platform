@@ -69,4 +69,12 @@ describe('checkSettingsPatch', () => {
     expect(checkSettingsPatch(v, { ai_cache_hours: 720 }, false).values).toEqual({ ai_cache_hours: 720 });
     for (const bad of [-1, 721, 1.5, '5']) expect(fieldsOf({ ai_cache_hours: bad })).toEqual(['ai_cache_hours']);
   });
+
+  it('US-PUB01-005: viewer theme fields are checked (colour shape, font list, https logo link)', () => {
+    expect(checkSettingsPatch(v, { viewer_text_colour: '#102030', viewer_background_colour: '#FFFFFF', viewer_font: 'serif', viewer_logo_url: 'https://cdn.example.org/logo.png' }, false).values).toMatchObject({ viewer_font: 'serif' });
+    expect(fieldsOf({ viewer_text_colour: 'red' })).toEqual(['viewer_text_colour']);
+    expect(fieldsOf({ viewer_background_colour: '#FFF' })).toEqual(['viewer_background_colour']);
+    expect(fieldsOf({ viewer_font: 'comic' })).toEqual(['viewer_font']);
+    for (const bad of ['http://a.example.org/l.png', 'javascript:alert(1)', 'https://a.example.org/"onload=x', 'https://a b.example.org/l.png', 'https://' + 'a'.repeat(500)]) expect(fieldsOf({ viewer_logo_url: bad })).toEqual(['viewer_logo_url']);
+  });
 });

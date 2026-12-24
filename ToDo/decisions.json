@@ -4718,6 +4718,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-338",
+   "kind": "decision",
+   "title": "S165 = US-PUB01-005: viewer defaults (#1A1A1A on #FFFFFF, system font), font list, https logo and the 4.5 to 1 contrast limit stay Suggested",
+   "detail": "KCHSL to confirm the colours, fonts and the contrast limit",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "PUB",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

@@ -317,3 +317,30 @@ def test_TC_PUB01_006_S01_other_tenants_unknown_ids_roles_and_hostile_bodies_cha
     got = controls(api, a, d, get=True).json()["data"]
     assert got["copy"] is False and got["download"] is True
     assert controls(api, b, d, get=True).status_code == 404
+
+
+def theme(api, t, body):
+    return api.as_tenant(t, "PATCH", CURRENT, body)
+
+
+def test_TC_PUB01_005_C01_the_theme_has_readable_defaults_and_is_saved_and_read_back(api):
+    t = api.make_tenant()["id"]
+    got = api.as_tenant(t, "GET", CURRENT).json()["data"]["settings"]["viewer"]
+    assert got == {"text_colour": "#1A1A1A", "background_colour": "#FFFFFF", "font": "system", "logo_url": ""}
+    body = {"viewer_text_colour": "#000000", "viewer_background_colour": "#FFF8E7", "viewer_font": "serif", "viewer_logo_url": "https://cdn.example.org/logo.png"}
+    r = theme(api, t, body)
+    assert r.status_code == 200
+    assert r.json()["data"]["settings"]["viewer"]["font"] == "serif"
+    assert api.as_tenant(t, "GET", CURRENT).json()["data"]["settings"]["viewer"]["logo_url"] == "https://cdn.example.org/logo.png"
+    assert theme(api, t, {"reset": ["viewer_font", "viewer_logo_url"]}).json()["data"]["settings"]["viewer"]["font"] == "system"
+
+
+def test_TC_PUB01_005_S01_unreadable_colours_bad_fonts_and_unsafe_logo_links_are_refused_and_nothing_is_stored(api):
+    t = api.make_tenant()["id"]
+    for bad in ({"viewer_text_colour": "#CCCCCC"}, {"viewer_background_colour": "#1A1A1A"}, {"viewer_text_colour": "#777777", "viewer_background_colour": "#888888"}):
+        assert_error(theme(api, t, bad), 422, "VALIDATION_FAILED")
+    for bad in ({"viewer_text_colour": "black"}, {"viewer_font": "comic"}, {"viewer_logo_url": "http://a.example.org/l.png"}, {"viewer_logo_url": "javascript:alert(1)"}, {"viewer_logo_url": "https://a.example.org/\"onload=x"}):
+        assert_error(theme(api, t, bad), 422, "VALIDATION_FAILED")
+    assert api.as_tenant(t, "GET", CURRENT).json()["data"]["settings"]["viewer"]["text_colour"] == "#1A1A1A"
+    theme(api, t, {"viewer_text_colour": "#FFFFFF", "viewer_background_colour": "#000000"})
+    assert_error(theme(api, t, {"reset": ["viewer_text_colour"]}), 422, "VALIDATION_FAILED")

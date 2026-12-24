@@ -197,5 +197,29 @@ describe('TenantLevelConfigurationService', () => {
       expect(await fieldsOf(b.service.createTenantExport(TENANT_ADMIN, { scope: 'everything', extra: 1 }))).toEqual(expect.arrayContaining(['scope', 'extra']));
       expect(b.queued).toHaveLength(0);
     });
+
+  describe('US-PUB01-005 viewer theme', () => {
+    it('keeps a readable theme and shows it with the other settings', async () => {
+      const b = await build();
+      const r = await b.service.updateCurrentTenant(TENANT_ADMIN, { viewer_text_colour: '#000000', viewer_background_colour: '#FFF8E7', viewer_font: 'serif' });
+      expect(r.settings.values).toMatchObject({ viewer_text_colour: '#000000', viewer_background_colour: '#FFF8E7', viewer_font: 'serif', viewer_logo_url: '' });
+      expect(r.settings.sources).toMatchObject({ viewer_font: 'tenant', viewer_logo_url: 'platform_default' });
+    });
+    it('refuses colours that are hard to read together and stores nothing', async () => {
+      const b = await build();
+      await expect(b.service.updateCurrentTenant(TENANT_ADMIN, { viewer_text_colour: '#CCCCCC' })).rejects.toThrow('VALIDATION_FAILED');
+      expect((await b.service.getCurrentTenant(TENANT_ADMIN)).settings.values.viewer_text_colour).toBe('#1A1A1A');
+    });
+    it('refuses a background that makes the saved text colour unreadable', async () => {
+      const b = await build();
+      await b.service.updateCurrentTenant(TENANT_ADMIN, { viewer_text_colour: '#000000' });
+      await expect(b.service.updateCurrentTenant(TENANT_ADMIN, { viewer_background_colour: '#111111' })).rejects.toThrow('VALIDATION_FAILED');
+    });
+    it('refuses a reset that would bring back an unreadable pair', async () => {
+      const b = await build();
+      await b.service.updateCurrentTenant(TENANT_ADMIN, { viewer_text_colour: '#FFFFFF', viewer_background_colour: '#000000' });
+      await expect(b.service.updateCurrentTenant(TENANT_ADMIN, { reset: ['viewer_text_colour'] })).rejects.toThrow('VALIDATION_FAILED');
+    });
+  });
   });
 });

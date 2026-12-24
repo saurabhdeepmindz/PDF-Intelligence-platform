@@ -28,6 +28,7 @@ import { EXPORT_FIELD_RULES, checkSettingsPatch } from '../tenant-settings-rules
 import { repositoryRefusal } from './tenant-life-cycle';
 import { PLATFORM_ADMIN } from './tenant-onboarding.types';
 import type { AuditPort, Caller, ExportPort, IdempotencyPort, IsolationPort, JobReference } from './tenant-onboarding.types';
+import { readable } from '../viewer-contrast';
 import { applySettingsPatch, effectiveSettings } from './tenant-settings.merge';
 import type { EffectiveSettings } from './tenant-settings.merge';
 
@@ -147,6 +148,10 @@ export class TenantLevelConfigurationService {
       }
       const before = await this.settings.find(tenantId, tx);
       const merged = applySettingsPatch(effectiveSettings(before), patch);
+      if (!readable(merged.values.viewer_text_colour, merged.values.viewer_background_colour)) {
+        await this.record(caller, 'tenant.settings_changed', tenantId, tenantId, 'refused', { code: 'VALIDATION_FAILED', fields: ['viewer_text_colour', 'viewer_background_colour'] });
+        throw Object.assign(new Error('VALIDATION_FAILED'), { fields: [{ field: 'viewer_text_colour', problem: 'is not readable on the background colour (contrast of at least 4.5 to 1 needed)' }] });
+      }
       const renamed = patch.name !== undefined && patch.name !== tenant.name;
       if (merged.changes.length === 0 && !renamed) return { tenant, settings: effectiveSettings(before) };
       let saved: SettingsRecord | undefined = before;
