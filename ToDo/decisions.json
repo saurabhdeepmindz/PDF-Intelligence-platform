@@ -4676,6 +4676,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-335",
+   "kind": "decision",
+   "title": "S162 = US-PUB01-008: who runs the schedule every minute (the event worker has no scheduler yet) stays open",
+   "detail": "Until the scheduler exists a schedule is stored and shown but not carried out at its time; the product owner decides when the workers and scheduler are built",
+   "status": "Pending",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "PUB",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

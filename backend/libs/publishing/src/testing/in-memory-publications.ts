@@ -35,7 +35,7 @@ export class InMemoryPublications implements PublicationsRepository {
   async save(c: PublicationChange): Promise<PublicationRow> {
     const had = this.store.get(c.documentId);
     const { documentId, ...data } = c;
-    const row: PublicationRow = { ...data, id: documentId, documentId, createdAt: had?.createdAt ?? new Date(), updatedAt: new Date() };
+    const row: PublicationRow = { ...data, id: documentId, documentId, expiredAt: had?.expiredAt ?? null, createdAt: had?.createdAt ?? new Date(), updatedAt: new Date() };
     this.store.set(documentId, row);
     return row;
   }

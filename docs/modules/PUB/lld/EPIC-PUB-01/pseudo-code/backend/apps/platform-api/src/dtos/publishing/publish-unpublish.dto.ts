@@ -31,7 +31,7 @@ export const PublishUnpublishDto = {
   toPublication(a: PublicationAnswer): Record<string, unknown> {
     return {
       id: a.documentId, document_id: a.documentId, status: a.status, published: a.status === 'published', version: a.version, revision: a.revision, note: a.note,
-      published_by: a.publishedBy, published_at: iso(a.publishedAt), unpublished_by: a.unpublishedBy, unpublished_at: iso(a.unpublishedAt), changed: a.changed,
+      published_by: a.publishedBy, published_at: iso(a.publishedAt), unpublished_by: a.unpublishedBy, unpublished_at: iso(a.unpublishedAt), expired_at: iso(a.expiredAt), changed: a.changed,
     };
   },
 };

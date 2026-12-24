@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 218 rows (96 pending, 122 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 219 rows (97 pending, 122 suggested).
 
 ## Design decisions
 
@@ -179,6 +179,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-332 | S159 = US-REV01-009: the 429 rate limit cannot be tested until rate limiting is wired, and the 64 KB body limit is below the 200000 characters of a section text | Pending |  |  | G1-09 | Product owner |  |
 | DEC-333 | S160 = US-PUB01-001: right publish:publish, note up to 500 characters, repeat answers 200 with changed false and a newer version replaces the published one stay Suggested | Pending |  |  | G1-09 | Product owner |  |
 | DEC-334 | S161 = US-PUB01-002: names compared exactly, all users until set, and a selected audience needing at least one name stay Suggested | Pending |  |  | G1-09 | Product owner |  |
+| DEC-335 | S162 = US-PUB01-008: who runs the schedule every minute (the event worker has no scheduler yet) stays open | Pending |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

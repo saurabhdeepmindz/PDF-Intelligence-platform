@@ -22,15 +22,18 @@
  */
 
 
-export type PublicationStatus = 'published' | 'unpublished';
+export type PublicationStatus = 'published' | 'unpublished' | 'expired';
 /** The publication of a document (one row for each document, so one published version at a time). The identifier is the one of the document. */
 export interface PublicationRow {
   id: string; tenantId: string; documentId: string; status: PublicationStatus;
   /** The version of the document and the revision of its review that are published (kept after an unpublish, for the record). */
   version: number | null; revision: number | null; note: string | null;
   publishedBy: string | null; publishedAt: Date | null; unpublishedBy: string | null; unpublishedAt: Date | null;
+  /** When the expiry date took the document off publication (it stays stored and is available to administrators). */
+  expiredAt: Date | null;
   createdAt: Date; updatedAt: Date;
 }
+/** What the publish and unpublish calls write; the expiry and the schedule are kept by the schedule store. */
 export type PublicationChange = Pick<PublicationRow, 'tenantId' | 'documentId' | 'status' | 'version' | 'revision' | 'note' | 'publishedBy' | 'publishedAt' | 'unpublishedBy' | 'unpublishedAt'>;
 
 export interface PublicationsRepository {

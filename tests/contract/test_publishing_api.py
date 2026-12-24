@@ -6,6 +6,8 @@
 @ac      AC-PUB-01, AC-PUB-02, AC-PUB-03, AC-PUB-04, AC-PUB-05, AC-SEC-PUB-01, AC-SEC-PUB-02, AC-SEC-PUB-04
 @subtask ST-PUB01-001-BE-05
 """
+from datetime import datetime, timedelta, timezone
+
 from test_review_api import REVIEWS, decide, opened
 from test_tenants_api import UNKNOWN_ID, assert_error
 from test_content_structure_api import CURRENT
@@ -178,3 +180,83 @@ def test_TC_PUB01_002_S01_other_tenants_unknown_ids_roles_and_hostile_bodies_cha
     got = audience(api, a, d, get=True).json()["data"]
     assert got["mode"] == "selected" and got["roles"] == ["Keep"]
     assert audience(api, b, d, get=True).status_code == 404
+
+
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def later(days, hour=9, minute=30):
+    """A local date and time in the default time zone of a tenant (Asia/Kolkata), some days from now, as the API writes it."""
+    t = (datetime.now(IST) + timedelta(days=days)).replace(hour=hour, minute=minute, second=0, microsecond=0)
+    return t.strftime("%Y-%m-%dT%H:%M"), t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:00.000Z")
+
+
+def schedule(api, t, d, body):
+    return api.as_tenant(t, "PUT", f"{REVIEWS}/{d}/schedule", body)
+
+
+def test_TC_PUB01_008_C01_a_publication_and_an_expiry_are_scheduled_in_the_time_zone_of_the_tenant(api):
+    t = api.make_tenant()["id"]
+    d, _ = approved(api, t)
+    (p_local, p_utc), (e_local, e_utc) = later(10), later(40, 23, 59)
+    r = schedule(api, t, d, {"publish_at": p_local, "expire_at": e_local})
+    assert r.status_code == 200, r.text
+    s = r.json()["data"]
+    assert s["id"] == d and s["time_zone"] == "Asia/Kolkata" and s["publish_at"] == p_local and s["expire_at"] == e_local
+    assert s["publish_at_utc"] == p_utc and s["expire_at_utc"] == e_utc and s["status"] == "unpublished" and s["changed"] is True and s["set_by"] and s["set_at"]
+    assert publish(api, t, d).json()["data"]["status"] == "published"
+    rows = events(api, t, "publication.scheduled")
+    assert len(rows) == 1 and rows[0]["detail"]["publish"] is True and rows[0]["detail"]["expire"] is True and p_local not in str(rows)
+
+
+def test_TC_PUB01_008_C02_the_time_zone_set_for_the_tenant_decides_the_moment(api):
+    t = api.make_tenant()["id"]
+    d, _ = approved(api, t)
+    local, _ = later(20, 12, 0)
+    kolkata = schedule(api, t, d, {"publish_at": local}).json()["data"]["publish_at_utc"]
+    assert api.as_tenant(t, "PATCH", CURRENT, {"time_zone": "UTC"}).status_code == 200
+    s = schedule(api, t, d, {"publish_at": local}).json()["data"]
+    assert s["time_zone"] == "UTC" and s["publish_at_utc"].startswith(local) and s["publish_at_utc"] != kolkata and s["changed"] is True
+
+
+def test_TC_PUB01_008_C03_a_schedule_is_changed_cancelled_and_a_repeat_changes_nothing(api):
+    t = api.make_tenant()["id"]
+    d, _ = approved(api, t)
+    a, _ = later(10)
+    b, _ = later(12)
+    assert schedule(api, t, d, {"publish_at": a}).json()["data"]["changed"] is True
+    assert schedule(api, t, d, {"publish_at": a}).json()["data"]["changed"] is False
+    m = schedule(api, t, d, {"publish_at": b}).json()["data"]
+    assert m["publish_at"] == b and m["changed"] is True
+    c = schedule(api, t, d, {}).json()["data"]
+    assert c["publish_at"] is None and c["expire_at"] is None and c["publish_at_utc"] is None and c["changed"] is True
+    assert schedule(api, t, d, {"publish_at": None, "expire_at": None}).json()["data"]["changed"] is False
+    assert [x["action"] for x in reversed([x for x in api.as_tenant(t, "GET", "/api/v1/audit/events?limit=100").json()["data"] if x["action"].startswith("publication.sched")])] == ["publication.scheduled", "publication.scheduled", "publication.schedule_cancelled"]
+
+
+def test_TC_PUB01_008_C04_a_review_without_all_approvals_cannot_be_scheduled_but_a_cancel_is_allowed(api):
+    t = api.make_tenant()["id"]
+    d, _, _ = opened(api, t)
+    a, _ = later(10)
+    assert_error(schedule(api, t, d, {"publish_at": a}), 409, "CONFLICT")
+    assert schedule(api, t, d, {}).json()["data"]["changed"] is False
+
+
+def test_TC_PUB01_008_S01_past_times_wrong_order_hostile_bodies_other_tenants_and_no_sign_in_change_nothing(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    d, _ = approved(api, a)
+    good, _ = later(10)
+    early, _ = later(5)
+    past, _ = later(-3)
+    far, _ = later(4000)
+    assert schedule(api, a, d, {"publish_at": good}).status_code == 200
+    for bad in ({"publish_at": past}, {"expire_at": past}, {"publish_at": far}, {"publish_at": good, "expire_at": early}, {"publish_at": good, "expire_at": good},
+                {"publish_at": "2031-02-30T09:00"}, {"publish_at": "tomorrow"}, {"publish_at": good + ":00"}, {"publish_at": good + "Z"}, {"publish_at": 5}, {"publish_at": [good]},
+                {"status": "published"}, {"tenant_id": b}, {"publish_at": good, "note": "x"}, [good], "text"):
+        assert_error(schedule(api, a, d, bad), 422, "VALIDATION_FAILED")
+    assert_error(schedule(api, b, d, {"publish_at": good}), 404, "NOT_FOUND")
+    assert_error(schedule(api, a, UNKNOWN_ID, {"publish_at": good}), 404, "NOT_FOUND")
+    assert_error(schedule(api, a, "not-an-id", {"publish_at": good}), 404, "NOT_FOUND")
+    assert_error(api.call("PUT", f"{REVIEWS}/{d}/schedule", None, {"publish_at": good}), 401, "UNAUTHENTICATED")
+    assert_error(api.as_admin("PUT", f"{REVIEWS}/{d}/schedule", {"publish_at": good}), 403, "PERMISSION_DENIED")
+    assert schedule(api, a, d, {"publish_at": good}).json()["data"]["changed"] is False

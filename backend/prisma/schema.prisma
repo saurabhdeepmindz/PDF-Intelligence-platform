@@ -1151,11 +1151,18 @@ model DocumentPublication {
   audienceGroups String[] @default([]) @map("audience_groups")
   audienceBy    String?   @map("audience_by")
   audienceAt    DateTime? @map("audience_at") @db.Timestamptz(6)
+  scheduledPublishAt DateTime? @map("scheduled_publish_at") @db.Timestamptz(6)
+  scheduledExpireAt  DateTime? @map("scheduled_expire_at") @db.Timestamptz(6)
+  scheduleBy    String?   @map("schedule_by")
+  scheduleAt    DateTime? @map("schedule_at") @db.Timestamptz(6)
+  expiredAt     DateTime? @map("expired_at") @db.Timestamptz(6)
   createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt     DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
   tenant        Tenant    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
   document      Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, status])
+  @@index([scheduledPublishAt])
+  @@index([scheduledExpireAt])
   @@map("document_publications")
 }

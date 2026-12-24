@@ -28,9 +28,9 @@ import { publicationRequest } from '../publication-request';
 import { ownDocument, refusing } from './publishing-access';
 import type { PublishableSource } from './publishing-access';
 
-export interface PublicationAnswer { documentId: string; status: 'published' | 'unpublished'; version: number | null; revision: number | null; note: string | null; publishedBy: string | null; publishedAt: Date | null; unpublishedBy: string | null; unpublishedAt: Date | null; changed: boolean }
+export interface PublicationAnswer { documentId: string; status: 'published' | 'unpublished' | 'expired'; version: number | null; revision: number | null; note: string | null; publishedBy: string | null; publishedAt: Date | null; unpublishedBy: string | null; unpublishedAt: Date | null; expiredAt: Date | null; changed: boolean }
 
-const answerOf = (r: PublicationRow, changed: boolean): PublicationAnswer => ({ documentId: r.documentId, status: r.status, version: r.version, revision: r.revision, note: r.note, publishedBy: r.publishedBy, publishedAt: r.publishedAt, unpublishedBy: r.unpublishedBy, unpublishedAt: r.unpublishedAt, changed });
+const answerOf = (r: PublicationRow, changed: boolean): PublicationAnswer => ({ documentId: r.documentId, status: r.status, version: r.version, revision: r.revision, note: r.note, publishedBy: r.publishedBy, publishedAt: r.publishedAt, unpublishedBy: r.unpublishedBy, unpublishedAt: r.unpublishedAt, expiredAt: r.expiredAt, changed });
 
 /**
  * PublishUnpublishService
@@ -77,7 +77,7 @@ export class PublishUnpublishService {
       const q = publicationRequest(input);
       if (Array.isArray(q)) throw Object.assign(new Error('VALIDATION_FAILED'), { fields: q });
       const had = await this.publications.find(caller.tenantId, doc.documentId);
-      if (!had) return { documentId: doc.documentId, status: 'unpublished', version: null, revision: null, note: null, publishedBy: null, publishedAt: null, unpublishedBy: null, unpublishedAt: null, changed: false };
+      if (!had) return { documentId: doc.documentId, status: 'unpublished', version: null, revision: null, note: null, publishedBy: null, publishedAt: null, unpublishedBy: null, unpublishedAt: null, expiredAt: null, changed: false };
       if (had.status !== 'published') return answerOf(had, false);
       const row = await this.publications.save({ tenantId: caller.tenantId, documentId: doc.documentId, status: 'unpublished', version: had.version, revision: had.revision, note: q.note, publishedBy: had.publishedBy, publishedAt: had.publishedAt, unpublishedBy: caller.userId, unpublishedAt: this.now() });
       await this.audit.write({ actorId: caller.userId, action: 'publication.unpublished', tenantId: caller.tenantId, result: 'success', targetId: doc.documentId, detail: { version: had.version, revision: had.revision, note_length: (q.note ?? '').length } });

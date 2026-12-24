@@ -2501,6 +2501,7 @@ The full register is `ToDo/decisions.json` (pages `ToDo/DECISIONS-TAKEN` and `To
 | DEC-332 | Pending | S159 = US-REV01-009: the 429 rate limit cannot be tested until rate limiting is wired, and the 64 KB body limit is below the 200000 characters of a section text | Product owner |
 | DEC-333 | Pending | S160 = US-PUB01-001: right publish:publish, note up to 500 characters, repeat answers 200 with changed false and a newer version replaces the published one stay Suggested | Product owner |
 | DEC-334 | Pending | S161 = US-PUB01-002: names compared exactly, all users until set, and a selected audience needing at least one name stay Suggested | Product owner |
+| DEC-335 | Pending | S162 = US-PUB01-008: who runs the schedule every minute (the event worker has no scheduler yet) stays open | Product owner |
 
 Other pending and suggested decisions (G.1, G.2, G.5) stay in their tables above and in the register.
 

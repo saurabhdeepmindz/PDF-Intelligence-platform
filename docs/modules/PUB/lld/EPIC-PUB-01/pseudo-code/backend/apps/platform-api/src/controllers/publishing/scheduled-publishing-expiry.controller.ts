@@ -3,52 +3,45 @@
  * @module  EPIC-PUB-01 Publishing and document viewer (APIs)
  *
  * @description
- * Receives the calls of this epic and hands each to its service. In plain words: this is the front door of the operation: it takes the request and passes it on.
+ * The controller of the schedule route. In plain words: takes the call, has the guard check the right, hands it to the service and shapes the answer.
  *
  * @author  Deepmindz presales
  * @version 0.1.0
- * @since   2026-12-11
+ * @since   2026-12-24
  *
  * @lld           LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md
  * @lld-file      docs/modules/PUB/lld/EPIC-PUB-01/LLD-EPIC-PUB-01-publishing-and-viewer-v0.1.md
  * @pseudo-source docs/modules/PUB/lld/EPIC-PUB-01/pseudo-code/backend/apps/platform-api/src/controllers/publishing/scheduled-publishing-expiry.controller.ts
  * @lld-synced    v0.1
- * @status        pseudo
+ * @status        built
  *
- * @story   US-PUB01-008
- * @subtask ST-PUB01-008-BE-01
+ * @story    US-PUB01-008
+ * @ac       AC-PUB-31, AC-PUB-32, AC-PUB-33, AC-PUB-34, AC-PUB-35, AC-SEC-PUB-01, AC-SEC-PUB-02, AC-SEC-PUB-04
+ * @contract API-REV-13
+ * @subtask  ST-PUB01-008-BE-01
  */
 
-/**
- * ScheduledPublishingExpiryController
- * Receives the calls of this epic and hands each to its service.
- * In plain words: this is the front door of the operation: it takes the request and passes it on.
- *
- * @rtm      epic EPIC-PUB-01; stories US-PUB01-008; workflows W14; frd FR-105.1, FR-105.2, FR-105.3, FR-105.4, FR-105.5; contracts API-REV-13
- * @story    US-PUB01-008
- * @contract API-REV-13
- * @ac       AC-PUB-31, AC-PUB-32, AC-PUB-33, AC-PUB-34, AC-PUB-35, AC-SEC-PUB-01, AC-SEC-PUB-02, AC-SEC-PUB-03, AC-SEC-PUB-04
- */
+
+import type { ScheduledPublishingExpiryService } from '@pdf/publishing';
+import type { Session } from '../../guards/access.guard';
+import { ScheduledPublishingExpiryDto as Dto } from '../../dtos/publishing/scheduled-publishing-expiry.dto';
+import { failureAnswer } from '../../http/api-failure';
+import type { ApiAnswer, ApiCall } from '../../http/api-failure';
+import type { GuardPort } from '../tenancy/tenant-level-configuration.controller';
+
 export class ScheduledPublishingExpiryController {
-  /**
-   * Set publish schedule.
-   * In plain words: this is the front door of the operation: it takes the request and passes it on; this step is "set publish schedule".
-   *
-   * @story    US-PUB01-008
-   * @subtask  ST-PUB01-008-BE-01
-   * @contract API-REV-13
-   * @ac       AC-PUB-31, AC-PUB-32, AC-PUB-33, AC-PUB-34, AC-PUB-35
-   * @dependencies ScheduledPublishingExpiryService.setPublishSchedule
-   * @route    PUT /api/v1/reviews/{review_id}/schedule
-   * @param   input - the request or the user's entry
-   * @returns the result or the standard error
-   */
-  setPublishSchedule(input: unknown): unknown {
-    // TODO: Route and guards come from PUT /api/v1/reviews/{review_id}/schedule (API-REV-13)
-    // TODO: Validate the request body and query with the DTO
-    // TODO: Call the service method `setPublishSchedule` once
-    // TODO: Return the standard envelope; map a typed exception to the standard error
-    throw new Error('NOT_IMPLEMENTED');
+  constructor(private readonly guard: GuardPort, private readonly schedule: ScheduledPublishingExpiryService) {}
+
+  /** PUT /api/v1/reviews/{review_id}/schedule (API-REV-13), right publish:publish. Answers 200 with the schedule; a body with no times cancels it. */
+  setSchedule(call: ApiCall): Promise<ApiAnswer> {
+    return this.run(call, async (who) => ({ status: 200, body: { data: Dto.toSchedule(await this.schedule.setSchedule(who, call.params, call.body)) } }));
   }
 
+  private async run(call: ApiCall, work: (who: Session) => Promise<ApiAnswer>): Promise<ApiAnswer> {
+    try {
+      return await work((await this.guard.canActivate({ method: call.method, path: call.path, credential: call.credential, permission: 'publish:publish' })) as Session);
+    } catch (e) {
+      return failureAnswer(e, call.requestId);
+    }
+  }
 }

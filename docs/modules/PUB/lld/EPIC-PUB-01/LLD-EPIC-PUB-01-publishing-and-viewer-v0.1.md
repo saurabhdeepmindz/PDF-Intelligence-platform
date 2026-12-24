@@ -66,7 +66,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | US-PUB01-005 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-PUB01-006 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-PUB01-007 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
-| US-PUB01-008 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
+| US-PUB01-008 | `document_publications` (schedule columns), `document_reviews` (status, read only) | `document_publications` (schedule, status, expired_at) | Same record as the publication; instants kept in UTC; every row carries the tenant identifier |
 | US-PUB01-009 | test data only | test data only | Seed and reset scripts of the project |
 
 ## 6. Slices
@@ -460,3 +460,14 @@ Story US-PUB01-002 built the audience.
 | services/audience-access-rules.service | Reads and sets the audience; mayOpen checks it at every opening | AC-PUB-06, AC-PUB-07, AC-PUB-08, AC-PUB-09 |
 | services/publishing-access | Roles, the document of the path and the record of a refusal, shared with publish | AC-SEC-PUB-01, AC-SEC-PUB-04 |
 | repositories/audience-access-rules | Audience columns of document_publications | AC-PUB-09 |
+
+### 6.8.1 Release R68, Sprint S162; 14 Dec 2026
+
+Story US-PUB01-008 built the schedule.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| zoned-time | Turns a local date and time in a time zone into an exact moment and back | AC-PUB-33 |
+| schedule-request | Reads the body: local publish and expiry times, none cancels | AC-PUB-31, AC-PUB-32, AC-PUB-35 |
+| services/scheduled-publishing-expiry.service | Sets, changes and cancels the schedule; runDue publishes and expires what is due; an expired document stays stored | AC-PUB-31, AC-PUB-32, AC-PUB-34, AC-PUB-35 |
+| repositories/scheduled-publishing-expiry | Schedule columns and expired_at of document_publications | AC-PUB-34 |
