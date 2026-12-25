@@ -64,7 +64,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 |---|---|---|---|
 | US-RDX01-001 | The structure (text blocks) of the document; the tables `redactions`, `redaction_items` and `redaction_types` | `redactions` and `redaction_items` (a proposal and its finds: place, confidence, hidden preview; never the data found), `redaction_types` (the data types of a tenant) | Every row carries the tenant identifier; a proposal and its items are written in one transaction |
 | US-RDX01-002 | The proposal and its finds (`redactions`, `redaction_items`); the structure of the document | The decisions and the finds added by a person; the status and the new version number of the proposal; a new version of the document (through the version service) | Every row carries the tenant identifier; a proposal is claimed, then applied once |
-| US-RDX01-003 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
+| US-RDX01-003 | The stored file of the document; the table `trusted_authorities` | `trusted_authorities` (the public certificate of each authority a tenant trusts, its fingerprint and end date; never a private key); nothing about the signatures checked is kept | Every row carries the tenant identifier; a name and a certificate are kept once per tenant |
 | US-RDX01-004 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-RDX01-005 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-RDX01-006 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
@@ -147,19 +147,22 @@ sequenceDiagram
 
 ### 6.3 US-RDX01-003 - Digital signature verification: server rules (Backend)
 
-Contracts: owns API-DOC-30; uses none. Screens: none.
+Contracts: owns API-DOC-30, API-DOC-47, API-DOC-48, API-DOC-49; uses none. Screens: none. Built at S177: every signature of a stored PDF is checked (the digest of the signed parts, the signature of the signer's key, the certificate dates at the time of signing, the chain to an authority the tenant trusts) and answered with its own status and reasons; the tenant keeps its list of trusted authorities (only public certificates). Revocation of certificates is not checked.
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
-| backend/apps/platform-api/src/controllers/tenancy/digital-signature-verification.controller.ts | `DigitalSignatureVerificationController`: verifySignatures() | US-RDX01-003 | API-DOC-30 | ST-RDX01-003-BE-01 |
-| backend/libs/tenancy/src/services/digital-signature-verification.service.ts | `DigitalSignatureVerificationService`: verifySignatures() | US-RDX01-003 | API-DOC-30 | ST-RDX01-003-BE-02 |
-| backend/libs/tenancy/src/repositories/digital-signature-verification/contract.ts, database.ts, index.ts | `DigitalSignatureVerificationRepository`: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5) | US-RDX01-003 | - | ST-RDX01-003-BE-03 |
-| backend/apps/platform-api/src/dtos/tenancy/digital-signature-verification.dto.ts | `DigitalSignatureVerificationDto`: one request and one response shape per contract | US-RDX01-003 | API-DOC-30 | ST-RDX01-003-BE-04 |
-| {blue}ai/libs/model_gateway/digital_signature_verification_step.py{/blue} | {blue}`DigitalSignatureVerificationStep`: run() (works through platform_client; never touches the database){/blue} | US-RDX01-003 | - | ST-RDX01-003-BE-05 |
+| backend/apps/platform-api/src/controllers/redaction/digital-signature-verification.controller.ts | `DigitalSignatureVerificationController`: verifySignatures(), createTrustedAuthority(), listTrustedAuthorities(), deleteTrustedAuthority() | US-RDX01-003 | API-DOC-30, API-DOC-47, API-DOC-48, API-DOC-49 | ST-RDX01-003-BE-01 |
+| backend/libs/documents/src/services/digital-signature-verification.service.ts | `DigitalSignatureVerificationService`: verify() (role, own document, stored file, trusted list, audit of numbers) | US-RDX01-003 | API-DOC-30 | ST-RDX01-003-BE-01 |
+| backend/libs/documents/src/signatures/der.ts, pdf-signatures.ts, cms-check.ts, trust.ts, verify-signatures.ts | `read()`, `findSignatures()`, `checkSignature()`, `trustOf()`, `whoIs()`, `verifySignatures()`: the rules of each check, own code on the standard library, no I/O | US-RDX01-003 | API-DOC-30 | ST-RDX01-003-BE-02 |
+| backend/libs/documents/src/services/trusted-authorities.service.ts | `TrustedAuthoritiesService`: create(), list(), remove() (one real authority certificate, at most 50 per tenant) | US-RDX01-003 | API-DOC-47, API-DOC-48, API-DOC-49 | ST-RDX01-003-BE-03 |
+| backend/libs/documents/src/repositories/trusted-authorities/contract.ts, database.ts, index.ts | `TrustedAuthoritiesRepository`: save(), list(), remove() (the only code that touches PostgreSQL, rule B5) | US-RDX01-003 | - | ST-RDX01-003-BE-03 |
+| backend/apps/platform-api/src/dtos/redaction/digital-signature-verification.dto.ts | `DigitalSignatureVerificationDto`: toVerification(), toAuthority() | US-RDX01-003 | API-DOC-30, API-DOC-47, API-DOC-48 | ST-RDX01-003-BE-04 |
+| {blue}ai/libs/model_gateway/digital_signature_verification_step.py{/blue} | {blue}`DigitalSignatureVerificationStep`: run() (not built: the check is made in the request){/blue} | US-RDX01-003 | - | ST-RDX01-003-BE-05 |
 
 | Method | Steps (control steps named) | Depends on |
 |---|---|---|
-| DigitalSignatureVerificationService.verifySignatures | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, DigitalSignatureVerificationRepository.save, AuditWriter.write |
+| DigitalSignatureVerificationService.verify | Guard checks role and tenant; find the document of the tenant; read the stored file; read the trusted authorities of the tenant; check each signature; write the audit entry (numbers only) | AccessGuard.canActivate, DocumentsRepository.find, DocumentStorage.read, TrustedAuthoritiesRepository.list, AuditWriter.write |
+| TrustedAuthoritiesService.create | Guard checks role and tenant; validate name and one authority certificate; refuse a repeat or the 51st; save; write the audit entry (fingerprint) | AccessGuard.canActivate, TrustedAuthoritiesRepository.save, AuditWriter.write |
 
 ```mermaid
 sequenceDiagram
@@ -313,6 +316,9 @@ sequenceDiagram
 | API-DOC-46 | applyRedaction | POST /api/v1/documents/{document_id}/redactions/{redaction_id}/apply | US-RDX01-002 | consuming applications and SDK |
 | API-DOC-31 | signDocument | POST /api/v1/documents/{document_id}/signatures | US-RDX01-004 | consuming applications and SDK |
 | API-DOC-30 | verifySignatures | POST /api/v1/documents/{document_id}/signatures/verify | US-RDX01-003 | consuming applications and SDK |
+| API-DOC-47 | createTrustedAuthority | POST /api/v1/trusted-authorities | US-RDX01-003 | consuming applications and SDK |
+| API-DOC-48 | listTrustedAuthorities | GET /api/v1/trusted-authorities | US-RDX01-003 | consuming applications and SDK |
+| API-DOC-49 | deleteTrustedAuthority | DELETE /api/v1/trusted-authorities/{authority_id} | US-RDX01-003 | consuming applications and SDK |
 
 ## 7a. Security controls (OWASP control table)
 
@@ -418,3 +424,14 @@ Story US-RDX01-002 built the redaction rules (three new contracts, one new tenan
 | services/redaction | Adds, decides and applies; claims a proposal so it is applied once; new version through the version service | AC-RDX-09, AC-RDX-10, AC-SEC-RDX-01 |
 | repositories/redactions | Decisions with who and when, finds of a person, claim and finish; columns applied_version, applied_by, applied_at, source, decided_by, decided_at | AC-RDX-10 |
 | tenant setting require_redaction_review | On by default: only approved finds are taken out | AC-RDX-07, AC-RDX-08 |
+
+### 6.3.1 Release R70, Sprint S177; 14 Dec 2026
+
+Story US-RDX01-003 built the signature check and the trusted list of the tenant (three new contracts, one updated, one new table).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| signatures/der, pdf-signatures, cms-check, trust, verify-signatures | Reads the signatures of a PDF; checks digest, key, dates and chain; one status with reasons | AC-RDX-11, AC-RDX-12, AC-RDX-14 |
+| services/digital-signature-verification | Reads the stored file of the own tenant, applies the trusted list, audit of numbers | AC-RDX-11, AC-SEC-RDX-01, AC-SEC-RDX-04 |
+| services/trusted-authorities | One real authority certificate per entry, at most 50 per tenant | AC-RDX-13, AC-SEC-RDX-02 |
+| repositories/trusted-authorities | Table trusted_authorities (name and fingerprint once per tenant) | AC-RDX-13 |

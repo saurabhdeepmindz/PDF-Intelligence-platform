@@ -8393,20 +8393,18 @@
           "Documents"
         ],
         "summary": "Verify digital signatures",
-        "description": "In plain words: verify digital signatures. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "In plain words: check every digital signature in a PDF and say who signed, when, whether the file changed since and whether the signature can be trusted. SIGNATURES (S177): no body. document_id must be a document of the tenant of the caller (any other value is 404); its stored file is read and every signature in it (at most 50; truncated says when there were more) is checked: the signed parts of the file must give the digest the signature holds, the key of the signer must have made the signature (RSA or elliptic curve keys; sha256, sha384, sha512; a sha1 digest is reported as weak_digest) and the certificate of the signer must lead, through the certificates carried in the signature, to an authority the tenant trusts (API-DOC-47). Answers 200 with {document_id, version, checked_at, trusted_authorities, count, truncated, revocation_checked (always false: whether a certificate was revoked is not checked), signatures: [{index, status, reasons, signer {name, organisation, subject, issuer}, signed_at, signed_at_source (signature: the time inside the signature; claimed: the time the file says), document_changed_since, digest_algorithm, certificate {serial, not_before, not_after, fingerprint}}]}. status is one of valid, untrusted, expired, changed, invalid; when several apply the first of invalid, changed, expired, untrusted wins and every cause is in reasons: digest_mismatch, signature_invalid, signature_unreadable, contents_unreadable, byte_range_invalid, unsupported_algorithm, signer_certificate_missing, weak_digest, changed_after_signing (something was added after signing), certificate_expired, certificate_not_yet_valid (both judged at the time of signing when known, else now), issuer_not_trusted, no_trusted_authorities. Nothing is kept; the file is never changed. The right documents:read is needed; the audit trail records numbers only. {blue}Suggested: answered in the request, revocation not checked, trust list per tenant; KCHSL to confirm.{/blue}",
         "x-contract-id": "API-DOC-30",
         "x-frd": [
           "FR-131"
         ],
         "x-status": "draft",
-        "x-release": "R3+",
+        "x-release": "R2",
         "x-actors": [
           "A1",
           "A2",
-          "A4",
-          "A5"
+          "A4"
         ],
-        "x-async": true,
         "parameters": [
           {
             "name": "document_id",
@@ -8415,18 +8413,15 @@
             "schema": {
               "type": "string"
             }
-          },
-          {
-            "$ref": "#/components/parameters/IdempotencyKey"
           }
         ],
         "responses": {
-          "202": {
-            "description": "Accepted. A job was started; follow it with the job reference.",
+          "200": {
+            "description": "OK. Every signature checked.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobAccepted"
+                  "$ref": "#/components/schemas/Envelope"
                 }
               }
             }
@@ -16215,6 +16210,189 @@
           },
           "409": {
             "$ref": "#/components/responses/Conflict"
+          }
+        }
+      }
+    },
+    "/api/v1/trusted-authorities": {
+      "post": {
+        "operationId": "createTrustedAuthority",
+        "tags": [
+          "Documents"
+        ],
+        "summary": "Add a certificate authority the tenant trusts",
+        "description": "In plain words: add a certificate authority the tenant trusts. SIGNATURES (S177): body {name, certificate}: name 1 to 100 letters, digits, spaces or . _ ( ) - (used once per tenant); certificate is exactly one certificate in PEM form, at most 16384 characters, that may issue certificates (an authority), has not expired and is not kept already for the tenant. A private key or any other field is 422 naming it. A tenant keeps at most 50 authorities. Answers 201 with {id, name, subject, fingerprint, not_after, created_by, created_at}; the certificate is never sent back. The right documents:create is needed. The audit trail records the fingerprint, never the certificate.",
+        "x-contract-id": "API-DOC-47",
+        "x-frd": [
+          "FR-131"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          },
+          "201": {
+            "description": "Created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "certificate"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "certificate": {
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listTrustedAuthorities",
+        "tags": [
+          "Documents"
+        ],
+        "summary": "List the certificate authorities the tenant trusts",
+        "description": "In plain words: list the certificate authorities the tenant trusts. SIGNATURES (S177): answers 200 with the authorities of the tenant by name (at most 100), each as in API-DOC-47. An authority of another tenant is never listed. The right documents:read is needed.",
+        "x-contract-id": "API-DOC-48",
+        "x-frd": [
+          "FR-131"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/v1/trusted-authorities/{authority_id}": {
+      "delete": {
+        "operationId": "deleteTrustedAuthority",
+        "tags": [
+          "Documents"
+        ],
+        "summary": "Remove a certificate authority from the trusted list of the tenant",
+        "description": "In plain words: remove a certificate authority from the trusted list of the tenant. SIGNATURES (S177): answers 204 with no body. authority_id must be an authority of the tenant of the caller; any other value is 404. From then on no signature is trusted because of it. The right documents:delete is needed.",
+        "x-contract-id": "API-DOC-49",
+        "x-frd": [
+          "FR-131"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "parameters": [
+          {
+            "name": "authority_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          },
+          "204": {
+            "description": "Removed. No body."
           }
         }
       }

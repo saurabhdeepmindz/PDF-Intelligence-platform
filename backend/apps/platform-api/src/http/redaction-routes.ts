@@ -24,9 +24,10 @@
 
 import type { PiiSensitiveDataDetectionController } from '../controllers/redaction/pii-sensitive-data-detection.controller';
 import type { RedactionController } from '../controllers/redaction/redaction.controller';
+import type { DigitalSignatureVerificationController } from '../controllers/redaction/digital-signature-verification.controller';
 
-export type RedactionTarget = 'createRedaction' | 'getRedaction' | 'createRedactionType' | 'listRedactionTypes' | 'addRedactionItems' | 'decideRedaction' | 'applyRedaction';
-export type RedactionCalls = Pick<PiiSensitiveDataDetectionController, 'createRedaction' | 'getRedaction' | 'createRedactionType' | 'listRedactionTypes'> & Pick<RedactionController, 'addRedactionItems' | 'decideRedaction' | 'applyRedaction'>;
+export type RedactionTarget = 'createRedaction' | 'getRedaction' | 'createRedactionType' | 'listRedactionTypes' | 'addRedactionItems' | 'decideRedaction' | 'applyRedaction' | 'verifySignatures' | 'createTrustedAuthority' | 'listTrustedAuthorities' | 'deleteTrustedAuthority';
+export type RedactionCalls = Pick<PiiSensitiveDataDetectionController, 'createRedaction' | 'getRedaction' | 'createRedactionType' | 'listRedactionTypes'> & Pick<RedactionController, 'addRedactionItems' | 'decideRedaction' | 'applyRedaction'> & Pick<DigitalSignatureVerificationController, 'verifySignatures' | 'createTrustedAuthority' | 'listTrustedAuthorities' | 'deleteTrustedAuthority'>;
 const ID = '([^/]+)';
 
 export const REDACTION_ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: RedactionTarget; param?: string; param2?: string }> = [
@@ -37,4 +38,8 @@ export const REDACTION_ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; 
   { method: 'POST', pattern: new RegExp(`^/api/v1/documents/${ID}/redactions/${ID}/items$`), target: 'addRedactionItems', param: 'document_id', param2: 'redaction_id' },
   { method: 'PUT', pattern: new RegExp(`^/api/v1/documents/${ID}/redactions/${ID}/decisions$`), target: 'decideRedaction', param: 'document_id', param2: 'redaction_id' },
   { method: 'POST', pattern: new RegExp(`^/api/v1/documents/${ID}/redactions/${ID}/apply$`), target: 'applyRedaction', param: 'document_id', param2: 'redaction_id' },
+  { method: 'POST', pattern: new RegExp(`^/api/v1/documents/${ID}/signatures/verify$`), target: 'verifySignatures', param: 'document_id' },
+  { method: 'POST', pattern: /^\/api\/v1\/trusted-authorities$/, target: 'createTrustedAuthority' },
+  { method: 'GET', pattern: /^\/api\/v1\/trusted-authorities$/, target: 'listTrustedAuthorities' },
+  { method: 'DELETE', pattern: new RegExp(`^/api/v1/trusted-authorities/${ID}$`), target: 'deleteTrustedAuthority', param: 'authority_id' },
 ];

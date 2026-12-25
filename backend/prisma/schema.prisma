@@ -68,6 +68,7 @@ model Tenant {
   redactions              Redaction[]
   redactionItems          RedactionItem[]
   redactionTypes          RedactionType[]
+  trustedAuthorities      TrustedAuthority[]
   reviewEvents            ReviewEvent[]
   reviewApprovals         ReviewApproval[]
   reviewCorrections       ReviewCorrection[]
@@ -1286,4 +1287,21 @@ model RedactionType {
 
   @@unique([tenantId, name])
   @@map("redaction_types")
+}
+
+model TrustedAuthority {
+  id          String   @id @db.Uuid
+  tenantId    String   @map("tenant_id") @db.Uuid
+  name        String
+  subject     String
+  fingerprint String
+  pem         String
+  notAfter    DateTime @map("not_after") @db.Timestamptz(6)
+  createdBy   String   @map("created_by")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@unique([tenantId, name])
+  @@unique([tenantId, fingerprint])
+  @@map("trusted_authorities")
 }

@@ -13,6 +13,7 @@ import requests
 from test_documents_merge_split_api import make
 from test_documents_upload_api import DOCS, tenant_token
 from test_content_structure_api import CURRENT
+import signed_pdf
 from test_content_text_api import text_pdf
 from test_tenants_api import UNKNOWN_ID, assert_error
 
@@ -228,3 +229,123 @@ def test_TC_RDX01_002_S02_a_proposal_of_a_document_that_has_a_new_version_is_not
     assert again.status_code in (200, 201, 202), again.text
     assert_error(api.as_tenant(t, "POST", red(d, p["id"], "/apply")), 409, "CONFLICT")
     assert [x["action"] for x in events(api, t) if x["action"] == "redaction.applied"] == []
+
+
+# ---- US-RDX01-003: digital signature check and the list of trusted authorities ----
+AUTH = "/api/v1/trusted-authorities"
+CA = signed_pdf.make_ca("Contract Root CA")
+OTHER_CA = signed_pdf.make_ca("Contract Other CA")
+BASE = text_pdf([(72, 740, "Hello signed world")])
+
+
+def signed(signer, **kw):
+    return signed_pdf.sign_pdf(BASE, signer, **kw)
+
+
+def trust(api, t, ca=CA, name="Contract Root"):
+    r = api.as_tenant(t, "POST", AUTH, {"name": name, "certificate": signed_pdf.pem(ca[0])})
+    assert r.status_code == 201, r.text
+    return r.json()["data"]
+
+
+def verify(api, t, d):
+    return api.as_tenant(t, "POST", f"{DOCS}/{d}/signatures/verify")
+
+
+def test_TC_RDX01_003_C01_a_signature_of_a_trusted_authority_on_an_unchanged_file_is_valid(api):
+    t = api.make_tenant()["id"]
+    trust(api, t)
+    d = make(api, t, content=signed(signed_pdf.make_signer(CA, "Asha Kumar")))
+    r = verify(api, t, d)
+    assert r.status_code == 200, r.text
+    data = r.json()["data"]
+    assert data["document_id"] == d and data["count"] == 1 and data["trusted_authorities"] == 1 and data["truncated"] is False and data["revocation_checked"] is False and data["checked_at"]
+    s = data["signatures"][0]
+    assert s["index"] == 1 and s["status"] == "valid" and s["reasons"] == [] and s["document_changed_since"] is False
+    assert s["signer"]["name"] == "Asha Kumar" and s["signer"]["organisation"] == "KCHSL" and "Contract Root CA" in s["signer"]["issuer"]
+    assert s["signed_at_source"] == "signature" and s["signed_at"] and s["digest_algorithm"] == "sha256"
+    assert s["certificate"]["serial"] and s["certificate"]["not_before"] < s["certificate"]["not_after"] and s["certificate"]["fingerprint"]
+    assert "BEGIN" not in json.dumps(data)
+
+
+def test_TC_RDX01_003_C02_each_failure_has_its_own_status_and_reason(api):
+    t = api.make_tenant()["id"]
+    trust(api, t)
+    good = signed(signed_pdf.make_signer(CA, "Asha Kumar"))
+    cases = [
+        (signed_pdf.tamper(good), "invalid", "digest_mismatch", True),
+        (signed_pdf.append_after(good), "changed", "changed_after_signing", True),
+        (signed(signed_pdf.make_signer(CA, "Old Signer", starts=-3000, ends=-2000)), "expired", "certificate_expired", False),
+        (signed(signed_pdf.make_signer(OTHER_CA, "Stranger")), "untrusted", "issuer_not_trusted", False),
+        (signed(signed_pdf.make_signer(CA, "EC Signer", kind="ec"), digest="sha384"), "valid", None, False),
+    ]
+    for content, status, reason, changed in cases:
+        d = make(api, t, content=content)
+        s = verify(api, t, d).json()["data"]["signatures"][0]
+        assert s["status"] == status, (status, s)
+        assert (reason in s["reasons"]) if reason else s["reasons"] == []
+        assert s["document_changed_since"] is changed
+    plain = make(api, t, content=BASE)
+    assert verify(api, t, plain).json()["data"]["signatures"] == []
+
+
+def test_TC_RDX01_003_C03_without_a_trusted_authority_no_signature_is_trusted(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=signed(signed_pdf.make_signer(CA, "Asha Kumar")))
+    data = verify(api, t, d).json()["data"]
+    assert data["trusted_authorities"] == 0 and data["signatures"][0]["status"] == "untrusted" and data["signatures"][0]["reasons"] == ["no_trusted_authorities"]
+    a = trust(api, t)
+    assert verify(api, t, d).json()["data"]["signatures"][0]["status"] == "valid"
+    assert api.as_tenant(t, "DELETE", f"{AUTH}/{a['id']}").status_code == 204
+    assert verify(api, t, d).json()["data"]["signatures"][0]["status"] == "untrusted"
+
+
+def test_TC_RDX01_003_C04_trusted_authorities_are_kept_listed_and_removed_per_tenant(api):
+    t, other = api.make_tenant()["id"], api.make_tenant()["id"]
+    a = trust(api, t, CA, "Zed Root")
+    trust(api, t, OTHER_CA, "Alpha Root")
+    assert set(a) == {"id", "name", "subject", "fingerprint", "not_after", "created_by", "created_at"} and a["name"] == "Zed Root" and "Contract Root CA" in a["subject"]
+    assert [x["name"] for x in api.as_tenant(t, "GET", AUTH).json()["data"]] == ["Alpha Root", "Zed Root"]
+    assert api.as_tenant(other, "GET", AUTH).json()["data"] == []
+    assert_error(api.as_tenant(other, "DELETE", f"{AUTH}/{a['id']}"), 404, "NOT_FOUND")
+    assert api.as_tenant(t, "DELETE", f"{AUTH}/{a['id']}").status_code == 204
+    assert_error(api.as_tenant(t, "DELETE", f"{AUTH}/{a['id']}"), 404, "NOT_FOUND")
+    assert [x["name"] for x in api.as_tenant(t, "GET", AUTH).json()["data"]] == ["Alpha Root"]
+
+
+def test_TC_RDX01_003_S01_only_one_real_authority_certificate_is_kept(api):
+    t = api.make_tenant()["id"]
+    trust(api, t)
+    leaf = signed_pdf.pem(signed_pdf.make_signer(CA, "Plain Signer")[0])
+    ca_pem = signed_pdf.pem(CA[0])
+    bad = [
+        {}, {"name": "x"}, {"certificate": ca_pem}, {"name": "Root", "certificate": ca_pem}, {"name": "Second", "certificate": ca_pem},
+        {"name": "Leaf", "certificate": leaf}, {"name": "Two", "certificate": ca_pem + signed_pdf.pem(OTHER_CA[0])},
+        {"name": "Junk", "certificate": "-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----"}, {"name": "Big", "certificate": "x" * 20000},
+        {"name": "Key", "certificate": "-----BEGIN PRIVATE KEY-----\nAAAA\n-----END PRIVATE KEY-----"}, {"name": 5, "certificate": ca_pem}, {"name": "Extra", "certificate": signed_pdf.pem(OTHER_CA[0]), "tenant_id": t},
+    ]
+    for body in bad:
+        assert_error(api.as_tenant(t, "POST", AUTH, body), 422, "VALIDATION_FAILED")
+    assert_error(api.as_tenant(t, "POST", AUTH, [1]), 422, "VALIDATION_FAILED")
+    names = [e["action"] for e in events(api, t)]
+    assert "trusted_authority.created" in names and "trusted_authority.refused" in names
+    text = json.dumps(events(api, t))
+    assert "BEGIN CERTIFICATE" not in text and "PRIVATE KEY" not in text
+
+
+def test_TC_RDX01_003_S02_walls_hold_for_the_signature_check_and_the_authorities(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    trust(api, a)
+    d = make(api, a, content=signed(signed_pdf.make_signer(CA, "Asha Kumar")))
+    assert_error(verify(api, b, d), 404, "NOT_FOUND")
+    assert requests.post(api.base + f"{DOCS}/{d}/signatures/verify", timeout=30).status_code == 401
+    assert requests.get(api.base + AUTH, timeout=30).status_code == 401
+    assert requests.post(api.base + AUTH, json={}, timeout=30).status_code == 401
+    assert_error(api.as_admin("POST", f"{DOCS}/{d}/signatures/verify"), 403, "PERMISSION_DENIED")
+    assert_error(api.as_admin("GET", AUTH), 403, "PERMISSION_DENIED")
+    for bad in (UNKNOWN_ID, "not-an-id", "..%2F..%2Fetc%2Fpasswd", "%00"):
+        assert_error(verify(api, a, bad), 404, "NOT_FOUND")
+        assert_error(api.as_tenant(a, "DELETE", f"{AUTH}/{bad}"), 404, "NOT_FOUND")
+    assert verify(api, a, d).status_code == 200
+    assert "signatures.verified" in [e["action"] for e in events(api, a)]
+    assert "Asha" not in json.dumps([e for e in events(api, a) if e["action"] == "signatures.verified"])

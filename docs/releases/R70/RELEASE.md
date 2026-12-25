@@ -9,18 +9,21 @@ Redaction, signatures and compliance (module 24 RDX, epic EPIC-RDX-01): find per
 |---|---|---|
 | US-RDX01-001 PII / sensitive data detection: server rules (API-DOC-29 (updated), API-DOC-41, API-DOC-42, API-DOC-43 (new)) | ST-RDX01-001-BE-01, ST-RDX01-001-BE-02, ST-RDX01-001-BE-03, ST-RDX01-001-BE-04 | S175 |
 | US-RDX01-002 Redaction: platform rules (API-DOC-44, API-DOC-45, API-DOC-46 (new); setting require_redaction_review) | ST-RDX01-002-BE-01, ST-RDX01-002-BE-02 | S176 |
+| US-RDX01-003 Digital signature verification: server rules (API-DOC-30 (updated), API-DOC-47, API-DOC-48, API-DOC-49 (new)) | ST-RDX01-003-BE-01, ST-RDX01-003-BE-02, ST-RDX01-003-BE-03, ST-RDX01-003-BE-04 | S177 |
 
 Next: US-RDX01-002 (redaction: remove approved finds from the document and keep the result as a new version).
 
 ## Sprints
 S175 (built and closed 14 Dec 2026; see `sprints/S175/test-results/summary.md`).
 S176 (built and closed 14 Dec 2026; see `sprints/S176/test-results/summary.md`).
+S177 (built and closed 14 Dec 2026; see `sprints/S177/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
 | S175 | the previous closing run (2651 Jest, 2658 pytest) | `sprints/S175/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2678 Jest passed; 2662 pytest passed, 38 skipped |
 | S176 | the previous closing run (2678 Jest, 2662 pytest) | `sprints/S176/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2698 Jest passed; 2667 pytest passed, 38 skipped |
+| S177 | the previous closing run (2698 Jest, 2667 pytest) | `sprints/S177/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2724 Jest passed; 2673 pytest passed, 38 skipped |
 
 ## Open in this release
 - The detection is done by patterns and checks (Aadhaar check digit, PAN pattern, phone, e-mail, bank account after a word naming an account, IFSC) and by masks of the tenant; {blue}Suggested: this stands in for the AI step; KCHSL to confirm the types and the confidence levels.{/blue}
@@ -36,6 +39,11 @@ S176 (built and closed 14 Dec 2026; see `sprints/S176/test-results/summary.md`).
 - The new version goes through the usual checks and processing of a new version; it is not marked in the list of versions as made by a redaction (its source reads upload); the proposal records the version number.
 - A person chooses a find by a place in the text (block and positions); choosing a place on the page picture belongs to the client-side screens.
 - The Python step of the LLD (BE-03) is not built.
+- The 429 rate-limit answer cannot be tested yet.
+- Whether a certificate was revoked (lists or online status) is not checked; the answer says so (revocation_checked: false). {blue}Suggested; KCHSL to confirm whether this is needed.{/blue}
+- A signature is trusted only when its signer leads to an authority the tenant added (API-DOC-47); the platform carries no list of public authorities of its own. {blue}Suggested: the list is kept for each tenant; KCHSL to say which authorities its signers use.{/blue}
+- RSA and elliptic curve keys with sha256, sha384 and sha512 are checked (sha1 is reported as weak); other kinds (RSA-PSS, EdDSA) are reported as unsupported_algorithm, and a time stamp inside a signature is not checked.
+- The check is made in the request on the stored file; the Python step of the LLD (BE-05) is not built.
 - The 429 rate-limit answer cannot be tested yet.
 
 ## Go / no-go

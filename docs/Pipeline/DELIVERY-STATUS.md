@@ -10,12 +10,12 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 11) |
 | User stories in the plan | 263 |
-| User stories built | 182 |
-| User stories pending | 81 |
+| User stories built | 183 |
+| User stories pending | 80 |
 | Releases cut so far | 70 (R1 to R70) |
-| Sprints built so far | 175 (S01 to S176) |
+| Sprints built so far | 176 (S01 to S177) |
 | Stories per release so far | 2.6 |
-| Releases still to come (estimate) | about 32 at the same pace |
+| Releases still to come (estimate) | about 31 at the same pace |
 
 The estimate is stories pending divided by the pace so far. It is a guide, not a plan: security packs and client screens (built last) change the pace. Two sprints make a release.
 
@@ -46,7 +46,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 21 | REV | 9 | 9 | 0 | 100% (Complete) | R65 to R67 | - |
 | 22 | PUB | 9 | 8 | 1 | 88% (In progress) | R68 to R68 | US-PUB01-007 Accessibility: platform rules |
 | 23 | GEN | 6 | 6 | 0 | 100% (Complete) | R69 to R69 | - |
-| 24 | RDX | 7 | 2 | 5 | 28% (In progress) | R70 to R70 | US-RDX01-003 Digital signature verification: server rules |
+| 24 | RDX | 7 | 3 | 4 | 42% (In progress) | R70 to R70 | US-RDX01-004 Digital / e-signing: server rules |
 | 25 | FBK | 13 | 0 | 13 | 0% (Not started) | - | US-FBK01-002 Anchored feedback: server rules |
 | 26 | NOT | 9 | 0 | 9 | 0% (Not started) | - | US-NOT01-002 Event catalogue: server rules |
 | 27 | OPX | 8 | 0 | 8 | 0% (Not started) | - | US-OPX01-001 Cloud deployment: server rules |
@@ -124,7 +124,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R67 | S157, S158, S159 | US-REV01-007; US-REV01-008; US-REV01-009 |
 | R68 | S160, S161, S162, S163, S164, S165, S166, S167, S168 | US-PUB01-001; US-PUB01-002; US-PUB01-008; US-PUB01-009; US-PUB01-006; US-PUB01-005; US-PUB01-003; US-PUB01-004 |
 | R69 | S169, S170, S171, S172, S173, S174 | US-GEN01-001; US-GEN01-003; US-GEN01-004; US-GEN01-005; US-GEN01-002; US-GEN01-006 |
-| R70 | S175, S176 | US-RDX01-001; US-RDX01-002 |
+| R70 | S175, S176, S177 | US-RDX01-001; US-RDX01-002; US-RDX01-003 |
 
 ## 4. User stories still to build
 
@@ -234,11 +234,10 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 |---|---|---|
 | US-PUB01-007 | Accessibility: platform rules | BE |
 
-### RDX (5 pending)
+### RDX (4 pending)
 
 | Story | Name | Kind |
 |---|---|---|
-| US-RDX01-003 | Digital signature verification: server rules | BE |
 | US-RDX01-004 | Digital / e-signing: server rules | BE |
 | US-RDX01-005 | Data masking for AI: platform rules | BE |
 | US-RDX01-006 | Consent & data-protection controls: platform rules | BE |

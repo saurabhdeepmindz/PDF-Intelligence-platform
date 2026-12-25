@@ -4872,6 +4872,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-349",
+   "kind": "decision",
+   "title": "S177 = US-RDX01-003: signatures are checked in the request against a trusted list kept for each tenant (API-DOC-47 to 49); revocation is not checked; sha1 is reported as weak; all Suggested",
+   "detail": "KCHSL to confirm the trusted authorities and whether revocation checks are needed",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "RDX",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
