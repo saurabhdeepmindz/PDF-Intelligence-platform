@@ -14,7 +14,7 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
 .btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>Decisions pending</h1><p>PDF-Intelligence-platform</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#design-decisions'>Design decisions</a></li><li><a href='#assumptions'>Assumptions</a></li><li><a href='#confirmations-needed-from-the-client'>Confirmations needed from the client</a></li><li><a href='#other-open-points'>Other open points</a></li></ul></nav><div class='wrap'><h1 id="decisions-pending-pdf-intelligence-platform">Decisions pending - PDF-Intelligence-platform</h1>
-<p>Made from <code>ToDo/decisions.json</code>. Pending = open, no answer yet. <span class="blue">Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.</span> 229 rows (99 pending, 130 suggested).</p>
+<p>Made from <code>ToDo/decisions.json</code>. Pending = open, no answer yet. <span class="blue">Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.</span> 230 rows (99 pending, 131 suggested).</p>
 <h2 id="design-decisions">Design decisions</h2>
 <table>
 <thead>
@@ -1863,6 +1863,16 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <tr>
 <td>DEC-346</td>
 <td><span class="blue">S173 = US-GEN01-002: Office files are the export formats docx, xlsx and pptx, made in the request (not a background job), text and tables only, the parts not held are listed with their page, stay Suggested</span></td>
+<td>Suggested</td>
+<td></td>
+<td></td>
+<td>G1-09</td>
+<td>Product owner</td>
+<td></td>
+</tr>
+<tr>
+<td>DEC-347</td>
+<td><span class="blue">S175 = US-RDX01-001: the detection uses patterns and checks and masks of the tenant, is made in the request (202), keeps place and a hidden preview only, and marks finds below 0.8 for review; all stay Suggested</span></td>
 <td>Suggested</td>
 <td></td>
 <td></td>

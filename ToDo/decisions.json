@@ -4844,6 +4844,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-347",
+   "kind": "decision",
+   "title": "S175 = US-RDX01-001: the detection uses patterns and checks and masks of the tenant, is made in the request (202), keeps place and a hidden preview only, and marks finds below 0.8 for review; all stay Suggested",
+   "detail": "KCHSL to confirm the types, the levels and the limit of 2000 finds",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "RDX",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

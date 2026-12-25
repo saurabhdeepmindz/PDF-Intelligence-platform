@@ -1,4 +1,4 @@
-<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>LLD - EPIC-RDX-01</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>LLD EPIC-RDX-01 Redaction, signatures and compliance</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
 *{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
 .wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
@@ -13,7 +13,7 @@ nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 1
 nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
-.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD - EPIC-RDX-01</h1><p>PDF Intelligence Platform</p><a class='btn' href='../../../lld-index.html'>Back</a></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-rdx01-001-pii-sensitive-data-detection-server-rules-backend'>6.1 US-RDX01-001 - PII / sensitive data detection: server rules (Backend)</a></li><li><a href='#62-us-rdx01-002-redaction-platform-rules-backend'>6.2 US-RDX01-002 - Redaction: platform rules (Backend)</a></li><li><a href='#63-us-rdx01-003-digital-signature-verification-server-rules-backend'>6.3 US-RDX01-003 - Digital signature verification: server rules (Backend)</a></li><li><a href='#64-us-rdx01-004-digital-e-signing-server-rules-backend'>6.4 US-RDX01-004 - Digital / e-signing: server rules (Backend)</a></li><li><a href='#65-us-rdx01-005-data-masking-for-ai-platform-rules-backend'>6.5 US-RDX01-005 - Data masking for AI: platform rules (Backend)</a></li><li><a href='#66-us-rdx01-006-consent-data-protection-controls-platform-rules-backend'>6.6 US-RDX01-006 - Consent &amp; data-protection controls: platform rules (Backend)</a></li><li><a href='#67-us-rdx01-007-check-access-input-limits-and-audit-of-redaction-signatures-and-compliance-end-to-end-integration'>6.7 US-RDX01-007 - Check access, input limits and audit of redaction, signatures and compliance end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a></li></ul></nav><div class='wrap'><h1 id="lld-epic-rdx-01-redaction-signatures-and-compliance">LLD - EPIC-RDX-01 Redaction, signatures and compliance</h1>
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-RDX-01 Redaction, signatures and compliance</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-rdx01-001-pii-sensitive-data-detection-server-rules-backend'>6.1 US-RDX01-001 - PII / sensitive data detection: server rules (Backend)</a></li><li><a href='#62-us-rdx01-002-redaction-platform-rules-backend'>6.2 US-RDX01-002 - Redaction: platform rules (Backend)</a></li><li><a href='#63-us-rdx01-003-digital-signature-verification-server-rules-backend'>6.3 US-RDX01-003 - Digital signature verification: server rules (Backend)</a></li><li><a href='#64-us-rdx01-004-digital-e-signing-server-rules-backend'>6.4 US-RDX01-004 - Digital / e-signing: server rules (Backend)</a></li><li><a href='#65-us-rdx01-005-data-masking-for-ai-platform-rules-backend'>6.5 US-RDX01-005 - Data masking for AI: platform rules (Backend)</a></li><li><a href='#66-us-rdx01-006-consent-data-protection-controls-platform-rules-backend'>6.6 US-RDX01-006 - Consent &amp; data-protection controls: platform rules (Backend)</a></li><li><a href='#67-us-rdx01-007-check-access-input-limits-and-audit-of-redaction-signatures-and-compliance-end-to-end-integration'>6.7 US-RDX01-007 - Check access, input limits and audit of redaction, signatures and compliance end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a></li></ul></nav><div class='wrap'><h1 id="lld-epic-rdx-01-redaction-signatures-and-compliance">LLD - EPIC-RDX-01 Redaction, signatures and compliance</h1>
 <p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
 <h2 id="1-purpose-scope-and-status">1. Purpose, scope and status</h2>
 <p>This design turns the user stories of <strong>EPIC-RDX-01</strong> into classes, methods and files, so that sub-tasks can be written without a new design discussion. It does not repeat the stories or the contracts; it names them.</p>
@@ -157,9 +157,9 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <tbody>
 <tr>
 <td>US-RDX01-001</td>
-<td>No table of its own; reads the records of the modules it works on</td>
-<td>No table of its own; reads the records of the modules it works on</td>
-<td>Every row carries the tenant identifier; changes in one transaction</td>
+<td>The structure (text blocks) of the document; the tables <code>redactions</code>, <code>redaction_items</code> and <code>redaction_types</code></td>
+<td><code>redactions</code> and <code>redaction_items</code> (a proposal and its finds: place, confidence, hidden preview; never the data found), <code>redaction_types</code> (the data types of a tenant)</td>
+<td>Every row carries the tenant identifier; a proposal and its items are written in one transaction</td>
 </tr>
 <tr>
 <td>US-RDX01-002</td>
@@ -202,7 +202,7 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <h2 id="6-slices">6. Slices</h2>
 <p>One slice per story. Sub-task IDs are reserved here; the sub-task step adds detail and never changes an ID.</p>
 <h3 id="61-us-rdx01-001-pii-sensitive-data-detection-server-rules-backend">6.1 US-RDX01-001 - PII / sensitive data detection: server rules (Backend)</h3>
-<p>Contracts: owns API-DOC-29; uses none. Screens: none.</p>
+<p>Contracts: owns API-DOC-29, API-DOC-41, API-DOC-42, API-DOC-43; uses none. Screens: none. Built at S175: the detection is done by patterns and checks (Aadhaar with its check digit, PAN, phone, e-mail, bank account after a word naming an account, IFSC) and by masks of the tenant, in the request; no pattern language of the tenant is run, so no pattern can run for long; the data found is never kept.</p>
 <table>
 <thead>
 <tr>
@@ -215,36 +215,57 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </thead>
 <tbody>
 <tr>
-<td>backend/apps/platform-api/src/controllers/tenancy/pii-sensitive-data-detection.controller.ts</td>
-<td><code>PIISensitiveDataDetectionController</code>: createRedaction()</td>
+<td>backend/apps/platform-api/src/controllers/redaction/pii-sensitive-data-detection.controller.ts</td>
+<td><code>PiiSensitiveDataDetectionController</code>: createRedaction(), getRedaction(), createRedactionType(), listRedactionTypes()</td>
 <td>US-RDX01-001</td>
-<td>API-DOC-29</td>
+<td>API-DOC-29, API-DOC-41, API-DOC-42, API-DOC-43</td>
 <td>ST-RDX01-001-BE-01</td>
 </tr>
 <tr>
-<td>backend/libs/tenancy/src/services/pii-sensitive-data-detection.service.ts</td>
-<td><code>PIISensitiveDataDetectionService</code>: createRedaction()</td>
+<td>backend/libs/documents/src/services/pii-sensitive-data-detection.service.ts</td>
+<td><code>PiiSensitiveDataDetectionService</code>: create() (role, document of the tenant, request, text of the structure, finds, one transaction, audit), read()</td>
 <td>US-RDX01-001</td>
-<td>API-DOC-29</td>
+<td>API-DOC-29, API-DOC-41</td>
 <td>ST-RDX01-001-BE-02</td>
 </tr>
 <tr>
-<td>backend/libs/tenancy/src/repositories/pii-sensitive-data-detection/contract.ts, database.ts, index.ts</td>
-<td><code>PIISensitiveDataDetectionRepository</code>: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5)</td>
+<td>backend/libs/documents/src/services/redaction-types.service.ts</td>
+<td><code>RedactionTypesService</code>: create(), list()</td>
+<td>US-RDX01-001</td>
+<td>API-DOC-42, API-DOC-43</td>
+<td>ST-RDX01-001-BE-02</td>
+</tr>
+<tr>
+<td>backend/libs/documents/src/redaction/detectors.ts, redaction-model.ts</td>
+<td><code>detect()</code>, <code>verhoeff()</code>, <code>levelOf()</code>, <code>previewOf()</code>, <code>detectRequest()</code>, <code>customTypeRequest()</code>: the types, the checks, the confidence, the masks of a tenant</td>
+<td>US-RDX01-001</td>
+<td>API-DOC-29, API-DOC-42</td>
+<td>ST-RDX01-001-BE-02</td>
+</tr>
+<tr>
+<td>backend/libs/documents/src/repositories/redactions/contract.ts, database.ts, index.ts</td>
+<td><code>RedactionsRepository</code>: save() (a proposal and its items in one transaction), find() (the tables <code>redactions</code> and <code>redaction_items</code>, rule B5)</td>
 <td>US-RDX01-001</td>
 <td>-</td>
 <td>ST-RDX01-001-BE-03</td>
 </tr>
 <tr>
-<td>backend/apps/platform-api/src/dtos/tenancy/pii-sensitive-data-detection.dto.ts</td>
-<td><code>PIISensitiveDataDetectionDto</code>: one request and one response shape per contract</td>
+<td>backend/libs/documents/src/repositories/redaction-types/contract.ts, database.ts, index.ts</td>
+<td><code>RedactionTypesRepository</code>: save(), list() (the table <code>redaction_types</code>, rule B5)</td>
 <td>US-RDX01-001</td>
-<td>API-DOC-29</td>
+<td>-</td>
+<td>ST-RDX01-001-BE-03</td>
+</tr>
+<tr>
+<td>backend/apps/platform-api/src/dtos/redaction/pii-sensitive-data-detection.dto.ts</td>
+<td><code>PiiSensitiveDataDetectionDto</code>: toRedaction(), toType()</td>
+<td>US-RDX01-001</td>
+<td>API-DOC-29, API-DOC-41, API-DOC-42, API-DOC-43</td>
 <td>ST-RDX01-001-BE-04</td>
 </tr>
 <tr>
 <td><span class="blue">ai/libs/redaction/pii_sensitive_data_detection_step.py</span></td>
-<td><span class="blue"><code>PIISensitiveDataDetectionStep</code>: run() (works through platform_client; never touches the database)</span></td>
+<td><span class="blue"><code>PIISensitiveDataDetectionStep</code>: run() (not built: the finds are made in the request)</span></td>
 <td>US-RDX01-001</td>
 <td>-</td>
 <td>ST-RDX01-001-BE-05</td>
@@ -261,7 +282,7 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </thead>
 <tbody>
 <tr>
-<td>PIISensitiveDataDetectionService.createRedaction</td>
+<td>PiiSensitiveDataDetectionService.create</td>
 <td>Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry</td>
 <td>AccessGuard.canActivate, RequestValidator.validate, PIISensitiveDataDetectionRepository.save, AuditWriter.write</td>
 </tr>
@@ -761,6 +782,27 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>consuming applications and SDK</td>
 </tr>
 <tr>
+<td>API-DOC-41</td>
+<td>getRedaction</td>
+<td>GET /api/v1/documents/{document_id}/redactions/{redaction_id}</td>
+<td>US-RDX01-001</td>
+<td>consuming applications and SDK</td>
+</tr>
+<tr>
+<td>API-DOC-42</td>
+<td>createRedactionType</td>
+<td>POST /api/v1/redaction-types</td>
+<td>US-RDX01-001</td>
+<td>consuming applications and SDK</td>
+</tr>
+<tr>
+<td>API-DOC-43</td>
+<td>listRedactionTypes</td>
+<td>GET /api/v1/redaction-types</td>
+<td>US-RDX01-001</td>
+<td>consuming applications and SDK</td>
+</tr>
+<tr>
 <td>API-DOC-31</td>
 <td>signDocument</td>
 <td>POST /api/v1/documents/{document_id}/signatures</td>
@@ -1113,6 +1155,43 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>0.1</td>
 <td>11 Dec 2026</td>
 <td>First draft generated from the epic, the stories and the contract draft; for review</td>
+</tr>
+<tr>
+<td>### 6.1.1 Release R70, Sprint S175; 14 Dec 2026</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Story US-RDX01-001 built the detection of sensitive data (three new contracts and one updated).</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Added or decided</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>redaction/detectors, redaction-model</td>
+<td>The six types with checks and confidence, the masks of a tenant, the requests</td>
+<td>AC-RDX-01, AC-RDX-02, AC-RDX-03, AC-RDX-04</td>
+</tr>
+<tr>
+<td>services/pii-sensitive-data-detection</td>
+<td>Finds, keeps and reads a proposal; refuses documents that are not the caller's or cannot be used</td>
+<td>AC-RDX-05, AC-SEC-RDX-01</td>
+</tr>
+<tr>
+<td>services/redaction-types</td>
+<td>The data types of a tenant, at most 50</td>
+<td>AC-RDX-04</td>
+</tr>
+<tr>
+<td>repositories/redactions, redaction-types</td>
+<td>Tables redactions, redaction_items and redaction_types</td>
+<td>AC-RDX-02, AC-RDX-05</td>
 </tr>
 </tbody>
 </table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>

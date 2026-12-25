@@ -1,0 +1,7 @@
+# Test results index - module RDX
+
+Map only; the results live with the sprint and the release. One row per story: release, sprint, story, link to the sprint summary.
+
+| Release | Sprint | Story | Result |
+|---|---|---|---|
+| R70 | S175 | US-RDX01-001 | [Sprint S175 summary, 14 Dec 2026](../../../releases/R70/sprints/S175/test-results/summary.md) |

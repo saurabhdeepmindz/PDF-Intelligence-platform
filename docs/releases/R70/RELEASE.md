@@ -1,0 +1,32 @@
+# Release R70
+
+**Created 14 Dec 2026 by /prd. Draft; dates are filled at sprint planning.**
+
+## Scope
+Redaction, signatures and compliance (module 24 RDX, epic EPIC-RDX-01): find personal and sensitive data, redact it so that it cannot be recovered, verify and apply digital signatures, mask data before it goes to an AI model, and the controls of data protection. Stories are built one by one in the order 001 detection, 002 redaction, 003 signature verification, 004 signing, 005 masking for AI, 006 data-protection controls, then the security pack 007.
+
+| Story | Sub-tasks | Sprint |
+|---|---|---|
+| US-RDX01-001 PII / sensitive data detection: server rules (API-DOC-29 (updated), API-DOC-41, API-DOC-42, API-DOC-43 (new)) | ST-RDX01-001-BE-01, ST-RDX01-001-BE-02, ST-RDX01-001-BE-03, ST-RDX01-001-BE-04 | S175 |
+
+Next: US-RDX01-002 (redaction: remove approved finds from the document and keep the result as a new version).
+
+## Sprints
+S175 (built and closed 14 Dec 2026; see `sprints/S175/test-results/summary.md`).
+
+## Regression gate
+| Sprint | Baseline | Closing | Result |
+|---|---|---|---|
+| S175 | the previous closing run (2651 Jest, 2658 pytest) | `sprints/S175/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2678 Jest passed; 2662 pytest passed, 38 skipped |
+
+## Open in this release
+- The detection is done by patterns and checks (Aadhaar check digit, PAN pattern, phone, e-mail, bank account after a word naming an account, IFSC) and by masks of the tenant; {blue}Suggested: this stands in for the AI step; KCHSL to confirm the types and the confidence levels.{/blue}
+- The finds are kept as a proposal (place, confidence, hidden preview); the data found is never kept, returned or recorded. A find cannot be approved or rejected yet: that is US-RDX01-002.
+- The operation is made in the request (202, no job to follow); at most 2000 finds are kept for a document.
+- A tenant describes its own type with a mask (digits, letters and fixed characters), not a free pattern, so that no pattern can run for long.
+- Text that is only a picture (a scanned page) is read only after OCR; the detection reads the text the platform already holds.
+- The Python step of the LLD (BE-05) is not built; the planned files under libs/tenancy and controllers/tenancy stay in the pseudo-code as the plan.
+- The 429 rate-limit answer cannot be tested yet.
+
+## Go / no-go
+Open until the release closes. The decision is the product owner's.

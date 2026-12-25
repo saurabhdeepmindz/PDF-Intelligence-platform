@@ -62,7 +62,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 
 | Story | Reads | Writes | Note |
 |---|---|---|---|
-| US-RDX01-001 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
+| US-RDX01-001 | The structure (text blocks) of the document; the tables `redactions`, `redaction_items` and `redaction_types` | `redactions` and `redaction_items` (a proposal and its finds: place, confidence, hidden preview; never the data found), `redaction_types` (the data types of a tenant) | Every row carries the tenant identifier; a proposal and its items are written in one transaction |
 | US-RDX01-002 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-RDX01-003 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-RDX01-004 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
@@ -76,19 +76,22 @@ One slice per story. Sub-task IDs are reserved here; the sub-task step adds deta
 
 ### 6.1 US-RDX01-001 - PII / sensitive data detection: server rules (Backend)
 
-Contracts: owns API-DOC-29; uses none. Screens: none.
+Contracts: owns API-DOC-29, API-DOC-41, API-DOC-42, API-DOC-43; uses none. Screens: none. Built at S175: the detection is done by patterns and checks (Aadhaar with its check digit, PAN, phone, e-mail, bank account after a word naming an account, IFSC) and by masks of the tenant, in the request; no pattern language of the tenant is run, so no pattern can run for long; the data found is never kept.
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
-| backend/apps/platform-api/src/controllers/tenancy/pii-sensitive-data-detection.controller.ts | `PIISensitiveDataDetectionController`: createRedaction() | US-RDX01-001 | API-DOC-29 | ST-RDX01-001-BE-01 |
-| backend/libs/tenancy/src/services/pii-sensitive-data-detection.service.ts | `PIISensitiveDataDetectionService`: createRedaction() | US-RDX01-001 | API-DOC-29 | ST-RDX01-001-BE-02 |
-| backend/libs/tenancy/src/repositories/pii-sensitive-data-detection/contract.ts, database.ts, index.ts | `PIISensitiveDataDetectionRepository`: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5) | US-RDX01-001 | - | ST-RDX01-001-BE-03 |
-| backend/apps/platform-api/src/dtos/tenancy/pii-sensitive-data-detection.dto.ts | `PIISensitiveDataDetectionDto`: one request and one response shape per contract | US-RDX01-001 | API-DOC-29 | ST-RDX01-001-BE-04 |
-| {blue}ai/libs/redaction/pii_sensitive_data_detection_step.py{/blue} | {blue}`PIISensitiveDataDetectionStep`: run() (works through platform_client; never touches the database){/blue} | US-RDX01-001 | - | ST-RDX01-001-BE-05 |
+| backend/apps/platform-api/src/controllers/redaction/pii-sensitive-data-detection.controller.ts | `PiiSensitiveDataDetectionController`: createRedaction(), getRedaction(), createRedactionType(), listRedactionTypes() | US-RDX01-001 | API-DOC-29, API-DOC-41, API-DOC-42, API-DOC-43 | ST-RDX01-001-BE-01 |
+| backend/libs/documents/src/services/pii-sensitive-data-detection.service.ts | `PiiSensitiveDataDetectionService`: create() (role, document of the tenant, request, text of the structure, finds, one transaction, audit), read() | US-RDX01-001 | API-DOC-29, API-DOC-41 | ST-RDX01-001-BE-02 |
+| backend/libs/documents/src/services/redaction-types.service.ts | `RedactionTypesService`: create(), list() | US-RDX01-001 | API-DOC-42, API-DOC-43 | ST-RDX01-001-BE-02 |
+| backend/libs/documents/src/redaction/detectors.ts, redaction-model.ts | `detect()`, `verhoeff()`, `levelOf()`, `previewOf()`, `detectRequest()`, `customTypeRequest()`: the types, the checks, the confidence, the masks of a tenant | US-RDX01-001 | API-DOC-29, API-DOC-42 | ST-RDX01-001-BE-02 |
+| backend/libs/documents/src/repositories/redactions/contract.ts, database.ts, index.ts | `RedactionsRepository`: save() (a proposal and its items in one transaction), find() (the tables `redactions` and `redaction_items`, rule B5) | US-RDX01-001 | - | ST-RDX01-001-BE-03 |
+| backend/libs/documents/src/repositories/redaction-types/contract.ts, database.ts, index.ts | `RedactionTypesRepository`: save(), list() (the table `redaction_types`, rule B5) | US-RDX01-001 | - | ST-RDX01-001-BE-03 |
+| backend/apps/platform-api/src/dtos/redaction/pii-sensitive-data-detection.dto.ts | `PiiSensitiveDataDetectionDto`: toRedaction(), toType() | US-RDX01-001 | API-DOC-29, API-DOC-41, API-DOC-42, API-DOC-43 | ST-RDX01-001-BE-04 |
+| {blue}ai/libs/redaction/pii_sensitive_data_detection_step.py{/blue} | {blue}`PIISensitiveDataDetectionStep`: run() (not built: the finds are made in the request){/blue} | US-RDX01-001 | - | ST-RDX01-001-BE-05 |
 
 | Method | Steps (control steps named) | Depends on |
 |---|---|---|
-| PIISensitiveDataDetectionService.createRedaction | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, PIISensitiveDataDetectionRepository.save, AuditWriter.write |
+| PiiSensitiveDataDetectionService.create | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, PIISensitiveDataDetectionRepository.save, AuditWriter.write |
 
 ```mermaid
 sequenceDiagram
@@ -299,6 +302,9 @@ sequenceDiagram
 | Contract | Operation | Method and path | Owner story | Used by |
 |---|---|---|---|---|
 | API-DOC-29 | createRedaction | POST /api/v1/documents/{document_id}/redactions | US-RDX01-001 | consuming applications and SDK |
+| API-DOC-41 | getRedaction | GET /api/v1/documents/{document_id}/redactions/{redaction_id} | US-RDX01-001 | consuming applications and SDK |
+| API-DOC-42 | createRedactionType | POST /api/v1/redaction-types | US-RDX01-001 | consuming applications and SDK |
+| API-DOC-43 | listRedactionTypes | GET /api/v1/redaction-types | US-RDX01-001 | consuming applications and SDK |
 | API-DOC-31 | signDocument | POST /api/v1/documents/{document_id}/signatures | US-RDX01-004 | consuming applications and SDK |
 | API-DOC-30 | verifySignatures | POST /api/v1/documents/{document_id}/signatures/verify | US-RDX01-003 | consuming applications and SDK |
 
@@ -385,3 +391,13 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+### 6.1.1 Release R70, Sprint S175; 14 Dec 2026
+
+Story US-RDX01-001 built the detection of sensitive data (three new contracts and one updated).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| redaction/detectors, redaction-model | The six types with checks and confidence, the masks of a tenant, the requests | AC-RDX-01, AC-RDX-02, AC-RDX-03, AC-RDX-04 |
+| services/pii-sensitive-data-detection | Finds, keeps and reads a proposal; refuses documents that are not the caller's or cannot be used | AC-RDX-05, AC-SEC-RDX-01 |
+| services/redaction-types | The data types of a tenant, at most 50 | AC-RDX-04 |
+| repositories/redactions, redaction-types | Tables redactions, redaction_items and redaction_types | AC-RDX-02, AC-RDX-05 |

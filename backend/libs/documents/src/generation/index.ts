@@ -34,3 +34,12 @@ export { ConvertToPdfService, CONVERT_ROLES } from '../services/convert-to-pdf.s
 export type { ConvertAnswer } from '../services/convert-to-pdf.service';
 export { convertToPdf, detect, SOURCE_FORMATS } from './convert/convert-to-pdf';
 export type { Converted, SourceFormat } from './convert/convert-to-pdf';
+export { PiiSensitiveDataDetectionService, REDACTION_ROLES, REVIEW_BELOW } from '../services/pii-sensitive-data-detection.service';
+export { RedactionTypesService } from '../services/redaction-types.service';
+export { PrismaRedactionsRepository } from '../repositories/redactions';
+export type { RedactionRow, RedactionItem, RedactionsRepository } from '../repositories/redactions';
+export { PrismaRedactionTypesRepository } from '../repositories/redaction-types';
+export type { RedactionTypeRow, RedactionTypesRepository } from '../repositories/redaction-types';
+export { InMemoryRedactions, InMemoryRedactionTypes } from '../testing/in-memory-redactions';
+export { BUILTIN_TYPES, detect as detectSensitive, verhoeff, previewOf, levelOf } from '../redaction/detectors';
+export { detectRequest, customTypeRequest, MAX_ITEMS, MAX_CUSTOM_TYPES } from '../redaction/redaction-model';

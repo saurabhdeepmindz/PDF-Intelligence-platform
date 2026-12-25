@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 229 rows (99 pending, 130 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 230 rows (99 pending, 131 suggested).
 
 ## Design decisions
 
@@ -190,6 +190,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-344 | {blue}S171 = US-GEN01-004: templates are text with named blanks, two contracts added (make and list), 100 rows at most, 202 like an upload, roles A1 A2 A4, stay Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-345 | {blue}S172 = US-GEN01-005: re-assembly is the export with assemble true, needs an approved review unless the tenant setting allow_draft_assembly (off) is on, kept beside the original with its own number, stay Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-346 | {blue}S173 = US-GEN01-002: Office files are the export formats docx, xlsx and pptx, made in the request (not a background job), text and tables only, the parts not held are listed with their page, stay Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-347 | {blue}S175 = US-RDX01-001: the detection uses patterns and checks and masks of the tenant, is made in the request (202), keeps place and a hidden preview only, and marks finds below 0.8 for review; all stay Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

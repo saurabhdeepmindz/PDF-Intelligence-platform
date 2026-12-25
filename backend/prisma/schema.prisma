@@ -65,6 +65,9 @@ model Tenant {
   documentPublications    DocumentPublication[]
   documentExports         DocumentExport[]
   documentTemplates       DocumentTemplate[]
+  redactions              Redaction[]
+  redactionItems          RedactionItem[]
+  redactionTypes          RedactionType[]
   reviewEvents            ReviewEvent[]
   reviewApprovals         ReviewApproval[]
   reviewCorrections       ReviewCorrection[]
@@ -729,6 +732,7 @@ model Document {
   reviews              DocumentReview[]
   publication          DocumentPublication?
   exports              DocumentExport[]
+  redactions           Redaction[]
   extractedContent     ExtractedContent[]
   ocrResults           OcrResult[]
   structureVersions    StructureVersion[]
@@ -1218,4 +1222,62 @@ model DocumentTemplate {
   @@unique([tenantId, name])
   @@index([tenantId, createdAt])
   @@map("templates")
+}
+
+/// US-RDX01-001: a proposal of redaction of a document version: the sensitive data found (place and hidden preview only, never the text).
+model Redaction {
+  id         String          @id @db.Uuid
+  tenantId   String          @map("tenant_id") @db.Uuid
+  documentId String          @map("document_id") @db.Uuid
+  version    Int
+  status     String
+  itemCount  Int             @map("item_count")
+  flagged    Int
+  truncated  Boolean         @default(false)
+  createdBy  String          @map("created_by")
+  createdAt  DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  tenant     Tenant          @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  document   Document        @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  items      RedactionItem[]
+
+  @@index([tenantId, documentId, createdAt])
+  @@map("redactions")
+}
+
+/// US-RDX01-001: one find of a proposal: its type, place (page, block, start and end in the block), confidence and a preview with all but the last two characters hidden.
+model RedactionItem {
+  id          String    @id @db.Uuid
+  redactionId String    @map("redaction_id") @db.Uuid
+  tenantId    String    @map("tenant_id") @db.Uuid
+  type        String
+  page        Int
+  blockId     String    @map("block_id")
+  start       Int
+  end         Int
+  confidence  Float
+  level       String
+  needsReview Boolean   @map("needs_review")
+  preview     String
+  decision    String
+  tenant      Tenant    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  redaction   Redaction @relation(fields: [redactionId], references: [id], onDelete: Cascade)
+
+  @@index([redactionId, page])
+  @@index([tenantId])
+  @@map("redaction_items")
+}
+
+/// US-RDX01-001: a data type a tenant added to the detection list, described by a mask.
+model RedactionType {
+  id        String   @id @db.Uuid
+  tenantId  String   @map("tenant_id") @db.Uuid
+  name      String
+  label     String
+  mask      String
+  createdBy String   @map("created_by")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@unique([tenantId, name])
+  @@map("redaction_types")
 }

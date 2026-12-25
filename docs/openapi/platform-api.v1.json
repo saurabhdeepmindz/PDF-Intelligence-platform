@@ -8124,8 +8124,8 @@
         "tags": [
           "Documents"
         ],
-        "summary": "Redact sensitive data",
-        "description": "In plain words: redact sensitive data. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "summary": "Find sensitive data in a document",
+        "description": "In plain words: find the personal and sensitive data of a document and keep the finds as a proposal of redaction. DETECTION (S175): the body is optional: {types?, min_confidence?}; types is a list of 1 to 20 different names of the types to look for (aadhaar, pan, phone, email, bank_account, ifsc and the types the tenant added with API-DOC-42; default: all); min_confidence is a number from 0 to 1 (default 0). Any other field, or a name that is no type, is 422 naming the field. document_id must be a document of the tenant of the caller (any other value is 404) and must be one that can be used. The text of the document is read and each find is kept with its type, its page, its block and its start and end in the text of the block, a confidence and a level (high from 0.85, medium from 0.6, low below), needs_review (true below 0.8) and a preview in which all but the last two characters are hidden; the data found is never kept, returned or written to the audit trail. Aadhaar numbers are checked with their check digit, PAN numbers with their pattern, a bank account number is found only after a word that names an account. At most 2000 finds are kept (truncated tells when more were found). Answers 202 with the proposal {id, document_id, version, status (proposed), count, flagged, truncated, by_type, items: [{id, type, page, block_id, start, end, confidence, level, needs_review, preview, decision (proposed)}], created_by, created_at}; the work is done in the request, so there is no job to follow. The right documents:update is needed. {blue}Suggested: made in the request, detection by patterns and checks (a stand-in for the AI step); KCHSL to confirm.{/blue}",
         "x-contract-id": "API-DOC-29",
         "x-frd": [
           "FR-129",
@@ -8136,10 +8136,8 @@
         "x-actors": [
           "A1",
           "A2",
-          "A4",
-          "A5"
+          "A4"
         ],
-        "x-async": true,
         "parameters": [
           {
             "name": "document_id",
@@ -8155,11 +8153,11 @@
         ],
         "responses": {
           "202": {
-            "description": "Accepted. A job was started; follow it with the job reference.",
+            "description": "Accepted. The proposal was made; read it again with API-DOC-41.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobAccepted"
+                  "$ref": "#/components/schemas/Envelope"
                 }
               }
             }
@@ -8181,6 +8179,34 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "types": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  },
+                  "min_confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -15634,6 +15660,206 @@
         "x-contract-id": "API-DOC-40",
         "x-frd": [
           "FR-127"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/v1/documents/{document_id}/redactions/{redaction_id}": {
+      "get": {
+        "operationId": "getRedaction",
+        "tags": [
+          "Documents"
+        ],
+        "summary": "Read a proposal of redaction",
+        "description": "In plain words: read a proposal of redaction. REDACTION (S175): answers 200 with the proposal and its finds, as in API-DOC-29. document_id and redaction_id must be a document and a proposal of the tenant of the caller; any other value is 404. The data found is never in the answer. The right documents:read is needed.",
+        "x-contract-id": "API-DOC-41",
+        "x-frd": [
+          "FR-129"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "redaction_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/v1/redaction-types": {
+      "post": {
+        "operationId": "createRedactionType",
+        "tags": [
+          "Documents"
+        ],
+        "summary": "Add a data type to the detection list of the tenant",
+        "description": "In plain words: add a data type to the detection list of the tenant. REDACTION TYPE (S175): body {name, mask, label?}: name 2 to 40 characters (small letters, digits and _, starting with a letter, not the name of a type the platform detects, used once per tenant); mask 3 to 40 characters in which 9 stands for a digit, A for a capital letter, a for a small letter, X for a letter or a digit and every other letter, digit or one of - . / : _ # stands for itself (at least 3 characters must stand for a digit or a letter); label up to 80 characters. A tenant keeps at most 50 types. Any other field is 422. Answers 201 with {id, name, label, mask, created_by, created_at}. The right documents:create is needed. The audit trail records the length of the mask, never the mask.",
+        "x-contract-id": "API-DOC-42",
+        "x-frd": [
+          "FR-129"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          },
+          "201": {
+            "description": "Created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "mask"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{1,39}$"
+                  },
+                  "mask": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 40
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listRedactionTypes",
+        "tags": [
+          "Documents"
+        ],
+        "summary": "List the data types of the tenant",
+        "description": "In plain words: list the data types of the tenant. REDACTION TYPE (S175): answers 200 with the data types the tenant added, by name (at most 100), each as in API-DOC-42. A type of another tenant is never listed. The right documents:read is needed.",
+        "x-contract-id": "API-DOC-43",
+        "x-frd": [
+          "FR-129"
         ],
         "x-status": "draft",
         "x-release": "R2",
