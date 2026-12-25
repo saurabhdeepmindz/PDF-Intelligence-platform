@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 230 rows (99 pending, 131 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 231 rows (99 pending, 132 suggested).
 
 ## Design decisions
 
@@ -191,6 +191,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-345 | {blue}S172 = US-GEN01-005: re-assembly is the export with assemble true, needs an approved review unless the tenant setting allow_draft_assembly (off) is on, kept beside the original with its own number, stay Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-346 | {blue}S173 = US-GEN01-002: Office files are the export formats docx, xlsx and pptx, made in the request (not a background job), text and tables only, the parts not held are listed with their page, stay Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-347 | {blue}S175 = US-RDX01-001: the detection uses patterns and checks and masks of the tenant, is made in the request (202), keeps place and a hidden preview only, and marks finds below 0.8 for review; all stay Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-348 | {blue}S176 = US-RDX01-002: approval is required by default (setting require_redaction_review), the redacted copy is a PDF written again from the text with [REDACTED] marks, the first version stays; all Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

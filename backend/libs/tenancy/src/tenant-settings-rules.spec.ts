@@ -74,6 +74,9 @@ describe('checkSettingsPatch', () => {
     expect(checkSettingsPatch(v, { allow_draft_assembly: true }, false).values).toMatchObject({ allow_draft_assembly: true });
     expect(fieldsOf({ allow_draft_assembly: 'yes' })).toEqual(['allow_draft_assembly']);
     expect(PLATFORM_DEFAULTS.allow_draft_assembly).toBe(false);
+    expect(checkSettingsPatch(v, { require_redaction_review: false }, false).values).toMatchObject({ require_redaction_review: false });
+    expect(fieldsOf({ require_redaction_review: 'no' })).toEqual(['require_redaction_review']);
+    expect(PLATFORM_DEFAULTS.require_redaction_review).toBe(true);
   });
   it('US-PUB01-005: viewer theme fields are checked (colour shape, font list, https logo link)', () => {
     expect(checkSettingsPatch(v, { viewer_text_colour: '#102030', viewer_background_colour: '#FFFFFF', viewer_font: 'serif', viewer_logo_url: 'https://cdn.example.org/logo.png' }, false).values).toMatchObject({ viewer_font: 'serif' });

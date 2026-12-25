@@ -43,3 +43,7 @@ export type { RedactionTypeRow, RedactionTypesRepository } from '../repositories
 export { InMemoryRedactions, InMemoryRedactionTypes } from '../testing/in-memory-redactions';
 export { BUILTIN_TYPES, detect as detectSensitive, verhoeff, previewOf, levelOf } from '../redaction/detectors';
 export { detectRequest, customTypeRequest, MAX_ITEMS, MAX_CUSTOM_TYPES } from '../redaction/redaction-model';
+export { RedactionService } from '../services/redaction.service';
+export type { VersionPort } from '../services/redaction.service';
+export { chosen, misfits, redactText, redactedPages, redactedPdf, REDACTED_MARK } from '../redaction/redaction-apply';
+export { addItemsRequest, decisionsRequest } from '../redaction/redaction-requests';

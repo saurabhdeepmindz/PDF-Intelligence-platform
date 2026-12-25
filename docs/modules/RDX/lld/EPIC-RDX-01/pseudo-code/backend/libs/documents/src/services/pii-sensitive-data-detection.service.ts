@@ -29,6 +29,7 @@ import type { RedactionItem, RedactionRow, RedactionsRepository } from '../repos
 import type { RedactionTypesRepository } from '../repositories/redaction-types';
 import { BUILTIN_TYPES, detect, levelOf, previewOf } from '../redaction/detectors';
 import { MAX_ITEMS, detectRequest } from '../redaction/redaction-model';
+import { textBlocks } from '../redaction/redaction-apply';
 import type { StructureAnswer } from './structured-output.service';
 import { unusable } from '../operations/merge-split-rules';
 import { refusing } from './content-refusal';
@@ -76,12 +77,12 @@ export class PiiSensitiveDataDetectionService {
       const built = await this.structure.getContentStructure(caller, { document_id: doc.id }, {});
       const items: RedactionItem[] = [];
       let truncated = false;
-      for (const s of built.document.sections) for (const b of s.blocks) {
+      for (const b of textBlocks(built.document.sections)) {
         if (!b.text || !b.text.trim()) continue;
         for (const f of detect(b.text, q.types ?? known, own.map((t) => ({ name: t.name, mask: t.mask })))) {
           if (f.confidence < q.minConfidence) continue;
           if (items.length >= MAX_ITEMS) { truncated = true; continue; }
-          items.push({ id: randomUUID(), type: f.type, page: b.page, blockId: b.blockId, start: f.start, end: f.end, confidence: f.confidence, level: levelOf(f.confidence), needsReview: f.confidence < REVIEW_BELOW, preview: previewOf(b.text.slice(f.start, f.end)), decision: 'proposed' });
+          items.push({ id: randomUUID(), type: f.type, page: b.page, blockId: b.blockId, start: f.start, end: f.end, confidence: f.confidence, level: levelOf(f.confidence), needsReview: f.confidence < REVIEW_BELOW, preview: previewOf(b.text.slice(f.start, f.end)), decision: 'proposed', source: 'detected' });
         }
       }
       const row = await this.redactions.save({ id: randomUUID(), tenantId: caller.tenantId, documentId: doc.id, version: built.document.document.version, status: 'proposed', itemCount: items.length, flagged: items.filter((i) => i.needsReview).length, truncated, createdBy: caller.userId, createdAt: this.now(), items });

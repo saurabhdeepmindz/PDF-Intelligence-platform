@@ -22,13 +22,38 @@
  */
 
 
-import type { RedactionRow, RedactionsRepository } from '../repositories/redactions';
+import type { Decision, RedactionItem, RedactionRow, RedactionsRepository } from '../repositories/redactions';
 import type { RedactionTypeRow, RedactionTypesRepository } from '../repositories/redaction-types';
 
 export class InMemoryRedactions implements RedactionsRepository {
   readonly rows: RedactionRow[] = [];
   async save(row: RedactionRow): Promise<RedactionRow> { this.rows.push({ ...row, items: row.items.map((i) => ({ ...i })) }); return row; }
   async find(tenantId: string, documentId: string, id: string): Promise<RedactionRow | undefined> { return this.rows.find((r) => r.id === id && r.tenantId === tenantId && r.documentId === documentId); }
+  async addItems(tenantId: string, documentId: string, id: string, items: RedactionItem[]): Promise<RedactionRow | undefined> {
+    const r = await this.find(tenantId, documentId, id);
+    if (!r || r.status !== 'proposed') return undefined;
+    r.items.push(...items); r.itemCount += items.length;
+    return r;
+  }
+  async decide(tenantId: string, documentId: string, id: string, changes: Decision[]): Promise<RedactionRow | undefined> {
+    const r = await this.find(tenantId, documentId, id);
+    if (!r || r.status !== 'proposed') return undefined;
+    for (const c of changes) { const i = r.items.find((x) => x.id === c.id); if (i) { i.decision = c.decision; i.decidedBy = c.by; i.decidedAt = c.at; } }
+    return r;
+  }
+  async claim(tenantId: string, documentId: string, id: string): Promise<boolean> {
+    const r = await this.find(tenantId, documentId, id);
+    if (!r || r.status !== 'proposed') return false;
+    r.status = 'applying';
+    return true;
+  }
+  async release(tenantId: string, documentId: string, id: string): Promise<void> { const r = await this.find(tenantId, documentId, id); if (r && r.status === 'applying') r.status = 'proposed'; }
+  async finish(tenantId: string, documentId: string, id: string, applied: { version: number; by: string; at: Date }): Promise<RedactionRow | undefined> {
+    const r = await this.find(tenantId, documentId, id);
+    if (!r || r.status !== 'applying') return undefined;
+    Object.assign(r, { status: 'applied', appliedVersion: applied.version, appliedBy: applied.by, appliedAt: applied.at });
+    return r;
+  }
 }
 
 export class InMemoryRedactionTypes implements RedactionTypesRepository {

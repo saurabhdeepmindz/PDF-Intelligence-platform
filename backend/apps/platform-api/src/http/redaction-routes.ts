@@ -23,9 +23,10 @@
 
 
 import type { PiiSensitiveDataDetectionController } from '../controllers/redaction/pii-sensitive-data-detection.controller';
+import type { RedactionController } from '../controllers/redaction/redaction.controller';
 
-export type RedactionTarget = 'createRedaction' | 'getRedaction' | 'createRedactionType' | 'listRedactionTypes';
-export type RedactionCalls = Pick<PiiSensitiveDataDetectionController, RedactionTarget>;
+export type RedactionTarget = 'createRedaction' | 'getRedaction' | 'createRedactionType' | 'listRedactionTypes' | 'addRedactionItems' | 'decideRedaction' | 'applyRedaction';
+export type RedactionCalls = Pick<PiiSensitiveDataDetectionController, 'createRedaction' | 'getRedaction' | 'createRedactionType' | 'listRedactionTypes'> & Pick<RedactionController, 'addRedactionItems' | 'decideRedaction' | 'applyRedaction'>;
 const ID = '([^/]+)';
 
 export const REDACTION_ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: RedactionTarget; param?: string; param2?: string }> = [
@@ -33,4 +34,7 @@ export const REDACTION_ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; 
   { method: 'GET', pattern: /^\/api\/v1\/redaction-types$/, target: 'listRedactionTypes' },
   { method: 'POST', pattern: new RegExp(`^/api/v1/documents/${ID}/redactions$`), target: 'createRedaction', param: 'document_id' },
   { method: 'GET', pattern: new RegExp(`^/api/v1/documents/${ID}/redactions/${ID}$`), target: 'getRedaction', param: 'document_id', param2: 'redaction_id' },
+  { method: 'POST', pattern: new RegExp(`^/api/v1/documents/${ID}/redactions/${ID}/items$`), target: 'addRedactionItems', param: 'document_id', param2: 'redaction_id' },
+  { method: 'PUT', pattern: new RegExp(`^/api/v1/documents/${ID}/redactions/${ID}/decisions$`), target: 'decideRedaction', param: 'document_id', param2: 'redaction_id' },
+  { method: 'POST', pattern: new RegExp(`^/api/v1/documents/${ID}/redactions/${ID}/apply$`), target: 'applyRedaction', param: 'document_id', param2: 'redaction_id' },
 ];

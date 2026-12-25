@@ -4858,6 +4858,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-348",
+   "kind": "decision",
+   "title": "S176 = US-RDX01-002: approval is required by default (setting require_redaction_review), the redacted copy is a PDF written again from the text with [REDACTED] marks, the first version stays; all Suggested",
+   "detail": "KCHSL to confirm the default and the look of the copy",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "RDX",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

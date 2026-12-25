@@ -37,7 +37,7 @@ function setup(status = 'Completed') {
   const written: Array<Record<string, unknown>> = [];
   const redactions = new InMemoryRedactions();
   const types = new InMemoryRedactionTypes();
-  const sections = [{ blocks: [block('b1', 1, 'Mail asha@example.org about ABCPE1234F.'), block('b2', 2, 'Phone 9876543210 and student ST-2026-AB.'), block('b3', 2, '   ')] }];
+  const sections = [{ heading: null, blocks: [block('b1', 1, 'Mail asha@example.org about ABCPE1234F.'), block('b2', 2, 'Phone 9876543210 and student ST-2026-AB.'), block('b3', 2, '   ')] }];
   const structure = { getContentStructure: async () => ({ document: { document: { id: DOC, version: 3, title: 't', pageCount: 2 }, sections } }) } as never;
   const docs = { find: async (tenantId: string, id: string) => (id === DOC && tenantId === T1 ? { id: DOC, tenantId: T1, status } : undefined) } as never;
   const svc = new PiiSensitiveDataDetectionService(docs, structure, redactions, types, { write: async (e: unknown) => { written.push(e as Record<string, unknown>); } } as never, () => new Date('2026-12-25T10:00:00Z'));

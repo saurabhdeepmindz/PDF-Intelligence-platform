@@ -65,6 +65,7 @@ export class TenantLevelConfigurationDto {
         review: { approval_levels: v.review_approval_levels },
         viewer: { text_colour: v.viewer_text_colour, background_colour: v.viewer_background_colour, font: v.viewer_font, logo_url: v.viewer_logo_url },
         generation: { allow_draft_assembly: v.allow_draft_assembly },
+        redaction: { require_redaction_review: v.require_redaction_review },
         setting_sources: c.settings.sources,
         updated_at: c.settings.updatedAt?.toISOString() ?? null,
       },

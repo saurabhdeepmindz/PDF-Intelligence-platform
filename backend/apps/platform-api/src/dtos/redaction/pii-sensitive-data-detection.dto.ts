@@ -31,8 +31,9 @@ export const PiiSensitiveDataDetectionDto = {
     for (const i of r.items) by[i.type] = (by[i.type] ?? 0) + 1;
     return {
       id: r.id, document_id: r.documentId, version: r.version, status: r.status, count: r.itemCount, flagged: r.flagged, truncated: r.truncated, by_type: by,
-      items: r.items.map((i) => ({ id: i.id, type: i.type, page: i.page, block_id: i.blockId, start: i.start, end: i.end, confidence: i.confidence, level: i.level, needs_review: i.needsReview, preview: i.preview, decision: i.decision })),
+      items: r.items.map((i) => ({ id: i.id, type: i.type, page: i.page, block_id: i.blockId, start: i.start, end: i.end, confidence: i.confidence, level: i.level, needs_review: i.needsReview, preview: i.preview, decision: i.decision, source: i.source, decided_by: i.decidedBy ?? null, decided_at: i.decidedAt ? i.decidedAt.toISOString() : null })),
       created_by: r.createdBy, created_at: r.createdAt.toISOString(),
+      applied_version: r.appliedVersion ?? null, applied_by: r.appliedBy ?? null, applied_at: r.appliedAt ? r.appliedAt.toISOString() : null,
     };
   },
 

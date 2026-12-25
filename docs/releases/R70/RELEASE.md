@@ -8,16 +8,19 @@ Redaction, signatures and compliance (module 24 RDX, epic EPIC-RDX-01): find per
 | Story | Sub-tasks | Sprint |
 |---|---|---|
 | US-RDX01-001 PII / sensitive data detection: server rules (API-DOC-29 (updated), API-DOC-41, API-DOC-42, API-DOC-43 (new)) | ST-RDX01-001-BE-01, ST-RDX01-001-BE-02, ST-RDX01-001-BE-03, ST-RDX01-001-BE-04 | S175 |
+| US-RDX01-002 Redaction: platform rules (API-DOC-44, API-DOC-45, API-DOC-46 (new); setting require_redaction_review) | ST-RDX01-002-BE-01, ST-RDX01-002-BE-02 | S176 |
 
 Next: US-RDX01-002 (redaction: remove approved finds from the document and keep the result as a new version).
 
 ## Sprints
 S175 (built and closed 14 Dec 2026; see `sprints/S175/test-results/summary.md`).
+S176 (built and closed 14 Dec 2026; see `sprints/S176/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
 | S175 | the previous closing run (2651 Jest, 2658 pytest) | `sprints/S175/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2678 Jest passed; 2662 pytest passed, 38 skipped |
+| S176 | the previous closing run (2678 Jest, 2662 pytest) | `sprints/S176/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2698 Jest passed; 2667 pytest passed, 38 skipped |
 
 ## Open in this release
 - The detection is done by patterns and checks (Aadhaar check digit, PAN pattern, phone, e-mail, bank account after a word naming an account, IFSC) and by masks of the tenant; {blue}Suggested: this stands in for the AI step; KCHSL to confirm the types and the confidence levels.{/blue}
@@ -26,6 +29,13 @@ S175 (built and closed 14 Dec 2026; see `sprints/S175/test-results/summary.md`).
 - A tenant describes its own type with a mask (digits, letters and fixed characters), not a free pattern, so that no pattern can run for long.
 - Text that is only a picture (a scanned page) is read only after OCR; the detection reads the text the platform already holds.
 - The Python step of the LLD (BE-05) is not built; the planned files under libs/tenancy and controllers/tenancy stay in the pseudo-code as the plan.
+- The 429 rate-limit answer cannot be tested yet.
+- The new version is a PDF written again from the text of the document with each taken-out part replaced by [REDACTED]; nothing taken out is in the new file, but the layout, pictures and fonts of the original are not carried over. {blue}Suggested: this stands in for the redaction of the page itself; KCHSL to confirm.{/blue}
+- The earlier versions stay in the list of versions (the original is kept); who may read them and for how long is decided by the access rights and the retention rules of the tenant. Taking an earlier version out of reach after a redaction is not built here.
+- The setting require_redaction_review (default true: only approved finds are taken out) is Suggested for KCHSL.
+- The new version goes through the usual checks and processing of a new version; it is not marked in the list of versions as made by a redaction (its source reads upload); the proposal records the version number.
+- A person chooses a find by a place in the text (block and positions); choosing a place on the page picture belongs to the client-side screens.
+- The Python step of the LLD (BE-03) is not built.
 - The 429 rate-limit answer cannot be tested yet.
 
 ## Go / no-go

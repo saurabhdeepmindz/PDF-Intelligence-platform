@@ -47,6 +47,8 @@ const KNOWN: Record<string, { status: number; code: string; message: string; fie
   PUBLICATION_CHANGED: { status: 409, code: 'CONFLICT', message: 'The publication was changed by someone else. Read it again.' },
   DOWNLOAD_BLOCKED: { status: 403, code: 'FORBIDDEN', message: 'The publisher has blocked download of this document.' },
   NOT_APPROVED: { status: 409, code: 'CONFLICT', message: 'The review has not completed all its approvals, so the document cannot be published.' },
+  REDACTION_APPLIED: { status: 409, code: 'CONFLICT', message: 'This proposal of redaction was already applied or is being applied.' },
+  DOCUMENT_CHANGED: { status: 409, code: 'CONFLICT', message: 'The document changed since this proposal was made. Find the sensitive data again.' },
   REVIEW_CLOSED: { status: 409, code: 'CONFLICT', message: 'The review is approved and can no longer be changed.' },
   UNDO_BLOCKED: { status: 409, code: 'CONFLICT', message: 'This change cannot be undone.' },
   EVENT_NOT_FOUND: { status: 404, code: 'NOT_FOUND', message: 'That change was not found in the history of this review.' },

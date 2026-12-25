@@ -11,7 +11,8 @@ import json
 import requests
 
 from test_documents_merge_split_api import make
-from test_documents_upload_api import DOCS
+from test_documents_upload_api import DOCS, tenant_token
+from test_content_structure_api import CURRENT
 from test_content_text_api import text_pdf
 from test_tenants_api import UNKNOWN_ID, assert_error
 
@@ -116,3 +117,114 @@ def test_TC_RDX01_001_S01_other_tenants_unknown_ids_no_sign_in_and_bad_bodies_ch
     assert_error(api.as_tenant(a, "POST", TYPES, {"name": "dup_no", "mask": "BBB-999"}), 422, "VALIDATION_FAILED")
     assert len([x for x in events(api, a) if x["action"] == "redaction.proposed"]) == 1
     assert [x["name"] for x in api.as_tenant(a, "GET", TYPES).json()["data"]] == ["dup_no"]
+
+
+# ---- US-RDX01-002: approve or reject the finds, add finds, apply them as a new version (API-DOC-44, API-DOC-45, API-DOC-46); AC-RDX-06 to AC-RDX-10
+
+def red(d, r, tail=""):
+    return f"{DOCS}/{d}/redactions/{r}{tail}"
+
+
+def proposal(api, t, d, body=None):
+    r = detect(api, t, d, body)
+    assert r.status_code == 202, r.text
+    return r.json()["data"]
+
+
+def all_text(api, t, d):
+    r = api.as_tenant(t, "GET", f"{DOCS}/{d}/content/text")
+    assert r.status_code == 200, r.text
+    return " ".join(b["text"] for p in r.json()["data"]["pages"] for b in p["blocks"])
+
+
+def test_TC_RDX01_002_C01_approved_finds_are_taken_out_into_a_new_version_and_the_first_version_stays(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=RECORD)
+    p = proposal(api, t, d)
+    by = {i["type"]: i for i in p["items"]}
+    decided = api.as_tenant(t, "PUT", red(d, p["id"], "/decisions"), {"decisions": [{"id": by["pan"]["id"], "decision": "rejected"}, {"id": by["email"]["id"], "decision": "approved"}, {"id": by["aadhaar"]["id"], "decision": "approved"}]})
+    assert decided.status_code == 200, decided.text
+    d2 = {i["type"]: i for i in decided.json()["data"]["items"]}
+    assert d2["pan"]["decision"] == "rejected" and d2["email"]["decision"] == "approved" and d2["email"]["decided_by"] and d2["email"]["decided_at"] and d2["phone"]["decision"] == "proposed"
+    done = api.as_tenant(t, "POST", red(d, p["id"], "/apply"))
+    assert done.status_code == 200, done.text
+    data = done.json()["data"]
+    assert data["status"] == "applied" and data["applied_version"] == 2 and data["applied_by"] and data["applied_at"]
+    versions = api.as_tenant(t, "GET", f"{DOCS}/{d}/versions").json()["data"]
+    assert sorted(v["version"] for v in versions) == [1, 2] and [v["version"] for v in versions if v["current"]] == [2]
+    text = all_text(api, t, d)
+    assert "[REDACTED]" in text and EMAIL not in text and AADHAAR not in text
+    assert PAN in text and "Student record" in text
+    ev = events(api, t)
+    applied = [x for x in ev if x["action"] == "redaction.applied"]
+    assert len(applied) == 1 and applied[0]["detail"]["from_version"] == 1 and applied[0]["detail"]["to_version"] == 2 and applied[0]["detail"]["redacted"] == 2
+    assert [x["action"] for x in ev if x["action"] == "redaction.decided"] == ["redaction.decided"]
+    assert all(s not in json.dumps(ev) for s in SECRETS)
+    assert api.as_tenant(t, "GET", red(d, p["id"])).json()["data"]["status"] == "applied"
+
+
+def test_TC_RDX01_002_C02_nothing_is_taken_out_before_a_person_approves_unless_the_tenant_requires_no_review(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=RECORD)
+    p = proposal(api, t, d, {"types": ["email", "pan"]})
+    assert_error(api.as_tenant(t, "POST", red(d, p["id"], "/apply")), 422, "VALIDATION_FAILED")
+    assert [v["version"] for v in api.as_tenant(t, "GET", f"{DOCS}/{d}/versions").json()["data"]] == [1]
+    assert api.as_tenant(t, "GET", CURRENT).json()["data"]["settings"]["redaction"]["require_redaction_review"] is True
+    assert api.as_tenant(t, "PATCH", CURRENT, {"require_redaction_review": False}).status_code == 200
+    only_pan = api.as_tenant(t, "PUT", red(d, p["id"], "/decisions"), {"decisions": [{"id": next(i["id"] for i in p["items"] if i["type"] == "pan"), "decision": "rejected"}]})
+    assert only_pan.status_code == 200
+    done = api.as_tenant(t, "POST", red(d, p["id"], "/apply"))
+    assert done.status_code == 200, done.text
+    text = all_text(api, t, d)
+    assert EMAIL not in text and PAN in text
+    assert api.as_tenant(t, "PATCH", CURRENT, {"reset": ["require_redaction_review"]}).json()["data"]["settings"]["redaction"]["require_redaction_review"] is True
+
+
+def test_TC_RDX01_002_C03_a_person_adds_a_find_and_it_is_taken_out_with_the_approved_ones(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=RECORD)
+    p = proposal(api, t, d, {"types": ["email"]})
+    block = p["items"][0]["block_id"]
+    added = api.as_tenant(t, "POST", red(d, p["id"], "/items"), {"items": [{"block_id": block, "start": 0, "end": 8, "type": "note"}]})
+    assert added.status_code == 201, added.text
+    mine = [i for i in added.json()["data"]["items"] if i["source"] == "person"]
+    assert len(mine) == 1 and mine[0]["type"] == "note" and mine[0]["decision"] == "approved" and mine[0]["decided_by"] and added.json()["data"]["count"] == 2
+    assert api.as_tenant(t, "POST", red(d, p["id"], "/apply")).status_code == 200
+    text = all_text(api, t, d)
+    assert "Write to" not in text and "[REDACTED]" in text and EMAIL in text
+    assert [x["detail"]["items"] for x in events(api, t) if x["action"] == "redaction.items_added"] == [1]
+
+
+def test_TC_RDX01_002_S01_a_proposal_is_applied_once_and_walls_hold(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    d = make(api, a, content=RECORD)
+    p = proposal(api, a, d)
+    ops = [("PUT", "/decisions", {"all": "approved"}), ("POST", "/items", {"items": [{"block_id": p["items"][0]["block_id"], "start": 0, "end": 3}]}), ("POST", "/apply", None)]
+    for m, tail, body in ops:
+        assert_error(api.as_tenant(b, m, red(d, p["id"], tail), body), 404, "NOT_FOUND")
+        assert requests.request(m, api.base + red(d, p["id"], tail), json=body, timeout=30).status_code == 401
+        assert_error(api.as_admin(m, red(d, p["id"], tail), body), 403, "PERMISSION_DENIED")
+        for bad in (UNKNOWN_ID, "not-an-id", "..%2F..%2Fetc%2Fpasswd", "%00"):
+            assert_error(api.as_tenant(a, m, red(d, bad, tail), body), 404, "NOT_FOUND")
+    for body in ({}, {"all": "maybe"}, {"all": "approved", "decisions": []}, {"decisions": [{"id": "x", "decision": "approved"}]}, {"decisions": [{"id": UNKNOWN_ID, "decision": "approved"}]}, {"all": "approved", "tenant_id": b}, [], "all"):
+        assert_error(api.as_tenant(a, "PUT", red(d, p["id"], "/decisions"), body), 422, "VALIDATION_FAILED")
+    block = p["items"][0]["block_id"]
+    for body in ({}, {"items": []}, {"items": [{"block_id": block, "start": 5, "end": 5}]}, {"items": [{"block_id": block, "start": 0, "end": 99999}]}, {"items": [{"block_id": "nope", "start": 0, "end": 2}]}, {"items": [{"block_id": block, "start": 0, "end": 2, "type": "Bad Type"}]}, {"items": [{"block_id": block, "start": 0, "end": 2, "x": 1}]}):
+        assert_error(api.as_tenant(a, "POST", red(d, p["id"], "/items"), body), 422, "VALIDATION_FAILED")
+    assert api.as_tenant(a, "PUT", red(d, p["id"], "/decisions"), {"all": "approved"}).status_code == 200
+    assert api.as_tenant(a, "POST", red(d, p["id"], "/apply")).status_code == 200
+    for m, tail, body in ops:
+        assert api.as_tenant(a, m, red(d, p["id"], tail), body).status_code == 409
+    assert [v["version"] for v in api.as_tenant(a, "GET", f"{DOCS}/{d}/versions").json()["data"]] == [2, 1]
+    assert len([x for x in events(api, a) if x["action"] == "redaction.applied"]) == 1
+
+
+def test_TC_RDX01_002_S02_a_proposal_of_a_document_that_has_a_new_version_is_not_applied(api):
+    t = api.make_tenant()["id"]
+    d = make(api, t, content=RECORD)
+    p = proposal(api, t, d)
+    assert api.as_tenant(t, "PUT", red(d, p["id"], "/decisions"), {"all": "approved"}).status_code == 200
+    again = requests.post(api.base + f"{DOCS}/{d}/versions", files={"file": ("next.pdf", RECORD + b"\n% newer", "application/pdf")}, headers={"Authorization": f"Bearer {tenant_token(api, t)}"}, timeout=30)
+    assert again.status_code in (200, 201, 202), again.text
+    assert_error(api.as_tenant(t, "POST", red(d, p["id"], "/apply")), 409, "CONFLICT")
+    assert [x["action"] for x in events(api, t) if x["action"] == "redaction.applied"] == []

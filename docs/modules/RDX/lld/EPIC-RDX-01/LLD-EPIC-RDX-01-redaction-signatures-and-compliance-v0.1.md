@@ -63,7 +63,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | Story | Reads | Writes | Note |
 |---|---|---|---|
 | US-RDX01-001 | The structure (text blocks) of the document; the tables `redactions`, `redaction_items` and `redaction_types` | `redactions` and `redaction_items` (a proposal and its finds: place, confidence, hidden preview; never the data found), `redaction_types` (the data types of a tenant) | Every row carries the tenant identifier; a proposal and its items are written in one transaction |
-| US-RDX01-002 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
+| US-RDX01-002 | The proposal and its finds (`redactions`, `redaction_items`); the structure of the document | The decisions and the finds added by a person; the status and the new version number of the proposal; a new version of the document (through the version service) | Every row carries the tenant identifier; a proposal is claimed, then applied once |
 | US-RDX01-003 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-RDX01-004 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-RDX01-005 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
@@ -113,13 +113,16 @@ sequenceDiagram
 
 ### 6.2 US-RDX01-002 - Redaction: platform rules (Backend)
 
-Contracts: owns none; uses none. Screens: none.
+Contracts: owns API-DOC-44, API-DOC-45, API-DOC-46; uses API-DOC-29 and API-DOC-14. Screens: none. Built at S176: a person approves or rejects each find or adds one, and applying the proposal makes a new version of the document written again from its text with the taken-out parts replaced by a mark; the earlier versions stay. A new setting of the tenant, require_redaction_review (on by default), says whether undecided finds are taken out without approval.
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
-| backend/libs/tenancy/src/services/redaction.rules.ts | `RedactionRules`: one method per requirement of the story (see the steps table) | US-RDX01-002 | - | ST-RDX01-002-BE-01 |
-| backend/libs/tenancy/src/policies/redaction.policy.ts | `RedactionPolicy`: the decision of each rule, no I/O | US-RDX01-002 | - | ST-RDX01-002-BE-02 |
-| {blue}ai/libs/redaction/redaction_step.py{/blue} | {blue}`RedactionStep`: run() (works through platform_client; never touches the database){/blue} | US-RDX01-002 | - | ST-RDX01-002-BE-03 |
+| backend/apps/platform-api/src/controllers/redaction/redaction.controller.ts | `RedactionController`: addRedactionItems(), decideRedaction(), applyRedaction() | US-RDX01-002 | API-DOC-44, API-DOC-45, API-DOC-46 | ST-RDX01-002-BE-01 |
+| backend/libs/documents/src/services/redaction.service.ts | `RedactionService`: addItems(), decide(), apply() (role, own proposal, text of the same version, claim, new version, audit) | US-RDX01-002 | API-DOC-44, API-DOC-45, API-DOC-46 | ST-RDX01-002-BE-01 |
+| backend/libs/documents/src/redaction/redaction-apply.ts, redaction-requests.ts | `chosen()`, `misfits()`, `redactText()`, `redactedPdf()`, `textBlocks()`, `addItemsRequest()`, `decisionsRequest()`: the decision of each rule, no I/O | US-RDX01-002 | API-DOC-44, API-DOC-45, API-DOC-46 | ST-RDX01-002-BE-02 |
+| backend/libs/documents/src/repositories/redactions/contract.ts, database.ts | `RedactionsRepository`: addItems(), decide(), claim(), release(), finish() (a proposal is applied once) | US-RDX01-002 | - | ST-RDX01-002-BE-01 |
+| backend/libs/tenancy/src/tenant-settings-rules.ts | the tenant setting `require_redaction_review` (on by default) | US-RDX01-002 | - | ST-RDX01-002-BE-01 |
+| {blue}ai/libs/redaction/redaction_step.py{/blue} | {blue}`RedactionStep`: run() (not built: the new version is made in the request){/blue} | US-RDX01-002 | - | ST-RDX01-002-BE-03 |
 
 | Method | Steps (control steps named) | Depends on |
 |---|---|---|
@@ -305,6 +308,9 @@ sequenceDiagram
 | API-DOC-41 | getRedaction | GET /api/v1/documents/{document_id}/redactions/{redaction_id} | US-RDX01-001 | consuming applications and SDK |
 | API-DOC-42 | createRedactionType | POST /api/v1/redaction-types | US-RDX01-001 | consuming applications and SDK |
 | API-DOC-43 | listRedactionTypes | GET /api/v1/redaction-types | US-RDX01-001 | consuming applications and SDK |
+| API-DOC-44 | addRedactionItems | POST /api/v1/documents/{document_id}/redactions/{redaction_id}/items | US-RDX01-002 | consuming applications and SDK |
+| API-DOC-45 | decideRedaction | PUT /api/v1/documents/{document_id}/redactions/{redaction_id}/decisions | US-RDX01-002 | consuming applications and SDK |
+| API-DOC-46 | applyRedaction | POST /api/v1/documents/{document_id}/redactions/{redaction_id}/apply | US-RDX01-002 | consuming applications and SDK |
 | API-DOC-31 | signDocument | POST /api/v1/documents/{document_id}/signatures | US-RDX01-004 | consuming applications and SDK |
 | API-DOC-30 | verifySignatures | POST /api/v1/documents/{document_id}/signatures/verify | US-RDX01-003 | consuming applications and SDK |
 
@@ -401,3 +407,14 @@ Story US-RDX01-001 built the detection of sensitive data (three new contracts an
 | services/pii-sensitive-data-detection | Finds, keeps and reads a proposal; refuses documents that are not the caller's or cannot be used | AC-RDX-05, AC-SEC-RDX-01 |
 | services/redaction-types | The data types of a tenant, at most 50 | AC-RDX-04 |
 | repositories/redactions, redaction-types | Tables redactions, redaction_items and redaction_types | AC-RDX-02, AC-RDX-05 |
+
+### 6.2.1 Release R70, Sprint S176; 14 Dec 2026
+
+Story US-RDX01-002 built the redaction rules (three new contracts, one new tenant setting).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| redaction/redaction-apply, redaction-requests | Which finds are taken out, the new PDF with the mark, the requests | AC-RDX-06, AC-RDX-07, AC-RDX-08 |
+| services/redaction | Adds, decides and applies; claims a proposal so it is applied once; new version through the version service | AC-RDX-09, AC-RDX-10, AC-SEC-RDX-01 |
+| repositories/redactions | Decisions with who and when, finds of a person, claim and finish; columns applied_version, applied_by, applied_at, source, decided_by, decided_at | AC-RDX-10 |
+| tenant setting require_redaction_review | On by default: only approved finds are taken out | AC-RDX-07, AC-RDX-08 |

@@ -338,6 +338,174 @@
    ],
    "notes": "Contract added at S175 (release R2). Called by consuming applications and the SDK.",
    "internal": true
+  },
+  {
+   "id": "API-DOC-44",
+   "method": "POST",
+   "path": "/api/v1/documents/{document_id}/redactions/{redaction_id}/items",
+   "purpose": "Add finds chosen by a person to a proposal of redaction",
+   "owner": "US-RDX01-002",
+   "request": [
+    [
+     "document_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "redaction_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "items",
+     "list of objects",
+     "Yes",
+     "1 to 100 places: block_id, start, end, type (optional)."
+    ]
+   ],
+   "response": "201 Created. Body: the standard envelope with data (the proposal, as in API-DOC-29).",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract added at S176 (release R70). Called by consuming applications and the SDK.",
+   "internal": true
+  },
+  {
+   "id": "API-DOC-45",
+   "method": "PUT",
+   "path": "/api/v1/documents/{document_id}/redactions/{redaction_id}/decisions",
+   "purpose": "Approve or reject the finds of a proposal of redaction",
+   "owner": "US-RDX01-002",
+   "request": [
+    [
+     "document_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "redaction_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "decisions",
+     "list of objects",
+     "One of decisions and all",
+     "1 to 2000 entries: id and decision."
+    ],
+    [
+     "all",
+     "string",
+     "One of decisions and all",
+     "approved, rejected or proposed for every find."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data (the proposal, as in API-DOC-29).",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract added at S176 (release R70). Called by consuming applications and the SDK.",
+   "internal": true
+  },
+  {
+   "id": "API-DOC-46",
+   "method": "POST",
+   "path": "/api/v1/documents/{document_id}/redactions/{redaction_id}/apply",
+   "purpose": "Apply a proposal of redaction as a new version",
+   "owner": "US-RDX01-002",
+   "request": [
+    [
+     "document_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "redaction_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data (the proposal, as in API-DOC-29, with status applied and applied_version).",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract added at S176 (release R70). Called by consuming applications and the SDK.",
+   "internal": true
   }
  ],
  "stories": [
@@ -502,25 +670,33 @@
    "wf_steps": "W18 server-side steps",
    "screens": [],
    "pictures": [],
-   "owns": [],
+   "owns": [
+    "API-DOC-44",
+    "API-DOC-45",
+    "API-DOC-46"
+   ],
    "uses": [],
    "platform": true,
    "goal": "As an application developer, I want the platform to provide redaction (CMPL-02), so that the platform will remove the selected content from the document itself, so that it cannot be copied or recovered (CMPL-02).",
    "actor": "Application developer",
    "trigger": "A request reaches a rule of Redaction inside another operation of this module.",
    "flow": [
-    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
     "The platform must remove the selected content from the document itself, so that it cannot be copied or recovered (CMPL-02).",
     "The platform must support redaction chosen by a person and redaction suggested by AI (CMPL-02).",
     "Suggested redactions must be applied only after a person approves them.",
-    "A redacted document must be saved as a new version, and the original must be kept under the tenant's retention rules."
+    "A redacted document must be saved as a new version, and the original must be kept under the tenant's retention rules.",
+    "POST /api/v1/documents/{document_id}/redactions/{redaction_id}/items: Add finds chosen by a person (API-DOC-44).",
+    "PUT /api/v1/documents/{document_id}/redactions/{redaction_id}/decisions: Approve or reject finds (API-DOC-45).",
+    "POST /api/v1/documents/{document_id}/redactions/{redaction_id}/apply: Apply the proposal as a new version (API-DOC-46)."
    ],
    "alt": [
     "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
     "A field is wrong: the server answers 422 and names the field; nothing is saved.",
     "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
     "The tenant does not require a review, so the platform removes the proposed items directly.",
-    "The reviewer rejects an item, so it stays in the copy."
+    "The reviewer rejects an item, so it stays in the copy.",
+    "The proposal was already applied: the server answers 409 and nothing is changed.",
+    "The document has a newer version than the proposal: the server answers 409; the data is found again."
    ],
    "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
    "fields": [],

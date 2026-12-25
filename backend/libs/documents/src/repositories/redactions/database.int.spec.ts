@@ -41,7 +41,7 @@ describeWithDatabase('PrismaRedactionsRepository and PrismaRedactionTypesReposit
   let doc: string;
   const planId = '00000000-0000-4000-8000-000000000003';
   const actor = '00000000-0000-4000-8000-0000000000cf';
-  const item = (page: number, start: number) => ({ id: randomUUID(), type: 'pan', page, blockId: `b${page}`, start, end: start + 10, confidence: 0.95, level: 'high' as const, needsReview: false, preview: '********4F', decision: 'proposed' as const });
+  const item = (page: number, start: number) => ({ id: randomUUID(), type: 'pan', page, blockId: `b${page}`, start, end: start + 10, confidence: 0.95, level: 'high' as const, needsReview: false, preview: '********4F', decision: 'proposed' as const, source: 'detected' as const });
   const row = (tenantId: string, documentId: string): RedactionRow => ({ id: randomUUID(), tenantId, documentId, version: 2, status: 'proposed', itemCount: 3, flagged: 0, truncated: false, createdBy: actor, createdAt: new Date(), items: [item(2, 5), item(1, 9), item(1, 2)] });
 
   beforeAll(async () => {
@@ -81,6 +81,36 @@ describeWithDatabase('PrismaRedactionsRepository and PrismaRedactionTypesReposit
     await expect(repo.save({ ...r, items: [r.items[0], { ...r.items[1], id: r.items[0].id }] })).rejects.toBeDefined();
     expect(await db.redactionItem.count({ where: { tenantId: t1 } })).toBe(before);
     expect(await db.redaction.count({ where: { id: r.id } })).toBe(0);
+  });
+  it('adds finds of a person to an open proposal and counts them, and refuses a closed one or another tenant (AC-RDX-07)', async () => {
+    const saved = await repo.save(row(t1, doc));
+    const added = { ...item(3, 1), source: 'person' as const, decision: 'approved' as const, decidedBy: actor, decidedAt: new Date() };
+    const back = await repo.addItems(t1, doc, saved.id, [added]);
+    expect(back?.itemCount).toBe(4);
+    expect(back?.items.find((i) => i.id === added.id)).toMatchObject({ source: 'person', decision: 'approved', decidedBy: actor });
+    expect(await repo.addItems(t2, doc, saved.id, [item(3, 2)])).toBeUndefined();
+    expect(await repo.claim(t1, doc, saved.id)).toBe(true);
+    expect(await repo.addItems(t1, doc, saved.id, [item(3, 3)])).toBeUndefined();
+  });
+  it('sets decisions of an open proposal and keeps who and when (AC-RDX-08, AC-RDX-10)', async () => {
+    const saved = await repo.save(row(t1, doc));
+    const at = new Date('2026-12-25T10:00:00Z');
+    const back = await repo.decide(t1, doc, saved.id, [{ id: saved.items[0].id, decision: 'approved', by: actor, at }, { id: saved.items[1].id, decision: 'rejected', by: actor, at }]);
+    expect(back?.items.map((i) => i.decision).sort()).toEqual(['approved', 'proposed', 'rejected']);
+    expect(back?.items.find((i) => i.decision === 'rejected')).toMatchObject({ decidedBy: actor, decidedAt: at });
+    expect(await repo.decide(t2, doc, saved.id, [{ id: saved.items[0].id, decision: 'approved', by: actor, at }])).toBeUndefined();
+  });
+  it('lets only one caller claim a proposal, gives the claim back, and closes it as applied (AC-RDX-09)', async () => {
+    const saved = await repo.save(row(t1, doc));
+    expect(await repo.claim(t1, doc, saved.id)).toBe(true);
+    expect(await repo.claim(t1, doc, saved.id)).toBe(false);
+    await repo.release(t1, doc, saved.id);
+    expect(await repo.claim(t1, doc, saved.id)).toBe(true);
+    expect(await repo.finish(t2, doc, saved.id, { version: 2, by: actor, at: new Date() })).toBeUndefined();
+    const done = await repo.finish(t1, doc, saved.id, { version: 2, by: actor, at: new Date('2026-12-25T11:00:00Z') });
+    expect(done).toMatchObject({ status: 'applied', appliedVersion: 2, appliedBy: actor });
+    expect(await repo.claim(t1, doc, saved.id)).toBe(false);
+    expect(await repo.finish(t1, doc, saved.id, { version: 3, by: actor, at: new Date() })).toBeUndefined();
   });
   it('uses a type name once per tenant and lists by name for the tenant only (AC-RDX-04)', async () => {
     const t = (tenantId: string, name: string) => ({ id: randomUUID(), tenantId, name, label: name, mask: 'AAA-999', createdBy: actor, createdAt: new Date() });

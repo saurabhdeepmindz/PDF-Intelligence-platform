@@ -12584,7 +12584,7 @@
           "Tenants and settings"
         ],
         "summary": "Change the caller's own tenant settings",
-        "description": "In plain words: change the caller's own tenant settings. VIEWER THEME (S165, US-PUB01-005): four more settings choose how a published document looks to readers: viewer_text_colour and viewer_background_colour (#RRGGBB, defaults #1A1A1A and #FFFFFF), viewer_font (system, sans, serif or mono, default system) and viewer_logo_url (an https link up to 500 characters, empty by default). The two colours must be readable together (contrast of at least 4.5 to 1, checked on the saved result, so a reset that would bring back an unreadable pair is refused with 400 VALIDATION_FAILED). They are shown under settings.viewer and can be reset like any other setting. {blue}Suggested defaults and the 4.5 to 1 limit; KCHSL to confirm.{/blue} GENERATION (S172, US-GEN01-005): the setting allow_draft_assembly (true or false, default false) says whether a clean document may be re-assembled from a review that is not approved yet; it is shown under settings.generation and can be reset like any other setting. {blue}Suggested default; KCHSL to confirm.{/blue}",
+        "description": "In plain words: change the caller's own tenant settings. VIEWER THEME (S165, US-PUB01-005): four more settings choose how a published document looks to readers: viewer_text_colour and viewer_background_colour (#RRGGBB, defaults #1A1A1A and #FFFFFF), viewer_font (system, sans, serif or mono, default system) and viewer_logo_url (an https link up to 500 characters, empty by default). The two colours must be readable together (contrast of at least 4.5 to 1, checked on the saved result, so a reset that would bring back an unreadable pair is refused with 400 VALIDATION_FAILED). They are shown under settings.viewer and can be reset like any other setting. {blue}Suggested defaults and the 4.5 to 1 limit; KCHSL to confirm.{/blue} GENERATION (S172, US-GEN01-005): the setting allow_draft_assembly (true or false, default false) says whether a clean document may be re-assembled from a review that is not approved yet; it is shown under settings.generation and can be reset like any other setting. {blue}Suggested default; KCHSL to confirm.{/blue} REDACTION (S176, US-RDX01-002): the setting require_redaction_review (true or false, default true) says whether a suggested find is taken out only after a person approves it; with false the finds still undecided are taken out when the proposal is applied (a rejected find never is); it is shown under settings.redaction and can be reset like any other setting. {blue}Suggested default; KCHSL to confirm.{/blue}",
         "x-contract-id": "API-TEN-10",
         "x-frd": [
           "FR-154"
@@ -12980,7 +12980,7 @@
           "Tenants and settings"
         ],
         "summary": "Change a tenant",
-        "description": "In plain words: change a tenant. VIEWER THEME (S165, US-PUB01-005): four more settings choose how a published document looks to readers: viewer_text_colour and viewer_background_colour (#RRGGBB, defaults #1A1A1A and #FFFFFF), viewer_font (system, sans, serif or mono, default system) and viewer_logo_url (an https link up to 500 characters, empty by default). The two colours must be readable together (contrast of at least 4.5 to 1, checked on the saved result, so a reset that would bring back an unreadable pair is refused with 400 VALIDATION_FAILED). They are shown under settings.viewer and can be reset like any other setting. {blue}Suggested defaults and the 4.5 to 1 limit; KCHSL to confirm.{/blue} GENERATION (S172, US-GEN01-005): the setting allow_draft_assembly (true or false, default false) says whether a clean document may be re-assembled from a review that is not approved yet; it is shown under settings.generation and can be reset like any other setting. {blue}Suggested default; KCHSL to confirm.{/blue}",
+        "description": "In plain words: change a tenant. VIEWER THEME (S165, US-PUB01-005): four more settings choose how a published document looks to readers: viewer_text_colour and viewer_background_colour (#RRGGBB, defaults #1A1A1A and #FFFFFF), viewer_font (system, sans, serif or mono, default system) and viewer_logo_url (an https link up to 500 characters, empty by default). The two colours must be readable together (contrast of at least 4.5 to 1, checked on the saved result, so a reset that would bring back an unreadable pair is refused with 400 VALIDATION_FAILED). They are shown under settings.viewer and can be reset like any other setting. {blue}Suggested defaults and the 4.5 to 1 limit; KCHSL to confirm.{/blue} GENERATION (S172, US-GEN01-005): the setting allow_draft_assembly (true or false, default false) says whether a clean document may be re-assembled from a review that is not approved yet; it is shown under settings.generation and can be reset like any other setting. {blue}Suggested default; KCHSL to confirm.{/blue} REDACTION (S176, US-RDX01-002): the setting require_redaction_review (true or false, default true) says whether a suggested find is taken out only after a person approves it; with false the finds still undecided are taken out when the proposal is applied (a rejected find never is); it is shown under settings.redaction and can be reset like any other setting. {blue}Suggested default; KCHSL to confirm.{/blue}",
         "x-contract-id": "API-TEN-04",
         "x-frd": [
           "FR-154"
@@ -15894,6 +15894,327 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/v1/documents/{document_id}/redactions/{redaction_id}/items": {
+      "post": {
+        "operationId": "addRedactionItems",
+        "tags": [
+          "Documents"
+        ],
+        "summary": "Add finds chosen by a person to a proposal of redaction",
+        "description": "In plain words: add finds chosen by a person to a proposal of redaction. REDACTION (S176): body {items: [{block_id, start, end, type?}]}: 1 to 100 places in the text of the document (block_id as in the finds of API-DOC-29, start and end positions in that block, end after start and inside the text); type 2 to 40 characters (small letters, digits and _), default manual; any other field is 422 naming it. A place that is not in the text is 422 and nothing is added. Each place becomes a find chosen by a person: source person, decision approved, who and when kept. Only an open proposal can take finds: an applied one is 409. Answers 201 with the proposal as in API-DOC-29. The right documents:update is needed. The audit trail records the number of finds, never the text.",
+        "x-contract-id": "API-DOC-44",
+        "x-frd": [
+          "FR-130"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "redaction_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          },
+          "201": {
+            "description": "Created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "items"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "block_id",
+                        "start",
+                        "end"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "block_id": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "start": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "end": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "type": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9_]{1,39}$"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/documents/{document_id}/redactions/{redaction_id}/decisions": {
+      "put": {
+        "operationId": "decideRedaction",
+        "tags": [
+          "Documents"
+        ],
+        "summary": "Approve or reject the finds of a proposal of redaction",
+        "description": "In plain words: approve or reject the finds of a proposal of redaction. REDACTION (S176): body {decisions: [{id, decision}]} or {all: decision}, exactly one of the two; decision is approved, rejected or proposed (back to undecided); decisions is 1 to 2000 entries; an id that is no find of this proposal is 422 naming decisions[i].id and nothing is changed; any other field is 422. Who decided and when are kept for each find. A suggested find is taken out only when it is approved (or when the tenant requires no review, see API-TEN-10); a rejected find stays in the document. An applied proposal can no longer be decided: 409. Answers 200 with the proposal. The right documents:update is needed. The audit trail records numbers of approved, rejected and undecided finds.",
+        "x-contract-id": "API-DOC-45",
+        "x-frd": [
+          "FR-130"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "redaction_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "decisions": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 2000,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "decision"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "decision": {
+                          "type": "string",
+                          "enum": [
+                            "approved",
+                            "rejected",
+                            "proposed"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "all": {
+                    "type": "string",
+                    "enum": [
+                      "approved",
+                      "rejected",
+                      "proposed"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/documents/{document_id}/redactions/{redaction_id}/apply": {
+      "post": {
+        "operationId": "applyRedaction",
+        "tags": [
+          "Documents"
+        ],
+        "summary": "Apply a proposal of redaction as a new version",
+        "description": "In plain words: apply a proposal of redaction as a new version. REDACTION (S176): no body. Takes out of the document the finds that are approved (and the ones still undecided when the tenant has set require_redaction_review to false; a rejected find is never taken out) and makes the result the new current version of the document (as API-DOC-14: it is checked and processed like any new version); the earlier versions stay in the list of versions and the retention rules of the tenant decide how long. The new file is written again from the text with each part taken out replaced by [REDACTED], so nothing taken out is in it, and the pictures and layout of the original are not carried over. 422 when no find would be taken out or the finds no longer match the text; 409 when the proposal was already applied or is being applied, or when the document has a newer version than the proposal was made for (find the data again). A proposal is applied once, also when two callers try at the same time. Answers 200 with the proposal, status applied, applied_version, applied_by and applied_at. The right documents:update is needed. The audit trail records the numbers of finds taken out and kept and the two version numbers, never the text. {blue}Suggested: the new copy is text pages with a mark (a stand-in for a redaction of the page itself); KCHSL to confirm.{/blue}",
+        "x-contract-id": "API-DOC-46",
+        "x-frd": [
+          "FR-130"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "redaction_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
           }
         }
       }

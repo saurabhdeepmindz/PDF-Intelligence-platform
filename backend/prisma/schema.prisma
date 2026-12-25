@@ -1236,6 +1236,9 @@ model Redaction {
   truncated  Boolean         @default(false)
   createdBy  String          @map("created_by")
   createdAt  DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  appliedVersion Int?        @map("applied_version")
+  appliedBy  String?         @map("applied_by")
+  appliedAt  DateTime?       @map("applied_at") @db.Timestamptz(6)
   tenant     Tenant          @relation(fields: [tenantId], references: [id], onDelete: Restrict)
   document   Document        @relation(fields: [documentId], references: [id], onDelete: Cascade)
   items      RedactionItem[]
@@ -1259,6 +1262,9 @@ model RedactionItem {
   needsReview Boolean   @map("needs_review")
   preview     String
   decision    String
+  source      String    @default("detected")
+  decidedBy   String?   @map("decided_by")
+  decidedAt   DateTime? @map("decided_at") @db.Timestamptz(6)
   tenant      Tenant    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
   redaction   Redaction @relation(fields: [redactionId], references: [id], onDelete: Cascade)
 
