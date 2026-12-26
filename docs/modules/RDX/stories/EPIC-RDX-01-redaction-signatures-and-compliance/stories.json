@@ -1359,8 +1359,8 @@
     "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
     "A field is wrong: the server answers 422 and names the field; nothing is saved.",
     "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
-    "The tenant does not require a review, so the platform removes the proposed items directly.",
-    "The reviewer rejects an item, so it stays in the copy."
+    "The model runs inside the platform: nothing is masked and no masking record is written.",
+    "The model answers with a placeholder that was not made for this request: it is left as it is."
    ],
    "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
    "fields": [],

@@ -66,7 +66,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | US-RDX01-002 | The proposal and its finds (`redactions`, `redaction_items`); the structure of the document | The decisions and the finds added by a person; the status and the new version number of the proposal; a new version of the document (through the version service) | Every row carries the tenant identifier; a proposal is claimed, then applied once |
 | US-RDX01-003 | The stored file of the document; the table `trusted_authorities` | `trusted_authorities` (the public certificate of each authority a tenant trusts, its fingerprint and end date; never a private key); nothing about the signatures checked is kept | Every row carries the tenant identifier; a name and a certificate are kept once per tenant |
 | US-RDX01-004 | The stored file of the document; the table `signing_identities` | `signing_identities` (the certificate in the open and the private key sealed with the platform key, its fingerprint and end date); a new version of the document (through the version service) | Every row carries the tenant identifier; a name and a certificate are kept once per tenant; the key is never returned or logged |
-| US-RDX01-005 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
+| US-RDX01-005 | The data types of the tenant (`redaction_types`) | Nothing of its own; the map of values is kept in memory for one request only and is never written | The record in the audit trail has numbers only (how many values, by type), never a value |
 | US-RDX01-006 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-RDX01-007 | test data only | test data only | Seed and reset scripts of the project |
 
@@ -221,20 +221,18 @@ sequenceDiagram
 
 ### 6.5 US-RDX01-005 - Data masking for AI: platform rules (Backend)
 
-Contracts: owns none; uses none. Screens: none.
+Contracts: owns none; uses API-DOC-42 (the data types a tenant adds). Screens: none. Built at S179: a rule inside the operations that send text to an AI model (asking a document, asking a collection). When the model runs outside the platform (it says so with `external`), every personal or sensitive value that detection knows, and every type the tenant added, is replaced by a placeholder such as [AADHAAR_1] before the model sees the question and the passages; the answer gets the values back, and the sources still tie to the original text. Each request is recorded with numbers only. A model that runs inside the platform is not masked. No model outside the platform is connected yet; the rule is in place for the day one is.
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
-| backend/libs/tenancy/src/services/data-masking-for-ai.rules.ts | `DataMaskingForAIRules`: one method per requirement of the story (see the steps table) | US-RDX01-005 | - | ST-RDX01-005-BE-01 |
-| backend/libs/tenancy/src/policies/data-masking-for-ai.policy.ts | `DataMaskingForAIPolicy`: the decision of each rule, no I/O | US-RDX01-005 | - | ST-RDX01-005-BE-02 |
-| {blue}ai/libs/redaction/data_masking_for_ai_step.py{/blue} | {blue}`DataMaskingForAIStep`: run() (works through platform_client; never touches the database){/blue} | US-RDX01-005 | - | ST-RDX01-005-BE-03 |
+| backend/libs/documents/src/services/ai-masking.service.ts | `AiMaskingService`: guard() (wraps a question model: masks the input, restores the answer, translates the sources, writes the record) | US-RDX01-005 | - | ST-RDX01-005-BE-01 |
+| backend/libs/documents/src/redaction/masking.ts | `MaskSession`: mask(), restore(), stats(); `toOriginal()`: the decision of each rule, no I/O | US-RDX01-005 | - | ST-RDX01-005-BE-02 |
+| backend/libs/documents/src/services/question-answering.service.ts, collection-chat.service.ts | the operations that call the model take the guard (one optional constructor argument) | US-RDX01-005 | - | ST-RDX01-005-BE-01 |
+| {blue}ai/libs/redaction/data_masking_for_ai_step.py{/blue} | {blue}`DataMaskingForAIStep`: run() (not built: the rule runs inside the request){/blue} | US-RDX01-005 | - | ST-RDX01-005-BE-03 |
 
 | Method | Steps (control steps named) | Depends on |
 |---|---|---|
-| DataMaskingForAIRules.checkFR133_1 | Apply requirement FR-133.1 inside the operations that call it | AccessGuard.canActivate, AuditWriter.write |
-| DataMaskingForAIRules.checkFR133_2 | Apply requirement FR-133.2 inside the operations that call it | AccessGuard.canActivate, AuditWriter.write |
-| DataMaskingForAIRules.checkFR133_3 | Apply requirement FR-133.3 inside the operations that call it | AccessGuard.canActivate, AuditWriter.write |
-| DataMaskingForAIRules.checkFR133_4 | Apply requirement FR-133.4 inside the operations that call it | AccessGuard.canActivate, AuditWriter.write |
+| AiMaskingService.guard | Same model when it is not external; else read the data types of the tenant; mask the question and the passages with one map; write the record (numbers only); call the model; restore the answer; translate the sources back to the original text | RedactionTypesRepository.list, AuditWriter.write, detection (US-RDX01-001) |
 
 ```mermaid
 sequenceDiagram
@@ -452,3 +450,13 @@ Story US-RDX01-004 built the signing of a document and the signing identities of
 | services/document-signing | Opens the key for the moment of signing, checks the result reads back, stores the new version, audit without the key | AC-RDX-18, AC-RDX-19, AC-SEC-RDX-04 |
 | services/signing-identities | Certificate and key that belong together, key sealed, at most 50 per tenant | AC-RDX-19, AC-SEC-RDX-02 |
 | repositories/signing-identities | Table signing_identities (name and fingerprint once per tenant) | AC-RDX-17 |
+
+### 6.5.1 Release R70, Sprint S179; 14 Dec 2026
+
+Story US-RDX01-005 built the masking rule for AI (no contract of its own).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| redaction/masking | Placeholders, restore, translation of positions back to the original text | AC-RDX-20, AC-RDX-21 |
+| services/ai-masking | Wraps a question model that is external; reads the types of the tenant; the record of numbers | AC-RDX-22, AC-RDX-23, AC-SEC-RDX-04 |
+| services/question-answering, collection-chat | Take the guard | AC-RDX-20 |

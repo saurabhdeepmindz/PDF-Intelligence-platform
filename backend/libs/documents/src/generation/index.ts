@@ -56,6 +56,9 @@ export { InMemoryTrustedAuthorities } from '../testing/in-memory-trusted-authori
 export { verifySignatures } from '../signatures/verify-signatures';
 export type { SignatureResult, SignatureStatus } from '../signatures/verify-signatures';
 export { findSignatures } from '../signatures/pdf-signatures';
+export { AiMaskingService } from '../services/ai-masking.service';
+export { MaskSession, toOriginal } from '../redaction/masking';
+export type { MaskSpan, Masked } from '../redaction/masking';
 export { SigningIdentitiesService, MAX_IDENTITIES } from '../services/signing-identities.service';
 export { DocumentSigningService } from '../services/document-signing.service';
 export type { SignedAnswer } from '../services/document-signing.service';

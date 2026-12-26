@@ -28,6 +28,7 @@ import type { BoundingBox } from '../extraction/content-model';
 import { NOT_TIED, tally, tied } from '../insights/grounding';
 import type { Grounding } from '../insights/grounding';
 import type { QuestionModelPort, QuestionPassage } from '../insights/question-model';
+import type { AiMaskingService } from './ai-masking.service';
 import { questionRequest } from '../insights/question-request';
 import { refusing } from './content-refusal';
 import type { LayoutAnalysisService } from './layout-analysis.service';
@@ -59,6 +60,7 @@ export class QuestionAnsweringService {
     private readonly layout: Pick<LayoutAnalysisService, 'getContentLayout'>,
     private readonly structure: Pick<StructuredOutputService, 'getContentStructure'>,
     private readonly audit: AuditPort,
+    private readonly masking?: Pick<AiMaskingService, 'guard'>,
   ) {}
 
   /** @contract API-CNT-12 @ac AC-INS-19, AC-INS-20, AC-INS-21, AC-INS-22, AC-INS-23 */
@@ -76,7 +78,7 @@ export class QuestionAnsweringService {
       if (passages.length === 0) result = none(NOT_THERE, 'there is no readable text in the document');
       else {
         try {
-          const r = await this.model.answer({ question: q.question, language: q.language, passages });
+          const r = await (this.masking ? this.masking.guard(this.model, caller, 'ask_document') : this.model).answer({ question: q.question, language: q.language, passages });
           const sources = r.evidence.flatMap((e): Source[] => { const w = where.get(e.passageId); return w && tied(w.b.text, e.start, e.end, e.text) ? [{ page: w.b.page, sectionId: w.section, blockId: w.b.blockId, bbox: w.b.bbox, start: e.start, end: e.end, text: e.text }] : []; });
           const confidence = Math.max(0, Math.min(1, Math.round(r.confidence * 100) / 100));
           result = r.answered && r.answer.trim() && sources.length > 0   // only from the document: an answer with no source is not an answer

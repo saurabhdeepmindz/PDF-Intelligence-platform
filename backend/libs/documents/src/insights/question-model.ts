@@ -30,7 +30,7 @@ export interface Evidence { passageId: string; text: string; start: number; end:
 /** An answer only from the document: with no evidence there is no answer. Confidence is from 0 to 1. */
 export interface QuestionReading { answered: boolean; answer: string; evidence: Evidence[]; confidence: number }
 /** The model behind the gateway. Anything that answers this question can stand in, including a model installed offline. */
-export interface QuestionModelPort { readonly id: string; answer(input: QuestionInput): Promise<QuestionReading> }
+export interface QuestionModelPort { readonly id: string; /** True when the model runs outside the platform: its input is then masked (EPIC-RDX-01). */ readonly external?: boolean; answer(input: QuestionInput): Promise<QuestionReading> }
 
 const STOP = new Set('what which who whom whose when where why how is are was were the an of in on to for and or does do did this that these those with by from at be been it its as about document text say says said mention mentions tell please there any have has had can will shall would should could are not than then also into over under between'.split(' '));
 const stem = (w: string): string => (w.length > 4 && w.endsWith('es') ? w.slice(0, -2) : w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w);

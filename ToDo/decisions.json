@@ -4900,6 +4900,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-351",
+   "kind": "decision",
+   "title": "S179 = US-RDX01-005: masking is a rule inside the operations that call a model, applied when the model says it is external; only asking a document and asking a collection are wrapped so far; all Suggested",
+   "detail": "KCHSL to say which outside models it wants, so the other operations can take the guard",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "RDX",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

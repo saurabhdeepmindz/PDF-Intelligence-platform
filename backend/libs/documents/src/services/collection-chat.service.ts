@@ -31,6 +31,7 @@ import { queryTerms } from '../search/fulltext';
 import { NOT_TIED, tally, tied } from '../insights/grounding';
 import type { Grounding } from '../insights/grounding';
 import type { QuestionModelPort } from '../insights/question-model';
+import type { AiMaskingService } from './ai-masking.service';
 import { refusing } from './content-refusal';
 import type { FullTextSearchService, Indexed } from './full-text-search.service';
 
@@ -64,7 +65,7 @@ function searchedAs(question: string, history: readonly Turn[]): { text: string;
  * @owasp   A09 AC-SEC-SRC-04
  */
 export class CollectionChatService {
-  constructor(private readonly search: Pick<FullTextSearchService, 'retrieve'>, private readonly model: QuestionModelPort, private readonly audit: AuditPort) {}
+  constructor(private readonly search: Pick<FullTextSearchService, 'retrieve'>, private readonly model: QuestionModelPort, private readonly audit: AuditPort, private readonly masking?: Pick<AiMaskingService, 'guard'>) {}
 
   /** @contract API-SRC-02 @ac AC-SRC-20, AC-SRC-21, AC-SRC-22, AC-SRC-23, AC-SRC-24 */
   async askCollection(caller: Caller, input: unknown): Promise<CollectionAnswer> {
@@ -82,7 +83,7 @@ export class CollectionChatService {
       if (top.length === 0) result = none(null);
       else {
         try {
-          const r = await this.model.answer({ question: as.text, language: q.language, passages: top.map(({ p }) => ({ id: `${p.documentId}|${p.blockId}`, page: p.page, text: p.text })) });
+          const r = await (this.masking ? this.masking.guard(this.model, caller, 'ask_collection') : this.model).answer({ question: as.text, language: q.language, passages: top.map(({ p }) => ({ id: `${p.documentId}|${p.blockId}`, page: p.page, text: p.text })) });
           const sources = r.evidence.flatMap((e): CitedSource[] => {
             const p = where.get(e.passageId);
             const d = p ? found.meta.get(p.documentId) : undefined;
