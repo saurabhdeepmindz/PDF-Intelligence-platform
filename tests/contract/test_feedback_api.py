@@ -239,3 +239,69 @@ def test_TC_FBK01_008_S01_other_tenants_bad_filters_cursors_and_callers_are_refu
     assert_error(api.as_admin("GET", FB), 403, "PERMISSION_DENIED")
     assert_error(api.as_admin("GET", f"{FB}/{ids[0]}"), 403, "PERMISSION_DENIED")
     assert len([e for e in events(api, a) if e["action"] == "feedback.refused"]) >= 11
+
+
+# ---- US-FBK01-005: replies to feedback (API-FBK-04, API-FBK-11); AC-FBK-14 to AC-FBK-18
+
+
+def reply(api, t, fid, body):
+    return api.as_tenant(t, "POST", f"{FB}/{fid}/replies", body)
+
+
+def test_TC_FBK01_005_C01_an_administrator_replies_and_the_reply_carries_the_context_of_the_feedback(api):
+    t = api.make_tenant()["id"]
+    d, sections = policy(api, t)
+    sec = sections[0]["section_id"]
+    fid = leave(api, t, {"document_id": d, "body": "Unclear fee", "anchor": {"section_id": sec}}).json()["data"]["id"]
+    r = reply(api, t, fid, {"body": " We will clarify. "})
+    assert r.status_code == 201
+    data = r.json()["data"]
+    assert data["body"] == "We will clarify." and data["feedback_id"] == fid and data["document_id"] == d and data["version"] == 1
+    assert data["anchor"]["section_id"] == sec and data["edited"] is False and data["edited_at"] is None and data["author_id"]
+    assert [e for e in events(api, t) if e["action"] == "feedback.reply.created"]
+    assert json.dumps(events(api, t)).count("We will clarify") == 0
+
+
+def test_TC_FBK01_005_C02_the_thread_is_read_in_order_with_the_feedback(api):
+    t = api.make_tenant()["id"]
+    d, _ = policy(api, t)
+    fid = leave(api, t, {"document_id": d, "body": "Question"}).json()["data"]["id"]
+    other = leave(api, t, {"document_id": d, "body": "Other"}).json()["data"]["id"]
+    for text in ("one", "two", "three"):
+        assert reply(api, t, fid, {"body": text}).status_code == 201
+    one = api.as_tenant(t, "GET", f"{FB}/{fid}").json()["data"]
+    assert [x["body"] for x in one["replies"]] == ["one", "two", "three"] and one["body"] == "Question"
+    assert api.as_tenant(t, "GET", f"{FB}/{other}").json()["data"]["replies"] == []
+
+
+def test_TC_FBK01_005_C03_a_reply_can_be_edited_inside_the_window_and_then_shows_it_was_edited(api):
+    t = api.make_tenant()["id"]
+    d, _ = policy(api, t)
+    fid = leave(api, t, {"document_id": d, "body": "Question"}).json()["data"]["id"]
+    rid = reply(api, t, fid, {"body": "first"}).json()["data"]["id"]
+    r = api.as_tenant(t, "PUT", f"{FB}/{fid}/replies/{rid}", {"body": "better"})
+    assert r.status_code == 200 and r.json()["data"]["body"] == "better" and r.json()["data"]["edited"] is True and r.json()["data"]["edited_at"]
+    shown = api.as_tenant(t, "GET", f"{FB}/{fid}").json()["data"]["replies"]
+    assert [(x["body"], x["edited"]) for x in shown] == [("better", True)]
+    assert [e for e in events(api, t) if e["action"] == "feedback.reply.edited"]
+
+
+def test_TC_FBK01_005_S01_other_tenants_bad_bodies_unknown_threads_and_callers_are_refused(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    d, _ = policy(api, a)
+    fid = leave(api, a, {"document_id": d, "body": "Question"}).json()["data"]["id"]
+    rid = reply(api, a, fid, {"body": "first"}).json()["data"]["id"]
+    assert_error(reply(api, b, fid, {"body": "x"}), 404, "NOT_FOUND")
+    assert_error(api.as_tenant(b, "PUT", f"{FB}/{fid}/replies/{rid}", {"body": "x"}), 404, "NOT_FOUND")
+    for bad in ("x", UNKNOWN_ID):
+        assert_error(reply(api, a, bad, {"body": "x"}), 404, "NOT_FOUND")
+        assert_error(api.as_tenant(a, "PUT", f"{FB}/{fid}/replies/{bad}", {"body": "x"}), 404, "NOT_FOUND")
+    for body in ({"body": ""}, {"body": "   "}, {"body": "x" * 4001}, {"body": "a\u0000b"}, {}, {"body": 5}, {"body": "x", "author_id": "u"}, [], "x"):
+        assert_error(reply(api, a, fid, body), 422, "VALIDATION_FAILED")
+        assert_error(api.as_tenant(a, "PUT", f"{FB}/{fid}/replies/{rid}", body), 422, "VALIDATION_FAILED")
+    assert reply(api, a, fid, {"body": "x" * 4000}).status_code == 201
+    assert requests.post(f"{api.base}{FB}/{fid}/replies", json={"body": "x"}, timeout=30).status_code == 401
+    assert requests.put(f"{api.base}{FB}/{fid}/replies/{rid}", json={"body": "x"}, timeout=30).status_code == 401
+    assert_error(api.as_admin("POST", f"{FB}/{fid}/replies", {"body": "x"}), 403, "PERMISSION_DENIED")
+    assert_error(api.as_admin("PUT", f"{FB}/{fid}/replies/{rid}", {"body": "x"}), 403, "PERMISSION_DENIED")
+    assert [e for e in events(api, b) if e["action"] == "feedback.reply.created"] == []

@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 238 rows (99 pending, 139 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 239 rows (99 pending, 140 suggested).
 
 ## Design decisions
 
@@ -199,6 +199,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-353 | {blue}S182 = US-FBK01-003: at most 50 feedback types per tenant; types are retired, never deleted; new rights feedback:read, feedback:write, feedback:manage (Tenant Admin and Reviewer manage; Viewer, Contributor and Publisher read and write){/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-354 | {blue}S183 = US-FBK01-002: at most 4000 characters of feedback and 2000 of selected text; an end user may leave feedback only on a published document{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-355 | {blue}S184 = US-FBK01-008: managers see all feedback of the tenant, other readers only their own; 50 items a page, at most 100{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-356 | {blue}S185 = US-FBK01-005: the roles that manage feedback and the author of the feedback may reply; 4000 characters; a reply can be changed for 15 minutes; the notice to the author is recorded in the audit trail until the notification module exists{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

@@ -66,7 +66,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | US-FBK01-002 | `feedback_items`, `feedback_types`; the documents of the tenant | `feedback_items` | Every row carries the tenant identifier; the place, the version and the author are written once and never changed |
 | US-FBK01-003 | `feedback_types` | `feedback_types` | Every row carries the tenant identifier; a type is retired, never deleted |
 | US-FBK01-004 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
-| US-FBK01-005 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
+| US-FBK01-005 | `feedback_items`, `feedback_replies` | `feedback_replies` | Every row carries the tenant identifier; the author and the time of a reply are written once and never changed |
 | US-FBK01-006 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
 | US-FBK01-007 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
 | US-FBK01-008 | `feedback_items` | none (an audit entry when refused) | Every query carries the tenant identifier; the cursor holds only a time and an identifier |
@@ -210,18 +210,20 @@ sequenceDiagram
 
 ### 6.5 US-FBK01-005 - Threaded replies: server rules (Backend)
 
-Contracts: owns API-FBK-04; uses none. Screens: none.
+Contracts: owns API-FBK-04, API-FBK-11; uses API-FBK-03. Screens: none. Built at S185: an administrator (or the person who left the feedback) replies to a piece of feedback; replies keep their order and show the document, version and place of the feedback; the author of the feedback is told when someone else replies (recorded in the audit trail until the notification module exists); the author of a reply can change it for 15 minutes and the reply then shows it was edited. One piece of feedback is read with its replies (API-FBK-03).
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
-| backend/apps/platform-api/src/controllers/feedback/threaded-replies.controller.ts | `ThreadedRepliesController`: createFeedbackReply() | US-FBK01-005 | API-FBK-04 | ST-FBK01-005-BE-01 |
-| backend/libs/feedback/src/services/threaded-replies.service.ts | `ThreadedRepliesService`: createFeedbackReply() | US-FBK01-005 | API-FBK-04 | ST-FBK01-005-BE-02 |
-| backend/libs/feedback/src/repositories/threaded-replies/contract.ts, database.ts, index.ts | `ThreadedRepliesRepository`: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5) | US-FBK01-005 | - | ST-FBK01-005-BE-03 |
-| backend/apps/platform-api/src/dtos/feedback/threaded-replies.dto.ts | `ThreadedRepliesDto`: one request and one response shape per contract | US-FBK01-005 | API-FBK-04 | ST-FBK01-005-BE-04 |
+| backend/apps/platform-api/src/controllers/feedback/threaded-replies.controller.ts | `ThreadedRepliesController`: createFeedbackReply(), editFeedbackReply() | US-FBK01-005 | API-FBK-04, API-FBK-11 | ST-FBK01-005-BE-01 |
+| backend/libs/feedback/src/services/threaded-replies.service.ts | `ThreadedRepliesService`: createFeedbackReply(), editFeedbackReply() (role, thread, text, store, notice to the author, audit) | US-FBK01-005 | API-FBK-04, API-FBK-11 | ST-FBK01-005-BE-02 |
+| backend/libs/feedback/src/repositories/feedback-replies/contract.ts, database.ts, index.ts | `FeedbackRepliesRepository`: insert(), find(), list(), edit() (the only code that touches PostgreSQL, rule B5) | US-FBK01-005 | - | ST-FBK01-005-BE-03 |
+| backend/apps/platform-api/src/dtos/feedback/threaded-replies.dto.ts | `ThreadedRepliesDto`: reply(), toReply() | US-FBK01-005 | API-FBK-04, API-FBK-11 | ST-FBK01-005-BE-04 |
+| backend/libs/feedback/src/reply-model.ts | `replyRequest()`, `mayReply()`, `mayEdit()`: the decision of each rule, no I/O | US-FBK01-005 | API-FBK-04, API-FBK-11 | ST-FBK01-005-BE-05 |
 
 | Method | Steps (control steps named) | Depends on |
 |---|---|---|
-| ThreadedRepliesService.createFeedbackReply | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, ThreadedRepliesRepository.save, AuditWriter.write |
+| ThreadedRepliesService.createFeedbackReply | Guard checks role and tenant; read the feedback of the tenant that the caller may reply to; validate the text; keep the reply; tell the author of the feedback when someone else replies; write the audit entry (numbers only) | AccessGuard.canActivate, FeedbackItemsRepository.find, FeedbackRepliesRepository.insert, AuditWriter.write |
+| ThreadedRepliesService.editFeedbackReply | Guard checks role and tenant; read the feedback and the reply; validate the text; check the caller is the author and the window is open; change the reply and mark it as edited; write the audit entry | AccessGuard.canActivate, FeedbackRepliesRepository.find, FeedbackRepliesRepository.edit, AuditWriter.write |
 
 ```mermaid
 sequenceDiagram
@@ -504,6 +506,7 @@ sequenceDiagram
 | API-FBK-08 | createFeedbackType | POST /api/v1/feedback-types | US-FBK01-003 | consuming applications and SDK |
 | API-FBK-09 | listFeedbackTypes | GET /api/v1/feedback-types | US-FBK01-003 | consuming applications and SDK |
 | API-FBK-10 | updateFeedbackType | PUT /api/v1/feedback-types/{type_id} | US-FBK01-003 | consuming applications and SDK |
+| API-FBK-11 | editFeedbackReply | PUT /api/v1/feedback/{feedback_id}/replies/{reply_id} | US-FBK01-005 | consuming applications and SDK |
 
 ## 7a. Security controls (OWASP control table)
 
@@ -627,3 +630,13 @@ Story US-FBK01-008 built reading feedback (API-FBK-02, API-FBK-03 in detail, no 
 | list-model | Filters, dates, page size, cursor and who may read | AC-FBK-27 |
 | services/admin-feedback-console | The list with counts per section, one item, audit of refusals | AC-FBK-27 |
 | repositories/feedback-items | list() and countBySection() | AC-FBK-27 |
+
+### 6.5.1 Release R71, Sprint S185; 14 Dec 2026
+
+Story US-FBK01-005 built replies (API-FBK-04 in detail, API-FBK-11 new, one new table).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| reply-model | The text, who may reply, the window of editing | AC-FBK-14, AC-FBK-18 |
+| services/threaded-replies | Reply, notice to the author, edit, audit | AC-FBK-14, AC-FBK-15, AC-FBK-16, AC-FBK-17, AC-FBK-18 |
+| repositories/feedback-replies | Table feedback_replies | AC-FBK-15 |

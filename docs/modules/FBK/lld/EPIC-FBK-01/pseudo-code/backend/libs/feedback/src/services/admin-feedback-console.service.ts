@@ -26,7 +26,9 @@ import type { AuditPort, Caller } from '@pdf/tenancy';
 import { listQuery, mayRead, writeCursor } from '../list-model';
 import { MANAGER_ROLES, refuse, UUID, WRITER_ROLES } from '../problem';
 import type { FeedbackItemRow, FeedbackItemsRepository, SectionCount } from '../repositories/feedback-items';
+import type { FeedbackRepliesRepository, FeedbackReplyRow } from '../repositories/feedback-replies';
 
+export interface FeedbackThread { item: FeedbackItemRow; replies: FeedbackReplyRow[] }
 export interface FeedbackPage { items: FeedbackItemRow[]; nextCursor: string | null; bySection: SectionCount[] }
 
 /**
@@ -44,7 +46,7 @@ export interface FeedbackPage { items: FeedbackItemRow[]; nextCursor: string | n
  * @owasp   A09 AC-SEC-TADM-25-04
  */
 export class AdminFeedbackConsoleService {
-  constructor(private readonly items: FeedbackItemsRepository, private readonly audit: AuditPort) {}
+  constructor(private readonly items: FeedbackItemsRepository, private readonly replies: FeedbackRepliesRepository, private readonly audit: AuditPort) {}
 
   /** @contract API-FBK-02 @ac AC-FBK-27 */
   async listFeedback(caller: Caller, query: unknown): Promise<FeedbackPage> {
@@ -59,12 +61,12 @@ export class AdminFeedbackConsoleService {
   }
 
   /** @contract API-FBK-03 @ac AC-FBK-27 */
-  async getFeedback(caller: Caller, params: unknown): Promise<FeedbackItemRow> {
+  async getFeedback(caller: Caller, params: unknown): Promise<FeedbackThread> {
     if (!WRITER_ROLES.has(caller.role)) throw new Error('FORBIDDEN');
     const id = (params as { feedback_id?: unknown } | null)?.feedback_id;
     const row = typeof id === 'string' && UUID.test(id) ? await this.items.find(caller.tenantId, id.toLowerCase()) : undefined;
     if (!row || !mayRead(caller.role, caller.userId, row)) { await this.refusal(caller, 'NOT_FOUND'); throw new Error('NOT_FOUND'); }
-    return row;
+    return { item: row, replies: await this.replies.list(caller.tenantId, row.id) };
   }
 
   private async refusal(caller: Caller, code: string): Promise<void> {

@@ -326,19 +326,13 @@
      "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
     ],
     [
-     "Idempotency-Key",
-     "string (header)",
-     "No",
-     "A repeat of the same write with the same key returns the first result (FR-151)."
-    ],
-    [
      "body",
-     "object",
+     "string",
      "Yes",
-     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+     "1 to 4000 characters."
     ]
    ],
-   "response": "201 Created. Body: the standard envelope with data and meta.",
+   "response": "201 Created. Body: the standard envelope with data (the reply).",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -365,7 +359,8 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R1."
+   "notes": "Detail of the contract written at S185 (release R2). {blue}Suggested: replies of at most 4000 characters; KCHSL to confirm.{/blue}",
+   "internal": true
   },
   {
    "id": "API-FBK-05",
@@ -1140,21 +1135,19 @@
    "actor": "Tenant administrator",
    "trigger": "A screen or a consuming application calls the operations of Threaded replies.",
    "flow": [
-    "POST /api/v1/feedback/{feedback_id}/replies: Reply to feedback (API-FBK-04)."
+    "POST /api/v1/feedback/{feedback_id}/replies: Reply to feedback (API-FBK-04).",
+    "PUT /api/v1/feedback/{feedback_id}/replies/{reply_id}: Change a reply inside the window (API-FBK-11).",
+    "GET /api/v1/feedback/{feedback_id}: the thread in order (API-FBK-03)."
    ],
    "alt": [
-    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
-    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
-    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
-    "The feedback window is closed, so the platform asks the reader to wait for the next window.",
-    "The answer is not enough, so the reader replies and the status goes back to open."
+    "The feedback does not exist for the tenant or the caller may not reply to it: the server answers 404.",
+    "The reply is empty, too long or has a field outside the contract: the server answers 422 naming the field.",
+    "The reply is changed after the window or by someone other than its author: the server answers 403."
    ],
    "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
    "fields": [],
    "entities": [
-    "`feedback_items` (HLD data dictionary)",
-    "`feedback_replies` (HLD data dictionary)",
-    "`annotations` (HLD data dictionary)"
+    "The replies of a tenant (table feedback_replies)"
    ],
    "rules": [
     "The platform must let administrators and permitted users reply to a feedback item (FB-04).",

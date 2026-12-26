@@ -27,9 +27,7 @@ Status pseudo. Written 11 Dec 2026 from `LLD-EPIC-FBK-01-feedback-and-collaborat
 | backend/libs/feedback/src/policies/context-linkage.policy.ts | ContextLinkagePolicy | US-FBK01-004 | ST-FBK01-004-BE-02 |
 | backend/apps/platform-api/src/controllers/feedback/threaded-replies.controller.ts | ThreadedRepliesController | US-FBK01-005 | ST-FBK01-005-BE-01 |
 | backend/libs/feedback/src/services/threaded-replies.service.ts | ThreadedRepliesService | US-FBK01-005 | ST-FBK01-005-BE-02 |
-| backend/libs/feedback/src/repositories/threaded-replies/contract.ts | ThreadedRepliesRepository | US-FBK01-005 | ST-FBK01-005-BE-03 |
-| backend/libs/feedback/src/repositories/threaded-replies/database.ts | ThreadedRepliesRepository | US-FBK01-005 | ST-FBK01-005-BE-03 |
-| backend/libs/feedback/src/repositories/threaded-replies/index.ts | barrel | US-FBK01-005 | ST-FBK01-005-BE-03 |
+| backend/libs/feedback/src/reply-model.ts | ReplyModel | US-FBK01-005 | ST-FBK01-005-BE-05 |
 | backend/apps/platform-api/src/dtos/feedback/threaded-replies.dto.ts | ThreadedRepliesDto | US-FBK01-005 | ST-FBK01-005-BE-04 |
 | backend/apps/platform-api/src/controllers/feedback/status-workflow.controller.ts | StatusWorkflowController | US-FBK01-006 | ST-FBK01-006-BE-01 |
 | backend/libs/feedback/src/services/status-workflow.service.ts | StatusWorkflowService | US-FBK01-006 | ST-FBK01-006-BE-02 |

@@ -4970,6 +4970,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-356",
+   "kind": "decision",
+   "title": "S185 = US-FBK01-005: the roles that manage feedback and the author of the feedback may reply; 4000 characters; a reply can be changed for 15 minutes; the notice to the author is recorded in the audit trail until the notification module exists",
+   "detail": "KCHSL to confirm who may reply, the limits and the window",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FBK",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

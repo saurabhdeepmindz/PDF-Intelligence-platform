@@ -10021,17 +10021,16 @@
           "Feedback"
         ],
         "summary": "Reply to feedback",
-        "description": "In plain words: reply to feedback. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "In plain words: reply to feedback. THREADED REPLIES (S185): body {body}: 1 to 4000 characters (control characters other than line break and tab are refused); any other field is 422 naming it. feedback_id must be feedback of the tenant of the caller that the caller may reply to (the roles that manage feedback, and the person who wrote it); any other value is 404. Answers 201 with the reply {id, feedback_id, document_id, version, body, author_id, created_at, edited, edited_at, anchor {kind, section_id, block_id}}: the context of the feedback is shown with every reply. When the replier is not the author of the feedback, the author is told: until the notification module exists the notice is recorded in the audit trail (feedback.author_notified). The right feedback:write is needed.",
         "x-contract-id": "API-FBK-04",
         "x-frd": [
           "FR-109"
         ],
         "x-status": "draft",
         "x-release": "R1",
-        "x-screens": [
-          "WF-25"
-        ],
         "x-actors": [
+          "A1",
+          "A2",
           "A4",
           "A5",
           "A6"
@@ -10077,6 +10076,30 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "x-screens": [
+          "WF-25"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "body"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  }
+                }
+              }
+            }
           }
         }
       }

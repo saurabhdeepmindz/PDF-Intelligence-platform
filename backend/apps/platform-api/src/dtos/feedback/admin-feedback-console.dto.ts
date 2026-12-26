@@ -22,14 +22,15 @@
  */
 
 
-import type { FeedbackPage, FeedbackItemRow } from '@pdf/feedback';
+import type { FeedbackPage, FeedbackThread } from '@pdf/feedback';
 import { AnchoredFeedbackDto } from './anchored-feedback.dto';
+import { ThreadedRepliesDto } from './threaded-replies.dto';
 
 export const AdminFeedbackConsoleDto = {
   toPage(p: FeedbackPage): Record<string, unknown> {
     return { data: p.items.map((r) => AnchoredFeedbackDto.toItem(r)), meta: { next_cursor: p.nextCursor, by_section: p.bySection.map((s) => ({ document_id: s.documentId, section_id: s.sectionId, count: s.count })) } };
   },
-  toOne(r: FeedbackItemRow): Record<string, unknown> {
-    return { ...AnchoredFeedbackDto.toItem(r), replies: [] };
+  toOne(t: FeedbackThread): Record<string, unknown> {
+    return { ...AnchoredFeedbackDto.toItem(t.item), replies: t.replies.map((r) => ThreadedRepliesDto.reply(r, t.item)) };
   },
 };

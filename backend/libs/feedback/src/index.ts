@@ -24,7 +24,13 @@ export type { FeedbackItemRow, FeedbackItemsRepository } from './repositories/fe
 export { InMemoryFeedbackItems } from './testing/in-memory-feedback-items';
 export { MAX_BODY, MAX_QUOTE } from './feedback-model';
 export { AdminFeedbackConsoleService } from './services/admin-feedback-console.service';
-export type { FeedbackPage } from './services/admin-feedback-console.service';
+export type { FeedbackPage, FeedbackThread } from './services/admin-feedback-console.service';
 export type { ItemFilter, SectionCount } from './repositories/feedback-items';
 export { DEFAULT_LIMIT, MAX_LIMIT } from './list-model';
+export { ThreadedRepliesService } from './services/threaded-replies.service';
+export type { ReplyResult } from './services/threaded-replies.service';
+export { PrismaFeedbackRepliesRepository } from './repositories/feedback-replies';
+export type { FeedbackReplyRow, FeedbackRepliesRepository } from './repositories/feedback-replies';
+export { InMemoryFeedbackReplies } from './testing/in-memory-feedback-replies';
+export { EDIT_WINDOW_MS, MAX_REPLY } from './reply-model';
 export { ADMIN_ROLES, MANAGER_ROLES, WRITER_ROLES } from './problem';

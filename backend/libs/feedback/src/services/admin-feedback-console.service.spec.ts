@@ -24,6 +24,7 @@
 
 import { randomUUID } from 'node:crypto';
 import { InMemoryFeedbackItems } from '../testing/in-memory-feedback-items';
+import { InMemoryFeedbackReplies } from '../testing/in-memory-feedback-replies';
 import type { FeedbackItemRow } from '../repositories/feedback-items';
 import { AdminFeedbackConsoleService } from './admin-feedback-console.service';
 
@@ -40,7 +41,8 @@ async function build(rows: FeedbackItemRow[]) {
   const repo = new InMemoryFeedbackItems();
   for (const r of rows) await repo.insert(r);
   const audit: Array<Record<string, unknown>> = [];
-  return { audit, service: new AdminFeedbackConsoleService(repo, { write: async (e) => { audit.push(e as unknown as Record<string, unknown>); } }) };
+  const replies = new InMemoryFeedbackReplies();
+  return { audit, replies, service: new AdminFeedbackConsoleService(repo, replies, { write: async (e) => { audit.push(e as unknown as Record<string, unknown>); } }) };
 }
 const world = () => [item({ sectionId: 's1' }), item({ sectionId: 's1' }), item({ sectionId: 's2', typeKey: 'question', status: 'reviewed', authorId: 'u9' }), item({ documentId: D2, sectionId: null, anchorKind: 'document' }), item({ tenantId: T2 })];
 
@@ -86,12 +88,20 @@ describe('AdminFeedbackConsoleService', () => {
   it('gives one piece of feedback, and nothing of another tenant, of another author for an end user or for a bad identifier', async () => {
     const rows = world();
     const { service, audit } = await build(rows);
-    expect((await service.getFeedback(admin, { feedback_id: rows[0].id })).id).toBe(rows[0].id);
+    expect((await service.getFeedback(admin, { feedback_id: rows[0].id })).item.id).toBe(rows[0].id);
     await expect(service.getFeedback(admin, { feedback_id: rows[4].id })).rejects.toThrow('NOT_FOUND');
     await expect(service.getFeedback(reader, { feedback_id: rows[0].id })).rejects.toThrow('NOT_FOUND');
-    expect((await service.getFeedback(reader, { feedback_id: rows[2].id })).authorId).toBe('u9');
+    expect((await service.getFeedback(reader, { feedback_id: rows[2].id })).item.authorId).toBe('u9');
     for (const bad of [undefined, 5, 'x', '../etc']) await expect(service.getFeedback(admin, { feedback_id: bad })).rejects.toThrow('NOT_FOUND');
     expect(audit.filter((a) => (a.detail as { code: string }).code === 'NOT_FOUND')).toHaveLength(6);
+  });
+  it('gives the replies of the thread in order with the feedback', async () => {
+    const rows = world();
+    const { service, replies } = await build(rows);
+    await replies.insert({ id: randomUUID(), tenantId: T1, feedbackId: rows[0].id, authorId: 'u1', body: 'second', createdAt: new Date(Date.UTC(2026, 11, 3)), editedAt: null });
+    await replies.insert({ id: randomUUID(), tenantId: T1, feedbackId: rows[0].id, authorId: 'u1', body: 'first', createdAt: new Date(Date.UTC(2026, 11, 2)), editedAt: null });
+    expect((await service.getFeedback(admin, { feedback_id: rows[0].id })).replies.map((r) => r.body)).toEqual(['first', 'second']);
+    expect((await service.getFeedback(admin, { feedback_id: rows[1].id })).replies).toEqual([]);
   });
   it('refuses a bad filter naming the field, records it, and refuses roles outside feedback', async () => {
     const { service, audit } = await build(world());
