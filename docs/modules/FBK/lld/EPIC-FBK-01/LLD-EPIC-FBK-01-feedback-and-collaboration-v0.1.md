@@ -64,7 +64,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 |---|---|---|---|
 | US-FBK01-001 | none directly | none directly | Data comes through the contracts the screen uses |
 | US-FBK01-002 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
-| US-FBK01-003 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
+| US-FBK01-003 | `feedback_types` | `feedback_types` | Every row carries the tenant identifier; a type is retired, never deleted |
 | US-FBK01-004 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
 | US-FBK01-005 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
 | US-FBK01-006 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
@@ -148,19 +148,21 @@ sequenceDiagram
 
 ### 6.3 US-FBK01-003 - Feedback types: platform rules (Backend)
 
-Contracts: owns none; uses none. Screens: none.
+Contracts: owns API-FBK-08, API-FBK-09, API-FBK-10; uses none. Screens: none. Built at S182: a tenant starts with four types (Suggestion, Question, Concern, General Comment), adds its own with names in other languages, and retires a type instead of deleting it so that old feedback keeps its type. New feedback can use only a type in use; the list shows every type, retired ones marked, with the name in the language asked for. Roles: the tenant administrator sets types up; every feedback user reads them.
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
-| backend/libs/feedback/src/services/feedback-types.rules.ts | `FeedbackTypesRules`: one method per requirement of the story (see the steps table) | US-FBK01-003 | - | ST-FBK01-003-BE-01 |
-| backend/libs/feedback/src/policies/feedback-types.policy.ts | `FeedbackTypesPolicy`: the decision of each rule, no I/O | US-FBK01-003 | - | ST-FBK01-003-BE-02 |
+| backend/apps/platform-api/src/controllers/feedback/feedback-types.controller.ts | `FeedbackTypesController`: createFeedbackType(), listFeedbackTypes(), updateFeedbackType() | US-FBK01-003 | API-FBK-08, API-FBK-09, API-FBK-10 | ST-FBK01-003-BE-01 |
+| backend/libs/feedback/src/services/feedback-types.service.ts | `FeedbackTypesService`: create(), list(), update(), resolve(), defaultKey() (role, the four starting types, names in languages, retire, audit) | US-FBK01-003 | API-FBK-08, API-FBK-09, API-FBK-10 | ST-FBK01-003-BE-01 |
+| backend/libs/feedback/src/types-model.ts | `typeRequest()`, `typeChange()`, `DEFAULT_TYPES`: the decision of each rule, no I/O | US-FBK01-003 | API-FBK-08, API-FBK-10 | ST-FBK01-003-BE-02 |
+| backend/libs/feedback/src/repositories/feedback-types/contract.ts, database.ts, index.ts | `FeedbackTypesRepository`: list(), find(), findByKey(), seed(), insert(), update() (the only code that touches PostgreSQL, rule B5) | US-FBK01-003 | - | ST-FBK01-003-BE-03 |
+| backend/apps/platform-api/src/dtos/feedback/feedback-types.dto.ts | `FeedbackTypesDto`: toType() | US-FBK01-003 | API-FBK-08, API-FBK-09, API-FBK-10 | ST-FBK01-003-BE-04 |
 
 | Method | Steps (control steps named) | Depends on |
 |---|---|---|
-| FeedbackTypesRules.checkFR107_1 | Apply requirement FR-107.1 inside the operations that call it | AccessGuard.canActivate, AuditWriter.write |
-| FeedbackTypesRules.checkFR107_2 | Apply requirement FR-107.2 inside the operations that call it | AccessGuard.canActivate, AuditWriter.write |
-| FeedbackTypesRules.checkFR107_3 | Apply requirement FR-107.3 inside the operations that call it | AccessGuard.canActivate, AuditWriter.write |
-| FeedbackTypesRules.checkFR107_4 | Apply requirement FR-107.4 inside the operations that call it | AccessGuard.canActivate, AuditWriter.write |
+| FeedbackTypesService.create | Guard checks role and tenant; validate the type; give the tenant its four starting types if it has none; refuse a used key or more than 50; save; write the audit entry | AccessGuard.canActivate, FeedbackTypesRepository.insert, AuditWriter.write |
+| FeedbackTypesService.update | Guard checks role and tenant; find the type of the tenant; validate the change; refuse retiring the last type in use; save; write the audit entry | AccessGuard.canActivate, FeedbackTypesRepository.update, AuditWriter.write |
+| FeedbackTypesService.list | Guard checks role and tenant; give the starting types if none; show each type with its name in the language asked for | AccessGuard.canActivate, FeedbackTypesRepository.list |
 
 ```mermaid
 sequenceDiagram
@@ -496,6 +498,9 @@ sequenceDiagram
 | API-FBK-03 | getFeedback | GET /api/v1/feedback/{feedback_id} | US-FBK01-008 | US-FBK01-001 |
 | API-FBK-04 | createFeedbackReply | POST /api/v1/feedback/{feedback_id}/replies | US-FBK01-005 | US-FBK01-001 |
 | API-FBK-05 | setFeedbackStatus | PUT /api/v1/feedback/{feedback_id}/status | US-FBK01-006 | US-FBK01-001 |
+| API-FBK-08 | createFeedbackType | POST /api/v1/feedback-types | US-FBK01-003 | consuming applications and SDK |
+| API-FBK-09 | listFeedbackTypes | GET /api/v1/feedback-types | US-FBK01-003 | consuming applications and SDK |
+| API-FBK-10 | updateFeedbackType | PUT /api/v1/feedback-types/{type_id} | US-FBK01-003 | consuming applications and SDK |
 
 ## 7a. Security controls (OWASP control table)
 
@@ -590,3 +595,12 @@ The OWASP, negative-case and performance suites (letters O, N, F) are listed her
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 11 Dec 2026 | First draft generated from the epic, the stories and the contract draft; for review |
+### 6.3.1 Release R71, Sprint S182; 14 Dec 2026
+
+Story US-FBK01-003 built the feedback types (three new contracts, one new table, the library libs/feedback).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| types-model | The four starting types and the checks of a type and of a change | AC-FBK-06, AC-FBK-07, AC-FBK-09 |
+| services/feedback-types | Starting types, add, translate, retire, audit | AC-FBK-06, AC-FBK-07, AC-FBK-08, AC-FBK-09 |
+| repositories/feedback-types | Table feedback_types | AC-FBK-08 |

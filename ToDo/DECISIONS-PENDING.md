@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 235 rows (99 pending, 136 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 236 rows (99 pending, 137 suggested).
 
 ## Design decisions
 
@@ -196,6 +196,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-350 | {blue}S178 = US-RDX01-004: a tenant gives its signing certificate and key once (key sealed, never shown); signing is made in the request on the platform by a replaceable provider (only the built-in one is built); the signed file is a new version; all Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-351 | {blue}S179 = US-RDX01-005: masking is a rule inside the operations that call a model, applied when the model says it is external; only asking a document and asking a collection are wrapped so far; all Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-352 | {blue}S180 = US-RDX01-006: a data-subject request is carried out in the call over the newest 200 documents; correction and erasure write new versions and leave earlier versions and derived results; purpose limitation by the metadata purpose; 30 days to answer; all Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-353 | {blue}S182 = US-FBK01-003: at most 50 feedback types per tenant; types are retired, never deleted; new rights feedback:read, feedback:write, feedback:manage (Tenant Admin and Reviewer manage; Viewer, Contributor and Publisher read and write){/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

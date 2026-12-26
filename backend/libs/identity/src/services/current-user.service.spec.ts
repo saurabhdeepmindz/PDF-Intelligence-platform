@@ -28,13 +28,13 @@ describe('CurrentUserService', () => {
     const u = await repo.saveUser({ tenantId: T1, email: 'v@a.test', displayName: 'Vee', actorId: 'x' });
     await repo.inTransaction((tx) => repo.setUserRoles(tx, T1, u.id, [STANDARD_ROLES[4].id], 'x'));
     const me = await new CurrentUserService(repo).whoAmI({ userId: u.id, tenantId: T1, sessionId: 's', role: 'A4' });
-    expect(me).toMatchObject({ email: 'v@a.test', displayName: 'Vee', roles: [{ name: 'Viewer' }], rights: ['documents:read', 'search:read'] });
+    expect(me).toMatchObject({ email: 'v@a.test', displayName: 'Vee', roles: [{ name: 'Viewer' }], rights: ['documents:read', 'feedback:read', 'feedback:write', 'search:read'] });
   });
   it('a session with no user record is the Tenant Admin; a platform administrator has no tenant', async () => {
     const svc = new CurrentUserService(new InMemoryRbacRepository());
     const ta = await svc.whoAmI({ userId: 'unknown', tenantId: T1, sessionId: 's', role: 'A4' });
     expect(ta.roles.map((r) => r.name)).toEqual(['Tenant Admin']);
-    expect(ta.rights.length).toBe(15);
+    expect(ta.rights.length).toBe(18);
     expect(await svc.whoAmI({ userId: 'a', tenantId: 'platform', sessionId: 's', role: 'A3' })).toEqual({ userId: 'a', role: 'A3', roles: [], rights: [] });
   });
 });

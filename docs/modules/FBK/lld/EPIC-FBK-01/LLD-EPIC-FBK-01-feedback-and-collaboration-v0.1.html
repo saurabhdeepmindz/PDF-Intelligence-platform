@@ -1,4 +1,4 @@
-<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>LLD - EPIC-FBK-01</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>LLD EPIC-FBK-01 Feedback and collaboration</title><style>:root{--teal:#00646B;--bg:#f6f8f8;--ink:#1c2b2b;--line:#cfdede;--blue:#1F4FBF}
 *{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI',Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 header.top{background:var(--teal);color:#fff;padding:22px 24px}header.top h1{margin:0 0 4px;font-size:26px}header.top p{margin:0;opacity:.9}
 .wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
@@ -13,7 +13,7 @@ nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 1
 nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
-.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD - EPIC-FBK-01</h1><p>PDF Intelligence Platform</p><a class='btn' href='../../../lld-index.html'>Back</a></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-fbk01-001-feedback-console-screen-frontend'>6.1 US-FBK01-001 - Feedback Console screen (Frontend)</a></li><li><a href='#62-us-fbk01-002-anchored-feedback-server-rules-backend'>6.2 US-FBK01-002 - Anchored feedback: server rules (Backend)</a></li><li><a href='#63-us-fbk01-003-feedback-types-platform-rules-backend'>6.3 US-FBK01-003 - Feedback types: platform rules (Backend)</a></li><li><a href='#64-us-fbk01-004-context-linkage-platform-rules-backend'>6.4 US-FBK01-004 - Context linkage: platform rules (Backend)</a></li><li><a href='#65-us-fbk01-005-threaded-replies-server-rules-backend'>6.5 US-FBK01-005 - Threaded replies: server rules (Backend)</a></li><li><a href='#66-us-fbk01-006-status-workflow-server-rules-backend'>6.6 US-FBK01-006 - Status workflow: server rules (Backend)</a></li><li><a href='#67-us-fbk01-007-visibility-rules-platform-rules-backend'>6.7 US-FBK01-007 - Visibility rules: platform rules (Backend)</a></li><li><a href='#68-us-fbk01-008-admin-feedback-console-server-rules-backend'>6.8 US-FBK01-008 - Admin feedback console: server rules (Backend)</a></li><li><a href='#69-us-fbk01-009-feedback-windows-server-rules-backend'>6.9 US-FBK01-009 - Feedback windows: server rules (Backend)</a></li><li><a href='#610-us-fbk01-010-export-reports-server-rules-backend'>6.10 US-FBK01-010 - Export &amp; reports: server rules (Backend)</a></li><li><a href='#611-us-fbk01-011-assignments-slas-platform-rules-backend'>6.11 US-FBK01-011 - Assignments &amp; SLAs: platform rules (Backend)</a></li><li><a href='#612-us-fbk01-012-highlights-private-notes-platform-rules-backend'>6.12 US-FBK01-012 - Highlights &amp; private notes: platform rules (Backend)</a></li><li><a href='#613-us-fbk01-013-check-access-input-limits-and-audit-of-feedback-annotations-and-collaboration-end-to-end-integration'>6.13 US-FBK01-013 - Check access, input limits and audit of feedback, annotations and collaboration end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a></li></ul></nav><div class='wrap'><h1 id="lld-epic-fbk-01-feedback-annotations-and-collaboration">LLD - EPIC-FBK-01 Feedback, annotations and collaboration</h1>
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-FBK-01 Feedback and collaboration</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-fbk01-001-feedback-console-screen-frontend'>6.1 US-FBK01-001 - Feedback Console screen (Frontend)</a></li><li><a href='#62-us-fbk01-002-anchored-feedback-server-rules-backend'>6.2 US-FBK01-002 - Anchored feedback: server rules (Backend)</a></li><li><a href='#63-us-fbk01-003-feedback-types-platform-rules-backend'>6.3 US-FBK01-003 - Feedback types: platform rules (Backend)</a></li><li><a href='#64-us-fbk01-004-context-linkage-platform-rules-backend'>6.4 US-FBK01-004 - Context linkage: platform rules (Backend)</a></li><li><a href='#65-us-fbk01-005-threaded-replies-server-rules-backend'>6.5 US-FBK01-005 - Threaded replies: server rules (Backend)</a></li><li><a href='#66-us-fbk01-006-status-workflow-server-rules-backend'>6.6 US-FBK01-006 - Status workflow: server rules (Backend)</a></li><li><a href='#67-us-fbk01-007-visibility-rules-platform-rules-backend'>6.7 US-FBK01-007 - Visibility rules: platform rules (Backend)</a></li><li><a href='#68-us-fbk01-008-admin-feedback-console-server-rules-backend'>6.8 US-FBK01-008 - Admin feedback console: server rules (Backend)</a></li><li><a href='#69-us-fbk01-009-feedback-windows-server-rules-backend'>6.9 US-FBK01-009 - Feedback windows: server rules (Backend)</a></li><li><a href='#610-us-fbk01-010-export-reports-server-rules-backend'>6.10 US-FBK01-010 - Export &amp; reports: server rules (Backend)</a></li><li><a href='#611-us-fbk01-011-assignments-slas-platform-rules-backend'>6.11 US-FBK01-011 - Assignments &amp; SLAs: platform rules (Backend)</a></li><li><a href='#612-us-fbk01-012-highlights-private-notes-platform-rules-backend'>6.12 US-FBK01-012 - Highlights &amp; private notes: platform rules (Backend)</a></li><li><a href='#613-us-fbk01-013-check-access-input-limits-and-audit-of-feedback-annotations-and-collaboration-end-to-end-integration'>6.13 US-FBK01-013 - Check access, input limits and audit of feedback, annotations and collaboration end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a></li></ul></nav><div class='wrap'><h1 id="lld-epic-fbk-01-feedback-annotations-and-collaboration">LLD - EPIC-FBK-01 Feedback, annotations and collaboration</h1>
 <p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
 <h2 id="1-purpose-scope-and-status">1. Purpose, scope and status</h2>
 <p>This design turns the user stories of <strong>EPIC-FBK-01</strong> into classes, methods and files, so that sub-tasks can be written without a new design discussion. It does not repeat the stories or the contracts; it names them.</p>
@@ -174,9 +174,9 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>US-FBK01-003</td>
-<td><code>feedback_items</code>, <code>feedback_replies</code>, <code>annotations</code></td>
-<td><code>feedback_items</code>, <code>feedback_replies</code>, <code>annotations</code></td>
-<td>Every row carries the tenant identifier; changes in one transaction</td>
+<td><code>feedback_types</code></td>
+<td><code>feedback_types</code></td>
+<td>Every row carries the tenant identifier; a type is retired, never deleted</td>
 </tr>
 <tr>
 <td>US-FBK01-004</td>
@@ -401,7 +401,7 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
   K--&gt;&gt;C: envelope or standard error
 </pre>
 <h3 id="63-us-fbk01-003-feedback-types-platform-rules-backend">6.3 US-FBK01-003 - Feedback types: platform rules (Backend)</h3>
-<p>Contracts: owns none; uses none. Screens: none.</p>
+<p>Contracts: owns API-FBK-08, API-FBK-09, API-FBK-10; uses none. Screens: none. Built at S182: a tenant starts with four types (Suggestion, Question, Concern, General Comment), adds its own with names in other languages, and retires a type instead of deleting it so that old feedback keeps its type. New feedback can use only a type in use; the list shows every type, retired ones marked, with the name in the language asked for. Roles: the tenant administrator sets types up; every feedback user reads them.</p>
 <table>
 <thead>
 <tr>
@@ -414,18 +414,39 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </thead>
 <tbody>
 <tr>
-<td>backend/libs/feedback/src/services/feedback-types.rules.ts</td>
-<td><code>FeedbackTypesRules</code>: one method per requirement of the story (see the steps table)</td>
+<td>backend/apps/platform-api/src/controllers/feedback/feedback-types.controller.ts</td>
+<td><code>FeedbackTypesController</code>: createFeedbackType(), listFeedbackTypes(), updateFeedbackType()</td>
 <td>US-FBK01-003</td>
-<td>-</td>
+<td>API-FBK-08, API-FBK-09, API-FBK-10</td>
 <td>ST-FBK01-003-BE-01</td>
 </tr>
 <tr>
-<td>backend/libs/feedback/src/policies/feedback-types.policy.ts</td>
-<td><code>FeedbackTypesPolicy</code>: the decision of each rule, no I/O</td>
+<td>backend/libs/feedback/src/services/feedback-types.service.ts</td>
+<td><code>FeedbackTypesService</code>: create(), list(), update(), resolve(), defaultKey() (role, the four starting types, names in languages, retire, audit)</td>
+<td>US-FBK01-003</td>
+<td>API-FBK-08, API-FBK-09, API-FBK-10</td>
+<td>ST-FBK01-003-BE-01</td>
+</tr>
+<tr>
+<td>backend/libs/feedback/src/types-model.ts</td>
+<td><code>typeRequest()</code>, <code>typeChange()</code>, <code>DEFAULT_TYPES</code>: the decision of each rule, no I/O</td>
+<td>US-FBK01-003</td>
+<td>API-FBK-08, API-FBK-10</td>
+<td>ST-FBK01-003-BE-02</td>
+</tr>
+<tr>
+<td>backend/libs/feedback/src/repositories/feedback-types/contract.ts, database.ts, index.ts</td>
+<td><code>FeedbackTypesRepository</code>: list(), find(), findByKey(), seed(), insert(), update() (the only code that touches PostgreSQL, rule B5)</td>
 <td>US-FBK01-003</td>
 <td>-</td>
-<td>ST-FBK01-003-BE-02</td>
+<td>ST-FBK01-003-BE-03</td>
+</tr>
+<tr>
+<td>backend/apps/platform-api/src/dtos/feedback/feedback-types.dto.ts</td>
+<td><code>FeedbackTypesDto</code>: toType()</td>
+<td>US-FBK01-003</td>
+<td>API-FBK-08, API-FBK-09, API-FBK-10</td>
+<td>ST-FBK01-003-BE-04</td>
 </tr>
 </tbody>
 </table>
@@ -439,24 +460,19 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </thead>
 <tbody>
 <tr>
-<td>FeedbackTypesRules.checkFR107_1</td>
-<td>Apply requirement FR-107.1 inside the operations that call it</td>
-<td>AccessGuard.canActivate, AuditWriter.write</td>
+<td>FeedbackTypesService.create</td>
+<td>Guard checks role and tenant; validate the type; give the tenant its four starting types if it has none; refuse a used key or more than 50; save; write the audit entry</td>
+<td>AccessGuard.canActivate, FeedbackTypesRepository.insert, AuditWriter.write</td>
 </tr>
 <tr>
-<td>FeedbackTypesRules.checkFR107_2</td>
-<td>Apply requirement FR-107.2 inside the operations that call it</td>
-<td>AccessGuard.canActivate, AuditWriter.write</td>
+<td>FeedbackTypesService.update</td>
+<td>Guard checks role and tenant; find the type of the tenant; validate the change; refuse retiring the last type in use; save; write the audit entry</td>
+<td>AccessGuard.canActivate, FeedbackTypesRepository.update, AuditWriter.write</td>
 </tr>
 <tr>
-<td>FeedbackTypesRules.checkFR107_3</td>
-<td>Apply requirement FR-107.3 inside the operations that call it</td>
-<td>AccessGuard.canActivate, AuditWriter.write</td>
-</tr>
-<tr>
-<td>FeedbackTypesRules.checkFR107_4</td>
-<td>Apply requirement FR-107.4 inside the operations that call it</td>
-<td>AccessGuard.canActivate, AuditWriter.write</td>
+<td>FeedbackTypesService.list</td>
+<td>Guard checks role and tenant; give the starting types if none; show each type with its name in the language asked for</td>
+<td>AccessGuard.canActivate, FeedbackTypesRepository.list</td>
 </tr>
 </tbody>
 </table>
@@ -1256,6 +1272,27 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>US-FBK01-006</td>
 <td>US-FBK01-001</td>
 </tr>
+<tr>
+<td>API-FBK-08</td>
+<td>createFeedbackType</td>
+<td>POST /api/v1/feedback-types</td>
+<td>US-FBK01-003</td>
+<td>consuming applications and SDK</td>
+</tr>
+<tr>
+<td>API-FBK-09</td>
+<td>listFeedbackTypes</td>
+<td>GET /api/v1/feedback-types</td>
+<td>US-FBK01-003</td>
+<td>consuming applications and SDK</td>
+</tr>
+<tr>
+<td>API-FBK-10</td>
+<td>updateFeedbackType</td>
+<td>PUT /api/v1/feedback-types/{type_id}</td>
+<td>US-FBK01-003</td>
+<td>consuming applications and SDK</td>
+</tr>
 </tbody>
 </table>
 <h2 id="7a-security-controls-owasp-control-table">7a. Security controls (OWASP control table)</h2>
@@ -1657,6 +1694,38 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>0.1</td>
 <td>11 Dec 2026</td>
 <td>First draft generated from the epic, the stories and the contract draft; for review</td>
+</tr>
+<tr>
+<td>### 6.3.1 Release R71, Sprint S182; 14 Dec 2026</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Story US-FBK01-003 built the feedback types (three new contracts, one new table, the library libs/feedback).</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Added or decided</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>types-model</td>
+<td>The four starting types and the checks of a type and of a change</td>
+<td>AC-FBK-06, AC-FBK-07, AC-FBK-09</td>
+</tr>
+<tr>
+<td>services/feedback-types</td>
+<td>Starting types, add, translate, retire, audit</td>
+<td>AC-FBK-06, AC-FBK-07, AC-FBK-08, AC-FBK-09</td>
+</tr>
+<tr>
+<td>repositories/feedback-types</td>
+<td>Table feedback_types</td>
+<td>AC-FBK-08</td>
 </tr>
 </tbody>
 </table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>

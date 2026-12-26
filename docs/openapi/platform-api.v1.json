@@ -16825,6 +16825,247 @@
           }
         }
       }
+    },
+    "/api/v1/feedback-types": {
+      "post": {
+        "operationId": "createFeedbackType",
+        "tags": [
+          "Feedback"
+        ],
+        "summary": "Add a feedback type to the tenant",
+        "description": "In plain words: add a feedback type to the tenant. FEEDBACK TYPES (S182): body {key, label, labels?}: key 2 to 40 characters (small letters, digits and _, starting with a letter, used once per tenant including the four starting types); label 1 to 80 characters on one line; labels is an object of language (en or en-IN) and name, at most 20; any other field is 422 naming it. A tenant holds at most 50 types. Answers 201 with the type {id, key, label, name, labels, retired, sort, created_at, updated_at}. The right feedback:manage is needed.",
+        "x-contract-id": "API-FBK-08",
+        "x-frd": [
+          "FR-107"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "key",
+                  "label"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{1,39}$"
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "labels": {
+                    "type": "object",
+                    "maxProperties": 20,
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listFeedbackTypes",
+        "tags": [
+          "Feedback"
+        ],
+        "summary": "List the feedback types of the tenant",
+        "description": "In plain words: list the feedback types of the tenant. FEEDBACK TYPES (S182): answers 200 with every type of the tenant in order (a tenant that has none yet gets the four it starts with), retired types included and marked. The query language is optional. A type of another tenant is never listed. The right feedback:read is needed.",
+        "x-contract-id": "API-FBK-09",
+        "x-frd": [
+          "FR-107"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "parameters": [
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/v1/feedback-types/{type_id}": {
+      "put": {
+        "operationId": "updateFeedbackType",
+        "tags": [
+          "Feedback"
+        ],
+        "summary": "Change or retire a feedback type",
+        "description": "In plain words: change or retire a feedback type. FEEDBACK TYPES (S182): body {label?, labels?, retired?} with at least one of them; key cannot be changed; any other field is 422 naming it. retired true takes the type out of use for new feedback and keeps it for the feedback that has it; retired false puts it back; the last type in use cannot be retired. type_id must be a type of the tenant of the caller; any other value is 404. Answers 200 with the type. A type is never deleted. The right feedback:manage is needed.",
+        "x-contract-id": "API-FBK-10",
+        "x-frd": [
+          "FR-107"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "parameters": [
+          {
+            "name": "type_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "labels": {
+                    "type": "object",
+                    "maxProperties": 20,
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    }
+                  },
+                  "retired": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "webhooks": {

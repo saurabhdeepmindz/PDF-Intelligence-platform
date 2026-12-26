@@ -29,7 +29,7 @@ const NAME = /^[\p{L}\p{N} .,&()'_-]+$/u;
 /** Every right a role can hold: `resource:action` (FR-162; narrowing by workspace or collection comes with the permissions story). */
 export const RIGHTS_CATALOGUE: readonly string[] = [
   'documents:read', 'documents:create', 'documents:update', 'documents:delete', 'documents:download',
-  'review:read', 'review:approve', 'publish:publish', 'search:read',
+  'review:read', 'review:approve', 'publish:publish', 'search:read', 'feedback:read', 'feedback:write', 'feedback:manage',
   'users:read', 'users:manage', 'roles:manage', 'keys:manage', 'settings:manage', 'audit:read',
 ];
 
@@ -37,10 +37,10 @@ export interface StandardRole { id: string; name: string; scope: 'platform' | 't
 export const STANDARD_ROLES: readonly StandardRole[] = [
   { id: '00000000-0000-4000-8000-000000000101', name: 'Platform Admin', scope: 'platform', rights: RIGHTS_CATALOGUE },
   { id: '00000000-0000-4000-8000-000000000102', name: 'Tenant Admin', scope: 'tenant', rights: RIGHTS_CATALOGUE },
-  { id: '00000000-0000-4000-8000-000000000103', name: 'Reviewer', scope: 'tenant', rights: ['documents:read', 'review:read', 'review:approve', 'search:read'] },
-  { id: '00000000-0000-4000-8000-000000000104', name: 'Publisher', scope: 'tenant', rights: ['documents:read', 'documents:download', 'publish:publish', 'search:read'] },
-  { id: '00000000-0000-4000-8000-000000000105', name: 'Viewer', scope: 'tenant', rights: ['documents:read', 'search:read'] },
-  { id: '00000000-0000-4000-8000-000000000106', name: 'Contributor', scope: 'tenant', rights: ['documents:read', 'documents:create', 'documents:update', 'search:read'] },
+  { id: '00000000-0000-4000-8000-000000000103', name: 'Reviewer', scope: 'tenant', rights: ['documents:read', 'review:read', 'review:approve', 'search:read', 'feedback:read', 'feedback:write', 'feedback:manage'] },
+  { id: '00000000-0000-4000-8000-000000000104', name: 'Publisher', scope: 'tenant', rights: ['documents:read', 'documents:download', 'publish:publish', 'search:read', 'feedback:read', 'feedback:write'] },
+  { id: '00000000-0000-4000-8000-000000000105', name: 'Viewer', scope: 'tenant', rights: ['documents:read', 'search:read', 'feedback:read', 'feedback:write'] },
+  { id: '00000000-0000-4000-8000-000000000106', name: 'Contributor', scope: 'tenant', rights: ['documents:read', 'documents:create', 'documents:update', 'search:read', 'feedback:read', 'feedback:write'] },
 ];
 export const TENANT_ADMIN_ROLE_ID = STANDARD_ROLES[1].id;
 export const MAX_RIGHTS_PER_ROLE = RIGHTS_CATALOGUE.length;

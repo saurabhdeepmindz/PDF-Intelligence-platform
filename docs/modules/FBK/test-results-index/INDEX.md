@@ -1,0 +1,7 @@
+# Test results index - module FBK
+
+Map only; the results live with the sprint and the release. One row per story: release, sprint, story, link to the sprint summary.
+
+| Release | Sprint | Story | Result |
+|---|---|---|---|
+| R71 | S182 | US-FBK01-003 | [Sprint S182 summary, 14 Dec 2026](../../../releases/R71/sprints/S182/test-results/summary.md) |

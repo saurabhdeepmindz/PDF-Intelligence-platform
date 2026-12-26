@@ -360,6 +360,160 @@
     ]
    ],
    "notes": "Contract draft v1.0.0-draft.1; release R1."
+  },
+  {
+   "id": "API-FBK-08",
+   "method": "POST",
+   "path": "/api/v1/feedback-types",
+   "purpose": "Add a feedback type to the tenant",
+   "owner": "US-FBK01-003",
+   "request": [
+    [
+     "key",
+     "string",
+     "Yes",
+     "2 to 40 characters; used once per tenant."
+    ],
+    [
+     "label",
+     "string",
+     "Yes",
+     "1 to 80 characters on one line."
+    ],
+    [
+     "labels",
+     "object",
+     "No",
+     "Names in other languages, for example {\"hi\": \"...\"}; at most 20."
+    ]
+   ],
+   "response": "201 Created. Body: the standard envelope with data (the type).",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract added at S182 (release R2). Called by consuming applications and the SDK; the console of feedback uses it later.",
+   "internal": true
+  },
+  {
+   "id": "API-FBK-09",
+   "method": "GET",
+   "path": "/api/v1/feedback-types",
+   "purpose": "List the feedback types of the tenant",
+   "owner": "US-FBK01-003",
+   "request": [
+    [
+     "language",
+     "string (query)",
+     "No",
+     "A language such as hi or en-IN; the name field shows the name in that language when the tenant gave one, the base name otherwise."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data (a list of types).",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract added at S182 (release R2). Called by consuming applications and the SDK.",
+   "internal": true
+  },
+  {
+   "id": "API-FBK-10",
+   "method": "PUT",
+   "path": "/api/v1/feedback-types/{type_id}",
+   "purpose": "Change or retire a feedback type",
+   "owner": "US-FBK01-003",
+   "request": [
+    [
+     "type_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ],
+    [
+     "label",
+     "string",
+     "No",
+     "1 to 80 characters on one line."
+    ],
+    [
+     "labels",
+     "object",
+     "No",
+     "Replaces the names in other languages."
+    ],
+    [
+     "retired",
+     "boolean",
+     "No",
+     "true retires the type; false puts it back in use."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data (the type).",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract added at S182 (release R2).",
+   "internal": true
   }
  ],
  "stories": [
@@ -721,32 +875,32 @@
    "wf_steps": "W15 server-side steps",
    "screens": [],
    "pictures": [],
-   "owns": [],
+   "owns": [
+    "API-FBK-08",
+    "API-FBK-09",
+    "API-FBK-10"
+   ],
    "uses": [],
    "platform": true,
    "goal": "As a tenant administrator, I want the platform to provide feedback types (FB-02), so that the platform will let each tenant define the list of feedback types (FB-02).",
    "actor": "Tenant administrator",
    "trigger": "A request reaches a rule of Feedback types inside another operation of this module.",
    "flow": [
-    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
-    "The platform must let each tenant define the list of feedback types (FB-02).",
-    "The platform must start each tenant with the types Suggestion, Question, Concern and General Comment (FB-02).",
-    "A type that is no longer wanted must be retired, not deleted, so that old feedback keeps its type.",
-    "The names of types must be translatable for tenants with more than one language."
+    "POST /api/v1/feedback-types: Add a feedback type (API-FBK-08).",
+    "GET /api/v1/feedback-types: List the feedback types (API-FBK-09).",
+    "PUT /api/v1/feedback-types/{type_id}: Change or retire a feedback type (API-FBK-10).",
+    "A tenant that has no types yet gets Suggestion, Question, Concern and General Comment the first time its types are read or changed."
    ],
    "alt": [
-    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
-    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
-    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
-    "The feedback window is closed, so the platform asks the reader to wait for the next window.",
-    "The answer is not enough, so the reader replies and the status goes back to open."
+    "A key already used by the tenant, a wrong key or a wrong name: the server answers 422 naming the field; nothing is saved.",
+    "A type is retired: it stays in the list, marked retired, the feedback that has it keeps it, and new feedback cannot use it.",
+    "The last type in use is retired: the server answers 422.",
+    "A language is asked for that a type has no name in: the base name is shown."
    ],
    "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
    "fields": [],
    "entities": [
-    "`feedback_items` (HLD data dictionary)",
-    "`feedback_replies` (HLD data dictionary)",
-    "`annotations` (HLD data dictionary)"
+    "The feedback types of a tenant (table feedback_types)"
    ],
    "rules": [
     "The platform must let each tenant define the list of feedback types (FB-02).",

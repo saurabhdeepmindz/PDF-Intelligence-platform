@@ -19,6 +19,7 @@
       "@pdf/developer": ["libs/developer/src/index.ts"],
       "@pdf/documents": ["libs/documents/src/index.ts"],
       "@pdf/publishing": ["libs/publishing/src/index.ts"],
+      "@pdf/feedback": ["libs/feedback/src/index.ts"],
       "@pdf/common": ["libs/common/src/index.ts"],
       "@pdf/db": ["libs/db/src/index.ts"],
       "@pdf/tenancy": ["libs/tenancy/src/index.ts"]

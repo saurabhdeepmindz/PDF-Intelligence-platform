@@ -17,7 +17,7 @@ def test_TC_IDN01_010_C01_the_rights_are_listed_with_their_standard_roles(api):
     r = api.as_tenant(t["id"], "GET", PERMS)
     assert r.status_code == 200, r.text
     data = r.json()["data"]
-    assert len(data) == 15 and len({e["right"] for e in data}) == 15
+    assert len(data) == 18 and len({e["right"] for e in data}) == 18
     one = next(e for e in data if e["right"] == "documents:read")
     assert one["resource"] == "documents" and one["action"] == "read"
     assert one["standard_roles"] == ["Tenant Admin", "Reviewer", "Publisher", "Viewer", "Contributor"]

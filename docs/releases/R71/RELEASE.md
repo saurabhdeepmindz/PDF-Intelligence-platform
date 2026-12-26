@@ -1,0 +1,30 @@
+# Release R71
+
+**Created 14 Dec 2026 by /prd. Draft; dates are filled at sprint planning.**
+
+## Scope
+Feedback and collaboration (module 25 FBK, epic EPIC-FBK-01): feedback left on a place in a document, types, replies, status, visibility, windows, assignments, exports, highlights and private notes. Stories are built one by one: 003 types, 002 anchored feedback, 008 list and read, 005 replies, 006 status, 007 visibility, 004 context linkage, 009 windows, 011 assignments, 010 export, 012 highlights and notes, then the security pack 013. The screen story 001 is built last, after the system guide and the wireframes.
+
+| Story | Sub-tasks | Sprint |
+|---|---|---|
+| US-FBK01-003 Feedback types: platform rules (API-FBK-08, API-FBK-09, API-FBK-10 (new)) | ST-FBK01-003-BE-01, ST-FBK01-003-BE-02, ST-FBK01-003-BE-03, ST-FBK01-003-BE-04 | S182 |
+
+Next: US-FBK01-002 (leave feedback on a place in a document).
+
+## Sprints
+S182 (built and closed 14 Dec 2026; see `sprints/S182/test-results/summary.md`).
+
+## Regression gate
+| Sprint | Baseline | Closing | Result |
+|---|---|---|---|
+| S182 | the previous closing run (2766 Jest, 2838 pytest) | `sprints/S182/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2784 Jest passed; 2842 pytest passed, 39 skipped |
+
+## Open in this release
+- The feedback type names can be translated per tenant; the language of the reader is asked for with the query language; the platform does not yet pick it from the profile of the user.
+- The types are kept per tenant; a type cannot be deleted, only retired, so the list grows (at most 50).
+- New rights feedback:read, feedback:write and feedback:manage were added to the rights catalogue; the Tenant Admin and Reviewer roles hold manage, the others read and write. KCHSL may want other roles.
+- The 429 rate-limit answer cannot be tested yet.
+- No Python step is planned for this story.
+
+## Go / no-go
+Open until the release closes. The decision is the product owner's.

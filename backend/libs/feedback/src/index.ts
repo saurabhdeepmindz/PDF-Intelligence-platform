@@ -11,4 +11,10 @@
  *
  * @status  skeleton
  */
-export {};
+export { FeedbackTypesService } from './services/feedback-types.service';
+export type { TypeView } from './services/feedback-types.service';
+export { PrismaFeedbackTypesRepository } from './repositories/feedback-types';
+export type { FeedbackTypeRow, FeedbackTypesRepository } from './repositories/feedback-types';
+export { InMemoryFeedbackTypes } from './testing/in-memory-feedback-types';
+export { DEFAULT_TYPES, DEFAULT_TYPE_KEY, MAX_TYPES } from './types-model';
+export { ADMIN_ROLES, MANAGER_ROLES, WRITER_ROLES } from './problem';

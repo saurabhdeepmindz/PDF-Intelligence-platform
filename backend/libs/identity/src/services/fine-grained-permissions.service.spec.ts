@@ -51,7 +51,7 @@ describe('FineGrainedPermissionsService', () => {
     const me = await repo.saveUser({ tenantId: T1, email: 'me@a.test', actorId: 'x' });
     await repo.inTransaction((tx) => repo.setUserRoles(tx, T1, me.id, [STANDARD_ROLES[4].id], 'x'));
     const list = await service.listPermissions({ ...TA, userId: me.id });
-    expect(list.filter((e) => e.canGive).map((e) => e.right)).toEqual(['documents:read', 'search:read']);
+    expect(list.filter((e) => e.canGive).map((e) => e.right)).toEqual(['documents:read', 'search:read', 'feedback:read', 'feedback:write']);
   });
   it('a platform administrator has no own tenant: refused and recorded', async () => {
     const { service, rows } = await build();

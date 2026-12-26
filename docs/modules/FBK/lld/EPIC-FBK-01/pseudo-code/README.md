@@ -14,8 +14,13 @@ Status pseudo. Written 11 Dec 2026 from `LLD-EPIC-FBK-01-feedback-and-collaborat
 | backend/libs/feedback/src/repositories/anchored-feedback/database.ts | AnchoredFeedbackRepository | US-FBK01-002 | ST-FBK01-002-BE-03 |
 | backend/libs/feedback/src/repositories/anchored-feedback/index.ts | barrel | US-FBK01-002 | ST-FBK01-002-BE-03 |
 | backend/apps/platform-api/src/dtos/feedback/anchored-feedback.dto.ts | AnchoredFeedbackDto | US-FBK01-002 | ST-FBK01-002-BE-04 |
-| backend/libs/feedback/src/services/feedback-types.rules.ts | FeedbackTypesRules | US-FBK01-003 | ST-FBK01-003-BE-01 |
-| backend/libs/feedback/src/policies/feedback-types.policy.ts | FeedbackTypesPolicy | US-FBK01-003 | ST-FBK01-003-BE-02 |
+| backend/apps/platform-api/src/controllers/feedback/feedback-types.controller.ts | FeedbackTypesController | US-FBK01-003 | ST-FBK01-003-BE-01 |
+| backend/libs/feedback/src/services/feedback-types.service.ts | FeedbackTypesService | US-FBK01-003 | ST-FBK01-003-BE-01 |
+| backend/libs/feedback/src/types-model.ts | FeedbackTypesModel | US-FBK01-003 | ST-FBK01-003-BE-02 |
+| backend/libs/feedback/src/repositories/feedback-types/contract.ts | FeedbackTypesRepository | US-FBK01-003 | ST-FBK01-003-BE-03 |
+| backend/libs/feedback/src/repositories/feedback-types/database.ts | FeedbackTypesRepository | US-FBK01-003 | ST-FBK01-003-BE-03 |
+| backend/libs/feedback/src/repositories/feedback-types/index.ts | barrel | US-FBK01-003 | ST-FBK01-003-BE-03 |
+| backend/apps/platform-api/src/dtos/feedback/feedback-types.dto.ts | FeedbackTypesDto | US-FBK01-003 | ST-FBK01-003-BE-04 |
 | backend/libs/feedback/src/services/context-linkage.rules.ts | ContextLinkageRules | US-FBK01-004 | ST-FBK01-004-BE-01 |
 | backend/libs/feedback/src/policies/context-linkage.policy.ts | ContextLinkagePolicy | US-FBK01-004 | ST-FBK01-004-BE-02 |
 | backend/apps/platform-api/src/controllers/feedback/threaded-replies.controller.ts | ThreadedRepliesController | US-FBK01-005 | ST-FBK01-005-BE-01 |

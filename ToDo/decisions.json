@@ -4928,6 +4928,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-353",
+   "kind": "decision",
+   "title": "S182 = US-FBK01-003: at most 50 feedback types per tenant; types are retired, never deleted; new rights feedback:read, feedback:write, feedback:manage (Tenant Admin and Reviewer manage; Viewer, Contributor and Publisher read and write)",
+   "detail": "KCHSL to confirm which roles may set up feedback and which may only leave it",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FBK",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }
