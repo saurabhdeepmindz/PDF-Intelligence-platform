@@ -23,13 +23,15 @@
 
 
 import type { FeedbackTypesController } from '../controllers/feedback/feedback-types.controller';
+import type { AnchoredFeedbackController } from '../controllers/feedback/anchored-feedback.controller';
 
-export type FeedbackTarget = 'createFeedbackType' | 'listFeedbackTypes' | 'updateFeedbackType';
-export type FeedbackCalls = Pick<FeedbackTypesController, 'createFeedbackType' | 'listFeedbackTypes' | 'updateFeedbackType'>;
+export type FeedbackTarget = 'createFeedbackType' | 'listFeedbackTypes' | 'updateFeedbackType' | 'createFeedback';
+export type FeedbackCalls = Pick<FeedbackTypesController, 'createFeedbackType' | 'listFeedbackTypes' | 'updateFeedbackType'> & Pick<AnchoredFeedbackController, 'createFeedback'>;
 const ID = '([^/]+)';
 
 export const FEEDBACK_ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: FeedbackTarget; param?: string }> = [
   { method: 'POST', pattern: /^\/api\/v1\/feedback-types$/, target: 'createFeedbackType' },
   { method: 'GET', pattern: /^\/api\/v1\/feedback-types$/, target: 'listFeedbackTypes' },
+  { method: 'POST', pattern: /^\/api\/v1\/feedback$/, target: 'createFeedback' },
   { method: 'PUT', pattern: new RegExp(`^/api/v1/feedback-types/${ID}$`), target: 'updateFeedbackType', param: 'type_id' },
 ];

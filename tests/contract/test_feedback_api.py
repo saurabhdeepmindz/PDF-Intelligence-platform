@@ -2,17 +2,22 @@
 @file    test_feedback_api.py
 @module  EPIC-FBK-01 Feedback and collaboration (APIs)
 @description Contract tests of feedback: types of feedback of a tenant, leaving feedback on a place of a document, replies, status, visibility, windows, assignments, exports, highlights and notes. Each test signs in as the tenant administrator and reads the answers of the running API.
-@story   US-FBK01-003
-@ac      AC-FBK-06, AC-FBK-07, AC-FBK-08, AC-FBK-09
-@subtask ST-FBK01-003-BE-05
+@story   US-FBK01-003, US-FBK01-002
+@ac      AC-FBK-06, AC-FBK-07, AC-FBK-08, AC-FBK-09, AC-FBK-01, AC-FBK-02, AC-FBK-03, AC-FBK-04
+@subtask ST-FBK01-003-BE-01, ST-FBK01-002-BE-01
 """
 import json
 
 import requests
 
+from test_content_text_api import text_pdf
+from test_documents_merge_split_api import make
+from test_documents_upload_api import DOCS
 from test_tenants_api import UNKNOWN_ID, assert_error
 
 TYPES = "/api/v1/feedback-types"
+FB = "/api/v1/feedback"
+POLICY = text_pdf([(72, 740, "1. Fees", 16), (72, 700, "Late fees apply after the due date."), (72, 660, "1.1 Waivers", 14), (72, 620, "A waiver needs the approval of the registrar.")])
 
 
 def events(api, t):
@@ -78,3 +83,82 @@ def test_TC_FBK01_003_S01_walls_bad_bodies_and_the_last_type(api):
     assert_error(api.as_tenant(a, "PUT", f"{TYPES}/{mine[3]['id']}", {"retired": True}), 422, "VALIDATION_FAILED")
     assert "feedback_type.refused" in [e["action"] for e in events(api, a)]
     assert json.dumps(events(api, a)).count(b) == 0
+
+
+# ---- US-FBK01-002: leave feedback on a place in a document (API-FBK-01); AC-FBK-01 to AC-FBK-04
+
+
+def policy(api, t):
+    d = make(api, t, content=POLICY)
+    sections = api.as_tenant(t, "GET", f"{DOCS}/{d}/content/structure").json()["data"]["sections"]
+    return d, sections
+
+
+def leave(api, t, body):
+    return api.as_tenant(t, "POST", FB, body)
+
+
+def test_TC_FBK01_002_C01_feedback_on_a_whole_document_keeps_the_version_the_author_and_the_time(api):
+    t = api.make_tenant()["id"]
+    d, _ = policy(api, t)
+    r = leave(api, t, {"document_id": d, "body": "  Please add the due date.  "})
+    assert r.status_code == 201, r.text
+    f = r.json()["data"]
+    assert f["document_id"] == d and f["version"] == 1 and f["body"] == "Please add the due date." and f["type"] == "general_comment"
+    assert f["status"] == "pending" and f["author_id"] and f["created_at"] and f["id"]
+    assert f["anchor"] == {"kind": "document", "section_id": None, "block_id": None, "start": None, "end": None, "quote": None, "page": None}
+    ev = [e for e in events(api, t) if e["action"] == "feedback.created"]
+    assert len(ev) == 1 and ev[0]["target_id"] == f["id"] and ev[0]["detail"]["anchor"] == "document" and "due date" not in json.dumps(ev)
+
+
+def test_TC_FBK01_002_C02_feedback_on_a_selected_text_keeps_the_exact_text_and_its_place(api):
+    t = api.make_tenant()["id"]
+    d, sections = policy(api, t)
+    block = next(b for s in sections for b in s["blocks"] if "Late fees" in b["text"])
+    start = block["text"].index("Late fees")
+    r = leave(api, t, {"document_id": d, "type": "concern", "body": "Too harsh.", "anchor": {"block_id": block["block_id"], "start": start, "end": start + 9}})
+    assert r.status_code == 201, r.text
+    a = r.json()["data"]["anchor"]
+    assert a["kind"] == "text" and a["quote"] == "Late fees" and a["start"] == start and a["end"] == start + 9 and a["block_id"] == block["block_id"] and a["page"] == 1 and a["section_id"]
+    assert r.json()["data"]["type"] == "concern"
+    same = leave(api, t, {"document_id": d, "body": "Agreed.", "anchor": {"block_id": block["block_id"], "start": start, "end": start + 9, "quote": "Late fees", "section_id": a["section_id"]}})
+    assert same.status_code == 201 and same.json()["data"]["id"] != r.json()["data"]["id"]
+
+
+def test_TC_FBK01_002_C03_feedback_on_a_section_or_a_subsection_says_which(api):
+    t = api.make_tenant()["id"]
+    d, sections = policy(api, t)
+    top = next(s for s in sections if s["parent_id"] is None)
+    sub = next(s for s in sections if s["parent_id"] is not None)
+    assert leave(api, t, {"document_id": d, "body": "x", "anchor": {"section_id": top["section_id"]}}).json()["data"]["anchor"]["kind"] == "section"
+    assert leave(api, t, {"document_id": d, "body": "x", "anchor": {"section_id": sub["section_id"]}}).json()["data"]["anchor"]["kind"] == "subsection"
+
+
+def test_TC_FBK01_002_S01_only_a_document_of_the_own_tenant_and_a_place_that_fits_the_text(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    d, sections = policy(api, a)
+    block = sections[0]["blocks"][0]
+    assert_error(leave(api, b, {"document_id": d, "body": "x"}), 404, "NOT_FOUND")
+    for bad in (UNKNOWN_ID,):
+        assert_error(leave(api, a, {"document_id": bad, "body": "x"}), 404, "NOT_FOUND")
+    for place in ({"section_id": "nope"}, {"block_id": "nope", "start": 0, "end": 2}, {"block_id": block["block_id"], "start": 0, "end": 9999},
+                  {"block_id": block["block_id"], "start": 0, "end": 3, "quote": "zzz"}, {"block_id": block["block_id"]}, {"start": 1, "end": 3}, {"block_id": block["block_id"], "start": 3, "end": 3}):
+        assert_error(leave(api, a, {"document_id": d, "body": "x", "anchor": place}), 422, "VALIDATION_FAILED")
+    assert [e for e in events(api, b) if e["action"] == "feedback.created"] == []
+
+
+def test_TC_FBK01_002_S02_empty_or_long_feedback_bad_types_bodies_and_callers_are_refused(api):
+    t = api.make_tenant()["id"]
+    d, _ = policy(api, t)
+    assert leave(api, t, {"document_id": d, "body": "x" * 4000}).status_code == 201
+    for body in ({"document_id": d, "body": ""}, {"document_id": d, "body": "   "}, {"document_id": d, "body": "x" * 4001}, {"document_id": d, "body": "a\u0000b"}, {"document_id": d}, {"body": "x"},
+                 {"document_id": d, "body": "x", "type": "nope"}, {"document_id": d, "body": "x", "type": "Bad Type"}, {"document_id": d, "body": "x", "tenant_id": t}, {"document_id": "not-an-id", "body": "x"},
+                 {"document_id": d, "body": 5}, {"document_id": d, "body": "x", "anchor": "b1"}, [], "x"):
+        assert_error(leave(api, t, body), 422, "VALIDATION_FAILED")
+    q = next(x for x in api.as_tenant(t, "GET", TYPES).json()["data"] if x["key"] == "question")
+    assert api.as_tenant(t, "PUT", f"{TYPES}/{q['id']}", {"retired": True}).status_code == 200
+    assert_error(leave(api, t, {"document_id": d, "body": "x", "type": "question"}), 422, "VALIDATION_FAILED")
+    assert requests.post(api.base + FB, json={}, timeout=30).status_code == 401
+    assert_error(api.as_admin("POST", FB, {"document_id": d, "body": "x"}), 403, "PERMISSION_DENIED")
+    assert len([e for e in events(api, t) if e["action"] == "feedback.created"]) == 1
+    assert len([e for e in events(api, t) if e["action"] == "feedback.refused"]) >= 14

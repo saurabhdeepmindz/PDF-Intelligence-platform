@@ -63,7 +63,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | Story | Reads | Writes | Note |
 |---|---|---|---|
 | US-FBK01-001 | none directly | none directly | Data comes through the contracts the screen uses |
-| US-FBK01-002 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
+| US-FBK01-002 | `feedback_items`, `feedback_types`; the documents of the tenant | `feedback_items` | Every row carries the tenant identifier; the place, the version and the author are written once and never changed |
 | US-FBK01-003 | `feedback_types` | `feedback_types` | Every row carries the tenant identifier; a type is retired, never deleted |
 | US-FBK01-004 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
 | US-FBK01-005 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
@@ -115,18 +115,20 @@ sequenceDiagram
 
 ### 6.2 US-FBK01-002 - Anchored feedback: server rules (Backend)
 
-Contracts: owns API-FBK-01; uses none. Screens: none.
+Contracts: owns API-FBK-01; uses none. Screens: none. Built at S183: a person leaves feedback on a whole document, a section, a subsection or a selected text; the exact selected text, its block, its place in the text and its page are kept, with the version the document had, the author and the time. Feedback is accepted only on a document of the caller's own tenant that can be used (an end user: only a published one), empty feedback and feedback over 4000 characters are refused. The type is one in use (the default is General Comment).
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
 | backend/apps/platform-api/src/controllers/feedback/anchored-feedback.controller.ts | `AnchoredFeedbackController`: createFeedback() | US-FBK01-002 | API-FBK-01 | ST-FBK01-002-BE-01 |
-| backend/libs/feedback/src/services/anchored-feedback.service.ts | `AnchoredFeedbackService`: createFeedback() | US-FBK01-002 | API-FBK-01 | ST-FBK01-002-BE-02 |
-| backend/libs/feedback/src/repositories/anchored-feedback/contract.ts, database.ts, index.ts | `AnchoredFeedbackRepository`: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5) | US-FBK01-002 | - | ST-FBK01-002-BE-03 |
-| backend/apps/platform-api/src/dtos/feedback/anchored-feedback.dto.ts | `AnchoredFeedbackDto`: one request and one response shape per contract | US-FBK01-002 | API-FBK-01 | ST-FBK01-002-BE-04 |
+| backend/libs/feedback/src/services/anchored-feedback.service.ts | `AnchoredFeedbackService`: createFeedback() (role, document and place, type, store, audit of numbers) | US-FBK01-002 | API-FBK-01 | ST-FBK01-002-BE-02 |
+| backend/libs/documents/src/services/feedback-document-source.ts | `feedbackDocumentSource()`: gives feedback the documents of the tenant with their sections, text blocks and publication | US-FBK01-002 | API-FBK-01 | ST-FBK01-002-BE-06 |
+| backend/libs/feedback/src/feedback-model.ts | `feedbackRequest()`, `placeOf()`: the decision of each rule, no I/O | US-FBK01-002 | API-FBK-01 | ST-FBK01-002-BE-05 |
+| backend/libs/feedback/src/repositories/feedback-items/contract.ts, database.ts, index.ts | `FeedbackItemsRepository`: insert(), find() (the only code that touches PostgreSQL, rule B5) | US-FBK01-002 | - | ST-FBK01-002-BE-03 |
+| backend/apps/platform-api/src/dtos/feedback/anchored-feedback.dto.ts | `AnchoredFeedbackDto`: toItem() | US-FBK01-002 | API-FBK-01 | ST-FBK01-002-BE-04 |
 
 | Method | Steps (control steps named) | Depends on |
 |---|---|---|
-| AnchoredFeedbackService.createFeedback | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, AnchoredFeedbackRepository.save, AuditWriter.write |
+| AnchoredFeedbackService.createFeedback | Guard checks role and tenant; validate the request; read the document of the tenant (an end user: published only); check the place against its text; check the type is in use; keep the feedback with the version, author and time; write the audit entry (numbers only) | AccessGuard.canActivate, FeedbackDocuments.read, FeedbackTypesService.resolve, FeedbackItemsRepository.insert, AuditWriter.write |
 
 ```mermaid
 sequenceDiagram
@@ -604,3 +606,13 @@ Story US-FBK01-003 built the feedback types (three new contracts, one new table,
 | types-model | The four starting types and the checks of a type and of a change | AC-FBK-06, AC-FBK-07, AC-FBK-09 |
 | services/feedback-types | Starting types, add, translate, retire, audit | AC-FBK-06, AC-FBK-07, AC-FBK-08, AC-FBK-09 |
 | repositories/feedback-types | Table feedback_types | AC-FBK-08 |
+
+### 6.2.1 Release R71, Sprint S183; 14 Dec 2026
+
+Story US-FBK01-002 built leaving feedback (API-FBK-01 in detail, one new table).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| feedback-model | The request and the check of a place against the text of the document | AC-FBK-01, AC-FBK-02, AC-FBK-04 |
+| services/anchored-feedback | Document and place, type, keeping the feedback, audit | AC-FBK-01, AC-FBK-02, AC-FBK-03, AC-FBK-04 |
+| repositories/feedback-items | Table feedback_items | AC-FBK-01 |

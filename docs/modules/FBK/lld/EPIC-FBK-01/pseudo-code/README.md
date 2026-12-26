@@ -10,9 +10,11 @@ Status pseudo. Written 11 Dec 2026 from `LLD-EPIC-FBK-01-feedback-and-collaborat
 | frontend/src/features/feedback/schemas/feedbackconsole.schema.ts | FeedbackConsoleSchema | US-FBK01-001 | ST-FBK01-001-FE-04 |
 | backend/apps/platform-api/src/controllers/feedback/anchored-feedback.controller.ts | AnchoredFeedbackController | US-FBK01-002 | ST-FBK01-002-BE-01 |
 | backend/libs/feedback/src/services/anchored-feedback.service.ts | AnchoredFeedbackService | US-FBK01-002 | ST-FBK01-002-BE-02 |
-| backend/libs/feedback/src/repositories/anchored-feedback/contract.ts | AnchoredFeedbackRepository | US-FBK01-002 | ST-FBK01-002-BE-03 |
-| backend/libs/feedback/src/repositories/anchored-feedback/database.ts | AnchoredFeedbackRepository | US-FBK01-002 | ST-FBK01-002-BE-03 |
-| backend/libs/feedback/src/repositories/anchored-feedback/index.ts | barrel | US-FBK01-002 | ST-FBK01-002-BE-03 |
+| backend/libs/documents/src/services/feedback-document-source.ts | feedbackDocumentSource | US-FBK01-002 | ST-FBK01-002-BE-06 |
+| backend/libs/feedback/src/feedback-model.ts | FeedbackModel | US-FBK01-002 | ST-FBK01-002-BE-05 |
+| backend/libs/feedback/src/repositories/feedback-items/contract.ts | FeedbackItemsRepository | US-FBK01-002 | ST-FBK01-002-BE-03 |
+| backend/libs/feedback/src/repositories/feedback-items/database.ts | FeedbackItemsRepository | US-FBK01-002 | ST-FBK01-002-BE-03 |
+| backend/libs/feedback/src/repositories/feedback-items/index.ts | barrel | US-FBK01-002 | ST-FBK01-002-BE-03 |
 | backend/apps/platform-api/src/dtos/feedback/anchored-feedback.dto.ts | AnchoredFeedbackDto | US-FBK01-002 | ST-FBK01-002-BE-04 |
 | backend/apps/platform-api/src/controllers/feedback/feedback-types.controller.ts | FeedbackTypesController | US-FBK01-003 | ST-FBK01-003-BE-01 |
 | backend/libs/feedback/src/services/feedback-types.service.ts | FeedbackTypesService | US-FBK01-003 | ST-FBK01-003-BE-01 |

@@ -44,19 +44,31 @@
    "owner": "US-FBK01-002",
    "request": [
     [
-     "Idempotency-Key",
-     "string (header)",
+     "document_id",
+     "string (uuid)",
+     "Yes",
+     "A document of the tenant."
+    ],
+    [
+     "type",
+     "string",
      "No",
-     "A repeat of the same write with the same key returns the first result (FR-151)."
+     "The key of a feedback type in use; default general_comment."
     ],
     [
      "body",
-     "object",
+     "string",
      "Yes",
-     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+     "1 to 4000 characters."
+    ],
+    [
+     "anchor",
+     "object",
+     "No",
+     "The place: {section_id} or {block_id, start, end, quote?, section_id?}; none means the whole document."
     ]
    ],
-   "response": "201 Created. Body: the standard envelope with data and meta.",
+   "response": "201 Created. Body: the standard envelope with data (the feedback).",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -79,7 +91,8 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R1."
+   "notes": "Detail of the contract written at S183 (release R2). {blue}Suggested: at most 4000 characters of feedback and 2000 of selected text; KCHSL to confirm.{/blue} Called by consuming applications, the SDK and later the feedback box of the viewer.",
+   "internal": true
   },
   {
    "id": "API-FBK-02",
@@ -751,18 +764,14 @@
     "POST /api/v1/feedback: Leave feedback on a place in a document (API-FBK-01)."
    ],
    "alt": [
-    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
-    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
-    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
-    "The feedback window is closed, so the platform asks the reader to wait for the next window.",
-    "The answer is not enough, so the reader replies and the status goes back to open."
+    "The document is not the tenant's, cannot be used, or (for an end user) is not published: the server answers 404.",
+    "The feedback is empty or too long, the place does not fit the text of the document, or the type is not in use: the server answers 422 naming the field; nothing is stored.",
+    "The quote given is not the text of the document at that place: the server answers 422 naming anchor.quote."
    ],
    "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
    "fields": [],
    "entities": [
-    "`feedback_items` (HLD data dictionary)",
-    "`feedback_replies` (HLD data dictionary)",
-    "`annotations` (HLD data dictionary)"
+    "The feedback of a tenant (table feedback_items)"
    ],
    "rules": [
     "The platform must store feedback attached to a document, section, subsection or selected text (FB-01).",

@@ -4942,6 +4942,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-354",
+   "kind": "decision",
+   "title": "S183 = US-FBK01-002: at most 4000 characters of feedback and 2000 of selected text; an end user may leave feedback only on a published document",
+   "detail": "KCHSL to confirm the limits and who may leave feedback on an unpublished document",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FBK",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

@@ -10,12 +10,12 @@ Written for: the product owner, to follow what is built and what is left.
 |---|---|
 | Modules | 27 (complete 12) |
 | User stories in the plan | 263 |
-| User stories built | 188 |
-| User stories pending | 75 |
+| User stories built | 189 |
+| User stories pending | 74 |
 | Releases cut so far | 71 (R1 to R71) |
-| Sprints built so far | 181 (S01 to S182) |
-| Stories per release so far | 2.6 |
-| Releases still to come (estimate) | about 29 at the same pace |
+| Sprints built so far | 182 (S01 to S183) |
+| Stories per release so far | 2.7 |
+| Releases still to come (estimate) | about 28 at the same pace |
 
 The estimate is stories pending divided by the pace so far. It is a guide, not a plan: security packs and client screens (built last) change the pace. Two sprints make a release.
 
@@ -47,7 +47,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | 22 | PUB | 9 | 8 | 1 | 88% (In progress) | R68 to R68 | US-PUB01-007 Accessibility: platform rules |
 | 23 | GEN | 6 | 6 | 0 | 100% (Complete) | R69 to R69 | - |
 | 24 | RDX | 7 | 7 | 0 | 100% (Complete) | R70 to R70 | - |
-| 25 | FBK | 13 | 1 | 12 | 7% (In progress) | R71 to R71 | US-FBK01-002 Anchored feedback: server rules |
+| 25 | FBK | 13 | 2 | 11 | 15% (In progress) | R71 to R71 | US-FBK01-004 Context linkage: platform rules |
 | 26 | NOT | 9 | 0 | 9 | 0% (Not started) | - | US-NOT01-002 Event catalogue: server rules |
 | 27 | OPX | 8 | 0 | 8 | 0% (Not started) | - | US-OPX01-001 Cloud deployment: server rules |
 
@@ -125,7 +125,7 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 | R68 | S160, S161, S162, S163, S164, S165, S166, S167, S168 | US-PUB01-001; US-PUB01-002; US-PUB01-008; US-PUB01-009; US-PUB01-006; US-PUB01-005; US-PUB01-003; US-PUB01-004 |
 | R69 | S169, S170, S171, S172, S173, S174 | US-GEN01-001; US-GEN01-003; US-GEN01-004; US-GEN01-005; US-GEN01-002; US-GEN01-006 |
 | R70 | S175, S176, S177, S178, S179, S180, S181 | US-RDX01-001; US-RDX01-002; US-RDX01-003; US-RDX01-004; US-RDX01-005; US-RDX01-006; US-RDX01-007 |
-| R71 | S182 | US-FBK01-003 |
+| R71 | S182, S183 | US-FBK01-003; US-FBK01-002 |
 
 ## 4. User stories still to build
 
@@ -235,12 +235,11 @@ The estimate is stories pending divided by the pace so far. It is a guide, not a
 |---|---|---|
 | US-PUB01-007 | Accessibility: platform rules | BE |
 
-### FBK (12 pending)
+### FBK (11 pending)
 
 | Story | Name | Kind |
 |---|---|---|
 | US-FBK01-001 | Feedback Console screen | FE |
-| US-FBK01-002 | Anchored feedback: server rules | BE |
 | US-FBK01-004 | Context linkage: platform rules | BE |
 | US-FBK01-005 | Threaded replies: server rules | BE |
 | US-FBK01-006 | Status workflow: server rules | BE |

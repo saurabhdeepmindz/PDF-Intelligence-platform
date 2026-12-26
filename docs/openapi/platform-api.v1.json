@@ -9605,19 +9605,16 @@
           "Feedback"
         ],
         "summary": "Leave feedback on a place in a document",
-        "description": "In plain words: leave feedback on a place in a document. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "In plain words: leave feedback on a place in a document. ANCHORED FEEDBACK (S183): body {document_id, type?, body, anchor?}: document_id is a document of the tenant of the caller (any other value is 404; an end user can use only a published document); type is the key of a feedback type in use (default general_comment); body is 1 to 4000 characters (control characters other than line break and tab are refused); anchor is optional: {section_id} for a section or a subsection, or {block_id, start, end, quote?, section_id?} for a selected text: block_id is a text block of the document, start and end a place in its text (end after start, at most 2000 characters, inside the text), quote when given must be exactly the text of the document at that place (it is filled in when not given), section_id when given must be the section of the block. Any other field is 422 naming it. The feedback is kept with the version the document has now, the author and the time; none of these can be changed afterwards. Answers 201 with the feedback {id, document_id, version, type, body, status (pending), visibility, author_id, created_at, anchor: {kind (document, section, subsection or text), section_id, block_id, start, end, quote, page}}. The right feedback:write is needed.",
         "x-contract-id": "API-FBK-01",
         "x-frd": [
-          "FR-106",
-          "FR-107",
-          "FR-108"
+          "FR-106"
         ],
         "x-status": "draft",
         "x-release": "R1",
-        "x-screens": [
-          "WF-25"
-        ],
         "x-actors": [
+          "A1",
+          "A2",
           "A4",
           "A5",
           "A6"
@@ -9652,6 +9649,66 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "x-screens": [
+          "WF-25"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "document_id",
+                  "body"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "document_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "type": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{1,39}$"
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "anchor": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "section_id": {
+                        "type": "string",
+                        "maxLength": 100
+                      },
+                      "block_id": {
+                        "type": "string",
+                        "maxLength": 100
+                      },
+                      "start": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "end": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "quote": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       },

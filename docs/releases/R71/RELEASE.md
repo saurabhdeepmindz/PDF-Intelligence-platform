@@ -8,16 +8,19 @@ Feedback and collaboration (module 25 FBK, epic EPIC-FBK-01): feedback left on a
 | Story | Sub-tasks | Sprint |
 |---|---|---|
 | US-FBK01-003 Feedback types: platform rules (API-FBK-08, API-FBK-09, API-FBK-10 (new)) | ST-FBK01-003-BE-01, ST-FBK01-003-BE-02, ST-FBK01-003-BE-03, ST-FBK01-003-BE-04 | S182 |
+| US-FBK01-002 Anchored feedback: server rules (API-FBK-01) | ST-FBK01-002-BE-01, ST-FBK01-002-BE-02, ST-FBK01-002-BE-03, ST-FBK01-002-BE-04 | S183 |
 
 Next: US-FBK01-002 (leave feedback on a place in a document).
 
 ## Sprints
 S182 (built and closed 14 Dec 2026; see `sprints/S182/test-results/summary.md`).
+S183 (built and closed 14 Dec 2026; see `sprints/S183/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
 |---|---|---|---|
 | S182 | the previous closing run (2766 Jest, 2838 pytest) | `sprints/S182/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2784 Jest passed; 2842 pytest passed, 39 skipped |
+| S183 | the previous closing run (2784 Jest, 2842 pytest) | `sprints/S183/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2798 Jest passed; 2847 pytest passed, 39 skipped |
 
 ## Open in this release
 - The feedback type names can be translated per tenant; the language of the reader is asked for with the query language; the platform does not yet pick it from the profile of the user.
@@ -25,6 +28,11 @@ S182 (built and closed 14 Dec 2026; see `sprints/S182/test-results/summary.md`).
 - New rights feedback:read, feedback:write and feedback:manage were added to the rights catalogue; the Tenant Admin and Reviewer roles hold manage, the others read and write. KCHSL may want other roles.
 - The 429 rate-limit answer cannot be tested yet.
 - No Python step is planned for this story.
+- The box that collects feedback is a client-side component (AC-FBK-05); it is built with the screens, after the system guide and the wireframes.
+- Feedback is kept with the version the document has when it is left; the place is checked against the text of that version. Following the feedback to a newer version is done by the comparison that already exists.
+- An end user can leave feedback only on a published document; the check of the audience of the publication (who may open it) is not repeated here. {blue}Suggested; KCHSL to confirm.{/blue}
+- Visibility, status, windows and assignments are filled in by the stories that follow; the feedback starts as pending and visible to members.
+- The 429 rate-limit answer cannot be tested yet.
 
 ## Go / no-go
 Open until the release closes. The decision is the product owner's.
