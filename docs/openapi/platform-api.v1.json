@@ -9717,29 +9717,93 @@
         "tags": [
           "Feedback"
         ],
-        "summary": "List feedback",
-        "description": "In plain words: list feedback. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "summary": "List the feedback of the tenant",
+        "description": "In plain words: list the feedback of the tenant. ADMIN FEEDBACK CONSOLE (S184): answers 200 with the feedback of the tenant of the caller, newest first, at most limit items (default 50, at most 100), narrowed by document_id, section_id, status, type, user, from and to (all optional). meta.next_cursor is the cursor of the next page (null at the end); an invalid cursor is 422 naming cursor. meta.by_section lists {document_id, section_id, count} for every document and section that holds feedback, counted over the whole narrowed set and not only the page (section_id null means the document as a whole). The roles that manage feedback (A1, A2, A4, A5) see all feedback of the tenant; any other reader sees only what they wrote. Any other query field is 422 naming it. The right feedback:read is needed.",
         "x-contract-id": "API-FBK-02",
         "x-frd": [
           "FR-112"
         ],
         "x-status": "draft",
         "x-release": "R1",
-        "x-screens": [
-          "WF-25"
-        ],
         "x-actors": [
+          "A1",
+          "A2",
           "A4",
           "A5",
           "A6"
         ],
-        "x-list": true,
         "parameters": [
           {
-            "$ref": "#/components/parameters/Limit"
+            "name": "document_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
           },
           {
-            "$ref": "#/components/parameters/Cursor"
+            "name": "section_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -9759,13 +9823,19 @@
           "403": {
             "$ref": "#/components/responses/Forbidden"
           },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
           "429": {
             "$ref": "#/components/responses/TooManyRequests"
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
           }
-        }
+        },
+        "x-screens": [
+          "WF-25"
+        ]
       }
     },
     "/api/v1/feedback/exports": {
@@ -9887,18 +9957,17 @@
         "tags": [
           "Feedback"
         ],
-        "summary": "Get one feedback item with its replies",
-        "description": "In plain words: get one feedback item with its replies. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "summary": "Read one piece of feedback",
+        "description": "In plain words: read one piece of feedback. ADMIN FEEDBACK CONSOLE (S184): answers 200 with the feedback and its replies in order (replies is an empty list until replies are given). feedback_id must be feedback of the tenant of the caller; any other value, and feedback of another author for a reader who does not manage feedback, is 404. The right feedback:read is needed.",
         "x-contract-id": "API-FBK-03",
         "x-frd": [
           "FR-112"
         ],
         "x-status": "draft",
         "x-release": "R1",
-        "x-screens": [
-          "WF-25"
-        ],
         "x-actors": [
+          "A1",
+          "A2",
           "A4",
           "A5",
           "A6"
@@ -9939,7 +10008,10 @@
           "default": {
             "$ref": "#/components/responses/ServerError"
           }
-        }
+        },
+        "x-screens": [
+          "WF-25"
+        ]
       }
     },
     "/api/v1/feedback/{feedback_id}/replies": {

@@ -69,7 +69,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | US-FBK01-005 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
 | US-FBK01-006 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
 | US-FBK01-007 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
-| US-FBK01-008 | `feedback_items`, `feedback_replies`, `annotations` | none | Every row carries the tenant identifier; changes in one transaction |
+| US-FBK01-008 | `feedback_items` | none (an audit entry when refused) | Every query carries the tenant identifier; the cursor holds only a time and an identifier |
 | US-FBK01-009 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
 | US-FBK01-010 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
 | US-FBK01-011 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
@@ -306,19 +306,20 @@ sequenceDiagram
 
 ### 6.8 US-FBK01-008 - Admin feedback console: server rules (Backend)
 
-Contracts: owns API-FBK-02, API-FBK-03; uses none. Screens: none.
+Contracts: owns API-FBK-02, API-FBK-03; uses API-FBK-01. Screens: none. Built at S184: the feedback of the tenant is listed newest first in pages, grouped by document and section with a count for each section, narrowed by document, section, status, type, user and date; one piece of feedback is read with its replies. A reader who does not manage feedback sees only what they wrote.
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
 | backend/apps/platform-api/src/controllers/feedback/admin-feedback-console.controller.ts | `AdminFeedbackConsoleController`: listFeedback(), getFeedback() | US-FBK01-008 | API-FBK-02, API-FBK-03 | ST-FBK01-008-BE-01 |
-| backend/libs/feedback/src/services/admin-feedback-console.service.ts | `AdminFeedbackConsoleService`: listFeedback(), getFeedback() | US-FBK01-008 | API-FBK-02, API-FBK-03 | ST-FBK01-008-BE-02 |
-| backend/libs/feedback/src/repositories/admin-feedback-console/contract.ts, database.ts, index.ts | `AdminFeedbackConsoleRepository`: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5) | US-FBK01-008 | - | ST-FBK01-008-BE-03 |
-| backend/apps/platform-api/src/dtos/feedback/admin-feedback-console.dto.ts | `AdminFeedbackConsoleDto`: one request and one response shape per contract | US-FBK01-008 | API-FBK-02, API-FBK-03 | ST-FBK01-008-BE-04 |
+| backend/libs/feedback/src/services/admin-feedback-console.service.ts | `AdminFeedbackConsoleService`: listFeedback(), getFeedback() (role, filters, pages, counts, audit of refusals) | US-FBK01-008 | API-FBK-02, API-FBK-03 | ST-FBK01-008-BE-02 |
+| backend/libs/feedback/src/repositories/feedback-items/contract.ts, database.ts, index.ts | `FeedbackItemsRepository`: list(), countBySection() added (the only code that touches PostgreSQL, rule B5) | US-FBK01-008 | - | ST-FBK01-008-BE-03 |
+| backend/apps/platform-api/src/dtos/feedback/admin-feedback-console.dto.ts | `AdminFeedbackConsoleDto`: toPage(), toOne() | US-FBK01-008 | API-FBK-02, API-FBK-03 | ST-FBK01-008-BE-04 |
+| backend/libs/feedback/src/list-model.ts | `listQuery()`, `readCursor()`, `writeCursor()`, `mayRead()`: the decision of each rule, no I/O | US-FBK01-008 | API-FBK-02, API-FBK-03 | ST-FBK01-008-BE-05 |
 
 | Method | Steps (control steps named) | Depends on |
 |---|---|---|
-| AdminFeedbackConsoleService.listFeedback | Guard checks role and tenant; validator checks every field; apply the rules of the story; read only this tenant's rows and page the result | AccessGuard.canActivate, RequestValidator.validate, AdminFeedbackConsoleRepository.list |
-| AdminFeedbackConsoleService.getFeedback | Guard checks role and tenant; validator checks every field; apply the rules of the story; read only this tenant's rows and page the result | AccessGuard.canActivate, RequestValidator.validate, AdminFeedbackConsoleRepository.list |
+| AdminFeedbackConsoleService.listFeedback | Guard checks role and tenant; validate the filters and cursor; narrow a reader who does not manage feedback to their own; read one page and the counts of each section; write the audit entry when refused | AccessGuard.canActivate, FeedbackItemsRepository.list, FeedbackItemsRepository.countBySection, AuditWriter.write |
+| AdminFeedbackConsoleService.getFeedback | Guard checks role and tenant; read the feedback of the tenant; check the reader may see it; write the audit entry when refused | AccessGuard.canActivate, FeedbackItemsRepository.find, AuditWriter.write |
 
 ```mermaid
 sequenceDiagram
@@ -616,3 +617,13 @@ Story US-FBK01-002 built leaving feedback (API-FBK-01 in detail, one new table).
 | feedback-model | The request and the check of a place against the text of the document | AC-FBK-01, AC-FBK-02, AC-FBK-04 |
 | services/anchored-feedback | Document and place, type, keeping the feedback, audit | AC-FBK-01, AC-FBK-02, AC-FBK-03, AC-FBK-04 |
 | repositories/feedback-items | Table feedback_items | AC-FBK-01 |
+
+### 6.8.1 Release R71, Sprint S184; 14 Dec 2026
+
+Story US-FBK01-008 built reading feedback (API-FBK-02, API-FBK-03 in detail, no new table).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| list-model | Filters, dates, page size, cursor and who may read | AC-FBK-27 |
+| services/admin-feedback-console | The list with counts per section, one item, audit of refusals | AC-FBK-27 |
+| repositories/feedback-items | list() and countBySection() | AC-FBK-27 |

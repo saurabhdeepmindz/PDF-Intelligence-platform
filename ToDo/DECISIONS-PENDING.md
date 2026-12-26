@@ -1,6 +1,6 @@
 # Decisions pending - PDF-Intelligence-platform
 
-Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 237 rows (99 pending, 138 suggested).
+Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested = we decided on the client's behalf; the text in blue needs the client's confirmation.{/blue} 238 rows (99 pending, 139 suggested).
 
 ## Design decisions
 
@@ -198,6 +198,7 @@ Made from `ToDo/decisions.json`. Pending = open, no answer yet. {blue}Suggested 
 | DEC-352 | {blue}S180 = US-RDX01-006: a data-subject request is carried out in the call over the newest 200 documents; correction and erasure write new versions and leave earlier versions and derived results; purpose limitation by the metadata purpose; 30 days to answer; all Suggested{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-353 | {blue}S182 = US-FBK01-003: at most 50 feedback types per tenant; types are retired, never deleted; new rights feedback:read, feedback:write, feedback:manage (Tenant Admin and Reviewer manage; Viewer, Contributor and Publisher read and write){/blue} | Suggested |  |  | G1-09 | Product owner |  |
 | DEC-354 | {blue}S183 = US-FBK01-002: at most 4000 characters of feedback and 2000 of selected text; an end user may leave feedback only on a published document{/blue} | Suggested |  |  | G1-09 | Product owner |  |
+| DEC-355 | {blue}S184 = US-FBK01-008: managers see all feedback of the tenant, other readers only their own; 50 items a page, at most 100{/blue} | Suggested |  |  | G1-09 | Product owner |  |
 
 ## Assumptions
 

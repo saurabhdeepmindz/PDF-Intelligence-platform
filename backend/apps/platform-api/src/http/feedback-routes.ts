@@ -24,14 +24,17 @@
 
 import type { FeedbackTypesController } from '../controllers/feedback/feedback-types.controller';
 import type { AnchoredFeedbackController } from '../controllers/feedback/anchored-feedback.controller';
+import type { AdminFeedbackConsoleController } from '../controllers/feedback/admin-feedback-console.controller';
 
-export type FeedbackTarget = 'createFeedbackType' | 'listFeedbackTypes' | 'updateFeedbackType' | 'createFeedback';
-export type FeedbackCalls = Pick<FeedbackTypesController, 'createFeedbackType' | 'listFeedbackTypes' | 'updateFeedbackType'> & Pick<AnchoredFeedbackController, 'createFeedback'>;
+export type FeedbackTarget = 'createFeedbackType' | 'listFeedbackTypes' | 'updateFeedbackType' | 'createFeedback' | 'listFeedback' | 'getFeedback';
+export type FeedbackCalls = Pick<FeedbackTypesController, 'createFeedbackType' | 'listFeedbackTypes' | 'updateFeedbackType'> & Pick<AnchoredFeedbackController, 'createFeedback'> & Pick<AdminFeedbackConsoleController, 'listFeedback' | 'getFeedback'>;
 const ID = '([^/]+)';
 
 export const FEEDBACK_ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: FeedbackTarget; param?: string }> = [
   { method: 'POST', pattern: /^\/api\/v1\/feedback-types$/, target: 'createFeedbackType' },
   { method: 'GET', pattern: /^\/api\/v1\/feedback-types$/, target: 'listFeedbackTypes' },
   { method: 'POST', pattern: /^\/api\/v1\/feedback$/, target: 'createFeedback' },
+  { method: 'GET', pattern: /^\/api\/v1\/feedback$/, target: 'listFeedback' },
+  { method: 'GET', pattern: new RegExp(`^/api/v1/feedback/${ID}$`), target: 'getFeedback', param: 'feedback_id' },
   { method: 'PUT', pattern: new RegExp(`^/api/v1/feedback-types/${ID}$`), target: 'updateFeedbackType', param: 'type_id' },
 ];

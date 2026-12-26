@@ -23,4 +23,8 @@ export { PrismaFeedbackItemsRepository } from './repositories/feedback-items';
 export type { FeedbackItemRow, FeedbackItemsRepository } from './repositories/feedback-items';
 export { InMemoryFeedbackItems } from './testing/in-memory-feedback-items';
 export { MAX_BODY, MAX_QUOTE } from './feedback-model';
+export { AdminFeedbackConsoleService } from './services/admin-feedback-console.service';
+export type { FeedbackPage } from './services/admin-feedback-console.service';
+export type { ItemFilter, SectionCount } from './repositories/feedback-items';
+export { DEFAULT_LIMIT, MAX_LIMIT } from './list-model';
 export { ADMIN_ROLES, MANAGER_ROLES, WRITER_ROLES } from './problem';

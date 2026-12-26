@@ -13,7 +13,7 @@ nav.side ul{list-style:none;margin:0;padding:0}nav.side ul ul{margin:2px 0 6px 1
 nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#fff}nav.side .t{font-weight:700;color:var(--teal);padding:2px 8px 8px}
 .menubtn{display:none}
 @media(max-width:900px){.layout{display:block}nav.side{display:none;position:fixed;inset:0 25% 0 0;z-index:20;max-height:100vh;box-shadow:4px 0 16px #0004}nav.side.open{display:block}.menubtn{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--teal);color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:600}}
-.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-FBK-01 Feedback and collaboration</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-fbk01-001-feedback-console-screen-frontend'>6.1 US-FBK01-001 - Feedback Console screen (Frontend)</a></li><li><a href='#62-us-fbk01-002-anchored-feedback-server-rules-backend'>6.2 US-FBK01-002 - Anchored feedback: server rules (Backend)</a></li><li><a href='#63-us-fbk01-003-feedback-types-platform-rules-backend'>6.3 US-FBK01-003 - Feedback types: platform rules (Backend)</a></li><li><a href='#64-us-fbk01-004-context-linkage-platform-rules-backend'>6.4 US-FBK01-004 - Context linkage: platform rules (Backend)</a></li><li><a href='#65-us-fbk01-005-threaded-replies-server-rules-backend'>6.5 US-FBK01-005 - Threaded replies: server rules (Backend)</a></li><li><a href='#66-us-fbk01-006-status-workflow-server-rules-backend'>6.6 US-FBK01-006 - Status workflow: server rules (Backend)</a></li><li><a href='#67-us-fbk01-007-visibility-rules-platform-rules-backend'>6.7 US-FBK01-007 - Visibility rules: platform rules (Backend)</a></li><li><a href='#68-us-fbk01-008-admin-feedback-console-server-rules-backend'>6.8 US-FBK01-008 - Admin feedback console: server rules (Backend)</a></li><li><a href='#69-us-fbk01-009-feedback-windows-server-rules-backend'>6.9 US-FBK01-009 - Feedback windows: server rules (Backend)</a></li><li><a href='#610-us-fbk01-010-export-reports-server-rules-backend'>6.10 US-FBK01-010 - Export &amp; reports: server rules (Backend)</a></li><li><a href='#611-us-fbk01-011-assignments-slas-platform-rules-backend'>6.11 US-FBK01-011 - Assignments &amp; SLAs: platform rules (Backend)</a></li><li><a href='#612-us-fbk01-012-highlights-private-notes-platform-rules-backend'>6.12 US-FBK01-012 - Highlights &amp; private notes: platform rules (Backend)</a></li><li><a href='#613-us-fbk01-013-check-access-input-limits-and-audit-of-feedback-annotations-and-collaboration-end-to-end-integration'>6.13 US-FBK01-013 - Check access, input limits and audit of feedback, annotations and collaboration end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a><ul><li><a href='#621-release-r71-sprint-s183-14-dec-2026'>6.2.1 Release R71, Sprint S183; 14 Dec 2026</a></li></ul></li></ul></nav><div class='wrap'><h1 id="lld-epic-fbk-01-feedback-annotations-and-collaboration">LLD - EPIC-FBK-01 Feedback, annotations and collaboration</h1>
+.btn{display:inline-block;background:#fff;color:var(--teal);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:10px}</style></head><body><header class='top'><div class='wrap' style='padding:0 16px'><h1 style='display:block'>LLD EPIC-FBK-01 Feedback and collaboration</h1><p>PDF Intelligence Platform - Client: KCHSL (first tenant) - Author: Deepmindz presales</p></div></header><div class='layout'><nav class='side'><div class='t'>Contents</div><ul><li><a href='#1-purpose-scope-and-status'>1. Purpose, scope and status</a></li><li><a href='#2-approach-in-plain-words'>2. Approach in plain words</a></li><li><a href='#3-reuse-and-change-register'>3. Reuse and change register</a></li><li><a href='#4-architecture'>4. Architecture</a></li><li><a href='#5-data'>5. Data</a></li><li><a href='#6-slices'>6. Slices</a><ul><li><a href='#61-us-fbk01-001-feedback-console-screen-frontend'>6.1 US-FBK01-001 - Feedback Console screen (Frontend)</a></li><li><a href='#62-us-fbk01-002-anchored-feedback-server-rules-backend'>6.2 US-FBK01-002 - Anchored feedback: server rules (Backend)</a></li><li><a href='#63-us-fbk01-003-feedback-types-platform-rules-backend'>6.3 US-FBK01-003 - Feedback types: platform rules (Backend)</a></li><li><a href='#64-us-fbk01-004-context-linkage-platform-rules-backend'>6.4 US-FBK01-004 - Context linkage: platform rules (Backend)</a></li><li><a href='#65-us-fbk01-005-threaded-replies-server-rules-backend'>6.5 US-FBK01-005 - Threaded replies: server rules (Backend)</a></li><li><a href='#66-us-fbk01-006-status-workflow-server-rules-backend'>6.6 US-FBK01-006 - Status workflow: server rules (Backend)</a></li><li><a href='#67-us-fbk01-007-visibility-rules-platform-rules-backend'>6.7 US-FBK01-007 - Visibility rules: platform rules (Backend)</a></li><li><a href='#68-us-fbk01-008-admin-feedback-console-server-rules-backend'>6.8 US-FBK01-008 - Admin feedback console: server rules (Backend)</a></li><li><a href='#69-us-fbk01-009-feedback-windows-server-rules-backend'>6.9 US-FBK01-009 - Feedback windows: server rules (Backend)</a></li><li><a href='#610-us-fbk01-010-export-reports-server-rules-backend'>6.10 US-FBK01-010 - Export &amp; reports: server rules (Backend)</a></li><li><a href='#611-us-fbk01-011-assignments-slas-platform-rules-backend'>6.11 US-FBK01-011 - Assignments &amp; SLAs: platform rules (Backend)</a></li><li><a href='#612-us-fbk01-012-highlights-private-notes-platform-rules-backend'>6.12 US-FBK01-012 - Highlights &amp; private notes: platform rules (Backend)</a></li><li><a href='#613-us-fbk01-013-check-access-input-limits-and-audit-of-feedback-annotations-and-collaboration-end-to-end-integration'>6.13 US-FBK01-013 - Check access, input limits and audit of feedback, annotations and collaboration end to end (Integration)</a></li></ul></li><li><a href='#7-contract-ownership'>7. Contract ownership</a></li><li><a href='#7a-security-controls-owasp-control-table'>7a. Security controls (OWASP control table)</a></li><li><a href='#8-integration-and-dependencies'>8. Integration and Dependencies</a></li><li><a href='#9-build-order'>9. Build order</a></li><li><a href='#10-test-plan-summary'>10. Test plan summary</a></li><li><a href='#11-open-points'>11. Open points</a></li><li><a href='#12-version-history'>12. Version history</a><ul><li><a href='#621-release-r71-sprint-s183-14-dec-2026'>6.2.1 Release R71, Sprint S183; 14 Dec 2026</a></li><li><a href='#681-release-r71-sprint-s184-14-dec-2026'>6.8.1 Release R71, Sprint S184; 14 Dec 2026</a></li></ul></li></ul></nav><div class='wrap'><h1 id="lld-epic-fbk-01-feedback-annotations-and-collaboration">LLD - EPIC-FBK-01 Feedback, annotations and collaboration</h1>
 <p><strong>Version 0.1 · 11 Dec 2026 · Draft for review.</strong> PDF Intelligence Platform. Client: KCHSL (first tenant). Author: Deepmindz presales. Text in blue is suggested and needs confirmation.</p>
 <h2 id="1-purpose-scope-and-status">1. Purpose, scope and status</h2>
 <p>This design turns the user stories of <strong>EPIC-FBK-01</strong> into classes, methods and files, so that sub-tasks can be written without a new design discussion. It does not repeat the stories or the contracts; it names them.</p>
@@ -204,9 +204,9 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>US-FBK01-008</td>
-<td><code>feedback_items</code>, <code>feedback_replies</code>, <code>annotations</code></td>
-<td>none</td>
-<td>Every row carries the tenant identifier; changes in one transaction</td>
+<td><code>feedback_items</code></td>
+<td>none (an audit entry when refused)</td>
+<td>Every query carries the tenant identifier; the cursor holds only a time and an identifier</td>
 </tr>
 <tr>
 <td>US-FBK01-009</td>
@@ -350,21 +350,21 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td><code>AnchoredFeedbackService</code>: createFeedback() (role, document and place, type, store, audit of numbers)</td>
 <td>US-FBK01-002</td>
 <td>API-FBK-01</td>
-<td>ST-FBK01-002-BE-01</td>
+<td>ST-FBK01-002-BE-02</td>
 </tr>
 <tr>
 <td>backend/libs/documents/src/services/feedback-document-source.ts</td>
 <td><code>feedbackDocumentSource()</code>: gives feedback the documents of the tenant with their sections, text blocks and publication</td>
 <td>US-FBK01-002</td>
 <td>API-FBK-01</td>
-<td>ST-FBK01-002-BE-01</td>
+<td>ST-FBK01-002-BE-06</td>
 </tr>
 <tr>
 <td>backend/libs/feedback/src/feedback-model.ts</td>
 <td><code>feedbackRequest()</code>, <code>placeOf()</code>: the decision of each rule, no I/O</td>
 <td>US-FBK01-002</td>
 <td>API-FBK-01</td>
-<td>ST-FBK01-002-BE-02</td>
+<td>ST-FBK01-002-BE-05</td>
 </tr>
 <tr>
 <td>backend/libs/feedback/src/repositories/feedback-items/contract.ts, database.ts, index.ts</td>
@@ -799,7 +799,7 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
   R--&gt;&gt;O: result
 </pre>
 <h3 id="68-us-fbk01-008-admin-feedback-console-server-rules-backend">6.8 US-FBK01-008 - Admin feedback console: server rules (Backend)</h3>
-<p>Contracts: owns API-FBK-02, API-FBK-03; uses none. Screens: none.</p>
+<p>Contracts: owns API-FBK-02, API-FBK-03; uses API-FBK-01. Screens: none. Built at S184: the feedback of the tenant is listed newest first in pages, grouped by document and section with a count for each section, narrowed by document, section, status, type, user and date; one piece of feedback is read with its replies. A reader who does not manage feedback sees only what they wrote.</p>
 <table>
 <thead>
 <tr>
@@ -820,24 +820,31 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 </tr>
 <tr>
 <td>backend/libs/feedback/src/services/admin-feedback-console.service.ts</td>
-<td><code>AdminFeedbackConsoleService</code>: listFeedback(), getFeedback()</td>
+<td><code>AdminFeedbackConsoleService</code>: listFeedback(), getFeedback() (role, filters, pages, counts, audit of refusals)</td>
 <td>US-FBK01-008</td>
 <td>API-FBK-02, API-FBK-03</td>
 <td>ST-FBK01-008-BE-02</td>
 </tr>
 <tr>
-<td>backend/libs/feedback/src/repositories/admin-feedback-console/contract.ts, database.ts, index.ts</td>
-<td><code>AdminFeedbackConsoleRepository</code>: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5)</td>
+<td>backend/libs/feedback/src/repositories/feedback-items/contract.ts, database.ts, index.ts</td>
+<td><code>FeedbackItemsRepository</code>: list(), countBySection() added (the only code that touches PostgreSQL, rule B5)</td>
 <td>US-FBK01-008</td>
 <td>-</td>
 <td>ST-FBK01-008-BE-03</td>
 </tr>
 <tr>
 <td>backend/apps/platform-api/src/dtos/feedback/admin-feedback-console.dto.ts</td>
-<td><code>AdminFeedbackConsoleDto</code>: one request and one response shape per contract</td>
+<td><code>AdminFeedbackConsoleDto</code>: toPage(), toOne()</td>
 <td>US-FBK01-008</td>
 <td>API-FBK-02, API-FBK-03</td>
 <td>ST-FBK01-008-BE-04</td>
+</tr>
+<tr>
+<td>backend/libs/feedback/src/list-model.ts</td>
+<td><code>listQuery()</code>, <code>readCursor()</code>, <code>writeCursor()</code>, <code>mayRead()</code>: the decision of each rule, no I/O</td>
+<td>US-FBK01-008</td>
+<td>API-FBK-02, API-FBK-03</td>
+<td>ST-FBK01-008-BE-05</td>
 </tr>
 </tbody>
 </table>
@@ -852,13 +859,13 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <tbody>
 <tr>
 <td>AdminFeedbackConsoleService.listFeedback</td>
-<td>Guard checks role and tenant; validator checks every field; apply the rules of the story; read only this tenant's rows and page the result</td>
-<td>AccessGuard.canActivate, RequestValidator.validate, AdminFeedbackConsoleRepository.list</td>
+<td>Guard checks role and tenant; validate the filters and cursor; narrow a reader who does not manage feedback to their own; read one page and the counts of each section; write the audit entry when refused</td>
+<td>AccessGuard.canActivate, FeedbackItemsRepository.list, FeedbackItemsRepository.countBySection, AuditWriter.write</td>
 </tr>
 <tr>
 <td>AdminFeedbackConsoleService.getFeedback</td>
-<td>Guard checks role and tenant; validator checks every field; apply the rules of the story; read only this tenant's rows and page the result</td>
-<td>AccessGuard.canActivate, RequestValidator.validate, AdminFeedbackConsoleRepository.list</td>
+<td>Guard checks role and tenant; read the feedback of the tenant; check the reader may see it; write the audit entry when refused</td>
+<td>AccessGuard.canActivate, FeedbackItemsRepository.find, AuditWriter.write</td>
 </tr>
 </tbody>
 </table>
@@ -1768,6 +1775,34 @@ nav.side a:hover{background:#eef6f6}nav.side a.on{background:var(--teal);color:#
 <td>repositories/feedback-items</td>
 <td>Table feedback_items</td>
 <td>AC-FBK-01</td>
+</tr>
+</tbody>
+</table>
+<h3 id="681-release-r71-sprint-s184-14-dec-2026">6.8.1 Release R71, Sprint S184; 14 Dec 2026</h3>
+<p>Story US-FBK01-008 built reading feedback (API-FBK-02, API-FBK-03 in detail, no new table).</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Added or decided</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>list-model</td>
+<td>Filters, dates, page size, cursor and who may read</td>
+<td>AC-FBK-27</td>
+</tr>
+<tr>
+<td>services/admin-feedback-console</td>
+<td>The list with counts per section, one item, audit of refusals</td>
+<td>AC-FBK-27</td>
+</tr>
+<tr>
+<td>repositories/feedback-items</td>
+<td>list() and countBySection()</td>
+<td>AC-FBK-27</td>
 </tr>
 </tbody>
 </table></div></div><button class='menubtn' onclick="document.querySelector('nav.side').classList.toggle('open')">Menu</button>

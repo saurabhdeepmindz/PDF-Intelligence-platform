@@ -22,11 +22,23 @@
  */
 
 
-import type { FeedbackItemRow, FeedbackItemsRepository } from '../repositories/feedback-items';
+import type { FeedbackItemRow, FeedbackItemsRepository, ItemFilter, SectionCount } from '../repositories/feedback-items';
+
+const fits = (r: FeedbackItemRow, f: ItemFilter): boolean => (!f.documentId || r.documentId === f.documentId) && (!f.sectionId || r.sectionId === f.sectionId) && (!f.status || r.status === f.status) && (!f.type || r.typeKey === f.type)
+  && (!f.authorId || r.authorId === f.authorId) && (!f.onlyAuthor || r.authorId === f.onlyAuthor) && (!f.from || r.createdAt >= f.from) && (!f.to || r.createdAt <= f.to);
 
 export class InMemoryFeedbackItems implements FeedbackItemsRepository {
   readonly rows: FeedbackItemRow[] = [];
 
   async insert(row: FeedbackItemRow): Promise<FeedbackItemRow> { this.rows.push({ ...row }); return { ...row }; }
   async find(tenantId: string, id: string): Promise<FeedbackItemRow | undefined> { const r = this.rows.find((x) => x.tenantId === tenantId && x.id === id); return r && { ...r }; }
+  async list(tenantId: string, filter: ItemFilter, limit: number, after?: { at: Date; id: string }): Promise<FeedbackItemRow[]> {
+    const newer = (r: FeedbackItemRow) => !after || r.createdAt < after.at || (r.createdAt.getTime() === after.at.getTime() && r.id < after.id);
+    return this.rows.filter((r) => r.tenantId === tenantId && fits(r, filter) && newer(r)).sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || (a.id < b.id ? 1 : -1)).slice(0, limit).map((r) => ({ ...r }));
+  }
+  async countBySection(tenantId: string, filter: ItemFilter): Promise<SectionCount[]> {
+    const by = new Map<string, SectionCount>();
+    for (const r of this.rows.filter((x) => x.tenantId === tenantId && fits(x, filter))) { const k = `${r.documentId}|${r.sectionId}`; const c = by.get(k) ?? { documentId: r.documentId, sectionId: r.sectionId, count: 0 }; c.count += 1; by.set(k, c); }
+    return [...by.values()].sort((a, b) => a.documentId.localeCompare(b.documentId) || String(a.sectionId).localeCompare(String(b.sectionId)));
+  }
 }

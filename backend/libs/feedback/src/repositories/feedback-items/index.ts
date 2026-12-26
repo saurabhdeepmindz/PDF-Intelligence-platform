@@ -23,4 +23,4 @@
 
 
 export { PrismaFeedbackItemsRepository } from './database';
-export type { FeedbackItemRow, FeedbackItemsRepository } from './contract';
+export type { FeedbackItemRow, FeedbackItemsRepository, ItemFilter, SectionCount } from './contract';

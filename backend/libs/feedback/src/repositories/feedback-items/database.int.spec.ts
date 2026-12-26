@@ -61,4 +61,26 @@ describeWithDatabase('PrismaFeedbackItemsRepository', () => {
     expect(await repo.find(t1, 'not-an-id')).toBeUndefined();
     expect(await repo.find(t1, randomUUID())).toBeUndefined();
   });
+  it('lists newest first after a cursor, narrowed by a filter, and only within the tenant', async () => {
+    const doc = randomUUID();
+    const mk = (tenantId: string, sec: string, sec2: number, who = 'u1') => ({ ...row(tenantId), documentId: doc, sectionId: sec, authorId: who, createdAt: new Date(Date.UTC(2026, 11, 2, 0, 0, sec2)) });
+    const rows = [mk(t1, 's1', 1), mk(t1, 's1', 2), mk(t1, 's2', 3, 'u2'), mk(t2, 's1', 4)];
+    for (const r of rows) await repo.insert(r);
+    const all = await repo.list(t1, { documentId: doc }, 10);
+    expect(all.map((r) => r.createdAt.getUTCSeconds())).toEqual([3, 2, 1]);
+    const second = await repo.list(t1, { documentId: doc }, 10, { at: all[0].createdAt, id: all[0].id });
+    expect(second.map((r) => r.createdAt.getUTCSeconds())).toEqual([2, 1]);
+    expect(await repo.list(t1, { documentId: doc, sectionId: 's2' }, 10)).toHaveLength(1);
+    expect(await repo.list(t1, { documentId: doc, onlyAuthor: 'u1' }, 10)).toHaveLength(2);
+    expect(await repo.list(t1, { documentId: doc, from: new Date(Date.UTC(2026, 11, 2, 0, 0, 2)), to: new Date(Date.UTC(2026, 11, 2, 0, 0, 3)) }, 10)).toHaveLength(2);
+    expect(await repo.list(t2, { documentId: doc }, 10)).toHaveLength(1);
+  });
+  it('counts the items of each section for a filter and for the tenant only', async () => {
+    const doc = randomUUID();
+    for (const sec of ['s1', 's1', 's2']) await repo.insert({ ...row(t1), documentId: doc, sectionId: sec });
+    await repo.insert({ ...row(t1), documentId: doc, sectionId: null, anchorKind: 'document' });
+    await repo.insert({ ...row(t2), documentId: doc, sectionId: 's1' });
+    const counts = await repo.countBySection(t1, { documentId: doc });
+    expect(counts.map((c) => [c.sectionId, c.count]).sort()).toEqual([['s1', 2], ['s2', 1], [null, 1]].sort());
+  });
 });

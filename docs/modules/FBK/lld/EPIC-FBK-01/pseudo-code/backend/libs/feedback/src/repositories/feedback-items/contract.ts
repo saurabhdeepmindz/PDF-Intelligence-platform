@@ -27,7 +27,14 @@ export interface FeedbackItemRow {
   anchorKind: string; sectionId: string | null; blockId: string | null; start: number | null; end: number | null; quote: string | null; page: number | null;
   typeKey: string; body: string; status: string; visibility: string; authorId: string; createdAt: Date;
 }
+/** What a list is narrowed by (every part is optional); `onlyAuthor` limits it to what one person wrote. */
+export interface ItemFilter { documentId?: string; sectionId?: string; status?: string; type?: string; authorId?: string; from?: Date; to?: Date; onlyAuthor?: string }
+export interface SectionCount { documentId: string; sectionId: string | null; count: number }
 export interface FeedbackItemsRepository {
   insert(row: FeedbackItemRow): Promise<FeedbackItemRow>;
   find(tenantId: string, id: string): Promise<FeedbackItemRow | undefined>;
+  /** Newest first, `limit` items after the cursor. */
+  list(tenantId: string, filter: ItemFilter, limit: number, after?: { at: Date; id: string }): Promise<FeedbackItemRow[]>;
+  /** How many items each section of each document holds, for the same filter (the document itself, with no section, has its own count). */
+  countBySection(tenantId: string, filter: ItemFilter): Promise<SectionCount[]>;
 }

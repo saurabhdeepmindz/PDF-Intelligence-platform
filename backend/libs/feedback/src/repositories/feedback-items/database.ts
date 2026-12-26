@@ -24,7 +24,12 @@
 
 import type { PrismaClient } from '@pdf/db';
 import { UUID } from '../../problem';
-import type { FeedbackItemRow, FeedbackItemsRepository } from './contract';
+import type { FeedbackItemRow, FeedbackItemsRepository, ItemFilter, SectionCount } from './contract';
+
+const where = (tenantId: string, f: ItemFilter) => ({
+  tenantId, ...(f.documentId ? { documentId: f.documentId } : {}), ...(f.sectionId ? { sectionId: f.sectionId } : {}), ...(f.status ? { status: f.status } : {}), ...(f.type ? { typeKey: f.type } : {}),
+  ...(f.authorId ? { authorId: f.authorId } : {}), ...(f.onlyAuthor ? { authorId: f.onlyAuthor } : {}), ...(f.from || f.to ? { createdAt: { ...(f.from ? { gte: f.from } : {}), ...(f.to ? { lte: f.to } : {}) } } : {}),
+});
 
 export class PrismaFeedbackItemsRepository implements FeedbackItemsRepository {
   constructor(private readonly db: PrismaClient) {}
@@ -36,5 +41,16 @@ export class PrismaFeedbackItemsRepository implements FeedbackItemsRepository {
   async find(tenantId: string, id: string): Promise<FeedbackItemRow | undefined> {
     if (!UUID.test(id)) return undefined;
     return (await this.db.feedbackItem.findFirst({ where: { id, tenantId } })) ?? undefined;
+  }
+
+  async list(tenantId: string, filter: ItemFilter, limit: number, after?: { at: Date; id: string }): Promise<FeedbackItemRow[]> {
+    const base = where(tenantId, filter);
+    const page = after ? { AND: [base, { OR: [{ createdAt: { lt: after.at } }, { createdAt: after.at, id: { lt: after.id } }] }] } : base;
+    return this.db.feedbackItem.findMany({ where: page, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take: limit });
+  }
+
+  async countBySection(tenantId: string, filter: ItemFilter): Promise<SectionCount[]> {
+    const groups = await this.db.feedbackItem.groupBy({ by: ['documentId', 'sectionId'], where: where(tenantId, filter), _count: { _all: true }, orderBy: [{ documentId: 'asc' }, { sectionId: 'asc' }] });
+    return groups.map((g) => ({ documentId: g.documentId, sectionId: g.sectionId, count: g._count._all }));
   }
 }

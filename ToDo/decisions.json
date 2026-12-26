@@ -4956,6 +4956,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-355",
+   "kind": "decision",
+   "title": "S184 = US-FBK01-008: managers see all feedback of the tenant, other readers only their own; 50 items a page, at most 100",
+   "detail": "KCHSL to confirm who sees which feedback until the per-document rule is set",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FBK",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

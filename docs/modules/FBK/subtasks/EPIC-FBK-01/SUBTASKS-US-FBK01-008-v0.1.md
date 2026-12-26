@@ -11,8 +11,8 @@ Each card below is one piece of work a developer can pick up: it names the file,
 | Story | US-FBK01-008 - Admin feedback console: server rules (Backend) |
 | Epic | EPIC-FBK-01 Feedback, annotations and collaboration |
 | Built from | Story set v0.1, LLD EPIC-FBK-01 v0.1 section 6.8, API contract draft v1.0.0-draft.1 |
-| Sub-task cards | 4 (ST-FBK01-008-BE-01, ST-FBK01-008-BE-02, ST-FBK01-008-BE-03, ST-FBK01-008-BE-04) |
-| Contracts | owns API-FBK-02, API-FBK-03; uses none |
+| Sub-task cards | 5 (ST-FBK01-008-BE-01, ST-FBK01-008-BE-02, ST-FBK01-008-BE-03, ST-FBK01-008-BE-04, ST-FBK01-008-BE-05) |
+| Contracts | owns API-FBK-02, API-FBK-03; uses API-FBK-01 |
 | Pseudo-code | Written in LLD Pass 2 (11 Dec 2026): `lld/EPIC-FBK-01/pseudo-code/`; each card names its file. |
 | Version | 0.1 |
 
@@ -49,10 +49,11 @@ Shared classes from the Security Baseline epic. The cards call them and do not r
 
 | Order | Sub-task | Tests to write first | Then write |
 |---|---|---|---|
-| 1 | ST-FBK01-008-BE-04 | own unit tests of the class | `AdminFeedbackConsoleDto`: one request and one response shape per contract |
-| 2 | ST-FBK01-008-BE-03 | own unit tests of the class | `AdminFeedbackConsoleRepository`: find(), list(), save(), remove() (the only code that ... |
-| 3 | ST-FBK01-008-BE-02 | TC-FBK01-008-S03, TC-FBK01-008-S04, TC-FBK01-008-S05, TC-FBK01-008-S06 | `AdminFeedbackConsoleService`: listFeedback(), getFeedback() |
-| 4 | ST-FBK01-008-BE-01 | TC-FBK01-008-S01, TC-FBK01-008-S02 | `AdminFeedbackConsoleController`: listFeedback(), getFeedback() |
+| 1 | ST-FBK01-008-BE-04 | own unit tests of the class | `AdminFeedbackConsoleDto`: toPage(), toOne() |
+| 2 | ST-FBK01-008-BE-03 | own unit tests of the class | `FeedbackItemsRepository`: list(), countBySection() added |
+| 3 | ST-FBK01-008-BE-05 | own unit tests of the class | `listQuery()`, `readCursor()`, `writeCursor()`, `mayRead()` |
+| 4 | ST-FBK01-008-BE-02 | TC-FBK01-008-J01/TC-FBK01-008-P01, TC-FBK01-008-J02/TC-FBK01-008-P02 (written from the criterion before the code; supporting tests carry the same story ID) | `AdminFeedbackConsoleService`: listFeedback(), getFeedback() |
+| 5 | ST-FBK01-008-BE-01 | own unit tests of the class | `AdminFeedbackConsoleController`: listFeedback(), getFeedback() |
 
 The last card, ST-FBK01-008-BE-01, also closes the story's tests: it holds the story's test files and the final run of all cases in section 2. The LLD reserves no separate test-pack ID; see section 8.
 
@@ -64,42 +65,56 @@ The last card, ST-FBK01-008-BE-01, also closes the story's tests: it holds the s
 |---|---|
 | Relative size | Small |
 | Files | backend/apps/platform-api/src/dtos/feedback/admin-feedback-console.dto.ts |
-| Classes and methods | `AdminFeedbackConsoleDto`: one request and one response shape per contract |
-| What to do | Write one request and one response shape per contract, with the validation rules of the contract (type, length, format, unknown fields refused). |
+| Classes and methods | `AdminFeedbackConsoleDto`: toPage(), toOne() |
+| What to do | Write the answer shape of the list and of one piece of feedback. |
 | Depends on | none inside this story |
 | Test first | own unit tests of the class; they carry the story and the criterion (written from the criterion before the code; supporting tests carry the same story ID) |
 | Pseudo-code | `lld/EPIC-FBK-01/pseudo-code/backend/apps/platform-api/src/dtos/feedback/admin-feedback-console.dto.ts` (status pseudo, written in LLD Pass 2). Copy it first and keep the `@status` and `@lld` tags. |
-| Prevention checks | Identifiers in the path: not applicable (not a route); Rollback test: not applicable (no write); Date rule: any date comparison uses the shared day helper; test with the clock at 23:00 local time; Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story) |
+| Prevention checks | Identifiers in the path: not applicable (not a route); Rollback test: not applicable (no write); Date rule: not applicable (no date comparison in the card); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story) |
 | Done when | the unit tests of the class pass; the class is under its size limits; the trace tags name story US-FBK01-008 and the contracts |
 
-### ST-FBK01-008-BE-03 - AdminFeedbackConsoleRepository (repo)
+### ST-FBK01-008-BE-03 - FeedbackItemsRepository (list) (repo)
 
 | Row | Content |
 |---|---|
 | Relative size | Medium |
-| Files | backend/libs/feedback/src/repositories/admin-feedback-console/contract.ts, database.ts, index.ts |
-| Classes and methods | `AdminFeedbackConsoleRepository`: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5) |
-| What to do | Write the contract, the database implementation and the door. This is the only code that touches PostgreSQL; every query carries the tenant identifier; use parameters, never text joined into a statement. |
+| Files | backend/libs/feedback/src/repositories/feedback-items/contract.ts, database.ts, index.ts |
+| Classes and methods | `FeedbackItemsRepository`: list(), countBySection() added |
+| What to do | Add the page query newest first after a cursor and the count of each section; every query carries the tenant identifier; use parameters, never text joined into a statement. |
 | Depends on | none inside this story |
 | Test first | own unit tests of the class; they carry the story and the criterion (written from the criterion before the code; supporting tests carry the same story ID) |
-| Pseudo-code | `lld/EPIC-FBK-01/pseudo-code/backend/libs/feedback/src/repositories/admin-feedback-console/contract.ts` (status pseudo, written in LLD Pass 2). Copy it first and keep the `@status` and `@lld` tags. |
-| Prevention checks | Identifiers in the path: not applicable (no identifier in a path in this card); Rollback test: not applicable (no multi-row write in this card); Date rule: any date comparison uses the shared day helper; test with the clock at 23:00 local time; Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story) |
+| Pseudo-code | `lld/EPIC-FBK-01/pseudo-code/backend/libs/feedback/src/repositories/feedback-items/contract.ts` (status pseudo, written in LLD Pass 2). Copy it first and keep the `@status` and `@lld` tags. |
+| Prevention checks | Identifiers in the path: not applicable (not a route); Rollback test: not applicable (no write); Date rule: not applicable (no date comparison in the card); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story) |
+| Done when | the unit tests of the class pass; the class is under its size limits; the trace tags name story US-FBK01-008 and the contracts |
+
+### ST-FBK01-008-BE-05 - ListModel (policy)
+
+| Row | Content |
+|---|---|
+| Relative size | Small |
+| Files | backend/libs/feedback/src/list-model.ts |
+| Classes and methods | `listQuery()`, `readCursor()`, `writeCursor()`, `mayRead()` |
+| What to do | Write the decision of each rule as a pure function with no I/O: filters, dates, page size, cursor, who may read. |
+| Depends on | none inside this story |
+| Test first | own unit tests of the class; they carry the story and the criterion (written from the criterion before the code; supporting tests carry the same story ID) |
+| Pseudo-code | `lld/EPIC-FBK-01/pseudo-code/backend/libs/feedback/src/list-model.ts` (status pseudo, written in LLD Pass 2). Copy it first and keep the `@status` and `@lld` tags. |
+| Prevention checks | Identifiers in the path: not applicable (not a route); Rollback test: not applicable (no write); Date rule: not applicable (no date comparison in the card); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story) |
 | Done when | the unit tests of the class pass; the class is under its size limits; the trace tags name story US-FBK01-008 and the contracts |
 
 ### ST-FBK01-008-BE-02 - AdminFeedbackConsoleService (service)
 
 | Row | Content |
 |---|---|
-| Relative size | Small |
+| Relative size | Medium |
 | Files | backend/libs/feedback/src/services/admin-feedback-console.service.ts |
 | Classes and methods | `AdminFeedbackConsoleService`: listFeedback(), getFeedback() |
-| What to do | Write the use cases: listFeedback: Guard checks role and tenant; validator checks every field; apply the rules of the story; read only this tenant's rows and page the result; getFeedback: Guard checks role and tenant; validator checks every field; apply the rules of the story; read only this tenant's rows and page the result. Keep each method under 30 lines and the class under 250. |
-| OWASP | A03 · AC-SEC-TADM-25-03 · Given any field or search box on this screen, when text with quotes, comment marks, statement separators or ... (call the shared class, do not rebuild it); A04 · AC-SEC-TADM-25-05 · Given the same create or change request sent twice (double click or retry), when the second request arrives, ... (call the shared class, do not rebuild it); A08 · AC-SEC-TADM-25-06 · Given a file that is uploaded or downloaded here, when it is processed, then its type and size are checked by ... (call the shared class, do not rebuild it); A09 · AC-SEC-TADM-25-04 · Given a person who creates, changes, suspends, deletes, exports or otherwise changes something on this ... (call the shared class, do not rebuild it) |
-| Depends on | ST-FBK01-008-BE-03, ST-FBK01-008-BE-04, AccessGuard.canActivate, AuditWriter.write, AuditWriter (Security Baseline epic), FileInspector (Security Baseline epic), IdempotencyInterceptor (Security Baseline epic), RequestValidator (Security Baseline epic) |
-| Test first | TC-FBK01-008-S03, TC-FBK01-008-S04, TC-FBK01-008-S05, TC-FBK01-008-S06, TC-FBK01-008-J01/TC-FBK01-008-P01 (written from the criterion before the code; supporting tests carry the same story ID) |
+| What to do | Write the use case: Guard checks role and tenant; validate; narrow to the reader; read the page and counts; audit refusals. |
+| OWASP | A03 · AC-SEC-FBK-02 · Given any request body or query of this epic, when it contains a field outside the contract (type, length, ... (call the shared class, do not rebuild it); A04 · AC-SEC-FBK-03 · Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit ... (call the shared class, do not rebuild it); A08 · AC-SEC-TADM-25-06 · Given a file that is uploaded or downloaded here, when it is processed, then its type and size are checked by content, it is stored outside the ... (call the shared class, do not rebuild it); A09 · AC-SEC-FBK-04 · Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail ... (call the shared class, do not rebuild it) |
+| Depends on | ST-FBK01-008-BE-03, ST-FBK01-008-BE-05, AccessGuard.canActivate, AuditWriter.write |
+| Test first | TC-FBK01-008-J01/TC-FBK01-008-P01, TC-FBK01-008-J02/TC-FBK01-008-P02 (written from the criterion before the code; supporting tests carry the same story ID) |
 | Pseudo-code | `lld/EPIC-FBK-01/pseudo-code/backend/libs/feedback/src/services/admin-feedback-console.service.ts` (status pseudo, written in LLD Pass 2). Copy it first and keep the `@status` and `@lld` tags. |
-| Prevention checks | Identifiers in the path: not applicable (no identifier in a path in this card); Rollback test: not applicable (no multi-row write in this card); Date rule: any date comparison uses the shared day helper; test with the clock at 23:00 local time; Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story) |
-| Done when | TC-FBK01-008-S03, TC-FBK01-008-S04, TC-FBK01-008-S05, TC-FBK01-008-S06, TC-FBK01-008-J01/TC-FBK01-008-P01 pass; the class is under its size limits; the trace tags name story US-FBK01-008 and the contracts; the security test TC-FBK01-008-S03 of AC-SEC-TADM-25-03 passes and `@owasp A03 AC-SEC-TADM-25-03` is in the class block of the pseudo-code; the security test TC-FBK01-008-S05 of AC-SEC-TADM-25-05 passes and `@owasp A04 AC-SEC-TADM-25-05` is in the class block of the pseudo-code; the security test TC-FBK01-008-S06 of AC-SEC-TADM-25-06 passes and `@owasp A08 AC-SEC-TADM-25-06` is in the class block of the pseudo-code; the security test TC-FBK01-008-S04 of AC-SEC-TADM-25-04 passes and `@owasp A09 AC-SEC-TADM-25-04` is in the class block of the pseudo-code |
+| Prevention checks | Identifiers in the path: not applicable (not a route); Rollback test: not applicable (no write); Date rule: not applicable (no date comparison in the card); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story) |
+| Done when | TC-FBK01-008-J01, TC-FBK01-008-J02 and their P cases pass; the class is under its size limits; the trace tags name story US-FBK01-008 and the contracts; the security test of AC-SEC-FBK-02 passes and `@owasp A03 AC-SEC-FBK-02` is in the class block of the pseudo-code; the security test of AC-SEC-FBK-03 passes and `@owasp A04 AC-SEC-FBK-03` is in the class block of the pseudo-code; the security test of AC-SEC-TADM-25-06 passes and `@owasp A08 AC-SEC-TADM-25-06` is in the class block of the pseudo-code; the security test of AC-SEC-FBK-04 passes and `@owasp A09 AC-SEC-FBK-04` is in the class block of the pseudo-code |
 
 ### ST-FBK01-008-BE-01 - AdminFeedbackConsoleController (controller)
 
@@ -108,13 +123,13 @@ The last card, ST-FBK01-008-BE-01, also closes the story's tests: it holds the s
 | Relative size | Small |
 | Files | backend/apps/platform-api/src/controllers/feedback/admin-feedback-console.controller.ts |
 | Classes and methods | `AdminFeedbackConsoleController`: listFeedback(), getFeedback() |
-| What to do | Add the thin routes of the class: for each route use the guard, the request shape (DTO) and exactly one service call; map service errors to the standard error; no rule or query here. |
-| OWASP | A01 · AC-SEC-TADM-25-01 · Given a signed-in user whose role is not in the access list of this screen (Tenant administrator (Full)), ... (call the shared class, do not rebuild it); A01 · AC-SEC-TADM-25-02 · Given a user of one tenant, when they change an identifier in the address or the request to one that belongs ... (call the shared class, do not rebuild it) |
-| Depends on | ST-FBK01-008-BE-02, AccessGuard.canActivate, RequestValidator.validate, AccessGuard (Security Baseline epic), TenantScopeFilter (Security Baseline epic) |
-| Test first | TC-FBK01-008-S01, TC-FBK01-008-S02 (written from the criterion before the code; supporting tests carry the same story ID) |
+| What to do | Add the thin routes of the class: the guard, exactly one service call, the standard error; no rule or query here. |
+| OWASP | A01 · AC-SEC-FBK-01 · Given a caller without the permission for an operation of this epic, when it calls the operation, then the ... (call the shared class, do not rebuild it) |
+| Depends on | ST-FBK01-008-BE-02, AccessGuard.canActivate |
+| Test first | own unit tests of the class; they carry the story and the criterion (written from the criterion before the code; supporting tests carry the same story ID) |
 | Pseudo-code | `lld/EPIC-FBK-01/pseudo-code/backend/apps/platform-api/src/controllers/feedback/admin-feedback-console.controller.ts` (status pseudo, written in LLD Pass 2). Copy it first and keep the `@status` and `@lld` tags. |
-| Prevention checks | Identifiers in the path: the shared pipe refuses a bad identifier; the route is added to the hostile-input sweep and the company-scope manifest; Rollback test: not applicable (no multi-row write in this card); Date rule: any date comparison uses the shared day helper; test with the clock at 23:00 local time; Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story) |
-| Done when | TC-FBK01-008-S01, TC-FBK01-008-S02 pass; the class is under its size limits; the trace tags name story US-FBK01-008 and the contracts; the security test TC-FBK01-008-S01 of AC-SEC-TADM-25-01 passes and `@owasp A01 AC-SEC-TADM-25-01` is in the class block of the pseudo-code; the security test TC-FBK01-008-S02 of AC-SEC-TADM-25-02 passes and `@owasp A01 AC-SEC-TADM-25-02` is in the class block of the pseudo-code |
+| Prevention checks | Identifiers in the path: not applicable (not a route); Rollback test: not applicable (no write); Date rule: not applicable (no date comparison in the card); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story) |
+| Done when | the unit tests of the class pass; the class is under its size limits; the trace tags name story US-FBK01-008 and the contracts; the security test of AC-SEC-FBK-01 passes and `@owasp A01 AC-SEC-FBK-01` is in the class block of the pseudo-code |
 
 ## 6. Trace of the story's sub-tasks
 

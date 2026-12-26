@@ -162,3 +162,80 @@ def test_TC_FBK01_002_S02_empty_or_long_feedback_bad_types_bodies_and_callers_ar
     assert_error(api.as_admin("POST", FB, {"document_id": d, "body": "x"}), 403, "PERMISSION_DENIED")
     assert len([e for e in events(api, t) if e["action"] == "feedback.created"]) == 1
     assert len([e for e in events(api, t) if e["action"] == "feedback.refused"]) >= 14
+
+
+# ---- US-FBK01-008: list the feedback and read one (API-FBK-02, API-FBK-03); AC-FBK-27
+
+
+def listing(api, t, query=""):
+    return api.as_tenant(t, "GET", FB + query)
+
+
+def filled(api, t):
+    d, sections = policy(api, t)
+    top = next(s for s in sections if s["parent_id"] is None)
+    sub = next(s for s in sections if s["parent_id"] is not None)
+    ids = [
+        leave(api, t, {"document_id": d, "body": "one", "type": "concern", "anchor": {"section_id": top["section_id"]}}).json()["data"]["id"],
+        leave(api, t, {"document_id": d, "body": "two", "type": "question", "anchor": {"section_id": top["section_id"]}}).json()["data"]["id"],
+        leave(api, t, {"document_id": d, "body": "three", "anchor": {"section_id": sub["section_id"]}}).json()["data"]["id"],
+        leave(api, t, {"document_id": d, "body": "four"}).json()["data"]["id"],
+    ]
+    return d, top, sub, ids
+
+
+def test_TC_FBK01_008_C01_the_list_is_newest_first_with_a_count_for_each_section(api):
+    t = api.make_tenant()["id"]
+    d, top, sub, ids = filled(api, t)
+    r = listing(api, t)
+    assert r.status_code == 200
+    body = r.json()
+    assert [x["id"] for x in body["data"]] == ids[::-1]
+    counts = {(c["document_id"], c["section_id"]): c["count"] for c in body["meta"]["by_section"]}
+    assert counts == {(d, top["section_id"]): 2, (d, sub["section_id"]): 1, (d, None): 1}
+    assert body["meta"]["next_cursor"] is None
+    assert body["data"][0]["anchor"]["kind"] == "document"
+
+
+def test_TC_FBK01_008_C02_the_list_is_narrowed_by_document_section_status_type_user_and_date(api):
+    t = api.make_tenant()["id"]
+    d, top, sub, ids = filled(api, t)
+    got = lambda q: [x["body"] for x in listing(api, t, q).json()["data"]]
+    assert sorted(got(f"?document_id={d}")) == ["four", "one", "three", "two"]
+    assert sorted(got(f"?section_id={top['section_id']}")) == ["one", "two"]
+    assert got("?type=question") == ["two"]
+    assert len(got("?status=pending")) == 4 and got("?status=resolved") == []
+    me = listing(api, t).json()["data"][0]["author_id"]
+    assert len(got(f"?user={me}")) == 4 and got("?user=nobody") == []
+    created = listing(api, t).json()["data"][0]["created_at"][:10]
+    assert len(got(f"?from={created}&to={created}")) == 4 and got("?from=2999-01-01") == []
+    assert listing(api, t, f"?section_id={top['section_id']}").json()["meta"]["by_section"] == [{"document_id": d, "section_id": top["section_id"], "count": 2}]
+
+
+def test_TC_FBK01_008_C03_the_list_goes_in_pages_and_one_item_is_read_with_its_replies(api):
+    t = api.make_tenant()["id"]
+    d, top, sub, ids = filled(api, t)
+    first = listing(api, t, "?limit=3").json()
+    assert len(first["data"]) == 3 and first["meta"]["next_cursor"]
+    assert sum(c["count"] for c in first["meta"]["by_section"]) == 4
+    second = listing(api, t, f"?limit=3&cursor={first['meta']['next_cursor']}").json()
+    assert [x["id"] for x in first["data"] + second["data"]] == ids[::-1] and second["meta"]["next_cursor"] is None
+    one = api.as_tenant(t, "GET", f"{FB}/{ids[0]}")
+    assert one.status_code == 200 and one.json()["data"]["id"] == ids[0] and one.json()["data"]["body"] == "one" and one.json()["data"]["replies"] == []
+
+
+def test_TC_FBK01_008_S01_other_tenants_bad_filters_cursors_and_callers_are_refused(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    d, top, sub, ids = filled(api, a)
+    assert listing(api, b).json()["data"] == [] and listing(api, b).json()["meta"]["by_section"] == []
+    assert_error(api.as_tenant(b, "GET", f"{FB}/{ids[0]}"), 404, "NOT_FOUND")
+    for bad in ("x", UNKNOWN_ID + "0", "../x"):
+        assert_error(api.as_tenant(a, "GET", f"{FB}/{bad}"), 404, "NOT_FOUND")
+    assert_error(api.as_tenant(a, "GET", f"{FB}/{UNKNOWN_ID}"), 404, "NOT_FOUND")
+    for q in ("?document_id=x", "?status=Bad", "?type=1", "?from=yesterday", "?from=2026-12-05&to=2026-12-01", "?limit=0", "?limit=101", "?limit=ten", "?tenant_id=" + b, "?sort=body", "?cursor=abc"):
+        assert_error(listing(api, a, q), 422, "VALIDATION_FAILED")
+    assert requests.get(api.base + FB, timeout=30).status_code == 401
+    assert requests.get(f"{api.base}{FB}/{ids[0]}", timeout=30).status_code == 401
+    assert_error(api.as_admin("GET", FB), 403, "PERMISSION_DENIED")
+    assert_error(api.as_admin("GET", f"{FB}/{ids[0]}"), 403, "PERMISSION_DENIED")
+    assert len([e for e in events(api, a) if e["action"] == "feedback.refused"]) >= 11

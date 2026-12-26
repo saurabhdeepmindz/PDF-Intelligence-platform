@@ -41,9 +41,7 @@ Status pseudo. Written 11 Dec 2026 from `LLD-EPIC-FBK-01-feedback-and-collaborat
 | backend/libs/feedback/src/policies/visibility-rules.policy.ts | VisibilityRulesPolicy | US-FBK01-007 | ST-FBK01-007-BE-02 |
 | backend/apps/platform-api/src/controllers/feedback/admin-feedback-console.controller.ts | AdminFeedbackConsoleController | US-FBK01-008 | ST-FBK01-008-BE-01 |
 | backend/libs/feedback/src/services/admin-feedback-console.service.ts | AdminFeedbackConsoleService | US-FBK01-008 | ST-FBK01-008-BE-02 |
-| backend/libs/feedback/src/repositories/admin-feedback-console/contract.ts | AdminFeedbackConsoleRepository | US-FBK01-008 | ST-FBK01-008-BE-03 |
-| backend/libs/feedback/src/repositories/admin-feedback-console/database.ts | AdminFeedbackConsoleRepository | US-FBK01-008 | ST-FBK01-008-BE-03 |
-| backend/libs/feedback/src/repositories/admin-feedback-console/index.ts | barrel | US-FBK01-008 | ST-FBK01-008-BE-03 |
+| backend/libs/feedback/src/list-model.ts | ListModel | US-FBK01-008 | ST-FBK01-008-BE-05 |
 | backend/apps/platform-api/src/dtos/feedback/admin-feedback-console.dto.ts | AdminFeedbackConsoleDto | US-FBK01-008 | ST-FBK01-008-BE-04 |
 | backend/apps/platform-api/src/controllers/feedback/feedback-windows.controller.ts | FeedbackWindowsController | US-FBK01-009 | ST-FBK01-009-BE-01 |
 | backend/libs/feedback/src/services/feedback-windows.service.ts | FeedbackWindowsService | US-FBK01-009 | ST-FBK01-009-BE-02 |

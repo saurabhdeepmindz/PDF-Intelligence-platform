@@ -98,23 +98,65 @@
    "id": "API-FBK-02",
    "method": "GET",
    "path": "/api/v1/feedback",
-   "purpose": "List feedback",
+   "purpose": "List the feedback of the tenant",
    "owner": "US-FBK01-008",
    "request": [
     [
-     "limit",
-     "integer (query)",
+     "document_id",
+     "string (query)",
      "No",
-     "{blue}Default 25 and maximum 100 are suggested.{/blue}."
+     "Only feedback on this document."
+    ],
+    [
+     "section_id",
+     "string (query)",
+     "No",
+     "Only feedback on this section or subsection."
+    ],
+    [
+     "status",
+     "string (query)",
+     "No",
+     "Only feedback in this status (for example pending)."
+    ],
+    [
+     "type",
+     "string (query)",
+     "No",
+     "Only feedback of this type key."
+    ],
+    [
+     "user",
+     "string (query)",
+     "No",
+     "Only feedback written by this user."
+    ],
+    [
+     "from",
+     "string (query)",
+     "No",
+     "A date such as 2026-12-01: feedback from the start of that day (UTC)."
+    ],
+    [
+     "to",
+     "string (query)",
+     "No",
+     "A date such as 2026-12-31: feedback up to the end of that day (UTC)."
+    ],
+    [
+     "limit",
+     "string (query)",
+     "No",
+     "Page size, 1 to 100 (default 50)."
     ],
     [
      "cursor",
      "string (query)",
      "No",
-     "Opaque value from meta.next_cursor of the previous page."
+     "The next_cursor of the page before."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. Body: the standard envelope with data (a list of feedback) and meta {next_cursor, by_section}.",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -125,6 +167,10 @@
      "The caller's role does not allow this operation"
     ],
     [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
      "RATE_LIMITED (429)",
      "More requests than the limit"
     ],
@@ -133,7 +179,8 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R1."
+   "notes": "Detail of the contract written at S184 (release R2). Called by the console of the tenant administrator and by consuming applications.",
+   "internal": true
   },
   {
    "id": "API-FBK-06",
@@ -229,7 +276,7 @@
    "id": "API-FBK-03",
    "method": "GET",
    "path": "/api/v1/feedback/{feedback_id}",
-   "purpose": "Get one feedback item with its replies",
+   "purpose": "Read one piece of feedback",
    "owner": "US-FBK01-008",
    "request": [
     [
@@ -239,7 +286,7 @@
      "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. Body: the standard envelope with data (the feedback and replies).",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -262,7 +309,8 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R1."
+   "notes": "Detail of the contract written at S184 (release R2).",
+   "internal": true
   },
   {
    "id": "API-FBK-04",
@@ -1462,22 +1510,17 @@
    "actor": "Tenant administrator",
    "trigger": "A screen or a consuming application calls the operations of Admin feedback console.",
    "flow": [
-    "GET /api/v1/feedback: List feedback (API-FBK-02).",
-    "GET /api/v1/feedback/{feedback_id}: Get one feedback item with its replies (API-FBK-03)."
+    "GET /api/v1/feedback: List the feedback of the tenant (API-FBK-02).",
+    "GET /api/v1/feedback/{feedback_id}: Read one piece of feedback (API-FBK-03)."
    ],
    "alt": [
-    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
-    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
-    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
-    "The feedback window is closed, so the platform asks the reader to wait for the next window.",
-    "The answer is not enough, so the reader replies and the status goes back to open."
+    "A filter, date, limit or cursor is not valid, or a query field is outside the contract: the server answers 422 naming the field.",
+    "The feedback does not exist for the tenant, or belongs to another author and the caller does not manage feedback: the server answers 404."
    ],
    "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
    "fields": [],
    "entities": [
-    "`feedback_items` (HLD data dictionary)",
-    "`feedback_replies` (HLD data dictionary)",
-    "`annotations` (HLD data dictionary)"
+    "The feedback of a tenant (table feedback_items)"
    ],
    "rules": [
     "The platform must provide administrators with feedback grouped by document and section (FB-07).",
