@@ -376,19 +376,19 @@
      "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
     ],
     [
-     "Idempotency-Key",
-     "string (header)",
-     "No",
-     "A repeat of the same write with the same key returns the first result (FR-151)."
+     "status",
+     "string",
+     "Yes",
+     "The key of a status of the tenant."
     ],
     [
-     "body",
-     "object",
-     "Yes",
-     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+     "note",
+     "string",
+     "No",
+     "At most 1000 characters."
     ]
    ],
-   "response": "200 OK. Body: the standard envelope with data and meta.",
+   "response": "200 OK. Body: the standard envelope with data (the feedback and its history).",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -415,7 +415,8 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R1."
+   "notes": "Detail of the contract written at S186 (release R2). {blue}Suggested: any status may move to any other; KCHSL to confirm whether the order is fixed.{/blue}",
+   "internal": true
   },
   {
    "id": "API-FBK-08",
@@ -1270,21 +1271,21 @@
    "actor": "Tenant administrator",
    "trigger": "A screen or a consuming application calls the operations of Status workflow.",
    "flow": [
-    "PUT /api/v1/feedback/{feedback_id}/status: Change the status of feedback (API-FBK-05)."
+    "PUT /api/v1/feedback/{feedback_id}/status: Change the status of feedback (API-FBK-05).",
+    "GET /api/v1/feedback-statuses: List the statuses of the tenant (API-FBK-12).",
+    "PUT /api/v1/feedback-statuses: Set the statuses of the tenant (API-FBK-13)."
    ],
    "alt": [
-    "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
-    "A field is wrong: the server answers 422 and names the field; nothing is saved.",
-    "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
-    "The feedback window is closed, so the platform asks the reader to wait for the next window.",
-    "The answer is not enough, so the reader replies and the status goes back to open."
+    "The status is not one of the tenant, is the one the feedback already has, or the note is too long: the server answers 422 naming the field.",
+    "A status is taken out of the list while feedback still holds it: the server answers 422 naming statuses.",
+    "The feedback does not exist for the tenant: the server answers 404.",
+    "A caller without the right to manage feedback: the server answers 403."
    ],
    "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
    "fields": [],
    "entities": [
-    "`feedback_items` (HLD data dictionary)",
-    "`feedback_replies` (HLD data dictionary)",
-    "`annotations` (HLD data dictionary)"
+    "The statuses of a tenant (table feedback_statuses)",
+    "The history of status changes (table feedback_status_changes)"
    ],
    "rules": [
     "The platform must give every feedback item a status, defaulting to Pending, then Reviewed, then Resolved (FB-05).",

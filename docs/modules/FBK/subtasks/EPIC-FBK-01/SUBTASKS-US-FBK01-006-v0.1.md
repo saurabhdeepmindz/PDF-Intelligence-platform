@@ -11,8 +11,8 @@ Each card below is one piece of work a developer can pick up: it names the file,
 | Story | US-FBK01-006 - Status workflow: server rules (Backend) |
 | Epic | EPIC-FBK-01 Feedback, annotations and collaboration |
 | Built from | Story set v0.1, LLD EPIC-FBK-01 v0.1 section 6.6, API contract draft v1.0.0-draft.1 |
-| Sub-task cards | 4 (ST-FBK01-006-BE-01, ST-FBK01-006-BE-02, ST-FBK01-006-BE-03, ST-FBK01-006-BE-04) |
-| Contracts | owns API-FBK-05; uses none |
+| Sub-task cards | 5 (ST-FBK01-006-BE-01, ST-FBK01-006-BE-02, ST-FBK01-006-BE-03, ST-FBK01-006-BE-04, ST-FBK01-006-BE-05) |
+| Contracts | owns API-FBK-05, API-FBK-12, API-FBK-13; uses API-FBK-03 |
 | Pseudo-code | Written in LLD Pass 2 (11 Dec 2026): `lld/EPIC-FBK-01/pseudo-code/`; each card names its file. |
 | Version | 0.1 |
 
@@ -46,10 +46,11 @@ Shared classes from the Security Baseline epic. The cards call them and do not r
 
 | Order | Sub-task | Tests to write first | Then write |
 |---|---|---|---|
-| 1 | ST-FBK01-006-BE-04 | own unit tests of the class | `StatusWorkflowDto`: one request and one response shape per contract |
-| 2 | ST-FBK01-006-BE-03 | own unit tests of the class | `StatusWorkflowRepository`: find(), list(), save(), remove() (the only code that touches ... |
-| 3 | ST-FBK01-006-BE-02 | TC-FBK01-006-J01, TC-FBK01-006-J02, TC-FBK01-006-J03, TC-FBK01-006-S01 | `StatusWorkflowService`: setFeedbackStatus() |
-| 4 | ST-FBK01-006-BE-01 | own unit tests of the class | `StatusWorkflowController`: setFeedbackStatus() |
+| 1 | ST-FBK01-006-BE-04 | own unit tests of the class | `StatusWorkflowDto`: toStatuses(), change(), toResult() |
+| 2 | ST-FBK01-006-BE-03 | own unit tests of the class | `FeedbackStatusesRepository`: list(), replaceAll(), addHistory(), history() |
+| 3 | ST-FBK01-006-BE-05 | own unit tests of the class | `statusSetRequest()`, `statusChange()`, `DEFAULT_STATUSES` |
+| 4 | ST-FBK01-006-BE-02 | TC-FBK01-006-J01/TC-FBK01-006-P01, TC-FBK01-006-J02/TC-FBK01-006-P02 (written from the criterion before the code; supporting tests carry the same story ID) | `StatusWorkflowService`: listStatuses(), replaceStatuses(), setFeedbackStatus(), initialKey() |
+| 5 | ST-FBK01-006-BE-01 | own unit tests of the class | `StatusWorkflowController`: listFeedbackStatuses(), replaceFeedbackStatuses(), setFeedbackStatus() |
 
 The last card, ST-FBK01-006-BE-01, also closes the story's tests: it holds the story's test files and the final run of all cases in section 2. The LLD reserves no separate test-pack ID; see section 8.
 
@@ -61,42 +62,56 @@ The last card, ST-FBK01-006-BE-01, also closes the story's tests: it holds the s
 |---|---|
 | Relative size | Small |
 | Files | backend/apps/platform-api/src/dtos/feedback/status-workflow.dto.ts |
-| Classes and methods | `StatusWorkflowDto`: one request and one response shape per contract |
-| What to do | Write one request and one response shape per contract, with the validation rules of the contract (type, length, format, unknown fields refused). |
+| Classes and methods | `StatusWorkflowDto`: toStatuses(), change(), toResult() |
+| What to do | Write the answer shapes of the list of statuses and of a feedback with its history. |
 | Depends on | none inside this story |
 | Test first | own unit tests of the class; they carry the story and the criterion (written from the criterion before the code; supporting tests carry the same story ID) |
 | Pseudo-code | `lld/EPIC-FBK-01/pseudo-code/backend/apps/platform-api/src/dtos/feedback/status-workflow.dto.ts` (status pseudo, written in LLD Pass 2). Copy it first and keep the `@status` and `@lld` tags. |
-| Prevention checks | Identifiers in the path: not applicable (not a route); Rollback test: not applicable (no write); Date rule: not applicable (no date comparison in the story rules); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story) |
+| Prevention checks | Identifiers in the path: not applicable (not a route); Rollback test: not applicable (no write); Date rule: not applicable (no date comparison in the card); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story) |
 | Done when | the unit tests of the class pass; the class is under its size limits; the trace tags name story US-FBK01-006 and the contracts |
 
-### ST-FBK01-006-BE-03 - StatusWorkflowRepository (repo)
+### ST-FBK01-006-BE-03 - FeedbackStatusesRepository (repo)
 
 | Row | Content |
 |---|---|
 | Relative size | Medium |
-| Files | backend/libs/feedback/src/repositories/status-workflow/contract.ts, database.ts, index.ts |
-| Classes and methods | `StatusWorkflowRepository`: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5) |
-| What to do | Write the contract, the database implementation and the door. This is the only code that touches PostgreSQL; every query carries the tenant identifier; use parameters, never text joined into a statement. |
+| Files | backend/libs/feedback/src/repositories/feedback-statuses/contract.ts, database.ts, index.ts |
+| Classes and methods | `FeedbackStatusesRepository`: list(), replaceAll(), addHistory(), history() |
+| What to do | Write the contract, the database implementation and the door. Every query carries the tenant identifier; use parameters, never text joined into a statement. |
 | Depends on | none inside this story |
 | Test first | own unit tests of the class; they carry the story and the criterion (written from the criterion before the code; supporting tests carry the same story ID) |
-| Pseudo-code | `lld/EPIC-FBK-01/pseudo-code/backend/libs/feedback/src/repositories/status-workflow/contract.ts` (status pseudo, written in LLD Pass 2). Copy it first and keep the `@status` and `@lld` tags. |
-| Prevention checks | Identifiers in the path: not applicable (no identifier in a path in this card); Rollback test: not applicable (no multi-row write in this card); Date rule: not applicable (no date comparison in the story rules); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story) |
+| Pseudo-code | `lld/EPIC-FBK-01/pseudo-code/backend/libs/feedback/src/repositories/feedback-statuses/contract.ts` (status pseudo, written in LLD Pass 2). Copy it first and keep the `@status` and `@lld` tags. |
+| Prevention checks | Identifiers in the path: not applicable (not a route); Rollback test: not applicable (no write); Date rule: not applicable (no date comparison in the card); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story) |
+| Done when | the unit tests of the class pass; the class is under its size limits; the trace tags name story US-FBK01-006 and the contracts |
+
+### ST-FBK01-006-BE-05 - StatusModel (policy)
+
+| Row | Content |
+|---|---|
+| Relative size | Small |
+| Files | backend/libs/feedback/src/status-model.ts |
+| Classes and methods | `statusSetRequest()`, `statusChange()`, `DEFAULT_STATUSES` |
+| What to do | Write the decision of each rule as a pure function with no I/O: the starting list, the list a tenant sets, a change of status. |
+| Depends on | none inside this story |
+| Test first | own unit tests of the class; they carry the story and the criterion (written from the criterion before the code; supporting tests carry the same story ID) |
+| Pseudo-code | `lld/EPIC-FBK-01/pseudo-code/backend/libs/feedback/src/status-model.ts` (status pseudo, written in LLD Pass 2). Copy it first and keep the `@status` and `@lld` tags. |
+| Prevention checks | Identifiers in the path: not applicable (not a route); Rollback test: not applicable (no write); Date rule: not applicable (no date comparison in the card); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story) |
 | Done when | the unit tests of the class pass; the class is under its size limits; the trace tags name story US-FBK01-006 and the contracts |
 
 ### ST-FBK01-006-BE-02 - StatusWorkflowService (service)
 
 | Row | Content |
 |---|---|
-| Relative size | Small |
+| Relative size | Medium |
 | Files | backend/libs/feedback/src/services/status-workflow.service.ts |
-| Classes and methods | `StatusWorkflowService`: setFeedbackStatus() |
-| What to do | Write the use cases: setFeedbackStatus: Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry. Keep each method under 30 lines and the class under 250. |
-| OWASP | A01 · AC-SEC-FBK-01 · Given a caller without the permission for an operation of this epic, when it calls the operation, then the ... (the shared control is built by ST-FBK01-002-BE-01 of US-FBK01-002; this card shows or applies it for this story); A03 · AC-SEC-FBK-02 · Given any request body or query of this epic, when it contains a field outside the contract (type, length, ... (the shared control is built by ST-FBK01-002-BE-02 of US-FBK01-002; this card shows or applies it for this story); A04 · AC-SEC-FBK-03 · Given a caller that sends more requests than its limit or a body larger than the stated size, when the limit ... (the shared control is built by ST-FBK01-002-BE-02 of US-FBK01-002; this card shows or applies it for this story); A09 · AC-SEC-FBK-04 · Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail ... (the shared control is built by ST-FBK01-002-BE-02 of US-FBK01-002; this card shows or applies it for this story) |
-| Depends on | ST-FBK01-006-BE-03, ST-FBK01-006-BE-04, AccessGuard.canActivate, AuditWriter.write |
-| Test first | TC-FBK01-006-J01/TC-FBK01-006-P01, TC-FBK01-006-J02/TC-FBK01-006-P02, TC-FBK01-006-J03/TC-FBK01-006-P03, TC-FBK01-006-S01, TC-FBK01-006-S02, TC-FBK01-006-S03 (written from the criterion before the code; supporting tests carry the same story ID) |
+| Classes and methods | `StatusWorkflowService`: listStatuses(), replaceStatuses(), setFeedbackStatus(), initialKey() |
+| What to do | Write the use case: Guard checks role and tenant; validate; check the list; change the status; keep the history; tell the author; write the audit entry. |
+| OWASP | A03 · AC-SEC-FBK-02 · Given any request body or query of this epic, when it contains a field outside the contract (type, length, ... (call the shared class, do not rebuild it); A09 · AC-SEC-FBK-04 · Given an operation of this epic that changes data, when it succeeds or is refused, then the audit trail ... (call the shared class, do not rebuild it) |
+| Depends on | ST-FBK01-006-BE-03, ST-FBK01-006-BE-05, AccessGuard.canActivate, AuditWriter.write |
+| Test first | TC-FBK01-006-J01/TC-FBK01-006-P01, TC-FBK01-006-J02/TC-FBK01-006-P02 (written from the criterion before the code; supporting tests carry the same story ID) |
 | Pseudo-code | `lld/EPIC-FBK-01/pseudo-code/backend/libs/feedback/src/services/status-workflow.service.ts` (status pseudo, written in LLD Pass 2). Copy it first and keep the `@status` and `@lld` tags. |
-| Prevention checks | Identifiers in the path: not applicable (no identifier in a path in this card); Rollback test: make the second write fail and show the first is undone; Date rule: not applicable (no date comparison in the story rules); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story) |
-| Done when | TC-FBK01-006-J01/TC-FBK01-006-P01, TC-FBK01-006-J02/TC-FBK01-006-P02, TC-FBK01-006-J03/TC-FBK01-006-P03, TC-FBK01-006-S01, TC-FBK01-006-S02, TC-FBK01-006-S03 pass; the class is under its size limits; the trace tags name story US-FBK01-006 and the contracts; the security test TC-FBK01-006-S01 of AC-SEC-FBK-01 passes and `@owasp A01 AC-SEC-FBK-01` is in the class block of the pseudo-code; the security test TC-FBK01-006-S02 of AC-SEC-FBK-02 passes and `@owasp A03 AC-SEC-FBK-02` is in the class block of the pseudo-code; the security test TC-FBK01-006-S03 of AC-SEC-FBK-03 passes and `@owasp A04 AC-SEC-FBK-03` is in the class block of the pseudo-code; the security test TC-FBK01-006-S04 of AC-SEC-FBK-04 passes and `@owasp A09 AC-SEC-FBK-04` is in the class block of the pseudo-code |
+| Prevention checks | Identifiers in the path: not applicable (not a route); Rollback test: not applicable (no write); Date rule: not applicable (no date comparison in the card); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story) |
+| Done when | TC-FBK01-006-J01, TC-FBK01-006-J02 and their P cases pass; the class is under its size limits; the trace tags name story US-FBK01-006 and the contracts; the security test of AC-SEC-FBK-02 passes and `@owasp A03 AC-SEC-FBK-02` is in the class block of the pseudo-code; the security test of AC-SEC-FBK-04 passes and `@owasp A09 AC-SEC-FBK-04` is in the class block of the pseudo-code |
 
 ### ST-FBK01-006-BE-01 - StatusWorkflowController (controller)
 
@@ -104,13 +119,14 @@ The last card, ST-FBK01-006-BE-01, also closes the story's tests: it holds the s
 |---|---|
 | Relative size | Small |
 | Files | backend/apps/platform-api/src/controllers/feedback/status-workflow.controller.ts |
-| Classes and methods | `StatusWorkflowController`: setFeedbackStatus() |
-| What to do | Add the thin routes of the class: for each route use the guard, the request shape (DTO) and exactly one service call; map service errors to the standard error; no rule or query here. |
-| Depends on | ST-FBK01-006-BE-02, AccessGuard.canActivate, RequestValidator.validate |
+| Classes and methods | `StatusWorkflowController`: listFeedbackStatuses(), replaceFeedbackStatuses(), setFeedbackStatus() |
+| What to do | Add the thin routes of the class: the guard, exactly one service call, the standard error; no rule or query here. |
+| OWASP | A01 · AC-SEC-FBK-01 · Given a caller without the permission for an operation of this epic, when it calls the operation, then the ... (call the shared class, do not rebuild it) |
+| Depends on | ST-FBK01-006-BE-02, AccessGuard.canActivate |
 | Test first | own unit tests of the class; they carry the story and the criterion (written from the criterion before the code; supporting tests carry the same story ID) |
 | Pseudo-code | `lld/EPIC-FBK-01/pseudo-code/backend/apps/platform-api/src/controllers/feedback/status-workflow.controller.ts` (status pseudo, written in LLD Pass 2). Copy it first and keep the `@status` and `@lld` tags. |
-| Prevention checks | Identifiers in the path: the shared pipe refuses a bad identifier; the route is added to the hostile-input sweep and the company-scope manifest; Rollback test: not applicable (no multi-row write in this card); Date rule: not applicable (no date comparison in the story rules); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story) |
-| Done when | the unit tests of the class pass; the class is under its size limits; the trace tags name story US-FBK01-006 and the contracts |
+| Prevention checks | Identifiers in the path: not applicable (not a route); Rollback test: not applicable (no write); Date rule: not applicable (no date comparison in the card); Branch table: not applicable (not a shared client, guard or interceptor); Credential question: not applicable (not a screen); Late call: not applicable (no session end in this story) |
+| Done when | the unit tests of the class pass; the class is under its size limits; the trace tags name story US-FBK01-006 and the contracts; the security test of AC-SEC-FBK-01 passes and `@owasp A01 AC-SEC-FBK-01` is in the class block of the pseudo-code |
 
 ## 6. Trace of the story's sub-tasks
 

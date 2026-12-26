@@ -4984,6 +4984,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-357",
+   "kind": "decision",
+   "title": "S186 = US-FBK01-006: starting statuses Pending, Reviewed, Resolved; a tenant may set its own list (at most 20); any status may move to any other; administrators and reviewers change the status",
+   "detail": "KCHSL to confirm the list, whether the order is fixed and who may change a status",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "FBK",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

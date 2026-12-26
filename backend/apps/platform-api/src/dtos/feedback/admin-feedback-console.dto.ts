@@ -24,6 +24,7 @@
 
 import type { FeedbackPage, FeedbackThread } from '@pdf/feedback';
 import { AnchoredFeedbackDto } from './anchored-feedback.dto';
+import { StatusWorkflowDto } from './status-workflow.dto';
 import { ThreadedRepliesDto } from './threaded-replies.dto';
 
 export const AdminFeedbackConsoleDto = {
@@ -31,6 +32,6 @@ export const AdminFeedbackConsoleDto = {
     return { data: p.items.map((r) => AnchoredFeedbackDto.toItem(r)), meta: { next_cursor: p.nextCursor, by_section: p.bySection.map((s) => ({ document_id: s.documentId, section_id: s.sectionId, count: s.count })) } };
   },
   toOne(t: FeedbackThread): Record<string, unknown> {
-    return { ...AnchoredFeedbackDto.toItem(t.item), replies: t.replies.map((r) => ThreadedRepliesDto.reply(r, t.item)) };
+    return { ...AnchoredFeedbackDto.toItem(t.item), replies: t.replies.map((r) => ThreadedRepliesDto.reply(r, t.item)), status_history: t.history.map((h) => StatusWorkflowDto.change(h)) };
   },
 };

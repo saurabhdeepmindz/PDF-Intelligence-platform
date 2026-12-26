@@ -10111,20 +10111,18 @@
           "Feedback"
         ],
         "summary": "Change the status of feedback",
-        "description": "In plain words: change the status of feedback. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "In plain words: change the status of feedback. STATUS WORKFLOW (S186): body {status, note?}: status is the key of a status of the tenant and not the one the feedback already has; note is optional text of at most 1000 characters; any other field is 422 naming it. feedback_id must be feedback of the tenant of the caller; any other value is 404. Answers 200 with the feedback (with the new status) and status_history [{id, from, to, changed_by, note, changed_at}] oldest first. The author of the feedback is told when someone else changes the status: until the notification module exists the notice is recorded in the audit trail (feedback.author_notified). The right feedback:manage is needed; end users cannot change a status.",
         "x-contract-id": "API-FBK-05",
         "x-frd": [
           "FR-110"
         ],
         "x-status": "draft",
         "x-release": "R1",
-        "x-screens": [
-          "WF-25"
-        ],
         "x-actors": [
+          "A1",
+          "A2",
           "A4",
-          "A5",
-          "A6"
+          "A5"
         ],
         "parameters": [
           {
@@ -10140,8 +10138,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK.",
+          "201": {
+            "description": "Created.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10167,6 +10165,33 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "x-screens": [
+          "WF-25"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{1,39}$"
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 1000
+                  }
+                }
+              }
+            }
           }
         }
       }

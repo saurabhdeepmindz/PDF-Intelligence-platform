@@ -25,6 +25,7 @@
 import { randomUUID } from 'node:crypto';
 import { InMemoryFeedbackItems } from '../testing/in-memory-feedback-items';
 import { InMemoryFeedbackReplies } from '../testing/in-memory-feedback-replies';
+import { InMemoryFeedbackStatuses } from '../testing/in-memory-feedback-statuses';
 import type { FeedbackItemRow } from '../repositories/feedback-items';
 import { AdminFeedbackConsoleService } from './admin-feedback-console.service';
 
@@ -42,7 +43,8 @@ async function build(rows: FeedbackItemRow[]) {
   for (const r of rows) await repo.insert(r);
   const audit: Array<Record<string, unknown>> = [];
   const replies = new InMemoryFeedbackReplies();
-  return { audit, replies, service: new AdminFeedbackConsoleService(repo, replies, { write: async (e) => { audit.push(e as unknown as Record<string, unknown>); } }) };
+  const statuses = new InMemoryFeedbackStatuses();
+  return { audit, replies, statuses, service: new AdminFeedbackConsoleService(repo, replies, statuses, { write: async (e) => { audit.push(e as unknown as Record<string, unknown>); } }) };
 }
 const world = () => [item({ sectionId: 's1' }), item({ sectionId: 's1' }), item({ sectionId: 's2', typeKey: 'question', status: 'reviewed', authorId: 'u9' }), item({ documentId: D2, sectionId: null, anchorKind: 'document' }), item({ tenantId: T2 })];
 
@@ -102,6 +104,7 @@ describe('AdminFeedbackConsoleService', () => {
     await replies.insert({ id: randomUUID(), tenantId: T1, feedbackId: rows[0].id, authorId: 'u1', body: 'first', createdAt: new Date(Date.UTC(2026, 11, 2)), editedAt: null });
     expect((await service.getFeedback(admin, { feedback_id: rows[0].id })).replies.map((r) => r.body)).toEqual(['first', 'second']);
     expect((await service.getFeedback(admin, { feedback_id: rows[1].id })).replies).toEqual([]);
+    expect((await service.getFeedback(admin, { feedback_id: rows[1].id })).history).toEqual([]);
   });
   it('refuses a bad filter naming the field, records it, and refuses roles outside feedback', async () => {
     const { service, audit } = await build(world());

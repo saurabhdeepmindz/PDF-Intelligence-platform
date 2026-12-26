@@ -49,6 +49,15 @@ export class PrismaFeedbackItemsRepository implements FeedbackItemsRepository {
     return this.db.feedbackItem.findMany({ where: page, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take: limit });
   }
 
+  async statusesInUse(tenantId: string): Promise<string[]> {
+    return (await this.db.feedbackItem.findMany({ where: { tenantId }, distinct: ['status'], select: { status: true } })).map((r) => r.status);
+  }
+
+  async setStatus(tenantId: string, id: string, status: string): Promise<FeedbackItemRow | undefined> {
+    const done = await this.db.feedbackItem.updateMany({ where: { tenantId, id }, data: { status } });
+    return done.count === 0 ? undefined : (await this.db.feedbackItem.findFirst({ where: { tenantId, id } })) ?? undefined;
+  }
+
   async countBySection(tenantId: string, filter: ItemFilter): Promise<SectionCount[]> {
     const groups = await this.db.feedbackItem.groupBy({ by: ['documentId', 'sectionId'], where: where(tenantId, filter), _count: { _all: true }, orderBy: [{ documentId: 'asc' }, { sectionId: 'asc' }] });
     return groups.map((g) => ({ documentId: g.documentId, sectionId: g.sectionId, count: g._count._all }));

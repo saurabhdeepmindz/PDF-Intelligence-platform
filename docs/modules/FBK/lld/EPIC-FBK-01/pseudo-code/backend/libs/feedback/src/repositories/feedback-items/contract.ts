@@ -35,6 +35,10 @@ export interface FeedbackItemsRepository {
   find(tenantId: string, id: string): Promise<FeedbackItemRow | undefined>;
   /** Newest first, `limit` items after the cursor. */
   list(tenantId: string, filter: ItemFilter, limit: number, after?: { at: Date; id: string }): Promise<FeedbackItemRow[]>;
+  /** The statuses that at least one piece of feedback of the tenant holds. */
+  statusesInUse(tenantId: string): Promise<string[]>;
+  /** Gives a piece of feedback a new status; nothing when it is not the tenant's. */
+  setStatus(tenantId: string, id: string, status: string): Promise<FeedbackItemRow | undefined>;
   /** How many items each section of each document holds, for the same filter (the document itself, with no section, has its own count). */
   countBySection(tenantId: string, filter: ItemFilter): Promise<SectionCount[]>;
 }

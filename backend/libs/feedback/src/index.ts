@@ -33,4 +33,10 @@ export { PrismaFeedbackRepliesRepository } from './repositories/feedback-replies
 export type { FeedbackReplyRow, FeedbackRepliesRepository } from './repositories/feedback-replies';
 export { InMemoryFeedbackReplies } from './testing/in-memory-feedback-replies';
 export { EDIT_WINDOW_MS, MAX_REPLY } from './reply-model';
+export { StatusWorkflowService } from './services/status-workflow.service';
+export type { StatusResult } from './services/status-workflow.service';
+export { PrismaFeedbackStatusesRepository } from './repositories/feedback-statuses';
+export type { FeedbackStatusRow, FeedbackStatusesRepository, StatusHistoryRow } from './repositories/feedback-statuses';
+export { InMemoryFeedbackStatuses } from './testing/in-memory-feedback-statuses';
+export { DEFAULT_STATUSES, MAX_STATUSES, MAX_NOTE } from './status-model';
 export { ADMIN_ROLES, MANAGER_ROLES, WRITER_ROLES } from './problem';

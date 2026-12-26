@@ -67,7 +67,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | US-FBK01-003 | `feedback_types` | `feedback_types` | Every row carries the tenant identifier; a type is retired, never deleted |
 | US-FBK01-004 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
 | US-FBK01-005 | `feedback_items`, `feedback_replies` | `feedback_replies` | Every row carries the tenant identifier; the author and the time of a reply are written once and never changed |
-| US-FBK01-006 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
+| US-FBK01-006 | `feedback_items`, `feedback_statuses`, `feedback_status_changes` | `feedback_items` (status), `feedback_statuses`, `feedback_status_changes` | Every row carries the tenant identifier; a change of status is never lost: it is kept in the history |
 | US-FBK01-007 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
 | US-FBK01-008 | `feedback_items` | none (an audit entry when refused) | Every query carries the tenant identifier; the cursor holds only a time and an identifier |
 | US-FBK01-009 | `feedback_items`, `feedback_replies`, `annotations` | `feedback_items`, `feedback_replies`, `annotations` | Every row carries the tenant identifier; changes in one transaction |
@@ -245,18 +245,21 @@ sequenceDiagram
 
 ### 6.6 US-FBK01-006 - Status workflow: server rules (Backend)
 
-Contracts: owns API-FBK-05; uses none. Screens: none.
+Contracts: owns API-FBK-05, API-FBK-12, API-FBK-13; uses API-FBK-03. Screens: none. Built at S186: every tenant starts with Pending, Reviewed and Resolved and may set its own ordered list (the first is the status of new feedback); an administrator or reviewer moves a piece of feedback to a status of the list with an optional note; each change is kept with who, when and why and is read with the feedback; the author of the feedback is told.
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
-| backend/apps/platform-api/src/controllers/feedback/status-workflow.controller.ts | `StatusWorkflowController`: setFeedbackStatus() | US-FBK01-006 | API-FBK-05 | ST-FBK01-006-BE-01 |
-| backend/libs/feedback/src/services/status-workflow.service.ts | `StatusWorkflowService`: setFeedbackStatus() | US-FBK01-006 | API-FBK-05 | ST-FBK01-006-BE-02 |
-| backend/libs/feedback/src/repositories/status-workflow/contract.ts, database.ts, index.ts | `StatusWorkflowRepository`: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5) | US-FBK01-006 | - | ST-FBK01-006-BE-03 |
-| backend/apps/platform-api/src/dtos/feedback/status-workflow.dto.ts | `StatusWorkflowDto`: one request and one response shape per contract | US-FBK01-006 | API-FBK-05 | ST-FBK01-006-BE-04 |
+| backend/apps/platform-api/src/controllers/feedback/status-workflow.controller.ts | `StatusWorkflowController`: listFeedbackStatuses(), replaceFeedbackStatuses(), setFeedbackStatus() | US-FBK01-006 | API-FBK-05, API-FBK-12, API-FBK-13 | ST-FBK01-006-BE-01 |
+| backend/libs/feedback/src/services/status-workflow.service.ts | `StatusWorkflowService`: listStatuses(), replaceStatuses(), setFeedbackStatus(), initialKey() (role, list, change, history, notice, audit) | US-FBK01-006 | API-FBK-05, API-FBK-12, API-FBK-13 | ST-FBK01-006-BE-02 |
+| backend/libs/feedback/src/repositories/feedback-statuses/contract.ts, database.ts, index.ts | `FeedbackStatusesRepository`: list(), replaceAll(), addHistory(), history() (the only code that touches PostgreSQL, rule B5) | US-FBK01-006 | - | ST-FBK01-006-BE-03 |
+| backend/apps/platform-api/src/dtos/feedback/status-workflow.dto.ts | `StatusWorkflowDto`: toStatuses(), change(), toResult() | US-FBK01-006 | API-FBK-05, API-FBK-12, API-FBK-13 | ST-FBK01-006-BE-04 |
+| backend/libs/feedback/src/status-model.ts | `statusSetRequest()`, `statusChange()`, `DEFAULT_STATUSES`: the decision of each rule, no I/O | US-FBK01-006 | API-FBK-05, API-FBK-12, API-FBK-13 | ST-FBK01-006-BE-05 |
 
 | Method | Steps (control steps named) | Depends on |
 |---|---|---|
-| StatusWorkflowService.setFeedbackStatus | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, StatusWorkflowRepository.save, AuditWriter.write |
+| StatusWorkflowService.setFeedbackStatus | Guard checks role and tenant; read the feedback of the tenant; validate the change; check the status is in the list and is new; change the status; keep who, when and the note; tell the author; write the audit entry (numbers only) | AccessGuard.canActivate, FeedbackItemsRepository.setStatus, FeedbackStatusesRepository.addHistory, AuditWriter.write |
+| StatusWorkflowService.replaceStatuses | Guard checks role and tenant; validate the list; refuse removing a status that feedback holds; replace the list in one step; write the audit entry | AccessGuard.canActivate, FeedbackItemsRepository.statusesInUse, FeedbackStatusesRepository.replaceAll, AuditWriter.write |
+| StatusWorkflowService.listStatuses | Guard checks role and tenant; read the list (the three starting statuses when the tenant has set none) | AccessGuard.canActivate, FeedbackStatusesRepository.list |
 
 ```mermaid
 sequenceDiagram
@@ -507,6 +510,8 @@ sequenceDiagram
 | API-FBK-09 | listFeedbackTypes | GET /api/v1/feedback-types | US-FBK01-003 | consuming applications and SDK |
 | API-FBK-10 | updateFeedbackType | PUT /api/v1/feedback-types/{type_id} | US-FBK01-003 | consuming applications and SDK |
 | API-FBK-11 | editFeedbackReply | PUT /api/v1/feedback/{feedback_id}/replies/{reply_id} | US-FBK01-005 | consuming applications and SDK |
+| API-FBK-12 | listFeedbackStatuses | GET /api/v1/feedback-statuses | US-FBK01-006 | consuming applications and SDK |
+| API-FBK-13 | replaceFeedbackStatuses | PUT /api/v1/feedback-statuses | US-FBK01-006 | consuming applications and SDK |
 
 ## 7a. Security controls (OWASP control table)
 
@@ -640,3 +645,13 @@ Story US-FBK01-005 built replies (API-FBK-04 in detail, API-FBK-11 new, one new 
 | reply-model | The text, who may reply, the window of editing | AC-FBK-14, AC-FBK-18 |
 | services/threaded-replies | Reply, notice to the author, edit, audit | AC-FBK-14, AC-FBK-15, AC-FBK-16, AC-FBK-17, AC-FBK-18 |
 | repositories/feedback-replies | Table feedback_replies | AC-FBK-15 |
+
+### 6.6.1 Release R71, Sprint S186; 14 Dec 2026
+
+Story US-FBK01-006 built statuses (API-FBK-05 in detail, API-FBK-12 and API-FBK-13 new, two new tables).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| status-model | The starting list, the list a tenant sets, a change of status | AC-FBK-19, AC-FBK-20 |
+| services/status-workflow | List, set, change, history, notice, audit | AC-FBK-19, AC-FBK-20, AC-FBK-21 |
+| repositories/feedback-statuses | Tables feedback_statuses and feedback_status_changes | AC-FBK-20 |

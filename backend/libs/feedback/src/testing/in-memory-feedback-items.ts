@@ -36,6 +36,13 @@ export class InMemoryFeedbackItems implements FeedbackItemsRepository {
     const newer = (r: FeedbackItemRow) => !after || r.createdAt < after.at || (r.createdAt.getTime() === after.at.getTime() && r.id < after.id);
     return this.rows.filter((r) => r.tenantId === tenantId && fits(r, filter) && newer(r)).sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || (a.id < b.id ? 1 : -1)).slice(0, limit).map((r) => ({ ...r }));
   }
+  async statusesInUse(tenantId: string): Promise<string[]> { return [...new Set(this.rows.filter((r) => r.tenantId === tenantId).map((r) => r.status))]; }
+  async setStatus(tenantId: string, id: string, status: string): Promise<FeedbackItemRow | undefined> {
+    const r = this.rows.find((x) => x.tenantId === tenantId && x.id === id);
+    if (!r) return undefined;
+    r.status = status;
+    return { ...r };
+  }
   async countBySection(tenantId: string, filter: ItemFilter): Promise<SectionCount[]> {
     const by = new Map<string, SectionCount>();
     for (const r of this.rows.filter((x) => x.tenantId === tenantId && fits(x, filter))) { const k = `${r.documentId}|${r.sectionId}`; const c = by.get(k) ?? { documentId: r.documentId, sectionId: r.sectionId, count: 0 }; c.count += 1; by.set(k, c); }

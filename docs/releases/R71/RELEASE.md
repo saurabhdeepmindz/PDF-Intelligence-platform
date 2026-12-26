@@ -11,6 +11,7 @@ Feedback and collaboration (module 25 FBK, epic EPIC-FBK-01): feedback left on a
 | US-FBK01-002 Anchored feedback: server rules (API-FBK-01) | ST-FBK01-002-BE-01, ST-FBK01-002-BE-02, ST-FBK01-002-BE-03, ST-FBK01-002-BE-04 | S183 |
 | US-FBK01-008 Admin feedback console: server rules (API-FBK-02, API-FBK-03) | ST-FBK01-008-BE-01, ST-FBK01-008-BE-02, ST-FBK01-008-BE-03, ST-FBK01-008-BE-04, ST-FBK01-008-BE-05 | S184 |
 | US-FBK01-005 Threaded replies: server rules (API-FBK-04, API-FBK-11) | ST-FBK01-005-BE-01, ST-FBK01-005-BE-02, ST-FBK01-005-BE-03, ST-FBK01-005-BE-04, ST-FBK01-005-BE-05 | S185 |
+| US-FBK01-006 Status workflow: server rules (API-FBK-05, API-FBK-12, API-FBK-13) | ST-FBK01-006-BE-01, ST-FBK01-006-BE-02, ST-FBK01-006-BE-03, ST-FBK01-006-BE-04, ST-FBK01-006-BE-05 | S186 |
 
 Next: US-FBK01-002 (leave feedback on a place in a document).
 
@@ -19,6 +20,7 @@ S182 (built and closed 14 Dec 2026; see `sprints/S182/test-results/summary.md`).
 S183 (built and closed 14 Dec 2026; see `sprints/S183/test-results/summary.md`).
 S184 (built and closed 14 Dec 2026; see `sprints/S184/test-results/summary.md`).
 S185 (built and closed 14 Dec 2026; see `sprints/S185/test-results/summary.md`).
+S186 (built and closed 14 Dec 2026; see `sprints/S186/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
@@ -27,6 +29,7 @@ S185 (built and closed 14 Dec 2026; see `sprints/S185/test-results/summary.md`).
 | S183 | the previous closing run (2784 Jest, 2842 pytest) | `sprints/S183/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2798 Jest passed; 2847 pytest passed, 39 skipped |
 | S184 | the previous closing run (2798 Jest, 2847 pytest) | `sprints/S184/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2811 Jest passed; 2851 pytest passed, 39 skipped |
 | S185 | the previous closing run (2811 Jest, 2851 pytest) | `sprints/S185/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2826 Jest passed; 2855 pytest passed, 39 skipped |
+| S186 | the previous closing run (2826 Jest, 2855 pytest) | `sprints/S186/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2840 Jest passed; 2859 pytest passed, 39 skipped |
 
 ## Open in this release
 - The feedback type names can be translated per tenant; the language of the reader is asked for with the query language; the platform does not yet pick it from the profile of the user.
@@ -48,6 +51,11 @@ S185 (built and closed 14 Dec 2026; see `sprints/S185/test-results/summary.md`).
 - Who may reply: the roles that manage feedback and the person who wrote the feedback. {blue}Suggested; KCHSL to confirm.{/blue}
 - The reply box and the thread view are client screens, built after the system guide and the wireframes.
 - Editing by another person and after the window are tested in unit tests only; the test stack signs in as one user and cannot wait 15 minutes.
+- The 429 rate-limit answer cannot be tested yet.
+- Any status may move to any other status of the list; a fixed order is not enforced. {blue}Suggested; KCHSL to confirm.{/blue}
+- The first status of the list is the status of new feedback; the tenant must keep a status while feedback holds it.
+- The notice to the author is recorded in the audit trail until the notification module (module 26) exists.
+- The status screens (change, history, list of statuses) are client screens, built after the system guide and the wireframes.
 - The 429 rate-limit answer cannot be tested yet.
 
 ## Go / no-go

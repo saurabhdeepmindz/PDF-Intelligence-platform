@@ -25,10 +25,11 @@
 import type { FeedbackTypesController } from '../controllers/feedback/feedback-types.controller';
 import type { AnchoredFeedbackController } from '../controllers/feedback/anchored-feedback.controller';
 import type { ThreadedRepliesController } from '../controllers/feedback/threaded-replies.controller';
+import type { StatusWorkflowController } from '../controllers/feedback/status-workflow.controller';
 import type { AdminFeedbackConsoleController } from '../controllers/feedback/admin-feedback-console.controller';
 
-export type FeedbackTarget = 'createFeedbackType' | 'listFeedbackTypes' | 'updateFeedbackType' | 'createFeedback' | 'listFeedback' | 'getFeedback' | 'createFeedbackReply' | 'editFeedbackReply';
-export type FeedbackCalls = Pick<FeedbackTypesController, 'createFeedbackType' | 'listFeedbackTypes' | 'updateFeedbackType'> & Pick<AnchoredFeedbackController, 'createFeedback'> & Pick<AdminFeedbackConsoleController, 'listFeedback' | 'getFeedback'> & Pick<ThreadedRepliesController, 'createFeedbackReply' | 'editFeedbackReply'>;
+export type FeedbackTarget = 'createFeedbackType' | 'listFeedbackTypes' | 'updateFeedbackType' | 'createFeedback' | 'listFeedback' | 'getFeedback' | 'createFeedbackReply' | 'editFeedbackReply' | 'listFeedbackStatuses' | 'replaceFeedbackStatuses' | 'setFeedbackStatus';
+export type FeedbackCalls = Pick<FeedbackTypesController, 'createFeedbackType' | 'listFeedbackTypes' | 'updateFeedbackType'> & Pick<AnchoredFeedbackController, 'createFeedback'> & Pick<AdminFeedbackConsoleController, 'listFeedback' | 'getFeedback'> & Pick<ThreadedRepliesController, 'createFeedbackReply' | 'editFeedbackReply'> & Pick<StatusWorkflowController, 'listFeedbackStatuses' | 'replaceFeedbackStatuses' | 'setFeedbackStatus'>;
 const ID = '([^/]+)';
 
 export const FEEDBACK_ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: FeedbackTarget; param?: string; param2?: string }> = [
@@ -39,5 +40,8 @@ export const FEEDBACK_ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; t
   { method: 'GET', pattern: new RegExp(`^/api/v1/feedback/${ID}$`), target: 'getFeedback', param: 'feedback_id' },
   { method: 'POST', pattern: new RegExp(`^/api/v1/feedback/${ID}/replies$`), target: 'createFeedbackReply', param: 'feedback_id' },
   { method: 'PUT', pattern: new RegExp(`^/api/v1/feedback/${ID}/replies/${ID}$`), target: 'editFeedbackReply', param: 'feedback_id', param2: 'reply_id' },
+  { method: 'GET', pattern: /^\/api\/v1\/feedback-statuses$/, target: 'listFeedbackStatuses' },
+  { method: 'PUT', pattern: /^\/api\/v1\/feedback-statuses$/, target: 'replaceFeedbackStatuses' },
+  { method: 'PUT', pattern: new RegExp(`^/api/v1/feedback/${ID}/status$`), target: 'setFeedbackStatus', param: 'feedback_id' },
   { method: 'PUT', pattern: new RegExp(`^/api/v1/feedback-types/${ID}$`), target: 'updateFeedbackType', param: 'type_id' },
 ];

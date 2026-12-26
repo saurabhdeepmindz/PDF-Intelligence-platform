@@ -305,3 +305,74 @@ def test_TC_FBK01_005_S01_other_tenants_bad_bodies_unknown_threads_and_callers_a
     assert_error(api.as_admin("POST", f"{FB}/{fid}/replies", {"body": "x"}), 403, "PERMISSION_DENIED")
     assert_error(api.as_admin("PUT", f"{FB}/{fid}/replies/{rid}", {"body": "x"}), 403, "PERMISSION_DENIED")
     assert [e for e in events(api, b) if e["action"] == "feedback.reply.created"] == []
+
+
+# ---- US-FBK01-006: status of feedback (API-FBK-05, API-FBK-12, API-FBK-13); AC-FBK-19 to AC-FBK-21
+
+STATUSES = "/api/v1/feedback-statuses"
+
+
+def set_status(api, t, fid, body):
+    return api.as_tenant(t, "PUT", f"{FB}/{fid}/status", body)
+
+
+def one_feedback(api, t):
+    d, _ = policy(api, t)
+    return leave(api, t, {"document_id": d, "body": "Question"}).json()["data"]["id"]
+
+
+def test_TC_FBK01_006_C01_a_tenant_starts_with_pending_reviewed_resolved_and_feedback_starts_pending(api):
+    t = api.make_tenant()["id"]
+    r = api.as_tenant(t, "GET", STATUSES)
+    assert r.status_code == 200
+    assert [(s["key"], s["closed"], s["position"]) for s in r.json()["data"]] == [("pending", False, 0), ("reviewed", False, 1), ("resolved", True, 2)]
+    fid = one_feedback(api, t)
+    assert api.as_tenant(t, "GET", f"{FB}/{fid}").json()["data"]["status"] == "pending"
+
+
+def test_TC_FBK01_006_C02_the_status_changes_with_a_note_and_the_history_says_who_when_and_why(api):
+    t = api.make_tenant()["id"]
+    fid = one_feedback(api, t)
+    r = set_status(api, t, fid, {"status": "reviewed", "note": " Looking into it "})
+    assert r.status_code == 200 and r.json()["data"]["status"] == "reviewed"
+    assert set_status(api, t, fid, {"status": "resolved"}).status_code == 200
+    one = api.as_tenant(t, "GET", f"{FB}/{fid}").json()["data"]
+    assert one["status"] == "resolved"
+    assert [(h["from"], h["to"], h["note"]) for h in one["status_history"]] == [("pending", "reviewed", "Looking into it"), ("reviewed", "resolved", None)]
+    assert all(h["changed_by"] and h["changed_at"] for h in one["status_history"])
+    assert [x["status"] for x in api.as_tenant(t, "GET", FB + "?status=resolved").json()["data"]] == ["resolved"]
+    assert len([e for e in events(api, t) if e["action"] == "feedback.status_changed"]) == 2
+    assert json.dumps(events(api, t)).count("Looking into it") == 0
+
+
+def test_TC_FBK01_006_C03_a_tenant_sets_its_own_statuses_and_new_feedback_takes_the_first(api):
+    t = api.make_tenant()["id"]
+    new = {"statuses": [{"key": "open", "label": "Open"}, {"key": "in_progress", "label": "In progress"}, {"key": "done", "label": "Done", "closed": True}]}
+    r = api.as_tenant(t, "PUT", STATUSES, new)
+    assert r.status_code == 200 and [s["key"] for s in r.json()["data"]] == ["open", "in_progress", "done"]
+    fid = one_feedback(api, t)
+    assert api.as_tenant(t, "GET", f"{FB}/{fid}").json()["data"]["status"] == "open"
+    assert set_status(api, t, fid, {"status": "in_progress"}).status_code == 200
+    assert_error(set_status(api, t, fid, {"status": "reviewed"}), 422, "VALIDATION_FAILED")
+    assert_error(api.as_tenant(t, "PUT", STATUSES, {"statuses": [{"key": "done", "label": "Done"}]}), 422, "VALIDATION_FAILED")
+    assert [s["key"] for s in api.as_tenant(t, "GET", STATUSES).json()["data"]] == ["open", "in_progress", "done"]
+
+
+def test_TC_FBK01_006_S01_other_tenants_bad_bodies_and_callers_are_refused(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    fid = one_feedback(api, a)
+    assert_error(set_status(api, b, fid, {"status": "reviewed"}), 404, "NOT_FOUND")
+    for bad in ("x", UNKNOWN_ID):
+        assert_error(set_status(api, a, bad, {"status": "reviewed"}), 404, "NOT_FOUND")
+    for body in ({}, {"status": "Bad Key"}, {"status": "nope"}, {"status": "pending"}, {"status": "reviewed", "note": "x" * 1001}, {"status": "reviewed", "note": 5}, {"status": "reviewed", "by": "u"}, [], "x"):
+        assert_error(set_status(api, a, fid, body), 422, "VALIDATION_FAILED")
+    for body in ({}, {"statuses": []}, {"statuses": "x"}, {"statuses": [{"key": "A", "label": "x"}]}, {"statuses": [{"key": "ab", "label": "x"}, {"key": "ab", "label": "y"}]}, {"statuses": [{"key": "ab", "label": ""}]}, {"statuses": [{"key": "ab", "label": "x"}], "x": 1}, []):
+        assert_error(api.as_tenant(a, "PUT", STATUSES, body), 422, "VALIDATION_FAILED")
+    assert requests.get(api.base + STATUSES, timeout=30).status_code == 401
+    assert requests.put(api.base + STATUSES, json={}, timeout=30).status_code == 401
+    assert requests.put(f"{api.base}{FB}/{fid}/status", json={"status": "reviewed"}, timeout=30).status_code == 401
+    assert_error(api.as_admin("GET", STATUSES), 403, "PERMISSION_DENIED")
+    assert_error(api.as_admin("PUT", STATUSES, {"statuses": [{"key": "ab", "label": "x"}]}), 403, "PERMISSION_DENIED")
+    assert_error(api.as_admin("PUT", f"{FB}/{fid}/status", {"status": "reviewed"}), 403, "PERMISSION_DENIED")
+    assert api.as_tenant(a, "GET", f"{FB}/{fid}").json()["data"]["status"] == "pending"
+    assert [e for e in events(api, b) if e["action"] == "feedback.status_changed"] == []

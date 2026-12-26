@@ -74,6 +74,8 @@ model Tenant {
   feedbackTypes           FeedbackType[]
   feedbackItems           FeedbackItem[]
   feedbackReplies         FeedbackReply[]
+  feedbackStatuses        FeedbackStatus[]
+  feedbackStatusChanges   FeedbackStatusChange[]
   reviewEvents            ReviewEvent[]
   reviewApprovals         ReviewApproval[]
   reviewCorrections       ReviewCorrection[]
@@ -1409,4 +1411,31 @@ model FeedbackReply {
 
   @@index([tenantId, feedbackId, createdAt])
   @@map("feedback_replies")
+}
+
+model FeedbackStatus {
+  tenantId String  @map("tenant_id") @db.Uuid
+  key      String
+  label    String
+  closed   Boolean
+  position Int
+  tenant   Tenant  @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@id([tenantId, key])
+  @@map("feedback_statuses")
+}
+
+model FeedbackStatusChange {
+  id         String   @id @db.Uuid
+  tenantId   String   @map("tenant_id") @db.Uuid
+  feedbackId String   @map("feedback_id") @db.Uuid
+  fromStatus String   @map("from_status")
+  toStatus   String   @map("to_status")
+  actorId    String   @map("actor_id")
+  note       String?
+  createdAt  DateTime @map("created_at") @db.Timestamptz(6)
+  tenant     Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@index([tenantId, feedbackId, createdAt])
+  @@map("feedback_status_changes")
 }

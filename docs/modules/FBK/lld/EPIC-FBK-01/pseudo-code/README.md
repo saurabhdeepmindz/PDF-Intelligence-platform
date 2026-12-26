@@ -31,9 +31,7 @@ Status pseudo. Written 11 Dec 2026 from `LLD-EPIC-FBK-01-feedback-and-collaborat
 | backend/apps/platform-api/src/dtos/feedback/threaded-replies.dto.ts | ThreadedRepliesDto | US-FBK01-005 | ST-FBK01-005-BE-04 |
 | backend/apps/platform-api/src/controllers/feedback/status-workflow.controller.ts | StatusWorkflowController | US-FBK01-006 | ST-FBK01-006-BE-01 |
 | backend/libs/feedback/src/services/status-workflow.service.ts | StatusWorkflowService | US-FBK01-006 | ST-FBK01-006-BE-02 |
-| backend/libs/feedback/src/repositories/status-workflow/contract.ts | StatusWorkflowRepository | US-FBK01-006 | ST-FBK01-006-BE-03 |
-| backend/libs/feedback/src/repositories/status-workflow/database.ts | StatusWorkflowRepository | US-FBK01-006 | ST-FBK01-006-BE-03 |
-| backend/libs/feedback/src/repositories/status-workflow/index.ts | barrel | US-FBK01-006 | ST-FBK01-006-BE-03 |
+| backend/libs/feedback/src/status-model.ts | StatusModel | US-FBK01-006 | ST-FBK01-006-BE-05 |
 | backend/apps/platform-api/src/dtos/feedback/status-workflow.dto.ts | StatusWorkflowDto | US-FBK01-006 | ST-FBK01-006-BE-04 |
 | backend/libs/feedback/src/services/visibility-rules.rules.ts | VisibilityRulesRules | US-FBK01-007 | ST-FBK01-007-BE-01 |
 | backend/libs/feedback/src/policies/visibility-rules.policy.ts | VisibilityRulesPolicy | US-FBK01-007 | ST-FBK01-007-BE-02 |

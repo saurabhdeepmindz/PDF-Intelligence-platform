@@ -55,6 +55,7 @@ export class AnchoredFeedbackService {
     private readonly items: FeedbackItemsRepository,
     private readonly audit: AuditPort,
     private readonly now: () => Date = () => new Date(),
+    private readonly initialStatus: (tenantId: string) => Promise<string> = async () => 'pending',
   ) {}
 
   /** @contract API-FBK-01 @ac AC-FBK-01, AC-FBK-02, AC-FBK-03, AC-FBK-04 */
@@ -70,7 +71,7 @@ export class AnchoredFeedbackService {
     if (!type) return this.refused(caller, [{ field: 'type', problem: 'is not a feedback type in use' }]);
     const row = await this.items.insert({
       id: randomUUID(), tenantId: caller.tenantId, documentId: doc.id, version: doc.version, anchorKind: place.kind, sectionId: place.sectionId, blockId: place.blockId, start: place.start, end: place.end, quote: place.quote, page: place.page,
-      typeKey: type, body: q.body, status: 'pending', visibility: 'members', authorId: caller.userId, createdAt: this.now(),
+      typeKey: type, body: q.body, status: await this.initialStatus(caller.tenantId), visibility: 'members', authorId: caller.userId, createdAt: this.now(),
     });
     await this.audit.write({ actorId: caller.userId, action: 'feedback.created', tenantId: caller.tenantId, result: 'success', targetId: row.id, detail: { document_id: doc.id, version: doc.version, anchor: place.kind, type, length: row.body.length } });
     return row;
