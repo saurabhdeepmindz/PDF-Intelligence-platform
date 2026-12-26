@@ -42,6 +42,9 @@ describe('decisionsRequest (AC-RDX-08)', () => {
     expect(decisionsRequest({ all: 'approved' })).toEqual({ all: 'approved' });
     expect(decisionsRequest({ decisions: [{ id: ID.toUpperCase(), decision: 'rejected' }] })).toEqual({ list: [{ id: ID, decision: 'rejected' }] });
   });
+  it('refuses a list that names the same find twice, even in another letter case', () => {
+    expect(fields(decisionsRequest({ decisions: [{ id: ID, decision: 'approved' }, { id: ID.toUpperCase(), decision: 'rejected' }] }))).toEqual(['decisions[1].id']);
+  });
   it('refuses both or neither, a bad decision, a bad identifier and a field outside the contract', () => {
     expect(fields(decisionsRequest({ all: 'approved', decisions: [] }))).toEqual(['decisions']);
     expect(fields(decisionsRequest({}))).toEqual(['decisions']);

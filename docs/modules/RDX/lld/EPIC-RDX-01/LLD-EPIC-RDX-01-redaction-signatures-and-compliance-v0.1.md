@@ -472,3 +472,12 @@ Story US-RDX01-006 built the data-subject requests (three new contracts, one new
 | redaction/subject-request-model | The request (kind, value, corrected value, reference, purpose) and the places of a value in the text | AC-RDX-24, AC-RDX-28 |
 | services/data-subject-requests | Looks in the documents of the tenant (purpose limits them), writes new versions, records the request, audit of numbers | AC-RDX-25, AC-RDX-27, AC-SEC-RDX-04 |
 | repositories/data-subject-requests | Table subject_requests (status, dates, counts, places) | AC-RDX-27 |
+
+### 6.7.1 Release R70, Sprint S181; 14 Dec 2026
+
+Story US-RDX01-007 added the security pack of the epic.
+
+| Where | Added or decided | Why |
+|---|---|---|
+| tests/security/rdx | Security pack of the 17 routes of the epic | AC-SEC-RDX-01, AC-SEC-RDX-02, AC-SEC-RDX-03, AC-SEC-RDX-04 |
+| redaction/redaction-requests.ts (decisionsRequest) | A list of decisions that names the same find twice is refused | AC-SEC-RDX-02 |

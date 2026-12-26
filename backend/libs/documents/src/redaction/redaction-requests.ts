@@ -73,6 +73,8 @@ export function decisionsRequest(input: unknown): DecisionsRequest | Problem[] {
     if (typeof d.id !== 'string' || !UUID.test(d.id)) problems.push({ field: `decisions[${i}].id`, problem: 'must be the identifier of a find' });
     if (typeof d.decision !== 'string' || !(DECISIONS as readonly string[]).includes(d.decision)) problems.push({ field: `decisions[${i}].decision`, problem: `must be one of ${DECISIONS.join(', ')}` });
   });
+  const seen = new Set<string>();
+  decisions.forEach((d, i) => { const id = isObject(d) && typeof d.id === 'string' ? d.id.toLowerCase() : ''; if (id && seen.has(id)) problems.push({ field: `decisions[${i}].id`, problem: 'names a find that is already decided in this list' }); seen.add(id); });
   if (problems.length) return problems.slice(0, 50);
   return { list: decisions.map((d) => ({ id: (d as Record<string, string>).id.toLowerCase(), decision: (d as Record<string, string>).decision as Choice })) };
 }

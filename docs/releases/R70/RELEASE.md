@@ -13,6 +13,7 @@ Redaction, signatures and compliance (module 24 RDX, epic EPIC-RDX-01): find per
 | US-RDX01-004 Digital / e-signing: server rules (API-DOC-31 (updated), API-DOC-50, API-DOC-51, API-DOC-52 (new)) | ST-RDX01-004-BE-01, ST-RDX01-004-BE-02, ST-RDX01-004-BE-03, ST-RDX01-004-BE-04 | S178 |
 | US-RDX01-005 Data masking for AI: platform rules (none (a rule inside the operations that call a model; uses API-DOC-42)) | ST-RDX01-005-BE-01, ST-RDX01-005-BE-02 | S179 |
 | US-RDX01-006 Consent & data-protection controls: platform rules (API-DOC-53, API-DOC-54, API-DOC-55 (new)) | ST-RDX01-006-BE-01, ST-RDX01-006-BE-02, ST-RDX01-006-BE-03, ST-RDX01-006-BE-04 | S180 |
+| US-RDX01-007 Security pack of redaction, signatures and compliance (API-DOC-29, API-DOC-30, API-DOC-31, API-DOC-41 to API-DOC-52, API-DOC-53, API-DOC-54, API-DOC-55 (all routes of the epic)) | ST-RDX01-007-IN-01 | S181 |
 
 Next: US-RDX01-002 (redaction: remove approved finds from the document and keep the result as a new version).
 
@@ -23,6 +24,7 @@ S177 (built and closed 14 Dec 2026; see `sprints/S177/test-results/summary.md`).
 S178 (built and closed 14 Dec 2026; see `sprints/S178/test-results/summary.md`).
 S179 (built and closed 14 Dec 2026; see `sprints/S179/test-results/summary.md`).
 S180 (built and closed 14 Dec 2026; see `sprints/S180/test-results/summary.md`).
+S181 (built and closed 14 Dec 2026; see `sprints/S181/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
@@ -33,6 +35,7 @@ S180 (built and closed 14 Dec 2026; see `sprints/S180/test-results/summary.md`).
 | S178 | the previous closing run (2724 Jest, 2673 pytest) | `sprints/S178/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2742 Jest passed; 2678 pytest passed, 38 skipped |
 | S179 | the previous closing run (2742 Jest, 2678 pytest) | `sprints/S179/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2753 Jest passed; 2678 pytest passed, 38 skipped |
 | S180 | the previous closing run (2753 Jest, 2678 pytest) | `sprints/S180/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2765 Jest passed; 2684 pytest passed, 38 skipped |
+| S181 | the previous closing run (2765 Jest, 2684 pytest) | `sprints/S181/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2766 Jest passed; 2838 pytest passed, 39 skipped |
 
 ## Open in this release
 - The detection is done by patterns and checks (Aadhaar check digit, PAN pattern, phone, e-mail, bank account after a word naming an account, IFSC) and by masks of the tenant; {blue}Suggested: this stands in for the AI step; KCHSL to confirm the types and the confidence levels.{/blue}
@@ -72,6 +75,12 @@ S180 (built and closed 14 Dec 2026; see `sprints/S180/test-results/summary.md`).
 - The new version is a text copy (layout and pictures are not carried), as for a redaction.
 - The Python step of the LLD (BE-05) is not built.
 - The 429 rate-limit answer cannot be tested yet.
+- The pack found one defect: a list of decisions could name the same find twice (for example approved and then rejected) and the platform took the later one; it is now refused with 422 naming the second entry. Fixed in this sprint, with a unit test.
+- A detection with no body is a good call (it looks for every type), so the empty and the null body are not refused on that route.
+- Six erasures of one value made at once each got a record and an audit entry; six applications of one proposal at once made one new version: no defect.
+- The 429 rate-limit answer cannot be tested yet.
+- An erasure still leaves earlier versions, the search index and derived results; KCHSL decides what an erasure must reach (see S180).
+- The Python steps of the RDX stories are not built; detection, signing and masking are own stand-ins; the audit chain is still one-at-a-time per tenant.
 
 ## Go / no-go
 Open until the release closes. The decision is the product owner's.
