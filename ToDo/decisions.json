@@ -4886,6 +4886,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-350",
+   "kind": "decision",
+   "title": "S178 = US-RDX01-004: a tenant gives its signing certificate and key once (key sealed, never shown); signing is made in the request on the platform by a replaceable provider (only the built-in one is built); the signed file is a new version; all Suggested",
+   "detail": "KCHSL to confirm key custody and whether an outside e-signature service is needed",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "RDX",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

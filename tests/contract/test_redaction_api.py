@@ -14,6 +14,7 @@ from test_documents_merge_split_api import make
 from test_documents_upload_api import DOCS, tenant_token
 from test_content_structure_api import CURRENT
 import signed_pdf
+from cryptography.hazmat.primitives import serialization
 from test_content_text_api import text_pdf
 from test_tenants_api import UNKNOWN_ID, assert_error
 
@@ -349,3 +350,104 @@ def test_TC_RDX01_003_S02_walls_hold_for_the_signature_check_and_the_authorities
     assert verify(api, a, d).status_code == 200
     assert "signatures.verified" in [e["action"] for e in events(api, a)]
     assert "Asha" not in json.dumps([e for e in events(api, a) if e["action"] == "signatures.verified"])
+
+
+# ---- US-RDX01-004: signing a document and the signing identities of a tenant ----
+IDS = "/api/v1/signing-identities"
+
+
+def identity(api, t, cn="Asha Kumar", name=None, signer=None, **extra):
+    cert, key = signer or signed_pdf.make_signer(CA, cn)
+    body = {"name": name or cn, "certificate": signed_pdf.pem(cert), "private_key": signed_pdf.key_pem(key), **extra}
+    r = api.as_tenant(t, "POST", IDS, body)
+    assert r.status_code == 201, r.text
+    return r.json()["data"], body
+
+
+def sign(api, t, d, body):
+    return api.as_tenant(t, "POST", f"{DOCS}/{d}/signatures", body)
+
+
+def test_TC_RDX01_004_C01_a_signing_identity_is_kept_listed_and_removed_and_the_key_is_never_shown(api):
+    t, other = api.make_tenant()["id"], api.make_tenant()["id"]
+    a, body = identity(api, t, "Zed Signer")
+    identity(api, t, "Alpha Signer")
+    assert set(a) == {"id", "name", "provider", "subject", "issuer", "fingerprint", "not_after", "created_by", "created_at"} and a["provider"] == "builtin" and "Zed Signer" in a["subject"]
+    listed = api.as_tenant(t, "GET", IDS)
+    assert [x["name"] for x in listed.json()["data"]] == ["Alpha Signer", "Zed Signer"]
+    for text in (json.dumps(a), listed.text, json.dumps(events(api, t))):
+        assert "PRIVATE" not in text and "sealed" not in text.lower() and body["private_key"].splitlines()[1] not in text
+    assert api.as_tenant(other, "GET", IDS).json()["data"] == []
+    assert_error(api.as_tenant(other, "DELETE", f"{IDS}/{a['id']}"), 404, "NOT_FOUND")
+    assert api.as_tenant(t, "DELETE", f"{IDS}/{a['id']}").status_code == 204
+    assert_error(api.as_tenant(t, "DELETE", f"{IDS}/{a['id']}"), 404, "NOT_FOUND")
+    assert [x["name"] for x in api.as_tenant(t, "GET", IDS).json()["data"]] == ["Alpha Signer"]
+
+
+def test_TC_RDX01_004_C02_a_document_is_signed_as_a_new_version_that_checks_as_valid(api):
+    t = api.make_tenant()["id"]
+    trust(api, t)
+    ident, _ = identity(api, t)
+    d = make(api, t, content=BASE)
+    r = sign(api, t, d, {"identity_id": ident["id"], "reason": "Approved by the registrar", "location": "Mumbai"})
+    assert r.status_code == 201, r.text
+    data = r.json()["data"]
+    assert data["document_id"] == d and data["from_version"] == 1 and data["version"] == 2 and data["identity_id"] == ident["id"] and data["signer"] == "Asha Kumar" and data["signatures"] == 1 and data["reason"] == "Approved by the registrar" and data["signed_at"]
+    assert [v["version"] for v in api.as_tenant(t, "GET", f"{DOCS}/{d}/versions").json()["data"]] == [2, 1]
+    s = verify(api, t, d).json()["data"]["signatures"]
+    assert len(s) == 1 and s[0]["status"] == "valid" and s[0]["signer"]["name"] == "Asha Kumar" and s[0]["signed_at_source"] == "signature"
+    assert "document.signed" in [e["action"] for e in events(api, t)]
+    assert "PRIVATE" not in json.dumps(events(api, t))
+
+
+def test_TC_RDX01_004_C03_a_second_signer_keeps_the_first_signature_in_the_list(api):
+    t = api.make_tenant()["id"]
+    trust(api, t)
+    a, _ = identity(api, t, "Asha Kumar")
+    b, _ = identity(api, t, "Ravi Rao")
+    d = make(api, t, content=BASE)
+    assert sign(api, t, d, {"identity_id": a["id"]}).status_code == 201
+    assert sign(api, t, d, {"identity_id": b["id"]}).status_code == 201
+    s = verify(api, t, d).json()["data"]["signatures"]
+    assert [x["signer"]["name"] for x in s] == ["Asha Kumar", "Ravi Rao"] and s[1]["status"] == "valid" and s[0]["status"] == "changed"
+    assert [v["version"] for v in api.as_tenant(t, "GET", f"{DOCS}/{d}/versions").json()["data"]] == [3, 2, 1]
+
+
+def test_TC_RDX01_004_S01_only_a_matching_certificate_and_key_are_kept(api):
+    t = api.make_tenant()["id"]
+    cert, key = signed_pdf.make_signer(CA, "Asha Kumar")
+    _, other_key = signed_pdf.make_signer(CA, "Someone Else")
+    good = {"name": "Asha", "certificate": signed_pdf.pem(cert), "private_key": signed_pdf.key_pem(key)}
+    locked = key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.BestAvailableEncryption(b"x")).decode()
+    bad = [
+        {}, {"name": "x"}, {**good, "private_key": signed_pdf.key_pem(other_key)}, {**good, "private_key": locked}, {**good, "private_key": signed_pdf.pem(cert)},
+        {**good, "certificate": signed_pdf.key_pem(key)}, {**good, "certificate": "x" * 20000}, {**good, "provider": "outside"}, {**good, "name": ""}, {**good, "tenant_id": t}, {**good, "name": 5},
+    ]
+    for body in bad:
+        assert_error(api.as_tenant(t, "POST", IDS, body), 422, "VALIDATION_FAILED")
+    assert_error(api.as_tenant(t, "POST", IDS, [1]), 422, "VALIDATION_FAILED")
+    assert api.as_tenant(t, "POST", IDS, good).status_code == 201
+    assert_error(api.as_tenant(t, "POST", IDS, {**good, "name": "Again"}), 422, "VALIDATION_FAILED")
+    old = signed_pdf.make_signer(CA, "Old Signer", starts=-3000, ends=-2000)
+    assert_error(api.as_tenant(t, "POST", IDS, {"name": "Old", "certificate": signed_pdf.pem(old[0]), "private_key": signed_pdf.key_pem(old[1])}), 422, "VALIDATION_FAILED")
+    text = json.dumps(events(api, t))
+    assert "signing_identity.created" in text and "signing_identity.refused" in text and "PRIVATE" not in text
+
+
+def test_TC_RDX01_004_S02_signing_refuses_bad_requests_and_other_tenants(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    ident, _ = identity(api, a)
+    theirs, _ = identity(api, b)
+    d = make(api, a, content=BASE)
+    for body in ({}, {"identity_id": "x"}, {"identity_id": UNKNOWN_ID}, {"identity_id": theirs["id"]}, {"identity_id": ident["id"], "reason": 5}, {"identity_id": ident["id"], "reason": "caf\u00e9"}, {"identity_id": ident["id"], "location": "x" * 201}, {"identity_id": ident["id"], "tenant_id": b}):
+        assert_error(sign(api, a, d, body), 422, "VALIDATION_FAILED")
+    assert_error(sign(api, b, d, {"identity_id": theirs["id"]}), 404, "NOT_FOUND")
+    assert requests.post(api.base + f"{DOCS}/{d}/signatures", json={}, timeout=30).status_code == 401
+    assert requests.post(api.base + IDS, json={}, timeout=30).status_code == 401
+    assert requests.get(api.base + IDS, timeout=30).status_code == 401
+    assert_error(api.as_admin("POST", f"{DOCS}/{d}/signatures", {"identity_id": ident["id"]}), 403, "PERMISSION_DENIED")
+    assert_error(api.as_admin("GET", IDS), 403, "PERMISSION_DENIED")
+    for bad in (UNKNOWN_ID, "not-an-id", "..%2F..%2Fetc%2Fpasswd", "%00"):
+        assert_error(sign(api, a, bad, {"identity_id": ident["id"]}), 404, "NOT_FOUND")
+        assert_error(api.as_tenant(a, "DELETE", f"{IDS}/{bad}"), 404, "NOT_FOUND")
+    assert [v["version"] for v in api.as_tenant(a, "GET", f"{DOCS}/{d}/versions").json()["data"]] == [1]

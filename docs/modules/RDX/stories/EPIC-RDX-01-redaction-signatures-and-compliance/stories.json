@@ -112,13 +112,25 @@
      "A repeat of the same write with the same key returns the first result (FR-151)."
     ],
     [
-     "body",
-     "object",
+     "identity_id",
+     "string (identifier)",
      "Yes",
-     "{blue}Fields follow the elements of the screens that call this operation (see the story of the screen); the LLD fixes the field list."
+     "A signing identity of the tenant (API-DOC-50)."
+    ],
+    [
+     "reason",
+     "string",
+     "No",
+     "1 to 200 printable ASCII characters."
+    ],
+    [
+     "location",
+     "string",
+     "No",
+     "1 to 200 printable ASCII characters."
     ]
    ],
-   "response": "202 Accepted. A job was started; follow it with the job reference. Body: the standard envelope with data and meta.",
+   "response": "201 Created. Body: the standard envelope with data (document_id, from_version, version, identity_id, signer, signed_at, signatures, reason, location).",
    "errors": [
     [
      "UNAUTHENTICATED (401)",
@@ -145,7 +157,7 @@
      "An unexpected failure; no internal detail is returned"
     ]
    ],
-   "notes": "Contract draft v1.0.0-draft.1; release R3+. Called by consuming applications and the SDK; no screen story of this epic uses it.",
+   "notes": "Contract draft v1.0.0-draft.1; release R2 (S178: roles A1, A2, A4; signed in the request on the platform). {blue}Suggested; KCHSL to confirm.{/blue} Called by consuming applications and the SDK; no screen story of this epic uses it.",
    "internal": true
   },
   {
@@ -633,6 +645,145 @@
    ],
    "notes": "Contract added at S177 (release R70). Called by consuming applications and the SDK.",
    "internal": true
+  },
+  {
+   "id": "API-DOC-50",
+   "method": "POST",
+   "path": "/api/v1/signing-identities",
+   "purpose": "Add a signing identity of the tenant",
+   "owner": "US-RDX01-004",
+   "request": [
+    [
+     "name",
+     "string",
+     "Yes",
+     "1 to 100 characters; used once per tenant."
+    ],
+    [
+     "certificate",
+     "string",
+     "Yes",
+     "One certificate in PEM form, at most 16384 characters."
+    ],
+    [
+     "private_key",
+     "string",
+     "Yes",
+     "One private key in PKCS#8 PEM form without a passphrase. In the body only; never shown again."
+    ],
+    [
+     "provider",
+     "string",
+     "No",
+     "The signing provider; default builtin."
+    ]
+   ],
+   "response": "201 Created. Body: the standard envelope with data (id, name, provider, subject, issuer, fingerprint, not_after, created_by, created_at).",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract added at S178 (release R70). {blue}Suggested: the tenant holds its own signing keys and gives them to the platform sealed; KCHSL to confirm, and to say whether a signing service outside the platform is needed.{/blue} Called by consuming applications and the SDK.",
+   "internal": true
+  },
+  {
+   "id": "API-DOC-51",
+   "method": "GET",
+   "path": "/api/v1/signing-identities",
+   "purpose": "List the signing identities of the tenant",
+   "owner": "US-RDX01-004",
+   "request": [],
+   "response": "200 OK. Body: the standard envelope with data (a list of identities).",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract added at S178 (release R70). Called by consuming applications and the SDK.",
+   "internal": true
+  },
+  {
+   "id": "API-DOC-52",
+   "method": "DELETE",
+   "path": "/api/v1/signing-identities/{identity_id}",
+   "purpose": "Remove a signing identity of the tenant",
+   "owner": "US-RDX01-004",
+   "request": [
+    [
+     "identity_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ]
+   ],
+   "response": "204 No Content.",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract added at S178 (release R70). Called by consuming applications and the SDK.",
+   "internal": true
   }
  ],
  "stories": [
@@ -1049,7 +1200,10 @@
    "screens": [],
    "pictures": [],
    "owns": [
-    "API-DOC-31"
+    "API-DOC-31",
+    "API-DOC-50",
+    "API-DOC-51",
+    "API-DOC-52"
    ],
    "uses": [],
    "platform": false,
@@ -1057,19 +1211,22 @@
    "actor": "Application developer",
    "trigger": "A screen or a consuming application calls the operations of Digital / e-signing.",
    "flow": [
-    "POST /api/v1/documents/{document_id}/signatures: Sign a document (API-DOC-31)."
+    "POST /api/v1/documents/{document_id}/signatures: Sign a document (API-DOC-31).",
+    "POST /api/v1/signing-identities: Add a signing identity of the tenant (API-DOC-50).",
+    "GET /api/v1/signing-identities: List the signing identities (API-DOC-51).",
+    "DELETE /api/v1/signing-identities/{identity_id}: Remove a signing identity (API-DOC-52)."
    ],
    "alt": [
     "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
     "A field is wrong: the server answers 422 and names the field; nothing is saved.",
     "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
-    "The tenant does not require a review, so the platform removes the proposed items directly.",
-    "The reviewer rejects an item, so it stays in the copy."
+    "The identity belongs to another tenant, or its certificate has expired: the server answers 422 on identity_id and nothing is stored.",
+    "The file cannot be signed (compressed index, forms of its own): the server answers 422 on document_id."
    ],
    "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
    "fields": [],
    "entities": [
-    "No table of its own; reads the records of the modules it works on"
+    "The signing identities of a tenant (table signing_identities); a new version of the document"
    ],
    "rules": [
     "The platform must be able to apply a digital signature to a document (CMPL-04).",

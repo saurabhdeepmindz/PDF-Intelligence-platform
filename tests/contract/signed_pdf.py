@@ -82,3 +82,8 @@ def tamper(signed):
 def append_after(signed):
     """A change added after the signature (the signature still holds for what it covered, but not the whole file)."""
     return signed + b"% an addition made after signing\n"
+
+
+def key_pem(key):
+    """The private key in PKCS#8 form, as a tenant sends it; it is only ever held in memory."""
+    return key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()).decode()

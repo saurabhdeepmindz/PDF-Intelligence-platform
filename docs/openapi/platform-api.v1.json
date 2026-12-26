@@ -8327,20 +8327,18 @@
           "Documents"
         ],
         "summary": "Sign a document",
-        "description": "In plain words: sign a document. {blue}Detail of fields follows with the story of this operation.{/blue}",
+        "description": "In plain words: sign a document with one of the signing identities of the tenant and store the result as a new version. SIGNING (S178): body {identity_id, reason?, location?}: identity_id is an identity of the tenant (API-DOC-50); reason and location are 1 to 200 printable ASCII characters; any other field is 422 naming it. document_id must be a document of the tenant of the caller (any other value is 404) and one that can be used. The stored file gets a signature added at its end (an incremental update: the earlier bytes and the earlier signatures are untouched, so a second signer can follow the first); the signature is a detached CMS signature with sha256 made with the key of the identity by the provider of the identity, and is not drawn on a page. The key is opened only for the moment of signing. The result is checked to read back as a signature of the file and is stored as the new current version (as API-DOC-14); the first version stays. Files that keep their index in a compressed form or that have forms of their own are 422 on document_id. An identity whose certificate has expired is 422 on identity_id. Answers 201 with {document_id, from_version, version, identity_id, signer, signed_at, signatures (the number of signatures now in the file), reason, location}; the signature can be checked with API-DOC-30 once the signer's authority is trusted. The right documents:update is needed; the audit trail records the identity and the version numbers, never the key. {blue}Suggested: signed in the request on the platform, invisible signature; KCHSL to confirm.{/blue}",
         "x-contract-id": "API-DOC-31",
         "x-frd": [
           "FR-132"
         ],
         "x-status": "draft",
-        "x-release": "R3+",
+        "x-release": "R2",
         "x-actors": [
           "A1",
           "A2",
-          "A4",
-          "A5"
+          "A4"
         ],
-        "x-async": true,
         "parameters": [
           {
             "name": "document_id",
@@ -8355,12 +8353,12 @@
           }
         ],
         "responses": {
-          "202": {
-            "description": "Accepted. A job was started; follow it with the job reference.",
+          "201": {
+            "description": "Created. The signed version was stored.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobAccepted"
+                  "$ref": "#/components/schemas/Envelope"
                 }
               }
             }
@@ -8382,6 +8380,36 @@
           },
           "default": {
             "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "identity_id"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "identity_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "location": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -16365,6 +16393,201 @@
         "parameters": [
           {
             "name": "authority_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          },
+          "204": {
+            "description": "Removed. No body."
+          }
+        }
+      }
+    },
+    "/api/v1/signing-identities": {
+      "post": {
+        "operationId": "createSigningIdentity",
+        "tags": [
+          "Documents"
+        ],
+        "summary": "Add a signing identity of the tenant",
+        "description": "In plain words: add a signing identity of the tenant. SIGNING (S178): body {name, certificate, private_key, provider?}: name 1 to 100 letters, digits, spaces or . _ ( ) - (used once per tenant); certificate is exactly one certificate in PEM form (at most 16384 characters) that is valid now and not kept already for the tenant; private_key is one private key in PKCS#8 PEM form without a passphrase (at most 16384 characters), an RSA key of 2048 bits or more or an elliptic curve key (P-256, P-384, P-521), that belongs to the certificate; provider names the way the signature is made (default builtin, which signs on the platform). Any other field is 422 naming it. A tenant keeps at most 50 identities. The key is kept sealed with the platform key and is never returned, logged or written to the audit trail (which records the fingerprint). Answers 201 with {id, name, provider, subject, issuer, fingerprint, not_after, created_by, created_at}. The right documents:create is needed.",
+        "x-contract-id": "API-DOC-50",
+        "x-frd": [
+          "FR-132"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          },
+          "201": {
+            "description": "Created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "certificate",
+                  "private_key"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "certificate": {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "private_key": {
+                    "type": "string",
+                    "maxLength": 16384,
+                    "writeOnly": true
+                  },
+                  "provider": {
+                    "type": "string",
+                    "enum": [
+                      "builtin"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listSigningIdentities",
+        "tags": [
+          "Documents"
+        ],
+        "summary": "List the signing identities of the tenant",
+        "description": "In plain words: list the signing identities of the tenant. SIGNING (S178): answers 200 with the identities of the tenant by name (at most 100), each as in API-DOC-50 without any key. An identity of another tenant is never listed. The right documents:read is needed.",
+        "x-contract-id": "API-DOC-51",
+        "x-frd": [
+          "FR-132"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/v1/signing-identities/{identity_id}": {
+      "delete": {
+        "operationId": "deleteSigningIdentity",
+        "tags": [
+          "Documents"
+        ],
+        "summary": "Remove a signing identity of the tenant",
+        "description": "In plain words: remove a signing identity of the tenant. SIGNING (S178): answers 204 with no body; the sealed key is deleted with the identity. identity_id must be an identity of the tenant of the caller; any other value is 404. Documents already signed stay as they are. The right documents:delete is needed.",
+        "x-contract-id": "API-DOC-52",
+        "x-frd": [
+          "FR-132"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "parameters": [
+          {
+            "name": "identity_id",
             "in": "path",
             "required": true,
             "schema": {

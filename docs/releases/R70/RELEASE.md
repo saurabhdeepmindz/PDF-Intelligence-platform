@@ -10,6 +10,7 @@ Redaction, signatures and compliance (module 24 RDX, epic EPIC-RDX-01): find per
 | US-RDX01-001 PII / sensitive data detection: server rules (API-DOC-29 (updated), API-DOC-41, API-DOC-42, API-DOC-43 (new)) | ST-RDX01-001-BE-01, ST-RDX01-001-BE-02, ST-RDX01-001-BE-03, ST-RDX01-001-BE-04 | S175 |
 | US-RDX01-002 Redaction: platform rules (API-DOC-44, API-DOC-45, API-DOC-46 (new); setting require_redaction_review) | ST-RDX01-002-BE-01, ST-RDX01-002-BE-02 | S176 |
 | US-RDX01-003 Digital signature verification: server rules (API-DOC-30 (updated), API-DOC-47, API-DOC-48, API-DOC-49 (new)) | ST-RDX01-003-BE-01, ST-RDX01-003-BE-02, ST-RDX01-003-BE-03, ST-RDX01-003-BE-04 | S177 |
+| US-RDX01-004 Digital / e-signing: server rules (API-DOC-31 (updated), API-DOC-50, API-DOC-51, API-DOC-52 (new)) | ST-RDX01-004-BE-01, ST-RDX01-004-BE-02, ST-RDX01-004-BE-03, ST-RDX01-004-BE-04 | S178 |
 
 Next: US-RDX01-002 (redaction: remove approved finds from the document and keep the result as a new version).
 
@@ -17,6 +18,7 @@ Next: US-RDX01-002 (redaction: remove approved finds from the document and keep 
 S175 (built and closed 14 Dec 2026; see `sprints/S175/test-results/summary.md`).
 S176 (built and closed 14 Dec 2026; see `sprints/S176/test-results/summary.md`).
 S177 (built and closed 14 Dec 2026; see `sprints/S177/test-results/summary.md`).
+S178 (built and closed 14 Dec 2026; see `sprints/S178/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
@@ -24,6 +26,7 @@ S177 (built and closed 14 Dec 2026; see `sprints/S177/test-results/summary.md`).
 | S175 | the previous closing run (2651 Jest, 2658 pytest) | `sprints/S175/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2678 Jest passed; 2662 pytest passed, 38 skipped |
 | S176 | the previous closing run (2678 Jest, 2662 pytest) | `sprints/S176/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2698 Jest passed; 2667 pytest passed, 38 skipped |
 | S177 | the previous closing run (2698 Jest, 2667 pytest) | `sprints/S177/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2724 Jest passed; 2673 pytest passed, 38 skipped |
+| S178 | the previous closing run (2724 Jest, 2673 pytest) | `sprints/S178/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2742 Jest passed; 2678 pytest passed, 38 skipped |
 
 ## Open in this release
 - The detection is done by patterns and checks (Aadhaar check digit, PAN pattern, phone, e-mail, bank account after a word naming an account, IFSC) and by masks of the tenant; {blue}Suggested: this stands in for the AI step; KCHSL to confirm the types and the confidence levels.{/blue}
@@ -44,6 +47,12 @@ S177 (built and closed 14 Dec 2026; see `sprints/S177/test-results/summary.md`).
 - A signature is trusted only when its signer leads to an authority the tenant added (API-DOC-47); the platform carries no list of public authorities of its own. {blue}Suggested: the list is kept for each tenant; KCHSL to say which authorities its signers use.{/blue}
 - RSA and elliptic curve keys with sha256, sha384 and sha512 are checked (sha1 is reported as weak); other kinds (RSA-PSS, EdDSA) are reported as unsupported_algorithm, and a time stamp inside a signature is not checked.
 - The check is made in the request on the stored file; the Python step of the LLD (BE-05) is not built.
+- The 429 rate-limit answer cannot be tested yet.
+- The signing provider is a replaceable piece chosen for each identity; only the one that signs on the platform (builtin) is built. A provider that sends the file to an outside e-signature service (INT-11) is not built, and which service KCHSL wants is open. {blue}Suggested; KCHSL to confirm.{/blue}
+- The tenant gives its certificate and private key to the platform once; the key is kept sealed with the platform key (SECRET_CIPHER_KEY) and never returned or logged. Keeping the key in a hardware module or a key service of the tenant is not built. {blue}Suggested; KCHSL to confirm.{/blue}
+- The signature is not drawn on a page, carries no time stamp from an authority and no revocation data; files that keep their index in a compressed form or have forms of their own are refused.
+- A signed copy is the new current version; earlier versions stay. Sending a document to several signers one after another and waiting for them is not built (each signer signs in turn by calling the operation).
+- The Python step of the LLD (BE-05) is not built.
 - The 429 rate-limit answer cannot be tested yet.
 
 ## Go / no-go

@@ -24,10 +24,11 @@
 
 import type { PiiSensitiveDataDetectionController } from '../controllers/redaction/pii-sensitive-data-detection.controller';
 import type { RedactionController } from '../controllers/redaction/redaction.controller';
+import type { DigitalESigningController } from '../controllers/redaction/digital-e-signing.controller';
 import type { DigitalSignatureVerificationController } from '../controllers/redaction/digital-signature-verification.controller';
 
-export type RedactionTarget = 'createRedaction' | 'getRedaction' | 'createRedactionType' | 'listRedactionTypes' | 'addRedactionItems' | 'decideRedaction' | 'applyRedaction' | 'verifySignatures' | 'createTrustedAuthority' | 'listTrustedAuthorities' | 'deleteTrustedAuthority';
-export type RedactionCalls = Pick<PiiSensitiveDataDetectionController, 'createRedaction' | 'getRedaction' | 'createRedactionType' | 'listRedactionTypes'> & Pick<RedactionController, 'addRedactionItems' | 'decideRedaction' | 'applyRedaction'> & Pick<DigitalSignatureVerificationController, 'verifySignatures' | 'createTrustedAuthority' | 'listTrustedAuthorities' | 'deleteTrustedAuthority'>;
+export type RedactionTarget = 'createRedaction' | 'getRedaction' | 'createRedactionType' | 'listRedactionTypes' | 'addRedactionItems' | 'decideRedaction' | 'applyRedaction' | 'verifySignatures' | 'createTrustedAuthority' | 'listTrustedAuthorities' | 'deleteTrustedAuthority' | 'signDocument' | 'createSigningIdentity' | 'listSigningIdentities' | 'deleteSigningIdentity';
+export type RedactionCalls = Pick<PiiSensitiveDataDetectionController, 'createRedaction' | 'getRedaction' | 'createRedactionType' | 'listRedactionTypes'> & Pick<RedactionController, 'addRedactionItems' | 'decideRedaction' | 'applyRedaction'> & Pick<DigitalSignatureVerificationController, 'verifySignatures' | 'createTrustedAuthority' | 'listTrustedAuthorities' | 'deleteTrustedAuthority'> & Pick<DigitalESigningController, 'signDocument' | 'createSigningIdentity' | 'listSigningIdentities' | 'deleteSigningIdentity'>;
 const ID = '([^/]+)';
 
 export const REDACTION_ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; target: RedactionTarget; param?: string; param2?: string }> = [
@@ -42,4 +43,8 @@ export const REDACTION_ROUTES: ReadonlyArray<{ method: string; pattern: RegExp; 
   { method: 'POST', pattern: /^\/api\/v1\/trusted-authorities$/, target: 'createTrustedAuthority' },
   { method: 'GET', pattern: /^\/api\/v1\/trusted-authorities$/, target: 'listTrustedAuthorities' },
   { method: 'DELETE', pattern: new RegExp(`^/api/v1/trusted-authorities/${ID}$`), target: 'deleteTrustedAuthority', param: 'authority_id' },
+  { method: 'POST', pattern: new RegExp(`^/api/v1/documents/${ID}/signatures$`), target: 'signDocument', param: 'document_id' },
+  { method: 'POST', pattern: /^\/api\/v1\/signing-identities$/, target: 'createSigningIdentity' },
+  { method: 'GET', pattern: /^\/api\/v1\/signing-identities$/, target: 'listSigningIdentities' },
+  { method: 'DELETE', pattern: new RegExp(`^/api/v1/signing-identities/${ID}$`), target: 'deleteSigningIdentity', param: 'identity_id' },
 ];

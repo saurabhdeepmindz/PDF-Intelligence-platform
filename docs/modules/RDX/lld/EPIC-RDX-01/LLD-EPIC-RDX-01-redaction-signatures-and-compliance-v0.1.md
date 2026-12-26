@@ -65,7 +65,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | US-RDX01-001 | The structure (text blocks) of the document; the tables `redactions`, `redaction_items` and `redaction_types` | `redactions` and `redaction_items` (a proposal and its finds: place, confidence, hidden preview; never the data found), `redaction_types` (the data types of a tenant) | Every row carries the tenant identifier; a proposal and its items are written in one transaction |
 | US-RDX01-002 | The proposal and its finds (`redactions`, `redaction_items`); the structure of the document | The decisions and the finds added by a person; the status and the new version number of the proposal; a new version of the document (through the version service) | Every row carries the tenant identifier; a proposal is claimed, then applied once |
 | US-RDX01-003 | The stored file of the document; the table `trusted_authorities` | `trusted_authorities` (the public certificate of each authority a tenant trusts, its fingerprint and end date; never a private key); nothing about the signatures checked is kept | Every row carries the tenant identifier; a name and a certificate are kept once per tenant |
-| US-RDX01-004 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
+| US-RDX01-004 | The stored file of the document; the table `signing_identities` | `signing_identities` (the certificate in the open and the private key sealed with the platform key, its fingerprint and end date); a new version of the document (through the version service) | Every row carries the tenant identifier; a name and a certificate are kept once per tenant; the key is never returned or logged |
 | US-RDX01-005 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-RDX01-006 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
 | US-RDX01-007 | test data only | test data only | Seed and reset scripts of the project |
@@ -184,19 +184,22 @@ sequenceDiagram
 
 ### 6.4 US-RDX01-004 - Digital / e-signing: server rules (Backend)
 
-Contracts: owns API-DOC-31; uses none. Screens: none.
+Contracts: owns API-DOC-31, API-DOC-50, API-DOC-51, API-DOC-52; uses API-DOC-14 (new version) and API-DOC-30 (to check the result). Screens: none. Built at S178: the tenant gives the certificate and the private key of a signer once (the key is kept sealed, never shown again); a document is then signed with that identity by a signing provider chosen for the identity, and the signed file becomes the new version, the first stays. The provider is a separate, replaceable piece; the one built signs on the platform; a provider that sends the file to an outside service is not built. The signature is not drawn on a page.
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
-| backend/apps/platform-api/src/controllers/tenancy/digital-e-signing.controller.ts | `DigitalESigningController`: signDocument() | US-RDX01-004 | API-DOC-31 | ST-RDX01-004-BE-01 |
-| backend/libs/tenancy/src/services/digital-e-signing.service.ts | `DigitalESigningService`: signDocument() | US-RDX01-004 | API-DOC-31 | ST-RDX01-004-BE-02 |
-| backend/libs/tenancy/src/repositories/digital-e-signing/contract.ts, database.ts, index.ts | `DigitalESigningRepository`: find(), list(), save(), remove() (the only code that touches PostgreSQL, rule B5) | US-RDX01-004 | - | ST-RDX01-004-BE-03 |
-| backend/apps/platform-api/src/dtos/tenancy/digital-e-signing.dto.ts | `DigitalESigningDto`: one request and one response shape per contract | US-RDX01-004 | API-DOC-31 | ST-RDX01-004-BE-04 |
-| {blue}ai/libs/redaction/digital_e_signing_step.py{/blue} | {blue}`DigitalESigningStep`: run() (works through platform_client; never touches the database){/blue} | US-RDX01-004 | - | ST-RDX01-004-BE-05 |
+| backend/apps/platform-api/src/controllers/redaction/digital-e-signing.controller.ts | `DigitalESigningController`: signDocument(), createSigningIdentity(), listSigningIdentities(), deleteSigningIdentity() | US-RDX01-004 | API-DOC-31, API-DOC-50, API-DOC-51, API-DOC-52 | ST-RDX01-004-BE-01 |
+| backend/libs/documents/src/services/document-signing.service.ts | `DocumentSigningService`: sign() (role, own document, own identity, key opened for the moment, provider, check of the result, new version, audit) | US-RDX01-004 | API-DOC-31 | ST-RDX01-004-BE-01 |
+| backend/libs/documents/src/signatures/der-build.ts, cms-sign.ts, pdf-sign.ts, signing-provider.ts | `tlv()`, `buildSignature()`, `addSignature()`, `SigningProvider`, `BuiltInSigningProvider`, `providerList()`: the rules of the signature, own code on the standard library, no I/O | US-RDX01-004 | API-DOC-31 | ST-RDX01-004-BE-02 |
+| backend/libs/documents/src/services/signing-identities.service.ts | `SigningIdentitiesService`: create(), list(), remove() (key belongs to the certificate, sealed, at most 50 per tenant) | US-RDX01-004 | API-DOC-50, API-DOC-51, API-DOC-52 | ST-RDX01-004-BE-03 |
+| backend/libs/documents/src/repositories/signing-identities/contract.ts, database.ts, index.ts | `SigningIdentitiesRepository`: save(), list(), find(), remove() (the only code that touches PostgreSQL, rule B5) | US-RDX01-004 | - | ST-RDX01-004-BE-03 |
+| backend/apps/platform-api/src/dtos/redaction/digital-e-signing.dto.ts | `DigitalESigningDto`: toSigned(), toIdentity() | US-RDX01-004 | API-DOC-31, API-DOC-50, API-DOC-51 | ST-RDX01-004-BE-04 |
+| {blue}ai/libs/redaction/digital_e_signing_step.py{/blue} | {blue}`DigitalESigningStep`: run() (not built: the signature is made in the request){/blue} | US-RDX01-004 | - | ST-RDX01-004-BE-05 |
 
 | Method | Steps (control steps named) | Depends on |
 |---|---|---|
-| DigitalESigningService.signDocument | Guard checks role and tenant; validator checks every field; apply the rules of the story; write in one transaction; write the audit entry | AccessGuard.canActivate, RequestValidator.validate, DigitalESigningRepository.save, AuditWriter.write |
+| DocumentSigningService.sign | Guard checks role and tenant; find the document and the identity of the tenant; validate the body; open the sealed key; sign by the provider; check the result reads back; store the new version; write the audit entry (identity and versions, never the key) | AccessGuard.canActivate, DocumentsRepository.find, SigningIdentitiesRepository.find, SecretSealer.open, DocumentStorage.read, VersionManagementService.createDocumentVersion, AuditWriter.write |
+| SigningIdentitiesService.create | Guard checks role and tenant; validate the fields; check that the key belongs to the certificate and is a kind that can sign; seal the key; save; write the audit entry (fingerprint) | AccessGuard.canActivate, SecretSealer.seal, SigningIdentitiesRepository.save, AuditWriter.write |
 
 ```mermaid
 sequenceDiagram
@@ -319,6 +322,9 @@ sequenceDiagram
 | API-DOC-47 | createTrustedAuthority | POST /api/v1/trusted-authorities | US-RDX01-003 | consuming applications and SDK |
 | API-DOC-48 | listTrustedAuthorities | GET /api/v1/trusted-authorities | US-RDX01-003 | consuming applications and SDK |
 | API-DOC-49 | deleteTrustedAuthority | DELETE /api/v1/trusted-authorities/{authority_id} | US-RDX01-003 | consuming applications and SDK |
+| API-DOC-50 | createSigningIdentity | POST /api/v1/signing-identities | US-RDX01-004 | consuming applications and SDK |
+| API-DOC-51 | listSigningIdentities | GET /api/v1/signing-identities | US-RDX01-004 | consuming applications and SDK |
+| API-DOC-52 | deleteSigningIdentity | DELETE /api/v1/signing-identities/{identity_id} | US-RDX01-004 | consuming applications and SDK |
 
 ## 7a. Security controls (OWASP control table)
 
@@ -435,3 +441,14 @@ Story US-RDX01-003 built the signature check and the trusted list of the tenant 
 | services/digital-signature-verification | Reads the stored file of the own tenant, applies the trusted list, audit of numbers | AC-RDX-11, AC-SEC-RDX-01, AC-SEC-RDX-04 |
 | services/trusted-authorities | One real authority certificate per entry, at most 50 per tenant | AC-RDX-13, AC-SEC-RDX-02 |
 | repositories/trusted-authorities | Table trusted_authorities (name and fingerprint once per tenant) | AC-RDX-13 |
+
+### 6.4.1 Release R70, Sprint S178; 14 Dec 2026
+
+Story US-RDX01-004 built the signing of a document and the signing identities of the tenant (three new contracts, one updated, one new table).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| signatures/der-build, cms-sign, pdf-sign, signing-provider | Writes the signature, adds it to a PDF without touching earlier bytes, the replaceable provider | AC-RDX-15, AC-RDX-16, AC-RDX-17 |
+| services/document-signing | Opens the key for the moment of signing, checks the result reads back, stores the new version, audit without the key | AC-RDX-18, AC-RDX-19, AC-SEC-RDX-04 |
+| services/signing-identities | Certificate and key that belong together, key sealed, at most 50 per tenant | AC-RDX-19, AC-SEC-RDX-02 |
+| repositories/signing-identities | Table signing_identities (name and fingerprint once per tenant) | AC-RDX-17 |

@@ -69,6 +69,7 @@ model Tenant {
   redactionItems          RedactionItem[]
   redactionTypes          RedactionType[]
   trustedAuthorities      TrustedAuthority[]
+  signingIdentities       SigningIdentity[]
   reviewEvents            ReviewEvent[]
   reviewApprovals         ReviewApproval[]
   reviewCorrections       ReviewCorrection[]
@@ -1304,4 +1305,24 @@ model TrustedAuthority {
   @@unique([tenantId, name])
   @@unique([tenantId, fingerprint])
   @@map("trusted_authorities")
+}
+
+model SigningIdentity {
+  id             String   @id @db.Uuid
+  tenantId       String   @map("tenant_id") @db.Uuid
+  name           String
+  provider       String
+  subject        String
+  issuer         String
+  fingerprint    String
+  notAfter       DateTime @map("not_after") @db.Timestamptz(6)
+  certificatePem String   @map("certificate_pem")
+  sealedKey      String   @map("sealed_key")
+  createdBy      String   @map("created_by")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  tenant         Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@unique([tenantId, name])
+  @@unique([tenantId, fingerprint])
+  @@map("signing_identities")
 }

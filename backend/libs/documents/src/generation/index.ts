@@ -56,3 +56,12 @@ export { InMemoryTrustedAuthorities } from '../testing/in-memory-trusted-authori
 export { verifySignatures } from '../signatures/verify-signatures';
 export type { SignatureResult, SignatureStatus } from '../signatures/verify-signatures';
 export { findSignatures } from '../signatures/pdf-signatures';
+export { SigningIdentitiesService, MAX_IDENTITIES } from '../services/signing-identities.service';
+export { DocumentSigningService } from '../services/document-signing.service';
+export type { SignedAnswer } from '../services/document-signing.service';
+export { PrismaSigningIdentitiesRepository } from '../repositories/signing-identities';
+export type { SigningIdentityRow, SigningIdentitiesRepository } from '../repositories/signing-identities';
+export { InMemorySigningIdentities } from '../testing/in-memory-signing-identities';
+export { BuiltInSigningProvider, providerList } from '../signatures/signing-provider';
+export type { SigningProvider, SigningMaterial } from '../signatures/signing-provider';
+export { SigningProblem } from '../signatures/pdf-sign';
