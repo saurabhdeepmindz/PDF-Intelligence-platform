@@ -16,7 +16,7 @@ Supports the story. In plain words: this helps the story work.
 @status        pseudo
 
 @story   US-RDX01-006
-@subtask ST-RDX01-006-BE-03
+@subtask ST-RDX01-006-BE-05
 """
 
 class ConsentDataProtectionControlsStep:
@@ -36,7 +36,7 @@ class ConsentDataProtectionControlsStep:
         In plain words: this helps the story work; this step is "run".
 
         @story    US-RDX01-006
-        @subtask  ST-RDX01-006-BE-03
+        @subtask  ST-RDX01-006-BE-05
         @contract none
         @ac       AC-RDX-24, AC-RDX-25, AC-RDX-26, AC-RDX-27, AC-RDX-28
         @param   input - the request or the user's entry

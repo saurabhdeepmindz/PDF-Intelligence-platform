@@ -31,7 +31,12 @@ Status pseudo. Written 11 Dec 2026 from `LLD-EPIC-RDX-01-redaction-signatures-an
 | backend/libs/tenancy/src/services/data-masking-for-ai.rules.ts | DataMaskingForAIRules | US-RDX01-005 | ST-RDX01-005-BE-01 |
 | backend/libs/tenancy/src/policies/data-masking-for-ai.policy.ts | DataMaskingForAIPolicy | US-RDX01-005 | ST-RDX01-005-BE-02 |
 | ai/libs/redaction/data_masking_for_ai_step.py | DataMaskingForAIStep | US-RDX01-005 | ST-RDX01-005-BE-03 |
-| backend/libs/tenancy/src/services/consent-data-protection-controls.rules.ts | ConsentDataProtectionControlsRules | US-RDX01-006 | ST-RDX01-006-BE-01 |
-| backend/libs/tenancy/src/policies/consent-data-protection-controls.policy.ts | ConsentDataProtectionControlsPolicy | US-RDX01-006 | ST-RDX01-006-BE-02 |
-| ai/libs/model_gateway/consent_data_protection_controls_step.py | ConsentDataProtectionControlsStep | US-RDX01-006 | ST-RDX01-006-BE-03 |
+| backend/apps/platform-api/src/controllers/redaction/consent-data-protection-controls.controller.ts | ConsentDataProtectionControlsController | US-RDX01-006 | ST-RDX01-006-BE-01 |
+| backend/libs/documents/src/services/data-subject-requests.service.ts | DataSubjectRequestsService | US-RDX01-006 | ST-RDX01-006-BE-01 |
+| backend/libs/documents/src/redaction/subject-request-model.ts | SubjectRequestModel | US-RDX01-006 | ST-RDX01-006-BE-02 |
+| backend/libs/documents/src/repositories/data-subject-requests/contract.ts | SubjectRequestsRepository | US-RDX01-006 | ST-RDX01-006-BE-03 |
+| backend/libs/documents/src/repositories/data-subject-requests/database.ts | SubjectRequestsRepository | US-RDX01-006 | ST-RDX01-006-BE-03 |
+| backend/libs/documents/src/repositories/data-subject-requests/index.ts | barrel | US-RDX01-006 | ST-RDX01-006-BE-03 |
+| backend/apps/platform-api/src/dtos/redaction/consent-data-protection-controls.dto.ts | ConsentDataProtectionControlsDto | US-RDX01-006 | ST-RDX01-006-BE-04 |
+| ai/libs/model_gateway/consent_data_protection_controls_step.py | ConsentDataProtectionControlsStep | US-RDX01-006 | ST-RDX01-006-BE-05 |
 | tests/security/rdx/test_security.py | RDXSecurityPack | US-RDX01-007 | ST-RDX01-007-IN-01 |

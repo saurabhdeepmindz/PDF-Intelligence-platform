@@ -56,6 +56,12 @@ export { InMemoryTrustedAuthorities } from '../testing/in-memory-trusted-authori
 export { verifySignatures } from '../signatures/verify-signatures';
 export type { SignatureResult, SignatureStatus } from '../signatures/verify-signatures';
 export { findSignatures } from '../signatures/pdf-signatures';
+export { DataSubjectRequestsService, listerOf } from '../services/data-subject-requests.service';
+export type { DocumentLister } from '../services/data-subject-requests.service';
+export { PrismaSubjectRequestsRepository } from '../repositories/data-subject-requests';
+export type { SubjectRequestRow, SubjectRequestsRepository, SubjectResult } from '../repositories/data-subject-requests';
+export { InMemorySubjectRequests } from '../testing/in-memory-subject-requests';
+export { subjectRequest, placesOf, KINDS, ERASED_MARK } from '../redaction/subject-request-model';
 export { AiMaskingService } from '../services/ai-masking.service';
 export { MaskSession, toOriginal } from '../redaction/masking';
 export type { MaskSpan, Masked } from '../redaction/masking';

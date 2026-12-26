@@ -4914,6 +4914,20 @@
    "owner": "Product owner",
    "needed_by": "",
    "recheck": ""
+  },
+  {
+   "id": "DEC-352",
+   "kind": "decision",
+   "title": "S180 = US-RDX01-006: a data-subject request is carried out in the call over the newest 200 documents; correction and erasure write new versions and leave earlier versions and derived results; purpose limitation by the metadata purpose; 30 days to answer; all Suggested",
+   "detail": "KCHSL to say what an erasure must reach (earlier versions, search index, results, backups) and how it fits with retention and legal holds",
+   "status": "Suggested",
+   "by": "",
+   "date": "",
+   "source": "G1-09",
+   "affects": "RDX",
+   "owner": "Product owner",
+   "needed_by": "",
+   "recheck": ""
   }
  ]
 }

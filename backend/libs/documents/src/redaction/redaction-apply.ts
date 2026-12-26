@@ -46,7 +46,7 @@ export function misfits(blocks: ReadonlyArray<TextBlock>, items: ReadonlyArray<P
 }
 
 /** The text with each place replaced by the mark; places that touch or overlap give one mark. */
-export function redactText(text: string, places: ReadonlyArray<{ start: number; end: number }>): string {
+export function redactText(text: string, places: ReadonlyArray<{ start: number; end: number }>, mark: string = REDACTED_MARK): string {
   const sorted = [...places].sort((a, b) => a.start - b.start || b.end - a.end);
   const merged: Array<{ start: number; end: number }> = [];
   for (const p of sorted) {
@@ -55,21 +55,21 @@ export function redactText(text: string, places: ReadonlyArray<{ start: number; 
   }
   let out = '';
   let at = 0;
-  for (const m of merged) { out += text.slice(at, m.start) + REDACTED_MARK; at = m.end; }
+  for (const m of merged) { out += text.slice(at, m.start) + mark; at = m.end; }
   return out + text.slice(at);
 }
 
 /** The lines of each page, in the order of the document, with the chosen finds taken out. */
-export function redactedPages(blocks: ReadonlyArray<TextBlock>, apply: ReadonlyArray<Pick<RedactionItem, 'blockId' | 'start' | 'end'>>): string[][] {
+export function redactedPages(blocks: ReadonlyArray<TextBlock>, apply: ReadonlyArray<Pick<RedactionItem, 'blockId' | 'start' | 'end'>>, mark: string = REDACTED_MARK): string[][] {
   const pages = new Map<number, string[]>();
   for (const b of blocks) {
     if (!b.text.trim()) continue;
     const lines = pages.get(b.page) ?? [];
-    lines.push(redactText(b.text, apply.filter((i) => i.blockId === b.blockId)), '');
+    lines.push(redactText(b.text, apply.filter((i) => i.blockId === b.blockId), mark), '');
     pages.set(b.page, lines);
   }
   return [...pages.entries()].sort((a, b) => a[0] - b[0]).map(([, lines]) => lines);
 }
 
 /** The new copy: a PDF written again from the redacted text; the original file, its pictures and its hidden parts are not carried over. */
-export const redactedPdf = (blocks: ReadonlyArray<TextBlock>, apply: ReadonlyArray<Pick<RedactionItem, 'blockId' | 'start' | 'end'>>): { bytes: Buffer; pages: number } => textPdf(redactedPages(blocks, apply));
+export const redactedPdf = (blocks: ReadonlyArray<TextBlock>, apply: ReadonlyArray<Pick<RedactionItem, 'blockId' | 'start' | 'end'>>, mark: string = REDACTED_MARK): { bytes: Buffer; pages: number } => textPdf(redactedPages(blocks, apply, mark));

@@ -16619,6 +16619,212 @@
           }
         }
       }
+    },
+    "/api/v1/data-subject-requests": {
+      "post": {
+        "operationId": "createDataSubjectRequest",
+        "tags": [
+          "Documents"
+        ],
+        "summary": "Make a data-subject request",
+        "description": "In plain words: make a data-subject request. DATA PROTECTION (S180): body {kind, identifier, replacement?, reference?, purpose?}: kind is access (say where the data is held), correction (replace it by the corrected value) or erasure (take it out); identifier is the value to look for, 3 to 200 characters without control characters (it is looked for as plain text, without regard to case, in the text of the documents of the tenant); replacement is required for a correction (1 to 200 characters, not containing the value) and refused otherwise; reference 1 to 100 and purpose 1 to 200 printable ASCII characters; any other field is 422 naming it. The request is carried out in the call over the documents of the tenant that can be used (the newest 200; with purpose, only documents whose metadata purpose is that value). For a correction or an erasure each document that holds the value is written again as a new version with the value replaced by the corrected value or by [ERASED] (the earlier versions and the results made from them are not changed). Answers 201 with the record {id, kind, status (completed, or partial when it stopped or more than 200 documents exist), reference, purpose, received_at, due_at (received_at plus 30 days), completed_at, documents_scanned, documents_matched, occurrences, versions_made, truncated, failure, created_by, results: [{document_id, title, version, occurrences, pages, new_version}]}. The value itself is never kept, returned or written to the audit trail. The right documents:update is needed.",
+        "x-contract-id": "API-DOC-53",
+        "x-frd": [
+          "FR-134"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          },
+          "201": {
+            "description": "Created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "identifier"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "access",
+                      "correction",
+                      "erasure"
+                    ]
+                  },
+                  "identifier": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 200
+                  },
+                  "replacement": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "reference": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listDataSubjectRequests",
+        "tags": [
+          "Documents"
+        ],
+        "summary": "List the data-subject requests of the tenant",
+        "description": "In plain words: list the data-subject requests of the tenant. DATA PROTECTION (S180): answers 200 with the newest requests of the tenant (at most 100), each as in API-DOC-53. A request of another tenant is never listed. The right documents:read is needed.",
+        "x-contract-id": "API-DOC-54",
+        "x-frd": [
+          "FR-134"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/v1/data-subject-requests/{request_id}": {
+      "get": {
+        "operationId": "getDataSubjectRequest",
+        "tags": [
+          "Documents"
+        ],
+        "summary": "Read a data-subject request",
+        "description": "In plain words: read a data-subject request. DATA PROTECTION (S180): answers 200 with one request as in API-DOC-53. request_id must be a request of the tenant of the caller; any other value is 404. The right documents:read is needed.",
+        "x-contract-id": "API-DOC-55",
+        "x-frd": [
+          "FR-134"
+        ],
+        "x-status": "draft",
+        "x-release": "R2",
+        "x-actors": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "default": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
     }
   },
   "webhooks": {

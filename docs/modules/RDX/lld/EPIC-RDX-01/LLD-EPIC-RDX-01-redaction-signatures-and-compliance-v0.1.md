@@ -67,7 +67,7 @@ The schema is in the HLD data dictionary and the foundation data model; it is no
 | US-RDX01-003 | The stored file of the document; the table `trusted_authorities` | `trusted_authorities` (the public certificate of each authority a tenant trusts, its fingerprint and end date; never a private key); nothing about the signatures checked is kept | Every row carries the tenant identifier; a name and a certificate are kept once per tenant |
 | US-RDX01-004 | The stored file of the document; the table `signing_identities` | `signing_identities` (the certificate in the open and the private key sealed with the platform key, its fingerprint and end date); a new version of the document (through the version service) | Every row carries the tenant identifier; a name and a certificate are kept once per tenant; the key is never returned or logged |
 | US-RDX01-005 | The data types of the tenant (`redaction_types`) | Nothing of its own; the map of values is kept in memory for one request only and is never written | The record in the audit trail has numbers only (how many values, by type), never a value |
-| US-RDX01-006 | No table of its own; reads the records of the modules it works on | No table of its own; reads the records of the modules it works on | Every row carries the tenant identifier; changes in one transaction |
+| US-RDX01-006 | The documents of the tenant (catalogue and text); the table `subject_requests` | `subject_requests` (kind, status, dates, counts, where the data was found, the length of the value; never the value); new versions of the documents concerned | Every row carries the tenant identifier; the value looked for is held in memory while the request runs and is never kept or logged |
 | US-RDX01-007 | test data only | test data only | Seed and reset scripts of the project |
 
 ## 6. Slices
@@ -249,21 +249,20 @@ sequenceDiagram
 
 ### 6.6 US-RDX01-006 - Consent & data-protection controls: platform rules (Backend)
 
-Contracts: owns none; uses none. Screens: none.
+Contracts: owns API-DOC-53, API-DOC-54, API-DOC-55; uses API-DOC-14 (new version). Screens: none. Built at S180: a caller makes a data-subject request (access, correction or erasure) with the value to look for; the platform looks for it in the text of the documents of the tenant, records the request with its status and dates (received, due after 30 days, completed), and for a correction or an erasure writes each document concerned again as a new version. The value is never kept. Purpose limitation: a request can be limited to the documents whose metadata purpose is a given value, so the purpose a document was collected for (kept as client metadata) decides what a request reaches. Residency: the region of a tenant is the existing tenant setting; a request does not move data. Earlier versions and results made from them are not removed (open point).
 
 | File | Class and methods | Story | Contract | Sub-task |
 |---|---|---|---|---|
-| backend/libs/tenancy/src/services/consent-data-protection-controls.rules.ts | `ConsentDataProtectionControlsRules`: one method per requirement of the story (see the steps table) | US-RDX01-006 | - | ST-RDX01-006-BE-01 |
-| backend/libs/tenancy/src/policies/consent-data-protection-controls.policy.ts | `ConsentDataProtectionControlsPolicy`: the decision of each rule, no I/O | US-RDX01-006 | - | ST-RDX01-006-BE-02 |
-| {blue}ai/libs/model_gateway/consent_data_protection_controls_step.py{/blue} | {blue}`ConsentDataProtectionControlsStep`: run() (works through platform_client; never touches the database){/blue} | US-RDX01-006 | - | ST-RDX01-006-BE-03 |
+| backend/apps/platform-api/src/controllers/redaction/consent-data-protection-controls.controller.ts | `ConsentDataProtectionControlsController`: createDataSubjectRequest(), listDataSubjectRequests(), getDataSubjectRequest() | US-RDX01-006 | API-DOC-53, API-DOC-54, API-DOC-55 | ST-RDX01-006-BE-01 |
+| backend/libs/documents/src/services/data-subject-requests.service.ts | `DataSubjectRequestsService`: create(), list(), read() (role, documents of the tenant, purpose, new versions, record, audit of numbers) | US-RDX01-006 | API-DOC-53, API-DOC-54, API-DOC-55 | ST-RDX01-006-BE-01 |
+| backend/libs/documents/src/redaction/subject-request-model.ts | `subjectRequest()`, `placesOf()`: the decision of each rule, no I/O | US-RDX01-006 | API-DOC-53 | ST-RDX01-006-BE-02 |
+| backend/libs/documents/src/repositories/data-subject-requests/contract.ts, database.ts, index.ts | `SubjectRequestsRepository`: save(), find(), list() (the only code that touches PostgreSQL, rule B5) | US-RDX01-006 | - | ST-RDX01-006-BE-03 |
+| backend/apps/platform-api/src/dtos/redaction/consent-data-protection-controls.dto.ts | `ConsentDataProtectionControlsDto`: toRequest() | US-RDX01-006 | API-DOC-53, API-DOC-54, API-DOC-55 | ST-RDX01-006-BE-04 |
+| {blue}ai/libs/model_gateway/consent_data_protection_controls_step.py{/blue} | {blue}`ConsentDataProtectionControlsStep`: run() (not built: the request is carried out in the call){/blue} | US-RDX01-006 | - | ST-RDX01-006-BE-05 |
 
 | Method | Steps (control steps named) | Depends on |
 |---|---|---|
-| ConsentDataProtectionControlsRules.checkFR134_1 | Apply requirement FR-134.1 inside the operations that call it | AccessGuard.canActivate, AuditWriter.write |
-| ConsentDataProtectionControlsRules.checkFR134_2 | Apply requirement FR-134.2 inside the operations that call it | AccessGuard.canActivate, AuditWriter.write |
-| ConsentDataProtectionControlsRules.checkFR134_3 | Apply requirement FR-134.3 inside the operations that call it | AccessGuard.canActivate, AuditWriter.write |
-| ConsentDataProtectionControlsRules.checkFR134_4 | Apply requirement FR-134.4 inside the operations that call it | AccessGuard.canActivate, AuditWriter.write |
-| ConsentDataProtectionControlsRules.checkFR134_5 | Apply requirement FR-134.5 inside the operations that call it | AccessGuard.canActivate, AuditWriter.write |
+| DataSubjectRequestsService.create | Guard checks role and tenant; validate the request; read the documents of the tenant (newest 200, purpose when given); find the value in each; for a correction or erasure write a new version; record the request (never the value); write the audit entry (numbers) | AccessGuard.canActivate, DocumentCatalogue.list, StructuredOutputService.getContentStructure, VersionManagementService.createDocumentVersion, SubjectRequestsRepository.save, AuditWriter.write |
 
 ```mermaid
 sequenceDiagram
@@ -323,6 +322,9 @@ sequenceDiagram
 | API-DOC-50 | createSigningIdentity | POST /api/v1/signing-identities | US-RDX01-004 | consuming applications and SDK |
 | API-DOC-51 | listSigningIdentities | GET /api/v1/signing-identities | US-RDX01-004 | consuming applications and SDK |
 | API-DOC-52 | deleteSigningIdentity | DELETE /api/v1/signing-identities/{identity_id} | US-RDX01-004 | consuming applications and SDK |
+| API-DOC-53 | createDataSubjectRequest | POST /api/v1/data-subject-requests | US-RDX01-006 | consuming applications and SDK |
+| API-DOC-54 | listDataSubjectRequests | GET /api/v1/data-subject-requests | US-RDX01-006 | consuming applications and SDK |
+| API-DOC-55 | getDataSubjectRequest | GET /api/v1/data-subject-requests/{request_id} | US-RDX01-006 | consuming applications and SDK |
 
 ## 7a. Security controls (OWASP control table)
 
@@ -460,3 +462,13 @@ Story US-RDX01-005 built the masking rule for AI (no contract of its own).
 | redaction/masking | Placeholders, restore, translation of positions back to the original text | AC-RDX-20, AC-RDX-21 |
 | services/ai-masking | Wraps a question model that is external; reads the types of the tenant; the record of numbers | AC-RDX-22, AC-RDX-23, AC-SEC-RDX-04 |
 | services/question-answering, collection-chat | Take the guard | AC-RDX-20 |
+
+### 6.6.1 Release R70, Sprint S180; 14 Dec 2026
+
+Story US-RDX01-006 built the data-subject requests (three new contracts, one new table).
+
+| Where | Added or decided | Why |
+|---|---|---|
+| redaction/subject-request-model | The request (kind, value, corrected value, reference, purpose) and the places of a value in the text | AC-RDX-24, AC-RDX-28 |
+| services/data-subject-requests | Looks in the documents of the tenant (purpose limits them), writes new versions, records the request, audit of numbers | AC-RDX-25, AC-RDX-27, AC-SEC-RDX-04 |
+| repositories/data-subject-requests | Table subject_requests (status, dates, counts, places) | AC-RDX-27 |

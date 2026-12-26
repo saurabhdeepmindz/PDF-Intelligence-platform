@@ -784,6 +784,147 @@
    ],
    "notes": "Contract added at S178 (release R70). Called by consuming applications and the SDK.",
    "internal": true
+  },
+  {
+   "id": "API-DOC-53",
+   "method": "POST",
+   "path": "/api/v1/data-subject-requests",
+   "purpose": "Make a data-subject request",
+   "owner": "US-RDX01-006",
+   "request": [
+    [
+     "kind",
+     "string",
+     "Yes",
+     "access, correction or erasure."
+    ],
+    [
+     "identifier",
+     "string",
+     "Yes",
+     "The value to look for, 3 to 200 characters. Not kept."
+    ],
+    [
+     "replacement",
+     "string",
+     "For a correction",
+     "The corrected value, 1 to 200 characters."
+    ],
+    [
+     "reference",
+     "string",
+     "No",
+     "Your own reference of the request, up to 100 printable ASCII characters."
+    ],
+    [
+     "purpose",
+     "string",
+     "No",
+     "Only documents whose metadata purpose is this value are looked at."
+    ]
+   ],
+   "response": "201 Created. Body: the standard envelope with data (the record of the request and its results).",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "VALIDATION_FAILED (422)",
+     "A field is missing, has the wrong type, length or format"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract added at S180 (release R70). {blue}Suggested: carried out in the call over the newest 200 documents; the new version is a text copy; earlier versions and derived results are not removed; the 30 days to answer are a default; KCHSL to confirm what an erasure must reach.{/blue} Called by consuming applications and the SDK.",
+   "internal": true
+  },
+  {
+   "id": "API-DOC-54",
+   "method": "GET",
+   "path": "/api/v1/data-subject-requests",
+   "purpose": "List the data-subject requests of the tenant",
+   "owner": "US-RDX01-006",
+   "request": [],
+   "response": "200 OK. Body: the standard envelope with data (a list of requests).",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract added at S180 (release R70). Called by consuming applications and the SDK.",
+   "internal": true
+  },
+  {
+   "id": "API-DOC-55",
+   "method": "GET",
+   "path": "/api/v1/data-subject-requests/{request_id}",
+   "purpose": "Read a data-subject request",
+   "owner": "US-RDX01-006",
+   "request": [
+    [
+     "request_id",
+     "string (identifier)",
+     "Yes",
+     "In the path. Must be a valid identifier of a record of the caller's own tenant; otherwise NOT_FOUND."
+    ]
+   ],
+   "response": "200 OK. Body: the standard envelope with data (the request).",
+   "errors": [
+    [
+     "UNAUTHENTICATED (401)",
+     "No valid sign-in or application key"
+    ],
+    [
+     "FORBIDDEN (403)",
+     "The caller's role does not allow this operation"
+    ],
+    [
+     "NOT_FOUND (404)",
+     "The record does not exist for this tenant"
+    ],
+    [
+     "RATE_LIMITED (429)",
+     "More requests than the limit"
+    ],
+    [
+     "INTERNAL (5xx)",
+     "An unexpected failure; no internal detail is returned"
+    ]
+   ],
+   "notes": "Contract added at S180 (release R70). Called by consuming applications and the SDK.",
+   "internal": true
   }
  ],
  "stories": [
@@ -1441,30 +1582,36 @@
    "wf_steps": "W18 server-side steps",
    "screens": [],
    "pictures": [],
-   "owns": [],
+   "owns": [
+    "API-DOC-53",
+    "API-DOC-54",
+    "API-DOC-55"
+   ],
    "uses": [],
    "platform": true,
    "goal": "As an application developer, I want the platform to provide consent & data-protection controls (CMPL-06), so that the platform will support data-subject requests, such as access, correction and erasure (CMPL-06).",
    "actor": "Application developer",
    "trigger": "A request reaches a rule of Consent & data-protection controls inside another operation of this module.",
    "flow": [
-    "Platform rule with no route of its own: it runs inside the operations of the other features of this module.",
     "The platform must support data-subject requests, such as access, correction and erasure (CMPL-06).",
     "The platform must support purpose limitation, by recording the purpose for which data was collected (CMPL-06).",
     "The platform must support data-residency choices, by keeping a tenant's data in the region the tenant has chosen (CMPL-06).",
-    "Each data-subject request must be recorded with its status and its dates."
+    "Each data-subject request must be recorded with its status and its dates.",
+    "POST /api/v1/data-subject-requests: Make a data-subject request (API-DOC-53).",
+    "GET /api/v1/data-subject-requests: List the requests (API-DOC-54).",
+    "GET /api/v1/data-subject-requests/{request_id}: Read a request (API-DOC-55)."
    ],
    "alt": [
     "The caller lacks the permission: the server answers 403 and writes a security-log entry.",
     "A field is wrong: the server answers 422 and names the field; nothing is saved.",
     "The caller sends more than the limit: the server answers 429 with the rate-limit headers.",
-    "The tenant does not require a review, so the platform removes the proposed items directly.",
-    "The reviewer rejects an item, so it stays in the copy."
+    "The request stopped part way (a document could not be written) or more than 200 documents exist: the record says partial, names the failure and what was done.",
+    "The value is not found in any document: the request is completed with no results."
    ],
    "states": "Request received → checked (access, tenant, input) → applied → recorded → answered; or refused with a standard error.",
    "fields": [],
    "entities": [
-    "No table of its own; reads the records of the modules it works on"
+    "The data-subject requests of a tenant (table subject_requests); new versions of the documents concerned"
    ],
    "rules": [
     "The platform must support data-subject requests, such as access, correction and erasure (CMPL-06).",

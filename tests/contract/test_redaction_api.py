@@ -7,11 +7,12 @@
 @subtask ST-RDX01-001-BE-05
 """
 import json
+import uuid
 
 import requests
 
 from test_documents_merge_split_api import make
-from test_documents_upload_api import DOCS, tenant_token
+from test_documents_upload_api import DOCS, tenant_token, upload
 from test_content_structure_api import CURRENT
 import signed_pdf
 from cryptography.hazmat.primitives import serialization
@@ -451,3 +452,101 @@ def test_TC_RDX01_004_S02_signing_refuses_bad_requests_and_other_tenants(api):
         assert_error(sign(api, a, bad, {"identity_id": ident["id"]}), 404, "NOT_FOUND")
         assert_error(api.as_tenant(a, "DELETE", f"{IDS}/{bad}"), 404, "NOT_FOUND")
     assert [v["version"] for v in api.as_tenant(a, "GET", f"{DOCS}/{d}/versions").json()["data"]] == [1]
+
+
+# ---- US-RDX01-006: data-subject requests (access, correction, erasure) ----
+SUBJ = "/api/v1/data-subject-requests"
+WHO = "ravi.rao@school.example.org"
+
+
+def page_with(text):
+    return text_pdf([(72, 740, "Student file", 16), (72, 700, text)]) + uuid.uuid4().hex.encode()
+
+
+def subject(api, t, body):
+    return api.as_tenant(t, "POST", SUBJ, body)
+
+
+def upload_with_purpose(api, t, content, purpose):
+    r = upload(api, tenant_token(api, t), {"title": "Purpose doc", "metadata": json.dumps({"purpose": purpose})}, files={"file": ("p.pdf", content, "application/pdf")})
+    assert r.status_code == 202, r.text
+    return r.json()["data"]["document_id"]
+
+
+def test_TC_RDX01_006_C01_an_access_request_says_where_the_data_is_and_changes_nothing(api):
+    t = api.make_tenant()["id"]
+    a = make(api, t, content=page_with(f"Write to {WHO} today."))
+    b = make(api, t, content=page_with("Nothing about the person here."))
+    c = make(api, t, content=page_with(f"Copy to {WHO.upper()}."))
+    r = subject(api, t, {"kind": "access", "identifier": WHO, "reference": "Ticket 7"})
+    assert r.status_code == 201, r.text
+    d = r.json()["data"]
+    assert d["kind"] == "access" and d["status"] == "completed" and d["reference"] == "Ticket 7" and d["documents_matched"] == 2 and d["occurrences"] == 2 and d["versions_made"] == 0 and d["truncated"] is False and d["failure"] is None
+    assert sorted(x["document_id"] for x in d["results"]) == sorted([a, c]) and all(x["new_version"] is None and x["pages"] == [1] for x in d["results"]) and b not in json.dumps(d)
+    assert d["received_at"] and d["completed_at"] and d["due_at"] > d["received_at"]
+    assert WHO not in r.text and WHO.lower() not in json.dumps(events(api, t)).lower()
+    assert [v["version"] for v in api.as_tenant(t, "GET", f"{DOCS}/{a}/versions").json()["data"]] == [1]
+    assert [x["id"] for x in api.as_tenant(t, "GET", SUBJ).json()["data"]] == [d["id"]]
+    assert api.as_tenant(t, "GET", f"{SUBJ}/{d['id']}").json()["data"]["id"] == d["id"]
+
+
+def test_TC_RDX01_006_C02_an_erasure_makes_a_new_version_without_the_value_and_is_recorded(api):
+    t = api.make_tenant()["id"]
+    a = make(api, t, content=page_with(f"Write to {WHO} today."))
+    r = subject(api, t, {"kind": "erasure", "identifier": WHO})
+    assert r.status_code == 201, r.text
+    d = r.json()["data"]
+    assert d["kind"] == "erasure" and d["status"] == "completed" and d["versions_made"] == 1 and d["results"][0]["new_version"] == 2
+    assert [v["version"] for v in api.as_tenant(t, "GET", f"{DOCS}/{a}/versions").json()["data"]] == [2, 1]
+    text = all_text(api, t, a)
+    assert "[ERASED]" in text and WHO not in text and "Student file" in text
+    again = subject(api, t, {"kind": "access", "identifier": WHO}).json()["data"]
+    assert again["documents_matched"] == 0 and again["results"] == []
+    assert "data_subject_request.erasure" in [e["action"] for e in events(api, t)]
+    assert WHO not in json.dumps(events(api, t))
+    assert len(api.as_tenant(t, "GET", SUBJ).json()["data"]) == 2
+
+
+def test_TC_RDX01_006_C03_a_correction_puts_the_corrected_value_in_the_new_version(api):
+    t = api.make_tenant()["id"]
+    a = make(api, t, content=page_with(f"Write to {WHO} today."))
+    r = subject(api, t, {"kind": "correction", "identifier": WHO, "replacement": "ravi.r@school.example.org"})
+    assert r.status_code == 201 and r.json()["data"]["versions_made"] == 1, r.text
+    text = all_text(api, t, a)
+    assert "ravi.r@school.example.org" in text and WHO not in text
+
+
+def test_TC_RDX01_006_C04_a_request_can_be_limited_to_the_purpose_the_data_was_collected_for(api):
+    t = api.make_tenant()["id"]
+    a = upload_with_purpose(api, t, page_with(f"Admission form {WHO}"), "admissions")
+    upload_with_purpose(api, t, page_with(f"Payroll sheet {WHO}"), "payroll")
+    d = subject(api, t, {"kind": "access", "identifier": WHO, "purpose": "admissions"}).json()["data"]
+    assert d["purpose"] == "admissions" and d["documents_scanned"] == 1 and [x["document_id"] for x in d["results"]] == [a]
+    assert subject(api, t, {"kind": "access", "identifier": WHO}).json()["data"]["documents_matched"] == 2
+
+
+def test_TC_RDX01_006_S01_a_request_looks_only_at_the_own_tenant_and_refuses_bad_bodies(api):
+    a, b = api.make_tenant()["id"], api.make_tenant()["id"]
+    mine = make(api, a, content=page_with(f"Mine {WHO}"))
+    theirs = make(api, b, content=page_with(f"Theirs {WHO}"))
+    d = subject(api, a, {"kind": "erasure", "identifier": WHO}).json()["data"]
+    assert [x["document_id"] for x in d["results"]] == [mine]
+    assert WHO in all_text(api, b, theirs) and [v["version"] for v in api.as_tenant(b, "GET", f"{DOCS}/{theirs}/versions").json()["data"]] == [1]
+    assert api.as_tenant(b, "GET", SUBJ).json()["data"] == []
+    assert_error(api.as_tenant(b, "GET", f"{SUBJ}/{d['id']}"), 404, "NOT_FOUND")
+    for body in ({}, {"kind": "delete", "identifier": WHO}, {"kind": "access"}, {"kind": "access", "identifier": "ab"}, {"kind": "access", "identifier": "x" * 201}, {"kind": "correction", "identifier": WHO}, {"kind": "correction", "identifier": WHO, "replacement": WHO},
+                 {"kind": "erasure", "identifier": WHO, "replacement": "x"}, {"kind": "access", "identifier": WHO, "tenant_id": b}, {"kind": "access", "identifier": WHO, "purpose": 5}, {"kind": "access", "identifier": "abc\u0000def"}, [1]):
+        assert_error(subject(api, a, body), 422, "VALIDATION_FAILED")
+    assert "data_subject_request.refused" in [e["action"] for e in events(api, a)]
+
+
+def test_TC_RDX01_006_S02_walls_hold_for_data_subject_requests(api):
+    t = api.make_tenant()["id"]
+    d = subject(api, t, {"kind": "access", "identifier": WHO}).json()["data"]
+    assert requests.post(api.base + SUBJ, json={}, timeout=30).status_code == 401
+    assert requests.get(api.base + SUBJ, timeout=30).status_code == 401
+    assert requests.get(api.base + f"{SUBJ}/{d['id']}", timeout=30).status_code == 401
+    assert_error(api.as_admin("POST", SUBJ, {"kind": "access", "identifier": WHO}), 403, "PERMISSION_DENIED")
+    assert_error(api.as_admin("GET", SUBJ), 403, "PERMISSION_DENIED")
+    for bad in (UNKNOWN_ID, "not-an-id", "..%2F..%2Fetc%2Fpasswd", "%00"):
+        assert_error(api.as_tenant(t, "GET", f"{SUBJ}/{bad}"), 404, "NOT_FOUND")

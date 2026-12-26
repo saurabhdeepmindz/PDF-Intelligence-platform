@@ -70,6 +70,7 @@ model Tenant {
   redactionTypes          RedactionType[]
   trustedAuthorities      TrustedAuthority[]
   signingIdentities       SigningIdentity[]
+  subjectRequests         SubjectRequest[]
   reviewEvents            ReviewEvent[]
   reviewApprovals         ReviewApproval[]
   reviewCorrections       ReviewCorrection[]
@@ -1325,4 +1326,29 @@ model SigningIdentity {
   @@unique([tenantId, name])
   @@unique([tenantId, fingerprint])
   @@map("signing_identities")
+}
+
+model SubjectRequest {
+  id               String    @id @db.Uuid
+  tenantId         String    @map("tenant_id") @db.Uuid
+  kind             String
+  status           String
+  reference        String?
+  purpose          String?
+  identifierLength Int       @map("identifier_length")
+  receivedAt       DateTime  @map("received_at") @db.Timestamptz(6)
+  dueAt            DateTime  @map("due_at") @db.Timestamptz(6)
+  completedAt      DateTime? @map("completed_at") @db.Timestamptz(6)
+  documentsScanned Int       @map("documents_scanned")
+  documentsMatched Int       @map("documents_matched")
+  occurrences      Int
+  versionsMade     Int       @map("versions_made")
+  truncated        Boolean
+  failure          String?
+  results          Json
+  createdBy        String    @map("created_by")
+  tenant           Tenant    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@index([tenantId, receivedAt])
+  @@map("subject_requests")
 }

@@ -12,6 +12,7 @@ Redaction, signatures and compliance (module 24 RDX, epic EPIC-RDX-01): find per
 | US-RDX01-003 Digital signature verification: server rules (API-DOC-30 (updated), API-DOC-47, API-DOC-48, API-DOC-49 (new)) | ST-RDX01-003-BE-01, ST-RDX01-003-BE-02, ST-RDX01-003-BE-03, ST-RDX01-003-BE-04 | S177 |
 | US-RDX01-004 Digital / e-signing: server rules (API-DOC-31 (updated), API-DOC-50, API-DOC-51, API-DOC-52 (new)) | ST-RDX01-004-BE-01, ST-RDX01-004-BE-02, ST-RDX01-004-BE-03, ST-RDX01-004-BE-04 | S178 |
 | US-RDX01-005 Data masking for AI: platform rules (none (a rule inside the operations that call a model; uses API-DOC-42)) | ST-RDX01-005-BE-01, ST-RDX01-005-BE-02 | S179 |
+| US-RDX01-006 Consent & data-protection controls: platform rules (API-DOC-53, API-DOC-54, API-DOC-55 (new)) | ST-RDX01-006-BE-01, ST-RDX01-006-BE-02, ST-RDX01-006-BE-03, ST-RDX01-006-BE-04 | S180 |
 
 Next: US-RDX01-002 (redaction: remove approved finds from the document and keep the result as a new version).
 
@@ -21,6 +22,7 @@ S176 (built and closed 14 Dec 2026; see `sprints/S176/test-results/summary.md`).
 S177 (built and closed 14 Dec 2026; see `sprints/S177/test-results/summary.md`).
 S178 (built and closed 14 Dec 2026; see `sprints/S178/test-results/summary.md`).
 S179 (built and closed 14 Dec 2026; see `sprints/S179/test-results/summary.md`).
+S180 (built and closed 14 Dec 2026; see `sprints/S180/test-results/summary.md`).
 
 ## Regression gate
 | Sprint | Baseline | Closing | Result |
@@ -30,6 +32,7 @@ S179 (built and closed 14 Dec 2026; see `sprints/S179/test-results/summary.md`).
 | S177 | the previous closing run (2698 Jest, 2667 pytest) | `sprints/S177/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2724 Jest passed; 2673 pytest passed, 38 skipped |
 | S178 | the previous closing run (2724 Jest, 2673 pytest) | `sprints/S178/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2742 Jest passed; 2678 pytest passed, 38 skipped |
 | S179 | the previous closing run (2742 Jest, 2678 pytest) | `sprints/S179/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2753 Jest passed; 2678 pytest passed, 38 skipped |
+| S180 | the previous closing run (2753 Jest, 2678 pytest) | `sprints/S180/test-results/regression/2026-12-14_closing/` | check.sh PASS; 2765 Jest passed; 2684 pytest passed, 38 skipped |
 
 ## Open in this release
 - The detection is done by patterns and checks (Aadhaar check digit, PAN pattern, phone, e-mail, bank account after a word naming an account, IFSC) and by masks of the tenant; {blue}Suggested: this stands in for the AI step; KCHSL to confirm the types and the confidence levels.{/blue}
@@ -61,6 +64,14 @@ S179 (built and closed 14 Dec 2026; see `sprints/S179/test-results/summary.md`).
 - Masking is applied to asking a document and asking a collection (the operations that send document text to a model). The other model operations (summary, key points, translation, classification, entities, extraction) are not wrapped yet; they take the same guard when an outside model is chosen for them.
 - The values detected are the ones detection finds (Aadhaar, PAN, phone, e-mail, bank account, IFSC and the types of the tenant); a value it cannot find is not masked, and a model that changes a placeholder (writes it differently) leaves it unrestored.
 - The Python step of the LLD (BE-03) is not built.
+- An erasure or a correction writes a new version of each document concerned and does not remove the earlier versions, the search index, the results made from the text (summaries, structure, extractions) or backups; the platform therefore does not yet remove the data from all copies and results. What an erasure must reach, and how it fits with retention and legal holds, needs KCHSL's decision.
+- The value is looked for as plain text in the text of the newest 200 documents that can be used; a value split over two lines or written another way is not found; a larger tenant needs the request to be run in the background, which is not built. {blue}Suggested; KCHSL to confirm.{/blue}
+- The 30 days to answer a request are a default. {blue}Suggested; KCHSL to confirm.{/blue}
+- Purpose limitation is by the metadata key purpose that the application gives when it uploads; the platform does not yet refuse a use of data for another purpose. Recording consent itself (who agreed to what, withdrawal) is not built.
+- Residency: the region of a tenant is the existing tenant setting; checking that every store and every outside call stays in that region is not part of this story.
+- The new version is a text copy (layout and pictures are not carried), as for a redaction.
+- The Python step of the LLD (BE-05) is not built.
+- The 429 rate-limit answer cannot be tested yet.
 
 ## Go / no-go
 Open until the release closes. The decision is the product owner's.
